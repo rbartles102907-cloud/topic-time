@@ -1413,6 +1413,278 @@
                   left 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Card-Back "Touch card to flip" Refresh Cue Animation (~2.5s) */
+    .touch-flip-cue-pill {
+      padding: 3px 9px;
+      margin-left: -9px;
+      border-radius: 9999px;
+      border: 1px solid transparent;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
+    }
+
+    @keyframes touchFlipCueBanner {
+      0%, 100% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-4px) scale(1.09); }
+      70% { transform: translateY(1px) scale(0.98); }
+    }
+
+    @keyframes touchFlipHandTap {
+      0%, 100% { transform: rotate(0deg) translateY(0) scale(1); }
+      28% { transform: rotate(-16deg) translateY(-3px) scale(1.15); }
+      55% { transform: rotate(10deg) translateY(2px) scale(0.88); }
+      80% { transform: rotate(-8deg) translateY(-1px) scale(1.06); }
+    }
+
+    .touch-flip-refresh-cue {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.28), rgba(236, 72, 153, 0.28), rgba(250, 204, 21, 0.28));
+      border-color: rgba(56, 189, 248, 0.75);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55), 0 0 22px rgba(236, 72, 153, 0.35);
+      color: #fef08a !important;
+      animation: touchFlipCueBanner 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) 4;
+    }
+
+    .touch-flip-refresh-cue .touch-flip-hand-icon {
+      color: #fde047 !important;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.9));
+      animation: touchFlipHandTap 0.62s ease-in-out 4;
+    }
+
+    /* Card Random Animated Cameo Characters (Left-Middle of Coqui Card-Back) */
+    .card-cameo-slot {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      width: 76px;
+      height: 76px;
+      z-index: 28;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .card-cameo-slot-single {
+      top: 50%;
+      left: 16px;
+      transform: translateY(-50%);
+      width: 88px;
+      height: 88px;
+    }
+
+    @keyframes cardCameoLifecycle {
+      0% { opacity: 0; transform: translateY(20px) scale(0.35) rotate(-8deg); }
+      11% { opacity: 1; transform: translateY(-5px) scale(1.08) rotate(3deg); }
+      18% { opacity: 1; transform: translateY(0px) scale(1) rotate(0deg); }
+      84% { opacity: 1; transform: translateY(0px) scale(1) rotate(0deg); }
+      92% { opacity: 0.95; transform: translateY(-4px) scale(1.04) rotate(-3deg); }
+      100% { opacity: 0; transform: translateY(20px) scale(0.3) rotate(10deg); }
+    }
+
+    .card-cameo-actor {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      animation: cardCameoLifecycle 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      filter: drop-shadow(0 6px 10px rgba(2, 6, 23, 0.7)) drop-shadow(0 0 10px rgba(56, 189, 248, 0.32));
+    }
+
+    .card-cameo-tag {
+      position: absolute;
+      top: -20px;
+      left: 0;
+      width: max-content;
+      max-width: 138px;
+      padding: 2.5px 8px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: #0f172a;
+      border: 1.5px solid #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-align: center;
+      white-space: normal;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+      animation: hostSpeechBounce 0.75s ease-in-out infinite;
+    }
+
+    .card-cameo-slot-single .card-cameo-tag {
+      top: -22px;
+      left: 0;
+      max-width: 172px;
+      font-size: 9.5px;
+      padding: 3px 9px;
+    }
+
+    .card-cameo-stage-pad {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 10px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.55) 0%, rgba(236, 72, 153, 0.3) 55%, transparent 85%);
+    }
+
+    @keyframes cameoBreakdanceSpin {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      20% { transform: translateY(-6px) rotate(110deg) scale(1.06); }
+      50% { transform: translateY(-9px) rotate(240deg) scale(1.08); }
+      80% { transform: translateY(-5px) rotate(335deg) scale(1.04); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
+    .cameo-breakdance-spin {
+      transform-box: fill-box;
+      transform-origin: center 58%;
+      animation: cameoBreakdanceSpin 0.62s linear infinite;
+    }
+
+    @keyframes cameoBoomboxPump {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.13, 0.91); }
+    }
+    .cameo-boombox-pump {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: cameoBoomboxPump 0.36s ease-in-out infinite;
+    }
+
+    @keyframes cameoRockHeadbob {
+      0%, 100% { transform: rotate(-9deg) translateY(0px); }
+      50% { transform: rotate(9deg) translateY(-4px); }
+    }
+    .cameo-rock-headbob {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: cameoRockHeadbob 0.38s ease-in-out infinite;
+    }
+
+    @keyframes cameoNoteRise {
+      0% { transform: translateY(4px) scale(0.75) rotate(-8deg); opacity: 0.2; }
+      45% { opacity: 1; }
+      100% { transform: translateY(-12px) scale(1.12) rotate(10deg); opacity: 0; }
+    }
+    .cameo-note-rise {
+      animation: cameoNoteRise 0.95s ease-out infinite;
+    }
+
+    @keyframes cameoJuggleArc1 {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(16px, -18px); }
+    }
+    @keyframes cameoJuggleArc2 {
+      0%, 100% { transform: translate(0px, -14px); }
+      50% { transform: translate(-16px, 2px); }
+    }
+    @keyframes cameoJuggleArc3 {
+      0%, 100% { transform: translate(-8px, -4px); }
+      50% { transform: translate(10px, -18px); }
+    }
+    .cameo-juggle-ball-1 { animation: cameoJuggleArc1 0.56s ease-in-out infinite; }
+    .cameo-juggle-ball-2 { animation: cameoJuggleArc2 0.56s ease-in-out 0.18s infinite; }
+    .cameo-juggle-ball-3 { animation: cameoJuggleArc3 0.56s ease-in-out 0.36s infinite; }
+
+    @keyframes cameoJetpackHover {
+      0%, 100% { transform: translateY(0px) rotate(-3deg); }
+      50% { transform: translateY(-11px) rotate(4deg); }
+    }
+    .cameo-jetpack-hover {
+      animation: cameoJetpackHover 0.55s ease-in-out infinite;
+    }
+
+    @keyframes cameoFlameFlicker {
+      0%, 100% { transform: scaleY(0.85) scaleX(0.95); opacity: 0.85; }
+      50% { transform: scaleY(1.3) scaleX(1.1); opacity: 1; }
+    }
+    .cameo-flame-flicker {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: cameoFlameFlicker 0.16s ease-in-out infinite;
+    }
+
+    @keyframes cameoFloatLevitate {
+      0%, 100% { transform: translateY(-2px); }
+      50% { transform: translateY(-11px); }
+    }
+    .cameo-float-levitate {
+      animation: cameoFloatLevitate 1.15s ease-in-out infinite;
+    }
+
+    @keyframes cameoBulbGlow {
+      0%, 100% { transform: scale(0.94); opacity: 0.75; }
+      50% { transform: scale(1.16); opacity: 1; }
+    }
+    .cameo-bulb-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cameoBulbGlow 0.65s ease-in-out infinite;
+    }
+
+    @keyframes cameoWobbleBalance {
+      0%, 100% { transform: rotate(-14deg) translateX(-4px); }
+      50% { transform: rotate(14deg) translateX(4px); }
+    }
+    .cameo-wobble-balance {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: cameoWobbleBalance 0.7s ease-in-out infinite;
+    }
+
+    @keyframes cameoAstroDrift {
+      0%, 100% { transform: translateY(-2px) rotate(-8deg); }
+      50% { transform: translateY(-10px) rotate(10deg); }
+    }
+    .cameo-astro-drift {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cameoAstroDrift 1.4s ease-in-out infinite;
+    }
+
+    @keyframes cameoLanternSwing {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(16deg); }
+    }
+    .cameo-lantern-swing {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: cameoLanternSwing 0.62s ease-in-out infinite;
+    }
+
+    @keyframes cameoMicPump {
+      0%, 100% { transform: translateY(0px) rotate(-6deg); }
+      50% { transform: translateY(-4px) rotate(10deg); }
+    }
+    .cameo-mic-pump {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: cameoMicPump 0.42s ease-in-out infinite;
+    }
+
+    @keyframes cameoWandWave {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(20deg); }
+    }
+    .cameo-wand-wave {
+      transform-box: fill-box;
+      transform-origin: bottom left;
+      animation: cameoWandWave 0.48s ease-in-out infinite;
+    }
+
+    @keyframes cameoSparkPop {
+      0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
+      50% { transform: scale(1.2) rotate(28deg); opacity: 1; }
+    }
+    .cameo-spark-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: cameoSparkPop 0.55s ease-in-out infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .clock-3d-rig,
       .clock-bell-left,
@@ -1438,7 +1710,28 @@
       .coqui-callout-bubble,
       .end-round-nudge,
       .end-round-urgent-shake,
-      .stacy-toggle-tease {
+      .stacy-toggle-tease,
+      .touch-flip-refresh-cue,
+      .touch-flip-refresh-cue .touch-flip-hand-icon,
+      .card-cameo-actor,
+      .card-cameo-tag,
+      .cameo-breakdance-spin,
+      .cameo-boombox-pump,
+      .cameo-rock-headbob,
+      .cameo-note-rise,
+      .cameo-juggle-ball-1,
+      .cameo-juggle-ball-2,
+      .cameo-juggle-ball-3,
+      .cameo-jetpack-hover,
+      .cameo-flame-flicker,
+      .cameo-float-levitate,
+      .cameo-bulb-glow,
+      .cameo-wobble-balance,
+      .cameo-astro-drift,
+      .cameo-lantern-swing,
+      .cameo-mic-pump,
+      .cameo-wand-wave,
+      .cameo-spark-pop {
         animation: none !important;
       }
       .tut-spotlight-ring,
@@ -1453,8 +1746,16 @@
   <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
   <div id="round-start-float-layer" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
 
+  <!-- Collapsed Top Menu Restore Bar (Visible Only When Menu Is Collapsed) -->
+  <div id="collapsed-menu-restore-bar" class="hidden relative z-40 w-full flex justify-center pt-1.5 pb-0.5 px-3 shrink-0">
+    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu and controls" aria-label="Expand top menu and controls" class="px-3.5 py-1 rounded-full bg-slate-900/90 dark:bg-slate-800/95 hover:bg-indigo-600 text-white border border-indigo-400/50 shadow-md text-[11px] font-extrabold flex items-center gap-1.5 cursor-pointer transition-all active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
+      <i class="fa-solid fa-angles-down text-cyan-300 text-[10px]"></i>
+      <span id="expand-menu-label">Show Menu</span>
+    </button>
+  </div>
+
   <!-- Header -->
-  <header class="relative z-40 w-full glass-panel border-b border-slate-200/60 dark:border-slate-800/60 shrink-0">
+  <header id="app-top-header" class="relative z-40 w-full glass-panel border-b border-slate-200/60 dark:border-slate-800/60 shrink-0">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="resetToInitial()">
         <div class="w-9 h-9 rounded-full border-2 border-indigo-500 shadow-sm shrink-0 bg-slate-900 overflow-hidden flex items-center justify-center">
@@ -1499,10 +1800,9 @@
           <span id="header-scores-label" class="hidden sm:inline">Scores</span>
         </button>
 
-        <a href="https://www.tiktok.com/@nellie_b" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-all active:scale-95 text-xs font-bold shadow-sm" title="Go to My TikTok">
+        <a href="https://www.tiktok.com/@nellie_b" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-black dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-all active:scale-95 text-xs font-bold shadow-sm" title="TikTok">
           <i class="fa-brands fa-tiktok text-sm text-pink-400"></i>
-          <span id="header-tiktok-desktop" class="hidden sm:inline">Go to My TikTok</span>
-          <span id="header-tiktok-mobile" class="sm:hidden">TikTok</span>
+          <span id="header-tiktok-desktop">TikTok</span>
         </a>
 
         <button id="open-favorites-btn" onclick="toggleFavoritesDrawer(true)" class="relative p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all active:scale-95 cursor-pointer" title="Saved Topics">
@@ -1517,6 +1817,11 @@
 
         <button id="header-info-btn" onclick="toggleInfoHelpModal(true)" title="About, Privacy & Cache Help" aria-label="About, Privacy and Help" class="p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-indigo-100 dark:hover:bg-slate-700 text-indigo-600 dark:text-cyan-300 transition-all active:scale-95 cursor-pointer">
           <i class="fa-solid fa-circle-info text-sm"></i>
+        </button>
+
+        <button id="collapse-header-btn" onclick="toggleTopMenuCollapsed(true)" type="button" title="Collapse top menu and controls for more card space" aria-label="Collapse top menu and controls" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-200/75 dark:bg-slate-800/85 hover:bg-indigo-100 dark:hover:bg-slate-700 border border-slate-300/70 dark:border-slate-700/80 text-slate-700 dark:text-cyan-300 transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer">
+          <i class="fa-solid fa-angles-up text-xs"></i>
+          <span id="collapse-menu-label" class="hidden sm:inline">Collapse</span>
         </button>
       </div>
     </div>
@@ -1535,43 +1840,43 @@
   </div>
 
   <main id="main-content-area" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between">
-    <div class="shrink-0 mb-2">
-      <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 py-0.5 text-xs">
+    <div id="top-controls-wrapper" class="shrink-0 mb-2">
+      <div id="top-controls-row" class="flex flex-wrap items-center justify-center sm:justify-between gap-2 py-0.5 text-xs">
         <div id="game-party-controls-group" class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <div id="view-toggle-group" class="flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner">
-            <button id="view-btn-1" onclick="setLayoutView(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+          <div id="view-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+            <button id="view-btn-1" onclick="setLayoutView(1)" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-square text-[11px]"></i> <span id="view-label-1">1 Card</span>
             </button>
-            <button id="view-btn-4" onclick="setLayoutView(4)" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+            <button id="view-btn-4" onclick="setLayoutView(4)" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-border-all text-[11px]"></i> <span id="view-label-4">4 Cards</span>
             </button>
           </div>
 
-          <div id="mode-toggle-group" class="flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
-            <button id="party-mode-btn" onclick="switchToPartyMode()" class="px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Switch to Party Mode (Free Play)">
+          <div id="mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+            <button id="party-mode-btn" onclick="switchToPartyMode()" class="h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Switch to Party Mode (Free Play)">
               <i class="fa-solid fa-champagne-glasses text-[11px]"></i>
               <span id="party-mode-btn-label">Party Mode</span>
             </button>
-            <button id="game-mode-btn" onclick="activateGameModeAndOpenScores()" class="px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="Start or configure Game Mode">
+            <button id="game-mode-btn" onclick="activateGameModeAndOpenScores()" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="Start or configure Game Mode">
               <i class="fa-solid fa-gamepad text-[11px]"></i>
               <span id="game-mode-btn-label">Game Mode</span>
-              <span id="game-mode-status-pill" class="hidden px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black tracking-wide">R1/5</span>
+              <span id="game-mode-status-pill" class="hidden px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black leading-none tracking-wide whitespace-nowrap">Round 1 of 5</span>
             </button>
           </div>
         </div>
 
         <div id="presets-categories-group" class="flex items-center gap-2 shrink-0">
-          <button onclick="togglePresetsModal(true)" class="px-3 py-1.5 rounded-xl bg-indigo-600/15 dark:bg-indigo-500/20 hover:bg-indigo-600/25 dark:hover:bg-indigo-500/30 border border-indigo-400/50 dark:border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Choose a Preset Mix">
+          <button onclick="togglePresetsModal(true)" class="h-10 px-3 rounded-xl bg-indigo-600/15 dark:bg-indigo-500/20 hover:bg-indigo-600/25 dark:hover:bg-indigo-500/30 border border-indigo-400/50 dark:border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Choose a Preset Mix">
             <i class="fa-solid fa-sliders text-indigo-500 dark:text-indigo-300"></i>
             <span id="presets-prefix-label">Presets:</span>
             <span id="active-preset-label" class="font-extrabold text-slate-900 dark:text-white">Balanced Mix</span>
             <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
           </button>
 
-          <button onclick="toggleCategoriesModal(true)" class="px-3 py-1.5 rounded-xl bg-pink-600/15 dark:bg-pink-500/20 hover:bg-pink-600/25 dark:hover:bg-pink-500/30 border border-pink-400/50 dark:border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Select or Unselect Categories">
+          <button onclick="toggleCategoriesModal(true)" class="h-10 px-3 rounded-xl bg-pink-600/15 dark:bg-pink-500/20 hover:bg-pink-600/25 dark:hover:bg-pink-500/30 border border-pink-400/50 dark:border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Select or Unselect Categories">
             <i class="fa-solid fa-layer-group text-pink-500 dark:text-pink-300"></i>
             <span id="categories-btn-label">Categories</span>
-            <span id="active-categories-badge" class="px-1.5 py-0.5 rounded-full bg-pink-600 text-white text-[10px] font-black leading-none">10/10</span>
+            <span id="active-categories-badge" class="px-1.5 py-0.5 rounded-md bg-pink-600 text-white text-[10px] font-black leading-none">10/10</span>
           </button>
         </div>
       </div>
@@ -1950,17 +2255,7 @@
       </div>
     </div>
 
-    <div class="shrink-0 pt-2 pb-1 flex flex-col items-center justify-center gap-1">
-      <button id="generate-btn" onclick="generateTopics()" class="group relative w-full sm:w-auto px-7 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold text-base shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.01] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
-        <i id="generate-icon" class="fa-solid fa-dice text-xl group-hover:rotate-180 transition-transform duration-300"></i>
-        <span id="generate-btn-text">Click to Change Cards</span>
-        <span id="generate-btn-badge" class="text-[11px] bg-white/20 px-2.5 py-0.5 rounded-full font-bold ml-1">4 Cards</span>
-      </button>
-
-      <p id="footer-shortcut-hint" class="text-[11px] text-slate-400 dark:text-slate-500 text-center">
-        Tap or click any card or press <kbd class="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 rounded font-mono text-[10px]">Spacebar</kbd> to flip topics.
-      </p>
-    </div>
+    <div id="bottom-ad-slot" class="shrink-0 w-full min-h-[76px] sm:min-h-[90px] pt-2 pb-1 flex items-center justify-center" aria-hidden="true"></div>
   </main>
 
   <footer class="relative z-30 w-full py-1.5 border-t border-slate-200/50 dark:border-slate-800/50 text-center text-[10px] text-slate-400 dark:text-slate-500 shrink-0">
@@ -3034,7 +3329,14 @@
     var cardTypingProgress = [0, 0, 0, 0];
     var cardRevealToken = [0, 0, 0, 0];
     var cardResolvedTexts = ["", "", "", ""];
+    var cardRefreshCueActive = [false, false, false, false];
+    var cardRefreshCueTimers = [null, null, null, null];
+    var cardCameoTimers = [null, null, null, null];
+    var cardCameoHideTimers = [null, null, null, null];
+    var cardCameoActive = [false, false, false, false];
+    var ambientCameoInterval = null;
     var languageSwitchSeq = 0;
+    var isTopMenuCollapsed = localStorage.getItem("nellieb_menu_collapsed") === "1";
     var topicCache = {};
     try { topicCache = JSON.parse(localStorage.getItem("nellieb_cache") || "{}") || {}; } catch (e) { topicCache = {}; }
     var savedTopicsData = {};
@@ -3155,8 +3457,10 @@
         gameMode: "Game Mode",
         partyMode: "Party Mode",
         endRound: "End Round",
-        tiktokDesktop: "Go to My TikTok",
+        tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
+        collapseMenu: "Collapse",
+        expandMenu: "Show Menu",
         podiumFull: "ALL PLAYERS",
         podiumShort: "PLAYERS",
         oneCard: "1 Card",
@@ -3252,8 +3556,10 @@
         gameMode: "Modo Juego",
         partyMode: "Modo Fiesta",
         endRound: "Fin Ronda",
-        tiktokDesktop: "Ir a mi TikTok",
+        tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
+        collapseMenu: "Ocultar",
+        expandMenu: "Mostrar Menú",
         podiumFull: "TODOS LOS JUGADORES",
         podiumShort: "JUGADORES",
         oneCard: "1 Carta",
@@ -3349,8 +3655,10 @@
         gameMode: "Mode Jeu",
         partyMode: "Mode Fête",
         endRound: "Fin Manche",
-        tiktokDesktop: "Mon TikTok",
+        tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
+        collapseMenu: "Réduire",
+        expandMenu: "Afficher Menu",
         podiumFull: "TOUS LES JOUEURS",
         podiumShort: "JOUEURS",
         oneCard: "1 Carte",
@@ -3446,8 +3754,10 @@
         gameMode: "Spielmodus",
         partyMode: "Partymodus",
         endRound: "Runde Ende",
-        tiktokDesktop: "Zu meinem TikTok",
+        tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
+        collapseMenu: "Einklappen",
+        expandMenu: "Menü Zeigen",
         podiumFull: "ALLE SPIELER",
         podiumShort: "SPIELER",
         oneCard: "1 Karte",
@@ -3543,8 +3853,10 @@
         gameMode: "Modo Jogo",
         partyMode: "Modo Festa",
         endRound: "Fim Rodada",
-        tiktokDesktop: "Ir ao meu TikTok",
+        tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
+        collapseMenu: "Recolher",
+        expandMenu: "Mostrar Menu",
         podiumFull: "TODOS OS JOGADORES",
         podiumShort: "JOGADORES",
         oneCard: "1 Carta",
@@ -3640,8 +3952,10 @@
         gameMode: "Modalità Gioco",
         partyMode: "Modalità Festa",
         endRound: "Fine Turno",
-        tiktokDesktop: "Vai su TikTok",
+        tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
+        collapseMenu: "Comprimi",
+        expandMenu: "Mostra Menu",
         podiumFull: "TUTTI I GIOCATORI",
         podiumShort: "GIOCATORI",
         oneCard: "1 Carta",
@@ -4098,7 +4412,8 @@
       setText("end-round-label", t("endRound"));
       setText("four-card-end-round-label", t("endRound"));
       setText("header-tiktok-desktop", t("tiktokDesktop"));
-      setText("header-tiktok-mobile", t("tiktokMobile"));
+      setText("collapse-menu-label", t("collapseMenu"));
+      setText("expand-menu-label", t("expandMenu"));
       setText("ticker-podium-label", t("podiumFull"));
       setText("floating-podium-label", t("podiumShort"));
       setText("view-label-1", t("oneCard"));
@@ -4114,12 +4429,6 @@
       );
       setText("tutorial-note-open-btn", t("openTutorial"));
       setText("bomb-boom-banner", t("boomBanner"));
-      var hintEl = document.getElementById("footer-shortcut-hint");
-      if (hintEl) {
-        hintEl.innerHTML = t("shortcutHintPrefix") +
-          '<kbd class="px-1.5 py-0.5 bg-slate-200 dark:bg-slate-800 rounded font-mono text-[10px]">Spacebar</kbd>' +
-          t("shortcutHintSuffix");
-      }
       setText("privacy-link-btn", t("privacyLink"));
 
       setHtml("welcome-badge", '<i class="fa-solid fa-sparkles"></i> ' + t("welcomeBadge"));
@@ -4299,12 +4608,17 @@
         gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
       }
       if (cardCountView === 1 && !gameState.roundStarted) {
+        clearCardCameo(0);
         cardRevealedStates[0] = false;
+        triggerCardRefreshCue([0]);
         resetBombTimer(false);
       }
       saveGameState();
       updateGameModeUI();
       renderTopicCards();
+      if (cardCountView === 1) {
+        scheduleCardCameoOnDeckBack(0, 380);
+      }
       openScoresModal(true);
     }
 
@@ -4331,6 +4645,12 @@
 
       updateGameModeUI();
       renderTopicCards();
+      for (var pi = 0; pi < cardCountView; pi++) {
+        if (!cardRevealedStates[pi]) {
+          scheduleCardCameoOnDeckBack(pi, 360);
+          break;
+        }
+      }
       showToast("Party Mode active (No Rounds)", "info");
     }
 
@@ -4408,15 +4728,21 @@
         gameState.currentQuestionInRound = 1;
       }
       if (gameState.enabled && cardCountView === 1 && !gameState.roundStarted) {
+        clearCardCameo(0);
         cardRevealedStates[0] = false;
+        triggerCardRefreshCue([0]);
         resetBombTimer(false);
       } else if (!gameState.enabled && cardCountView === 1) {
+        clearCardCameo(0);
         cardRevealedStates[0] = true;
       }
       saveGameState();
       updateGameModeUI();
       updateScoresSaveButtonLabel();
       renderTopicCards();
+      if (cardCountView === 1 && !cardRevealedStates[0]) {
+        scheduleCardCameoOnDeckBack(0, 380);
+      }
     }
 
     function updatePlayerCountBadge() {
@@ -4443,16 +4769,16 @@
 
       if (gameState.enabled) {
         if (partyBtn) {
-          partyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-700/50";
+          partyBtn.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-700/50";
           partyBtn.setAttribute("aria-pressed", "false");
         }
         if (btn) {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:from-amber-400 hover:via-pink-500 hover:to-purple-500 text-white shadow-md shadow-pink-500/35 ring-1 ring-amber-300/75";
+          btn.className = "h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:from-amber-400 hover:via-pink-500 hover:to-purple-500 text-white shadow-md shadow-pink-500/35 ring-1 ring-amber-300/75";
           btn.setAttribute("aria-pressed", "true");
         }
         if (statusPill) {
           statusPill.classList.remove("hidden");
-          statusPill.innerText = "R" + gameState.currentRound + "/" + gameState.totalRounds + " • +" + Number(gameState.pointsPerRound).toLocaleString();
+          statusPill.innerText = "Round " + gameState.currentRound + " of " + gameState.totalRounds;
         }
         if (roundBadge) {
           roundBadge.classList.remove("hidden");
@@ -4481,11 +4807,11 @@
         }
       } else {
         if (partyBtn) {
-          partyBtn.className = "px-3 py-1.5 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white shadow-md shadow-indigo-500/30 ring-1 ring-indigo-300/60";
+          partyBtn.className = "h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white shadow-md shadow-indigo-500/30 ring-1 ring-indigo-300/60";
           partyBtn.setAttribute("aria-pressed", "true");
         }
         if (btn) {
-          btn.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-700/50";
+          btn.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-700/50";
           btn.setAttribute("aria-pressed", "false");
         }
         if (statusPill) statusPill.classList.add("hidden");
@@ -4493,6 +4819,7 @@
         if (endRoundBtn) endRoundBtn.classList.add("hidden");
         if (fourCardBar) fourCardBar.classList.add("hidden");
       }
+      applyTopMenuCollapsedUI();
     }
 
     function onCardFlippedInGameMode(index) {
@@ -4534,17 +4861,22 @@
         gameState.currentQuestionInRound += 1;
         if (cardCountView === 1) {
           clearCardTypingTimer(0);
+          clearCardCameo(0);
           currentTopics[0] = generateSequentialTopic();
           cardPointValues[0] = pickRandomCardPoints();
           gameState.pointsPerRound = cardPointValues[0];
           cardResolvedTexts[0] = getImmediateTranslatedString(currentTopics[0].text, currentLanguage);
           cardRevealedStates[0] = false;
           cardTypingProgress[0] = 0;
+          triggerCardRefreshCue([0]);
           resetBombTimer(false);
         }
         saveGameState();
         updateGameModeUI();
         renderTopicCards();
+        if (cardCountView === 1 && !cardRevealedStates[0]) {
+          scheduleCardCameoOnDeckBack(0, 380);
+        }
         showToast("Question " + gameState.currentQuestionInRound + " of " + gameState.questionsPerRound + " (Round " + gameState.currentRound + ")", "info");
         return;
       }
@@ -4965,13 +5297,18 @@
       updateGameModeUI();
       if (cardCountView === 1) {
         clearCardTypingTimer(0);
+        clearCardCameo(0);
         currentTopics[0] = generateSequentialTopic();
         cardResolvedTexts[0] = getImmediateTranslatedString(currentTopics[0].text, currentLanguage);
         cardRevealedStates[0] = false;
         cardTypingProgress[0] = 0;
+        triggerCardRefreshCue([0]);
         resetBombTimer(false);
       }
       renderTopicCards();
+      if (cardCountView === 1 && !cardRevealedStates[0]) {
+        scheduleCardCameoOnDeckBack(0, 380);
+      }
     }
 
     function toggleWelcomeTutorialModal(open) {
@@ -5617,6 +5954,9 @@
         window.addEventListener("scroll", handleTutorialWindowUpdate, true);
       }
       if (open) {
+        if (isTopMenuCollapsed) {
+          toggleTopMenuCollapsed(false);
+        }
         currentTutorialStep = gameState.enabled ? 0 : 0;
         modal.classList.remove("hidden");
         renderTutorialStep();
@@ -6497,6 +6837,7 @@
 
       if (gameState.enabled && cardCountView === 1) {
         if (!cardRevealedStates[0]) {
+          clearCardCameo(0);
           triggerCardFlip([0], function() {
             cardRevealedStates[0] = true;
             renderTopicCards();
@@ -6821,6 +7162,7 @@
 
       return '<div class="deck-back-surface rounded-[14px] h-full w-full p-4 sm:p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-white/15">' +
         '<div class="deck-back-sheen"></div>' +
+        '<div id="card-cameo-slot-' + index + '" class="card-cameo-slot' + (cardCountView === 1 ? ' card-cameo-slot-single' : '') + ' pointer-events-none select-none" aria-hidden="true"></div>' +
         '<div class="relative z-10 flex items-center justify-between w-full gap-2 text-[10px] font-black uppercase tracking-widest text-amber-300">' +
           getBountyBadgeMarkup(true, index) +
           '<span class="ml-auto">' + escapeHtml(t("tapToFlip")) + '</span>' +
@@ -6841,27 +7183,474 @@
           '</div>' +
         '</div>' +
         '<div class="relative z-10 w-full flex items-end justify-between gap-2">' +
-          '<div class="text-[11px] font-bold text-slate-300/90 flex items-center gap-1.5 pb-1">' +
-            '<i class="fa-solid fa-hand-pointer text-cyan-400"></i> ' + escapeHtml(t("clickToReveal")) +
+          '<div id="card-refresh-cue-' + index + '" class="touch-flip-cue-pill text-[11px] font-bold text-slate-300/90 flex items-center gap-1.5' + (cardRefreshCueActive[index] ? ' touch-flip-refresh-cue' : '') + '">' +
+            '<i class="fa-solid fa-hand-pointer text-cyan-400 touch-flip-hand-icon"></i> ' +
+            '<span class="touch-flip-label">' + escapeHtml(t("clickToReveal")) + '</span>' +
           '</div>' +
           coquiSvg +
         '</div>' +
       '</div>';
     }
 
+    function triggerCardRefreshCue(indices) {
+      if (!Array.isArray(indices)) return;
+      indices.forEach(function(idx) {
+        if (idx < 0 || idx > 3) return;
+        if (cardRefreshCueTimers[idx]) {
+          clearTimeout(cardRefreshCueTimers[idx]);
+          cardRefreshCueTimers[idx] = null;
+        }
+        cardRefreshCueActive[idx] = true;
+        cardRefreshCueTimers[idx] = setTimeout(function() {
+          cardRefreshCueTimers[idx] = null;
+          cardRefreshCueActive[idx] = false;
+          var cueEl = document.getElementById("card-refresh-cue-" + idx);
+          if (cueEl) {
+            cueEl.classList.remove("touch-flip-refresh-cue");
+          }
+        }, 2550);
+      });
+    }
+
+    var CAMEO_CHARACTERS = [
+      {
+        id: "pop_breakdance",
+        categories: ["Pop Culture"],
+        tag: "BREAK IT!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<g class="cameo-boombox-pump">' +
+              '<rect x="6" y="54" width="24" height="16" rx="3" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>' +
+              '<line x1="12" y1="54" x2="12" y2="50" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>' +
+              '<line x1="24" y1="54" x2="24" y2="50" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>' +
+              '<line x1="12" y1="50" x2="24" y2="50" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>' +
+              '<circle cx="13" cy="62" r="4" fill="#0f172a" stroke="#ec4899" stroke-width="1.4"/>' +
+              '<circle cx="23" cy="62" r="4" fill="#0f172a" stroke="#facc15" stroke-width="1.4"/>' +
+            '</g>' +
+            '<g class="cameo-breakdance-spin">' +
+              '<path d="M50 56 L38 72" stroke="#f43f5e" stroke-width="4.5" stroke-linecap="round"/>' +
+              '<path d="M62 56 L78 66" stroke="#38bdf8" stroke-width="4.5" stroke-linecap="round"/>' +
+              '<ellipse cx="36" cy="73" rx="4.5" ry="2.6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>' +
+              '<ellipse cx="80" cy="67" rx="4.5" ry="2.6" fill="#ffffff" stroke="#0f172a" stroke-width="1"/>' +
+              '<rect x="46" y="34" width="18" height="22" rx="7" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.3"/>' +
+              '<path d="M47 38 L34 28" stroke="#facc15" stroke-width="3.8" stroke-linecap="round"/>' +
+              '<path d="M63 38 L76 26" stroke="#facc15" stroke-width="3.8" stroke-linecap="round"/>' +
+              '<circle cx="55" cy="24" r="9.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<path d="M45 21 C46 13, 64 13, 65 21 Z" fill="#3b82f6" stroke="#93c5fd" stroke-width="1"/>' +
+              '<path d="M41 20 L48 21" stroke="#3b82f6" stroke-width="2.6" stroke-linecap="round"/>' +
+              '<rect x="48" y="22" width="6" height="3.2" rx="1" fill="#0f172a"/>' +
+              '<rect x="56" y="22" width="6" height="3.2" rx="1" fill="#0f172a"/>' +
+              '<line x1="54" y1="23.5" x2="56" y2="23.5" stroke="#0f172a" stroke-width="1.4"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "music_dj",
+        categories: ["Music Fun Facts"],
+        tag: "DROP IT!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<text class="cameo-note-rise" x="14" y="26" font-size="13" font-weight="900" fill="#38bdf8">&#9835;</text>' +
+            '<text class="cameo-note-rise" style="animation-delay:0.42s" x="68" y="24" font-size="14" font-weight="900" fill="#f472b6">&#9834;</text>' +
+            '<g class="cameo-rock-headbob">' +
+              '<rect x="33" y="42" width="24" height="24" rx="7" fill="#6366f1" stroke="#a5b4fc" stroke-width="1.3"/>' +
+              '<path d="M33 48 L22 57" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M57 48 L68 57" stroke="#6366f1" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M24 59 L64 49" stroke="#facc15" stroke-width="3.2" stroke-linecap="round"/>' +
+              '<polygon points="56,43 71,48 64,61 52,55" fill="#ec4899" stroke="#ffffff" stroke-width="1.2"/>' +
+              '<circle cx="45" cy="29" r="10.5" fill="#fde68a" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<path d="M33 28 C34 15, 56 15, 57 28" stroke="#22d3ee" stroke-width="3" fill="none"/>' +
+              '<rect x="30.5" y="24" width="4.5" height="9" rx="2" fill="#ec4899" stroke="#ffffff" stroke-width="1"/>' +
+              '<rect x="55" y="24" width="4.5" height="9" rx="2" fill="#ec4899" stroke="#ffffff" stroke-width="1"/>' +
+              '<circle cx="41.5" cy="28.5" r="1.5" fill="#0f172a"/>' +
+              '<circle cx="48.5" cy="28.5" r="1.5" fill="#0f172a"/>' +
+              '<path d="M41 33 Q45 36.5 49 33" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "humor_juggler",
+        categories: ["Humor/Fun"],
+        tag: "HAHA!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<circle class="cameo-juggle-ball-1" cx="28" cy="24" r="4.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1"/>' +
+            '<circle class="cameo-juggle-ball-2" cx="45" cy="21" r="4.5" fill="#facc15" stroke="#ffffff" stroke-width="1"/>' +
+            '<circle class="cameo-juggle-ball-3" cx="62" cy="24" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>' +
+            '<g class="cameo-rock-headbob">' +
+              '<rect x="35" y="45" width="20" height="24" rx="6" fill="#f59e0b" stroke="#fef08a" stroke-width="1.3"/>' +
+              '<path d="M35 50 L24 41" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round"/>' +
+              '<path d="M55 50 L66 41" stroke="#f59e0b" stroke-width="3.8" stroke-linecap="round"/>' +
+              '<circle cx="45" cy="34" r="9.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<path d="M34 29 L28 19 L40 24 L45 16 L50 24 L62 19 L56 29 Z" fill="#a855f7" stroke="#facc15" stroke-width="1.1"/>' +
+              '<circle cx="28" cy="19" r="2.2" fill="#facc15"/>' +
+              '<circle cx="45" cy="16" r="2.2" fill="#38bdf8"/>' +
+              '<circle cx="62" cy="19" r="2.2" fill="#f43f5e"/>' +
+              '<circle cx="42" cy="33" r="1.4" fill="#0f172a"/>' +
+              '<circle cx="48" cy="33" r="1.4" fill="#0f172a"/>' +
+              '<path d="M40.5 37 Q45 41.5 49.5 37" stroke="#be123c" stroke-width="1.7" stroke-linecap="round" fill="none"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "tech_jetpack",
+        categories: ["Science & Tech"],
+        tag: "BLAST OFF!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<g class="cameo-jetpack-hover">' +
+              '<rect x="27" y="38" width="9" height="19" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>' +
+              '<rect x="54" y="38" width="9" height="19" rx="4" fill="#64748b" stroke="#cbd5e1" stroke-width="1.2"/>' +
+              '<path class="cameo-flame-flicker" d="M28 57 L31.5 72 L35 57 Z" fill="#f97316"/>' +
+              '<path class="cameo-flame-flicker" d="M55 57 L58.5 72 L62 57 Z" fill="#f97316"/>' +
+              '<path class="cameo-flame-flicker" d="M29.5 57 L31.5 67 L33.5 57 Z" fill="#fef08a"/>' +
+              '<path class="cameo-flame-flicker" d="M56.5 57 L58.5 67 L60.5 57 Z" fill="#fef08a"/>' +
+              '<rect x="34" y="36" width="22" height="24" rx="6" fill="#0ea5e9" stroke="#bae6fd" stroke-width="1.4"/>' +
+              '<rect x="33" y="18" width="24" height="17" rx="6" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.4"/>' +
+              '<line x1="45" y1="18" x2="45" y2="11" stroke="#38bdf8" stroke-width="2"/>' +
+              '<circle cx="45" cy="10" r="2.5" fill="#facc15"/>' +
+              '<rect x="36.5" y="22" width="17" height="7" rx="3.5" fill="#0f172a"/>' +
+              '<circle cx="41" cy="25.5" r="1.8" fill="#22d3ee"/>' +
+              '<circle cx="49" cy="25.5" r="1.8" fill="#22d3ee"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "philo_levitate",
+        categories: ["Philosophy"],
+        tag: "AHA!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<g class="cameo-float-levitate">' +
+              '<g class="cameo-bulb-glow">' +
+                '<circle cx="45" cy="14" r="6" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>' +
+                '<rect x="42.8" y="19.5" width="4.4" height="3" rx="1" fill="#94a3b8"/>' +
+                '<line x1="45" y1="4" x2="45" y2="7" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>' +
+                '<line x1="35" y1="9" x2="37.5" y2="11" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>' +
+                '<line x1="55" y1="9" x2="52.5" y2="11" stroke="#fef08a" stroke-width="1.5" stroke-linecap="round"/>' +
+              '</g>' +
+              '<ellipse cx="45" cy="61" rx="17" ry="6" fill="#7c3aed" stroke="#ddd6fe" stroke-width="1.2"/>' +
+              '<rect x="36" y="42" width="18" height="19" rx="6" fill="#8b5cf6" stroke="#ede9fe" stroke-width="1.3"/>' +
+              '<path d="M36 47 Q28 53 33 57" stroke="#c4b5fd" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+              '<path d="M54 47 Q62 53 57 57" stroke="#c4b5fd" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+              '<circle cx="45" cy="32" r="9" fill="#fed7aa" stroke="#0f172a" stroke-width="1.1"/>' +
+              '<path d="M37 31 Q41 26 45 31 Q49 26 53 31" stroke="#312e81" stroke-width="1.5" fill="none"/>' +
+              '<path d="M40.5 32 Q42 30.5 43.5 32" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+              '<path d="M46.5 32 Q48 30.5 49.5 32" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+              '<path d="M42 36 Q45 38 48 36" stroke="#0f172a" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "wyr_balancer",
+        categories: ["Would You Rather"],
+        tag: "TOUGH ONE!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<g class="cameo-wobble-balance">' +
+              '<circle cx="45" cy="64" r="9" fill="none" stroke="#10b981" stroke-width="3.2"/>' +
+              '<circle cx="45" cy="64" r="2.5" fill="#facc15"/>' +
+              '<line x1="45" y1="64" x2="45" y2="51" stroke="#cbd5e1" stroke-width="2.6"/>' +
+              '<rect x="37" y="34" width="16" height="17" rx="5" fill="#10b981" stroke="#a7f3d0" stroke-width="1.2"/>' +
+              '<line x1="16" y1="42" x2="74" y2="42" stroke="#facc15" stroke-width="2.8" stroke-linecap="round"/>' +
+              '<circle cx="15" cy="42" r="3.5" fill="#ec4899" stroke="#ffffff" stroke-width="1"/>' +
+              '<circle cx="75" cy="42" r="3.5" fill="#38bdf8" stroke="#ffffff" stroke-width="1"/>' +
+              '<circle cx="45" cy="24" r="9" fill="#fed7aa" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<circle cx="42" cy="23" r="1.4" fill="#0f172a"/>' +
+              '<circle cx="48" cy="23" r="1.4" fill="#0f172a"/>' +
+              '<path d="M42 27.5 Q45 25.5 48 27.5" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "deep_astro",
+        categories: ["Deep Questions"],
+        tag: "SO DEEP!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<path class="cameo-spark-pop" d="M18 22 L19.5 25.5 L23 27 L19.5 28.5 L18 32 L16.5 28.5 L13 27 L16.5 25.5 Z" fill="#fef08a"/>' +
+            '<path class="cameo-spark-pop" style="animation-delay:0.28s" d="M72 20 L73.5 23 L76.5 24.5 L73.5 26 L72 29 L70.5 26 L67.5 24.5 L70.5 23 Z" fill="#38bdf8"/>' +
+            '<g class="cameo-astro-drift">' +
+              '<rect x="33" y="38" width="24" height="22" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>' +
+              '<rect x="40" y="44" width="10" height="7" rx="2" fill="#6366f1"/>' +
+              '<path d="M33 43 L22 33" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M57 43 L68 35" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M39 60 L35 71" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>' +
+              '<path d="M51 60 L56 71" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>' +
+              '<circle cx="45" cy="26" r="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4"/>' +
+              '<ellipse cx="45" cy="26.5" rx="8.5" ry="6.5" fill="#1e1b4b" stroke="#38bdf8" stroke-width="1.2"/>' +
+              '<path d="M40 24 Q43 22 47 23.5" stroke="#7dd3fc" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "story_explorer",
+        categories: ["Personal Stories"],
+        tag: "STORY TIME!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<g class="cameo-rock-headbob">' +
+              '<rect x="35" y="42" width="20" height="24" rx="6" fill="#0891b2" stroke="#a5f3fc" stroke-width="1.3"/>' +
+              '<path d="M55 46 L67 39" stroke="#0891b2" stroke-width="3.8" stroke-linecap="round"/>' +
+              '<g class="cameo-lantern-swing">' +
+                '<line x1="67" y1="39" x2="67" y2="44" stroke="#cbd5e1" stroke-width="1.5"/>' +
+                '<rect x="61.5" y="44" width="11" height="13" rx="3" fill="#fef08a" stroke="#f59e0b" stroke-width="1.6"/>' +
+                '<circle cx="67" cy="50.5" r="3" fill="#f97316"/>' +
+              '</g>' +
+              '<circle cx="45" cy="31" r="9.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<ellipse cx="45" cy="23.5" rx="14" ry="3.2" fill="#b45309" stroke="#fde68a" stroke-width="1"/>' +
+              '<path d="M37 23 C38 15, 52 15, 53 23 Z" fill="#d97706"/>' +
+              '<circle cx="42" cy="31" r="1.4" fill="#0f172a"/>' +
+              '<circle cx="48" cy="31" r="1.4" fill="#0f172a"/>' +
+              '<path d="M41.5 34.5 Q45 38 48.5 34.5" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+            '</g>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "news_reporter",
+        categories: ["Current Events"],
+        tag: "BREAKING!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<g class="cameo-rock-headbob">' +
+              '<rect x="33" y="44" width="22" height="23" rx="6" fill="#2563eb" stroke="#93c5fd" stroke-width="1.3"/>' +
+              '<polygon points="41,44 47,44 45,56 43,56" fill="#f43f5e"/>' +
+              '<circle cx="44" cy="32" r="9.5" fill="#fed7aa" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<path d="M35 28 C37 19, 51 19, 53 28 Z" fill="#334155"/>' +
+              '<circle cx="41" cy="32" r="1.4" fill="#0f172a"/>' +
+              '<circle cx="47" cy="32" r="1.4" fill="#0f172a"/>' +
+              '<path d="M41 36 Q44 38.5 47 36" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+              '<g class="cameo-mic-pump">' +
+                '<line x1="56" y1="49" x2="65" y2="35" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>' +
+                '<circle cx="67" cy="32" r="4.5" fill="#facc15" stroke="#ffffff" stroke-width="1.2"/>' +
+              '</g>' +
+            '</g>' +
+            '<circle cx="20" cy="60" r="10" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.4"/>' +
+            '<path d="M14 57 Q20 53 25 58 Q21 63 15 62 Z" fill="#22c55e"/>' +
+          '</svg>';
+        }
+      },
+      {
+        id: "dyk_magician",
+        categories: ["Did You Know?"],
+        tag: "TA-DA!",
+        renderSvg: function() {
+          return '<svg width="78" height="72" viewBox="0 0 90 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+            '<path class="cameo-spark-pop" d="M22 22 L24 27 L29 29 L24 31 L22 36 L20 31 L15 29 L20 27 Z" fill="#facc15"/>' +
+            '<path class="cameo-spark-pop" style="animation-delay:0.25s" d="M68 18 L69.5 22 L73.5 23.5 L69.5 25 L68 29 L66.5 25 L62.5 23.5 L66.5 22 Z" fill="#38bdf8"/>' +
+            '<g class="cameo-rock-headbob">' +
+              '<rect x="35" y="45" width="20" height="23" rx="6" fill="#1e1b4b" stroke="#f472b6" stroke-width="1.3"/>' +
+              '<circle cx="45" cy="35" r="9" fill="#fed7aa" stroke="#0f172a" stroke-width="1.2"/>' +
+              '<ellipse cx="45" cy="27" rx="13" ry="2.8" fill="#0f172a" stroke="#facc15" stroke-width="1"/>' +
+              '<rect x="37" y="14" width="16" height="13" rx="2" fill="#0f172a" stroke="#f472b6" stroke-width="1.1"/>' +
+              '<rect x="37" y="23" width="16" height="3" fill="#ec4899"/>' +
+              '<circle cx="42" cy="34.5" r="1.4" fill="#0f172a"/>' +
+              '<circle cx="48" cy="34.5" r="1.4" fill="#0f172a"/>' +
+              '<path d="M41.5 38 Q45 41 48.5 38" stroke="#0f172a" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+              '<g class="cameo-wand-wave">' +
+                '<line x1="56" y1="51" x2="72" y2="33" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>' +
+                '<line x1="68" y1="37" x2="72" y2="33" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>' +
+              '</g>' +
+            '</g>' +
+          '</svg>';
+        }
+      }
+    ];
+
+    function pickCameoForCategory(categoryName) {
+      var matched = null;
+      for (var i = 0; i < CAMEO_CHARACTERS.length; i++) {
+        if (CAMEO_CHARACTERS[i].categories.indexOf(categoryName) !== -1) {
+          matched = CAMEO_CHARACTERS[i];
+          break;
+        }
+      }
+      if (matched && Math.random() < 0.72) {
+        return matched;
+      }
+      return CAMEO_CHARACTERS[Math.floor(Math.random() * CAMEO_CHARACTERS.length)];
+    }
+
+    function clearCardCameo(index) {
+      if (index < 0 || index > 3) return;
+      if (cardCameoTimers[index]) {
+        clearTimeout(cardCameoTimers[index]);
+        cardCameoTimers[index] = null;
+      }
+      if (cardCameoHideTimers[index]) {
+        clearTimeout(cardCameoHideTimers[index]);
+        cardCameoHideTimers[index] = null;
+      }
+      cardCameoActive[index] = false;
+      var slot = document.getElementById("card-cameo-slot-" + index);
+      if (slot) slot.innerHTML = "";
+    }
+
+    function clearAllCardCameos() {
+      for (var i = 0; i < 4; i++) {
+        clearCardCameo(i);
+      }
+    }
+
+    var CAMEO_POSITIVE_TEMPLATES = [
+      "You're doing great {name}!",
+      "Keep those comments coming {name}!",
+      "Awesome energy {name}!",
+      "You've got this {name}!",
+      "Love that take {name}!",
+      "On fire today {name}!",
+      "Great point {name}!",
+      "Way to shine {name}!",
+      "Keep it rolling {name}!",
+      "So much fun {name}!"
+    ];
+
+    function pickRandomCameoPlayerName() {
+      var names = [];
+      if (Array.isArray(sessionScores)) {
+        for (var i = 0; i < sessionScores.length; i++) {
+          var n = sessionScores[i] && sessionScores[i].name ? String(sessionScores[i].name).trim() : "";
+          if (n) names.push(n);
+        }
+      }
+      if (names.length === 0) return "";
+      return names[Math.floor(Math.random() * names.length)];
+    }
+
+    function buildCameoPositiveMessage() {
+      var tpl = CAMEO_POSITIVE_TEMPLATES[Math.floor(Math.random() * CAMEO_POSITIVE_TEMPLATES.length)];
+      var playerName = pickRandomCameoPlayerName();
+      if (!playerName) {
+        return tpl.replace(/\s*\{name\}/g, "");
+      }
+      return tpl.replace(/\{name\}/g, playerName);
+    }
+
+    function triggerCardCameo(index, forceRandomPool) {
+      if (index < 0 || index >= cardCountView) return;
+      if (cardRevealedStates[index]) return;
+      var slot = document.getElementById("card-cameo-slot-" + index);
+      if (!slot) return;
+
+      clearCardCameo(index);
+
+      var topic = currentTopics[index];
+      var cameo = forceRandomPool
+        ? CAMEO_CHARACTERS[Math.floor(Math.random() * CAMEO_CHARACTERS.length)]
+        : pickCameoForCategory(topic ? topic.category : "");
+      var positiveMsg = buildCameoPositiveMessage();
+
+      cardCameoActive[index] = true;
+      slot.innerHTML =
+        '<div class="card-cameo-actor">' +
+          '<div class="card-cameo-stage-pad"></div>' +
+          '<div class="card-cameo-tag">' + escapeHtml(positiveMsg) + '</div>' +
+          cameo.renderSvg() +
+        '</div>';
+
+      cardCameoHideTimers[index] = setTimeout(function() {
+        cardCameoHideTimers[index] = null;
+        cardCameoActive[index] = false;
+        var currentSlot = document.getElementById("card-cameo-slot-" + index);
+        if (currentSlot) currentSlot.innerHTML = "";
+      }, 3850);
+    }
+
+    function scheduleCardCameoOnDeckBack(index, delayMs) {
+      if (index < 0 || index > 3) return;
+      clearCardCameo(index);
+      cardCameoTimers[index] = setTimeout(function() {
+        cardCameoTimers[index] = null;
+        triggerCardCameo(index, false);
+      }, typeof delayMs === "number" ? delayMs : 300);
+    }
+
+    function startAmbientCameoLoop() {
+      if (ambientCameoInterval) {
+        clearInterval(ambientCameoInterval);
+      }
+      ambientCameoInterval = setInterval(function() {
+        var visibleDeckBack = [];
+        for (var i = 0; i < cardCountView; i++) {
+          if (!cardRevealedStates[i] && !cardCameoActive[i]) {
+            visibleDeckBack.push(i);
+          }
+        }
+        if (visibleDeckBack.length === 0) return;
+        var pickIdx = visibleDeckBack[Math.floor(Math.random() * visibleDeckBack.length)];
+        triggerCardCameo(pickIdx, Math.random() < 0.35);
+      }, 6200);
+    }
+
     function setLayoutView(count) {
       clearAllCardTypingTimers();
+      clearAllCardCameos();
       if (count !== 1) resetBombTimer(false);
       cardCountView = count;
       updateToggleUI();
       generateTopics();
     }
 
+    function applyTopMenuCollapsedUI() {
+      var headerEl = document.getElementById("app-top-header");
+      var restoreBar = document.getElementById("collapsed-menu-restore-bar");
+      var controlsWrapper = document.getElementById("top-controls-wrapper");
+      var controlsRow = document.getElementById("top-controls-row");
+      var globalTicker = document.getElementById("global-ticker-container");
+      var tutorialNote = document.getElementById("tutorial-finder-note");
+      var mainArea = document.getElementById("main-content-area");
+      var roundBar = document.getElementById("four-card-round-bar");
+
+      if (headerEl) headerEl.classList.toggle("hidden", isTopMenuCollapsed);
+      if (controlsRow) controlsRow.classList.toggle("hidden", isTopMenuCollapsed);
+      if (restoreBar) restoreBar.classList.toggle("hidden", !isTopMenuCollapsed);
+
+      if (isTopMenuCollapsed) {
+        if (globalTicker) globalTicker.classList.add("hidden");
+        if (tutorialNote) tutorialNote.classList.add("hidden");
+        if (mainArea) {
+          mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
+        }
+        var roundBarVisible = roundBar && !roundBar.classList.contains("hidden");
+        if (controlsWrapper) {
+          controlsWrapper.className = roundBarVisible ? "shrink-0 mb-2" : "shrink-0 mb-0";
+        }
+        if (roundBar) {
+          roundBar.classList.remove("mt-2");
+        }
+      } else {
+        if (globalTicker) {
+          globalTicker.classList.toggle("hidden", cardCountView === 1);
+        }
+        if (mainArea) {
+          mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
+        }
+        if (controlsWrapper) {
+          controlsWrapper.className = "shrink-0 mb-2";
+        }
+        if (roundBar) {
+          roundBar.classList.add("mt-2");
+        }
+      }
+    }
+
+    function toggleTopMenuCollapsed(collapsed) {
+      isTopMenuCollapsed = Boolean(collapsed);
+      localStorage.setItem("nellieb_menu_collapsed", isTopMenuCollapsed ? "1" : "0");
+      applyTopMenuCollapsedUI();
+    }
+
     function updateToggleUI() {
       var btn1 = document.getElementById("view-btn-1");
       var btn4 = document.getElementById("view-btn-4");
-      var badge = document.getElementById("generate-btn-badge");
-      var btnText = document.getElementById("generate-btn-text");
       var mainArea = document.getElementById("main-content-area");
       var globalTicker = document.getElementById("global-ticker-container");
       var floatingTicker = document.getElementById("single-card-floating-ticker");
@@ -6869,27 +7658,27 @@
       var topicsGrid = document.getElementById("topics-grid");
 
       if (cardCountView === 1) {
-        if (btn1) btn1.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
-        if (btn4) btn4.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
-        if (badge) badge.innerText = t("oneCard");
-        if (btnText) btnText.innerText = t("changeOneCard");
+        if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
+        if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
         if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) globalTicker.classList.add("hidden");
         if (bombTimerBox) bombTimerBox.classList.remove("hidden");
         if (floatingTicker) floatingTicker.classList.remove("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-xl py-1 flex-grow flex items-center";
       } else {
-        if (btn4) btn4.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
-        if (btn1) btn1.className = "px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
-        if (badge) badge.innerText = t("fourCards");
-        if (btnText) btnText.innerText = t("dealFourCards");
+        if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
+        if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
         if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
-        if (globalTicker) globalTicker.classList.remove("hidden");
+        if (globalTicker) {
+          if (isTopMenuCollapsed) globalTicker.classList.add("hidden");
+          else globalTicker.classList.remove("hidden");
+        }
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 w-full py-1";
       }
       updateGameModeUI();
+      applyTopMenuCollapsedUI();
     }
 
     function generateSequentialTopic(categoryOverride) {
@@ -7060,31 +7849,42 @@
       for (var i = 0; i < cardCountView; i++) {
         indicesToFlip.push(i);
         clearCardTypingTimer(i);
-      }
-
-      var genIcon = document.getElementById("generate-icon");
-      if (genIcon) {
-        genIcon.classList.add("animate-spin-once");
-        setTimeout(function() { genIcon.classList.remove("animate-spin-once"); }, 400);
+        clearCardCameo(i);
       }
 
       triggerCardFlip(indicesToFlip, function() {
         var shouldHideInitially = (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         var nextTopics = [];
+        var cueIndices = [];
         for (var i = 0; i < cardCountView; i++) {
           nextTopics[i] = generateSequentialTopic();
           cardPointValues[i] = pickRandomCardPoints();
           cardResolvedTexts[i] = getImmediateTranslatedString(nextTopics[i].text, currentLanguage);
           cardRevealedStates[i] = !shouldHideInitially;
           cardTypingProgress[i] = 0;
+          if (!cardRevealedStates[i]) {
+            cueIndices.push(i);
+          }
         }
         currentTopics = nextTopics;
         if (cardCountView === 1 || !gameState.roundStarted) {
           gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
           saveGameState();
         }
+        if (cueIndices.length > 0) {
+          triggerCardRefreshCue(cueIndices);
+        }
         updateGameModeUI();
         renderTopicCards();
+        if (cueIndices.length > 0) {
+          var firstBackIdx = cueIndices[Math.floor(Math.random() * cueIndices.length)];
+          scheduleCardCameoOnDeckBack(firstBackIdx, 360);
+          if (cueIndices.length > 1) {
+            var otherCues = cueIndices.filter(function(ci) { return ci !== firstBackIdx; });
+            var secondBackIdx = otherCues[Math.floor(Math.random() * otherCues.length)];
+            scheduleCardCameoOnDeckBack(secondBackIdx, 1050);
+          }
+        }
         if (cardCountView === 1 && currentTopics[0] && indicesToFlip.indexOf(0) !== -1 && cardRevealedStates[0]) {
           translateThenTypeCard(0, currentTopics[0], true);
         }
@@ -7100,6 +7900,7 @@
       unlockAudioOnGesture();
 
       if (!cardRevealedStates[index]) {
+        clearCardCameo(index);
         triggerCardFlip([index], function() {
           cardRevealedStates[index] = true;
           renderTopicCards();
@@ -7114,6 +7915,7 @@
 
       if (cardCountView === 4) {
         clearCardTypingTimer(index);
+        clearCardCameo(index);
         var prevCategory = currentTopics[index] ? currentTopics[index].category : null;
         triggerCardFlip([index], function() {
           cardRevealedStates[index] = false;
@@ -7121,8 +7923,10 @@
           currentTopics[index] = generateSequentialTopic(prevCategory);
           cardPointValues[index] = pickRandomCardPoints();
           cardResolvedTexts[index] = getImmediateTranslatedString(currentTopics[index].text, currentLanguage);
+          triggerCardRefreshCue([index]);
           updateGameModeUI();
           renderTopicCards();
+          scheduleCardCameoOnDeckBack(index, 320);
         }, true);
         return;
       }
@@ -7138,6 +7942,7 @@
       }
       unlockAudioOnGesture();
       clearCardTypingTimer(index);
+      clearCardCameo(index);
 
       var prevCategory = currentTopics[index] ? currentTopics[index].category : null;
       var playTypingAudio = true;
@@ -7431,13 +8236,17 @@
         gameState.roundStarted = false;
         gameState.currentQuestionInRound = 1;
         clearAllCardTypingTimers();
+        clearAllCardCameos();
+        var startCueIndices = [];
         for (var ci = 0; ci < cardCountView; ci++) {
           currentTopics[ci] = generateSequentialTopic();
           cardPointValues[ci] = pickRandomCardPoints();
           cardResolvedTexts[ci] = getImmediateTranslatedString(currentTopics[ci].text, currentLanguage);
           cardRevealedStates[ci] = false;
           cardTypingProgress[ci] = 0;
+          startCueIndices.push(ci);
         }
+        triggerCardRefreshCue(startCueIndices);
         gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
         if (cardCountView === 1) {
           resetBombTimer(false);
@@ -7449,6 +8258,9 @@
       renderLeaderboardTicker();
       updateGameModeUI();
       renderTopicCards();
+      if (startingGame) {
+        scheduleCardCameoOnDeckBack(0, 380);
+      }
       toggleScoresModal(false);
       if (startingGame) {
         showToast(
@@ -7737,6 +8549,7 @@
       var tp = resolveSavedTopicById(id);
       if (!tp) return;
       clearCardTypingTimer(0);
+      clearCardCameo(0);
       currentTopics[0] = { id: tp.id, category: tp.category, text: tp.text };
       cardResolvedTexts[0] = getImmediateTranslatedString(tp.text, currentLanguage);
       cardRevealedStates[0] = true;
@@ -7952,12 +8765,14 @@
       }
 
       applyLanguageTranslations();
+      applyTopMenuCollapsedUI();
 
       function finishStartup() {
         questionBanksLoaded = true;
         reconcileSavedFavorites(true);
         var shouldHideInitially = (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         currentTopics = [];
+        var initCueIndices = [];
         for (var i = 0; i < cardCountView; i++) {
           currentTopics.push(generateSequentialTopic());
           if (!gameState.roundStarted || i > 0) {
@@ -7966,6 +8781,12 @@
           cardResolvedTexts[i] = getImmediateTranslatedString(currentTopics[i].text, currentLanguage);
           cardRevealedStates[i] = !shouldHideInitially;
           cardTypingProgress[i] = 0;
+          if (!cardRevealedStates[i]) {
+            initCueIndices.push(i);
+          }
+        }
+        if (initCueIndices.length > 0) {
+          triggerCardRefreshCue(initCueIndices);
         }
         if (gameState.enabled && !gameState.roundStarted) {
           gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
@@ -7974,6 +8795,16 @@
         }
 
         renderTopicCards();
+        if (initCueIndices.length > 0) {
+          var initPickA = initCueIndices[Math.floor(Math.random() * initCueIndices.length)];
+          scheduleCardCameoOnDeckBack(initPickA, 480);
+          if (initCueIndices.length > 1) {
+            var remainingInit = initCueIndices.filter(function(ci) { return ci !== initPickA; });
+            var initPickB = remainingInit[Math.floor(Math.random() * remainingInit.length)];
+            scheduleCardCameoOnDeckBack(initPickB, 1150);
+          }
+        }
+        startAmbientCameoLoop();
         if (normalizeLangCode(currentLanguage) !== "en") {
           refreshVisibleCardTranslations();
         }
