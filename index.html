@@ -748,47 +748,52 @@
     .walking-character {
       position: absolute;
       bottom: 6px;
-      left: -390px;
+      left: 0px;
       width: 294px;
       height: 100px;
       pointer-events: none;
-      animation: walkAcross 11.4s linear infinite;
-      will-change: left;
+      will-change: transform;
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
     }
 
-    @keyframes walkAcross {
-      0% {
-        left: -390px;
-      }
-      100% {
-        left: calc(100% + 28px);
-      }
-    }
-
-    /* Final-Round Karen-Style Stacy Cash Heist */
+    /* Final-Round Karen-Style Stacy Cash Heist (Clipped at Trap Pit Rim) */
     .stacy-heist-layer {
       position: absolute;
-      inset: 0;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 14px;
+      overflow: hidden;
       pointer-events: none;
       z-index: 12;
     }
 
     .stacy-karen-walker {
       position: absolute;
-      bottom: 6px;
-      left: -108px;
+      bottom: -6px;
+      left: 0px;
       width: 106px;
       height: 108px;
-      animation: stacyHeistMarch 8.0s linear infinite;
-      will-change: left;
+      will-change: transform;
     }
 
-    @keyframes stacyHeistMarch {
-      0% { left: -108px; }
-      100% { left: calc(100% + 60px); }
+    .stacy-fall-drop-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.62s cubic-bezier(0.55, 0.04, 0.88, 0.42), opacity 0.55s ease;
+      transform-origin: center center;
+    }
+
+    .stacy-karen-walker.stacy-falling .stacy-fall-drop-wrap {
+      transform: translateY(118px) rotate(24deg) scale(0.76);
+      opacity: 0.92;
+    }
+
+    .stacy-karen-walker.stacy-falling .stacy-3d-rig {
+      animation: none;
     }
 
     .stacy-3d-rig {
@@ -842,22 +847,232 @@
       animation: hostSpeechBounce 1.1s ease-in-out infinite;
     }
 
+    .stacy-speech-bubble.stacy-speech-panic {
+      background: linear-gradient(135deg, #fef08a, #fecaca);
+      color: #991b1b;
+      border-color: #ef4444;
+      box-shadow: 0 3px 12px rgba(239, 68, 68, 0.7), 0 0 14px rgba(250, 204, 21, 0.65);
+    }
+
     .stacy-name-badge {
       position: absolute;
       bottom: -2px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 1px 6px;
+      padding: 1.5px 7px;
       border-radius: 9999px;
       background: #be185d;
       color: #ffffff;
       border: 1px solid #fbcfe8;
-      font-size: 8px;
+      font-size: 9.5px;
       font-weight: 900;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       white-space: nowrap;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Trap Hole Dug by Nellie on Pass 2 */
+    .stage-trap-hole {
+      position: absolute;
+      bottom: 5px;
+      left: 56%;
+      width: 84px;
+      height: 19px;
+      transform: translateX(-50%) scaleX(0);
+      opacity: 0;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at center, #020617 48%, #1e1b4b 78%, #78350f 100%);
+      border: 2.5px solid #b45309;
+      box-shadow: inset 0 6px 10px rgba(0, 0, 0, 0.96), 0 0 14px rgba(245, 158, 11, 0.35);
+      pointer-events: none;
+      z-index: 9;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .stage-trap-hole.hole-open {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 1;
+    }
+
+    .stage-trap-hole.hole-closing {
+      transform: translateX(-50%) scaleX(0.02);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.6, -0.28, 0.74, 0.05), opacity 0.38s ease;
+    }
+
+    .stage-trap-hole-lip {
+      position: absolute;
+      bottom: 2px;
+      left: 56%;
+      width: 90px;
+      height: 8px;
+      transform: translateX(-50%) scaleX(0);
+      opacity: 0;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(146, 64, 14, 0.95), rgba(69, 26, 3, 0.98));
+      border-top: 1.5px solid #f59e0b;
+      pointer-events: none;
+      z-index: 15;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .stage-trap-hole-lip.hole-open {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 1;
+    }
+
+    .stage-trap-hole-lip.hole-closing {
+      transform: translateX(-50%) scaleX(0.02);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.6, -0.28, 0.74, 0.05), opacity 0.38s ease;
+    }
+
+    .hole-burst-fx {
+      position: absolute;
+      bottom: 14px;
+      left: 56%;
+      width: 96px;
+      height: 54px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 16;
+      overflow: visible;
+    }
+
+    @keyframes trapParticlePop {
+      0% { opacity: 0; transform: translate(0px, 6px) scale(0.4) rotate(0deg); }
+      25% { opacity: 1; transform: translate(var(--tx, 12px), var(--ty, -26px)) scale(1.1) rotate(var(--rot, 18deg)); }
+      100% { opacity: 0; transform: translate(calc(var(--tx, 12px) * 1.45), 10px) scale(0.55) rotate(calc(var(--rot, 18deg) * 2)); }
+    }
+
+    .trap-particle {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      animation: trapParticlePop 0.65s ease-out forwards;
+    }
+
+    /* Nellie Digging Pose & Shovel */
+    .nellie-shovel-group {
+      opacity: 0;
+      transform-origin: 68px 36px;
+      transition: opacity 0.15s ease;
+    }
+
+    .nellie-digging .nellie-shovel-group {
+      opacity: 1;
+      animation: nellieShovelDig 0.36s ease-in-out infinite;
+    }
+
+    .nellie-digging .host-arm-mic {
+      opacity: 0.18;
+    }
+
+    .nellie-digging .host-3d-rig {
+      animation: nellieDigLean 0.36s ease-in-out infinite;
+    }
+
+    .nellie-digging .host-leg-front,
+    .nellie-digging .host-leg-back {
+      animation: none;
+    }
+
+    @keyframes nellieShovelDig {
+      0%, 100% { transform: rotate(-22deg) translateY(-2px); }
+      50% { transform: rotate(26deg) translateY(7px); }
+    }
+
+    @keyframes nellieDigLean {
+      0%, 100% { transform: perspective(480px) translateY(0px) rotateZ(4deg); }
+      50% { transform: perspective(480px) translateY(3px) rotateZ(12deg); }
+    }
+
+    /* Hole Jump Arc for Nellie, Pets & Dynamic Player Followers */
+    .parade-jumper-unit {
+      will-change: transform;
+    }
+
+    .parade-jumper-unit.parade-hole-jump {
+      animation: paradeHoleJumpArc 0.5s cubic-bezier(0.24, 0.88, 0.35, 1) forwards;
+    }
+
+    @keyframes paradeHoleJumpArc {
+      0% { transform: translateY(0px) rotate(0deg); }
+      40% { transform: translateY(-35px) rotate(-6deg) scale(1.04); }
+      66% { transform: translateY(-30px) rotate(5deg) scale(1.03); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+
+    /* Dynamic Player Parade Followers */
+    .parade-player-follower {
+      position: absolute;
+      bottom: 2px;
+      width: 46px;
+      height: 70px;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .parade-player-rig {
+      width: 42px;
+      height: 58px;
+      transform-style: preserve-3d;
+      animation: petTrotBob 0.48s ease-in-out infinite;
+      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 8px rgba(99, 102, 241, 0.32));
+    }
+
+    .parade-player-leg-front {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: petStrideFront 0.48s ease-in-out infinite;
+    }
+
+    .parade-player-leg-back {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: petStrideBack 0.48s ease-in-out infinite;
+    }
+
+    .parade-player-arm {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: hostWaveCheer 0.64s ease-in-out infinite;
+    }
+
+    .parade-player-badge {
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 72px;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
+      font-weight: 900;
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+    }
+
+    .parade-nellie-badge {
+      top: auto;
+      bottom: -2px;
+      max-width: 82px;
+      padding: 2px 8px;
+      background: linear-gradient(135deg, #be185d, #7e22ce);
+      border-color: #fde047;
+      color: #fffbeb;
+      font-size: 9.5px;
     }
 
     @keyframes stacyTeaseWiggle {
@@ -1015,7 +1230,7 @@
     .host-speech-bubble {
       position: absolute;
       top: -15px;
-      left: 58px;
+      left: 44px;
       padding: 3px 9px;
       border-radius: 9999px;
       background: linear-gradient(135deg, #fef08a, #f59e0b);
@@ -1023,9 +1238,9 @@
       font-family: 'Orbitron', sans-serif;
       font-size: 9px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       white-space: nowrap;
-      max-width: 195px;
+      max-width: 220px;
       overflow: hidden;
       text-overflow: ellipsis;
       border: 1.5px solid #ffffff;
@@ -2650,12 +2865,17 @@
       <!-- 3D Caricature Game-Show Host Walking Across the Bottom Stage -->
       <div id="winner-host-stage" class="winner-host-stage" aria-hidden="true">
         <div class="winner-stage-floor"></div>
+        <div id="stage-trap-hole" class="stage-trap-hole"></div>
+        <div id="stage-trap-hole-lip" class="stage-trap-hole-lip"></div>
+        <div id="hole-dirt-burst" class="hole-burst-fx"></div>
+        <div id="hole-stacy-splash" class="hole-burst-fx"></div>
 
         <!-- End-of-Game Stacy (Karen-Style) Money Heist Overlay -->
         <div id="stacy-heist-layer" class="hidden stacy-heist-layer">
-          <div class="stacy-karen-walker">
-            <div id="stacy-speech-bubble" class="stacy-speech-bubble">Thanks for the $0!</div>
-            <svg class="stacy-3d-rig overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <div id="stacy-karen-walker" class="stacy-karen-walker">
+            <div class="stacy-fall-drop-wrap">
+              <div id="stacy-speech-bubble" class="stacy-speech-bubble">Thanks for the $0!</div>
+              <svg class="stacy-3d-rig overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id="stacySkin3D" cx="40%" cy="32%" r="68%">
                   <stop offset="0%" stop-color="#FFE4CC"/>
@@ -2738,12 +2958,16 @@
               </g>
             </svg>
             <div class="stacy-name-badge">Stacy</div>
+            </div>
           </div>
         </div>
 
-        <div class="walking-character">
-          <!-- White & Brown Guinea Pig Follower (Very Rear, behind Tuxedo Cat) -->
-          <div class="pet-parade-follower" style="left: 0px;">
+        <div id="winner-parade-crew" class="walking-character">
+          <!-- Dynamic Player Characters Following Guinea Pig -->
+          <div id="parade-players-container" class="absolute bottom-0 left-0 h-full pointer-events-none"></div>
+
+          <!-- White & Brown Guinea Pig Follower (Ahead of Player Followers, Behind Tuxedo Cat) -->
+          <div id="parade-pet-gp" class="pet-parade-follower parade-jumper-unit" style="left: 0px;">
             <div class="pet-floor-shadow" style="width: 26px; animation-duration: 0.38s; animation-delay: 0.32s;"></div>
             <svg class="pet-3d-rig w-[42px] h-[30px] overflow-visible" style="animation-duration: 0.38s; animation-delay: 0.32s;" viewBox="0 0 56 40" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -2785,7 +3009,7 @@
           </div>
 
           <!-- Tuxedo Cat Follower -->
-          <div class="pet-parade-follower" style="left: 48px;">
+          <div id="parade-pet-tux" class="pet-parade-follower parade-jumper-unit" style="left: 48px;">
             <div class="pet-floor-shadow" style="animation-delay: 0.28s;"></div>
             <svg class="pet-3d-rig w-[44px] h-[38px] overflow-visible" style="animation-delay: 0.28s;" viewBox="0 0 60 52" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -2840,7 +3064,7 @@
           </div>
 
           <!-- Brown Tabby Cat Follower (Middle) -->
-          <div class="pet-parade-follower" style="left: 98px;">
+          <div id="parade-pet-tabby" class="pet-parade-follower parade-jumper-unit" style="left: 98px;">
             <div class="pet-floor-shadow" style="animation-delay: 0.14s;"></div>
             <svg class="pet-3d-rig w-[44px] h-[38px] overflow-visible" style="animation-delay: 0.14s;" viewBox="0 0 60 52" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -2897,7 +3121,7 @@
           </div>
 
           <!-- Miniature Schnauzer Dog Follower (Right Behind Nellie) -->
-          <div class="pet-parade-follower" style="left: 148px;">
+          <div id="parade-pet-dog" class="pet-parade-follower parade-jumper-unit" style="left: 148px;">
             <div class="pet-floor-shadow" style="animation-delay: 0.05s;"></div>
             <svg class="pet-3d-rig w-[48px] h-[42px] overflow-visible" style="animation-delay: 0.05s;" viewBox="0 0 60 52" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -2947,8 +3171,9 @@
           </div>
 
           <!-- Nellie Host Leading the Parade -->
-          <div class="relative w-[96px] h-[98px] ml-auto shrink-0">
+          <div id="parade-host-nellie" class="parade-jumper-unit relative w-[96px] h-[98px] ml-auto shrink-0">
             <div id="host-speech-bubble" class="host-speech-bubble">Good Job!</div>
+            <div id="nellie-player-badge" class="hidden parade-player-badge parade-nellie-badge">Nellie</div>
             <span class="host-sparkle text-amber-300 text-xs" style="top: 8px; left: -6px;">✦</span>
             <span class="host-sparkle text-pink-400 text-[10px]" style="top: 30px; left: -12px; animation-delay: 0.45s;">★</span>
             <span class="host-sparkle text-cyan-300 text-[10px]" style="top: 14px; right: 2px; animation-delay: 0.8s;">✧</span>
@@ -3058,6 +3283,14 @@
                 <circle cx="72.4" cy="22.4" r="5.2" fill="url(#hostMicHead)" stroke="#FFFBEB" stroke-width="1.1"/>
                 <line x1="68.6" y1="22.4" x2="76.2" y2="22.4" stroke="#78350F" stroke-width="0.95" opacity="0.7"/>
                 <line x1="69.6" y1="20" x2="75.2" y2="20" stroke="#78350F" stroke-width="0.8" opacity="0.6"/>
+              </g>
+
+              <!-- Golden Digging Shovel (Shown When Nellie Digs Trap Hole on Pass 2) -->
+              <g id="host-nellie-shovel" class="nellie-shovel-group">
+                <line x1="65" y1="32" x2="86" y2="78" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>
+                <line x1="65" y1="32" x2="86" y2="78" stroke="#FEF08A" stroke-width="1.1" stroke-linecap="round"/>
+                <path d="M80 74 L92 71 L91 88 C88 92, 83 92, 80 88 Z" fill="#CBD5E1" stroke="#F8FAFC" stroke-width="0.9" stroke-linejoin="round"/>
+                <path d="M61 29 L69 27" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
               </g>
             </svg>
           </div>
@@ -5254,9 +5487,463 @@
       }
 
       modal.classList.remove("hidden");
+      var stacyActiveForModal = Boolean(isFinal && Number(gameState.stacyMode) === 1 && data.stacyHeist);
+      startWinnerStageChoreography(stacyActiveForModal, data, hostGoodJobText);
+    }
+
+    var PARADE_PLAYER_STYLES = [
+      { jacket: "#2563EB", trim: "#93C5FD", shirt: "#FFFFFF", pants: "#0F172A", hair: "#451A03", skin: "#F6BA8E", hat: "cap", hatColor: "#38BDF8" },
+      { jacket: "#059669", trim: "#6EE7B7", shirt: "#FEF9C3", pants: "#1E293B", hair: "#1C1917", skin: "#D99B72", hat: "none", hatColor: "" },
+      { jacket: "#7C3AED", trim: "#DDD6FE", shirt: "#F8FAFC", pants: "#1E1B4B", hair: "#FACC15", skin: "#FFE0C4", hat: "beanie", hatColor: "#EC4899" },
+      { jacket: "#EA580C", trim: "#FED7AA", shirt: "#FFFFFF", pants: "#334155", hair: "#7C2D12", skin: "#B57852", hat: "none", hatColor: "" },
+      { jacket: "#DB2777", trim: "#FBCFE8", shirt: "#FFFBEB", pants: "#0F172A", hair: "#0F172A", skin: "#F5BA8C", hat: "headband", hatColor: "#22D3EE" },
+      { jacket: "#0891B2", trim: "#A5F3FC", shirt: "#FFFFFF", pants: "#1E293B", hair: "#A16207", skin: "#FCE0C6", hat: "cap", hatColor: "#F59E0B" },
+      { jacket: "#CA8A04", trim: "#FEF08A", shirt: "#1E293B", pants: "#0F172A", hair: "#57534E", skin: "#C88A60", hat: "none", hatColor: "" },
+      { jacket: "#DC2626", trim: "#FECACA", shirt: "#FFFFFF", pants: "#1E293B", hair: "#292524", skin: "#F1B58B", hat: "beanie", hatColor: "#34D399" }
+    ];
+
+    function buildParadePlayerCharacterMarkup(playerName, idx) {
+      var str = String(playerName || "");
+      var hash = idx * 7;
+      for (var c = 0; c < str.length; c++) {
+        hash = (hash * 31 + str.charCodeAt(c)) % 997;
+      }
+      var palette = PARADE_PLAYER_STYLES[(idx + hash) % PARADE_PLAYER_STYLES.length];
+      var animDelay = ((idx % 4) * 0.11).toFixed(2);
+      var hatMarkup = "";
+      if (palette.hat === "cap") {
+        hatMarkup = '<path d="M18 14 C19 6, 33 6, 34 14 Z" fill="' + palette.hatColor + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
+          '<path d="M29 13 L39 14.5 L30 15.5 Z" fill="' + palette.hatColor + '" stroke="#FFFFFF" stroke-width="0.6"/>';
+      } else if (palette.hat === "beanie") {
+        hatMarkup = '<path d="M18 14 C19 5, 33 5, 34 14 Z" fill="' + palette.hatColor + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
+          '<circle cx="26" cy="5.5" r="2.6" fill="#FFFFFF"/>';
+      } else if (palette.hat === "headband") {
+        hatMarkup = '<path d="M18.5 13.5 Q26 8 33.5 13.5" stroke="' + palette.hatColor + '" stroke-width="2.4" stroke-linecap="round" fill="none"/>';
+      }
+
+      return '<div class="pet-floor-shadow" style="width: 24px; animation-delay: ' + animDelay + 's;"></div>' +
+        '<div class="parade-player-badge" title="' + escapeHtml(playerName) + '">' + escapeHtml(playerName) + '</div>' +
+        '<svg class="parade-player-rig overflow-visible" style="animation-delay: ' + animDelay + 's;" viewBox="0 0 52 72" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<g class="parade-player-leg-back" style="animation-delay: ' + animDelay + 's;">' +
+            '<path d="M22 46 L19 64" stroke="' + palette.pants + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<ellipse cx="20.5" cy="65.5" rx="3.8" ry="2.1" fill="#F8FAFC"/>' +
+          '</g>' +
+          '<g class="parade-player-leg-front" style="animation-delay: ' + animDelay + 's;">' +
+            '<path d="M29 46 L33 64" stroke="' + palette.pants + '" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<ellipse cx="34.5" cy="65.5" rx="3.9" ry="2.1" fill="' + palette.trim + '"/>' +
+          '</g>' +
+          '<rect x="17" y="29" width="18" height="20" rx="5" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.9"/>' +
+          '<rect x="23" y="30" width="6" height="17" rx="2" fill="' + palette.shirt + '"/>' +
+          '<g class="parade-player-arm" style="animation-delay: ' + animDelay + 's;">' +
+            '<path d="M33 32 C38 30, 41 25, 42 20" stroke="' + palette.jacket + '" stroke-width="4" stroke-linecap="round"/>' +
+            '<circle cx="42" cy="19.5" r="2.7" fill="' + palette.skin + '"/>' +
+          '</g>' +
+          '<rect x="23" y="24" width="6" height="6" fill="' + palette.skin + '"/>' +
+          '<circle cx="26" cy="17.5" r="8.6" fill="' + palette.skin + '" stroke="rgba(255,255,255,0.4)" stroke-width="0.6"/>' +
+          '<path d="M17.5 16.5 C17.5 9.5, 34.5 9.5, 34.5 16.5 C32 13, 20 13, 17.5 16.5 Z" fill="' + palette.hair + '"/>' +
+          hatMarkup +
+          '<circle cx="23.5" cy="17" r="1.2" fill="#0F172A"/>' +
+          '<circle cx="29.5" cy="17" r="1.2" fill="#0F172A"/>' +
+          '<path d="M23.5 21 Q26.8 23.4 30 20.6" stroke="#BE123C" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+        '</svg>';
+    }
+
+    var winnerChoreoRafId = null;
+
+    function stopWinnerStageChoreography() {
+      if (winnerChoreoRafId) {
+        cancelAnimationFrame(winnerChoreoRafId);
+        winnerChoreoRafId = null;
+      }
+      var holeEl = document.getElementById("stage-trap-hole");
+      var lipEl = document.getElementById("stage-trap-hole-lip");
+      var dirtEl = document.getElementById("hole-dirt-burst");
+      var splashEl = document.getElementById("hole-stacy-splash");
+      var nellieEl = document.getElementById("parade-host-nellie");
+      var stacyEl = document.getElementById("stacy-karen-walker");
+      var stacyBubble = document.getElementById("stacy-speech-bubble");
+      if (holeEl) {
+        holeEl.classList.remove("hole-open", "hole-closing");
+      }
+      if (lipEl) {
+        lipEl.classList.remove("hole-open", "hole-closing");
+      }
+      if (dirtEl) dirtEl.innerHTML = "";
+      if (splashEl) splashEl.innerHTML = "";
+      if (nellieEl) nellieEl.classList.remove("nellie-digging", "parade-hole-jump");
+      if (stacyEl) {
+        stacyEl.classList.remove("stacy-falling");
+        stacyEl.style.transform = "translate3d(-120px, 0, 0)";
+      }
+      if (stacyBubble) stacyBubble.classList.remove("stacy-speech-panic");
+      var allJumpers = document.querySelectorAll(".parade-jumper-unit");
+      for (var j = 0; j < allJumpers.length; j++) {
+        allJumpers[j].classList.remove("parade-hole-jump");
+      }
+    }
+
+    function populateWinnerParadeCrew() {
+      var crewEl = document.getElementById("winner-parade-crew");
+      var playersContainer = document.getElementById("parade-players-container");
+      var gpEl = document.getElementById("parade-pet-gp");
+      var tuxEl = document.getElementById("parade-pet-tux");
+      var tabbyEl = document.getElementById("parade-pet-tabby");
+      var dogEl = document.getElementById("parade-pet-dog");
+      var nellieEl = document.getElementById("parade-host-nellie");
+      var nellieBadgeEl = document.getElementById("nellie-player-badge");
+
+      var nellieIsPlaying = false;
+      var paradePlayers = [];
+      for (var i = 0; i < sessionScores.length; i++) {
+        var p = sessionScores[i];
+        var pName = String((p && p.name) || "").trim();
+        if (!pName) continue;
+        if (pName.toLowerCase() === "nellie") {
+          nellieIsPlaying = true;
+          continue;
+        }
+        paradePlayers.push(pName);
+      }
+
+      if (nellieBadgeEl) {
+        if (nellieIsPlaying) nellieBadgeEl.classList.remove("hidden");
+        else nellieBadgeEl.classList.add("hidden");
+      }
+
+      var slotWidth = 60;
+      var playersOffset = paradePlayers.length * slotWidth + (paradePlayers.length > 0 ? 10 : 0);
+      var units = [];
+
+      if (playersContainer) {
+        playersContainer.innerHTML = "";
+        playersContainer.style.width = playersOffset + "px";
+        for (var k = 0; k < paradePlayers.length; k++) {
+          var followerEl = document.createElement("div");
+          var leftPos = (paradePlayers.length - 1 - k) * slotWidth;
+          followerEl.className = "parade-player-follower parade-jumper-unit";
+          followerEl.style.left = leftPos + "px";
+          followerEl.innerHTML = buildParadePlayerCharacterMarkup(paradePlayers[k], k);
+          playersContainer.appendChild(followerEl);
+          units.push({
+            el: followerEl,
+            centerOffsetX: leftPos + 23,
+            isHost: false,
+            jumpedThisPass: false
+          });
+        }
+      }
+
+      if (gpEl) {
+        gpEl.style.left = playersOffset + "px";
+        units.push({ el: gpEl, centerOffsetX: playersOffset + 21, isHost: false, jumpedThisPass: false });
+      }
+      if (tuxEl) {
+        tuxEl.style.left = (playersOffset + 48) + "px";
+        units.push({ el: tuxEl, centerOffsetX: playersOffset + 70, isHost: false, jumpedThisPass: false });
+      }
+      if (tabbyEl) {
+        tabbyEl.style.left = (playersOffset + 98) + "px";
+        units.push({ el: tabbyEl, centerOffsetX: playersOffset + 120, isHost: false, jumpedThisPass: false });
+      }
+      if (dogEl) {
+        dogEl.style.left = (playersOffset + 148) + "px";
+        units.push({ el: dogEl, centerOffsetX: playersOffset + 172, isHost: false, jumpedThisPass: false });
+      }
+      if (nellieEl) {
+        units.push({ el: nellieEl, centerOffsetX: playersOffset + 246, isHost: true, jumpedThisPass: false });
+      }
+
+      var paradeWidth = playersOffset + 294;
+      if (crewEl) {
+        crewEl.style.width = paradeWidth + "px";
+      }
+
+      return {
+        paradeWidth: paradeWidth,
+        nellieCenterOffset: playersOffset + 246,
+        units: units
+      };
+    }
+
+    function spawnTrapParticleBurst(containerId, holeX, isCashSplash) {
+      var el = document.getElementById(containerId);
+      if (!el) return;
+      el.style.left = holeX + "px";
+      el.innerHTML = "";
+      var count = isCashSplash ? 8 : 7;
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement("span");
+        var tx = Math.round((Math.random() - 0.5) * 86);
+        var ty = -Math.round(18 + Math.random() * 32);
+        var rot = Math.round((Math.random() - 0.5) * 90);
+        p.className = "trap-particle";
+        p.style.setProperty("--tx", tx + "px");
+        p.style.setProperty("--ty", ty + "px");
+        p.style.setProperty("--rot", rot + "deg");
+        p.style.animationDelay = (i * 0.045) + "s";
+        if (isCashSplash) {
+          p.innerText = i % 2 === 0 ? "💵" : "💨";
+          p.style.fontSize = i % 2 === 0 ? "13px" : "11px";
+        } else {
+          p.style.width = (6 + (i % 4)) + "px";
+          p.style.height = (5 + (i % 3)) + "px";
+          p.style.borderRadius = "9999px";
+          p.style.background = i % 2 === 0 ? "#92400e" : "#f59e0b";
+          p.style.boxShadow = "0 1px 3px rgba(0,0,0,0.6)";
+        }
+        el.appendChild(p);
+      }
+    }
+
+    function startWinnerStageChoreography(isStacyActive, data, hostGoodJobText) {
+      stopWinnerStageChoreography();
+
+      var stageEl = document.getElementById("winner-host-stage");
+      var crewEl = document.getElementById("winner-parade-crew");
+      var stacyLayerEl = document.getElementById("stacy-heist-layer");
+      var stacyEl = document.getElementById("stacy-karen-walker");
+      var stacyBubble = document.getElementById("stacy-speech-bubble");
+      var hostBubble = document.getElementById("host-speech-bubble");
+      var nellieEl = document.getElementById("parade-host-nellie");
+      var holeEl = document.getElementById("stage-trap-hole");
+      var lipEl = document.getElementById("stage-trap-hole-lip");
+      if (!stageEl || !crewEl) return;
+
+      var crewInfo = populateWinnerParadeCrew();
+      var paradeWidth = crewInfo.paradeWidth;
+      var nellieOffset = crewInfo.nellieCenterOffset;
+      var units = crewInfo.units;
+
+      var stageWidth = stageEl.clientWidth || 760;
+      var holeX = Math.round(stageWidth * 0.56);
+      if (holeEl) holeEl.style.left = holeX + "px";
+      if (lipEl) lipEl.style.left = holeX + "px";
+
+      var victimLabel = data && data.stacyHeist ? String(data.stacyHeist.victimName || "").trim() : "";
+      var amtFormatted = data && data.stacyHeist ? Number(data.stacyHeist.stolenAmount || 0).toLocaleString() : "0";
+      var stacyBragText = victimLabel
+        ? ("Thanks for the $" + amtFormatted + " " + victimLabel + "!")
+        : ("Thanks for the $" + amtFormatted + "!");
+
+      if (hostBubble) hostBubble.innerText = hostGoodJobText;
+
+      if (!isStacyActive) {
+        if (stacyLayerEl) stacyLayerEl.classList.add("hidden");
+        var loopX = -paradeWidth - 16;
+        crewEl.style.transform = "translate3d(" + loopX + "px, 0, 0)";
+        var lastTsSimple = 0;
+
+        function tickSimpleLoop(ts) {
+          if (!lastTsSimple) lastTsSimple = ts;
+          var dt = Math.min(0.05, (ts - lastTsSimple) / 1000);
+          lastTsSimple = ts;
+          stageWidth = stageEl.clientWidth || stageWidth;
+          loopX += 118 * dt;
+          if (loopX > stageWidth + 28) {
+            loopX = -paradeWidth - 18;
+          }
+          crewEl.style.transform = "translate3d(" + loopX.toFixed(2) + "px, 0, 0)";
+          winnerChoreoRafId = requestAnimationFrame(tickSimpleLoop);
+        }
+
+        winnerChoreoRafId = requestAnimationFrame(tickSimpleLoop);
+        return;
+      }
+
+      // Stacy Mode Final-Round 3-Pass Trap Choreography
+      if (stacyLayerEl) stacyLayerEl.classList.remove("hidden");
+      if (stacyBubble) {
+        stacyBubble.classList.remove("stacy-speech-panic");
+        stacyBubble.innerText = stacyBragText;
+      }
+      if (stacyEl) {
+        stacyEl.classList.remove("stacy-falling");
+      }
+
+      function resetUnitJumpFlags() {
+        for (var u = 0; u < units.length; u++) {
+          units[u].jumpedThisPass = false;
+          units[u].el.classList.remove("parade-hole-jump");
+        }
+      }
+
+      function triggerUnitJump(unitObj) {
+        unitObj.jumpedThisPass = true;
+        unitObj.el.classList.remove("parade-hole-jump");
+        void unitObj.el.offsetWidth;
+        unitObj.el.classList.add("parade-hole-jump");
+        playHoleJumpPopSound();
+      }
+
+      var phase = "pass1";
+      var phaseElapsed = 0;
+      var stacyX = -105;
+      var paradeX = -nellieOffset - 45;
+      var stacyDonePass1 = false;
+      var paradeDonePass1 = false;
+      var stacyDonePass2 = false;
+      var holeDug = false;
+      var holeIsOpen = false;
+      var holeClosed = false;
+      var lastTs = 0;
+
+      crewEl.style.transform = "translate3d(" + paradeX + "px, 0, 0)";
+      if (stacyEl) stacyEl.style.transform = "translate3d(" + stacyX + "px, 0, 0)";
+
+      function tickStacyTrap(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        phaseElapsed += dt;
+        stageWidth = stageEl.clientWidth || stageWidth;
+        holeX = Math.round(stageWidth * 0.56);
+        if (holeEl) holeEl.style.left = holeX + "px";
+        if (lipEl) lipEl.style.left = holeX + "px";
+
+        if (phase === "pass1") {
+          if (!stacyDonePass1) {
+            stacyX += 215 * dt;
+            if (stacyX > stageWidth + 40) stacyDonePass1 = true;
+          }
+          if (!paradeDonePass1) {
+            paradeX += 185 * dt;
+            if (paradeX > stageWidth + 24) paradeDonePass1 = true;
+          }
+          if (stacyDonePass1 && paradeDonePass1) {
+            phase = "pass2";
+            phaseElapsed = 0;
+            stacyX = -108;
+            paradeX = -nellieOffset - 130;
+            stacyDonePass2 = false;
+            resetUnitJumpFlags();
+            if (hostBubble) hostBubble.innerText = hostGoodJobText;
+          }
+        } else if (phase === "pass2") {
+          if (!stacyDonePass2) {
+            stacyX += 225 * dt;
+            if (stacyX > stageWidth + 40) stacyDonePass2 = true;
+          }
+
+          var nellieStageX = paradeX + nellieOffset;
+          if (!holeDug && nellieStageX >= holeX - 38) {
+            // Nellie stops right before holeX and digs the trap hole!
+            phase = "pass2_dig";
+            phaseElapsed = 0;
+            holeDug = true;
+            if (nellieEl) nellieEl.classList.add("nellie-digging");
+            if (hostBubble) hostBubble.innerText = "Digging a trap for Stacy!";
+            if (holeEl) {
+              holeEl.classList.remove("hole-closing");
+              holeEl.classList.add("hole-open");
+            }
+            if (lipEl) {
+              lipEl.classList.remove("hole-closing");
+              lipEl.classList.add("hole-open");
+            }
+            holeIsOpen = true;
+            spawnTrapParticleBurst("hole-dirt-burst", holeX, false);
+            playDigTrapSound();
+          } else {
+            paradeX += 172 * dt;
+            if (holeIsOpen) {
+              for (var u = 0; u < units.length; u++) {
+                var uStageX = paradeX + units[u].centerOffsetX;
+                if (!units[u].jumpedThisPass && Math.abs(uStageX - holeX) < 28) {
+                  triggerUnitJump(units[u]);
+                }
+              }
+            }
+            if (stacyDonePass2 && paradeX > stageWidth + 32) {
+              // Pass 3 starts: Nellie approaches first, Stacy speeds past Nellie right into the hole!
+              phase = "pass3_march";
+              phaseElapsed = 0;
+              paradeX = -nellieOffset + 10;
+              stacyX = -165;
+              resetUnitJumpFlags();
+              if (hostBubble) hostBubble.innerText = "Watch this...";
+            }
+          }
+        } else if (phase === "pass2_dig") {
+          if (!stacyDonePass2) {
+            stacyX += 225 * dt;
+            if (stacyX > stageWidth + 40) stacyDonePass2 = true;
+          }
+          if (phaseElapsed > 0.48 && phaseElapsed < 0.55) {
+            spawnTrapParticleBurst("hole-dirt-burst", holeX, false);
+            playDigTrapSound();
+          }
+          if (phaseElapsed >= 1.12) {
+            if (nellieEl) nellieEl.classList.remove("nellie-digging");
+            if (hostBubble) hostBubble.innerText = "Jump the hole, team!";
+            phase = "pass2";
+            phaseElapsed = 0;
+          }
+        } else if (phase === "pass3_march") {
+          var nellieX3 = paradeX + nellieOffset;
+          var watchPoint = Math.max(68, holeX - 90);
+          if (nellieX3 < watchPoint) {
+            paradeX += 175 * dt;
+          }
+          stacyX += 225 * dt;
+          var stacyCenterX = stacyX + 52;
+          if (stacyCenterX >= holeX - 4) {
+            phase = "pass3_fall";
+            phaseElapsed = 0;
+            stacyX = holeX - 52;
+            if (stacyBubble) {
+              stacyBubble.classList.add("stacy-speech-panic");
+              stacyBubble.innerText = "WHOA!! NOOO!!";
+            }
+            if (stacyEl) stacyEl.classList.add("stacy-falling");
+            spawnTrapParticleBurst("hole-stacy-splash", holeX, true);
+            playStacyTrapFallSound();
+          }
+        } else if (phase === "pass3_fall") {
+          if (phaseElapsed >= 0.62) {
+            phase = "pass3_close";
+            phaseElapsed = 0;
+            holeIsOpen = false;
+            holeClosed = true;
+            if (holeEl) {
+              holeEl.classList.remove("hole-open");
+              holeEl.classList.add("hole-closing");
+            }
+            if (lipEl) {
+              lipEl.classList.remove("hole-open");
+              lipEl.classList.add("hole-closing");
+            }
+            if (stacyLayerEl) stacyLayerEl.classList.add("hidden");
+            if (hostBubble) hostBubble.innerText = "Gotcha! For my people!";
+            spawnTrapParticleBurst("hole-dirt-burst", holeX, false);
+            playHoleCloseSnapSound();
+          }
+        } else if (phase === "pass3_close") {
+          if (phaseElapsed >= 0.42) {
+            phase = "victory_loop";
+            phaseElapsed = 0;
+            if (holeEl) holeEl.classList.remove("hole-open", "hole-closing");
+            if (lipEl) lipEl.classList.remove("hole-open", "hole-closing");
+          }
+        } else if (phase === "victory_loop") {
+          paradeX += 140 * dt;
+          if (paradeX > stageWidth + 28) {
+            paradeX = -paradeWidth - 18;
+            if (hostBubble) hostBubble.innerText = hostGoodJobText;
+          }
+        }
+
+        crewEl.style.transform = "translate3d(" + paradeX.toFixed(2) + "px, 0, 0)";
+        if (stacyEl && !holeClosed) {
+          stacyEl.style.transform = "translate3d(" + stacyX.toFixed(2) + "px, 0, 0)";
+        }
+        winnerChoreoRafId = requestAnimationFrame(tickStacyTrap);
+      }
+
+      winnerChoreoRafId = requestAnimationFrame(tickStacyTrap);
     }
 
     function closeWinnerCelebrationModal() {
+      stopWinnerStageChoreography();
       var modal = document.getElementById("winner-celebration-modal");
       if (modal) modal.classList.add("hidden");
       pendingWinnerCelebrationData = null;
@@ -6518,6 +7205,46 @@
       } catch (e) {
         playWavMelodyFallback("final_party_fanfare", 2.1, wavNotes, true, 0.78);
       }
+    }
+
+    var lastJumpPopSoundAt = 0;
+    function playHoleJumpPopSound() {
+      var nowMs = Date.now();
+      if (nowMs - lastJumpPopSoundAt < 110) return;
+      lastJumpPopSoundAt = nowMs;
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        triggerSynthNote(ctx, 420, 0.0, 0.09, "sine", 0.055, 760);
+      } catch (e) {}
+    }
+
+    function playDigTrapSound() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        triggerConfettiPopNoise(ctx, 0.0, 0.09);
+        triggerSynthNote(ctx, 190, 0.0, 0.12, "triangle", 0.08, 120);
+      } catch (e) {}
+    }
+
+    function playStacyTrapFallSound() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        triggerSynthNote(ctx, 760, 0.0, 0.45, "sine", 0.11, 140);
+        triggerConfettiPopNoise(ctx, 0.38, 0.14);
+      } catch (e) {}
+    }
+
+    function playHoleCloseSnapSound() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        triggerSynthNote(ctx, 180, 0.0, 0.14, "triangle", 0.12, 95);
+        triggerSynthNote(ctx, 523.25, 0.12, 0.14, "triangle", 0.10);
+        triggerSynthNote(ctx, 783.99, 0.22, 0.22, "sine", 0.10);
+      } catch (e) {}
     }
 
     function playCardFlipSound() {
