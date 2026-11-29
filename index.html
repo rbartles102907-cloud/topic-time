@@ -728,7 +728,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 138px;
+      height: 164px;
       pointer-events: none;
       overflow: hidden;
       z-index: 5;
@@ -750,12 +750,201 @@
       bottom: 6px;
       left: 0px;
       width: 294px;
-      height: 100px;
+      height: 122px;
       pointer-events: none;
       will-change: transform;
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
+      z-index: 10;
+    }
+
+    /* Cycling 10-Pass Stage Stunt Props Layer */
+    .stage-stunt-layer {
+      position: absolute;
+      bottom: 12px;
+      top: 0;
+      left: 0;
+      right: 0;
+      pointer-events: none;
+      z-index: 8;
+      overflow: visible;
+    }
+
+    .stage-stunt-prop {
+      position: absolute;
+      bottom: 0;
+      transform: translateX(-50%);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .stunt-fx-burst {
+      position: absolute;
+      bottom: 18px;
+      width: 140px;
+      height: 110px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 18;
+      overflow: visible;
+    }
+
+    @keyframes stuntLaunchFly {
+      0% { opacity: 0; transform: translate(0px, 0px) scale(0.55) rotate(0deg); }
+      20% { opacity: 1; transform: translate(calc(var(--sx, 32px) * 0.28), calc(var(--sy, -62px) * 0.6)) scale(1.15) rotate(120deg); }
+      75% { opacity: 1; transform: translate(var(--sx, 32px), var(--sy, -62px)) scale(1.05) rotate(290deg); }
+      100% { opacity: 0; transform: translate(calc(var(--sx, 32px) * 1.35), calc(var(--sy, -62px) + 26px)) scale(0.6) rotate(420deg); }
+    }
+
+    .stunt-fx-item {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      font-weight: 900;
+      white-space: nowrap;
+      animation: stuntLaunchFly 0.85s cubic-bezier(0.22, 0.9, 0.36, 1) forwards;
+    }
+
+    @keyframes stuntFlamePulse {
+      0%, 100% { transform: scaleY(0.92) scaleX(0.96); opacity: 0.9; }
+      50% { transform: scaleY(1.14) scaleX(1.06); opacity: 1; }
+    }
+
+    .stunt-fire-flame {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: stuntFlamePulse 0.24s ease-in-out infinite;
+    }
+
+    @keyframes busIdleRumbling {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.5px); }
+    }
+
+    @keyframes busExhaustDrift {
+      0% { opacity: 0.85; transform: translate(0px, 0px) scale(0.7); }
+      100% { opacity: 0; transform: translate(-26px, -16px) scale(1.65); }
+    }
+
+    .bus-idle-bob {
+      animation: busIdleRumbling 0.34s ease-in-out infinite;
+    }
+
+    .bus-exhaust-puff {
+      opacity: 0;
+    }
+
+    .bus-departing .bus-exhaust-puff {
+      animation: busExhaustDrift 0.42s ease-out infinite;
+    }
+
+    /* Knockaroo! Styled 3D Mystery Doors */
+    .knockaroo-door-frame {
+      perspective: 1100px;
+      position: relative;
+      border-radius: 1.4rem 1.4rem 0.65rem 0.65rem;
+      padding: 6px 6px 8px 6px;
+      background: linear-gradient(160deg, #f59e0b 0%, #ec4899 48%, #38bdf8 100%);
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.55), 0 0 22px rgba(236, 72, 153, 0.35);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      touch-action: manipulation;
+    }
+
+    .knockaroo-door-frame:not(.knockaroo-door-opened):hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.65), 0 0 28px rgba(56, 189, 248, 0.58);
+    }
+
+    .knockaroo-door-cavity {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 1.05rem 1.05rem 0.45rem 0.45rem;
+      background: radial-gradient(circle at 50% 42%, #312e81 0%, #0f172a 72%, #020617 100%);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    .knockaroo-door-opened .knockaroo-door-cavity {
+      background: radial-gradient(circle at 50% 45%, rgba(250, 204, 21, 0.34) 0%, rgba(236, 72, 153, 0.24) 48%, #0f172a 92%);
+    }
+
+    .knockaroo-door-leaf {
+      position: absolute;
+      inset: 0;
+      border-radius: 1.05rem 1.05rem 0.45rem 0.45rem;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      backface-visibility: hidden;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 8px;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset -4px 0 12px rgba(0, 0, 0, 0.42), inset 2px 2px 8px rgba(255, 255, 255, 0.22);
+    }
+
+    @keyframes doorSwingOpen3D {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      65% { transform: rotateY(-112deg); opacity: 0.92; }
+      100% { transform: rotateY(-106deg); opacity: 0.18; pointer-events: none; }
+    }
+
+    .knockaroo-door-just-opened .knockaroo-door-leaf {
+      animation: doorSwingOpen3D 0.68s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
+    }
+
+    .knockaroo-door-opened:not(.knockaroo-door-just-opened) .knockaroo-door-leaf {
+      transform: rotateY(-106deg);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    @keyframes doorPointsPopBurst {
+      0% { opacity: 0; transform: scale(0.25) translateY(16px) rotate(-10deg); }
+      55% { opacity: 1; transform: scale(1.16) translateY(-4px) rotate(3deg); }
+      80% { opacity: 1; transform: scale(0.96) translateY(0px) rotate(-1deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0px) rotate(0deg); }
+    }
+
+    .door-points-pop {
+      animation: doorPointsPopBurst 0.65s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    @keyframes doorStarSpin {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    .door-sunburst-rays {
+      animation: doorStarSpin 9s linear infinite;
+    }
+
+    @keyframes doorNumberFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-2.5px) scale(1.04); }
+    }
+
+    .knockaroo-door-frame:not(.knockaroo-door-opened):hover .door-number-medallion {
+      animation: doorNumberFloat 0.9s ease-in-out infinite;
+    }
+
+    @keyframes knockarooTurnHighlight {
+      0%, 100% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.35), 0 0 28px rgba(236, 72, 153, 0.25); }
+      50% { box-shadow: 0 0 26px rgba(250, 204, 21, 0.55), 0 0 38px rgba(236, 72, 153, 0.45); }
+    }
+
+    .knockaroo-banner-glow {
+      animation: knockarooTurnHighlight 2s ease-in-out infinite;
+    }
+
+    .knockaroo-toggle-active-glow {
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.65), 0 0 24px rgba(250, 204, 21, 0.45);
     }
 
     /* Final-Round Karen-Style Stacy Cash Heist (Clipped at Trap Pit Rim) */
@@ -764,7 +953,7 @@
       left: 0;
       right: 0;
       top: 0;
-      bottom: 14px;
+      bottom: 8px;
       overflow: hidden;
       pointer-events: none;
       z-index: 12;
@@ -772,10 +961,10 @@
 
     .stacy-karen-walker {
       position: absolute;
-      bottom: -6px;
+      bottom: 8px;
       left: 0px;
       width: 106px;
-      height: 108px;
+      height: 114px;
       will-change: transform;
     }
 
@@ -788,7 +977,7 @@
     }
 
     .stacy-karen-walker.stacy-falling .stacy-fall-drop-wrap {
-      transform: translateY(118px) rotate(24deg) scale(0.76);
+      transform: translateY(130px) rotate(24deg) scale(0.76);
       opacity: 0.92;
     }
 
@@ -797,8 +986,8 @@
     }
 
     .stacy-3d-rig {
-      width: 100px;
-      height: 100px;
+      width: 98px;
+      height: 94px;
       transform-style: preserve-3d;
       animation: stacyStrut 0.42s ease-in-out infinite;
       filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 10px rgba(34, 197, 94, 0.4));
@@ -856,20 +1045,22 @@
 
     .stacy-name-badge {
       position: absolute;
-      bottom: -2px;
+      bottom: 1px;
       left: 50%;
       transform: translateX(-50%);
-      padding: 1.5px 7px;
+      padding: 2px 8px;
       border-radius: 9999px;
       background: #be185d;
       color: #ffffff;
-      border: 1px solid #fbcfe8;
-      font-size: 9.5px;
+      border: 1.5px solid #fbcfe8;
+      font-size: 10.5px;
       font-weight: 900;
+      line-height: 1.15;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      z-index: 4;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
     }
 
     /* Trap Hole Dug by Nellie on Pass 2 */
@@ -1004,12 +1195,12 @@
       100% { transform: translateY(0px) rotate(0deg); }
     }
 
-    /* Dynamic Player Parade Followers */
+    /* Dynamic Player Parade Followers (Whimsical Nellie-Style Showbiz Crew) */
     .parade-player-follower {
       position: absolute;
       bottom: 2px;
-      width: 46px;
-      height: 70px;
+      width: 60px;
+      height: 86px;
       pointer-events: none;
       display: flex;
       align-items: flex-end;
@@ -1017,23 +1208,23 @@
     }
 
     .parade-player-rig {
-      width: 42px;
-      height: 58px;
+      width: 56px;
+      height: 76px;
       transform-style: preserve-3d;
-      animation: petTrotBob 0.48s ease-in-out infinite;
-      filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.68)) drop-shadow(0 0 8px rgba(99, 102, 241, 0.32));
+      animation: petTrotBob 0.52s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 10px rgba(236, 72, 153, 0.3));
     }
 
     .parade-player-leg-front {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: petStrideFront 0.48s ease-in-out infinite;
+      animation: petStrideFront 0.52s ease-in-out infinite;
     }
 
     .parade-player-leg-back {
       transform-box: fill-box;
       transform-origin: top center;
-      animation: petStrideBack 0.48s ease-in-out infinite;
+      animation: petStrideBack 0.52s ease-in-out infinite;
     }
 
     .parade-player-arm {
@@ -1044,35 +1235,35 @@
 
     .parade-player-badge {
       position: absolute;
-      top: -17px;
+      top: -21px;
       left: 50%;
       transform: translateX(-50%);
-      max-width: 72px;
-      padding: 2px 7px;
+      max-width: 96px;
+      padding: 2.5px 8px;
       border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       color: #f8fafc;
-      border: 1.5px solid rgba(56, 189, 248, 0.75);
+      border: 1.5px solid rgba(56, 189, 248, 0.85);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 9.5px;
+      font-size: 11px;
       font-weight: 900;
       line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      z-index: 2;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      z-index: 4;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
     }
 
     .parade-nellie-badge {
       top: auto;
       bottom: -2px;
-      max-width: 82px;
-      padding: 2px 8px;
+      max-width: 96px;
+      padding: 2.5px 9px;
       background: linear-gradient(135deg, #be185d, #7e22ce);
       border-color: #fde047;
       color: #fffbeb;
-      font-size: 9.5px;
+      font-size: 11px;
     }
 
     @keyframes stacyTeaseWiggle {
@@ -1229,18 +1420,18 @@
 
     .host-speech-bubble {
       position: absolute;
-      top: -15px;
-      left: 44px;
-      padding: 3px 9px;
+      top: -22px;
+      left: 34px;
+      padding: 3.5px 11px;
       border-radius: 9999px;
       background: linear-gradient(135deg, #fef08a, #f59e0b);
       color: #1e1b4b;
       font-family: 'Orbitron', sans-serif;
-      font-size: 9px;
+      font-size: 12.5px;
       font-weight: 900;
       letter-spacing: 0.03em;
       white-space: nowrap;
-      max-width: 220px;
+      max-width: 265px;
       overflow: hidden;
       text-overflow: ellipsis;
       border: 1.5px solid #ffffff;
@@ -1678,11 +1869,11 @@
     }
 
     .card-cameo-slot-single {
-      top: 50%;
-      left: 16px;
+      top: 54%;
+      left: 14px;
       transform: translateY(-50%);
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
     }
 
     @keyframes cardCameoLifecycle {
@@ -1712,7 +1903,7 @@
       width: max-content;
       max-width: 138px;
       padding: 2.5px 8px;
-      border-radius: 10px;
+      border-radius: 9999px;
       background: linear-gradient(135deg, #fef08a, #f59e0b);
       color: #0f172a;
       border: 1.5px solid #ffffff;
@@ -1728,11 +1919,24 @@
     }
 
     .card-cameo-slot-single .card-cameo-tag {
-      top: -22px;
-      left: 0;
-      max-width: 172px;
-      font-size: 9.5px;
-      padding: 3px 9px;
+      top: -56px;
+      left: -2px;
+      max-width: 310px;
+      font-size: 19px;
+      line-height: 1.2;
+      padding: 7px 18px;
+      border-radius: 9999px;
+      border-width: 2.5px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.6), 0 0 14px rgba(250, 204, 21, 0.55);
+    }
+
+    @media (max-width: 639px) {
+      .card-cameo-slot-single .card-cameo-tag {
+        top: -48px;
+        max-width: 235px;
+        font-size: 15px;
+        padding: 6px 14px;
+      }
     }
 
     .card-cameo-stage-pad {
@@ -1971,28 +2175,28 @@
 
   <!-- Header -->
   <header id="app-top-header" class="relative z-40 w-full glass-panel border-b border-slate-200/60 dark:border-slate-800/60 shrink-0">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 cursor-pointer shrink-0" onclick="resetToInitial()">
-        <div class="w-9 h-9 rounded-full border-2 border-indigo-500 shadow-sm shrink-0 bg-slate-900 overflow-hidden flex items-center justify-center">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 min-h-[3.5rem] py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
+      <div class="flex items-center gap-2 cursor-pointer shrink-0 min-w-0" onclick="resetToInitial()">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-indigo-500 shadow-sm shrink-0 bg-slate-900 overflow-hidden flex items-center justify-center">
           <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-cover">
         </div>
-        <div>
-          <h1 class="font-extrabold text-base sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent leading-none">
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-sm sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent leading-none truncate">
             Nellie B - Chatomizer
           </h1>
-          <p id="header-tagline" class="text-[10px] font-bold tracking-widest uppercase text-indigo-500 dark:text-indigo-400 mt-0.5">LET&#39;S CHAT IT UP</p>
+          <p id="header-tagline" class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-indigo-500 dark:text-indigo-400 mt-0.5 truncate">LET&#39;S CHAT IT UP</p>
         </div>
       </div>
 
-      <div class="flex-1 flex items-center justify-center gap-2 hidden xs:flex sm:flex">
-        <span id="header-follow-text" class="flashing-follow-slow font-black text-lg sm:text-2xl tracking-wider uppercase drop-shadow">Follow Me</span>
-        <span class="pointing-arrow-right text-xl sm:text-2xl text-red-500 select-none" title="Pointing to TikTok">👉</span>
+      <div class="flex-1 hidden xl:flex items-center justify-center gap-2">
+        <span id="header-follow-text" class="flashing-follow-slow font-black text-xl 2xl:text-2xl tracking-wider uppercase drop-shadow">Follow Me</span>
+        <span class="pointing-arrow-right text-xl 2xl:text-2xl text-red-500 select-none" title="Pointing to TikTok">👉</span>
       </div>
 
-      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div class="flex items-center bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl p-0.5 shadow-sm" title="Select Language">
+      <div class="flex flex-wrap items-center justify-end gap-1.5 min-w-0 max-w-full ml-auto">
+        <div class="flex items-center bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl p-0.5 shadow-sm shrink-0" title="Select Language">
           <i class="fa-solid fa-globe text-xs text-indigo-600 dark:text-cyan-300 pl-2 pr-1"></i>
-          <select id="language-select" onchange="setLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold pr-1.5 py-1 focus:outline-none cursor-pointer">
+          <select id="language-select" onchange="setLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold pr-1 py-1 focus:outline-none cursor-pointer">
             <option value="en">English</option>
             <option value="es">Español</option>
             <option value="fr">Français</option>
@@ -2005,38 +2209,38 @@
           </button>
         </div>
 
-        <button id="header-tutorial-btn" onclick="toggleTutorialModal(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer" title="How to Play & Party Guide">
+        <button id="header-tutorial-btn" onclick="toggleTutorialModal(true)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer shrink-0" title="How to Play & Party Guide">
           <i class="fa-solid fa-graduation-cap text-sm text-cyan-200"></i>
-          <span id="header-tutorial-label" class="hidden sm:inline">Tutorial</span>
+          <span id="header-tutorial-label" class="hidden lg:inline">Tutorial</span>
         </button>
 
-        <button id="header-scores-btn" onclick="openScoresModal(false)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer" title="Manage Session Scores">
+        <button id="header-scores-btn" onclick="openScoresModal(false)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer shrink-0" title="Manage Session Scores">
           <i class="fa-solid fa-trophy text-sm text-yellow-200"></i>
-          <span id="header-scores-label" class="hidden sm:inline">Scores</span>
+          <span id="header-scores-label" class="hidden lg:inline">Scores</span>
         </button>
 
-        <a href="https://www.tiktok.com/@nellie_b" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-black dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-all active:scale-95 text-xs font-bold shadow-sm" title="TikTok">
+        <a href="https://www.tiktok.com/@nellie_b" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-black dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-all active:scale-95 text-xs font-bold shadow-sm shrink-0" title="TikTok">
           <i class="fa-brands fa-tiktok text-sm text-pink-400"></i>
           <span id="header-tiktok-desktop">TikTok</span>
         </a>
 
-        <button id="open-favorites-btn" onclick="toggleFavoritesDrawer(true)" class="relative p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all active:scale-95 cursor-pointer" title="Saved Topics">
+        <button id="open-favorites-btn" onclick="toggleFavoritesDrawer(true)" class="relative p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all active:scale-95 cursor-pointer shrink-0" title="Saved Topics">
           <i class="fa-solid fa-heart text-sm text-rose-500"></i>
           <span id="favorites-badge" class="hidden absolute -top-1 -right-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow">0</span>
         </button>
 
-        <button onclick="toggleDarkMode()" title="Toggle Theme" class="p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all active:scale-95 cursor-pointer">
+        <button onclick="toggleDarkMode()" title="Toggle Theme" class="p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all active:scale-95 cursor-pointer shrink-0">
           <i class="fa-solid fa-sun text-amber-500 dark:hidden text-sm"></i>
           <i class="fa-solid fa-moon hidden dark:block text-indigo-400 text-sm"></i>
         </button>
 
-        <button id="header-info-btn" onclick="toggleInfoHelpModal(true)" title="About, Privacy & Cache Help" aria-label="About, Privacy and Help" class="p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-indigo-100 dark:hover:bg-slate-700 text-indigo-600 dark:text-cyan-300 transition-all active:scale-95 cursor-pointer">
+        <button id="header-info-btn" onclick="toggleInfoHelpModal(true)" title="About, Privacy & Cache Help" aria-label="About, Privacy and Help" class="p-2 rounded-xl bg-slate-200/60 dark:bg-slate-800/60 hover:bg-indigo-100 dark:hover:bg-slate-700 text-indigo-600 dark:text-cyan-300 transition-all active:scale-95 cursor-pointer shrink-0">
           <i class="fa-solid fa-circle-info text-sm"></i>
         </button>
 
-        <button id="collapse-header-btn" onclick="toggleTopMenuCollapsed(true)" type="button" title="Collapse top menu and controls for more card space" aria-label="Collapse top menu and controls" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-200/75 dark:bg-slate-800/85 hover:bg-indigo-100 dark:hover:bg-slate-700 border border-slate-300/70 dark:border-slate-700/80 text-slate-700 dark:text-cyan-300 transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer">
+        <button id="collapse-header-btn" onclick="toggleTopMenuCollapsed(true)" type="button" title="Collapse top menu and controls for more card space" aria-label="Collapse top menu and controls" class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-200/80 dark:bg-slate-800/90 hover:bg-indigo-100 dark:hover:bg-slate-700 border border-slate-300/70 dark:border-slate-700/80 text-slate-700 dark:text-cyan-300 transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer shrink-0">
           <i class="fa-solid fa-angles-up text-xs"></i>
-          <span id="collapse-menu-label" class="hidden sm:inline">Collapse</span>
+          <span id="collapse-menu-label" class="hidden md:inline">Collapse</span>
         </button>
       </div>
     </div>
@@ -2110,6 +2314,25 @@
           <i class="fa-solid fa-flag-checkered"></i>
           <span id="four-card-end-round-label">End Round</span>
         </button>
+      </div>
+
+      <!-- Knockaroo Mystery Door Turn Prompt Banner -->
+      <div id="knockaroo-turn-banner" class="hidden mt-2 px-3 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-2 border-amber-400/65 knockaroo-banner-glow flex flex-col gap-2 text-white shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap min-w-0">
+            <span id="knockaroo-banner-round-pill" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider shrink-0">
+              🚪 Knockaroo &bull; Round 1 of 2
+            </span>
+            <div id="knockaroo-turn-prompt-text" class="text-sm sm:text-base font-black tracking-tight text-cyan-200 flex items-center gap-1.5 min-w-0">
+              <span>🎤 Pick a Door!</span>
+            </div>
+          </div>
+          <button id="knockaroo-end-round-btn" type="button" onclick="completeCurrentRound()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-pink-600 hover:from-amber-400 hover:to-pink-500 text-white font-black text-[11px] uppercase tracking-wider shadow cursor-pointer flex items-center gap-1.5 transition-all active:scale-95 shrink-0">
+            <i class="fa-solid fa-flag-checkered"></i>
+            <span id="knockaroo-end-round-label">End Round</span>
+          </button>
+        </div>
+        <div id="knockaroo-turn-order-pills" class="flex items-center gap-1.5 flex-wrap text-[11px]"></div>
       </div>
     </div>
 
@@ -2600,9 +2823,9 @@
       <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-2 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <button id="tut-track-game" onclick="setTutorialStep(0)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-gamepad"></i>
-          <span id="tut-track-game-label">Game Mode (1, 2, 3, 4)</span>
+          <span id="tut-track-game-label">Game Mode (1 - 5)</span>
         </button>
-        <button id="tut-track-party" onclick="setTutorialStep(4)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+        <button id="tut-track-party" onclick="setTutorialStep(5)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-champagne-glasses"></i>
           <span id="tut-track-party-label">Party Mode (1, 2, 3)</span>
         </button>
@@ -2668,10 +2891,11 @@
             <input id="game-rounds-input" type="number" min="1" max="99" value="5" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
           </div>
           <div>
-            <label for="game-qpr-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
-              Questions / Round
+            <label for="game-qpr-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1 flex items-center gap-1">
+              <span>Questions / Round</span>
+              <i class="fa-solid fa-lock text-[9px]" title="Fixed at 1 per round"></i>
             </label>
-            <input id="game-qpr-input" type="number" min="1" max="50" value="4" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+            <input id="game-qpr-input" type="number" min="1" max="1" value="1" disabled readonly aria-disabled="true" title="Fixed at 1 question per round" class="w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-400 dark:text-slate-500 opacity-75 cursor-not-allowed select-none">
           </div>
           <div>
             <span class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
@@ -2722,6 +2946,30 @@
             <span id="stacy-switch-track" class="stacy-toggle-tease relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-slate-300 dark:bg-slate-700 border-2 border-pink-400/75 transition-colors duration-200 shrink-0">
               <span id="stacy-switch-thumb" class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]">
                 💼
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25">
+          <button type="button" id="game-mode-knockaroo-toggle" role="switch" aria-checked="false" onclick="toggleKnockarooMode()" class="w-full min-h-[52px] px-3 py-2 rounded-xl bg-white/75 dark:bg-slate-900/75 hover:bg-white dark:hover:bg-slate-800/90 border border-cyan-400/50 dark:border-cyan-500/45 flex items-center justify-between gap-3 cursor-pointer select-none transition-all active:scale-[0.99] touch-manipulation text-left shadow-sm">
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span>🚪</span> <span>Activate Knockaroo!</span>
+                </span>
+                <span id="knockaroo-mode-status-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  Off
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                Mystery Door Game! Doors match player count — call a number to win random points in turn order
+              </span>
+            </div>
+
+            <span id="knockaroo-switch-track" class="relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-slate-300 dark:bg-slate-700 border-2 border-cyan-400/75 transition-colors duration-200 shrink-0">
+              <span id="knockaroo-switch-thumb" class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]">
+                🚪
               </span>
             </span>
           </button>
@@ -2803,7 +3051,7 @@
   <!-- Winner Celebration Popup Modal (Standard & Wide Final-Round Fanfare + 3D Animated Game-Show Host) -->
   <div id="winner-celebration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeWinnerCelebrationModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
-    <div id="winner-celebration-card" class="relative w-full max-w-lg sm:max-w-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:p-7 pb-32 sm:pb-36 shadow-2xl z-10 text-center text-white space-y-4 overflow-hidden box-border transition-all duration-300">
+    <div id="winner-celebration-card" class="relative w-full max-w-lg sm:max-w-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:p-7 pb-36 sm:pb-40 shadow-2xl z-10 text-center text-white space-y-4 overflow-hidden box-border transition-all duration-300">
       <div id="celebration-fanfare-strip" class="hidden fanfare-glow-bar h-1.5 w-full rounded-full"></div>
 
       <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300 w-full">
@@ -2865,6 +3113,8 @@
       <!-- 3D Caricature Game-Show Host Walking Across the Bottom Stage -->
       <div id="winner-host-stage" class="winner-host-stage" aria-hidden="true">
         <div class="winner-stage-floor"></div>
+        <div id="stage-stunt-layer" class="stage-stunt-layer"></div>
+        <div id="stunt-fx-burst" class="stunt-fx-burst"></div>
         <div id="stage-trap-hole" class="stage-trap-hole"></div>
         <div id="stage-trap-hole-lip" class="stage-trap-hole-lip"></div>
         <div id="hole-dirt-burst" class="hole-burst-fx"></div>
@@ -3614,24 +3864,40 @@
     var gameState = JSON.parse(localStorage.getItem("nellieb_game_mode") || JSON.stringify({
       enabled: false,
       stacyMode: 0,
+      knockarooMode: false,
       totalRounds: 5,
-      questionsPerRound: 4,
+      questionsPerRound: 1,
       pointsPerRound: cardPointValues[0],
       currentRound: 1,
       currentQuestionInRound: 1,
       roundStarted: false
     }));
     gameState.stacyMode = Number(gameState.stacyMode) === 1 ? 1 : 0;
+    gameState.knockarooMode = Boolean(gameState.knockarooMode);
     gameState.totalRounds = Math.max(1, parseInt(gameState.totalRounds) || 5);
-    gameState.questionsPerRound = Math.max(1, parseInt(gameState.questionsPerRound) || 4);
+    gameState.questionsPerRound = 1;
     if (CARD_POINT_TIERS.indexOf(Number(gameState.pointsPerRound)) === -1) {
       gameState.pointsPerRound = cardPointValues[0];
     } else {
       cardPointValues[0] = Number(gameState.pointsPerRound);
     }
     gameState.currentRound = Math.max(1, parseInt(gameState.currentRound) || 1);
-    gameState.currentQuestionInRound = Math.max(1, parseInt(gameState.currentQuestionInRound) || 1);
+    gameState.currentQuestionInRound = 1;
     gameState.roundStarted = Boolean(gameState.roundStarted);
+
+    var knockarooState = {
+      doors: [],
+      turnOrder: [],
+      currentTurnIdx: 0,
+      roundComplete: false,
+      roundScores: {},
+      roundCompleteTimer: null,
+      justOpenedDoorIdx: -1
+    };
+
+    function isKnockarooActive() {
+      return Boolean(gameState.enabled && gameState.knockarooMode);
+    }
 
     function saveGameState() {
       localStorage.setItem("nellieb_game_mode", JSON.stringify(gameState));
@@ -3731,7 +3997,7 @@
         doneBtn: "Done",
         tutHeroBadge: "Interactive Spotlight Tour",
         tutHeroTitlePrefix: "Quick Guide to ",
-        tutTrackGame: "Game Mode (1, 2, 3, 4)",
+        tutTrackGame: "Game Mode (1 - 5)",
         tutTrackParty: "Party Mode (1, 2, 3)",
         tutLookHere: "Highlighted Control",
         tutStepLabel: "Step",
@@ -3830,7 +4096,7 @@
         doneBtn: "Listo",
         tutHeroBadge: "Tour Interactivo en Vivo",
         tutHeroTitlePrefix: "Guía Rápida de ",
-        tutTrackGame: "Modo Juego (1, 2, 3, 4)",
+        tutTrackGame: "Modo Juego (1 - 5)",
         tutTrackParty: "Modo Fiesta (1, 2, 3)",
         tutLookHere: "Área Destacada",
         tutStepLabel: "Paso",
@@ -3929,7 +4195,7 @@
         doneBtn: "Terminer",
         tutHeroBadge: "Visite Guidée Interactive",
         tutHeroTitlePrefix: "Guide Rapide ",
-        tutTrackGame: "Mode Jeu (1, 2, 3, 4)",
+        tutTrackGame: "Mode Jeu (1 - 5)",
         tutTrackParty: "Mode Fête (1, 2, 3)",
         tutLookHere: "Zone Mise en Avant",
         tutStepLabel: "Étape",
@@ -4028,7 +4294,7 @@
         doneBtn: "Fertig",
         tutHeroBadge: "Interaktive Spotlight-Tour",
         tutHeroTitlePrefix: "Kurzanleitung für ",
-        tutTrackGame: "Spielmodus (1, 2, 3, 4)",
+        tutTrackGame: "Spielmodus (1 - 5)",
         tutTrackParty: "Partymodus (1, 2, 3)",
         tutLookHere: "Hervorgehobener Bereich",
         tutStepLabel: "Schritt",
@@ -4127,7 +4393,7 @@
         doneBtn: "Pronto",
         tutHeroBadge: "Tour Interativo em Destaque",
         tutHeroTitlePrefix: "Guia Rápido do ",
-        tutTrackGame: "Modo Jogo (1, 2, 3, 4)",
+        tutTrackGame: "Modo Jogo (1 - 5)",
         tutTrackParty: "Modo Festa (1, 2, 3)",
         tutLookHere: "Controle em Destaque",
         tutStepLabel: "Passo",
@@ -4226,7 +4492,7 @@
         doneBtn: "Fatto",
         tutHeroBadge: "Tour Guidato Interattivo",
         tutHeroTitlePrefix: "Guida Rapida a ",
-        tutTrackGame: "Modalità Gioco (1, 2, 3, 4)",
+        tutTrackGame: "Modalità Gioco (1 - 5)",
         tutTrackParty: "Modalità Festa (1, 2, 3)",
         tutLookHere: "Area Evidenziata",
         tutStepLabel: "Passo",
@@ -4644,6 +4910,7 @@
       setText("party-mode-btn-label", t("partyMode"));
       setText("end-round-label", t("endRound"));
       setText("four-card-end-round-label", t("endRound"));
+      setText("knockaroo-end-round-label", t("endRound"));
       setText("header-tiktok-desktop", t("tiktokDesktop"));
       setText("collapse-menu-label", t("collapseMenu"));
       setText("expand-menu-label", t("expandMenu"));
@@ -4867,6 +5134,10 @@
         clearTimeout(bombModalTimeout);
         bombModalTimeout = null;
       }
+      if (knockarooState.roundCompleteTimer) {
+        clearTimeout(knockarooState.roundCompleteTimer);
+        knockarooState.roundCompleteTimer = null;
+      }
 
       var scoresModal = document.getElementById("scores-modal");
       if (scoresModal) scoresModal.classList.add("hidden");
@@ -4876,6 +5147,7 @@
       if (celebModal) celebModal.classList.add("hidden");
       pendingWinnerCelebrationData = null;
 
+      updateToggleUI();
       updateGameModeUI();
       renderTopicCards();
       for (var pi = 0; pi < cardCountView; pi++) {
@@ -4927,7 +5199,52 @@
       updateStacyModeCheckboxUI();
     }
 
+    function updateKnockarooModeCheckboxUI() {
+      var kToggle = document.getElementById("game-mode-knockaroo-toggle");
+      var track = document.getElementById("knockaroo-switch-track");
+      var thumb = document.getElementById("knockaroo-switch-thumb");
+      var badge = document.getElementById("knockaroo-mode-status-badge");
+      var isActive = Boolean(gameState.knockarooMode);
+      if (kToggle) {
+        kToggle.setAttribute("aria-checked", isActive ? "true" : "false");
+      }
+      if (track) {
+        track.className = isActive
+          ? "relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-gradient-to-r from-cyan-500 via-indigo-500 to-amber-500 border-2 border-amber-300 transition-colors duration-200 shrink-0 knockaroo-toggle-active-glow"
+          : "relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-slate-300 dark:bg-slate-700 border-2 border-cyan-400/75 transition-colors duration-200 shrink-0";
+      }
+      if (thumb) {
+        thumb.className = isActive
+          ? "w-6 h-6 rounded-full bg-white shadow-md transform translate-x-5 transition-transform duration-200 flex items-center justify-center text-[11px]"
+          : "w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]";
+      }
+      if (badge) {
+        if (isActive) {
+          badge.innerText = "Active";
+          badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-cyan-500 to-amber-500 text-slate-950 uppercase tracking-wider shadow-sm";
+        } else {
+          badge.innerText = "Off";
+          badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider";
+        }
+      }
+    }
+
+    function toggleKnockarooMode() {
+      gameState.knockarooMode = !gameState.knockarooMode;
+      if (gameState.knockarooMode) {
+        var cb = document.getElementById("game-mode-enabled-checkbox");
+        if (cb && !cb.checked) {
+          cb.checked = true;
+          onGameModeToggleCheckbox(true);
+        }
+      }
+      saveGameState();
+      updateKnockarooModeCheckboxUI();
+      updateScoresSaveButtonLabel();
+    }
+
     function openScoresModal(focusGameMode) {
+      pauseBombTimerSilently();
       var modal = document.getElementById("scores-modal");
       if (!modal) return;
       scoresModalOpenedForGameMode = Boolean(focusGameMode);
@@ -4937,8 +5254,12 @@
 
       if (cb) cb.checked = Boolean(gameState.enabled);
       if (roundsInput) roundsInput.value = gameState.totalRounds;
-      if (qprInput) qprInput.value = gameState.questionsPerRound;
+      if (qprInput) {
+        qprInput.value = 1;
+        qprInput.disabled = true;
+      }
       updateStacyModeCheckboxUI();
+      updateKnockarooModeCheckboxUI();
 
       populateScoresTable();
       updatePlayerCountBadge();
@@ -4960,7 +5281,11 @@
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
       }
-      if (gameState.enabled && cardCountView === 1 && !gameState.roundStarted) {
+      if (gameState.enabled && isKnockarooActive()) {
+        if (!knockarooState.doors || knockarooState.doors.length === 0) {
+          initKnockarooRound(false);
+        }
+      } else if (gameState.enabled && cardCountView === 1 && !gameState.roundStarted) {
         clearCardCameo(0);
         cardRevealedStates[0] = false;
         triggerCardRefreshCue([0]);
@@ -4970,10 +5295,11 @@
         cardRevealedStates[0] = true;
       }
       saveGameState();
+      updateToggleUI();
       updateGameModeUI();
       updateScoresSaveButtonLabel();
       renderTopicCards();
-      if (cardCountView === 1 && !cardRevealedStates[0]) {
+      if (!isKnockarooActive() && cardCountView === 1 && !cardRevealedStates[0]) {
         scheduleCardCameoOnDeckBack(0, 380);
       }
     }
@@ -4996,9 +5322,11 @@
       var fourCardStatus = document.getElementById("four-card-round-status");
       var fourCardBounty = document.getElementById("four-card-bounty-chip");
       var fourCardEndBtn = document.getElementById("four-card-end-round-btn");
+      var knockarooBanner = document.getElementById("knockaroo-turn-banner");
 
       var flipped4 = getFlippedCardCountIn4CardView();
       var readyToEnd4 = isLastFlipOfRoundIn4CardView();
+      var kActive = isKnockarooActive();
 
       if (gameState.enabled) {
         if (partyBtn) {
@@ -5011,7 +5339,9 @@
         }
         if (statusPill) {
           statusPill.classList.remove("hidden");
-          statusPill.innerText = "Round " + gameState.currentRound + " of " + gameState.totalRounds;
+          statusPill.innerText = kActive
+            ? ("🚪 R" + gameState.currentRound + "/" + gameState.totalRounds)
+            : ("Round " + gameState.currentRound + " of " + gameState.totalRounds);
         }
         if (roundBadge) {
           roundBadge.classList.remove("hidden");
@@ -5019,8 +5349,16 @@
         }
         if (endRoundBtn) endRoundBtn.classList.remove("hidden");
         if (fourCardBar) {
-          if (cardCountView === 4) fourCardBar.classList.remove("hidden");
+          if (!kActive && cardCountView === 4) fourCardBar.classList.remove("hidden");
           else fourCardBar.classList.add("hidden");
+        }
+        if (knockarooBanner) {
+          if (kActive) {
+            knockarooBanner.classList.remove("hidden");
+            renderKnockarooTurnBanner();
+          } else {
+            knockarooBanner.classList.add("hidden");
+          }
         }
         if (fourCardStatus) {
           var phaseTag = gameState.roundStarted ? "LIVE" : "READY";
@@ -5051,8 +5389,408 @@
         if (roundBadge) roundBadge.classList.add("hidden");
         if (endRoundBtn) endRoundBtn.classList.add("hidden");
         if (fourCardBar) fourCardBar.classList.add("hidden");
+        if (knockarooBanner) knockarooBanner.classList.add("hidden");
       }
       applyTopMenuCollapsedUI();
+    }
+
+    var KNOCKAROO_DOOR_PALETTES = [
+      { bg: "linear-gradient(155deg, #4338ca 0%, #312e81 65%, #1e1b4b 100%)", panel: "rgba(99, 102, 241, 0.38)", border: "#818cf8", badge: "#38bdf8" },
+      { bg: "linear-gradient(155deg, #be185d 0%, #831843 65%, #500724 100%)", panel: "rgba(244, 114, 182, 0.34)", border: "#f472b6", badge: "#facc15" },
+      { bg: "linear-gradient(155deg, #047857 0%, #065f46 65%, #022c22 100%)", panel: "rgba(52, 211, 153, 0.34)", border: "#34d399", badge: "#fde047" },
+      { bg: "linear-gradient(155deg, #b45309 0%, #92400e 65%, #451a03 100%)", panel: "rgba(251, 191, 36, 0.32)", border: "#fbbf24", badge: "#ffffff" },
+      { bg: "linear-gradient(155deg, #0e7490 0%, #155e75 65%, #083344 100%)", panel: "rgba(34, 211, 238, 0.34)", border: "#22d3ee", badge: "#fde047" },
+      { bg: "linear-gradient(155deg, #7e22ce 0%, #581c87 65%, #3b0764 100%)", panel: "rgba(192, 132, 252, 0.35)", border: "#c084fc", badge: "#38bdf8" }
+    ];
+
+    function showProminentFloatingKnockarooPrompt(roundNum, totalRounds, playerName) {
+      var layer = document.getElementById("round-start-float-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+
+      var banner = document.createElement("div");
+      banner.className = "round-start-float-banner px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-amber-300 to-pink-500 text-slate-950 border-2 border-white shadow-[0_0_35px_rgba(56,189,248,0.85),0_0_55px_rgba(250,204,21,0.75)] flex items-center gap-3 max-w-[94vw]";
+      banner.innerHTML =
+        '<span class="w-9 h-9 rounded-xl bg-slate-950 text-amber-300 flex items-center justify-center text-lg shadow-inner shrink-0">🚪</span>' +
+        '<div class="flex flex-col leading-tight min-w-0">' +
+          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/80">KNOCKAROO &bull; ROUND ' + roundNum + ' OF ' + totalRounds + '</span>' +
+          '<span class="text-sm sm:text-xl font-black tracking-tight text-slate-950 truncate">' + escapeHtml(playerName || "Player 1") + ', PICK A DOOR!</span>' +
+        '</div>';
+
+      layer.appendChild(banner);
+      setTimeout(function() {
+        if (banner.parentNode) banner.parentNode.removeChild(banner);
+      }, 2200);
+    }
+
+    function initKnockarooRound(showPromptBanner) {
+      if (knockarooState.roundCompleteTimer) {
+        clearTimeout(knockarooState.roundCompleteTimer);
+        knockarooState.roundCompleteTimer = null;
+      }
+
+      var names = [];
+      for (var i = 0; i < sessionScores.length; i++) {
+        var nm = String((sessionScores[i] && sessionScores[i].name) || "").trim();
+        if (nm) names.push(nm);
+      }
+      if (names.length === 0) {
+        names = ["Player 1"];
+      }
+
+      var doors = [];
+      var hasHighTier = false;
+      for (var d = 0; d < names.length; d++) {
+        var pts = pickRandomCardPoints();
+        if (pts >= 2500) hasHighTier = true;
+        doors.push({
+          number: d + 1,
+          points: pts,
+          opened: false,
+          openedBy: "",
+          paletteIdx: d % KNOCKAROO_DOOR_PALETTES.length
+        });
+      }
+      if (!hasHighTier && doors.length >= 2) {
+        var boostIdx = Math.floor(Math.random() * doors.length);
+        var highTiers = [2500, 5000, 7500, 10000];
+        doors[boostIdx].points = highTiers[Math.floor(Math.random() * highTiers.length)];
+      }
+
+      knockarooState.turnOrder = names;
+      knockarooState.doors = doors;
+      knockarooState.currentTurnIdx = 0;
+      knockarooState.roundComplete = false;
+      knockarooState.roundScores = {};
+      knockarooState.justOpenedDoorIdx = -1;
+      gameState.roundStarted = true;
+      gameState.currentQuestionInRound = 1;
+      saveGameState();
+
+      if (showPromptBanner && names.length > 0) {
+        playRoundCelebrationSound();
+        showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, names[0]);
+      }
+    }
+
+    function renderKnockarooTurnBanner() {
+      var roundPill = document.getElementById("knockaroo-banner-round-pill");
+      var promptEl = document.getElementById("knockaroo-turn-prompt-text");
+      var orderEl = document.getElementById("knockaroo-turn-order-pills");
+      var totalDoors = knockarooState.doors.length;
+
+      if (roundPill) {
+        roundPill.innerText = "🚪 Knockaroo • Round " + gameState.currentRound + " of " + gameState.totalRounds;
+      }
+      if (promptEl) {
+        if (knockarooState.roundComplete || knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
+          promptEl.innerHTML = '<span class="text-amber-300 animate-pulse">🎉 All Doors Opened! Wrapping Up Round ' + gameState.currentRound + '...</span>';
+        } else {
+          var curPlayer = knockarooState.turnOrder[knockarooState.currentTurnIdx] || "Player 1";
+          promptEl.innerHTML =
+            '<span class="inline-flex items-center gap-1.5 flex-wrap">' +
+              '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs tracking-wide shadow">' + escapeHtml(curPlayer) + '\'s Turn</span>' +
+              '<span class="text-white">Pick a Door Number (1–' + totalDoors + ')!</span>' +
+            '</span>';
+        }
+      }
+      if (orderEl) {
+        orderEl.innerHTML = knockarooState.turnOrder.map(function(name, idx) {
+          var done = idx < knockarooState.currentTurnIdx || knockarooState.roundComplete;
+          var isCur = !knockarooState.roundComplete && idx === knockarooState.currentTurnIdx;
+          var ptsWon = knockarooState.roundScores[name];
+          if (isCur) {
+            return '<span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black border border-white shadow-sm flex items-center gap-1">' +
+              '<span>👉</span><span>' + (idx + 1) + '. ' + escapeHtml(name) + '</span>' +
+            '</span>';
+          }
+          if (done) {
+            return '<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 font-bold flex items-center gap-1">' +
+              '<i class="fa-solid fa-check text-[9px]"></i><span>' + escapeHtml(name) + (typeof ptsWon === "number" ? ' +' + ptsWon.toLocaleString() : '') + '</span>' +
+            '</span>';
+          }
+          return '<span class="px-2 py-0.5 rounded-full bg-slate-800/80 text-slate-300 border border-slate-700 font-semibold">' +
+            (idx + 1) + '. ' + escapeHtml(name) +
+          '</span>';
+        }).join("");
+      }
+    }
+
+    function getKnockarooPrizeBanner(pts) {
+      if (pts >= 10000) return { label: "💎 JACKPOT!", color: "text-cyan-300" };
+      if (pts >= 7500) return { label: "🔥 MEGA HIT!", color: "text-amber-300" };
+      if (pts >= 5000) return { label: "⚡ BIG WIN!", color: "text-pink-300" };
+      if (pts >= 2500) return { label: "🌟 SWEET!", color: "text-emerald-300" };
+      return { label: "✨ LUCKY!", color: "text-sky-200" };
+    }
+
+    function buildKnockarooRevealedInteriorMarkup(door) {
+      var prize = getKnockarooPrizeBanner(door.points);
+      return '<div class="door-points-pop flex flex-col items-center justify-center gap-1 text-center px-1.5 relative z-10">' +
+        '<span class="text-[10px] sm:text-xs font-black uppercase tracking-wider ' + prize.color + ' drop-shadow">' + prize.label + '</span>' +
+        '<div class="text-xl sm:text-2xl md:text-3xl font-black pts-gold leading-none drop-shadow-[0_3px_10px_rgba(250,204,21,0.65)]">+' + Number(door.points).toLocaleString() + '</div>' +
+        '<span class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-amber-200/90">' + escapeHtml(t("ptsSuffix")) + '</span>' +
+        (door.openedBy
+          ? '<span class="mt-1 px-2 py-0.5 rounded-full bg-slate-950/85 border border-cyan-400/60 text-cyan-200 font-extrabold text-[10px] max-w-full truncate shadow">' + escapeHtml(door.openedBy) + '</span>'
+          : '') +
+      '</div>';
+    }
+
+    function getKnockarooDoorMarkup(door, doorIdx, totalDoors) {
+      var pal = KNOCKAROO_DOOR_PALETTES[door.paletteIdx % KNOCKAROO_DOOR_PALETTES.length];
+      var isCompact = totalDoors >= 7;
+      var numTextSize = isCompact ? "text-xl sm:text-2xl" : "text-2xl sm:text-3xl";
+      var numCircleSize = isCompact ? "w-11 h-11 sm:w-12 sm:h-12" : "w-14 h-14 sm:w-16 sm:h-16";
+      var minHClass = totalDoors <= 2
+        ? "min-h-[210px] sm:min-h-[260px]"
+        : totalDoors <= 4
+          ? "min-h-[175px] sm:min-h-[235px]"
+          : totalDoors <= 6
+            ? "min-h-[145px] sm:min-h-[185px]"
+            : "min-h-[132px] sm:min-h-[168px]";
+
+      var isOpened = Boolean(door.opened);
+      var isJustOpened = isOpened && knockarooState.justOpenedDoorIdx === doorIdx;
+      var frameClasses = "knockaroo-door-frame w-full h-full " + minHClass + " select-none cursor-pointer" +
+        (isOpened ? " knockaroo-door-opened" : "") +
+        (isJustOpened ? " knockaroo-door-just-opened" : "");
+
+      return '<div id="knockaroo-door-card-' + doorIdx + '" onclick="handleKnockarooDoorClick(' + doorIdx + ')" role="button" tabindex="0" aria-label="Door ' + door.number + '" class="' + frameClasses + '">' +
+        '<div class="knockaroo-door-cavity flex items-center justify-center">' +
+          '<div class="door-sunburst-rays absolute inset-0 opacity-25 pointer-events-none flex items-center justify-center">' +
+            '<div class="w-36 h-36 rounded-full bg-gradient-to-tr from-amber-300 via-pink-500 to-cyan-400 blur-md"></div>' +
+          '</div>' +
+          '<div id="knockaroo-door-reveal-' + doorIdx + '" class="relative z-10 w-full h-full flex items-center justify-center p-2">' +
+            (isOpened ? buildKnockarooRevealedInteriorMarkup(door) : '') +
+          '</div>' +
+          '<div class="knockaroo-door-leaf" style="background: ' + pal.bg + ';">' +
+            '<div class="w-full h-[26%] rounded-lg border-2 flex items-center justify-center" style="background:' + pal.panel + '; border-color:' + pal.border + ';">' +
+              '<span class="text-[9px] font-black uppercase tracking-widest text-white/80">DOOR</span>' +
+            '</div>' +
+            '<div class="door-number-medallion ' + numCircleSize + ' rounded-full bg-gradient-to-br from-amber-300 via-yellow-400 to-orange-500 border-2 border-white shadow-[0_4px_14px_rgba(0,0,0,0.55)] flex items-center justify-center shrink-0 my-1">' +
+              '<span class="' + numTextSize + ' font-black text-slate-950 leading-none">' + door.number + '</span>' +
+            '</div>' +
+            '<div class="w-full flex items-center justify-between px-1.5 pb-0.5">' +
+              '<div class="w-3/4 h-7 rounded-md border flex items-center justify-center" style="background:' + pal.panel + '; border-color:' + pal.border + ';">' +
+                '<span class="text-[9px] font-extrabold text-white/90 uppercase tracking-wider truncate px-1">Tap to Open</span>' +
+              '</div>' +
+              '<div class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-700 border border-white/80 shadow-md shrink-0"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function renderKnockarooDoors(grid) {
+      if (!grid) grid = document.getElementById("topics-grid");
+      if (!grid) return;
+
+      if (!knockarooState.doors || knockarooState.doors.length === 0) {
+        initKnockarooRound(false);
+      }
+
+      var n = knockarooState.doors.length;
+      var gridClass = "grid gap-2.5 sm:gap-3.5 w-full py-1 mx-auto items-stretch ";
+      if (n <= 1) {
+        gridClass += "grid-cols-1 max-w-xs";
+      } else if (n === 2) {
+        gridClass += "grid-cols-2 max-w-2xl";
+      } else if (n === 3) {
+        gridClass += "grid-cols-2 sm:grid-cols-3 max-w-4xl";
+      } else if (n === 4) {
+        gridClass += "grid-cols-2 sm:grid-cols-4 max-w-5xl";
+      } else if (n <= 6) {
+        gridClass += "grid-cols-2 sm:grid-cols-3 max-w-5xl";
+      } else if (n <= 8) {
+        gridClass += "grid-cols-2 sm:grid-cols-4 max-w-5xl";
+      } else {
+        gridClass += "grid-cols-2 sm:grid-cols-5 max-w-5xl";
+      }
+      grid.className = gridClass;
+
+      grid.innerHTML = knockarooState.doors.map(function(door, idx) {
+        return getKnockarooDoorMarkup(door, idx, n);
+      }).join("");
+    }
+
+    function handleKnockarooDoorClick(doorIdx) {
+      if (!isKnockarooActive() || knockarooState.roundComplete) return;
+      var door = knockarooState.doors[doorIdx];
+      if (!door || door.opened) return;
+
+      unlockAudioOnGesture();
+      var currentPlayer = knockarooState.turnOrder[knockarooState.currentTurnIdx];
+      if (!currentPlayer) return;
+
+      door.opened = true;
+      door.openedBy = currentPlayer;
+      knockarooState.justOpenedDoorIdx = doorIdx;
+
+      // Add points to the player in sessionScores
+      var targetPlayer = null;
+      for (var i = 0; i < sessionScores.length; i++) {
+        if (String(sessionScores[i].name || "").trim() === currentPlayer) {
+          targetPlayer = sessionScores[i];
+          break;
+        }
+      }
+      if (!targetPlayer) {
+        var lower = currentPlayer.toLowerCase();
+        for (var j = 0; j < sessionScores.length; j++) {
+          if (String(sessionScores[j].name || "").trim().toLowerCase() === lower) {
+            targetPlayer = sessionScores[j];
+            break;
+          }
+        }
+      }
+      if (targetPlayer) {
+        targetPlayer.points = (parseInt(targetPlayer.points) || 0) + Number(door.points || 0);
+      } else {
+        sessionScores.push({ name: currentPlayer, points: Number(door.points || 0) });
+      }
+      sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+      localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+      renderLeaderboardTicker();
+
+      knockarooState.roundScores[currentPlayer] = (knockarooState.roundScores[currentPlayer] || 0) + Number(door.points || 0);
+      playDoorRevealSound(door.points);
+
+      // Animate this single door directly in DOM without resetting siblings
+      var doorCardEl = document.getElementById("knockaroo-door-card-" + doorIdx);
+      var revealEl = document.getElementById("knockaroo-door-reveal-" + doorIdx);
+      if (revealEl) {
+        revealEl.innerHTML = buildKnockarooRevealedInteriorMarkup(door);
+      }
+      if (doorCardEl) {
+        doorCardEl.classList.add("knockaroo-door-opened");
+        doorCardEl.classList.remove("knockaroo-door-just-opened");
+        void doorCardEl.offsetWidth;
+        doorCardEl.classList.add("knockaroo-door-just-opened");
+      }
+
+      showToast("🚪 Door #" + door.number + ": +" + Number(door.points).toLocaleString() + " " + t("ptsSuffix") + " for " + currentPlayer + "!", "success");
+
+      knockarooState.currentTurnIdx += 1;
+      if (knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
+        knockarooState.roundComplete = true;
+        renderKnockarooTurnBanner();
+        if (knockarooState.roundCompleteTimer) {
+          clearTimeout(knockarooState.roundCompleteTimer);
+        }
+        knockarooState.roundCompleteTimer = setTimeout(function() {
+          knockarooState.roundCompleteTimer = null;
+          finishKnockarooRound();
+        }, 1550);
+      } else {
+        renderKnockarooTurnBanner();
+      }
+    }
+
+    function finishKnockarooRound() {
+      if (!isKnockarooActive()) return;
+      if (knockarooState.roundCompleteTimer) {
+        clearTimeout(knockarooState.roundCompleteTimer);
+        knockarooState.roundCompleteTimer = null;
+      }
+
+      var completedRoundNum = gameState.currentRound;
+      var wasFinalRound = completedRoundNum >= gameState.totalRounds;
+      var winnerPlayer = null;
+      var bestRoundPts = -1;
+
+      if (wasFinalRound && sessionScores.length > 0) {
+        winnerPlayer = sessionScores[0];
+        bestRoundPts = knockarooState.roundScores[winnerPlayer.name] || Number(gameState.pointsPerRound) || 0;
+      } else {
+        for (var i = 0; i < knockarooState.turnOrder.length; i++) {
+          var pName = knockarooState.turnOrder[i];
+          var rPts = knockarooState.roundScores[pName];
+          if (typeof rPts === "number" && rPts > bestRoundPts) {
+            bestRoundPts = rPts;
+            winnerPlayer = sessionScores.find(function(p) { return p.name === pName; }) || { name: pName, points: rPts };
+          }
+        }
+        if (!winnerPlayer && sessionScores.length > 0) {
+          winnerPlayer = sessionScores[0];
+          bestRoundPts = 0;
+        }
+      }
+
+      if (!winnerPlayer) {
+        winnerPlayer = { name: "Winner", points: 0 };
+      }
+      if (bestRoundPts < 0) bestRoundPts = 0;
+
+      var stacyHeist = null;
+      if (wasFinalRound && Number(gameState.stacyMode) === 1 && sessionScores.length > 0) {
+        var victim = sessionScores[sessionScores.length - 1];
+        if (victim === winnerPlayer && sessionScores.length >= 2) {
+          victim = sessionScores[sessionScores.length - 2];
+        }
+        if (victim && victim !== winnerPlayer) {
+          var stolenAmt = Math.max(0, parseInt(victim.points) || 0);
+          victim.points = 0;
+          winnerPlayer.points = (parseInt(winnerPlayer.points) || 0) + stolenAmt;
+          sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+          stacyHeist = {
+            victimName: victim.name,
+            stolenAmount: stolenAmt,
+            winnerName: winnerPlayer.name
+          };
+        } else {
+          stacyHeist = {
+            victimName: victim ? victim.name : "Last Place",
+            stolenAmount: 0,
+            winnerName: winnerPlayer.name
+          };
+        }
+        localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+        renderLeaderboardTicker();
+      }
+
+      var newRank = sessionScores.findIndex(function(p) {
+        return p.name === winnerPlayer.name;
+      });
+
+      advanceRoundCounterAfterWinner();
+
+      pendingWinnerCelebrationData = {
+        name: winnerPlayer.name,
+        pointsEarned: bestRoundPts,
+        totalPoints: parseInt(winnerPlayer.points) || 0,
+        roundNumber: completedRoundNum,
+        totalRounds: gameState.totalRounds,
+        isFinalRound: wasFinalRound,
+        stacyHeist: stacyHeist,
+        avatar: getFunWinnerAvatar(winnerPlayer.name, newRank >= 0 ? newRank : 0)
+      };
+      openWinnerCelebrationModal(pendingWinnerCelebrationData);
+    }
+
+    function isRoundOrWinnerModalOpen() {
+      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal"];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el && !el.classList.contains("hidden")) return true;
+      }
+      return false;
+    }
+
+    function pauseBombTimerSilently() {
+      if (bombModalTimeout) {
+        clearTimeout(bombModalTimeout);
+        bombModalTimeout = null;
+      }
+      if (bombRunning && bombEndTimestamp > 0) {
+        bombRemainingExact = Math.max(0, (bombEndTimestamp - Date.now()) / 1000);
+        bombRemaining = Math.ceil(bombRemainingExact);
+      }
+      bombRunning = false;
+      if (bombInterval) {
+        clearInterval(bombInterval);
+        bombInterval = null;
+      }
+      updateBombUI();
     }
 
     function onCardFlippedInGameMode(index) {
@@ -5069,7 +5807,7 @@
         updateGameModeUI();
         playRoundCelebrationSound();
         showProminentFloatingRoundStart(gameState.currentRound, gameState.totalRounds, cardPts);
-        if (cardCountView === 1) {
+        if (cardCountView === 1 && !isRoundOrWinnerModalOpen()) {
           resetBombTimer(true);
         }
         return;
@@ -5083,7 +5821,9 @@
       } else if (cardCountView === 1) {
         saveGameState();
         updateGameModeUI();
-        resetBombTimer(true);
+        if (!isRoundOrWinnerModalOpen()) {
+          resetBombTimer(true);
+        }
       }
     }
 
@@ -5122,22 +5862,16 @@
         activateGameModeAndOpenScores();
         return;
       }
-      if (bombRunning) {
-        bombRunning = false;
-        if (bombInterval) {
-          clearInterval(bombInterval);
-          bombInterval = null;
-        }
-        updateBombUI();
+      if (isKnockarooActive()) {
+        finishKnockarooRound();
+        return;
       }
+      pauseBombTimerSilently();
       openRoundWinnerModal("Round " + gameState.currentRound + " Complete!");
     }
 
     function openRoundWinnerModal(subtitleText) {
-      if (bombModalTimeout) {
-        clearTimeout(bombModalTimeout);
-        bombModalTimeout = null;
-      }
+      pauseBombTimerSilently();
       var modal = document.getElementById("round-winner-modal");
       var cardEl = document.getElementById("round-winner-card");
       var prizeBoxEl = document.getElementById("round-winner-prize-box");
@@ -5167,15 +5901,6 @@
       listEl.className = isCompactSingle
         ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[34vh] overflow-y-auto custom-scroll pr-1 w-full"
         : "grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[45vh] overflow-y-auto custom-scroll pr-1 w-full";
-
-      if (bombRunning) {
-        bombRunning = false;
-        if (bombInterval) {
-          clearInterval(bombInterval);
-          bombInterval = null;
-        }
-        updateBombUI();
-      }
 
       var isFinalRound = gameState.currentRound >= gameState.totalRounds;
       if (tagEl) {
@@ -5299,6 +6024,7 @@
     }
 
     function awardRoundPointsToPlayer(playerIdx) {
+      pauseBombTimerSilently();
       var player = sessionScores[playerIdx];
       if (!player) return;
 
@@ -5362,6 +6088,7 @@
 
     function openWinnerCelebrationModal(data) {
       if (!data) return;
+      pauseBombTimerSilently();
       var modal = document.getElementById("winner-celebration-modal");
       var cardEl = document.getElementById("winner-celebration-card");
       var fanfareStrip = document.getElementById("celebration-fanfare-strip");
@@ -5392,8 +6119,8 @@
 
       if (useWideCompactLayout) {
         cardEl.className = isFinal
-          ? "relative w-full max-w-3xl lg:max-w-4xl bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 border-2 border-amber-300 rounded-3xl p-5 sm:px-7 sm:pt-6 pb-32 sm:pb-36 shadow-2xl z-10 text-white space-y-4 overflow-hidden box-border transition-all duration-300"
-          : "relative w-full max-w-3xl lg:max-w-4xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:px-7 sm:pt-6 pb-32 sm:pb-36 shadow-2xl z-10 text-white space-y-4 overflow-hidden box-border transition-all duration-300";
+          ? "relative w-full max-w-3xl lg:max-w-4xl bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 border-2 border-amber-300 rounded-3xl p-5 sm:px-7 sm:pt-6 pb-36 sm:pb-40 shadow-2xl z-10 text-white space-y-4 overflow-hidden box-border transition-all duration-300"
+          : "relative w-full max-w-3xl lg:max-w-4xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:px-7 sm:pt-6 pb-36 sm:pb-40 shadow-2xl z-10 text-white space-y-4 overflow-hidden box-border transition-all duration-300";
         if (fanfareStrip) {
           if (isFinal) fanfareStrip.classList.remove("hidden");
           else fanfareStrip.classList.add("hidden");
@@ -5434,7 +6161,7 @@
           playVictoryFanfare();
         }
       } else {
-        cardEl.className = "relative w-full max-w-lg sm:max-w-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:p-7 pb-32 sm:pb-36 shadow-2xl z-10 text-center text-white space-y-4 overflow-hidden box-border transition-all duration-300";
+        cardEl.className = "relative w-full max-w-lg sm:max-w-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:p-7 pb-36 sm:pb-40 shadow-2xl z-10 text-center text-white space-y-4 overflow-hidden box-border transition-all duration-300";
         if (fanfareStrip) fanfareStrip.classList.add("hidden");
         if (mainLayout) mainLayout.className = "relative z-10 flex flex-col items-center justify-center gap-4 w-full";
         if (trophyBox) trophyBox.className = "trophy-3d-spinning w-24 h-24 rounded-3xl bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-600 p-1 border-2 border-white/80 flex items-center justify-center";
@@ -5492,60 +6219,538 @@
     }
 
     var PARADE_PLAYER_STYLES = [
-      { jacket: "#2563EB", trim: "#93C5FD", shirt: "#FFFFFF", pants: "#0F172A", hair: "#451A03", skin: "#F6BA8E", hat: "cap", hatColor: "#38BDF8" },
-      { jacket: "#059669", trim: "#6EE7B7", shirt: "#FEF9C3", pants: "#1E293B", hair: "#1C1917", skin: "#D99B72", hat: "none", hatColor: "" },
-      { jacket: "#7C3AED", trim: "#DDD6FE", shirt: "#F8FAFC", pants: "#1E1B4B", hair: "#FACC15", skin: "#FFE0C4", hat: "beanie", hatColor: "#EC4899" },
-      { jacket: "#EA580C", trim: "#FED7AA", shirt: "#FFFFFF", pants: "#334155", hair: "#7C2D12", skin: "#B57852", hat: "none", hatColor: "" },
-      { jacket: "#DB2777", trim: "#FBCFE8", shirt: "#FFFBEB", pants: "#0F172A", hair: "#0F172A", skin: "#F5BA8C", hat: "headband", hatColor: "#22D3EE" },
-      { jacket: "#0891B2", trim: "#A5F3FC", shirt: "#FFFFFF", pants: "#1E293B", hair: "#A16207", skin: "#FCE0C6", hat: "cap", hatColor: "#F59E0B" },
-      { jacket: "#CA8A04", trim: "#FEF08A", shirt: "#1E293B", pants: "#0F172A", hair: "#57534E", skin: "#C88A60", hat: "none", hatColor: "" },
-      { jacket: "#DC2626", trim: "#FECACA", shirt: "#FFFFFF", pants: "#1E293B", hair: "#292524", skin: "#F1B58B", hat: "beanie", hatColor: "#34D399" }
+      { jacket: "#EC4899", trim: "#FDE047", camisole: "#FFFDF7", pants: "#86198F", shoe: "#F59E0B", hair: "#5C2D0C", skin: "#F7B787", gem: "#00F2FE", gag: "star_shades", gagColor: "#FACC15", prop: "star_wand" },
+      { jacket: "#2563EB", trim: "#FACC15", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#38BDF8", hair: "#1E293B", skin: "#C98256", gem: "#F472B6", gag: "dj_headphones", gagColor: "#22D3EE", prop: "mic" },
+      { jacket: "#7C3AED", trim: "#FDE047", camisole: "#FFFBEB", pants: "#3B0764", shoe: "#FACC15", hair: "#EAB308", skin: "#FFE3C6", gem: "#22D3EE", gag: "royal_crown", gagColor: "#FACC15", prop: "star_wand" },
+      { jacket: "#059669", trim: "#FDE047", camisole: "#FFFFFF", pants: "#064E3B", shoe: "#34D399", hair: "#78350F", skin: "#F9D0B4", gem: "#FACC15", gag: "frog_hat", gagColor: "#22C55E", prop: "star_wand" },
+      { jacket: "#EA580C", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#7C2D12", shoe: "#FACC15", hair: "#FBBF24", skin: "#F4B98E", gem: "#38BDF8", gag: "skater_cap", gagColor: "#EC4899", prop: "mic" },
+      { jacket: "#4F46E5", trim: "#FDE047", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#FACC15", hair: "#E2E8F0", skin: "#E8B088", gem: "#F43F5E", gag: "cozy_wizard", gagColor: "#6366F1", prop: "star_wand" },
+      { jacket: "#DB2777", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#500724", shoe: "#F59E0B", hair: "#3F200E", skin: "#9A5D3C", gem: "#34D399", gag: "disco_afro", gagColor: "#FACC15", prop: "mic" },
+      { jacket: "#0891B2", trim: "#FDE047", camisole: "#FFFFFF", pants: "#164E63", shoe: "#FBBF24", hair: "#1F2937", skin: "#F7C8A6", gem: "#22D3EE", gag: "panda_beanie", gagColor: "#FFFFFF", prop: "star_wand" },
+      { jacket: "#CA8A04", trim: "#FEF08A", camisole: "#FFFFFF", pants: "#422006", shoe: "#F8FAFC", hair: "#451A03", skin: "#D9946A", gem: "#F472B6", gag: "dapper_tophat", gagColor: "#0F172A", prop: "mic" },
+      { jacket: "#E11D48", trim: "#FDE047", camisole: "#FFFFFF", pants: "#4C0519", shoe: "#38BDF8", hair: "#B45309", skin: "#F5BA8C", gem: "#22D3EE", gag: "space_bubble", gagColor: "#38BDF8", prop: "star_wand" }
     ];
 
-    function buildParadePlayerCharacterMarkup(playerName, idx) {
-      var str = String(playerName || "");
-      var hash = idx * 7;
-      for (var c = 0; c < str.length; c++) {
-        hash = (hash * 31 + str.charCodeAt(c)) % 997;
-      }
-      var palette = PARADE_PLAYER_STYLES[(idx + hash) % PARADE_PLAYER_STYLES.length];
+    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot) {
+      var palette = PARADE_PLAYER_STYLES[(typeof styleSlot === "number" ? styleSlot : idx) % PARADE_PLAYER_STYLES.length];
       var animDelay = ((idx % 4) * 0.11).toFixed(2);
-      var hatMarkup = "";
-      if (palette.hat === "cap") {
-        hatMarkup = '<path d="M18 14 C19 6, 33 6, 34 14 Z" fill="' + palette.hatColor + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
-          '<path d="M29 13 L39 14.5 L30 15.5 Z" fill="' + palette.hatColor + '" stroke="#FFFFFF" stroke-width="0.6"/>';
-      } else if (palette.hat === "beanie") {
-        hatMarkup = '<path d="M18 14 C19 5, 33 5, 34 14 Z" fill="' + palette.hatColor + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
-          '<circle cx="26" cy="5.5" r="2.6" fill="#FFFFFF"/>';
-      } else if (palette.hat === "headband") {
-        hatMarkup = '<path d="M18.5 13.5 Q26 8 33.5 13.5" stroke="' + palette.hatColor + '" stroke-width="2.4" stroke-linecap="round" fill="none"/>';
+
+      // Shared warm cute cartoon face base (NO creepy giant staring sclera!)
+      var cuteEyes =
+        '<path d="M23.5 21.5 Q26.2 19.5 28.8 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
+        '<path d="M35.2 21.5 Q37.8 19.5 40.5 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
+        '<ellipse cx="26.2" cy="24.5" rx="2.1" ry="2.4" fill="#0F172A"/>' +
+        '<ellipse cx="37.8" cy="24.5" rx="2.1" ry="2.4" fill="#0F172A"/>' +
+        '<circle cx="26.9" cy="23.6" r="0.85" fill="#FFFFFF"/>' +
+        '<circle cx="38.5" cy="23.6" r="0.85" fill="#FFFFFF"/>' +
+        '<ellipse cx="21.5" cy="27.5" rx="2.3" ry="1.3" fill="#FB7185" opacity="0.4"/>' +
+        '<ellipse cx="42.5" cy="27.5" rx="2.3" ry="1.3" fill="#FB7185" opacity="0.4"/>' +
+        '<path d="M27.5 30 Q32 33.8 36.5 30" stroke="#BE123C" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+
+      var headMarkup = "";
+
+      if (palette.gag === "star_shades") {
+        headMarkup =
+          '<path d="M16 25 C15 10, 49 10, 48 25 L49 34 C45 31, 44 20, 43 17 C36 15, 28 15, 21 17 C20 20, 19 31, 15 34 Z" fill="' + palette.hair + '"/>' +
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M18.5 20 C21 11, 43 11, 45.5 20 C40 16, 24 16, 18.5 20 Z" fill="' + palette.hair + '"/>' +
+          '<polygon points="25.5,19 27,21.5 29.8,22 27.6,24 28.2,26.8 25.5,25.3 22.8,26.8 23.4,24 21.2,22 24,21.5" fill="' + palette.gagColor + '" stroke="#0F172A" stroke-width="0.9"/>' +
+          '<polygon points="38.5,19 40,21.5 42.8,22 40.6,24 41.2,26.8 38.5,25.3 35.8,26.8 36.4,24 34.2,22 37,21.5" fill="' + palette.gagColor + '" stroke="#0F172A" stroke-width="0.9"/>' +
+          '<line x1="29" y1="22.5" x2="35" y2="22.5" stroke="#0F172A" stroke-width="1.5"/>' +
+          '<ellipse cx="21.5" cy="28" rx="2.2" ry="1.2" fill="#FB7185" opacity="0.38"/>' +
+          '<ellipse cx="42.5" cy="28" rx="2.2" ry="1.2" fill="#FB7185" opacity="0.38"/>' +
+          '<path d="M27.5 30.2 Q32 33.8 36.5 30.2" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+      } else if (palette.gag === "dj_headphones") {
+        headMarkup =
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M19 21 C19 11, 45 11, 45 21 C41 16, 23 16, 19 21 Z" fill="' + palette.hair + '"/>' +
+          '<path d="M17.5 23 C17.5 10, 46.5 10, 46.5 23" stroke="' + palette.gagColor + '" stroke-width="3.2" fill="none" stroke-linecap="round"/>' +
+          '<rect x="14.5" y="20" width="4.8" height="9" rx="2.4" fill="#EC4899" stroke="#FFFFFF" stroke-width="0.9"/>' +
+          '<rect x="44.7" y="20" width="4.8" height="9" rx="2.4" fill="#EC4899" stroke="#FFFFFF" stroke-width="0.9"/>' +
+          cuteEyes;
+      } else if (palette.gag === "royal_crown") {
+        headMarkup =
+          '<circle cx="20" cy="27" r="6" fill="' + palette.hair + '"/>' +
+          '<circle cx="44" cy="27" r="6" fill="' + palette.hair + '"/>' +
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M18.5 21 C19.5 11, 44.5 11, 45.5 21 C40 16.5, 24 16.5, 18.5 21 Z" fill="' + palette.hair + '"/>' +
+          '<path d="M22 14 L20 5 L27 9.5 L32 3 L37 9.5 L44 5 L42 14 Z" fill="' + palette.gagColor + '" stroke="#FFFBEB" stroke-width="0.9" stroke-linejoin="round"/>' +
+          '<circle cx="32" cy="9.5" r="1.6" fill="#EC4899"/>' +
+          cuteEyes;
+      } else if (palette.gag === "frog_hat") {
+        headMarkup =
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M18.5 22 C19 10, 45 10, 45.5 22 L43 19.5 Q32 17 21 19.5 Z" fill="' + palette.gagColor + '" stroke="#DCFCE7" stroke-width="0.9"/>' +
+          '<circle cx="23" cy="12" r="4" fill="' + palette.gagColor + '" stroke="#DCFCE7" stroke-width="0.8"/>' +
+          '<circle cx="41" cy="12" r="4" fill="' + palette.gagColor + '" stroke="#DCFCE7" stroke-width="0.8"/>' +
+          '<circle cx="23" cy="11.8" r="1.6" fill="#0F172A"/>' +
+          '<circle cx="41" cy="11.8" r="1.6" fill="#0F172A"/>' +
+          '<circle cx="23.5" cy="11.3" r="0.6" fill="#FFFFFF"/>' +
+          '<circle cx="41.5" cy="11.3" r="0.6" fill="#FFFFFF"/>' +
+          '<path d="M21 19.5 Q26.5 22 32 18.5 Q37.5 22 43 19.5" fill="' + palette.hair + '"/>' +
+          cuteEyes;
+      } else if (palette.gag === "skater_cap") {
+        headMarkup =
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M18 22 C19 11, 45 11, 46 22 Z" fill="' + palette.gagColor + '" stroke="#FFFFFF" stroke-width="0.9"/>' +
+          '<path d="M19 20 L10 21.5 L20 22.8 Z" fill="#FACC15" stroke="#0F172A" stroke-width="0.7"/>' +
+          '<path d="M24 21 L29 24.5 L21 24.5 Z" fill="' + palette.hair + '"/>' +
+          '<path d="M40 21 L44 24.5 L37 24.5 Z" fill="' + palette.hair + '"/>' +
+          '<rect x="21" y="21.5" width="22" height="5.5" rx="2.7" fill="#0F172A" stroke="#38BDF8" stroke-width="1"/>' +
+          '<line x1="24" y1="23.5" x2="29" y2="25.2" stroke="#7DD3FC" stroke-width="1" stroke-linecap="round"/>' +
+          '<path d="M27.5 30.2 Q32 34 36.5 30.2" stroke="#BE123C" stroke-width="1.8" stroke-linecap="round" fill="none"/>';
+      } else if (palette.gag === "cozy_wizard") {
+        headMarkup =
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M21 29 C21 37, 27 42, 32 42 C37 42, 43 37, 43 29 Q32 32 21 29 Z" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<ellipse cx="32" cy="17" rx="16.5" ry="3.2" fill="' + palette.gagColor + '" stroke="#FDE047" stroke-width="0.9"/>' +
+          '<path d="M21 17 L32 2 L43 17 Z" fill="' + palette.gagColor + '" stroke="#FDE047" stroke-width="0.9"/>' +
+          '<polygon points="32,7.5 33,10 35.6,10.2 33.6,11.8 34.2,14.2 32,12.8 29.8,14.2 30.4,11.8 28.4,10.2 31,10" fill="#FDE047"/>' +
+          '<path d="M23 21 Q26 19.2 29 21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+          '<path d="M35 21 Q38 19.2 41 21" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+          '<ellipse cx="26.2" cy="24.2" rx="2" ry="2.2" fill="#0F172A"/>' +
+          '<ellipse cx="37.8" cy="24.2" rx="2" ry="2.2" fill="#0F172A"/>' +
+          '<circle cx="26.8" cy="23.4" r="0.8" fill="#FFFFFF"/>' +
+          '<circle cx="38.4" cy="23.4" r="0.8" fill="#FFFFFF"/>' +
+          '<path d="M28.5 30.5 Q32 33 35.5 30.5" stroke="#BE123C" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+      } else if (palette.gag === "disco_afro") {
+        headMarkup =
+          '<circle cx="21" cy="16" r="8.5" fill="' + palette.hair + '"/>' +
+          '<circle cx="32" cy="12" r="10" fill="' + palette.hair + '"/>' +
+          '<circle cx="43" cy="16" r="8.5" fill="' + palette.hair + '"/>' +
+          '<circle cx="32" cy="25" r="13" fill="' + palette.skin + '"/>' +
+          '<path d="M20 20 Q32 16 44 20" stroke="' + palette.gagColor + '" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="26.5" cy="24.2" r="3.4" fill="#F59E0B" opacity="0.82" stroke="#FDE047" stroke-width="1"/>' +
+          '<circle cx="37.5" cy="24.2" r="3.4" fill="#F59E0B" opacity="0.82" stroke="#FDE047" stroke-width="1"/>' +
+          '<line x1="30" y1="24.2" x2="34" y2="24.2" stroke="#FDE047" stroke-width="1.2"/>' +
+          '<circle cx="26.5" cy="24.2" r="1.4" fill="#0F172A"/>' +
+          '<circle cx="37.5" cy="24.2" r="1.4" fill="#0F172A"/>' +
+          '<path d="M27.5 30.5 Q32 34.5 36.5 30.5 Z" fill="#FFFFFF" stroke="#BE123C" stroke-width="0.9"/>';
+      } else if (palette.gag === "panda_beanie") {
+        headMarkup =
+          '<circle cx="22" cy="11.5" r="4.2" fill="#0F172A"/>' +
+          '<circle cx="42" cy="11.5" r="4.2" fill="#0F172A"/>' +
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M18.5 21.5 C19.5 10, 44.5 10, 45.5 21.5 Q32 17.5 18.5 21.5 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="1"/>' +
+          '<path d="M20 20.5 Q26 23 32 19.5 Q38 23 44 20.5" fill="' + palette.hair + '"/>' +
+          cuteEyes;
+      } else if (palette.gag === "dapper_tophat") {
+        headMarkup =
+          '<circle cx="32" cy="24.5" r="13.5" fill="' + palette.skin + '"/>' +
+          '<path d="M19 21 C20 14, 44 14, 45 21 C40 18, 24 18, 19 21 Z" fill="' + palette.hair + '"/>' +
+          '<ellipse cx="32" cy="15.5" rx="14.5" ry="2.6" fill="#0F172A" stroke="#FACC15" stroke-width="0.8"/>' +
+          '<rect x="23" y="4" width="18" height="11.5" rx="2" fill="#0F172A" stroke="#FACC15" stroke-width="0.9"/>' +
+          '<rect x="23" y="12.5" width="18" height="2.4" fill="#EC4899"/>' +
+          '<path d="M23.5 21.5 Q26.2 19.5 28.8 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
+          '<path d="M35.2 21.5 Q37.8 19.5 40.5 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
+          '<ellipse cx="26.2" cy="24.2" rx="2" ry="2.2" fill="#0F172A"/>' +
+          '<ellipse cx="37.8" cy="24.2" rx="2" ry="2.2" fill="#0F172A"/>' +
+          '<circle cx="26.8" cy="23.4" r="0.8" fill="#FFFFFF"/>' +
+          '<circle cx="38.4" cy="23.4" r="0.8" fill="#FFFFFF"/>' +
+          '<path d="M23 28 Q27.5 26 32 28.5 Q36.5 26 41 28" stroke="' + palette.hair + '" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+          '<path d="M28 31.2 Q32 34 36 31.2" stroke="#BE123C" stroke-width="1.6" stroke-linecap="round" fill="none"/>';
+      } else {
+        // space_bubble
+        headMarkup =
+          '<circle cx="32" cy="23.5" r="16.5" fill="rgba(56, 189, 248, 0.2)" stroke="#38BDF8" stroke-width="1.6"/>' +
+          '<circle cx="32" cy="24.5" r="12.5" fill="' + palette.skin + '"/>' +
+          '<path d="M21 20 L24 12 L29 17 L33 11 L37 17 L41 13 L43 20 C39 17, 25 17, 21 20 Z" fill="' + palette.hair + '"/>' +
+          cuteEyes +
+          '<path d="M21 15 Q26 10 34 11" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7" fill="none"/>';
       }
 
-      return '<div class="pet-floor-shadow" style="width: 24px; animation-delay: ' + animDelay + 's;"></div>' +
+      var propMarkup = palette.prop === "mic"
+        ? '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>'
+        : '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
+
+      return '<div class="pet-floor-shadow" style="width: 34px; animation-delay: ' + animDelay + 's;"></div>' +
         '<div class="parade-player-badge" title="' + escapeHtml(playerName) + '">' + escapeHtml(playerName) + '</div>' +
-        '<svg class="parade-player-rig overflow-visible" style="animation-delay: ' + animDelay + 's;" viewBox="0 0 52 72" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<svg class="parade-player-rig overflow-visible" style="animation-delay: ' + animDelay + 's;" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
           '<g class="parade-player-leg-back" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M22 46 L19 64" stroke="' + palette.pants + '" stroke-width="4.5" stroke-linecap="round"/>' +
-            '<ellipse cx="20.5" cy="65.5" rx="3.8" ry="2.1" fill="#F8FAFC"/>' +
+            '<path d="M26 57 L22 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
+            '<ellipse cx="23.5" cy="77.5" rx="5.2" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
           '</g>' +
           '<g class="parade-player-leg-front" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M29 46 L33 64" stroke="' + palette.pants + '" stroke-width="4.5" stroke-linecap="round"/>' +
-            '<ellipse cx="34.5" cy="65.5" rx="3.9" ry="2.1" fill="' + palette.trim + '"/>' +
+            '<path d="M37 57 L41 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
+            '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
           '</g>' +
-          '<rect x="17" y="29" width="18" height="20" rx="5" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.9"/>' +
-          '<rect x="23" y="30" width="6" height="17" rx="2" fill="' + palette.shirt + '"/>' +
+          '<path d="M22 51 H42 L43 59 H21 Z" fill="' + palette.pants + '"/>' +
+          '<rect x="27.5" y="34" width="9" height="8" fill="' + palette.skin + '"/>' +
+          '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + palette.camisole + '"/>' +
+          '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
+          '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
+          '<path d="M27 39.2 L24.5 43.2 L31.2 51.5 L27.8 39.4 Z" fill="' + palette.trim + '"/>' +
+          '<path d="M37 39.2 L39.5 43.2 L32.8 51.5 L36.2 39.4 Z" fill="' + palette.trim + '"/>' +
+          '<rect x="23" y="50.5" width="18" height="2.8" rx="1.2" fill="' + palette.trim + '" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<rect x="30" y="49.8" width="4" height="4.2" rx="1" fill="' + palette.gem + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
+          '<path d="M22 42 C17 44, 15 41, 13.5 37.5" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
+          '<circle cx="13" cy="36.5" r="3" fill="' + palette.skin + '"/>' +
           '<g class="parade-player-arm" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M33 32 C38 30, 41 25, 42 20" stroke="' + palette.jacket + '" stroke-width="4" stroke-linecap="round"/>' +
-            '<circle cx="42" cy="19.5" r="2.7" fill="' + palette.skin + '"/>' +
+            '<path d="M42 42 C47 43, 51 40, 53 36" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
+            '<circle cx="53.5" cy="35.5" r="3.2" fill="' + palette.skin + '"/>' +
+            propMarkup +
           '</g>' +
-          '<rect x="23" y="24" width="6" height="6" fill="' + palette.skin + '"/>' +
-          '<circle cx="26" cy="17.5" r="8.6" fill="' + palette.skin + '" stroke="rgba(255,255,255,0.4)" stroke-width="0.6"/>' +
-          '<path d="M17.5 16.5 C17.5 9.5, 34.5 9.5, 34.5 16.5 C32 13, 20 13, 17.5 16.5 Z" fill="' + palette.hair + '"/>' +
-          hatMarkup +
-          '<circle cx="23.5" cy="17" r="1.2" fill="#0F172A"/>' +
-          '<circle cx="29.5" cy="17" r="1.2" fill="#0F172A"/>' +
-          '<path d="M23.5 21 Q26.8 23.4 30 20.6" stroke="#BE123C" stroke-width="1.4" stroke-linecap="round" fill="none"/>' +
+          headMarkup +
         '</svg>';
+    }
+
+    var WINNER_STAGE_STUNTS = [
+      { id: "steps", cheer: "Step-up & leap!" },
+      { id: "fire_hoops", cheer: "Ring of Fire!" },
+      { id: "chatomizer_bus", cheer: "All aboard the Chatomizer Bus!" },
+      { id: "baseball", cheer: "Home Run!" },
+      { id: "football", cheer: "Touchdown!" },
+      { id: "soccer", cheer: "GOOOAAAL!" },
+      { id: "paint", cheer: "Art Attack!" },
+      { id: "trampoline", cheer: "Mega Flip!" },
+      { id: "skateboard", cheer: "Sick Ollie!" },
+      { id: "limbo", cheer: "Limbo Low!" }
+    ];
+
+    function buildStageStuntMarkup(stuntId) {
+      if (stuntId === "steps") {
+        return '<svg width="116" height="62" viewBox="0 0 116 62" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="6" y="42" width="26" height="20" rx="2" fill="#312E81" stroke="#38BDF8" stroke-width="1.6"/>' +
+          '<rect x="32" y="28" width="26" height="34" rx="2" fill="#4338CA" stroke="#F472B6" stroke-width="1.6"/>' +
+          '<rect x="58" y="14" width="30" height="48" rx="2" fill="#6D28D9" stroke="#FACC15" stroke-width="1.8"/>' +
+          '<line x1="8" y1="45" x2="30" y2="45" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>' +
+          '<line x1="34" y1="31" x2="56" y2="31" stroke="#FBCFE8" stroke-width="2" stroke-linecap="round"/>' +
+          '<line x1="60" y1="17" x2="86" y2="17" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<polygon points="94,54 110,54 102,48" fill="#22D3EE" opacity="0.7"/>' +
+        '</svg>';
+      }
+      if (stuntId === "fire_hoops") {
+        return '<svg width="160" height="124" viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<polygon points="10,122 40,122 40,104" fill="#1E1B4B" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<line x1="80" y1="90" x2="80" y2="124" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<ellipse cx="80" cy="52" rx="26" ry="38" stroke="#F97316" stroke-width="6.5" fill="rgba(251,146,60,0.08)"/>' +
+          '<ellipse cx="80" cy="52" rx="23" ry="35" stroke="#FEF08A" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>' +
+          '<path class="stunt-fire-flame" d="M64 16 L70 3 L78 14 L84 1 L92 14 L98 4 L96 18 Z" fill="#EF4444"/>' +
+          '<path class="stunt-fire-flame" d="M68 17 L76 6 L84 16 L90 7 L92 17 Z" fill="#FACC15"/>' +
+          '<rect x="116" y="114" width="34" height="10" rx="4" fill="#312E81" stroke="#F472B6" stroke-width="1.6"/>' +
+        '</svg>';
+      }
+      if (stuntId === "chatomizer_bus") {
+        return '<svg width="196" height="92" viewBox="0 0 196 92" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<g id="stunt-bus-body" transform="translate(0 0)">' +
+            '<ellipse cx="98" cy="87" rx="76" ry="4.5" fill="#38BDF8" opacity="0.28"/>' +
+            '<g class="bus-idle-bob">' +
+              '<circle class="bus-exhaust-puff" cx="13" cy="67" r="6" fill="#E2E8F0"/>' +
+              '<circle class="bus-exhaust-puff" cx="6" cy="62" r="4.5" fill="#CBD5E1"/>' +
+              '<rect x="14" y="68" width="10" height="4.5" rx="1.8" fill="#64748B"/>' +
+              '<polygon id="stunt-bus-beam" points="175,55 196,47 196,68 175,61" fill="#FEF08A" opacity="0.18"/>' +
+              '<rect x="22" y="16" width="154" height="58" rx="13" fill="#4338CA" stroke="#FDE047" stroke-width="2.4"/>' +
+              '<path d="M24 55 H118" stroke="#EC4899" stroke-width="6" stroke-linecap="round"/>' +
+              '<path d="M24 59 H118" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round"/>' +
+              '<rect x="52" y="7" width="92" height="14" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="1.6"/>' +
+              '<text x="98" y="16.8" text-anchor="middle" fill="#FDE047" font-size="8.2" font-weight="900" font-family="sans-serif" letter-spacing="0.9">CHATOMIZER</text>' +
+              '<rect x="31" y="25" width="24" height="20" rx="4" fill="#0F172A" stroke="#93C5FD" stroke-width="1.6"/>' +
+              '<rect x="60" y="25" width="24" height="20" rx="4" fill="#0F172A" stroke="#93C5FD" stroke-width="1.6"/>' +
+              '<rect x="89" y="25" width="24" height="20" rx="4" fill="#0F172A" stroke="#93C5FD" stroke-width="1.6"/>' +
+              '<g id="bus-pax-0" opacity="0">' +
+                '<circle cx="43" cy="35" r="5.5" fill="#FBBF24"/>' +
+                '<circle cx="41.2" cy="34" r="1" fill="#0F172A"/><circle cx="44.8" cy="34" r="1" fill="#0F172A"/>' +
+                '<path d="M40.8 37 Q43 39 45.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/>' +
+              '</g>' +
+              '<g id="bus-pax-1" opacity="0">' +
+                '<circle cx="72" cy="35" r="5.5" fill="#F472B6"/>' +
+                '<circle cx="70.2" cy="34" r="1" fill="#0F172A"/><circle cx="73.8" cy="34" r="1" fill="#0F172A"/>' +
+                '<path d="M69.8 37 Q72 39 74.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/>' +
+              '</g>' +
+              '<g id="bus-pax-2" opacity="0">' +
+                '<circle cx="101" cy="35" r="5.5" fill="#34D399"/>' +
+                '<circle cx="99.2" cy="34" r="1" fill="#0F172A"/><circle cx="102.8" cy="34" r="1" fill="#0F172A"/>' +
+                '<path d="M98.8 37 Q101 39 103.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/>' +
+              '</g>' +
+              '<rect x="119" y="26" width="20" height="45" rx="3" fill="#090D1F" stroke="#FDE047" stroke-width="1.5"/>' +
+              '<rect id="stunt-bus-door" x="119" y="26" width="20" height="45" rx="3" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.4" opacity="0.16"/>' +
+              '<rect x="145" y="24" width="26" height="23" rx="5" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.6"/>' +
+              '<line x1="149" y1="30" x2="158" y2="27" stroke="#E0F2FE" stroke-width="2" stroke-linecap="round" opacity="0.75"/>' +
+              '<circle cx="175" cy="58" r="4.5" fill="#FEF08A" stroke="#FFFFFF" stroke-width="1"/>' +
+              '<rect x="172" y="64" width="6" height="5" rx="1.5" fill="#E2E8F0"/>' +
+            '</g>' +
+            '<g id="bus-wheel-l" transform="rotate(0 54 75)">' +
+              '<circle cx="54" cy="75" r="11.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/>' +
+              '<circle cx="54" cy="75" r="5" fill="#E2E8F0"/>' +
+              '<line x1="46" y1="75" x2="62" y2="75" stroke="#38BDF8" stroke-width="1.8"/>' +
+              '<line x1="54" y1="67" x2="54" y2="83" stroke="#EC4899" stroke-width="1.8"/>' +
+            '</g>' +
+            '<g id="bus-wheel-r" transform="rotate(0 148 75)">' +
+              '<circle cx="148" cy="75" r="11.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/>' +
+              '<circle cx="148" cy="75" r="5" fill="#E2E8F0"/>' +
+              '<line x1="140" y1="75" x2="156" y2="75" stroke="#38BDF8" stroke-width="1.8"/>' +
+              '<line x1="148" y1="67" x2="148" y2="83" stroke="#EC4899" stroke-width="1.8"/>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "baseball") {
+        return '<svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<polygon points="62,102 78,102 80,107 70,110 60,107" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>' +
+          '<g id="stunt-bb-bat" transform="rotate(-35 70 86)">' +
+            '<line x1="70" y1="86" x2="46" y2="60" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>' +
+            '<line x1="70" y1="86" x2="46" y2="60" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>' +
+          '</g>' +
+          '<g id="stunt-bb-ball" transform="translate(0 0)">' +
+            '<circle cx="72" cy="84" r="6.5" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.4"/>' +
+            '<path d="M68 81 Q72 84 68 87 M76 81 Q72 84 76 87" stroke="#EF4444" stroke-width="1.1" fill="none"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "football") {
+        return '<svg width="180" height="116" viewBox="0 0 180 116" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="138" y1="74" x2="138" y2="116" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<line x1="114" y1="74" x2="162" y2="74" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>' +
+          '<line x1="114" y1="14" x2="114" y2="74" stroke="#FACC15" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<line x1="162" y1="14" x2="162" y2="74" stroke="#FACC15" stroke-width="4.2" stroke-linecap="round"/>' +
+          '<path d="M46 106 L56 106 L51 115 Z" fill="#F97316"/>' +
+          '<g id="stunt-fb-ball" transform="translate(0 0)">' +
+            '<ellipse cx="51" cy="100" rx="10" ry="6" transform="rotate(-24 51 100)" fill="#92400E" stroke="#FDE68A" stroke-width="1.3"/>' +
+            '<line x1="47.5" y1="99" x2="54.5" y2="101.5" stroke="#FFFFFF" stroke-width="1.5"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "soccer") {
+        return '<svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<g id="stunt-sc-net" transform="translate(0 0)">' +
+            '<path d="M112 88 L112 26 L164 26 L172 88" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" fill="rgba(56,189,248,0.16)"/>' +
+            '<path d="M124 26 L126 88 M138 26 L140 88 M152 26 L156 88 M112 44 L166 44 M112 64 L169 64" stroke="#CBD5E1" stroke-width="1.3" opacity="0.72"/>' +
+          '</g>' +
+          '<g id="stunt-sc-ball" transform="translate(0 0)">' +
+            '<circle cx="56" cy="79" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>' +
+            '<polygon points="56,74 60,77 58.5,82 53.5,82 52,77" fill="#0F172A"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "paint") {
+        return '<svg width="130" height="96" viewBox="0 0 130 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="65" y1="8" x2="40" y2="94" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="65" y1="8" x2="90" y2="94" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<line x1="65" y1="8" x2="65" y2="90" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<rect x="33" y="12" width="64" height="50" rx="4" fill="#FFFDF7" stroke="#F59E0B" stroke-width="2.6"/>' +
+          '<path id="paint-layer-0" opacity="0" d="M36 42 Q50 32 65 40 Q80 48 94 38 L94 58 L36 58 Z" fill="#22C55E"/>' +
+          '<path id="paint-layer-1" opacity="0" d="M36 16 H94 V34 Q78 24 65 32 Q50 38 36 30 Z" fill="#38BDF8"/>' +
+          '<circle id="paint-layer-2" opacity="0" cx="80" cy="24" r="6.5" fill="#FACC15"/>' +
+          '<path id="paint-layer-3" opacity="0" d="M40 42 Q65 18 90 42" stroke="#EC4899" stroke-width="4" stroke-linecap="round" fill="none"/>' +
+          '<path id="paint-layer-4" opacity="0" d="M43 44 Q65 24 87 44" stroke="#A855F7" stroke-width="3" stroke-linecap="round" fill="none"/>' +
+          '<polygon id="paint-layer-5" opacity="0" points="54,22 56,27 61,27 57,30 58.5,35 54,32 49.5,35 51,30 47,27 52,27" fill="#FACC15" stroke="#EA580C" stroke-width="0.9"/>' +
+        '</svg>';
+      }
+      if (stuntId === "trampoline") {
+        return '<svg width="110" height="46" viewBox="0 0 110 46" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="20" y1="30" x2="18" y2="46" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="55" y1="32" x2="55" y2="46" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="90" y1="30" x2="92" y2="46" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
+          '<ellipse cx="55" cy="24" rx="46" ry="11" fill="#0F172A" stroke="#EC4899" stroke-width="4.5"/>' +
+          '<ellipse cx="55" cy="24" rx="38" ry="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>' +
+        '</svg>';
+      }
+      if (stuntId === "skateboard") {
+        return '<svg width="124" height="58" viewBox="0 0 124 58" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M10 56 Q54 52 78 18 L78 56 Z" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2.4" stroke-linejoin="round"/>' +
+          '<path d="M16 54 Q52 49 74 22" stroke="#EC4899" stroke-width="2" stroke-linecap="round"/>' +
+          '<rect x="86" y="48" width="26" height="5" rx="2.5" fill="#FACC15" stroke="#FFFFFF" stroke-width="1"/>' +
+          '<circle cx="92" cy="55" r="3" fill="#EC4899"/>' +
+          '<circle cx="106" cy="55" r="3" fill="#38BDF8"/>' +
+        '</svg>';
+      }
+      // limbo (high-clearance tiki poles + bright bar at y=28 -> 72px off floor!)
+      return '<svg width="124" height="104" viewBox="0 0 124 104" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="18" y="18" width="8" height="86" rx="3" fill="#92400E" stroke="#FDE68A" stroke-width="1.2"/>' +
+        '<rect x="98" y="18" width="8" height="86" rx="3" fill="#92400E" stroke="#FDE68A" stroke-width="1.2"/>' +
+        '<circle cx="22" cy="18" r="5" fill="#22C55E" stroke="#FEF08A" stroke-width="1"/>' +
+        '<circle cx="102" cy="18" r="5" fill="#22C55E" stroke="#FEF08A" stroke-width="1"/>' +
+        '<rect x="14" y="25" width="96" height="7" rx="3.5" fill="#F43F5E" stroke="#FEF08A" stroke-width="1.4"/>' +
+        '<line x1="28" y1="25.5" x2="36" y2="31.5" stroke="#FACC15" stroke-width="3"/>' +
+        '<line x1="50" y1="25.5" x2="58" y2="31.5" stroke="#38BDF8" stroke-width="3"/>' +
+        '<line x1="72" y1="25.5" x2="80" y2="31.5" stroke="#34D399" stroke-width="3"/>' +
+        '<line x1="92" y1="25.5" x2="100" y2="31.5" stroke="#FACC15" stroke-width="3"/>' +
+      '</svg>';
+    }
+
+    function spawnStuntFxBurst(stuntId, stuntX) {
+      var el = document.getElementById("stunt-fx-burst");
+      if (!el) return;
+      el.style.left = stuntX + "px";
+      el.innerHTML = "";
+      var fxMap = {
+        steps: [
+          { txt: "⭐", sx: 26, sy: -52 },
+          { txt: "💨", sx: -16, sy: -24 },
+          { txt: "✨", sx: 40, sy: -38 }
+        ],
+        fire_hoops: [
+          { txt: "🔥", sx: -18, sy: -62 },
+          { txt: "🔥", sx: 20, sy: -66 },
+          { txt: "✨ CLEAR!", sx: 2, sy: -78 }
+        ],
+        chatomizer_bus: [
+          { txt: "🚌 HOP IN!", sx: 26, sy: -66 },
+          { txt: "📯 BEEP BEEP!", sx: 54, sy: -78 },
+          { txt: "✨", sx: -12, sy: -54 }
+        ],
+        baseball: [
+          { txt: "💥 CRACK!", sx: 6, sy: -58 },
+          { txt: "🌟 HOME RUN!", sx: 36, sy: -82 }
+        ],
+        football: [
+          { txt: "🙌 IT'S GOOD!", sx: 34, sy: -78 },
+          { txt: "⚡", sx: -8, sy: -54 }
+        ],
+        soccer: [
+          { txt: "🥅 GOOOAL!", sx: 38, sy: -68 },
+          { txt: "✨", sx: 14, sy: -52 }
+        ],
+        paint: [
+          { txt: "🎨", sx: -14, sy: -56 },
+          { txt: "✨", sx: 22, sy: -62 }
+        ],
+        trampoline: [
+          { txt: "BOING!", sx: 0, sy: -78 },
+          { txt: "✨", sx: -26, sy: -66 },
+          { txt: "🌟", sx: 28, sy: -68 }
+        ],
+        skateboard: [
+          { txt: "🛹 OLLIE!", sx: 26, sy: -68 },
+          { txt: "⚡", sx: -16, sy: -52 }
+        ],
+        limbo: [
+          { txt: "🌴 SMOOTH!", sx: 0, sy: -68 },
+          { txt: "🎶", sx: 28, sy: -54 }
+        ]
+      };
+      var items = fxMap[stuntId] || [{ txt: "✨", sx: 12, sy: -56 }];
+      for (var i = 0; i < items.length; i++) {
+        var span = document.createElement("span");
+        span.className = "stunt-fx-item text-sm text-amber-200 drop-shadow";
+        span.style.setProperty("--sx", items[i].sx + "px");
+        span.style.setProperty("--sy", items[i].sy + "px");
+        span.style.animationDelay = (i * 0.06) + "s";
+        span.innerText = items[i].txt;
+        el.appendChild(span);
+      }
+    }
+
+    function computeUnitStuntPose(stuntId, relX, timeSec) {
+      var tx = 0;
+      var ty = 0;
+      var rot = 0;
+      var sx = 1;
+      var sy = 1;
+      var triggered = false;
+
+      if (stuntId === "steps") {
+        if (relX >= -46 && relX < -22) {
+          ty = -14;
+        } else if (relX >= -22 && relX < 2) {
+          ty = -28;
+        } else if (relX >= 2 && relX < 26) {
+          ty = -42;
+        } else if (relX >= 26 && relX <= 68) {
+          var p = (relX - 26) / 42;
+          ty = -42 * (1 - p) - Math.sin(p * Math.PI) * 24;
+          rot = p < 0.5 ? -10 : 12;
+          triggered = true;
+        }
+      } else if (stuntId === "fire_hoops") {
+        if (relX >= -68 && relX < -40) {
+          var psb = (relX + 68) / 28;
+          ty = -psb * 12;
+          rot = -10 * psb;
+        } else if (relX >= -40 && relX <= 54) {
+          var pArc = (relX + 40) / 94;
+          ty = -12 - Math.sin(pArc * Math.PI) * 44;
+          rot = -20 + pArc * 42;
+          if (pArc > 0.42 && pArc < 0.58) triggered = true;
+        }
+      } else if (stuntId === "chatomizer_bus") {
+        if (relX >= -24 && relX < 30) {
+          var pHop = (relX + 24) / 54;
+          ty = -Math.sin(pHop * Math.PI) * 30 - pHop * 12;
+          rot = -10 + pHop * 18;
+          sx = 1 - pHop * 0.24;
+          sy = 1 - pHop * 0.24;
+          if (pHop > 0.72) triggered = true;
+        } else if (relX >= 30) {
+          ty = -14;
+          triggered = true;
+        }
+      } else if (stuntId === "baseball") {
+        if (relX >= -34 && relX < -10) {
+          rot = -16 * ((relX + 34) / 24);
+        } else if (relX >= -10 && relX <= 22) {
+          var pb = (relX + 10) / 32;
+          rot = -16 + Math.sin(pb * Math.PI) * 42;
+          ty = -Math.sin(pb * Math.PI) * 18;
+          if (pb > 0.2 && pb < 0.45) triggered = true;
+        }
+      } else if (stuntId === "football") {
+        if (relX >= -56 && relX < -30) {
+          var pfb0 = (relX + 56) / 26;
+          rot = -14 * pfb0;
+        } else if (relX >= -30 && relX <= 6) {
+          var pfb1 = (relX + 30) / 36;
+          ty = -Math.sin(pfb1 * Math.PI) * 26;
+          rot = -14 + Math.sin(pfb1 * Math.PI) * 38;
+          if (pfb1 > 0.15 && pfb1 < 0.42) triggered = true;
+        }
+      } else if (stuntId === "soccer") {
+        if (relX >= -54 && relX < -28) {
+          rot = -12 * ((relX + 54) / 26);
+        } else if (relX >= -28 && relX <= 8) {
+          var psc = (relX + 28) / 36;
+          ty = -Math.sin(psc * Math.PI) * 22;
+          rot = -12 + Math.sin(psc * Math.PI) * 34;
+          if (psc > 0.12 && psc < 0.4) triggered = true;
+        }
+      } else if (stuntId === "paint") {
+        if (relX >= -28 && relX <= 28) {
+          var pp = (relX + 28) / 56;
+          ty = -Math.sin(pp * Math.PI) * 24;
+          rot = Math.sin(pp * Math.PI * 2) * 14;
+          if (pp > 0.36 && pp < 0.62) triggered = true;
+        }
+      } else if (stuntId === "trampoline") {
+        if (relX >= -44 && relX <= 44) {
+          var ptr = (relX + 44) / 88;
+          if (ptr < 0.16) {
+            ty = 4 * (ptr / 0.16);
+            sy = 0.88;
+            sx = 1.08;
+          } else {
+            var airP = (ptr - 0.16) / 0.84;
+            ty = -Math.sin(airP * Math.PI) * 60;
+            rot = airP * 360;
+            if (airP > 0.1 && airP < 0.25) triggered = true;
+          }
+        }
+      } else if (stuntId === "skateboard") {
+        if (relX >= -56 && relX < 10) {
+          var pr = (relX + 56) / 66;
+          ty = -Math.pow(pr, 1.35) * 34;
+          rot = -16 * pr;
+        } else if (relX >= 10 && relX <= 66) {
+          var po = (relX - 10) / 56;
+          ty = -34 * (1 - po) - Math.sin(po * Math.PI) * 28;
+          rot = po * 360;
+          if (po > 0.15 && po < 0.35) triggered = true;
+        }
+      } else if (stuntId === "limbo") {
+        if (relX >= -48 && relX <= 48) {
+          var plb = (relX + 48) / 96;
+          var depth = Math.sin(plb * Math.PI);
+          ty = depth * 6;
+          rot = -54 * depth;
+          if (plb > 0.44 && plb < 0.6) triggered = true;
+        } else if (relX > 48 && relX <= 74) {
+          var phop = (relX - 48) / 26;
+          ty = -Math.sin(phop * Math.PI) * 18;
+        }
+      }
+
+      return { tx: tx, ty: ty, rot: rot, sx: sx, sy: sy, triggered: triggered };
     }
 
     var winnerChoreoRafId = null;
@@ -5559,6 +6764,8 @@
       var lipEl = document.getElementById("stage-trap-hole-lip");
       var dirtEl = document.getElementById("hole-dirt-burst");
       var splashEl = document.getElementById("hole-stacy-splash");
+      var stuntLayer = document.getElementById("stage-stunt-layer");
+      var stuntFx = document.getElementById("stunt-fx-burst");
       var nellieEl = document.getElementById("parade-host-nellie");
       var stacyEl = document.getElementById("stacy-karen-walker");
       var stacyBubble = document.getElementById("stacy-speech-bubble");
@@ -5570,7 +6777,12 @@
       }
       if (dirtEl) dirtEl.innerHTML = "";
       if (splashEl) splashEl.innerHTML = "";
-      if (nellieEl) nellieEl.classList.remove("nellie-digging", "parade-hole-jump");
+      if (stuntLayer) stuntLayer.innerHTML = "";
+      if (stuntFx) stuntFx.innerHTML = "";
+      if (nellieEl) {
+        nellieEl.classList.remove("nellie-digging", "parade-hole-jump");
+        nellieEl.style.opacity = "";
+      }
       if (stacyEl) {
         stacyEl.classList.remove("stacy-falling");
         stacyEl.style.transform = "translate3d(-120px, 0, 0)";
@@ -5579,6 +6791,8 @@
       var allJumpers = document.querySelectorAll(".parade-jumper-unit");
       for (var j = 0; j < allJumpers.length; j++) {
         allJumpers[j].classList.remove("parade-hole-jump");
+        allJumpers[j].style.transform = "";
+        allJumpers[j].style.opacity = "";
       }
     }
 
@@ -5610,47 +6824,51 @@
         else nellieBadgeEl.classList.add("hidden");
       }
 
-      var slotWidth = 60;
-      var playersOffset = paradePlayers.length * slotWidth + (paradePlayers.length > 0 ? 10 : 0);
+      var slotWidth = 76;
+      var playersOffset = paradePlayers.length * slotWidth + (paradePlayers.length > 0 ? 12 : 0);
       var units = [];
 
       if (playersContainer) {
         playersContainer.innerHTML = "";
         playersContainer.style.width = playersOffset + "px";
+        // Guarantee every player in the parade gets a completely distinct character archetype
+        var seed = paradePlayers.length ? (paradePlayers[0].charCodeAt(0) + (gameState.currentRound || 1)) : 0;
         for (var k = 0; k < paradePlayers.length; k++) {
           var followerEl = document.createElement("div");
           var leftPos = (paradePlayers.length - 1 - k) * slotWidth;
+          var uniqueStyleIdx = (seed + k) % PARADE_PLAYER_STYLES.length;
           followerEl.className = "parade-player-follower parade-jumper-unit";
           followerEl.style.left = leftPos + "px";
-          followerEl.innerHTML = buildParadePlayerCharacterMarkup(paradePlayers[k], k);
+          followerEl.innerHTML = buildParadePlayerCharacterMarkup(paradePlayers[k], k, uniqueStyleIdx);
           playersContainer.appendChild(followerEl);
           units.push({
             el: followerEl,
-            centerOffsetX: leftPos + 23,
+            centerOffsetX: leftPos + 30,
             isHost: false,
-            jumpedThisPass: false
+            jumpedThisPass: false,
+            stuntTriggered: false
           });
         }
       }
 
       if (gpEl) {
         gpEl.style.left = playersOffset + "px";
-        units.push({ el: gpEl, centerOffsetX: playersOffset + 21, isHost: false, jumpedThisPass: false });
+        units.push({ el: gpEl, centerOffsetX: playersOffset + 21, isHost: false, jumpedThisPass: false, stuntTriggered: false });
       }
       if (tuxEl) {
         tuxEl.style.left = (playersOffset + 48) + "px";
-        units.push({ el: tuxEl, centerOffsetX: playersOffset + 70, isHost: false, jumpedThisPass: false });
+        units.push({ el: tuxEl, centerOffsetX: playersOffset + 70, isHost: false, jumpedThisPass: false, stuntTriggered: false });
       }
       if (tabbyEl) {
         tabbyEl.style.left = (playersOffset + 98) + "px";
-        units.push({ el: tabbyEl, centerOffsetX: playersOffset + 120, isHost: false, jumpedThisPass: false });
+        units.push({ el: tabbyEl, centerOffsetX: playersOffset + 120, isHost: false, jumpedThisPass: false, stuntTriggered: false });
       }
       if (dogEl) {
         dogEl.style.left = (playersOffset + 148) + "px";
-        units.push({ el: dogEl, centerOffsetX: playersOffset + 172, isHost: false, jumpedThisPass: false });
+        units.push({ el: dogEl, centerOffsetX: playersOffset + 172, isHost: false, jumpedThisPass: false, stuntTriggered: false });
       }
       if (nellieEl) {
-        units.push({ el: nellieEl, centerOffsetX: playersOffset + 246, isHost: true, jumpedThisPass: false });
+        units.push({ el: nellieEl, centerOffsetX: playersOffset + 246, isHost: true, jumpedThisPass: false, stuntTriggered: false });
       }
 
       var paradeWidth = playersOffset + 294;
@@ -5707,6 +6925,7 @@
       var nellieEl = document.getElementById("parade-host-nellie");
       var holeEl = document.getElementById("stage-trap-hole");
       var lipEl = document.getElementById("stage-trap-hole-lip");
+      var stuntLayerEl = document.getElementById("stage-stunt-layer");
       if (!stageEl || !crewEl) return;
 
       var crewInfo = populateWinnerParadeCrew();
@@ -5719,6 +6938,7 @@
       if (holeEl) holeEl.style.left = holeX + "px";
       if (lipEl) lipEl.style.left = holeX + "px";
 
+      var winnerFirstName = String((data && data.name) || "Champ").trim().split(/\s+/)[0];
       var victimLabel = data && data.stacyHeist ? String(data.stacyHeist.victimName || "").trim() : "";
       var amtFormatted = data && data.stacyHeist ? Number(data.stacyHeist.stolenAmount || 0).toLocaleString() : "0";
       var stacyBragText = victimLabel
@@ -5727,8 +6947,191 @@
 
       if (hostBubble) hostBubble.innerText = hostGoodJobText;
 
+      var stuntIndex = 0;
+      var paintCountThisPass = 0;
+      var busState = {
+        departing: false,
+        driveOffset: 0,
+        speed: 140,
+        wheelRot: 0,
+        boardCount: 0,
+        honked: false
+      };
+
+      function resetBusState() {
+        busState.departing = false;
+        busState.driveOffset = 0;
+        busState.speed = 140;
+        busState.wheelRot = 0;
+        busState.boardCount = 0;
+        busState.honked = false;
+      }
+
+      function mountStuntProp(idx) {
+        var stunt = WINNER_STAGE_STUNTS[idx % WINNER_STAGE_STUNTS.length];
+        stageWidth = stageEl.clientWidth || stageWidth;
+        var sxPos = Math.round(stageWidth * 0.55);
+        paintCountThisPass = 0;
+        resetBusState();
+        if (stuntLayerEl) {
+          stuntLayerEl.innerHTML = '<div id="active-stunt-prop" class="stage-stunt-prop" style="left:' + sxPos + 'px">' + buildStageStuntMarkup(stunt.id) + '</div>';
+        }
+        var stuntFxEl = document.getElementById("stunt-fx-burst");
+        if (stuntFxEl) stuntFxEl.innerHTML = "";
+        for (var u = 0; u < units.length; u++) {
+          units[u].stuntTriggered = false;
+          units[u].boardedBus = false;
+          units[u].el.style.transform = "";
+          units[u].el.style.opacity = "";
+        }
+        if (hostBubble) {
+          hostBubble.innerText = stunt.cheer + " Way to go " + winnerFirstName + "!";
+        }
+        return stunt;
+      }
+
+      function applyStuntFrameForParade(curParadeX, stuntId, tsSec, dt) {
+        stageWidth = stageEl.clientWidth || stageWidth;
+        var sxPos = Math.round(stageWidth * 0.55);
+        var propEl = document.getElementById("active-stunt-prop");
+        if (propEl) propEl.style.left = sxPos + "px";
+
+        var closestRelX = 9999;
+        var allBoarded = true;
+        for (var u = 0; u < units.length; u++) {
+          var uObj = units[u];
+          var relX = (curParadeX + uObj.centerOffsetX) - sxPos;
+          if (Math.abs(relX) < Math.abs(closestRelX)) {
+            closestRelX = relX;
+          }
+          if (stuntId === "chatomizer_bus") {
+            if (uObj.boardedBus || relX >= 30) {
+              if (!uObj.boardedBus) {
+                uObj.boardedBus = true;
+                uObj.el.style.opacity = "0";
+                uObj.el.style.transform = "";
+                var paxEl = document.getElementById("bus-pax-" + (busState.boardCount % 3));
+                if (paxEl) paxEl.setAttribute("opacity", "1");
+                busState.boardCount += 1;
+                playHoleJumpPopSound();
+                if (busState.boardCount === 1 || u === 0) {
+                  spawnStuntFxBurst("chatomizer_bus", sxPos);
+                }
+              }
+              continue;
+            }
+            allBoarded = false;
+          }
+
+          var pose = computeUnitStuntPose(stuntId, relX, tsSec);
+          if (pose.tx !== 0 || pose.ty !== 0 || pose.rot !== 0 || pose.sx !== 1 || pose.sy !== 1) {
+            uObj.el.style.transform = "translate3d(" + pose.tx.toFixed(1) + "px, " + pose.ty.toFixed(1) + "px, 0) rotate(" + pose.rot.toFixed(1) + "deg) scale(" + pose.sx.toFixed(2) + ", " + pose.sy.toFixed(2) + ")";
+          } else {
+            uObj.el.style.transform = "";
+          }
+          if (pose.triggered && !uObj.stuntTriggered) {
+            uObj.stuntTriggered = true;
+            if (stuntId === "paint") {
+              var layerEl = document.getElementById("paint-layer-" + (paintCountThisPass % 6));
+              if (layerEl) layerEl.setAttribute("opacity", "1");
+              paintCountThisPass += 1;
+            }
+            if (uObj.isHost || u === 0 || (uObj === units[units.length - 2])) {
+              spawnStuntFxBurst(stuntId, sxPos);
+              playHoleJumpPopSound();
+            }
+          }
+        }
+
+        if (stuntId === "chatomizer_bus") {
+          if (allBoarded && units.length > 0 && !busState.departing) {
+            busState.departing = true;
+            busState.speed = 150;
+            if (propEl) propEl.classList.add("bus-departing");
+            var doorEl = document.getElementById("stunt-bus-door");
+            if (doorEl) doorEl.setAttribute("opacity", "0.94");
+            var beamEl = document.getElementById("stunt-bus-beam");
+            if (beamEl) beamEl.setAttribute("opacity", "0.85");
+            if (!busState.honked) {
+              busState.honked = true;
+              playBusHonkSound();
+              spawnStuntFxBurst("chatomizer_bus", sxPos);
+            }
+            if (hostBubble) {
+              hostBubble.innerText = "Beep Beep! See ya " + winnerFirstName + "!";
+            }
+          }
+          if (busState.departing) {
+            var stepDt = dt || 0.016;
+            busState.speed = Math.min(460, busState.speed + 420 * stepDt);
+            busState.driveOffset += busState.speed * stepDt;
+            busState.wheelRot += busState.speed * stepDt * 2.4;
+            var busBodyEl = document.getElementById("stunt-bus-body");
+            if (busBodyEl) {
+              busBodyEl.setAttribute("transform", "translate(" + busState.driveOffset.toFixed(1) + " 0)");
+            }
+            var wheelL = document.getElementById("bus-wheel-l");
+            var wheelR = document.getElementById("bus-wheel-r");
+            if (wheelL) wheelL.setAttribute("transform", "rotate(" + busState.wheelRot.toFixed(1) + " 54 75)");
+            if (wheelR) wheelR.setAttribute("transform", "rotate(" + busState.wheelRot.toFixed(1) + " 148 75)");
+            return (sxPos + busState.driveOffset) > (stageWidth + 165);
+          }
+          return false;
+        }
+
+        // Synchronized reactive stage props driven by nearest passing character!
+        if (stuntId === "baseball") {
+          var batEl = document.getElementById("stunt-bb-bat");
+          var bbBall = document.getElementById("stunt-bb-ball");
+          if (batEl && bbBall) {
+            if (closestRelX >= -6 && closestRelX <= 36) {
+              var pHit = Math.min(1, Math.max(0, (closestRelX + 6) / 38));
+              var batAng = -35 + Math.min(1, pHit * 3.5) * 115;
+              batEl.setAttribute("transform", "rotate(" + batAng.toFixed(1) + " 70 86)");
+              var bx = pHit * 135;
+              var by = -pHit * 92 - Math.sin(pHit * Math.PI) * 28;
+              bbBall.setAttribute("transform", "translate(" + bx.toFixed(1) + " " + by.toFixed(1) + ")");
+            } else {
+              batEl.setAttribute("transform", "rotate(-35 70 86)");
+              bbBall.setAttribute("transform", "translate(0 0)");
+            }
+          }
+        } else if (stuntId === "football") {
+          var fbBall = document.getElementById("stunt-fb-ball");
+          if (fbBall) {
+            if (closestRelX >= -24 && closestRelX <= 46) {
+              var pKick = Math.min(1, Math.max(0, (closestRelX + 24) / 62));
+              var fx = pKick * 92;
+              var fy = -Math.sin(pKick * Math.PI * 0.85) * 76 - pKick * 12;
+              var frot = pKick * 540;
+              fbBall.setAttribute("transform", "translate(" + fx.toFixed(1) + " " + fy.toFixed(1) + ") rotate(" + frot.toFixed(1) + " 51 100)");
+            } else {
+              fbBall.setAttribute("transform", "translate(0 0)");
+            }
+          }
+        } else if (stuntId === "soccer") {
+          var scBall = document.getElementById("stunt-sc-ball");
+          var scNet = document.getElementById("stunt-sc-net");
+          if (scBall && scNet) {
+            if (closestRelX >= -24 && closestRelX <= 44) {
+              var pShot = Math.min(1, Math.max(0, (closestRelX + 24) / 56));
+              var sxMove = Math.min(1, pShot * 1.45) * 94;
+              var syMove = -Math.sin(Math.min(1, pShot * 1.45) * Math.PI * 0.75) * 34;
+              scBall.setAttribute("transform", "translate(" + sxMove.toFixed(1) + " " + syMove.toFixed(1) + ")");
+              var netShake = (pShot > 0.55) ? Math.sin((pShot - 0.55) * 24) * 5 : 0;
+              scNet.setAttribute("transform", "translate(" + netShake.toFixed(1) + " 0)");
+            } else {
+              scBall.setAttribute("transform", "translate(0 0)");
+              scNet.setAttribute("transform", "translate(0 0)");
+            }
+          }
+        }
+        return false;
+      }
+
       if (!isStacyActive) {
         if (stacyLayerEl) stacyLayerEl.classList.add("hidden");
+        var currentStunt = mountStuntProp(stuntIndex);
         var loopX = -paradeWidth - 16;
         crewEl.style.transform = "translate3d(" + loopX + "px, 0, 0)";
         var lastTsSimple = 0;
@@ -5738,9 +7141,15 @@
           var dt = Math.min(0.05, (ts - lastTsSimple) / 1000);
           lastTsSimple = ts;
           stageWidth = stageEl.clientWidth || stageWidth;
-          loopX += 118 * dt;
-          if (loopX > stageWidth + 28) {
+          if (!(currentStunt.id === "chatomizer_bus" && busState.departing)) {
+            loopX += 124 * dt;
+          }
+          var busFinished = applyStuntFrameForParade(loopX, currentStunt.id, ts / 1000, dt);
+          var normalDone = currentStunt.id !== "chatomizer_bus" && loopX > stageWidth + 28;
+          if (busFinished || normalDone) {
             loopX = -paradeWidth - 18;
+            stuntIndex = (stuntIndex + 1) % WINNER_STAGE_STUNTS.length;
+            currentStunt = mountStuntProp(stuntIndex);
           }
           crewEl.style.transform = "translate3d(" + loopX.toFixed(2) + "px, 0, 0)";
           winnerChoreoRafId = requestAnimationFrame(tickSimpleLoop);
@@ -5750,7 +7159,7 @@
         return;
       }
 
-      // Stacy Mode Final-Round 3-Pass Trap Choreography
+      // Stacy Mode Final-Round 3-Pass Trap Choreography, then 10-Pass Fun Stunt Cycle
       if (stacyLayerEl) stacyLayerEl.classList.remove("hidden");
       if (stacyBubble) {
         stacyBubble.classList.remove("stacy-speech-panic");
@@ -5785,6 +7194,7 @@
       var holeDug = false;
       var holeIsOpen = false;
       var holeClosed = false;
+      var activeVictoryStunt = null;
       var lastTs = 0;
 
       crewEl.style.transform = "translate3d(" + paradeX + "px, 0, 0)";
@@ -5826,7 +7236,6 @@
 
           var nellieStageX = paradeX + nellieOffset;
           if (!holeDug && nellieStageX >= holeX - 38) {
-            // Nellie stops right before holeX and digs the trap hole!
             phase = "pass2_dig";
             phaseElapsed = 0;
             holeDug = true;
@@ -5854,7 +7263,6 @@
               }
             }
             if (stacyDonePass2 && paradeX > stageWidth + 32) {
-              // Pass 3 starts: Nellie approaches first, Stacy speeds past Nellie right into the hole!
               phase = "pass3_march";
               phaseElapsed = 0;
               paradeX = -nellieOffset + 10;
@@ -5923,12 +7331,23 @@
             phaseElapsed = 0;
             if (holeEl) holeEl.classList.remove("hole-open", "hole-closing");
             if (lipEl) lipEl.classList.remove("hole-open", "hole-closing");
+            stuntIndex = 0;
+            activeVictoryStunt = mountStuntProp(stuntIndex);
+            paradeX = -paradeWidth - 18;
           }
         } else if (phase === "victory_loop") {
-          paradeX += 140 * dt;
-          if (paradeX > stageWidth + 28) {
+          var isBusVictory = activeVictoryStunt && activeVictoryStunt.id === "chatomizer_bus";
+          if (!(isBusVictory && busState.departing)) {
+            paradeX += 128 * dt;
+          }
+          var busDoneVictory = activeVictoryStunt
+            ? applyStuntFrameForParade(paradeX, activeVictoryStunt.id, ts / 1000, dt)
+            : false;
+          var normalDoneVictory = !isBusVictory && paradeX > stageWidth + 28;
+          if (busDoneVictory || normalDoneVictory) {
             paradeX = -paradeWidth - 18;
-            if (hostBubble) hostBubble.innerText = hostGoodJobText;
+            stuntIndex = (stuntIndex + 1) % WINNER_STAGE_STUNTS.length;
+            activeVictoryStunt = mountStuntProp(stuntIndex);
           }
         }
 
@@ -5947,6 +7366,13 @@
       var modal = document.getElementById("winner-celebration-modal");
       if (modal) modal.classList.add("hidden");
       pendingWinnerCelebrationData = null;
+      if (isKnockarooActive()) {
+        renderKnockarooTurnBanner();
+        renderTopicCards();
+        if (knockarooState.turnOrder.length > 0) {
+          showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, knockarooState.turnOrder[0]);
+        }
+      }
     }
 
     function handleFinalModalEndGame() {
@@ -5960,6 +7386,15 @@
       gameState.currentQuestionInRound = 1;
       gameState.roundStarted = false;
       saveGameState();
+      if (isKnockarooActive()) {
+        initKnockarooRound(true);
+        closeWinnerCelebrationModal();
+        updateToggleUI();
+        updateGameModeUI();
+        renderTopicCards();
+        showToast("🚪 Knockaroo Round 1 started!", "success");
+        return;
+      }
       updateGameModeUI();
       closeWinnerCelebrationModal();
       if (cardCountView !== 1) {
@@ -5976,6 +7411,12 @@
       } else {
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
+      }
+      if (isKnockarooActive()) {
+        initKnockarooRound(false);
+        updateGameModeUI();
+        renderTopicCards();
+        return;
       }
       gameState.roundStarted = false;
       assignRandomCardPoints();
@@ -6071,10 +7512,11 @@
 
     var currentTutorialStep = 0;
     var TUTORIAL_STEP_TARGETS = [
-      { mode: "game", trackStep: 1, trackTotal: 4, targets: ["#game-mode-btn", "#game-party-controls-group"] },
-      { mode: "game", trackStep: 2, trackTotal: 4, targets: ["#view-toggle-group"] },
-      { mode: "game", trackStep: 3, trackTotal: 4, targets: ["#topics-grid", "#header-scores-btn"] },
-      { mode: "game", trackStep: 4, trackTotal: 4, targets: ["#game-mode-btn", "#header-scores-btn"] },
+      { mode: "game", trackStep: 1, trackTotal: 5, targets: ["#game-mode-btn", "#game-party-controls-group"] },
+      { mode: "game", trackStep: 2, trackTotal: 5, targets: ["#view-toggle-group"] },
+      { mode: "game", trackStep: 3, trackTotal: 5, targets: ["#topics-grid", "#header-scores-btn"] },
+      { mode: "game", trackStep: 4, trackTotal: 5, targets: ["#game-mode-btn", "#header-scores-btn"] },
+      { mode: "game", trackStep: 5, trackTotal: 5, targets: ["#game-mode-btn", "#topics-grid"] },
       { mode: "party", trackStep: 1, trackTotal: 3, targets: ["#party-mode-btn", "#game-party-controls-group", "#game-mode-btn"] },
       { mode: "party", trackStep: 2, trackTotal: 3, targets: ["#presets-categories-group"] },
       { mode: "party", trackStep: 3, trackTotal: 3, targets: ["#topics-grid"] }
@@ -6087,9 +7529,9 @@
           pointerLabel: "Click Game Mode Here",
           title: "1, 2, 3 - Setup Your Match",
           steps: [
-            "Click the green <strong>Game Mode</strong> button right here.",
-            "Set your <strong>Total Rounds</strong>, <strong>Round Points</strong> &amp; up to <strong>10 players</strong> on the leaderboard.",
-            "Click <strong>Start Game</strong> to jump into your 1-Card or 4-Card match!"
+            "Click the <strong>Game Mode</strong> button right here.",
+            "Set your <strong>Total Rounds</strong> (locked at <strong>1 Q/Round</strong>) &amp; up to <strong>10 players</strong> on the leaderboard.",
+            "Choose Cards or toggle <strong>🚪 Knockaroo!</strong>, then click <strong>Start Game</strong>!"
           ]
         },
         {
@@ -6109,7 +7551,7 @@
           steps: [
             "Round ends automatically when the <strong>1-Card clock explodes</strong>, or click <strong>End Round</strong>.",
             "Pick a winner from your leaderboard to award the <strong>Round Points</strong>.",
-            "Complete the final round to unlock the <strong>Grand Champion</strong> party fanfare!"
+            "Complete the final round for the <strong>Grand Champion</strong> parade &amp; stunts!"
           ]
         },
         {
@@ -6120,6 +7562,16 @@
             "Inside <strong>Game Mode</strong>, flip the wiggling <strong>💼 Activate Stacy Mode</strong> toggle.",
             "Play normally - Stacy stays hidden until the final round finishes.",
             "On the <strong>Final Round</strong>, Stacy swipes <strong>last place's money</strong> and gives it to the <strong>winner</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Game Mode",
+          pointerLabel: "Try Knockaroo Mystery Doors!",
+          title: "5 - Play Knockaroo! Doors",
+          steps: [
+            "Inside <strong>Game Mode</strong>, toggle on <strong>🚪 Play Knockaroo!</strong> to turn the stage into auto-sized <strong>Mystery Doors</strong> (1 per player).",
+            "The prompt calls the next player in order — they say a door number and the host taps it to burst open random points (<strong>100–10,000</strong>) added straight to their score.",
+            "Once every player opens a door, the round wraps up and deals fresh doors for the next round!"
           ]
         },
         {
@@ -6159,9 +7611,9 @@
           pointerLabel: "Pulsa Modo Juego Aquí",
           title: "1, 2, 3 - Configura tu Partida",
           steps: [
-            "Haz clic en el botón verde <strong>Modo Juego</strong> señalado aquí.",
-            "Elige el <strong>Total de Rondas</strong>, <strong>Puntos</strong> y hasta <strong>10 jugadores</strong> en el marcador.",
-            "Pulsa <strong>Iniciar Juego</strong> para comenzar tu partida de 1 o 4 Cartas!"
+            "Haz clic en el botón <strong>Modo Juego</strong> señalado aquí.",
+            "Elige el <strong>Total de Rondas</strong> (fijo en <strong>1 Preg./Ronda</strong>) y hasta <strong>10 jugadores</strong>.",
+            "Elige Cartas o activa <strong>🚪 Knockaroo!</strong> y pulsa <strong>Iniciar Juego</strong>!"
           ]
         },
         {
@@ -6181,7 +7633,7 @@
           steps: [
             "La ronda termina cuando <strong>explota el reloj</strong> en 1 Carta o pulsas <strong>Fin Ronda</strong>.",
             "Selecciona al ganador del marcador para darle los <strong>Puntos de Ronda</strong>.",
-            "Completa la ronda final para ver la gran celebración del <strong>Campeón</strong>!"
+            "Completa la ronda final para ver el gran desfile del <strong>Campeón</strong>!"
           ]
         },
         {
@@ -6192,6 +7644,16 @@
             "En <strong>Modo Juego</strong>, activa el interruptor animado <strong>💼 Activate Stacy Mode</strong>.",
             "Juega normal - Stacy permanece oculta hasta terminar la última ronda.",
             "En la <strong>Ronda Final</strong>, Stacy toma el <strong>dinero del último lugar</strong> y se lo da al <strong>ganador</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Modo Juego",
+          pointerLabel: "¡Prueba Puertas Knockaroo!",
+          title: "5 - ¡Juega Knockaroo!",
+          steps: [
+            "En <strong>Modo Juego</strong>, activa <strong>🚪 Play Knockaroo!</strong> para mostrar tantas <strong>Puertas Misteriosas 3D</strong> como jugadores haya.",
+            "El aviso llama a cada jugador en orden: dice un número de puerta y el anfitrión la toca para sumar puntos sorpresa (<strong>100–10,000</strong>).",
+            "Al abrirse todas las puertas, la ronda termina y prepara puertas nuevas para la siguiente ronda!"
           ]
         },
         {
@@ -6231,9 +7693,9 @@
           pointerLabel: "Cliquez sur Mode Jeu",
           title: "1, 2, 3 - Préparez la Partie",
           steps: [
-            "Cliquez ici sur le bouton vert <strong>Mode Jeu</strong>.",
-            "Réglez le nombre de <strong>Manches</strong>, les <strong>Points</strong> et jusqu'à <strong>10 joueurs</strong>.",
-            "Cliquez sur <strong>Lancer la Partie</strong> pour démarrer en 1 ou 4 Cartes !"
+            "Cliquez ici sur le bouton <strong>Mode Jeu</strong>.",
+            "Réglez les <strong>Manches</strong> (fixé à <strong>1 Q/Manche</strong>) et jusqu'à <strong>10 joueurs</strong>.",
+            "Choisissez les Cartes ou <strong>🚪 Knockaroo!</strong>, puis cliquez sur <strong>Lancer la Partie</strong> !"
           ]
         },
         {
@@ -6253,7 +7715,7 @@
           steps: [
             "La manche se termine quand <strong>l'horloge explose</strong> ou via <strong>Fin Manche</strong>.",
             "Désignez le vainqueur pour lui attribuer les <strong>Points</strong>.",
-            "Terminez la dernière manche pour la grande fanfare du <strong>Champion</strong> !"
+            "Terminez la dernière manche pour le grand spectacle du <strong>Champion</strong> !"
           ]
         },
         {
@@ -6264,6 +7726,16 @@
             "Dans <strong>Mode Jeu</strong>, activez l'interrupteur animé <strong>💼 Activate Stacy Mode</strong>.",
             "Jouez normalement - Stacy reste cachée jusqu'à la fin de la dernière manche.",
             "À la <strong>Manche Finale</strong>, Stacy prend <strong>l'argent du dernier</strong> et le donne au <strong>gagnant</strong> !"
+          ]
+        },
+        {
+          modeLabel: "Mode Jeu",
+          pointerLabel: "Portes Mystères Knockaroo !",
+          title: "5 - Jouer à Knockaroo !",
+          steps: [
+            "Dans <strong>Mode Jeu</strong>, activez <strong>🚪 Play Knockaroo!</strong> pour afficher autant de <strong>Portes 3D</strong> que de joueurs.",
+            "Chaque joueur choisit un numéro à tour de rôle ; l'hôte clique sur la porte pour révéler des points aléatoires (<strong>100–10 000</strong>).",
+            "Quand toutes les portes sont ouvertes, la manche se termine et réinitialise de nouvelles portes !"
           ]
         },
         {
@@ -6303,9 +7775,9 @@
           pointerLabel: "Hier Spielmodus klicken",
           title: "1, 2, 3 - Match Einrichten",
           steps: [
-            "Klicke hier auf den grünen Button <strong>Spielmodus</strong>.",
-            "Stelle <strong>Runden</strong>, <strong>Punkte</strong> und bis zu <strong>10 Spieler</strong> ein.",
-            "Klicke auf <strong>Spiel Starten</strong>, um dein 1- oder 4-Karten-Spiel zu beginnen!"
+            "Klicke hier auf den Button <strong>Spielmodus</strong>.",
+            "Stelle <strong>Runden</strong> (fest <strong>1 Frage/Runde</strong>) und bis zu <strong>10 Spieler</strong> ein.",
+            "Wähle Karten oder <strong>🚪 Knockaroo!</strong> und klicke auf <strong>Spiel Starten</strong>!"
           ]
         },
         {
@@ -6325,7 +7797,7 @@
           steps: [
             "Die Runde endet, wenn die <strong>Uhr explodiert</strong> oder über <strong>Runde Ende</strong>.",
             "Wähle den Rundengewinner für die <strong>Punkte</strong>.",
-            "Beende die letzte Runde für die große <strong>Champion-Fanfare</strong>!"
+            "Beende die letzte Runde für die große <strong>Champion-Parade</strong>!"
           ]
         },
         {
@@ -6336,6 +7808,16 @@
             "Lege im <strong>Spielmodus</strong> den wackelnden Schalter <strong>💼 Activate Stacy Mode</strong> um.",
             "Spiele normal weiter - Stacy bleibt bis zum Ende der letzten Runde verborgen.",
             "In der <strong>Finalrunde</strong> schnappt sich Stacy das <strong>Geld vom letzten Platz</strong> und gibt es dem <strong>Sieger</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Spielmodus",
+          pointerLabel: "Knockaroo Türen testen!",
+          title: "5 - Knockaroo! Spielen",
+          steps: [
+            "Aktiviere im <strong>Spielmodus</strong> <strong>🚪 Play Knockaroo!</strong>, um pro Spieler eine <strong>3D-Überraschungstür</strong> anzuzeigen.",
+            "Der Reihe nach nennt jeder Spieler eine Türnummer; der Host tippt sie an und vergibt zufällige Punkte (<strong>100–10.000</strong>).",
+            "Sind alle Türen offen, endet die Runde und startet mit frischen Türen neu!"
           ]
         },
         {
@@ -6375,9 +7857,9 @@
           pointerLabel: "Clique em Modo Jogo",
           title: "1, 2, 3 - Configure a Partida",
           steps: [
-            "Clique no botão verde <strong>Modo Jogo</strong> destacado aqui.",
-            "Defina <strong>Rodadas</strong>, <strong>Pontos</strong> e até <strong>10 jogadores</strong>.",
-            "Clique em <strong>Iniciar Jogo</strong> para começar sua partida de 1 ou 4 Cartas!"
+            "Clique no botão <strong>Modo Jogo</strong> destacado aqui.",
+            "Defina <strong>Rodadas</strong> (fixo em <strong>1 Perg./Rodada</strong>) e até <strong>10 jogadores</strong>.",
+            "Escolha Cartas ou <strong>🚪 Knockaroo!</strong> e clique em <strong>Iniciar Jogo</strong>!"
           ]
         },
         {
@@ -6397,7 +7879,7 @@
           steps: [
             "A rodada acaba quando o <strong>relógio explode</strong> ou ao clicar em <strong>Fim Rodada</strong>.",
             "Escolha o vencedor da rodada para somar os <strong>Pontos</strong>.",
-            "Termine a última rodada para a festa do <strong>Grande Campeão</strong>!"
+            "Termine a última rodada para o desfile do <strong>Grande Campeão</strong>!"
           ]
         },
         {
@@ -6408,6 +7890,16 @@
             "No <strong>Modo Jogo</strong>, toque na chave animada <strong>💼 Activate Stacy Mode</strong>.",
             "Jogue normalmente - Stacy fica escondida até o fim da rodada final.",
             "Na <strong>Rodada Final</strong>, Stacy pega o <strong>dinheiro do último lugar</strong> e entrega ao <strong>vencedor</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Modo Jogo",
+          pointerLabel: "Experimente Knockaroo!",
+          title: "5 - Jogue Knockaroo!",
+          steps: [
+            "No <strong>Modo Jogo</strong>, ative <strong>🚪 Play Knockaroo!</strong> para exibir uma <strong>Porta Misteriosa 3D</strong> para cada jogador.",
+            "O aviso chama cada jogador na ordem: ele escolhe o número e o anfitrião toca na porta para revelar pontos (<strong>100–10.000</strong>).",
+            "Quando todos abrirem uma porta, a rodada termina e prepara novas portas!"
           ]
         },
         {
@@ -6447,9 +7939,9 @@
           pointerLabel: "Clicca Modalità Gioco",
           title: "1, 2, 3 - Imposta la Partita",
           steps: [
-            "Clicca qui sul pulsante verde <strong>Modalità Gioco</strong>.",
-            "Scegli <strong>Turni</strong>, <strong>Punti</strong> e fino a <strong>10 giocatori</strong>.",
-            "Clicca <strong>Inizia Partita</strong> per iniziare la tua sfida a 1 o 4 Carte!"
+            "Clicca qui sul pulsante <strong>Modalità Gioco</strong>.",
+            "Scegli i <strong>Turni</strong> (fisso a <strong>1 Dom./Turno</strong>) e fino a <strong>10 giocatori</strong>.",
+            "Scegli Carte o <strong>🚪 Knockaroo!</strong> e clicca <strong>Inizia Partita</strong>!"
           ]
         },
         {
@@ -6469,7 +7961,7 @@
           steps: [
             "Il turno finisce quando <strong>esplode la sveglia</strong> o cliccando <strong>Fine Turno</strong>.",
             "Seleziona il vincitore del turno per assegnare i <strong>Punti</strong>.",
-            "Completa l'ultimo turno per la festa del <strong>Campione</strong>!"
+            "Completa l'ultimo turno per la grande festa del <strong>Campione</strong>!"
           ]
         },
         {
@@ -6480,6 +7972,16 @@
             "In <strong>Modalità Gioco</strong>, attiva l'interruttore animato <strong>💼 Activate Stacy Mode</strong>.",
             "Gioca normalmente - Stacy resta nascosta fino alla fine dell'ultimo turno.",
             "Nel <strong>Turno Finale</strong>, Stacy prende i <strong>soldi dell'ultimo</strong> e li dà al <strong>vincitore</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Modalità Gioco",
+          pointerLabel: "Prova le Porte Knockaroo!",
+          title: "5 - Gioca a Knockaroo!",
+          steps: [
+            "In <strong>Modalità Gioco</strong>, attiva <strong>🚪 Play Knockaroo!</strong> per trasformare l'area in <strong>Porte Misteriose 3D</strong> (una per giocatore).",
+            "A turno ogni giocatore sceglie un numero e il conduttore apre la porta rivelando punti casuali (<strong>100–10.000</strong>).",
+            "Quando tutte le porte sono aperte, il turno si conclude e ne prepara di nuove!"
           ]
         },
         {
@@ -6722,8 +8224,8 @@
       }
 
       if (dotsEl) {
-        var trackStart = isPartyTrack ? 4 : 0;
-        var trackLen = meta.trackTotal || (isPartyTrack ? 3 : 4);
+        var trackStart = isPartyTrack ? 5 : 0;
+        var trackLen = meta.trackTotal || (isPartyTrack ? 3 : 5);
         var dotsHtml = "";
         for (var d = 0; d < trackLen; d++) {
           var stepIdx = trackStart + d;
@@ -7247,6 +8749,36 @@
       } catch (e) {}
     }
 
+    function playDoorRevealSound(pts) {
+      try {
+        unlockAudioOnGesture();
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        triggerSynthNote(ctx, 220, 0.0, 0.09, "triangle", 0.12, 340);
+        if (Number(pts) >= 5000) {
+          triggerSynthNote(ctx, 523.25, 0.09, 0.16, "triangle", 0.15);
+          triggerSynthNote(ctx, 659.25, 0.16, 0.16, "triangle", 0.15);
+          triggerSynthNote(ctx, 783.99, 0.23, 0.18, "triangle", 0.15);
+          triggerSynthNote(ctx, 1046.5, 0.31, 0.34, "sine", 0.17);
+        } else {
+          triggerSynthNote(ctx, 440, 0.09, 0.12, "triangle", 0.12);
+          triggerSynthNote(ctx, 587.33, 0.16, 0.14, "triangle", 0.13);
+          triggerSynthNote(ctx, 880, 0.23, 0.22, "sine", 0.13);
+        }
+      } catch (e) {}
+    }
+
+    function playBusHonkSound() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        triggerSynthNote(ctx, 311.13, 0.0, 0.11, "sawtooth", 0.09);
+        triggerSynthNote(ctx, 392.0, 0.0, 0.11, "sawtooth", 0.08);
+        triggerSynthNote(ctx, 311.13, 0.15, 0.19, "sawtooth", 0.09);
+        triggerSynthNote(ctx, 392.0, 0.15, 0.19, "sawtooth", 0.08);
+      } catch (e) {}
+    }
+
     function playCardFlipSound() {
       try {
         unlockAudioOnGesture();
@@ -7533,11 +9065,11 @@
       updateBombUI();
       playExplosionTone();
       showToast(t("boomBanner"), "warning");
-      if (gameState.enabled && cardCountView === 1) {
+      if (gameState.enabled && cardCountView === 1 && !isRoundOrWinnerModalOpen()) {
         if (bombModalTimeout) clearTimeout(bombModalTimeout);
         bombModalTimeout = setTimeout(function() {
           bombModalTimeout = null;
-          if (!gameState.enabled || cardCountView !== 1) return;
+          if (!gameState.enabled || cardCountView !== 1 || isRoundOrWinnerModalOpen()) return;
           openRoundWinnerModal("Timer Expired");
         }, 710);
       }
@@ -7545,6 +9077,10 @@
 
     function toggleBombTimer() {
       unlockAudioOnGesture();
+      if (isRoundOrWinnerModalOpen()) {
+        pauseBombTimerSilently();
+        return;
+      }
       if (bombRunning) {
         bombRunning = false;
         bombRemainingExact = Math.max(0, (bombEndTimestamp - Date.now()) / 1000);
@@ -7592,6 +9128,10 @@
 
       if (bombInterval) clearInterval(bombInterval);
       bombInterval = setInterval(function() {
+        if (isRoundOrWinnerModalOpen()) {
+          pauseBombTimerSilently();
+          return;
+        }
         var remSec = Math.max(0, (bombEndTimestamp - Date.now()) / 1000);
         bombRemainingExact = remSec;
         var newWhole = Math.ceil(remSec);
@@ -7629,7 +9169,7 @@
       bombLastTickWhole = bombDuration;
       bombLastHalfStep = bombDuration * 2;
       updateBombUI();
-      if (autoStart) toggleBombTimer();
+      if (autoStart && !isRoundOrWinnerModalOpen()) toggleBombTimer();
     }
 
     function setBombDuration(seconds) {
@@ -8318,6 +9858,11 @@
     }
 
     function setLayoutView(count) {
+      if (isKnockarooActive()) {
+        gameState.knockarooMode = false;
+        saveGameState();
+        updateKnockarooModeCheckboxUI();
+      }
       clearAllCardTypingTimers();
       clearAllCardCameos();
       if (count !== 1) resetBombTimer(false);
@@ -8335,6 +9880,8 @@
       var tutorialNote = document.getElementById("tutorial-finder-note");
       var mainArea = document.getElementById("main-content-area");
       var roundBar = document.getElementById("four-card-round-bar");
+      var knockarooBanner = document.getElementById("knockaroo-turn-banner");
+      var kActive = isKnockarooActive();
 
       if (headerEl) headerEl.classList.toggle("hidden", isTopMenuCollapsed);
       if (controlsRow) controlsRow.classList.toggle("hidden", isTopMenuCollapsed);
@@ -8346,16 +9893,15 @@
         if (mainArea) {
           mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         }
-        var roundBarVisible = roundBar && !roundBar.classList.contains("hidden");
+        var roundBarVisible = (roundBar && !roundBar.classList.contains("hidden")) || (knockarooBanner && !knockarooBanner.classList.contains("hidden"));
         if (controlsWrapper) {
           controlsWrapper.className = roundBarVisible ? "shrink-0 mb-2" : "shrink-0 mb-0";
         }
-        if (roundBar) {
-          roundBar.classList.remove("mt-2");
-        }
+        if (roundBar) roundBar.classList.remove("mt-2");
+        if (knockarooBanner) knockarooBanner.classList.remove("mt-2");
       } else {
         if (globalTicker) {
-          globalTicker.classList.toggle("hidden", cardCountView === 1);
+          globalTicker.classList.toggle("hidden", !kActive && cardCountView === 1);
         }
         if (mainArea) {
           mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
@@ -8363,9 +9909,8 @@
         if (controlsWrapper) {
           controlsWrapper.className = "shrink-0 mb-2";
         }
-        if (roundBar) {
-          roundBar.classList.add("mt-2");
-        }
+        if (roundBar) roundBar.classList.add("mt-2");
+        if (knockarooBanner) knockarooBanner.classList.add("mt-2");
       }
     }
 
@@ -8383,8 +9928,20 @@
       var floatingTicker = document.getElementById("single-card-floating-ticker");
       var bombTimerBox = document.getElementById("single-card-bomb-timer");
       var topicsGrid = document.getElementById("topics-grid");
+      var kActive = isKnockarooActive();
 
-      if (cardCountView === 1) {
+      if (kActive) {
+        if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
+        if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
+        if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
+        if (globalTicker) {
+          if (isTopMenuCollapsed) globalTicker.classList.add("hidden");
+          else globalTicker.classList.remove("hidden");
+        }
+        if (bombTimerBox) bombTimerBox.classList.add("hidden");
+        if (floatingTicker) floatingTicker.classList.add("hidden");
+        if (topicsGrid) topicsGrid.className = "grid gap-2.5 sm:gap-3.5 w-full py-1 mx-auto items-stretch";
+      } else if (cardCountView === 1) {
         if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
         if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
         if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
@@ -8692,7 +10249,7 @@
       }, true);
 
       if (cardCountView === 1) {
-        resetBombTimer(Boolean(gameState.enabled && gameState.roundStarted));
+        resetBombTimer(Boolean(gameState.enabled && gameState.roundStarted && !isRoundOrWinnerModalOpen()));
       }
     }
 
@@ -8749,6 +10306,11 @@
     function renderTopicCards() {
       var grid = document.getElementById("topics-grid");
       if (!grid) return;
+
+      if (isKnockarooActive()) {
+        renderKnockarooDoors(grid);
+        return;
+      }
 
       if (cardCountView === 1) {
         grid.className = "w-full max-w-xl py-1 flex-grow flex items-center";
@@ -8940,26 +10502,45 @@
 
       newScores.sort(function(a, b) { return b.points - a.points; });
       sessionScores = newScores.slice(0, MAX_GAME_PLAYERS);
-      localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
 
       var cb = document.getElementById("game-mode-enabled-checkbox");
       var stacyToggle = document.getElementById("game-mode-stacy-toggle");
+      var knockarooToggle = document.getElementById("game-mode-knockaroo-toggle");
       var roundsInput = document.getElementById("game-rounds-input");
-      var qprInput = document.getElementById("game-qpr-input");
 
       gameState.enabled = cb ? Boolean(cb.checked) : gameState.enabled;
       if (stacyToggle) {
         gameState.stacyMode = stacyToggle.getAttribute("aria-checked") === "true" ? 1 : 0;
       }
+      if (knockarooToggle) {
+        gameState.knockarooMode = knockarooToggle.getAttribute("aria-checked") === "true";
+      }
+      if (gameState.enabled && gameState.knockarooMode && sessionScores.length === 0) {
+        sessionScores.push({ name: "Player 1", points: 0 });
+      }
+      localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+
       gameState.totalRounds = Math.max(1, parseInt(roundsInput && roundsInput.value) || 5);
-      gameState.questionsPerRound = Math.max(1, parseInt(qprInput && qprInput.value) || 4);
+      gameState.questionsPerRound = 1;
       if (gameState.currentRound > gameState.totalRounds) {
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
       }
 
       var startingGame = (gameState.enabled && (!gameState.roundStarted || scoresModalOpenedForGameMode));
-      if (startingGame) {
+      var kActive = isKnockarooActive();
+
+      if (kActive) {
+        clearAllCardTypingTimers();
+        clearAllCardCameos();
+        resetBombTimer(false);
+        var currentRosterKey = sessionScores.map(function(p) { return p.name; }).join("|");
+        var existingOrderKey = (knockarooState.turnOrder || []).slice().sort().join("|");
+        var sortedRosterKey = sessionScores.map(function(p) { return p.name; }).slice().sort().join("|");
+        if (startingGame || !knockarooState.doors || knockarooState.doors.length === 0 || existingOrderKey !== sortedRosterKey || !currentRosterKey) {
+          initKnockarooRound(true);
+        }
+      } else if (startingGame) {
         gameState.roundStarted = false;
         gameState.currentQuestionInRound = 1;
         clearAllCardTypingTimers();
@@ -8983,13 +10564,16 @@
       saveGameState();
 
       renderLeaderboardTicker();
+      updateToggleUI();
       updateGameModeUI();
       renderTopicCards();
-      if (startingGame) {
+      if (startingGame && !kActive) {
         scheduleCardCameoOnDeckBack(0, 380);
       }
       toggleScoresModal(false);
-      if (startingGame) {
+      if (kActive && startingGame) {
+        showToast("🚪 Knockaroo! Round " + gameState.currentRound + " — " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
+      } else if (startingGame) {
         showToast(
           cardCountView === 1
             ? "Tap the card to flip & start Round " + gameState.currentRound + "!"
@@ -9466,6 +11050,10 @@
       var tag = target && target.tagName ? target.tagName.toUpperCase() : "";
       var isSpace = (e.code === "Space" || e.key === " " || e.keyCode === 32);
       if (isSpace && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
+        if (isRoundOrWinnerModalOpen() || isKnockarooActive()) {
+          if (e.preventDefault) e.preventDefault();
+          return;
+        }
         if (e.preventDefault) e.preventDefault();
         unlockAudioOnGesture();
         generateTopics();
@@ -9515,14 +11103,17 @@
         if (initCueIndices.length > 0) {
           triggerCardRefreshCue(initCueIndices);
         }
-        if (gameState.enabled && !gameState.roundStarted) {
+        if (isKnockarooActive()) {
+          initKnockarooRound(false);
+        } else if (gameState.enabled && !gameState.roundStarted) {
           gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
           saveGameState();
           updateGameModeUI();
         }
 
+        updateToggleUI();
         renderTopicCards();
-        if (initCueIndices.length > 0) {
+        if (!isKnockarooActive() && initCueIndices.length > 0) {
           var initPickA = initCueIndices[Math.floor(Math.random() * initCueIndices.length)];
           scheduleCardCameoOnDeckBack(initPickA, 480);
           if (initCueIndices.length > 1) {
