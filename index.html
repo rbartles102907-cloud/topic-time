@@ -47,7 +47,8 @@
     #lingo-primary-select,
     #lingo-learn-select,
     #lingo-modal-primary-select,
-    #lingo-modal-learn-select {
+    #lingo-modal-learn-select,
+    #scores-table-body .score-char {
       color: #0f172a;
       background-color: transparent;
       color-scheme: light;
@@ -57,11 +58,13 @@
     #lingo-learn-select:hover,
     #lingo-modal-primary-select:hover,
     #lingo-modal-learn-select:hover,
+    #scores-table-body .score-char:hover,
     #language-select:focus,
     #lingo-primary-select:focus,
     #lingo-learn-select:focus,
     #lingo-modal-primary-select:focus,
-    #lingo-modal-learn-select:focus {
+    #lingo-modal-learn-select:focus,
+    #scores-table-body .score-char:focus {
       color: #0f172a;
       background-color: #cbd5e1;
     }
@@ -69,7 +72,8 @@
     .dark #lingo-primary-select,
     .dark #lingo-learn-select,
     .dark #lingo-modal-primary-select,
-    .dark #lingo-modal-learn-select {
+    .dark #lingo-modal-learn-select,
+    .dark #scores-table-body .score-char {
       color: #f8fafc;
       background-color: transparent;
       color-scheme: dark;
@@ -79,27 +83,32 @@
     .dark #lingo-learn-select:hover,
     .dark #lingo-modal-primary-select:hover,
     .dark #lingo-modal-learn-select:hover,
+    .dark #scores-table-body .score-char:hover,
     .dark #language-select:focus,
     .dark #lingo-primary-select:focus,
     .dark #lingo-learn-select:focus,
     .dark #lingo-modal-primary-select:focus,
-    .dark #lingo-modal-learn-select:focus {
+    .dark #lingo-modal-learn-select:focus,
+    .dark #scores-table-body .score-char:focus {
       color: #ffffff;
       background-color: #334155;
     }
     #lingo-modal-primary-select,
-    #lingo-modal-learn-select {
+    #lingo-modal-learn-select,
+    #scores-table-body .score-char {
       background-color: #e2e8f0;
     }
     .dark #lingo-modal-primary-select,
-    .dark #lingo-modal-learn-select {
+    .dark #lingo-modal-learn-select,
+    .dark #scores-table-body .score-char {
       background-color: #1e293b;
     }
     #language-select option,
     #lingo-primary-select option,
     #lingo-learn-select option,
     #lingo-modal-primary-select option,
-    #lingo-modal-learn-select option {
+    #lingo-modal-learn-select option,
+    #scores-table-body .score-char option {
       color: #0f172a;
       background-color: #ffffff;
       font-weight: 700;
@@ -118,7 +127,10 @@
     #lingo-modal-primary-select option:checked,
     #lingo-modal-learn-select option:hover,
     #lingo-modal-learn-select option:focus,
-    #lingo-modal-learn-select option:checked {
+    #lingo-modal-learn-select option:checked,
+    #scores-table-body .score-char option:hover,
+    #scores-table-body .score-char option:focus,
+    #scores-table-body .score-char option:checked {
       color: #ffffff;
       background-color: #4f46e5;
     }
@@ -126,7 +138,8 @@
     .dark #lingo-primary-select option,
     .dark #lingo-learn-select option,
     .dark #lingo-modal-primary-select option,
-    .dark #lingo-modal-learn-select option {
+    .dark #lingo-modal-learn-select option,
+    .dark #scores-table-body .score-char option {
       color: #f8fafc;
       background-color: #0f172a;
       font-weight: 700;
@@ -145,7 +158,10 @@
     .dark #lingo-modal-primary-select option:checked,
     .dark #lingo-modal-learn-select option:hover,
     .dark #lingo-modal-learn-select option:focus,
-    .dark #lingo-modal-learn-select option:checked {
+    .dark #lingo-modal-learn-select option:checked,
+    .dark #scores-table-body .score-char option:hover,
+    .dark #scores-table-body .score-char option:focus,
+    .dark #scores-table-body .score-char option:checked {
       color: #ffffff;
       background-color: #4f46e5;
     }
@@ -816,7 +832,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      height: 164px;
+      height: 174px;
       pointer-events: none;
       overflow: hidden;
       z-index: 5;
@@ -1326,7 +1342,7 @@
 
     .parade-player-badge {
       position: absolute;
-      top: -21px;
+      top: -28px;
       left: 50%;
       transform: translateX(-50%);
       max-width: 96px;
@@ -2949,10 +2965,10 @@
           <span id="lingo-modal-bank-status" class="text-xs font-bold text-slate-700 dark:text-slate-200">1,000 Words Loaded (8 Languages)</span>
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" onclick="toggleLingoSetupModal(false); togglePresetsModal(true);" class="px-2.5 py-1 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 border border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-[11px] cursor-pointer">
+          <button type="button" onclick="openFilterModalFromLingoSetup('presets')" class="px-2.5 py-1 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 border border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-[11px] cursor-pointer">
             <i class="fa-solid fa-sliders mr-1"></i> Presets
           </button>
-          <button type="button" onclick="toggleLingoSetupModal(false); toggleCategoriesModal(true);" class="px-2.5 py-1 rounded-lg bg-pink-600/15 hover:bg-pink-600/25 border border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-[11px] cursor-pointer">
+          <button type="button" onclick="openFilterModalFromLingoSetup('categories')" class="px-2.5 py-1 rounded-lg bg-pink-600/15 hover:bg-pink-600/25 border border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-[11px] cursor-pointer">
             <i class="fa-solid fa-layer-group mr-1"></i> Categories
           </button>
         </div>
@@ -3086,11 +3102,11 @@
             <input id="game-rounds-input" type="number" min="1" max="99" value="5" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
           </div>
           <div>
-            <label for="game-qpr-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-1 flex items-center gap-1">
+            <label for="game-qpr-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
               <span>Questions / Round</span>
-              <i class="fa-solid fa-lock text-[9px]" title="Fixed at 1 per round"></i>
+              <i id="game-qpr-lock-icon" class="hidden fa-solid fa-lock text-[9px] text-amber-500" title="Locked to 1 per round in Knockaroo &amp; Langomizer"></i>
             </label>
-            <input id="game-qpr-input" type="number" min="1" max="1" value="1" disabled readonly aria-disabled="true" title="Fixed at 1 question per round" class="w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-400 dark:text-slate-500 opacity-75 cursor-not-allowed select-none">
+            <input id="game-qpr-input" type="number" min="1" max="25" value="1" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
           </div>
           <div>
             <span class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
@@ -3199,12 +3215,13 @@
         Up to 10 players. Live ranked ticker.
       </p>
 
-      <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden max-h-[42vh] overflow-y-auto custom-scroll">
+      <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-x-auto overflow-y-auto max-h-[42vh] custom-scroll">
         <table class="w-full text-left text-xs border-collapse">
           <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 sticky top-0 z-10">
             <tr>
               <th id="scores-th-user" class="p-2.5 font-bold">Username</th>
-              <th id="scores-th-points" class="p-2.5 font-bold w-28">Session Points</th>
+              <th id="scores-th-char" class="p-2.5 font-bold min-w-[140px]">Character</th>
+              <th id="scores-th-points" class="p-2.5 font-bold w-24">Session Points</th>
               <th id="scores-th-action" class="p-2.5 font-bold w-12 text-center">Action</th>
             </tr>
           </thead>
@@ -3865,6 +3882,35 @@
     </div>
   </div>
 
+  <!-- Saved Bookmark Load Confirmation Modal (when in an active game or different mode) -->
+  <div id="saved-load-confirm-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4">
+    <div onclick="closeSavedLoadConfirmModal()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-2xl p-5 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-4">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-500 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-question text-base"></i>
+          </span>
+          <h3 id="saved-load-confirm-title" class="font-black text-sm sm:text-base text-slate-900 dark:text-white">End Current Game?</h3>
+        </div>
+        <button type="button" onclick="closeSavedLoadConfirmModal()" class="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+          <i class="fa-solid fa-xmark text-base"></i>
+        </button>
+      </div>
+      <p id="saved-load-confirm-body" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        A game session is currently active. End the current game and load this saved item?
+      </p>
+      <div class="flex items-center justify-end gap-2 pt-1">
+        <button type="button" onclick="closeSavedLoadConfirmModal()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-xs font-bold cursor-pointer">
+          Keep Playing
+        </button>
+        <button type="button" id="saved-load-confirm-btn" onclick="confirmLoadPendingSavedTopic()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-amber-500 hover:from-rose-400 hover:to-amber-400 text-white font-black text-xs shadow cursor-pointer">
+          End Current Game &amp; Load
+        </button>
+      </div>
+    </div>
+  </div>
+
   <script>
     if (typeof Object.entries !== "function") {
       Object.entries = function(obj) {
@@ -4105,14 +4151,14 @@
     gameState.stacyMode = Number(gameState.stacyMode) === 1 ? 1 : 0;
     gameState.knockarooMode = Boolean(gameState.knockarooMode);
     gameState.totalRounds = Math.max(1, parseInt(gameState.totalRounds) || 5);
-    gameState.questionsPerRound = 1;
+    gameState.questionsPerRound = gameState.knockarooMode ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
     if (CARD_POINT_TIERS.indexOf(Number(gameState.pointsPerRound)) === -1) {
       gameState.pointsPerRound = cardPointValues[0];
     } else {
       cardPointValues[0] = Number(gameState.pointsPerRound);
     }
     gameState.currentRound = Math.max(1, parseInt(gameState.currentRound) || 1);
-    gameState.currentQuestionInRound = 1;
+    gameState.currentQuestionInRound = Math.max(1, Math.min(gameState.questionsPerRound, parseInt(gameState.currentQuestionInRound) || 1));
     gameState.roundStarted = Boolean(gameState.roundStarted);
 
     var knockarooState = {
@@ -4245,6 +4291,11 @@
         lingoState.setupSeen = Boolean(savedLingoRaw.setupSeen);
       }
     } catch (e) {}
+    if (lingoState.enabled) {
+      gameState.knockarooMode = false;
+      gameState.questionsPerRound = 1;
+      gameState.currentQuestionInRound = 1;
+    }
 
     var activeLingoPreset = localStorage.getItem("nellieb_lingo_preset") || "all";
     var selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
@@ -6086,10 +6137,50 @@
       }
     }
 
+    function isQprLockedBySubmode() {
+      var kToggle = document.getElementById("game-mode-knockaroo-toggle");
+      var lToggle = document.getElementById("game-mode-lingo-toggle");
+      var kOn = kToggle ? kToggle.getAttribute("aria-checked") === "true" : Boolean(gameState.knockarooMode);
+      var lOn = lToggle ? lToggle.getAttribute("aria-checked") === "true" : Boolean(lingoState.enabled);
+      return Boolean(kOn || lOn);
+    }
+
+    function syncGameQprInputState(useSavedValue) {
+      var qprInput = document.getElementById("game-qpr-input");
+      var lockIcon = document.getElementById("game-qpr-lock-icon");
+      if (!qprInput) return;
+      var locked = isQprLockedBySubmode();
+      if (locked) {
+        qprInput.value = 1;
+        qprInput.disabled = true;
+        qprInput.readOnly = true;
+        qprInput.setAttribute("aria-disabled", "true");
+        qprInput.title = "Locked to 1 per round in Knockaroo & Langomizer";
+        qprInput.className = "w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-400 dark:text-slate-500 opacity-75 cursor-not-allowed select-none";
+        if (lockIcon) lockIcon.classList.remove("hidden");
+      } else {
+        qprInput.disabled = false;
+        qprInput.readOnly = false;
+        qprInput.removeAttribute("aria-disabled");
+        qprInput.min = "1";
+        qprInput.max = "25";
+        if (useSavedValue) {
+          qprInput.value = Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
+        } else {
+          qprInput.value = Math.max(1, Math.min(25, parseInt(qprInput.value) || parseInt(gameState.questionsPerRound) || 1));
+        }
+        qprInput.title = "Number of questions per round (1 - 25)";
+        qprInput.className = "w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500";
+        if (lockIcon) lockIcon.classList.add("hidden");
+      }
+    }
+
     function toggleKnockarooMode() {
       gameState.knockarooMode = !gameState.knockarooMode;
       var turnedOffLingo = false;
       if (gameState.knockarooMode) {
+        gameState.questionsPerRound = 1;
+        gameState.currentQuestionInRound = 1;
         if (lingoState.enabled) {
           lingoState.enabled = false;
           turnedOffLingo = true;
@@ -6108,6 +6199,7 @@
       saveGameState();
       updateKnockarooModeCheckboxUI();
       updateLingoControlsUI();
+      syncGameQprInputState(false);
       updateScoresSaveButtonLabel();
       if (turnedOffLingo) {
         updateGameModeUI();
@@ -6123,17 +6215,13 @@
       scoresModalOpenedForGameMode = Boolean(focusGameMode);
       var cb = document.getElementById("game-mode-enabled-checkbox");
       var roundsInput = document.getElementById("game-rounds-input");
-      var qprInput = document.getElementById("game-qpr-input");
 
       if (cb) cb.checked = Boolean(gameState.enabled);
       if (roundsInput) roundsInput.value = gameState.totalRounds;
-      if (qprInput) {
-        qprInput.value = 1;
-        qprInput.disabled = true;
-      }
       updateStacyModeCheckboxUI();
       updateKnockarooModeCheckboxUI();
       updateLingoControlsUI();
+      syncGameQprInputState(true);
 
       populateScoresTable();
       updatePlayerCountBadge();
@@ -6171,6 +6259,7 @@
       saveGameState();
       updateToggleUI();
       updateGameModeUI();
+      syncGameQprInputState(false);
       updateScoresSaveButtonLabel();
       renderTopicCards();
       if (!isKnockarooActive() && cardCountView === 1 && !cardRevealedStates[0]) {
@@ -6218,9 +6307,12 @@
         }
         if (statusPill) {
           statusPill.classList.remove("hidden");
+          var qTag = (!kActive && !lingoOn && gameState.questionsPerRound > 1)
+            ? (" • Q" + gameState.currentQuestionInRound + "/" + gameState.questionsPerRound)
+            : "";
           statusPill.innerText = kActive
             ? ("🚪 R" + gameState.currentRound + "/" + gameState.totalRounds)
-            : ("Round " + gameState.currentRound + " of " + gameState.totalRounds);
+            : ("Round " + gameState.currentRound + " of " + gameState.totalRounds + qTag);
         }
         if (roundBadge) {
           roundBadge.classList.remove("hidden");
@@ -6675,6 +6767,8 @@
         return p.name === winnerPlayer.name;
       });
 
+      var winnerCharIdx = getEffectivePlayerCharacterIdx(winnerPlayer, newRank >= 0 ? newRank : 0);
+
       advanceRoundCounterAfterWinner();
 
       pendingWinnerCelebrationData = {
@@ -6684,7 +6778,9 @@
         roundNumber: completedRoundNum,
         totalRounds: gameState.totalRounds,
         isFinalRound: wasFinalRound,
+        isKnockaroo: true,
         stacyHeist: stacyHeist,
+        characterIdx: winnerCharIdx,
         avatar: getFunWinnerAvatar(winnerPlayer.name, newRank >= 0 ? newRank : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
@@ -6891,11 +6987,15 @@
       } else {
         var ptsFormatted = Number(gameState.pointsPerRound).toLocaleString();
         listEl.innerHTML = sessionScores.map(function(player, idx) {
-          var avatarEmoji = getFunWinnerAvatar(player.name, idx);
+          var charIdx = getEffectivePlayerCharacterIdx(player, idx);
+          var isNelliePlayer = String(player.name || "").trim().toLowerCase() === "nellie";
+          var avatarHtml = isNelliePlayer
+            ? '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-contain">'
+            : buildParadeCharacterPreviewSvg(charIdx);
           var btnPad = isCompactSingle ? "p-2 sm:p-2.5" : "p-3";
           return '<button onclick="awardRoundPointsToPlayer(' + idx + ')" class="w-full min-w-0 ' + btnPad + ' rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-gradient-to-r hover:from-amber-500/20 hover:to-pink-500/20 border-2 border-slate-200 dark:border-slate-700 hover:border-amber-400 text-left transition-all cursor-pointer flex items-center justify-between gap-2 group overflow-hidden">' +
             '<div class="flex items-center gap-2 min-w-0 flex-1">' +
-              '<span class="w-7 h-7 rounded-xl bg-amber-500/20 text-base flex items-center justify-center shrink-0">' + avatarEmoji + '</span>' +
+              '<span class="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-400/30 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">' + avatarHtml + '</span>' +
               '<span class="font-extrabold text-sm text-slate-900 dark:text-white truncate group-hover:text-amber-500 transition-colors">' + escapeHtml(player.name) + '</span>' +
             '</div>' +
             '<span class="text-xs font-black text-emerald-500 shrink-0">+' + ptsFormatted + '</span>' +
@@ -6991,6 +7091,8 @@
         return p.name === player.name && p.points === player.points;
       });
 
+      var winnerCharIdx = getEffectivePlayerCharacterIdx(player, newRank >= 0 ? newRank : 0);
+
       var modal = document.getElementById("round-winner-modal");
       if (modal) modal.classList.add("hidden");
 
@@ -7004,7 +7106,9 @@
         roundNumber: completedRoundNum,
         totalRounds: gameState.totalRounds,
         isFinalRound: wasFinalRound,
+        isKnockaroo: false,
         stacyHeist: stacyHeist,
+        characterIdx: winnerCharIdx,
         avatar: getFunWinnerAvatar(player.name, newRank >= 0 ? newRank : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
@@ -7033,13 +7137,20 @@
       var stacySpeechEl = document.getElementById("stacy-speech-bubble");
       var actionsWrap = document.getElementById("celebration-actions-wrap");
       var continueBtn = document.getElementById("celebration-continue-btn");
+      var knockarooBtn = document.getElementById("celebration-knockaroo-btn");
       var finalActions = document.getElementById("celebration-final-round-actions");
       var hostSpeechEl = document.getElementById("host-speech-bubble");
       if (!modal || !cardEl) return;
 
       var isFinal = Boolean(data.isFinalRound);
+      var knockarooPlaying = Boolean(data.isKnockaroo || isKnockarooActive());
       var useWideCompactLayout = isFinal || cardCountView === 1;
       var hostGoodJobText = "Good Job " + String(data.name || "Winner").trim();
+
+      if (knockarooBtn) {
+        if (knockarooPlaying) knockarooBtn.classList.add("hidden");
+        else knockarooBtn.classList.remove("hidden");
+      }
 
       if (useWideCompactLayout) {
         cardEl.className = isFinal
@@ -7131,7 +7242,16 @@
         if (stacyPillEl) stacyPillEl.classList.add("hidden");
       }
 
-      if (avatarEl) avatarEl.innerText = data.avatar || "👑";
+      if (avatarEl) {
+        var isNellieWin = String(data.name || "").trim().toLowerCase() === "nellie";
+        if (isNellieWin) {
+          avatarEl.innerHTML = '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-contain">';
+        } else if (typeof data.characterIdx === "number" && data.characterIdx >= 0 && data.characterIdx < PARADE_PLAYER_STYLES.length) {
+          avatarEl.innerHTML = buildParadeCharacterPreviewSvg(data.characterIdx);
+        } else {
+          avatarEl.innerText = data.avatar || "👑";
+        }
+      }
       if (nameEl) nameEl.innerText = data.name;
       if (ptsEl) {
         ptsEl.innerText = "+" + Number(data.pointsEarned).toLocaleString() + " " + t("ptsSuffix") + " • Total: " + Number(data.totalPoints).toLocaleString() + " " + t("ptsSuffix");
@@ -7143,23 +7263,33 @@
     }
 
     var PARADE_PLAYER_STYLES = [
-      { jacket: "#EC4899", trim: "#FDE047", camisole: "#FFFDF7", pants: "#86198F", shoe: "#F59E0B", hair: "#5C2D0C", skin: "#F7B787", gem: "#00F2FE", gag: "star_shades", gagColor: "#FACC15", prop: "star_wand" },
-      { jacket: "#2563EB", trim: "#FACC15", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#38BDF8", hair: "#1E293B", skin: "#C98256", gem: "#F472B6", gag: "dj_headphones", gagColor: "#22D3EE", prop: "mic" },
-      { jacket: "#7C3AED", trim: "#FDE047", camisole: "#FFFBEB", pants: "#3B0764", shoe: "#FACC15", hair: "#EAB308", skin: "#FFE3C6", gem: "#22D3EE", gag: "royal_crown", gagColor: "#FACC15", prop: "star_wand" },
-      { jacket: "#059669", trim: "#FDE047", camisole: "#FFFFFF", pants: "#064E3B", shoe: "#34D399", hair: "#78350F", skin: "#F9D0B4", gem: "#FACC15", gag: "frog_hat", gagColor: "#22C55E", prop: "star_wand" },
-      { jacket: "#EA580C", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#7C2D12", shoe: "#FACC15", hair: "#FBBF24", skin: "#F4B98E", gem: "#38BDF8", gag: "skater_cap", gagColor: "#EC4899", prop: "mic" },
-      { jacket: "#4F46E5", trim: "#FDE047", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#FACC15", hair: "#E2E8F0", skin: "#E8B088", gem: "#F43F5E", gag: "cozy_wizard", gagColor: "#6366F1", prop: "star_wand" },
-      { jacket: "#DB2777", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#500724", shoe: "#F59E0B", hair: "#3F200E", skin: "#9A5D3C", gem: "#34D399", gag: "disco_afro", gagColor: "#FACC15", prop: "mic" },
-      { jacket: "#0891B2", trim: "#FDE047", camisole: "#FFFFFF", pants: "#164E63", shoe: "#FBBF24", hair: "#1F2937", skin: "#F7C8A6", gem: "#22D3EE", gag: "panda_beanie", gagColor: "#FFFFFF", prop: "star_wand" },
-      { jacket: "#CA8A04", trim: "#FEF08A", camisole: "#FFFFFF", pants: "#422006", shoe: "#F8FAFC", hair: "#451A03", skin: "#D9946A", gem: "#F472B6", gag: "dapper_tophat", gagColor: "#0F172A", prop: "mic" },
-      { jacket: "#E11D48", trim: "#FDE047", camisole: "#FFFFFF", pants: "#4C0519", shoe: "#38BDF8", hair: "#B45309", skin: "#F5BA8C", gem: "#22D3EE", gag: "space_bubble", gagColor: "#38BDF8", prop: "star_wand" }
+      { id: "star_shades", name: "Star Shades", icon: "😎", jacket: "#EC4899", trim: "#FDE047", camisole: "#FFFDF7", pants: "#86198F", shoe: "#F59E0B", hair: "#5C2D0C", skin: "#F7B787", gem: "#00F2FE", gag: "star_shades", gagColor: "#FACC15", prop: "star_wand" },
+      { id: "dj_headphones", name: "DJ Beats", icon: "🎧", jacket: "#2563EB", trim: "#FACC15", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#38BDF8", hair: "#1E293B", skin: "#C98256", gem: "#F472B6", gag: "dj_headphones", gagColor: "#22D3EE", prop: "mic" },
+      { id: "royal_crown", name: "Royal Crown", icon: "👑", jacket: "#7C3AED", trim: "#FDE047", camisole: "#FFFBEB", pants: "#3B0764", shoe: "#FACC15", hair: "#EAB308", skin: "#FFE3C6", gem: "#22D3EE", gag: "royal_crown", gagColor: "#FACC15", prop: "star_wand" },
+      { id: "frog_hat", name: "Froggy Hat", icon: "🐸", jacket: "#059669", trim: "#FDE047", camisole: "#FFFFFF", pants: "#064E3B", shoe: "#34D399", hair: "#78350F", skin: "#F9D0B4", gem: "#FACC15", gag: "frog_hat", gagColor: "#22C55E", prop: "star_wand" },
+      { id: "skater_cap", name: "Skater Cap", icon: "🧢", jacket: "#EA580C", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#7C2D12", shoe: "#FACC15", hair: "#FBBF24", skin: "#F4B98E", gem: "#38BDF8", gag: "skater_cap", gagColor: "#EC4899", prop: "mic" },
+      { id: "cozy_wizard", name: "Cozy Wizard", icon: "🧙", jacket: "#4F46E5", trim: "#FDE047", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#FACC15", hair: "#E2E8F0", skin: "#E8B088", gem: "#F43F5E", gag: "cozy_wizard", gagColor: "#6366F1", prop: "star_wand" },
+      { id: "disco_afro", name: "Disco Afro", icon: "🪩", jacket: "#DB2777", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#500724", shoe: "#F59E0B", hair: "#3F200E", skin: "#9A5D3C", gem: "#34D399", gag: "disco_afro", gagColor: "#FACC15", prop: "mic" },
+      { id: "panda_beanie", name: "Panda Beanie", icon: "🐼", jacket: "#0891B2", trim: "#FDE047", camisole: "#FFFFFF", pants: "#164E63", shoe: "#FBBF24", hair: "#1F2937", skin: "#F7C8A6", gem: "#22D3EE", gag: "panda_beanie", gagColor: "#FFFFFF", prop: "star_wand" },
+      { id: "dapper_tophat", name: "Top Hat", icon: "🎩", jacket: "#CA8A04", trim: "#FEF08A", camisole: "#FFFFFF", pants: "#422006", shoe: "#F8FAFC", hair: "#451A03", skin: "#D9946A", gem: "#F472B6", gag: "dapper_tophat", gagColor: "#0F172A", prop: "mic" },
+      { id: "space_bubble", name: "Space Bubble", icon: "🚀", jacket: "#E11D48", trim: "#FDE047", camisole: "#FFFFFF", pants: "#4C0519", shoe: "#38BDF8", hair: "#B45309", skin: "#F5BA8C", gem: "#22D3EE", gag: "space_bubble", gagColor: "#38BDF8", prop: "star_wand" }
     ];
 
-    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot) {
-      var palette = PARADE_PLAYER_STYLES[(typeof styleSlot === "number" ? styleSlot : idx) % PARADE_PLAYER_STYLES.length];
-      var animDelay = ((idx % 4) * 0.11).toFixed(2);
+    function getEffectivePlayerCharacterIdx(playerObj, fallbackIdx) {
+      if (playerObj && typeof playerObj.characterIdx === "number" && !isNaN(playerObj.characterIdx)) {
+        var idx = Math.floor(playerObj.characterIdx);
+        if (idx >= 0 && idx < PARADE_PLAYER_STYLES.length) return idx;
+      }
+      var nameStr = playerObj && playerObj.name ? String(playerObj.name).trim() : "";
+      if (nameStr) {
+        var hash = 0;
+        for (var i = 0; i < nameStr.length; i++) hash = (hash * 31 + nameStr.charCodeAt(i)) % PARADE_PLAYER_STYLES.length;
+        return Math.abs(hash + (Number(fallbackIdx) || 0)) % PARADE_PLAYER_STYLES.length;
+      }
+      return Math.abs(Number(fallbackIdx) || 0) % PARADE_PLAYER_STYLES.length;
+    }
 
-      // Shared warm cute cartoon face base (NO creepy giant staring sclera!)
+    function buildParadeHeadMarkup(palette) {
       var cuteEyes =
         '<path d="M23.5 21.5 Q26.2 19.5 28.8 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
         '<path d="M35.2 21.5 Q37.8 19.5 40.5 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
@@ -7283,6 +7413,21 @@
           '<path d="M21 15 Q26 10 34 11" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7" fill="none"/>';
       }
 
+      return headMarkup;
+    }
+
+    function buildParadeCharacterPreviewSvg(styleSlot) {
+      var palette = PARADE_PLAYER_STYLES[(Number(styleSlot) || 0) % PARADE_PLAYER_STYLES.length];
+      return '<svg class="w-full h-full overflow-visible" viewBox="10 0 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        buildParadeHeadMarkup(palette) +
+      '</svg>';
+    }
+
+    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot) {
+      var palette = PARADE_PLAYER_STYLES[(typeof styleSlot === "number" ? styleSlot : idx) % PARADE_PLAYER_STYLES.length];
+      var animDelay = ((idx % 4) * 0.11).toFixed(2);
+      var headMarkup = buildParadeHeadMarkup(palette);
+
       var propMarkup = palette.prop === "mic"
         ? '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
           '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>'
@@ -7301,7 +7446,7 @@
             '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
           '</g>' +
           '<path d="M22 51 H42 L43 59 H21 Z" fill="' + palette.pants + '"/>' +
-          '<rect x="27.5" y="34" width="9" height="8" fill="' + palette.skin + '"/>' +
+          '<rect x="26.5" y="34" width="11" height="8" fill="' + palette.skin + '"/>' +
           '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + palette.camisole + '"/>' +
           '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
           '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
@@ -7316,7 +7461,9 @@
             '<circle cx="53.5" cy="35.5" r="3.2" fill="' + palette.skin + '"/>' +
             propMarkup +
           '</g>' +
-          headMarkup +
+          '<g transform="translate(32, 37) scale(1.4) translate(-32, -37)">' +
+            headMarkup +
+          '</g>' +
         '</svg>';
     }
 
@@ -7740,7 +7887,10 @@
           nellieIsPlaying = true;
           continue;
         }
-        paradePlayers.push(pName);
+        var chosenChar = (typeof p.characterIdx === "number" && !isNaN(p.characterIdx))
+          ? Math.floor(p.characterIdx)
+          : null;
+        paradePlayers.push({ name: pName, characterIdx: chosenChar });
       }
 
       if (nellieBadgeEl) {
@@ -7755,15 +7905,18 @@
       if (playersContainer) {
         playersContainer.innerHTML = "";
         playersContainer.style.width = playersOffset + "px";
-        // Guarantee every player in the parade gets a completely distinct character archetype
-        var seed = paradePlayers.length ? (paradePlayers[0].charCodeAt(0) + (gameState.currentRound || 1)) : 0;
+        // Guarantee each player uses their chosen character or a distinct fallback archetype
+        var seed = paradePlayers.length ? (paradePlayers[0].name.charCodeAt(0) + (gameState.currentRound || 1)) : 0;
         for (var k = 0; k < paradePlayers.length; k++) {
           var followerEl = document.createElement("div");
           var leftPos = (paradePlayers.length - 1 - k) * slotWidth;
-          var uniqueStyleIdx = (seed + k) % PARADE_PLAYER_STYLES.length;
+          var pItem = paradePlayers[k];
+          var uniqueStyleIdx = (pItem.characterIdx !== null && pItem.characterIdx >= 0 && pItem.characterIdx < PARADE_PLAYER_STYLES.length)
+            ? pItem.characterIdx
+            : ((seed + k) % PARADE_PLAYER_STYLES.length);
           followerEl.className = "parade-player-follower parade-jumper-unit";
           followerEl.style.left = leftPos + "px";
-          followerEl.innerHTML = buildParadePlayerCharacterMarkup(paradePlayers[k], k, uniqueStyleIdx);
+          followerEl.innerHTML = buildParadePlayerCharacterMarkup(pItem.name, k, uniqueStyleIdx);
           playersContainer.appendChild(followerEl);
           units.push({
             el: followerEl,
@@ -8424,6 +8577,15 @@
       toggleTutorialModal(true);
     }
 
+    var returnToLingoSetupOnFilterClose = false;
+
+    function openFilterModalFromLingoSetup(kind) {
+      returnToLingoSetupOnFilterClose = true;
+      toggleLingoSetupModal(false);
+      if (kind === "presets") togglePresetsModal(true);
+      else toggleCategoriesModal(true);
+    }
+
     function togglePresetsModal(open) {
       var modal = document.getElementById("presets-modal");
       if (!modal) return;
@@ -8432,6 +8594,10 @@
         modal.classList.remove("hidden");
       } else {
         modal.classList.add("hidden");
+        if (returnToLingoSetupOnFilterClose) {
+          returnToLingoSetupOnFilterClose = false;
+          toggleLingoSetupModal(true);
+        }
       }
     }
 
@@ -8443,6 +8609,10 @@
         modal.classList.remove("hidden");
       } else {
         modal.classList.add("hidden");
+        if (returnToLingoSetupOnFilterClose) {
+          returnToLingoSetupOnFilterClose = false;
+          toggleLingoSetupModal(true);
+        }
       }
     }
 
@@ -8586,11 +8756,18 @@
     function setLingoMode(enabled) {
       var next = Boolean(enabled);
       lingoState.enabled = next;
-      if (next && gameState.knockarooMode) {
-        gameState.knockarooMode = false;
-        saveGameState();
-        updateKnockarooModeCheckboxUI();
-        updateScoresSaveButtonLabel();
+      if (next) {
+        if (gameState.knockarooMode) {
+          gameState.knockarooMode = false;
+          saveGameState();
+          updateKnockarooModeCheckboxUI();
+          updateScoresSaveButtonLabel();
+        }
+        if (gameState.questionsPerRound !== 1) {
+          gameState.questionsPerRound = 1;
+          gameState.currentQuestionInRound = 1;
+          saveGameState();
+        }
       }
       if (next && selectedLingoCategories.size === 0) {
         selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
@@ -8598,6 +8775,7 @@
       }
       saveLingoState();
       updateLingoControlsUI();
+      syncGameQprInputState(false);
       updateFilterButtonsUI();
       renderModePills();
       renderCategoryPills();
@@ -8616,6 +8794,7 @@
 
     function toggleLingoFromScoresModal() {
       setLingoMode(!lingoState.enabled);
+      syncGameQprInputState(false);
       updateScoresSaveButtonLabel();
     }
 
@@ -10589,7 +10768,7 @@
         bombModalTimeout = setTimeout(function() {
           bombModalTimeout = null;
           if (!gameState.enabled || cardCountView !== 1 || isRoundOrWinnerModalOpen()) return;
-          openRoundWinnerModal("Timer Expired");
+          advanceQuestionOrTriggerRoundEnd("Timer Expired");
         }, 710);
       }
     }
@@ -12116,13 +12295,50 @@
       else modal.classList.add("hidden");
     }
 
+    function buildScoreCharacterSelectHtml(selectedIdx) {
+      var opts = PARADE_PLAYER_STYLES.map(function(st, idx) {
+        var sel = (idx === selectedIdx) ? ' selected' : '';
+        return '<option value="' + idx + '"' + sel + '>' + st.icon + ' ' + escapeHtml(st.name) + '</option>';
+      }).join("");
+      return '<div class="flex items-center gap-1.5 min-w-[138px]">' +
+        '<span class="score-char-preview w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">' +
+          buildParadeCharacterPreviewSvg(selectedIdx) +
+        '</span>' +
+        '<select onchange="onScoreCharacterChange(this)" class="score-char flex-1 min-w-0 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-1.5 py-1 text-[11px] font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">' +
+          opts +
+        '</select>' +
+      '</div>';
+    }
+
+    function onScoreCharacterChange(selectEl) {
+      if (!selectEl) return;
+      var row = selectEl.closest(".score-row");
+      if (!row) return;
+      var preview = row.querySelector(".score-char-preview");
+      if (preview) {
+        preview.innerHTML = buildParadeCharacterPreviewSvg(parseInt(selectEl.value) || 0);
+      }
+    }
+
+    function getNextUnusedCharacterIdx() {
+      var used = {};
+      var selects = document.querySelectorAll("#scores-table-body .score-char");
+      selects.forEach(function(sel) {
+        used[parseInt(sel.value) || 0] = true;
+      });
+      for (var i = 0; i < PARADE_PLAYER_STYLES.length; i++) {
+        if (!used[i]) return i;
+      }
+      return selects.length % PARADE_PLAYER_STYLES.length;
+    }
+
     function populateScoresTable() {
       var tbody = document.getElementById("scores-table-body");
       if (!tbody) return;
 
       var cappedScores = sessionScores.slice(0, MAX_GAME_PLAYERS);
       if (cappedScores.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-6 text-slate-400 text-xs">' + escapeHtml(t("emptyPodium")) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-400 text-xs">' + escapeHtml(t("emptyPodium")) + '</td></tr>';
         updatePlayerCountBadge();
         return;
       }
@@ -12131,17 +12347,19 @@
         return (parseInt(b.points) || 0) - (parseInt(a.points) || 0);
       });
 
-      tbody.innerHTML = sortedScores.map(function(item) {
+      tbody.innerHTML = sortedScores.map(function(item, idx) {
+        var charIdx = getEffectivePlayerCharacterIdx(item, idx);
         return '<tr class="score-row">' +
-          '<td class="p-2"><input type="text" value="' + escapeQuotes(item.name) + '" placeholder="' + escapeQuotes(t("thUser")) + '" class="score-name w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
-          '<td class="p-2"><input type="number" value="' + item.points + '" placeholder="0" class="score-pts w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
-          '<td class="p-2 text-center"><button onclick="removeScoreRow(this)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" title="' + escapeQuotes(t("thAction")) + '"><i class="fa-solid fa-trash-can text-xs"></i></button></td>' +
+          '<td class="p-2"><input type="text" value="' + escapeQuotes(item.name) + '" placeholder="' + escapeQuotes(t("thUser")) + '" class="score-name w-full min-w-[85px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
+          '<td class="p-2">' + buildScoreCharacterSelectHtml(charIdx) + '</td>' +
+          '<td class="p-2"><input type="number" value="' + item.points + '" placeholder="0" class="score-pts w-full min-w-[64px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
+          '<td class="p-2 text-center"><button onclick="removeScoreRow(this)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer" title="' + escapeQuotes(t("thAction")) + '"><i class="fa-solid fa-trash-can text-xs"></i></button></td>' +
         '</tr>';
       }).join("");
       updatePlayerCountBadge();
     }
 
-    function addScoreRow(name, points) {
+    function addScoreRow(name, points, characterIdx) {
       var tbody = document.getElementById("scores-table-body");
       if (!tbody) return;
 
@@ -12155,11 +12373,16 @@
         return;
       }
 
+      var chosenChar = (typeof characterIdx === "number" && !isNaN(characterIdx))
+        ? (Math.abs(Math.floor(characterIdx)) % PARADE_PLAYER_STYLES.length)
+        : getNextUnusedCharacterIdx();
+
       var tr = document.createElement("tr");
       tr.className = "score-row";
-      tr.innerHTML = '<td class="p-2"><input type="text" value="' + escapeQuotes(name || "") + '" placeholder="' + escapeQuotes(t("thUser")) + '" class="score-name w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
-        '<td class="p-2"><input type="number" value="' + (points || 0) + '" placeholder="0" class="score-pts w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
-        '<td class="p-2 text-center"><button onclick="removeScoreRow(this)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" title="' + escapeQuotes(t("thAction")) + '"><i class="fa-solid fa-trash-can text-xs"></i></button></td>';
+      tr.innerHTML = '<td class="p-2"><input type="text" value="' + escapeQuotes(name || "") + '" placeholder="' + escapeQuotes(t("thUser")) + '" class="score-name w-full min-w-[85px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
+        '<td class="p-2">' + buildScoreCharacterSelectHtml(chosenChar) + '</td>' +
+        '<td class="p-2"><input type="number" value="' + (points || 0) + '" placeholder="0" class="score-pts w-full min-w-[64px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
+        '<td class="p-2 text-center"><button onclick="removeScoreRow(this)" class="p-1 rounded text-red-500 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors cursor-pointer" title="' + escapeQuotes(t("thAction")) + '"><i class="fa-solid fa-trash-can text-xs"></i></button></td>';
       tbody.appendChild(tr);
       updatePlayerCountBadge();
     }
@@ -12182,7 +12405,7 @@
       if (tr) tr.remove();
       var tbody = document.getElementById("scores-table-body");
       if (tbody && tbody.querySelectorAll(".score-row").length === 0) {
-        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-6 text-slate-400 text-xs">' + escapeHtml(t("emptyPodium")) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-400 text-xs">' + escapeHtml(t("emptyPodium")) + '</td></tr>';
       }
       updatePlayerCountBadge();
     }
@@ -12190,7 +12413,7 @@
     function clearAllScores() {
       var tbody = document.getElementById("scores-table-body");
       if (tbody) {
-        tbody.innerHTML = '<tr><td colspan="3" class="text-center py-6 text-slate-400 text-xs">' + escapeHtml(t("emptyPodium")) + '</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-400 text-xs">' + escapeHtml(t("emptyPodium")) + '</td></tr>';
       }
       updatePlayerCountBadge();
     }
@@ -12198,14 +12421,16 @@
     function saveAndApplyScores() {
       var rows = document.querySelectorAll("#scores-table-body .score-row");
       var newScores = [];
-      rows.forEach(function(row) {
+      rows.forEach(function(row, idx) {
         if (newScores.length >= MAX_GAME_PLAYERS) return;
         var nameInput = row.querySelector(".score-name");
         var ptsInput = row.querySelector(".score-pts");
+        var charSelect = row.querySelector(".score-char");
         var name = nameInput ? nameInput.value.trim() : "";
         var pts = ptsInput ? parseInt(ptsInput.value) || 0 : 0;
+        var charIdx = charSelect ? (parseInt(charSelect.value) || 0) : (idx % PARADE_PLAYER_STYLES.length);
         if (name) {
-          newScores.push({ name: name, points: pts });
+          newScores.push({ name: name, points: pts, characterIdx: charIdx });
         }
       });
 
@@ -12216,6 +12441,7 @@
       var stacyToggle = document.getElementById("game-mode-stacy-toggle");
       var knockarooToggle = document.getElementById("game-mode-knockaroo-toggle");
       var roundsInput = document.getElementById("game-rounds-input");
+      var qprInput = document.getElementById("game-qpr-input");
 
       gameState.enabled = cb ? Boolean(cb.checked) : gameState.enabled;
       if (stacyToggle) {
@@ -12230,15 +12456,18 @@
         updateLingoControlsUI();
       }
       if (gameState.enabled && gameState.knockarooMode && sessionScores.length === 0) {
-        sessionScores.push({ name: "Player 1", points: 0 });
+        sessionScores.push({ name: "Player 1", points: 0, characterIdx: 0 });
       }
       localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
 
       gameState.totalRounds = Math.max(1, parseInt(roundsInput && roundsInput.value) || 5);
-      gameState.questionsPerRound = 1;
+      var qprLocked = Boolean(gameState.knockarooMode || lingoState.enabled);
+      gameState.questionsPerRound = qprLocked ? 1 : Math.max(1, Math.min(25, parseInt(qprInput && qprInput.value) || 1));
       if (gameState.currentRound > gameState.totalRounds) {
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
+      } else {
+        gameState.currentQuestionInRound = Math.max(1, Math.min(gameState.questionsPerRound, parseInt(gameState.currentQuestionInRound) || 1));
       }
 
       var startingGame = (gameState.enabled && (!gameState.roundStarted || scoresModalOpenedForGameMode));
@@ -12604,8 +12833,9 @@
       showToast("Cleared saved topics", "info");
     }
 
-    function loadSavedTopicToFirstCard(id) {
-      var tp = resolveSavedTopicById(id);
+    var pendingSavedTopicLoadId = null;
+
+    function executeLoadSavedTopicToFirstCard(tp) {
       if (!tp) return;
       clearCardTypingTimer(0);
       clearCardCameo(0);
@@ -12624,6 +12854,79 @@
       translateThenTypeCard(0, currentTopics[0], true);
       if (cardCountView === 1) resetBombTimer(false);
       showToast("Loaded saved topic!", "success");
+    }
+
+    function openSavedLoadConfirmModal(id, isGameActive, isModeMismatch) {
+      pendingSavedTopicLoadId = id;
+      var modal = document.getElementById("saved-load-confirm-modal");
+      var titleEl = document.getElementById("saved-load-confirm-title");
+      var bodyEl = document.getElementById("saved-load-confirm-body");
+      var btnEl = document.getElementById("saved-load-confirm-btn");
+      if (!modal) return;
+      if (isGameActive) {
+        if (titleEl) titleEl.innerText = "End Current Game?";
+        if (bodyEl) bodyEl.innerText = "A game session is currently playing. End the current game and load this saved item?";
+        if (btnEl) btnEl.innerText = "End Current Game & Load";
+      } else if (isModeMismatch) {
+        if (titleEl) titleEl.innerText = "Switch Mode?";
+        if (bodyEl) bodyEl.innerText = "This saved item is from another deck mode. Switch modes and load it?";
+        if (btnEl) btnEl.innerText = "Switch & Load";
+      }
+      modal.classList.remove("hidden");
+    }
+
+    function closeSavedLoadConfirmModal() {
+      pendingSavedTopicLoadId = null;
+      var modal = document.getElementById("saved-load-confirm-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function confirmLoadPendingSavedTopic() {
+      var id = pendingSavedTopicLoadId;
+      closeSavedLoadConfirmModal();
+      if (!id) return;
+      var tp = resolveSavedTopicById(id);
+      if (!tp) return;
+
+      if (gameState.enabled || isKnockarooActive()) {
+        if (knockarooState.roundCompleteTimer) {
+          clearTimeout(knockarooState.roundCompleteTimer);
+          knockarooState.roundCompleteTimer = null;
+        }
+        pauseBombTimerSilently();
+        gameState.enabled = false;
+        gameState.knockarooMode = false;
+        gameState.roundStarted = false;
+        gameState.currentQuestionInRound = 1;
+        restorePartyModeCategories(false);
+        saveGameState();
+        updateKnockarooModeCheckboxUI();
+      }
+
+      var targetLingo = Boolean(tp.isLingo);
+      if (lingoState.enabled !== targetLingo) {
+        lingoState.enabled = targetLingo;
+        saveLingoState();
+      }
+      updateLingoControlsUI();
+      updateFilterButtonsUI();
+      renderModePills();
+      renderCategoryPills();
+      updateToggleUI();
+      updateGameModeUI();
+      executeLoadSavedTopicToFirstCard(tp);
+    }
+
+    function loadSavedTopicToFirstCard(id) {
+      var tp = resolveSavedTopicById(id);
+      if (!tp) return;
+      var gameActive = Boolean(gameState.enabled || isKnockarooActive());
+      var modeMismatch = Boolean(tp.isLingo) !== isLingoModeActive();
+      if (gameActive || modeMismatch) {
+        openSavedLoadConfirmModal(id, gameActive, modeMismatch);
+        return;
+      }
+      executeLoadSavedTopicToFirstCard(tp);
     }
 
     function fallbackCopyTextToClipboard(text) {
