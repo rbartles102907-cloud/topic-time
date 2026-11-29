@@ -43,23 +43,111 @@
     .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.5); }
     .dark .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
 
-    #language-select {
+    #language-select,
+    #lingo-primary-select,
+    #lingo-learn-select,
+    #lingo-modal-primary-select,
+    #lingo-modal-learn-select {
       color: #0f172a;
       background-color: transparent;
+      color-scheme: light;
     }
-    .dark #language-select {
-      color: #ffffff;
+    #language-select:hover,
+    #lingo-primary-select:hover,
+    #lingo-learn-select:hover,
+    #lingo-modal-primary-select:hover,
+    #lingo-modal-learn-select:hover,
+    #language-select:focus,
+    #lingo-primary-select:focus,
+    #lingo-learn-select:focus,
+    #lingo-modal-primary-select:focus,
+    #lingo-modal-learn-select:focus {
+      color: #0f172a;
+      background-color: #cbd5e1;
+    }
+    .dark #language-select,
+    .dark #lingo-primary-select,
+    .dark #lingo-learn-select,
+    .dark #lingo-modal-primary-select,
+    .dark #lingo-modal-learn-select {
+      color: #f8fafc;
       background-color: transparent;
+      color-scheme: dark;
     }
-    #language-select option {
+    .dark #language-select:hover,
+    .dark #lingo-primary-select:hover,
+    .dark #lingo-learn-select:hover,
+    .dark #lingo-modal-primary-select:hover,
+    .dark #lingo-modal-learn-select:hover,
+    .dark #language-select:focus,
+    .dark #lingo-primary-select:focus,
+    .dark #lingo-learn-select:focus,
+    .dark #lingo-modal-primary-select:focus,
+    .dark #lingo-modal-learn-select:focus {
+      color: #ffffff;
+      background-color: #334155;
+    }
+    #lingo-modal-primary-select,
+    #lingo-modal-learn-select {
+      background-color: #e2e8f0;
+    }
+    .dark #lingo-modal-primary-select,
+    .dark #lingo-modal-learn-select {
+      background-color: #1e293b;
+    }
+    #language-select option,
+    #lingo-primary-select option,
+    #lingo-learn-select option,
+    #lingo-modal-primary-select option,
+    #lingo-modal-learn-select option {
       color: #0f172a;
       background-color: #ffffff;
       font-weight: 700;
     }
-    .dark #language-select option {
+    #language-select option:hover,
+    #language-select option:focus,
+    #language-select option:checked,
+    #lingo-primary-select option:hover,
+    #lingo-primary-select option:focus,
+    #lingo-primary-select option:checked,
+    #lingo-learn-select option:hover,
+    #lingo-learn-select option:focus,
+    #lingo-learn-select option:checked,
+    #lingo-modal-primary-select option:hover,
+    #lingo-modal-primary-select option:focus,
+    #lingo-modal-primary-select option:checked,
+    #lingo-modal-learn-select option:hover,
+    #lingo-modal-learn-select option:focus,
+    #lingo-modal-learn-select option:checked {
+      color: #ffffff;
+      background-color: #4f46e5;
+    }
+    .dark #language-select option,
+    .dark #lingo-primary-select option,
+    .dark #lingo-learn-select option,
+    .dark #lingo-modal-primary-select option,
+    .dark #lingo-modal-learn-select option {
       color: #f8fafc;
       background-color: #0f172a;
       font-weight: 700;
+    }
+    .dark #language-select option:hover,
+    .dark #language-select option:focus,
+    .dark #language-select option:checked,
+    .dark #lingo-primary-select option:hover,
+    .dark #lingo-primary-select option:focus,
+    .dark #lingo-primary-select option:checked,
+    .dark #lingo-learn-select option:hover,
+    .dark #lingo-learn-select option:focus,
+    .dark #lingo-learn-select option:checked,
+    .dark #lingo-modal-primary-select option:hover,
+    .dark #lingo-modal-primary-select option:focus,
+    .dark #lingo-modal-primary-select option:checked,
+    .dark #lingo-modal-learn-select option:hover,
+    .dark #lingo-modal-learn-select option:focus,
+    .dark #lingo-modal-learn-select option:checked {
+      color: #ffffff;
+      background-color: #4f46e5;
     }
 
     .card-container { perspective: 1200px; overflow: visible !important; }
@@ -2206,6 +2294,8 @@
             <option value="de">Deutsch</option>
             <option value="pt">Português</option>
             <option value="it">Italiano</option>
+            <option value="sv">Svenska</option>
+            <option value="nl">Nederlands</option>
           </select>
           <button id="quick-es-toggle-btn" onclick="toggleSpanishEnglish()" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-black uppercase tracking-wider transition-colors cursor-pointer" title="Toggle between Spanish and English">
             ES
@@ -2285,6 +2375,17 @@
               <span id="game-mode-status-pill" class="hidden px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black leading-none tracking-wide whitespace-nowrap">Round 1 of 5</span>
             </button>
           </div>
+
+          <div id="deck-mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+            <button id="deck-topics-btn" onclick="setLingoMode(false)" class="h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Standard Conversation Topics">
+              <i class="fa-solid fa-comments text-[11px]"></i>
+              <span id="deck-topics-label">Topics</span>
+            </button>
+            <button id="deck-lingo-btn" onclick="openLingoModeOrToggle()" class="h-full px-2.5 sm:px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="Langomizer Language Learn Mode">
+              <span>🗣️</span>
+              <span id="deck-lingo-label">Langomizer</span>
+            </button>
+          </div>
         </div>
 
         <div id="presets-categories-group" class="flex items-center gap-2 shrink-0">
@@ -2299,6 +2400,34 @@
             <i class="fa-solid fa-layer-group text-pink-500 dark:text-pink-300"></i>
             <span id="categories-btn-label">Categories</span>
             <span id="active-categories-badge" class="px-1.5 py-0.5 rounded-md bg-pink-600 text-white text-[10px] font-black leading-none">10/10</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Langomizer Language Learning Control Bar -->
+      <div id="lingo-control-bar" class="hidden mt-2 px-3 py-2 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-amber-500/15 dark:from-cyan-950/75 dark:via-slate-900/95 dark:to-emerald-950/75 border border-cyan-400/50 dark:border-cyan-500/45 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-sm shrink-0">
+            <span>🗣️</span>
+            <span id="lingo-bar-brand-label">Langomizer</span>
+          </span>
+          <div class="flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl p-0.5 pl-2 shadow-sm">
+            <span id="lingo-bar-know-label" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">I Know:</span>
+            <select id="lingo-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1.5 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
+          </div>
+          <button type="button" onclick="swapLingoLanguages()" title="Swap Languages" aria-label="Swap Primary and Learning Languages" class="w-8 h-8 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-cyan-300 flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-sm">
+            <i class="fa-solid fa-right-left text-[11px]"></i>
+          </button>
+          <div class="flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl p-0.5 pl-2 shadow-sm">
+            <span id="lingo-bar-learn-label" class="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Learn:</span>
+            <select id="lingo-learn-select" onchange="setLingoLearnLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1.5 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 ml-auto">
+          <span id="lingo-word-count-badge" class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 border border-cyan-500/40 text-[10px] font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">1,000 Words</span>
+          <button type="button" onclick="toggleLingoSetupModal(true)" class="px-2.5 py-1 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[11px] flex items-center gap-1 shadow-sm cursor-pointer transition-colors">
+            <i class="fa-solid fa-language"></i>
+            <span id="lingo-setup-open-label">Language Setup</span>
           </button>
         </div>
       </div>
@@ -2781,6 +2910,65 @@
     </div>
   </div>
 
+  <!-- Langomizer Language Learn Setup Modal -->
+  <div id="lingo-setup-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+    <div onclick="toggleLingoSetupModal(false)" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative w-full max-w-lg bg-white dark:bg-slate-900 border-2 border-cyan-400/60 rounded-2xl p-5 shadow-2xl z-10 space-y-4 text-slate-800 dark:text-slate-100 max-h-[90vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 id="lingo-modal-title" class="font-black text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <span>🗣️</span>
+          <span>Langomizer Language Setup</span>
+        </h3>
+        <button onclick="toggleLingoSetupModal(false)" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 cursor-pointer">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+
+      <p id="lingo-modal-subtitle" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        The Coquí side shows the word in the language you want to learn - flip the card to check it in your primary language! Game Mode uses bite-sized 10–100 PTS cards.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
+          <label for="lingo-modal-primary-select" id="lingo-modal-primary-label" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            My Primary Language (Flip Reveal)
+          </label>
+          <select id="lingo-modal-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="w-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 cursor-pointer shadow-sm"></select>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-400/50 space-y-1.5">
+          <label for="lingo-modal-learn-select" id="lingo-modal-learn-label" class="block text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            Language to Learn (Coquí Side)
+          </label>
+          <select id="lingo-modal-learn-select" onchange="setLingoLearnLanguage(this.value)" class="w-full bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm"></select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-pink-500/10 border border-cyan-400/35">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">10–100 PTS</span>
+          <span id="lingo-modal-bank-status" class="text-xs font-bold text-slate-700 dark:text-slate-200">1,000 Words Loaded (8 Languages)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="toggleLingoSetupModal(false); togglePresetsModal(true);" class="px-2.5 py-1 rounded-lg bg-indigo-600/15 hover:bg-indigo-600/25 border border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-[11px] cursor-pointer">
+            <i class="fa-solid fa-sliders mr-1"></i> Presets
+          </button>
+          <button type="button" onclick="toggleLingoSetupModal(false); toggleCategoriesModal(true);" class="px-2.5 py-1 rounded-lg bg-pink-600/15 hover:bg-pink-600/25 border border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-[11px] cursor-pointer">
+            <i class="fa-solid fa-layer-group mr-1"></i> Categories
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <button type="button" onclick="setLingoMode(false); toggleLingoSetupModal(false);" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 cursor-pointer">
+          Topics Mode
+        </button>
+        <button type="button" id="lingo-start-btn" onclick="startLingoFromModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-emerald-500 to-teal-500 hover:from-cyan-400 hover:via-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs shadow-lg cursor-pointer transition-all">
+          Start Learning! <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Spotlight Interactive Guided Tour Modal -->
   <div id="tutorial-modal" class="hidden fixed inset-0 z-50">
     <!-- Clickable backdrop behind spotlight -->
@@ -2822,15 +3010,19 @@
         </button>
       </div>
 
-      <!-- Mode Track Selector (Game Mode vs Party Mode) -->
-      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-2 border-b border-slate-200 dark:border-slate-800 shrink-0">
-        <button id="tut-track-game" onclick="setTutorialStep(0)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+      <!-- Mode Track Selector (Game Mode vs Party Mode vs Langomizer) -->
+      <div class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-2 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <button id="tut-track-game" onclick="setTutorialStep(0)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer">
           <i class="fa-solid fa-gamepad"></i>
-          <span id="tut-track-game-label">Game Mode (1 - 5)</span>
+          <span id="tut-track-game-label" class="truncate">Game Mode (1 - 5)</span>
         </button>
-        <button id="tut-track-party" onclick="setTutorialStep(5)" class="py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+        <button id="tut-track-party" onclick="setTutorialStep(5)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer">
           <i class="fa-solid fa-champagne-glasses"></i>
-          <span id="tut-track-party-label">Party Mode (1, 2, 3)</span>
+          <span id="tut-track-party-label" class="truncate">Party Mode (1 - 3)</span>
+        </button>
+        <button id="tut-track-lingo" onclick="setTutorialStep(8)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer">
+          <span>🗣️</span>
+          <span id="tut-track-lingo-label" class="truncate">Langomizer</span>
         </button>
       </div>
 
@@ -2904,8 +3096,8 @@
             <span class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
               Points / Card
             </span>
-            <div title="Random card tiers: 100, 1,000, 2,500, 5,000, 7,500, 10,000" class="w-full bg-gradient-to-r from-amber-500/15 via-pink-500/15 to-cyan-500/15 border border-amber-400/50 rounded-xl px-2.5 py-1.5 text-[11px] font-black text-amber-700 dark:text-amber-300 flex items-center justify-between gap-1">
-              <span><i class="fa-solid fa-dice mr-1"></i>100 - 10,000</span>
+            <div id="gm-points-range-box" title="Random card tiers" class="w-full bg-gradient-to-r from-amber-500/15 via-pink-500/15 to-cyan-500/15 border border-amber-400/50 rounded-xl px-2.5 py-1.5 text-[11px] font-black text-amber-700 dark:text-amber-300 flex items-center justify-between gap-1">
+              <span id="gm-points-range-text"><i class="fa-solid fa-dice mr-1"></i>100 - 10,000</span>
               <span class="text-[9px] font-bold uppercase opacity-80">Random</span>
             </div>
           </div>
@@ -2966,13 +3158,37 @@
                 </span>
               </div>
               <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-                Mystery Door Game! Doors match player count — call a number to win random points in turn order
+                Mystery Door Game! Doors match player count - call a number to win random points in turn order
               </span>
             </div>
 
             <span id="knockaroo-switch-track" class="relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-slate-300 dark:bg-slate-700 border-2 border-cyan-400/75 transition-colors duration-200 shrink-0">
               <span id="knockaroo-switch-thumb" class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]">
                 🚪
+              </span>
+            </span>
+          </button>
+        </div>
+
+        <div class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25">
+          <button type="button" id="game-mode-lingo-toggle" role="switch" aria-checked="false" onclick="toggleLingoFromScoresModal()" class="w-full min-h-[52px] px-3 py-2 rounded-xl bg-white/75 dark:bg-slate-900/75 hover:bg-white dark:hover:bg-slate-800/90 border border-emerald-400/50 dark:border-emerald-500/45 flex items-center justify-between gap-3 cursor-pointer select-none transition-all active:scale-[0.99] touch-manipulation text-left shadow-sm">
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs sm:text-sm font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span>🗣️</span> <span>Activate Langomizer</span>
+                </span>
+                <span id="lingo-mode-status-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                  Off
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
+                Language Learning Deck (10–100 PTS)! Coquí shows target word, flip checks your language
+              </span>
+            </div>
+
+            <span id="lingo-switch-track" class="relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-slate-300 dark:bg-slate-700 border-2 border-emerald-400/75 transition-colors duration-200 shrink-0">
+              <span id="lingo-switch-thumb" class="w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]">
+                🗣️
               </span>
             </span>
           </button>
@@ -3098,6 +3314,11 @@
         <div id="celebration-actions-wrap" class="w-full flex flex-col items-center gap-2 shrink-0 max-w-full">
           <button id="celebration-continue-btn" onclick="closeWinnerCelebrationModal()" class="w-full py-2.5 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-pink-500 to-indigo-600 hover:from-amber-300 hover:via-pink-400 hover:to-indigo-500 text-slate-950 font-black text-sm shadow-lg transition-all cursor-pointer">
             Next Round <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+
+          <button id="celebration-knockaroo-btn" type="button" onclick="handleWinnerModalPlayKnockaroo()" class="w-full sm:w-auto py-2 px-3.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-amber-300 hover:from-cyan-300 hover:via-sky-300 hover:to-amber-200 text-slate-950 font-black text-xs shadow-lg border border-white/75 transition-all cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+            <span>🚪</span>
+            <span id="celebration-knockaroo-label">Play Knockaroo! (Level Up)</span>
           </button>
 
           <div id="celebration-final-round-actions" class="hidden flex flex-wrap items-center justify-center md:justify-end gap-2 w-full md:w-auto max-w-full shrink-0">
@@ -3837,9 +4058,15 @@
     var questionBanksLoaded = false;
 
     var CARD_POINT_TIERS = [100, 1000, 2500, 5000, 7500, 10000];
+    var LINGO_POINT_TIERS = [10, 20, 25, 30, 40, 50, 60, 75, 80, 90, 100];
+
+    function isLingoModeActive() {
+      return Boolean(typeof lingoState !== "undefined" && lingoState && lingoState.enabled);
+    }
 
     function pickRandomCardPoints() {
-      return CARD_POINT_TIERS[Math.floor(Math.random() * CARD_POINT_TIERS.length)];
+      var tiers = isLingoModeActive() ? LINGO_POINT_TIERS : CARD_POINT_TIERS;
+      return tiers[Math.floor(Math.random() * tiers.length)];
     }
 
     var cardPointValues = [
@@ -3936,9 +4163,158 @@
       { id: "funny", name: "Funny & Silly", desc: "Humor/Fun, Would You Rather, Did You Know? & Music", categories: ["Humor/Fun", "Would You Rather", "Did You Know?", "Music Fun Facts"] }
     ];
 
-    var SUPPORTED_LANGS = ["en", "es", "fr", "de", "pt", "it"];
+    var SUPPORTED_LANGS = ["en", "es", "fr", "de", "pt", "it", "sv", "nl"];
     var currentLanguage = normalizeLangCode(localStorage.getItem("nellieb_lang") || "en");
     var translationCache = JSON.parse(localStorage.getItem("nellieb_tx_cache") || "{}");
+
+    var LINGO_LANGUAGES = [
+      { code: "en", label: "English", flag: "🇺🇸", speech: "en-US" },
+      { code: "es", label: "Español", flag: "🇪🇸", speech: "es-ES" },
+      { code: "fr", label: "Français", flag: "🇫🇷", speech: "fr-FR" },
+      { code: "de", label: "Deutsch", flag: "🇩🇪", speech: "de-DE" },
+      { code: "pt", label: "Português", flag: "🇧🇷", speech: "pt-BR" },
+      { code: "it", label: "Italiano", flag: "🇮🇹", speech: "it-IT" },
+      { code: "sv", label: "Svenska", flag: "🇸🇪", speech: "sv-SE" },
+      { code: "nl", label: "Nederlands", flag: "🇳🇱", speech: "nl-NL" }
+    ];
+
+    var LINGO_CATEGORY_STYLES = {
+      "Home & Objects": { bg: "bg-amber-100 dark:bg-amber-950/80", text: "text-amber-800 dark:text-amber-200", border: "border-amber-300 dark:border-amber-600" },
+      "Food & Drink": { bg: "bg-rose-100 dark:bg-rose-950/80", text: "text-rose-700 dark:text-rose-200", border: "border-rose-300 dark:border-rose-600" },
+      "Action Verbs": { bg: "bg-emerald-100 dark:bg-emerald-950/80", text: "text-emerald-700 dark:text-emerald-200", border: "border-emerald-300 dark:border-emerald-600" },
+      "Adjectives & Feelings": { bg: "bg-purple-100 dark:bg-purple-950/80", text: "text-purple-700 dark:text-purple-200", border: "border-purple-300 dark:border-purple-600" },
+      "Nature & Animals": { bg: "bg-teal-100 dark:bg-teal-950/80", text: "text-teal-700 dark:text-teal-200", border: "border-teal-300 dark:border-teal-600" },
+      "People & Body": { bg: "bg-pink-100 dark:bg-pink-950/80", text: "text-pink-700 dark:text-pink-200", border: "border-pink-300 dark:border-pink-600" },
+      "Travel & Places": { bg: "bg-blue-100 dark:bg-blue-950/80", text: "text-blue-700 dark:text-blue-200", border: "border-blue-300 dark:border-blue-600" },
+      "Time & Everyday": { bg: "bg-indigo-100 dark:bg-indigo-950/80", text: "text-indigo-700 dark:text-indigo-200", border: "border-indigo-300 dark:border-indigo-600" },
+      "Colors, Numbers & Shapes": { bg: "bg-cyan-100 dark:bg-cyan-950/80", text: "text-cyan-700 dark:text-cyan-200", border: "border-cyan-300 dark:border-cyan-600" },
+      "Work, Tech & Hobbies": { bg: "bg-violet-100 dark:bg-violet-950/80", text: "text-violet-700 dark:text-violet-200", border: "border-violet-300 dark:border-violet-600" }
+    };
+
+    var LINGO_PRESET_MODES = [
+      { id: "all", name: "Complete 1,000 Words", desc: "All 10 vocabulary decks (nouns, verbs, adjectives & more)", categories: Object.keys(LINGO_CATEGORY_STYLES) },
+      { id: "nouns", name: "Everyday Nouns", desc: "Home, Food, Nature, People, Travel & Colors", categories: ["Home & Objects", "Food & Drink", "Nature & Animals", "People & Body", "Travel & Places", "Colors, Numbers & Shapes"] },
+      { id: "actions", name: "Verbs & Descriptions", desc: "Action Verbs, Adjectives & Feelings, and Time & Everyday", categories: ["Action Verbs", "Adjectives & Feelings", "Time & Everyday"] },
+      { id: "travel", name: "Travel & Dining", desc: "Travel & Places, Food & Drink, Time & Everyday", categories: ["Travel & Places", "Food & Drink", "Time & Everyday"] },
+      { id: "starter", name: "Quick Starter Pack", desc: "Home & Objects, Food & Drink, Action Verbs & Colors", categories: ["Home & Objects", "Food & Drink", "Action Verbs", "Colors, Numbers & Shapes"] }
+    ];
+
+    var LINGO_FALLBACK_WORDS = [
+      { id: 1, category: "Home & Objects", pos: "noun", words: { en: "Door", es: "Puerta", fr: "Porte", de: "Tür", pt: "Porta", it: "Porta", sv: "Dörr", nl: "Deur" } },
+      { id: 2, category: "Home & Objects", pos: "noun", words: { en: "Window", es: "Ventana", fr: "Fenêtre", de: "Fenster", pt: "Janela", it: "Finestra", sv: "Fönster", nl: "Raam" } },
+      { id: 3, category: "Home & Objects", pos: "noun", words: { en: "Table", es: "Mesa", fr: "Table", de: "Tisch", pt: "Mesa", it: "Tavolo", sv: "Bord", nl: "Tafel" } },
+      { id: 4, category: "Home & Objects", pos: "noun", words: { en: "Key", es: "Llave", fr: "Clé", de: "Schlüssel", pt: "Chave", it: "Chiave", sv: "Nyckel", nl: "Sleutel" } },
+      { id: 5, category: "Food & Drink", pos: "noun", words: { en: "Water", es: "Agua", fr: "Eau", de: "Wasser", pt: "Água", it: "Acqua", sv: "Vatten", nl: "Water" } },
+      { id: 6, category: "Food & Drink", pos: "noun", words: { en: "Bread", es: "Pan", fr: "Pain", de: "Brot", pt: "Pão", it: "Pane", sv: "Bröd", nl: "Brood" } },
+      { id: 7, category: "Food & Drink", pos: "noun", words: { en: "Coffee", es: "Café", fr: "Café", de: "Kaffee", pt: "Café", it: "Caffè", sv: "Kaffe", nl: "Koffie" } },
+      { id: 8, category: "Food & Drink", pos: "noun", words: { en: "Apple", es: "Manzana", fr: "Pomme", de: "Apfel", pt: "Maçã", it: "Mela", sv: "Äpple", nl: "Appel" } },
+      { id: 9, category: "Action Verbs", pos: "verb", words: { en: "Speak", es: "Hablar", fr: "Parler", de: "Sprechen", pt: "Falar", it: "Parlare", sv: "Tala", nl: "Spreken" } },
+      { id: 10, category: "Action Verbs", pos: "verb", words: { en: "Eat", es: "Comer", fr: "Manger", de: "Essen", pt: "Comer", it: "Mangiare", sv: "Äta", nl: "Eten" } },
+      { id: 11, category: "Action Verbs", pos: "verb", words: { en: "Walk", es: "Caminar", fr: "Marcher", de: "Gehen", pt: "Andar", it: "Camminare", sv: "Gå", nl: "Lopen" } },
+      { id: 12, category: "Action Verbs", pos: "verb", words: { en: "Learn", es: "Aprender", fr: "Apprendre", de: "Lernen", pt: "Aprender", it: "Imparare", sv: "Lära", nl: "Leren" } },
+      { id: 13, category: "Adjectives & Feelings", pos: "adjective", words: { en: "Happy", es: "Feliz", fr: "Heureux", de: "Glücklich", pt: "Feliz", it: "Felice", sv: "Glad", nl: "Blij" } },
+      { id: 14, category: "Adjectives & Feelings", pos: "adjective", words: { en: "Fast", es: "Rápido", fr: "Rapide", de: "Schnell", pt: "Rápido", it: "Veloce", sv: "Snabb", nl: "Snel" } },
+      { id: 15, category: "Adjectives & Feelings", pos: "adjective", words: { en: "Big", es: "Grande", fr: "Grand", de: "Groß", pt: "Grande", it: "Grande", sv: "Stor", nl: "Groot" } },
+      { id: 16, category: "Nature & Animals", pos: "noun", words: { en: "Sun", es: "Sol", fr: "Soleil", de: "Sonne", pt: "Sol", it: "Sole", sv: "Sol", nl: "Zon" } },
+      { id: 17, category: "Nature & Animals", pos: "noun", words: { en: "Tree", es: "Árbol", fr: "Arbre", de: "Baum", pt: "Árvore", it: "Albero", sv: "Träd", nl: "Boom" } },
+      { id: 18, category: "Nature & Animals", pos: "noun", words: { en: "Dog", es: "Perro", fr: "Chien", de: "Hund", pt: "Cachorro", it: "Cane", sv: "Hund", nl: "Hond" } },
+      { id: 19, category: "People & Body", pos: "noun", words: { en: "Friend", es: "Amigo", fr: "Ami", de: "Freund", pt: "Amigo", it: "Amico", sv: "Vän", nl: "Vriend" } },
+      { id: 20, category: "People & Body", pos: "noun", words: { en: "Heart", es: "Corazón", fr: "Cœur", de: "Herz", pt: "Coração", it: "Cuore", sv: "Hjärta", nl: "Hart" } },
+      { id: 21, category: "Travel & Places", pos: "noun", words: { en: "Airport", es: "Aeropuerto", fr: "Aéroport", de: "Flughafen", pt: "Aeroporto", it: "Aeroporto", sv: "Flygplats", nl: "Luchthaven" } },
+      { id: 22, category: "Travel & Places", pos: "noun", words: { en: "Beach", es: "Playa", fr: "Plage", de: "Strand", pt: "Praia", it: "Spiaggia", sv: "Strand", nl: "Strand" } },
+      { id: 23, category: "Time & Everyday", pos: "adverb", words: { en: "Today", es: "Hoy", fr: "Aujourd'hui", de: "Heute", pt: "Hoje", it: "Oggi", sv: "Idag", nl: "Vandaag" } },
+      { id: 24, category: "Time & Everyday", pos: "noun", words: { en: "Morning", es: "Mañana", fr: "Matin", de: "Morgen", pt: "Manhã", it: "Mattina", sv: "Morgon", nl: "Ochtend" } },
+      { id: 25, category: "Colors, Numbers & Shapes", pos: "adjective", words: { en: "Blue", es: "Azul", fr: "Bleu", de: "Blau", pt: "Azul", it: "Blu", sv: "Blå", nl: "Blauw" } },
+      { id: 26, category: "Colors, Numbers & Shapes", pos: "number", words: { en: "Ten", es: "Diez", fr: "Dix", de: "Zehn", pt: "Dez", it: "Dieci", sv: "Tio", nl: "Tien" } },
+      { id: 27, category: "Work, Tech & Hobbies", pos: "noun", words: { en: "Music", es: "Música", fr: "Musique", de: "Musik", pt: "Música", it: "Musica", sv: "Musik", nl: "Muziek" } },
+      { id: 28, category: "Work, Tech & Hobbies", pos: "noun", words: { en: "Book", es: "Libro", fr: "Livre", de: "Buch", pt: "Livro", it: "Libro", sv: "Bok", nl: "Boek" } }
+    ];
+
+    var lingoState = {
+      enabled: false,
+      primaryLang: "en",
+      learnLang: "es",
+      setupSeen: false
+    };
+    try {
+      var savedLingoRaw = JSON.parse(localStorage.getItem("nellieb_lingo_state") || "{}");
+      if (savedLingoRaw && typeof savedLingoRaw === "object") {
+        lingoState.enabled = Boolean(savedLingoRaw.enabled);
+        lingoState.primaryLang = savedLingoRaw.primaryLang || "en";
+        lingoState.learnLang = savedLingoRaw.learnLang || "es";
+        lingoState.setupSeen = Boolean(savedLingoRaw.setupSeen);
+      }
+    } catch (e) {}
+
+    var activeLingoPreset = localStorage.getItem("nellieb_lingo_preset") || "all";
+    var selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
+    try {
+      var savedLingoCats = JSON.parse(localStorage.getItem("nellieb_lingo_cats") || "null");
+      if (Array.isArray(savedLingoCats) && savedLingoCats.length > 0) {
+        selectedLingoCategories = createCompatSet(savedLingoCats.filter(function(c) { return Boolean(LINGO_CATEGORY_STYLES[c]); }));
+      }
+    } catch (e) {}
+    if (selectedLingoCategories.size === 0) {
+      selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
+    }
+
+    var LINGO_WORDS_BANK = LINGO_FALLBACK_WORDS.slice();
+    var LINGO_WORDS_RAW_DATA = null;
+    var LINGO_WORDS_BY_CAT = {};
+    var lingoCategoryPointers = {};
+    var lingoWordBankLoaded = false;
+
+    function rebuildLingoIndex() {
+      LINGO_WORDS_BY_CAT = {};
+      Object.keys(LINGO_CATEGORY_STYLES).forEach(function(cat) {
+        LINGO_WORDS_BY_CAT[cat] = [];
+        if (typeof lingoCategoryPointers[cat] !== "number") lingoCategoryPointers[cat] = 0;
+      });
+      for (var i = 0; i < LINGO_WORDS_BANK.length; i++) {
+        var item = LINGO_WORDS_BANK[i];
+        if (!item || !item.category || !LINGO_WORDS_BY_CAT[item.category]) continue;
+        LINGO_WORDS_BY_CAT[item.category].push(item);
+      }
+    }
+    rebuildLingoIndex();
+
+    function saveLingoState() {
+      try {
+        localStorage.setItem("nellieb_lingo_state", JSON.stringify(lingoState));
+        localStorage.setItem("nellieb_lingo_preset", activeLingoPreset);
+        localStorage.setItem("nellieb_lingo_cats", JSON.stringify(Array.from(selectedLingoCategories)));
+      } catch (e) {}
+    }
+
+    function loadLingoWordBank() {
+      var v = Date.now();
+      return httpGetJsonWithTimeout("data/langomizer-words.json?v=" + v, 5000).then(function(json) {
+        var list = (json && Array.isArray(json.words)) ? json.words : (Array.isArray(json) ? json : null);
+        if (list && list.length > 0) {
+          LINGO_WORDS_RAW_DATA = json;
+          LINGO_WORDS_BANK = list;
+          lingoWordBankLoaded = true;
+          rebuildLingoIndex();
+          updateLingoControlsUI();
+          return;
+        }
+        return Promise.reject(new Error("Empty"));
+      }).catch(function() {
+        return httpGetJsonWithTimeout("data/chatolingo-words.json?v=" + v, 3500).then(function(json) {
+          var list = (json && Array.isArray(json.words)) ? json.words : (Array.isArray(json) ? json : null);
+          if (list && list.length > 0) {
+            LINGO_WORDS_RAW_DATA = json;
+            LINGO_WORDS_BANK = list;
+            lingoWordBankLoaded = true;
+            rebuildLingoIndex();
+            updateLingoControlsUI();
+          }
+        }).catch(function() {
+          lingoWordBankLoaded = false;
+          rebuildLingoIndex();
+        });
+      });
+    }
 
     function normalizeLangCode(code) {
       var raw = String(code || "en").toLowerCase().trim();
@@ -4046,7 +4422,13 @@
         infoHelpPrivacyBody: "Nellie B - Chatomizer is a 100% browser-based party and conversation game. Just like our <strong>Privacy Policy</strong> at the bottom of the page, no account or sign-in is required and we never collect personal identifying information - your scores, favorites, and settings stay privately in your browser.",
         infoHelpCacheHeading: "Experiencing Any Technical Issues?",
         infoHelpCacheBody: "Because this game runs directly in your browser, if it works for one person it should work for everyone! If anything ever looks stuck or wonky, try doing a hard refresh or <strong>clearing your browser cache</strong> (press <strong>Ctrl + Shift + R</strong> on Windows or <strong>Cmd + Shift + R</strong> on Mac, or clear cached images &amp; files in browser settings).",
-        infoHelpClearBtn: "Clear Saved Cache & Reload"
+        infoHelpClearBtn: "Clear Saved Cache & Reload",
+        playKnockarooLevelUp: "Play Knockaroo! (Level Up)",
+        deckTopics: "Topics",
+        deckLingo: "Langomizer",
+        tutTrackLingo: "Langomizer",
+        lingoPresetsTitle: "Choose a Vocabulary Preset",
+        lingoCategoriesTitle: "Select Learning Categories"
       },
       es: {
         tagline: "¡A CHARLAR SE HA DICHO!",
@@ -4145,7 +4527,13 @@
         infoHelpPrivacyBody: "Nellie B - Chatomizer funciona 100% en tu navegador. Tal como indica nuestra <strong>Política de Privacidad</strong> al final de la página, no requiere cuenta ni registro y nunca recopilamos datos personales; tus puntos, favoritos y ajustes permanecen en tu navegador.",
         infoHelpCacheHeading: "¿Tienes Algún Problema Técnico?",
         infoHelpCacheBody: "Como el juego funciona directamente en tu navegador, ¡si le funciona a una persona debería funcionarles a todos! Si algo se ve trabado, prueba recargar con fuerza o <strong>borrar la caché de tu navegador</strong> (presiona <strong>Ctrl + Shift + R</strong> en Windows o <strong>Cmd + Shift + R</strong> en Mac).",
-        infoHelpClearBtn: "Borrar Caché y Recargar"
+        infoHelpClearBtn: "Borrar Caché y Recargar",
+        playKnockarooLevelUp: "¡Jugar Knockaroo! (Subir Puntos)",
+        deckTopics: "Temas",
+        deckLingo: "Langomizer",
+        tutTrackLingo: "Langomizer",
+        lingoPresetsTitle: "Elige un Mix de Vocabulario",
+        lingoCategoriesTitle: "Categorías de Aprendizaje"
       },
       fr: {
         tagline: "À NOUS LA DISCUSSION !",
@@ -4244,7 +4632,13 @@
         infoHelpPrivacyBody: "Nellie B - Chatomizer fonctionne 100% dans votre navigateur. Comme indiqué dans notre <strong>Politique de Confidentialité</strong> en bas de page, aucune inscription n'est requise et aucune donnée personnelle n'est collectée.",
         infoHelpCacheHeading: "Un Problème Technique ?",
         infoHelpCacheBody: "Comme le jeu s'exécute dans votre navigateur, s'il fonctionne pour l'un il fonctionne pour tous ! En cas d'affichage bloqué, faites une actualisation forcée ou <strong>videz le cache du navigateur</strong> (<strong>Ctrl + Shift + R</strong> / <strong>Cmd + Shift + R</strong>).",
-        infoHelpClearBtn: "Vider le Cache et Recharger"
+        infoHelpClearBtn: "Vider le Cache et Recharger",
+        playKnockarooLevelUp: "Jouer à Knockaroo! (Bonus)",
+        deckTopics: "Sujets",
+        deckLingo: "Langomizer",
+        tutTrackLingo: "Langomizer",
+        lingoPresetsTitle: "Choisir un Mix Vocabulaire",
+        lingoCategoriesTitle: "Catégories d'Apprentissage"
       },
       de: {
         tagline: "LASST UNS REDEN!",
@@ -4343,7 +4737,13 @@
         infoHelpPrivacyBody: "Nellie B - Chatomizer läuft komplett im Browser. Wie in unserer <strong>Datenschutzerklärung</strong> unten beschrieben, ist keine Anmeldung nötig und es werden keine persönlichen Daten gesammelt.",
         infoHelpCacheHeading: "Technische Probleme?",
         infoHelpCacheBody: "Da das Spiel direkt im Browser läuft, sollte es für alle funktionieren, wenn es bei einem klappt! Falls etwas hängt, hilft oft ein harter Reload oder das <strong>Leeren des Browser-Caches</strong> (<strong>Strg + Umschalt + R</strong> bzw. <strong>Cmd + Shift + R</strong>).",
-        infoHelpClearBtn: "Cache Leeren & Neu Laden"
+        infoHelpClearBtn: "Cache Leeren & Neu Laden",
+        playKnockarooLevelUp: "Knockaroo! Spielen (Level-Up)",
+        deckTopics: "Themen",
+        deckLingo: "Langomizer",
+        tutTrackLingo: "Langomizer",
+        lingoPresetsTitle: "Vokabel-Mix Wählen",
+        lingoCategoriesTitle: "Lern-Kategorien"
       },
       pt: {
         tagline: "BORA CONVERSAR!",
@@ -4442,7 +4842,13 @@
         infoHelpPrivacyBody: "O Nellie B - Chatomizer roda 100% no seu navegador. Assim como nossa <strong>Política de Privacidade</strong> no rodapé, não exige conta nem coleta dados pessoais.",
         infoHelpCacheHeading: "Algum Problema Técnico?",
         infoHelpCacheBody: "Como o jogo roda no navegador, se funciona para um, deve funcionar para todos! Se algo travar, faça uma atualização forçada ou <strong>limpe o cache do navegador</strong> (<strong>Ctrl + Shift + R</strong> / <strong>Cmd + Shift + R</strong>).",
-        infoHelpClearBtn: "Limpar Cache e Recarregar"
+        infoHelpClearBtn: "Limpar Cache e Recarregar",
+        playKnockarooLevelUp: "Jogar Knockaroo! (Subir Nível)",
+        deckTopics: "Temas",
+        deckLingo: "Langomizer",
+        tutTrackLingo: "Langomizer",
+        lingoPresetsTitle: "Escolha um Mix de Vocabulário",
+        lingoCategoriesTitle: "Categorias de Aprendizado"
       },
       it: {
         tagline: "FACCIAMO DUE CHIACCHIERE!",
@@ -4541,7 +4947,223 @@
         infoHelpPrivacyBody: "Nellie B - Chatomizer funziona al 100% nel browser. Come indicato nella nostra <strong>Privacy Policy</strong> in fondo alla pagina, non richiede account e non raccoglie dati personali.",
         infoHelpCacheHeading: "Problemi Tecnici?",
         infoHelpCacheBody: "Poiché il gioco gira nel browser, se funziona per uno funziona per tutti! Se qualcosa si blocca, aggiorna forzatamente la pagina o <strong>svuota la cache del browser</strong> (<strong>Ctrl + Shift + R</strong> / <strong>Cmd + Shift + R</strong>).",
-        infoHelpClearBtn: "Svuota Cache e Ricarica"
+        infoHelpClearBtn: "Svuota Cache e Ricarica",
+        playKnockarooLevelUp: "Gioca a Knockaroo! (Level Up)",
+        deckTopics: "Argomenti",
+        deckLingo: "Langomizer",
+        tutTrackLingo: "Langomizer",
+        lingoPresetsTitle: "Scegli un Mix Lessico",
+        lingoCategoriesTitle: "Categorie di Apprendimento"
+      },
+      sv: {
+        tagline: "NU SNACKAR VI!",
+        followMe: "Följ Mig",
+        quickToggleLabel: "ES",
+        quickToggleTitle: "Växla spanska / engelska",
+        tutorial: "Guide",
+        scores: "Poäng",
+        gameMode: "Spelläge",
+        partyMode: "Festläge",
+        endRound: "Avsluta Runda",
+        tiktokDesktop: "TikTok",
+        tiktokMobile: "TikTok",
+        collapseMenu: "Dölj",
+        expandMenu: "Visa Meny",
+        podiumFull: "ALLA SPELARE",
+        podiumShort: "SPELARE",
+        oneCard: "1 Kort",
+        fourCards: "4 Kort",
+        presetsPrefix: "Mix:",
+        categoriesBtn: "Kategorier",
+        tutorialNotePrefix: "Behöver du guiden senare? Klicka på ",
+        tutorialNoteSuffix: " i toppmenyn när som helst.",
+        openTutorial: "Öppna Guide",
+        boomBanner: "BOOM! TIDEN ÄR UTE",
+        startBtn: "Starta",
+        pauseBtn: "Pausa",
+        timerReady: "Redo att Svara",
+        timerCalm: "Klockan Tickar...",
+        timerHurry: "Skynda på!",
+        timerCritical: "Sista Sekunderna!",
+        timerTimesUp: "Tiden Ute!",
+        clockClickHint: "Klicka på klockan för Start / Pausa",
+        changeOneCard: "Klicka för Nytt Kort",
+        dealFourCards: "Dela ut 4 Nya Kort",
+        shortcutHintPrefix: "Tryck på ett kort eller ",
+        shortcutHintSuffix: " för att vända ämnen.",
+        privacyLink: "Integritetspolicy",
+        welcomeBadge: "Välkommen till Chatomizer",
+        welcomeTitle: "Vill du se snabbguiden?",
+        welcomeDesc: "Snabb visuell tur för 4-korts & 1-korts rundor, vinnare och Festläge.",
+        welcomeNo: "Nej, till spelet",
+        welcomeYes: "Ja, Öppna Guide",
+        presetsTitle: "Välj en Förinställning",
+        presetsSubtitle: "Välj en stil för att automatiskt välja kortlekar:",
+        categoriesTitle: "Välj Kategorier",
+        selectAll: "Välj Alla",
+        unselectAll: "Avmarkera Alla",
+        selectedSummary: "{count} av {total} valda",
+        doneBtn: "Klar",
+        tutHeroBadge: "Interaktiv Spotlight-tur",
+        tutHeroTitlePrefix: "Snabbguide till ",
+        tutTrackGame: "Spelläge (1 - 5)",
+        tutTrackParty: "Festläge (1 - 3)",
+        tutTrackLingo: "Langomizer",
+        tutLookHere: "Markerat Område",
+        tutStepLabel: "Steg",
+        tutOfLabel: "av",
+        tutSkip: "Hoppa över",
+        tutBack: "Tillbaka",
+        tutNext: "Nästa",
+        tutFinish: "Nu Kör Vi!",
+        scoresTitle: "Spelläge & Topplista",
+        scoresDesc: "Upp till 10 spelare. Live-topplista.",
+        thUser: "Spelarnamn",
+        thPoints: "Poäng",
+        thAction: "Åtgärd",
+        addUser: "Lägg till",
+        clearAll: "Rensa Alla",
+        saveApply: "Spara & Använd",
+        saveStartGame: "Starta Spel",
+        brokenClockResetHint: "Klicka på den trasiga klockan för att återställa",
+        privacyTitle: "Integritetspolicy",
+        privacyBody: "<strong>Din integritet är viktig:</strong> Denna webbplats kräver ingen registrering och samlar inte in personuppgifter.",
+        closeBtn: "Stäng",
+        savedTitle: "Sparade Ämnen",
+        savedSub: "Klicka för att ladda",
+        clearSaved: "Rensa Sparade",
+        tapToFlip: "Tryck för att Vända",
+        topicLabel: "Ämne",
+        flipBadge: "VÄND",
+        clickToReveal: "Tryck på kortet",
+        flipBackHint: "Vänd tillbaka",
+        changeCardHint: "Byt kort",
+        refreshTitle: "Byt denna fråga",
+        bookmarkTitle: "Spara som favorit",
+        copyTitle: "Kopiera",
+        ptsSuffix: "PTS",
+        emptyPodium: "Inga spelare än. Klicka på \"Spelläge\" eller \"Poäng\" för att lägga till!",
+        noSavedEmpty: "Inga sparade ämnen ännu.",
+        noSavedSub: "Tryck på hjärtat på ett kort för att spara!",
+        clickToLoad: "Ladda ämne",
+        categoriesNote: "Obs: Du måste välja minst 1 kategori för att dela ut kort.",
+        gameModePresetName: "Spelläge Mix",
+        infoHelpTitle: "Om, Integritet & Hjälp",
+        infoHelpPrivacyHeading: "Integritet & Hur det Fungerar",
+        infoHelpPrivacyBody: "Nellie B - Chatomizer körs 100% i din webbläsare utan konto eller insamling av personuppgifter.",
+        infoHelpCacheHeading: "Tekniska Problem?",
+        infoHelpCacheBody: "Prova en hård omladdning eller <strong>rensa webbläsarens cache</strong> (<strong>Ctrl + Shift + R</strong> / <strong>Cmd + Shift + R</strong>).",
+        infoHelpClearBtn: "Rensa Cache & Ladda Om",
+        playKnockarooLevelUp: "Spela Knockaroo! (Nivå Upp)",
+        deckTopics: "Ämnen",
+        deckLingo: "Langomizer",
+        lingoPresetsTitle: "Välj Ordlista-Mix",
+        lingoCategoriesTitle: "Välj Språkkategorier"
+      },
+      nl: {
+        tagline: "LATEN WE KLETSEN!",
+        followMe: "Volg Mij",
+        quickToggleLabel: "ES",
+        quickToggleTitle: "Wissel Spaans / Engels",
+        tutorial: "Uitleg",
+        scores: "Scores",
+        gameMode: "Spelmodus",
+        partyMode: "Feestmodus",
+        endRound: "Einde Ronde",
+        tiktokDesktop: "TikTok",
+        tiktokMobile: "TikTok",
+        collapseMenu: "Inklappen",
+        expandMenu: "Toon Menu",
+        podiumFull: "ALLE SPELERS",
+        podiumShort: "SPELERS",
+        oneCard: "1 Kaart",
+        fourCards: "4 Kaarten",
+        presetsPrefix: "Mix:",
+        categoriesBtn: "Categorieën",
+        tutorialNotePrefix: "Uitleg later nodig? Klik op ",
+        tutorialNoteSuffix: " in de bovenbalk.",
+        openTutorial: "Open Uitleg",
+        boomBanner: "BOEM! TIJD IS OM",
+        startBtn: "Start",
+        pauseBtn: "Pauze",
+        timerReady: "Klaar voor Antwoord",
+        timerCalm: "De Klok Tikt...",
+        timerHurry: "Schiet Op!",
+        timerCritical: "Laatste Seconden!",
+        timerTimesUp: "Tijd Om!",
+        clockClickHint: "Klik op de klok voor Start / Pauze",
+        changeOneCard: "Klik voor Nieuwe Kaart",
+        dealFourCards: "Deel 4 Nieuwe Kaarten",
+        shortcutHintPrefix: "Tik op een kaart of druk op ",
+        shortcutHintSuffix: " om kaarten te draaien.",
+        privacyLink: "Privacybeleid",
+        welcomeBadge: "Welkom bij Chatomizer",
+        welcomeTitle: "Wil je de korte uitleg bekijken?",
+        welcomeDesc: "Snelle rondleiding langs rondes met 4 en 1 kaart, winnaars en Feestmodus.",
+        welcomeNo: "Nee, ga naar het spel",
+        welcomeYes: "Ja, Open Uitleg",
+        presetsTitle: "Kies een Mix",
+        presetsSubtitle: "Kies een thema om bijpassende kaarten te selecteren:",
+        categoriesTitle: "Kies Categorieën",
+        selectAll: "Alles Selecteren",
+        unselectAll: "Alles Deselecteren",
+        selectedSummary: "{count} van {total} geselecteerd",
+        doneBtn: "Klaar",
+        tutHeroBadge: "Interactieve Rondleiding",
+        tutHeroTitlePrefix: "Snelle Gids voor ",
+        tutTrackGame: "Spelmodus (1 - 5)",
+        tutTrackParty: "Feestmodus (1 - 3)",
+        tutTrackLingo: "Langomizer",
+        tutLookHere: "Uitgelicht",
+        tutStepLabel: "Stap",
+        tutOfLabel: "van",
+        tutSkip: "Overslaan",
+        tutBack: "Terug",
+        tutNext: "Volgende",
+        tutFinish: "Spelen Maar!",
+        scoresTitle: "Spelmodus & Scorebord",
+        scoresDesc: "Tot 10 spelers. Live scoreticker.",
+        thUser: "Spelernaam",
+        thPoints: "Punten",
+        thAction: "Actie",
+        addUser: "Speler +",
+        clearAll: "Alles Wissen",
+        saveApply: "Opslaan",
+        saveStartGame: "Start Spel",
+        brokenClockResetHint: "Klik op de kapotte klok om te resetten",
+        privacyTitle: "Privacybeleid",
+        privacyBody: "<strong>Jouw privacy telt:</strong> Deze site vereist geen account en verzamelt geen persoonlijke gegevens.",
+        closeBtn: "Sluiten",
+        savedTitle: "Opgeslagen Onderwerpen",
+        savedSub: "Klik om te laden",
+        clearSaved: "Alles Wissen",
+        tapToFlip: "Tik om te Draaien",
+        topicLabel: "Onderwerp",
+        flipBadge: "DRAAI",
+        clickToReveal: "Tik om te draaien",
+        flipBackHint: "Terugdraaien",
+        changeCardHint: "Volgende kaart",
+        refreshTitle: "Vernieuw vraag",
+        bookmarkTitle: "Bewaar als favoriet",
+        copyTitle: "Kopieer",
+        ptsSuffix: "PTN",
+        emptyPodium: "Nog geen spelers. Klik op \"Spelmodus\" of \"Scores\" om spelers toe te voegen!",
+        noSavedEmpty: "Nog geen opgeslagen kaarten.",
+        noSavedSub: "Tik op het hartje op een kaart om op te slaan!",
+        clickToLoad: "Laad onderwerp",
+        categoriesNote: "Let op: Selecteer minimaal 1 categorie om kaarten te delen.",
+        gameModePresetName: "Spelmodus Mix",
+        infoHelpTitle: "Over, Privacy & Hulp",
+        infoHelpPrivacyHeading: "Privacy & Werking",
+        infoHelpPrivacyBody: "Nellie B - Chatomizer draait 100% in je browser zonder account of opslag van persoonlijke gegevens.",
+        infoHelpCacheHeading: "Technische Problemen?",
+        infoHelpCacheBody: "Probeer een harde refresh of <strong>wis je browsercache</strong> (<strong>Ctrl + Shift + R</strong> / <strong>Cmd + Shift + R</strong>).",
+        infoHelpClearBtn: "Wis Cache & Herlaad",
+        playKnockarooLevelUp: "Speel Knockaroo! (Level Up)",
+        deckTopics: "Thema's",
+        deckLingo: "Langomizer",
+        lingoPresetsTitle: "Kies Woordenschat-Mix",
+        lingoCategoriesTitle: "Kies Leercategorieën"
       }
     };
 
@@ -4617,6 +5239,129 @@
         "Science & Tech": "Scienza & Tech",
         "Did You Know?": "Lo Sapevi?",
         "Music Fun Facts": "Curiosità Musicali"
+      },
+      sv: {
+        "Philosophy": "Filosofi",
+        "Deep Questions": "Djupa Frågor",
+        "Humor/Fun": "Humor & Kul",
+        "Current Events": "Aktuellt",
+        "Would You Rather": "Skulle du Helst",
+        "Pop Culture": "Popkultur",
+        "Personal Stories": "Personliga Berättelser",
+        "Science & Tech": "Vetenskap & Teknik",
+        "Did You Know?": "Visste du?",
+        "Music Fun Facts": "Musikfakta"
+      },
+      nl: {
+        "Philosophy": "Filosofie",
+        "Deep Questions": "Diepe Vragen",
+        "Humor/Fun": "Humor & Lol",
+        "Current Events": "Actualiteit",
+        "Would You Rather": "Zou je Liever",
+        "Pop Culture": "Popcultuur",
+        "Personal Stories": "Persoonlijke Verhalen",
+        "Science & Tech": "Wetenschap & Tech",
+        "Did You Know?": "Wist je dat?",
+        "Music Fun Facts": "Muziekfeitjes"
+      }
+    };
+
+    var LINGO_CATEGORY_NAMES_I18N = {
+      en: {
+        "Home & Objects": "Home & Objects",
+        "Food & Drink": "Food & Drink",
+        "Action Verbs": "Action Verbs",
+        "Adjectives & Feelings": "Adjectives & Feelings",
+        "Nature & Animals": "Nature & Animals",
+        "People & Body": "People & Body",
+        "Travel & Places": "Travel & Places",
+        "Time & Everyday": "Time & Everyday",
+        "Colors, Numbers & Shapes": "Colors, Numbers & Shapes",
+        "Work, Tech & Hobbies": "Work, Tech & Hobbies"
+      },
+      es: {
+        "Home & Objects": "Casa y Objetos",
+        "Food & Drink": "Comida y Bebida",
+        "Action Verbs": "Verbos de Acción",
+        "Adjectives & Feelings": "Adjetivos y Emociones",
+        "Nature & Animals": "Naturaleza y Animales",
+        "People & Body": "Personas y Cuerpo",
+        "Travel & Places": "Viajes y Lugares",
+        "Time & Everyday": "Tiempo y Rutina",
+        "Colors, Numbers & Shapes": "Colores, Números y Formas",
+        "Work, Tech & Hobbies": "Trabajo, Tech y Ocio"
+      },
+      fr: {
+        "Home & Objects": "Maison & Objets",
+        "Food & Drink": "Nourriture & Boissons",
+        "Action Verbs": "Verbes d'Action",
+        "Adjectives & Feelings": "Adjectifs & Émotions",
+        "Nature & Animals": "Nature & Animaux",
+        "People & Body": "Personnes & Corps",
+        "Travel & Places": "Voyages & Lieux",
+        "Time & Everyday": "Temps & Quotidien",
+        "Colors, Numbers & Shapes": "Couleurs, Chiffres & Formes",
+        "Work, Tech & Hobbies": "Travail, Tech & Loisirs"
+      },
+      de: {
+        "Home & Objects": "Zuhause & Objekte",
+        "Food & Drink": "Essen & Trinken",
+        "Action Verbs": "Aktionsverben",
+        "Adjectives & Feelings": "Adjektive & Gefühle",
+        "Nature & Animals": "Natur & Tiere",
+        "People & Body": "Menschen & Körper",
+        "Travel & Places": "Reisen & Orte",
+        "Time & Everyday": "Zeit & Alltag",
+        "Colors, Numbers & Shapes": "Farben, Zahlen & Formen",
+        "Work, Tech & Hobbies": "Arbeit, Tech & Hobbys"
+      },
+      pt: {
+        "Home & Objects": "Casa e Objetos",
+        "Food & Drink": "Comida e Bebida",
+        "Action Verbs": "Verbos de Ação",
+        "Adjectives & Feelings": "Adjetivos e Emoções",
+        "Nature & Animals": "Natureza e Animais",
+        "People & Body": "Pessoas e Corpo",
+        "Travel & Places": "Viagens e Lugares",
+        "Time & Everyday": "Tempo e Dia a Dia",
+        "Colors, Numbers & Shapes": "Cores, Números e Formas",
+        "Work, Tech & Hobbies": "Trabalho, Tech e Lazer"
+      },
+      it: {
+        "Home & Objects": "Casa e Oggetti",
+        "Food & Drink": "Cibo e Bevande",
+        "Action Verbs": "Verbi d'Azione",
+        "Adjectives & Feelings": "Aggettivi & Emozioni",
+        "Nature & Animals": "Natura & Animali",
+        "People & Body": "Persone & Corpo",
+        "Travel & Places": "Viaggi & Luoghi",
+        "Time & Everyday": "Tempo & Quotidiano",
+        "Colors, Numbers & Shapes": "Colori, Numeri & Forme",
+        "Work, Tech & Hobbies": "Lavoro, Tech & Hobby"
+      },
+      sv: {
+        "Home & Objects": "Hem & Föremål",
+        "Food & Drink": "Mat & Dryck",
+        "Action Verbs": "Handlingsverb",
+        "Adjectives & Feelings": "Adjektiv & Känslor",
+        "Nature & Animals": "Natur & Djur",
+        "People & Body": "Människor & Kropp",
+        "Travel & Places": "Resor & Platser",
+        "Time & Everyday": "Tid & Vardag",
+        "Colors, Numbers & Shapes": "Färger, Siffror & Former",
+        "Work, Tech & Hobbies": "Jobb, Teknik & Fritid"
+      },
+      nl: {
+        "Home & Objects": "Huis & Voorwerpen",
+        "Food & Drink": "Eten & Drinken",
+        "Action Verbs": "Werkwoorden",
+        "Adjectives & Feelings": "Bijvoeglijk & Gevoelens",
+        "Nature & Animals": "Natuur & Dieren",
+        "People & Body": "Mensen & Lichaam",
+        "Travel & Places": "Reizen & Plaatsen",
+        "Time & Everyday": "Tijd & Dagelijks",
+        "Colors, Numbers & Shapes": "Kleuren, Cijfers & Vormen",
+        "Work, Tech & Hobbies": "Werk, Tech & Hobby's"
       }
     };
 
@@ -4662,6 +5407,51 @@
         deep: { name: "Discorsi Profondi", desc: "Filosofia, Domande Profonde e Scienza & Tech" },
         latenight: { name: "Dibattiti Notturni", desc: "Filosofia, Lo Sapevi?, Attualità, Tech e Musica" },
         funny: { name: "Divertente & Folle", desc: "Umorismo, Preferiresti, Lo Sapevi? e Musica" }
+      },
+      sv: {
+        all: { name: "Balanserad Mix", desc: "Alla 10 kategorier i rotation" },
+        icebreaker: { name: "Lätta Isbrytare", desc: "Humor, Skulle du helst, Popkultur, Berättelser & Musik" },
+        deep: { name: "Djupa Samtal", desc: "Filosofi, Djupa Frågor & Vetenskap" },
+        latenight: { name: "Senkvällsdebatt", desc: "Filosofi, Visste du?, Aktuellt, Teknik & Musik" },
+        funny: { name: "Roligt & Tokigt", desc: "Humor, Skulle du helst, Visste du? & Musik" }
+      },
+      nl: {
+        all: { name: "Gebalanceerde Mix", desc: "Alle 10 categorieën afgewisseld" },
+        icebreaker: { name: "Luchtige IJsbrekers", desc: "Humor, Zou je liever, Popcultuur, Verhalen & Muziek" },
+        deep: { name: "Diepe Gesprekken", desc: "Filosofie, Diepe Vragen & Wetenschap" },
+        latenight: { name: "Late-Night Debat", desc: "Filosofie, Wist je dat?, Actualiteit, Tech & Muziek" },
+        funny: { name: "Grappig & Gek", desc: "Humor, Zou je liever, Wist je dat? & Muziek" }
+      }
+    };
+
+    var LINGO_PRESET_I18N = {
+      en: {
+        all: { name: "Complete 1,000 Words", desc: "All 10 vocabulary decks (nouns, verbs, adjectives & more)" },
+        nouns: { name: "Everyday Nouns", desc: "Home, Food, Nature, People, Travel & Colors" },
+        actions: { name: "Verbs & Descriptions", desc: "Action Verbs, Adjectives & Feelings, Time & Everyday" },
+        travel: { name: "Travel & Dining", desc: "Travel & Places, Food & Drink, Time & Everyday" },
+        starter: { name: "Quick Starter Pack", desc: "Home & Objects, Food & Drink, Action Verbs & Colors" }
+      },
+      es: {
+        all: { name: "1,000 Palabras Completas", desc: "Las 10 categorías (sustantivos, verbos, adjetivos)" },
+        nouns: { name: "Sustantivos Diarios", desc: "Casa, Comida, Naturaleza, Personas, Viajes y Colores" },
+        actions: { name: "Verbos y Adjetivos", desc: "Verbos de Acción, Adjetivos y Tiempo" },
+        travel: { name: "Viajes y Comida", desc: "Viajes, Comida y Bebida, y Tiempo" },
+        starter: { name: "Inicio Rápido", desc: "Casa, Comida, Verbos y Colores" }
+      },
+      sv: {
+        all: { name: "Alla 1 000 Ord", desc: "Alla 10 ordlistor (substantiv, verb, adjektiv)" },
+        nouns: { name: "Vardagssubstantiv", desc: "Hem, Mat, Natur, Människor, Resor & Färger" },
+        actions: { name: "Verb & Adjektiv", desc: "Handlingsverb, Adjektiv & Tid" },
+        travel: { name: "Resor & Mat", desc: "Resor, Mat & Dryck samt Tid" },
+        starter: { name: "Snabbstart", desc: "Hem, Mat, Verb & Färger" }
+      },
+      nl: {
+        all: { name: "Alle 1.000 Woorden", desc: "Alle 10 woordenschat-sets (zelfst. naamw., werkw., bijv. naamw.)" },
+        nouns: { name: "Dagelijkse Woorden", desc: "Huis, Eten, Natuur, Mensen, Reizen & Kleuren" },
+        actions: { name: "Werkwoorden & Meer", desc: "Werkwoorden, Bijvoeglijk & Tijd" },
+        travel: { name: "Reizen & Eten", desc: "Reizen, Eten & Drinken en Tijd" },
+        starter: { name: "Snelle Starters", desc: "Huis, Eten, Werkwoorden & Kleuren" }
       }
     };
 
@@ -4697,11 +5487,22 @@
 
     function translateCategoryLabel(cat) {
       var lang = normalizeLangCode(currentLanguage);
+      if (LINGO_CATEGORY_STYLES[cat]) {
+        var lMap = LINGO_CATEGORY_NAMES_I18N[lang] || LINGO_CATEGORY_NAMES_I18N.en;
+        return lMap[cat] || cat;
+      }
       var map = CATEGORY_NAMES_I18N[lang] || CATEGORY_NAMES_I18N.en;
       return map[cat] || cat;
     }
 
     function getPresetDisplay(modeId) {
+      if (isLingoModeActive()) {
+        var lLang = normalizeLangCode(currentLanguage);
+        var lDict = LINGO_PRESET_I18N[lLang] || LINGO_PRESET_I18N.en;
+        if (lDict[modeId]) return lDict[modeId];
+        var lBase = LINGO_PRESET_MODES.find(function(m) { return m.id === modeId; });
+        return lBase ? { name: lBase.name, desc: lBase.desc } : { name: "Custom", desc: "" };
+      }
       if (modeId === "gamemode") {
         return { name: t("gameModePresetName"), desc: "6 Game Mode categories" };
       }
@@ -4799,7 +5600,11 @@
 
     function resolveTranslatedTopicText(topic, targetLang) {
       var lang = normalizeLangCode(targetLang || currentLanguage || "en");
-      if (!topic || !topic.text) return runImmediateThenable("");
+      if (!topic) return runImmediateThenable("");
+      if (topic.isLingo && topic.words) {
+        return runImmediateThenable(topic.words[lingoState.primaryLang] || topic.words.en || topic.text || "");
+      }
+      if (!topic.text) return runImmediateThenable("");
       if (lang === "en") return runImmediateThenable(topic.text);
       var cacheKey = lang + "::" + topic.text;
       if (translationCache[cacheKey]) return runImmediateThenable(translationCache[cacheKey]);
@@ -4812,14 +5617,36 @@
 
     function getTranslatedTopicText(topic, langOverride) {
       var lang = normalizeLangCode(langOverride || currentLanguage || "en");
-      if (!topic || !topic.text) return "";
+      if (!topic) return "";
+      if (topic.isLingo && topic.words) {
+        return topic.words[lingoState.primaryLang] || topic.words.en || topic.text || "";
+      }
+      if (!topic.text) return "";
       if (lang === "en") return topic.text;
       return getImmediateTranslatedString(topic.text, lang);
+    }
+
+    function getCardInitialDisplayText(topic) {
+      if (!topic) return "";
+      if (topic.isLingo && topic.words) {
+        return topic.words[lingoState.primaryLang] || topic.words.en || topic.text || "";
+      }
+      return getImmediateTranslatedString(topic.text, currentLanguage);
     }
 
     function refreshVisibleCardTranslations() {
       var seq = ++languageSwitchSeq;
       var targetLang = normalizeLangCode(currentLanguage || "en");
+
+      if (isLingoModeActive()) {
+        for (var li = 0; li < currentTopics.length; li++) {
+          if (currentTopics[li] && currentTopics[li].isLingo && currentTopics[li].words) {
+            cardResolvedTexts[li] = currentTopics[li].words[lingoState.primaryLang] || currentTopics[li].words.en || "";
+          }
+        }
+        renderTopicCards();
+        return runImmediateThenable();
+      }
 
       for (var i = 0; i < currentTopics.length; i++) {
         if (currentTopics[i]) {
@@ -4940,9 +5767,9 @@
       setText("welcome-decline-btn", t("welcomeNo"));
       setText("welcome-accept-btn", t("welcomeYes"));
 
-      setHtml("presets-modal-title", '<i class="fa-solid fa-sliders text-indigo-500"></i> ' + t("presetsTitle"));
+      setHtml("presets-modal-title", '<i class="fa-solid fa-sliders text-indigo-500"></i> ' + (isLingoModeActive() ? t("lingoPresetsTitle") : t("presetsTitle")));
       setText("presets-modal-subtitle", t("presetsSubtitle"));
-      setHtml("categories-modal-title", '<i class="fa-solid fa-layer-group text-pink-500"></i> ' + t("categoriesTitle"));
+      setHtml("categories-modal-title", '<i class="fa-solid fa-layer-group text-pink-500"></i> ' + (isLingoModeActive() ? t("lingoCategoriesTitle") : t("categoriesTitle")));
       setText("categories-modal-note-text", t("categoriesNote"));
       setText("categories-done-btn", t("doneBtn"));
 
@@ -4953,8 +5780,12 @@
       );
       setText("tut-track-game-label", t("tutTrackGame"));
       setText("tut-track-party-label", t("tutTrackParty"));
+      setText("tut-track-lingo-label", t("tutTrackLingo"));
       setText("tut-skip-btn", t("tutSkip"));
       setText("tut-prev-label", t("tutBack"));
+      setText("celebration-knockaroo-label", t("playKnockarooLevelUp"));
+      setText("deck-topics-label", t("deckTopics"));
+      setText("deck-lingo-label", t("deckLingo"));
 
       setHtml("scores-modal-title", '<i class="fa-solid fa-trophy text-amber-500"></i> ' + t("scoresTitle"));
       setText("scores-modal-desc", t("scoresDesc"));
@@ -4982,6 +5813,7 @@
       setHtml("favorites-clear-btn", '<i class="fa-solid fa-trash-can"></i> ' + t("clearSaved"));
 
       updateFilterButtonsUI();
+      updateLingoControlsUI();
       updateToggleUI();
       updateGameModeUI();
       updateBombUI();
@@ -5064,6 +5896,12 @@
     }
 
     function applyGameModeCategories(refreshCards) {
+      if (isLingoModeActive()) {
+        updateFilterButtonsUI();
+        renderModePills();
+        renderCategoryPills();
+        return;
+      }
       activePreset = "gamemode";
       selectedCategories = createCompatSet(GAME_MODE_CATEGORIES);
       updateFilterButtonsUI();
@@ -5075,7 +5913,7 @@
           if (!currentTopics[i] || !selectedCategories.has(currentTopics[i].category)) {
             clearCardTypingTimer(i);
             currentTopics[i] = generateSequentialTopic();
-            cardResolvedTexts[i] = getImmediateTranslatedString(currentTopics[i].text, currentLanguage);
+            cardResolvedTexts[i] = getCardInitialDisplayText(currentTopics[i]);
             cardTypingProgress[i] = 0;
           }
         }
@@ -5083,6 +5921,12 @@
     }
 
     function restorePartyModeCategories(refreshCards) {
+      if (isLingoModeActive()) {
+        updateFilterButtonsUI();
+        renderModePills();
+        renderCategoryPills();
+        return;
+      }
       activePreset = "all";
       selectedCategories = createCompatSet(Object.keys(CATEGORY_STYLES));
       updateFilterButtonsUI();
@@ -5093,7 +5937,7 @@
         for (var i = 0; i < cardCountView; i++) {
           if (!cardRevealedStates[i]) {
             currentTopics[i] = generateSequentialTopic();
-            cardResolvedTexts[i] = getImmediateTranslatedString(currentTopics[i].text, currentLanguage);
+            cardResolvedTexts[i] = getCardInitialDisplayText(currentTopics[i]);
           }
         }
       }
@@ -5244,7 +6088,17 @@
 
     function toggleKnockarooMode() {
       gameState.knockarooMode = !gameState.knockarooMode;
+      var turnedOffLingo = false;
       if (gameState.knockarooMode) {
+        if (lingoState.enabled) {
+          lingoState.enabled = false;
+          turnedOffLingo = true;
+          saveLingoState();
+          updateLingoControlsUI();
+          updateFilterButtonsUI();
+          renderModePills();
+          renderCategoryPills();
+        }
         var cb = document.getElementById("game-mode-enabled-checkbox");
         if (cb && !cb.checked) {
           cb.checked = true;
@@ -5253,7 +6107,13 @@
       }
       saveGameState();
       updateKnockarooModeCheckboxUI();
+      updateLingoControlsUI();
       updateScoresSaveButtonLabel();
+      if (turnedOffLingo) {
+        updateGameModeUI();
+        generateTopics();
+        showToast("🚪 Knockaroo! activated - Langomizer turned off (one mode at a time).", "info");
+      }
     }
 
     function openScoresModal(focusGameMode) {
@@ -5273,6 +6133,7 @@
       }
       updateStacyModeCheckboxUI();
       updateKnockarooModeCheckboxUI();
+      updateLingoControlsUI();
 
       populateScoresTable();
       updatePlayerCountBadge();
@@ -5305,7 +6166,7 @@
         resetBombTimer(false);
       } else if (!gameState.enabled && cardCountView === 1) {
         clearCardCameo(0);
-        cardRevealedStates[0] = true;
+        cardRevealedStates[0] = isLingoModeActive() ? false : true;
       }
       saveGameState();
       updateToggleUI();
@@ -5340,6 +6201,11 @@
       var flipped4 = getFlippedCardCountIn4CardView();
       var readyToEnd4 = isLastFlipOfRoundIn4CardView();
       var kActive = isKnockarooActive();
+      var lingoOn = isLingoModeActive();
+      var gmRangeText = document.getElementById("gm-points-range-text");
+      if (gmRangeText) {
+        gmRangeText.innerHTML = '<i class="fa-solid fa-dice mr-1"></i>' + (lingoOn ? "10 - 100" : "100 - 10,000");
+      }
 
       if (gameState.enabled) {
         if (partyBtn) {
@@ -5380,7 +6246,7 @@
         if (fourCardBounty) {
           fourCardBounty.innerText = gameState.roundStarted
             ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
-            : ("100 - 10,000 " + t("ptsSuffix"));
+            : ((lingoOn ? "10 - 100 " : "100 - 10,000 ") + t("ptsSuffix"));
         }
         if (fourCardEndBtn) {
           if (readyToEnd4) {
@@ -5895,7 +6761,7 @@
           currentTopics[0] = generateSequentialTopic();
           cardPointValues[0] = pickRandomCardPoints();
           gameState.pointsPerRound = cardPointValues[0];
-          cardResolvedTexts[0] = getImmediateTranslatedString(currentTopics[0].text, currentLanguage);
+          cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
           cardRevealedStates[0] = false;
           cardTypingProgress[0] = 0;
           triggerCardRefreshCue([0]);
@@ -5965,7 +6831,7 @@
       }
       if (titleEl) {
         titleEl.innerHTML = isFinalRound
-          ? '<i class="fa-solid fa-trophy text-amber-400 shrink-0"></i> <span>End of Game — Pick Final Winner</span>'
+          ? '<i class="fa-solid fa-trophy text-amber-400 shrink-0"></i> <span>End of Game - Pick Final Winner</span>'
           : '<i class="fa-solid fa-crown text-amber-400 shrink-0"></i> <span>Pick Round Winner</span>';
       }
       var ptsOptionsEl = document.getElementById("winner-modal-card-pts-options");
@@ -6039,7 +6905,8 @@
     }
 
     function selectRoundWinnerPrizePoints(pts) {
-      gameState.pointsPerRound = Math.max(100, Number(pts) || 100);
+      var minPts = isLingoModeActive() ? 10 : 100;
+      gameState.pointsPerRound = Math.max(minPts, Number(pts) || minPts);
       saveGameState();
       updateGameModeUI();
       var prizeEl = document.getElementById("winner-modal-prize");
@@ -6200,7 +7067,7 @@
         }
         if (nameEl) nameEl.className = "text-xl sm:text-3xl font-black podium-name-1 tracking-tight leading-tight max-w-full";
         if (ptsEl) ptsEl.className = "px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-black text-[11px] sm:text-xs whitespace-nowrap shrink-0";
-        if (actionsWrap) actionsWrap.className = "w-full md:w-auto flex flex-col sm:flex-row items-center justify-center md:justify-end gap-2 shrink-0 max-w-full";
+        if (actionsWrap) actionsWrap.className = "w-full md:w-auto flex flex-col sm:flex-row sm:flex-wrap items-center justify-center md:justify-end gap-2 shrink-0 max-w-full";
         if (hostSpeechEl) hostSpeechEl.innerText = hostGoodJobText;
         if (isFinal) {
           if (continueBtn) continueBtn.classList.add("hidden");
@@ -7433,6 +8300,32 @@
       }
     }
 
+    function handleWinnerModalPlayKnockaroo() {
+      var wasFinal = Boolean(pendingWinnerCelebrationData && pendingWinnerCelebrationData.isFinalRound);
+      closeWinnerCelebrationModal(true);
+      if (lingoState.enabled) {
+        lingoState.enabled = false;
+        saveLingoState();
+        updateFilterButtonsUI();
+        renderModePills();
+        renderCategoryPills();
+      }
+      gameState.enabled = true;
+      gameState.knockarooMode = true;
+      if (wasFinal || !gameState.currentRound || gameState.currentRound > gameState.totalRounds) {
+        gameState.currentRound = 1;
+        gameState.currentQuestionInRound = 1;
+      }
+      saveGameState();
+      updateKnockarooModeCheckboxUI();
+      initKnockarooRound(true);
+      updateToggleUI();
+      updateGameModeUI();
+      updateLingoControlsUI();
+      renderTopicCards();
+      showToast("🚪 Knockaroo! Pick a door to level up your points!", "success");
+    }
+
     function handleFinalModalEndGame() {
       closeWinnerCelebrationModal(true);
       switchToPartyMode();
@@ -7485,7 +8378,7 @@
         clearCardTypingTimer(0);
         clearCardCameo(0);
         currentTopics[0] = generateSequentialTopic();
-        cardResolvedTexts[0] = getImmediateTranslatedString(currentTopics[0].text, currentLanguage);
+        cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
         cardRevealedStates[0] = false;
         cardTypingProgress[0] = 0;
         triggerCardRefreshCue([0]);
@@ -7558,14 +8451,243 @@
       var catBadgeEl = document.getElementById("active-categories-badge");
       var gmPresetLabelEl = document.getElementById("gm-active-preset-label");
       var gmCatBadgeEl = document.getElementById("gm-active-categories-badge");
-      var totalCats = Object.keys(CATEGORY_STYLES).length;
-      var presetName = getPresetDisplay(activePreset).name;
-      var catCountText = selectedCategories.size + "/" + totalCats;
+      var lingoOn = isLingoModeActive();
+      var totalCats = lingoOn ? Object.keys(LINGO_CATEGORY_STYLES).length : Object.keys(CATEGORY_STYLES).length;
+      var activePresetKey = lingoOn ? activeLingoPreset : activePreset;
+      var activeCatCount = lingoOn ? selectedLingoCategories.size : selectedCategories.size;
+      var presetName = getPresetDisplay(activePresetKey).name;
+      var catCountText = activeCatCount + "/" + totalCats;
 
       if (presetLabelEl) presetLabelEl.innerText = presetName;
       if (catBadgeEl) catBadgeEl.innerText = catCountText;
       if (gmPresetLabelEl) gmPresetLabelEl.innerText = presetName;
       if (gmCatBadgeEl) gmCatBadgeEl.innerText = catCountText;
+    }
+
+    function getLingoLangMeta(code) {
+      var norm = String(code || "en").toLowerCase();
+      for (var i = 0; i < LINGO_LANGUAGES.length; i++) {
+        if (LINGO_LANGUAGES[i].code === norm) return LINGO_LANGUAGES[i];
+      }
+      return LINGO_LANGUAGES[0];
+    }
+
+    function populateLingoLanguageSelects() {
+      var selects = [
+        { id: "lingo-primary-select", val: lingoState.primaryLang },
+        { id: "lingo-learn-select", val: lingoState.learnLang },
+        { id: "lingo-modal-primary-select", val: lingoState.primaryLang },
+        { id: "lingo-modal-learn-select", val: lingoState.learnLang }
+      ];
+      var optsHtml = LINGO_LANGUAGES.map(function(lang) {
+        return '<option value="' + lang.code + '">' + lang.flag + ' ' + escapeHtml(lang.label) + '</option>';
+      }).join("");
+      selects.forEach(function(item) {
+        var el = document.getElementById(item.id);
+        if (el) {
+          el.innerHTML = optsHtml;
+          el.value = item.val;
+        }
+      });
+    }
+
+    function updateLingoControlsUI() {
+      populateLingoLanguageSelects();
+      var lingoOn = isLingoModeActive();
+      var kActive = isKnockarooActive();
+
+      var topicsBtn = document.getElementById("deck-topics-btn");
+      var lingoBtn = document.getElementById("deck-lingo-btn");
+      if (topicsBtn) {
+        topicsBtn.className = !lingoOn
+          ? "h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-indigo-600 text-white shadow-sm"
+          : "h-full px-2.5 sm:px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200";
+      }
+      if (lingoBtn) {
+        lingoBtn.className = lingoOn
+          ? "h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-cyan-500 via-emerald-500 to-teal-500 text-slate-950 shadow-md ring-1 ring-cyan-300/75"
+          : "h-full px-2.5 sm:px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+      }
+
+      var bar = document.getElementById("lingo-control-bar");
+      if (bar) {
+        if (lingoOn && !kActive && !isTopMenuCollapsed) bar.classList.remove("hidden");
+        else bar.classList.add("hidden");
+      }
+
+      var wordBadge = document.getElementById("lingo-word-count-badge");
+      if (wordBadge) {
+        wordBadge.innerText = LINGO_WORDS_BANK.length.toLocaleString() + " Words";
+      }
+      var bankStatus = document.getElementById("lingo-modal-bank-status");
+      if (bankStatus) {
+        bankStatus.innerText = LINGO_WORDS_BANK.length.toLocaleString() + " Words Ready (8 Languages)";
+      }
+
+      var toggleBtn = document.getElementById("game-mode-lingo-toggle");
+      var track = document.getElementById("lingo-switch-track");
+      var thumb = document.getElementById("lingo-switch-thumb");
+      var statusBadge = document.getElementById("lingo-mode-status-badge");
+      if (toggleBtn) toggleBtn.setAttribute("aria-checked", lingoOn ? "true" : "false");
+      if (track) {
+        track.className = lingoOn
+          ? "relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-gradient-to-r from-cyan-500 to-emerald-500 border-2 border-emerald-300 transition-colors duration-200 shrink-0"
+          : "relative inline-flex items-center w-14 h-8 rounded-full px-1 bg-slate-300 dark:bg-slate-700 border-2 border-emerald-400/75 transition-colors duration-200 shrink-0";
+      }
+      if (thumb) {
+        thumb.className = lingoOn
+          ? "w-6 h-6 rounded-full bg-white shadow-md transform translate-x-5 transition-transform duration-200 flex items-center justify-center text-[11px]"
+          : "w-6 h-6 rounded-full bg-white shadow-md transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]";
+      }
+      if (statusBadge) {
+        if (lingoOn) {
+          statusBadge.innerText = "Active";
+          statusBadge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-cyan-500 to-emerald-500 text-slate-950 uppercase tracking-wider shadow-sm";
+        } else {
+          statusBadge.innerText = "Off";
+          statusBadge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 uppercase tracking-wider";
+        }
+      }
+
+      var presetsModalTitle = document.getElementById("presets-modal-title");
+      if (presetsModalTitle) {
+        presetsModalTitle.innerHTML = '<i class="fa-solid fa-sliders text-indigo-500"></i> ' + (lingoOn ? t("lingoPresetsTitle") : t("presetsTitle"));
+      }
+      var catsModalTitle = document.getElementById("categories-modal-title");
+      if (catsModalTitle) {
+        catsModalTitle.innerHTML = '<i class="fa-solid fa-layer-group text-pink-500"></i> ' + (lingoOn ? t("lingoCategoriesTitle") : t("categoriesTitle"));
+      }
+    }
+
+    function toggleLingoSetupModal(open) {
+      var modal = document.getElementById("lingo-setup-modal");
+      if (!modal) return;
+      if (open) {
+        updateLingoControlsUI();
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function openLingoModeOrToggle() {
+      if (!lingoState.enabled) {
+        setLingoMode(true);
+        if (!lingoState.setupSeen) {
+          lingoState.setupSeen = true;
+          saveLingoState();
+          toggleLingoSetupModal(true);
+        }
+      } else {
+        toggleLingoSetupModal(true);
+      }
+    }
+
+    function setLingoMode(enabled) {
+      var next = Boolean(enabled);
+      lingoState.enabled = next;
+      if (next && gameState.knockarooMode) {
+        gameState.knockarooMode = false;
+        saveGameState();
+        updateKnockarooModeCheckboxUI();
+        updateScoresSaveButtonLabel();
+      }
+      if (next && selectedLingoCategories.size === 0) {
+        selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
+        activeLingoPreset = "all";
+      }
+      saveLingoState();
+      updateLingoControlsUI();
+      updateFilterButtonsUI();
+      renderModePills();
+      renderCategoryPills();
+      updateToggleUI();
+      updateGameModeUI();
+      generateTopics();
+      var pMeta = getLingoLangMeta(lingoState.primaryLang);
+      var lMeta = getLingoLangMeta(lingoState.learnLang);
+      showToast(
+        next
+          ? ("🗣️ Langomizer Active: " + lMeta.flag + " " + lMeta.label + " → " + pMeta.flag + " " + pMeta.label)
+          : "💬 Topics Mode Active",
+        "success"
+      );
+    }
+
+    function toggleLingoFromScoresModal() {
+      setLingoMode(!lingoState.enabled);
+      updateScoresSaveButtonLabel();
+    }
+
+    function startLingoFromModal() {
+      lingoState.setupSeen = true;
+      if (!lingoState.enabled) {
+        setLingoMode(true);
+      } else {
+        saveLingoState();
+        updateLingoControlsUI();
+      }
+      toggleLingoSetupModal(false);
+    }
+
+    function setLingoPrimaryLanguage(code) {
+      lingoState.primaryLang = String(code || "en").toLowerCase();
+      if (lingoState.learnLang === lingoState.primaryLang) {
+        lingoState.learnLang = (lingoState.primaryLang === "es") ? "en" : "es";
+      }
+      saveLingoState();
+      updateLingoControlsUI();
+      if (isLingoModeActive()) {
+        for (var i = 0; i < currentTopics.length; i++) {
+          if (currentTopics[i] && currentTopics[i].isLingo && currentTopics[i].words) {
+            cardResolvedTexts[i] = currentTopics[i].words[lingoState.primaryLang] || currentTopics[i].words.en || "";
+          }
+        }
+        renderTopicCards();
+      }
+    }
+
+    function setLingoLearnLanguage(code) {
+      lingoState.learnLang = String(code || "es").toLowerCase();
+      if (lingoState.learnLang === lingoState.primaryLang) {
+        lingoState.primaryLang = (lingoState.learnLang === "en") ? "es" : "en";
+      }
+      saveLingoState();
+      updateLingoControlsUI();
+      if (isLingoModeActive()) {
+        renderTopicCards();
+      }
+    }
+
+    function swapLingoLanguages() {
+      var prevPrimary = lingoState.primaryLang;
+      lingoState.primaryLang = lingoState.learnLang;
+      lingoState.learnLang = prevPrimary;
+      saveLingoState();
+      updateLingoControlsUI();
+      if (isLingoModeActive()) {
+        for (var i = 0; i < currentTopics.length; i++) {
+          if (currentTopics[i] && currentTopics[i].isLingo && currentTopics[i].words) {
+            cardResolvedTexts[i] = currentTopics[i].words[lingoState.primaryLang] || currentTopics[i].words.en || "";
+          }
+        }
+        renderTopicCards();
+      }
+      var lMeta = getLingoLangMeta(lingoState.learnLang);
+      var pMeta = getLingoLangMeta(lingoState.primaryLang);
+      showToast("⇄ Coquí: " + lMeta.flag + " " + lMeta.label + " • Flip: " + pMeta.flag + " " + pMeta.label, "info");
+    }
+
+    function speakLingoWord(word, langCode) {
+      try {
+        if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
+        window.speechSynthesis.cancel();
+        var utter = new SpeechSynthesisUtterance(String(word || ""));
+        var meta = getLingoLangMeta(langCode);
+        utter.lang = meta.speech || langCode || "en-US";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
     }
 
     var currentTutorialStep = 0;
@@ -7577,7 +8699,9 @@
       { mode: "game", trackStep: 5, trackTotal: 5, targets: ["#game-mode-btn", "#topics-grid"] },
       { mode: "party", trackStep: 1, trackTotal: 3, targets: ["#party-mode-btn", "#game-party-controls-group", "#game-mode-btn"] },
       { mode: "party", trackStep: 2, trackTotal: 3, targets: ["#presets-categories-group"] },
-      { mode: "party", trackStep: 3, trackTotal: 3, targets: ["#topics-grid"] }
+      { mode: "party", trackStep: 3, trackTotal: 3, targets: ["#topics-grid"] },
+      { mode: "lingo", trackStep: 1, trackTotal: 2, targets: ["#deck-mode-toggle-group", "#lingo-control-bar"] },
+      { mode: "lingo", trackStep: 2, trackTotal: 2, targets: ["#topics-grid", "#presets-categories-group"] }
     ];
 
     var TUTORIAL_SPOTLIGHT_DATA = {
@@ -7609,7 +8733,7 @@
           steps: [
             "Round ends automatically when the <strong>1-Card clock explodes</strong>, or click <strong>End Round</strong>.",
             "Pick a winner from your leaderboard to award the <strong>Round Points</strong>.",
-            "Complete the final round for the <strong>Grand Champion</strong> parade &amp; stunts!"
+            "Complete the final round for the <strong>Grand Champion</strong> parade &amp; stunts - plus a <strong>🚪 Play Knockaroo!</strong> level-up button!"
           ]
         },
         {
@@ -7627,8 +8751,8 @@
           pointerLabel: "Try Knockaroo Mystery Doors!",
           title: "5 - Play Knockaroo! Doors",
           steps: [
-            "Inside <strong>Game Mode</strong>, toggle on <strong>🚪 Play Knockaroo!</strong> to turn the stage into auto-sized <strong>Mystery Doors</strong> (1 per player).",
-            "The prompt calls the next player in order — they say a door number and the host taps it to burst open random points (<strong>100–10,000</strong>) added straight to their score.",
+            "Inside <strong>Game Mode</strong>, toggle on <strong>🚪 Play Knockaroo!</strong> (or launch it from the winner modal) to show auto-sized <strong>Mystery Doors</strong> (1 per player).",
+            "The prompt calls each player in order - they say a door number and the host taps it to burst open random points (<strong>100–10,000</strong>) added straight to their score.",
             "Once every player opens a door, the round wraps up and deals fresh doors for the next round!"
           ]
         },
@@ -7657,9 +8781,29 @@
           pointerLabel: "Use Card Tools & Translate",
           title: "1, 2, 3 - Pin, Save & Share",
           steps: [
-            "Tap the <strong>Pin</strong> icon on the card corner to lock a favorite question in place.",
             "Tap the <strong>Heart</strong> to save questions or <strong>Copy</strong> to paste &amp; share.",
-            "Switch between <strong>6 languages</strong> anytime using the globe menu at the top!"
+            "Switch between <strong>8 languages</strong> (including Swedish &amp; Dutch) using the globe menu at the top!",
+            "Ready to practice vocabulary? Switch to <strong>🗣️ Langomizer</strong> anytime!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Switch to Langomizer Here",
+          title: "1 - Pick Your Languages",
+          steps: [
+            "Click <strong>🗣️ Langomizer</strong> in the top bar to switch from conversation topics to <strong>1,000-word language flashcards</strong>.",
+            "Choose your <strong>Primary Language</strong> (what you know) and <strong>Learn Language</strong> (what you want to practice) across <strong>8 languages</strong>.",
+            "Use the <strong>⇄ Swap</strong> button anytime or click <strong>Language Setup</strong> to customize your deck!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí Side Learns, Flip Answers!",
+          title: "2 - Flip, Speak & Level Up",
+          steps: [
+            "Cards always deal on the <strong>Coquí side</strong> showing the single word in your <strong>Learning Language</strong> + a <strong>🔊 Listen</strong> button.",
+            "<strong>Tap the card to flip</strong> and check the meaning in your <strong>Primary Language</strong>!",
+            "Filter by <strong>Presets &amp; Word Categories</strong> (Nouns, Verbs, Food, Travel...) or turn on <strong>Game Mode</strong> for bite-sized <strong>10–100 PTS</strong> rounds!"
           ]
         }
       ],
@@ -7691,7 +8835,7 @@
           steps: [
             "La ronda termina cuando <strong>explota el reloj</strong> en 1 Carta o pulsas <strong>Fin Ronda</strong>.",
             "Selecciona al ganador del marcador para darle los <strong>Puntos de Ronda</strong>.",
-            "Completa la ronda final para ver el gran desfile del <strong>Campeón</strong>!"
+            "¡Completa la ronda final para el desfile del <strong>Campeón</strong> o juega <strong>🚪 Knockaroo!</strong> para subir de nivel!"
           ]
         },
         {
@@ -7709,7 +8853,7 @@
           pointerLabel: "¡Prueba Puertas Knockaroo!",
           title: "5 - ¡Juega Knockaroo!",
           steps: [
-            "En <strong>Modo Juego</strong>, activa <strong>🚪 Play Knockaroo!</strong> para mostrar tantas <strong>Puertas Misteriosas 3D</strong> como jugadores haya.",
+            "En <strong>Modo Juego</strong>, activa <strong>🚪 Play Knockaroo!</strong> (o lánzalo desde el modal ganador) para mostrar tantas <strong>Puertas Misteriosas 3D</strong> como jugadores.",
             "El aviso llama a cada jugador en orden: dice un número de puerta y el anfitrión la toca para sumar puntos sorpresa (<strong>100–10,000</strong>).",
             "Al abrirse todas las puertas, la ronda termina y prepara puertas nuevas para la siguiente ronda!"
           ]
@@ -7737,11 +8881,31 @@
         {
           modeLabel: "Modo Fiesta",
           pointerLabel: "Usa Herramientas de Carta",
-          title: "1, 2, 3 - Fija, Guarda y Comparte",
+          title: "1, 2, 3 - Guarda y Traduce",
           steps: [
-            "Toca el ícono de <strong>Pin</strong> en la esquina para fijar una pregunta.",
-            "Toca el <strong>Corazón</strong> para guardarla o <strong>Copiar</strong> para compartirla.",
-            "Cambia entre <strong>6 idiomas</strong> en cualquier momento desde el menú superior!"
+            "Toca el <strong>Corazón</strong> para guardar preguntas o <strong>Copiar</strong> para compartir.",
+            "¡Cambia entre <strong>8 idiomas</strong> (incluyendo Sueco y Neerlandés) en el menú superior!",
+            "¿Quieres practicar vocabulario? ¡Activa <strong>🗣️ Langomizer</strong> cuando quieras!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "¡Cambia a Langomizer Aquí",
+          title: "1 - Elige Tus Idiomas",
+          steps: [
+            "Pulsa <strong>🗣️ Langomizer</strong> arriba para pasar a <strong>1,000 tarjetas de vocabulario</strong>.",
+            "Elige tu <strong>Idioma Principal</strong> y el <strong>Idioma a Aprender</strong> entre <strong>8 idiomas</strong>.",
+            "¡Usa <strong>⇄ Intercambiar</strong> o abre <strong>Configuración de Idioma</strong> cuando quieras!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí Aprende, Voltea Respuesta",
+          title: "2 - Voltea, Escucha y Gana",
+          steps: [
+            "Las cartas siempre salen en el lado del <strong>Coquí</strong> mostrando la palabra en el <strong>Idioma a Aprender</strong> + audio <strong>🔊</strong>.",
+            "<strong>Toca la carta para voltear</strong> y ver la palabra en tu <strong>Idioma Principal</strong>!",
+            "Filtra por <strong>Modos y Categorías</strong> o activa <strong>Modo Juego</strong> para rondas de <strong>10–100 PTS</strong>!"
           ]
         }
       ],
@@ -7773,7 +8937,7 @@
           steps: [
             "La manche se termine quand <strong>l'horloge explose</strong> ou via <strong>Fin Manche</strong>.",
             "Désignez le vainqueur pour lui attribuer les <strong>Points</strong>.",
-            "Terminez la dernière manche pour le grand spectacle du <strong>Champion</strong> !"
+            "Terminez la manche pour le spectacle du <strong>Champion</strong> ou lancez <strong>🚪 Knockaroo!</strong> !"
           ]
         },
         {
@@ -7791,7 +8955,7 @@
           pointerLabel: "Portes Mystères Knockaroo !",
           title: "5 - Jouer à Knockaroo !",
           steps: [
-            "Dans <strong>Mode Jeu</strong>, activez <strong>🚪 Play Knockaroo!</strong> pour afficher autant de <strong>Portes 3D</strong> que de joueurs.",
+            "Dans <strong>Mode Jeu</strong>, activez <strong>🚪 Play Knockaroo!</strong> (ou depuis la fenêtre gagnant) pour afficher autant de <strong>Portes 3D</strong> que de joueurs.",
             "Chaque joueur choisit un numéro à tour de rôle ; l'hôte clique sur la porte pour révéler des points aléatoires (<strong>100–10 000</strong>).",
             "Quand toutes les portes sont ouvertes, la manche se termine et réinitialise de nouvelles portes !"
           ]
@@ -7819,11 +8983,31 @@
         {
           modeLabel: "Mode Fête",
           pointerLabel: "Outils sur Chaque Carte",
-          title: "1, 2, 3 - Épinglez & Partagez",
+          title: "1, 2, 3 - Sauvez & Partagez",
           steps: [
-            "Touchez <strong>Épingler</strong> pour garder une bonne question figée.",
             "Touchez le <strong>Cœur</strong> pour sauvegarder ou <strong>Copier</strong> pour partager.",
-            "Changez entre <strong>6 langues</strong> dans la barre du haut !"
+            "Changez entre <strong>8 langues</strong> (dont Suédois &amp; Néerlandais) en haut !",
+            "Envie d'apprendre du vocabulaire ? Passez en mode <strong>🗣️ Langomizer</strong> !"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Passez à Langomizer Ici",
+          title: "1 - Choisissez Vos Langues",
+          steps: [
+            "Cliquez sur <strong>🗣️ Langomizer</strong> pour accéder à <strong>1 000 mots</strong> en fiches.",
+            "Choisissez votre <strong>Langue Principale</strong> et la <strong>Langue à Apprendre</strong> (8 langues).",
+            "Inversez avec <strong>⇄</strong> à tout moment ou personnalisez vos langues dans les options !"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí Apprend, Tournez & Notez",
+          title: "2 - Retournez & Pratiquez",
+          steps: [
+            "Le côté <strong>Coquí</strong> affiche d'abord le mot dans la <strong>Langue à Apprendre</strong> + bouton audio <strong>🔊</strong>.",
+            "<strong>Touchez la carte</strong> pour révéler la traduction dans votre <strong>Langue Principale</strong> !",
+            "Filtrez par <strong>Catégories</strong> ou jouez avec des points de <strong>10 à 100 PTS</strong> !"
           ]
         }
       ],
@@ -7855,7 +9039,7 @@
           steps: [
             "Die Runde endet, wenn die <strong>Uhr explodiert</strong> oder über <strong>Runde Ende</strong>.",
             "Wähle den Rundengewinner für die <strong>Punkte</strong>.",
-            "Beende die letzte Runde für die große <strong>Champion-Parade</strong>!"
+            "Beende die Runde für die <strong>Champion-Parade</strong> oder starte <strong>🚪 Knockaroo!</strong>!"
           ]
         },
         {
@@ -7873,7 +9057,7 @@
           pointerLabel: "Knockaroo Türen testen!",
           title: "5 - Knockaroo! Spielen",
           steps: [
-            "Aktiviere im <strong>Spielmodus</strong> <strong>🚪 Play Knockaroo!</strong>, um pro Spieler eine <strong>3D-Überraschungstür</strong> anzuzeigen.",
+            "Aktiviere im <strong>Spielmodus</strong> <strong>🚪 Play Knockaroo!</strong> (oder direkt im Siegerfenster), um pro Spieler eine <strong>3D-Überraschungstür</strong> anzuzeigen.",
             "Der Reihe nach nennt jeder Spieler eine Türnummer; der Host tippt sie an und vergibt zufällige Punkte (<strong>100–10.000</strong>).",
             "Sind alle Türen offen, endet die Runde und startet mit frischen Türen neu!"
           ]
@@ -7901,11 +9085,31 @@
         {
           modeLabel: "Partymodus",
           pointerLabel: "Karten-Tools & Sprachen",
-          title: "1, 2, 3 - Anheften & Teilen",
+          title: "1, 2, 3 - Speichern & Teilen",
           steps: [
-            "Tippe auf <strong>Pin</strong>, um eine Frage festzuhalten.",
             "Tippe auf <strong>Herz</strong> zum Speichern oder <strong>Kopieren</strong> zum Teilen.",
-            "Wechsle oben jederzeit zwischen <strong>6 Sprachen</strong>!"
+            "Wechsle oben jederzeit zwischen <strong>8 Sprachen</strong> (inkl. Schwedisch &amp; Niederländisch)!",
+            "Vokabeln üben? Aktiviere jederzeit <strong>🗣️ Langomizer</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Hier zu Langomizer wechseln",
+          title: "1 - Sprachen Wählen",
+          steps: [
+            "Klicke auf <strong>🗣️ Langomizer</strong> für <strong>1.000 Vokabelkarten</strong>.",
+            "Wähle deine <strong>Hauptsprache</strong> und die <strong>Lernsprache</strong> aus <strong>8 Sprachen</strong>.",
+            "Nutze <strong>⇄ Tauschen</strong> jederzeit oder passe deine Sprachen im Setup an!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí zeigt Lernwort, Umdrehen zeigt Antwort!",
+          title: "2 - Umdrehen & Punkten",
+          steps: [
+            "Auf der <strong>Coquí-Seite</strong> erscheint das Wort in deiner <strong>Lernsprache</strong> + <strong>🔊 Audio</strong>.",
+            "<strong>Tippe zum Umdrehen</strong>, um die Bedeutung in deiner <strong>Hauptsprache</strong> zu sehen!",
+            "Filtere nach <strong>Kategorien</strong> oder spiele im Spielmodus mit <strong>10–100 PKT</strong>!"
           ]
         }
       ],
@@ -7937,7 +9141,7 @@
           steps: [
             "A rodada acaba quando o <strong>relógio explode</strong> ou ao clicar em <strong>Fim Rodada</strong>.",
             "Escolha o vencedor da rodada para somar os <strong>Pontos</strong>.",
-            "Termine a última rodada para o desfile do <strong>Grande Campeão</strong>!"
+            "Termine a rodada para o desfile do <strong>Campeão</strong> ou jogue <strong>🚪 Knockaroo!</strong>!"
           ]
         },
         {
@@ -7955,7 +9159,7 @@
           pointerLabel: "Experimente Knockaroo!",
           title: "5 - Jogue Knockaroo!",
           steps: [
-            "No <strong>Modo Jogo</strong>, ative <strong>🚪 Play Knockaroo!</strong> para exibir uma <strong>Porta Misteriosa 3D</strong> para cada jogador.",
+            "No <strong>Modo Jogo</strong>, ative <strong>🚪 Play Knockaroo!</strong> (ou abra pelo modal vencedor) para exibir uma <strong>Porta Misteriosa 3D</strong> para cada jogador.",
             "O aviso chama cada jogador na ordem: ele escolhe o número e o anfitrião toca na porta para revelar pontos (<strong>100–10.000</strong>).",
             "Quando todos abrirem uma porta, a rodada termina e prepara novas portas!"
           ]
@@ -7983,11 +9187,31 @@
         {
           modeLabel: "Modo Festa",
           pointerLabel: "Ferramentas da Carta",
-          title: "1, 2, 3 - Fixe, Salve e Copie",
+          title: "1, 2, 3 - Salve e Compartilhe",
           steps: [
-            "Toque no ícone <strong>Pin</strong> para travar uma pergunta no lugar.",
             "Toque no <strong>Coração</strong> para salvar ou <strong>Copiar</strong> para enviar.",
-            "Troque entre <strong>6 idiomas</strong> no menu superior!"
+            "Troque entre <strong>8 idiomas</strong> (incluindo Sueco e Holandês) no menu superior!",
+            "Quer aprender idiomas? Ative <strong>🗣️ Langomizer</strong> quando quiser!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Mude para Langomizer Aqui",
+          title: "1 - Escolha Seus Idiomas",
+          steps: [
+            "Clique em <strong>🗣️ Langomizer</strong> para estudar com <strong>1.000 palavras</strong>.",
+            "Defina seu <strong>Idioma Principal</strong> e o <strong>Idioma que Quer Aprender</strong> (8 idiomas).",
+            "Use <strong>⇄ Inverter</strong> quando quiser ou ajuste as configurações de idioma!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí Ensina, Vire para Conferir!",
+          title: "2 - Vire, Ouça e Pontue",
+          steps: [
+            "As cartas abrem no lado do <strong>Coquí</strong> mostrando a palavra no <strong>Idioma em Estudo</strong> + áudio <strong>🔊</strong>.",
+            "<strong>Toque na carta</strong> para revelar a palavra no seu <strong>Idioma Principal</strong>!",
+            "Filtre por <strong>Categorias</strong> ou ative o Modo Jogo com <strong>10–100 PTS</strong>!"
           ]
         }
       ],
@@ -8019,7 +9243,7 @@
           steps: [
             "Il turno finisce quando <strong>esplode la sveglia</strong> o cliccando <strong>Fine Turno</strong>.",
             "Seleziona il vincitore del turno per assegnare i <strong>Punti</strong>.",
-            "Completa l'ultimo turno per la grande festa del <strong>Campione</strong>!"
+            "Completa il turno per la festa del <strong>Campione</strong> o gioca a <strong>🚪 Knockaroo!</strong>!"
           ]
         },
         {
@@ -8037,7 +9261,7 @@
           pointerLabel: "Prova le Porte Knockaroo!",
           title: "5 - Gioca a Knockaroo!",
           steps: [
-            "In <strong>Modalità Gioco</strong>, attiva <strong>🚪 Play Knockaroo!</strong> per trasformare l'area in <strong>Porte Misteriose 3D</strong> (una per giocatore).",
+            "In <strong>Modalità Gioco</strong>, attiva <strong>🚪 Play Knockaroo!</strong> (o avvialo dal modale vincitore) per mostrare <strong>Porte Misteriose 3D</strong> (una per giocatore).",
             "A turno ogni giocatore sceglie un numero e il conduttore apre la porta rivelando punti casuali (<strong>100–10.000</strong>).",
             "Quando tutte le porte sono aperte, il turno si conclude e ne prepara di nuove!"
           ]
@@ -8065,11 +9289,235 @@
         {
           modeLabel: "Modalità Festa",
           pointerLabel: "Strumenti sulla Carta",
-          title: "1, 2, 3 - Fissa, Salva e Copia",
+          title: "1, 2, 3 - Salva e Condividi",
           steps: [
-            "Tocca il <strong>Pin</strong> nell'angolo per bloccare una domanda.",
             "Tocca il <strong>Cuore</strong> per salvarla o <strong>Copia</strong> per condividerla.",
-            "Cambia tra <strong>6 lingue</strong> dal menu in alto!"
+            "Cambia tra <strong>8 lingue</strong> (inclusi Svedese e Olandese) dal menu in alto!",
+            "Vuoi imparare nuove parole? Attiva <strong>🗣️ Langomizer</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Passa a Langomizer Qui",
+          title: "1 - Scegli le Lingue",
+          steps: [
+            "Clicca su <strong>🗣️ Langomizer</strong> per praticare con <strong>1.000 parole</strong>.",
+            "Seleziona la tua <strong>Lingua Principale</strong> e la <strong>Lingua da Imparare</strong> tra <strong>8 lingue</strong>.",
+            "Usa <strong>⇄ Scambia</strong> in qualsiasi momento o personalizza il mazzo!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Lato Coquí Insegna, Gira per Verificare!",
+          title: "2 - Gira, Ascolta e Vinci",
+          steps: [
+            "Le carte mostrano sul lato <strong>Coquí</strong> la parola nella <strong>Lingua da Imparare</strong> + audio <strong>🔊</strong>.",
+            "<strong>Tocca la carta</strong> per leggere la traduzione nella tua <strong>Lingua Principale</strong>!",
+            "Filtra per <strong>Categorie</strong> o gioca in Modalità Gioco da <strong>10–100 PT</strong>!"
+          ]
+        }
+      ],
+      sv: [
+        {
+          modeLabel: "Spelläge",
+          pointerLabel: "Klicka på Spelläge Här",
+          title: "1, 2, 3 - Ställ in Din Match",
+          steps: [
+            "Klicka på knappen <strong>Spelläge</strong> här.",
+            "Välj <strong>Antal Rundor</strong> (låst på <strong>1 Fråga/Runda</strong>) och upp till <strong>10 spelare</strong>.",
+            "Välj Kort eller aktivera <strong>🚪 Knockaroo!</strong> och tryck <strong>Starta Spel</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Spelläge",
+          pointerLabel: "Välj 1 eller 4 Kort",
+          title: "1, 2, 3 - Vänd & Slå Klockan",
+          steps: [
+            "Växla mellan <strong>1 Kort</strong> (nedräkning) eller <strong>4 Kort</strong>.",
+            "<strong>Tryck på ett vänt kort</strong> för att visa det &amp; <strong>Starta Rundan!</strong>",
+            "I 1-Kortsläge, välj <strong>15s / 30s / 60s</strong> - klockan startar när du vänder!"
+          ]
+        },
+        {
+          modeLabel: "Spelläge",
+          pointerLabel: "Spela Kort & Dela Poäng",
+          title: "1, 2, 3 - Samla Poäng & Vinn",
+          steps: [
+            "Rundan slutar när <strong>klockan exploderar</strong> eller via <strong>Avsluta Runda</strong>.",
+            "Välj vinnaren från topplistan för att ge rundans <strong>Poäng</strong>.",
+            "Klara sista rundan för vinnarparad - eller klicka <strong>🚪 Spela Knockaroo!</strong> för extra poäng!"
+          ]
+        },
+        {
+          modeLabel: "Spelläge",
+          pointerLabel: "Testa Stacy-Läget!",
+          title: "4 - Aktivera Stacy-Läget!",
+          steps: [
+            "Inne i <strong>Spelläge</strong>, slå på <strong>💼 Activate Stacy Mode</strong>.",
+            "Spela som vanligt - Stacy gömmer sig tills sista rundan är klar.",
+            "I <strong>Finalrundan</strong> tar Stacy <strong>sista platsens pengar</strong> och ger dem till <strong>vinnaren</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Spelläge",
+          pointerLabel: "Testa Knockaroo-Dörrar!",
+          title: "5 - Spela Knockaroo!",
+          steps: [
+            "Aktivera <strong>🚪 Play Knockaroo!</strong> för en <strong>3D-Överraskningsdörr</strong> per spelare.",
+            "Varje spelare väljer ett nummer i turordning och får slumpade poäng (<strong>100–10 000</strong>).",
+            "När alla dörrar öppnats startar nya dörrar nästa runda!"
+          ]
+        },
+        {
+          modeLabel: "Festläge",
+          pointerLabel: "Fritt Spel Utan Tidtagning",
+          title: "1, 2, 3 - Festläge Direkt",
+          steps: [
+            "<strong>Festläge är aktivt som standard</strong> - inga timers eller rundor.",
+            "Klicka på <strong>Festläge</strong> eller <strong>Avsluta Spel</strong> när du vill återgå.",
+            "Öppna <strong>Poäng</strong> i toppmenyn för valfria poäng."
+          ]
+        },
+        {
+          modeLabel: "Festläge",
+          pointerLabel: "Välj Mix & Kategorier",
+          title: "1, 2, 3 - Anpassa Stämningen",
+          steps: [
+            "Välj en <strong>Förinställning</strong> eller filtrera <strong>Kategorier</strong>.",
+            "Växla fritt mellan <strong>1 Kort</strong> och <strong>4 Kort</strong>.",
+            "<strong>Tryck på kortet</strong> eller tryck <strong>Mellanslag</strong> för oändligt med ämnen."
+          ]
+        },
+        {
+          modeLabel: "Festläge",
+          pointerLabel: "Spara & Byt Språk",
+          title: "1, 2, 3 - Spara & Översätt",
+          steps: [
+            "Tryck på <strong>Hjärtat</strong> för att spara eller <strong>Kopiera</strong> för att dela.",
+            "Byt mellan <strong>8 språk</strong> (inklusive Svenska &amp; Nederländska) längst upp!",
+            "Vill du öva glosor? Byt till <strong>🗣️ Langomizer</strong> när som helst!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Byt till Langomizer Här",
+          title: "1 - Välj Dina Språk",
+          steps: [
+            "Klicka på <strong>🗣️ Langomizer</strong> för <strong>1 000 språkkort</strong>.",
+            "Välj ditt <strong>Huvudspråk</strong> och vilket språk du vill <strong>Lära Dig</strong> bland <strong>8 språk</strong>.",
+            "Använd <strong>⇄ Växla</strong> när som helst för att byta håll mellan språken!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí Visar Ordet, Vänd för Svaret!",
+          title: "2 - Vänd, Lyssna & Samla Poäng",
+          steps: [
+            "Korten visas alltid med <strong>Coquí-sidan</strong> upp och ordet på ditt <strong>Inlärningsspråk</strong> + <strong>🔊 Ljud</strong>.",
+            "<strong>Tryck för att vända</strong> och se betydelsen på ditt <strong>Huvudspråk</strong>!",
+            "Filtrera efter <strong>Ordkategorier</strong> eller kör Spelläge med <strong>10–100 PTS</strong>!"
+          ]
+        }
+      ],
+      nl: [
+        {
+          modeLabel: "Spelmodus",
+          pointerLabel: "Klik Hier op Spelmodus",
+          title: "1, 2, 3 - Stel Je Potje In",
+          steps: [
+            "Klik hier op de knop <strong>Spelmodus</strong>.",
+            "Stel het aantal <strong>Rondes</strong> in (vast <strong>1 Vraag/Ronde</strong>) en tot <strong>10 spelers</strong>.",
+            "Kies Kaarten of <strong>🚪 Knockaroo!</strong> en klik op <strong>Start Spel</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Spelmodus",
+          pointerLabel: "Kies 1 of 4 Kaarten",
+          title: "1, 2, 3 - Draai & Klop de Klok",
+          steps: [
+            "Schakel tussen <strong>1 Kaart</strong> (tijdklok) of <strong>4 Kaarten</strong>.",
+            "<strong>Tik op een gesloten kaart</strong> om te draaien en de <strong>Ronde te Starten!</strong>",
+            "Bij 1 Kaart kies je <strong>15s / 30s / 60s</strong> - de klok start bij het omdraaien!"
+          ]
+        },
+        {
+          modeLabel: "Spelmodus",
+          pointerLabel: "Speel & Verdeel Punten",
+          title: "1, 2, 3 - Punten & Winnaar",
+          steps: [
+            "De ronde stopt als de <strong>klok ontploft</strong> of via <strong>Einde Ronde</strong>.",
+            "Kies een winnaar om de <strong>Ronde-Punten</strong> toe te kennen.",
+            "Voltooi de laatste ronde voor de parade - of kies <strong>🚪 Speel Knockaroo!</strong> om te levelen!"
+          ]
+        },
+        {
+          modeLabel: "Spelmodus",
+          pointerLabel: "Probeer de Stacy-Modus!",
+          title: "4 - Activeer Stacy-Modus!",
+          steps: [
+            "Zet in <strong>Spelmodus</strong> de schakelaar <strong>💼 Activate Stacy Mode</strong> aan.",
+            "Speel normaal door - Stacy blijft verborgen tot het einde van de laatste ronde.",
+            "In de <strong>Laatste Ronde</strong> pakt Stacy het <strong>geld van de laatste plek</strong> en geeft het aan de <strong>winnaar</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Spelmodus",
+          pointerLabel: "Probeer Knockaroo-Deuren!",
+          title: "5 - Speel Knockaroo!",
+          steps: [
+            "Zet <strong>🚪 Play Knockaroo!</strong> aan om per speler één <strong>3D-Verrassingsdeur</strong> te tonen.",
+            "Om de beurt noemt elke speler een deurnummer en wint willekeurige punten (<strong>100–10.000</strong>).",
+            "Zijn alle deuren open? Dan start de volgende ronde met nieuwe deuren!"
+          ]
+        },
+        {
+          modeLabel: "Feestmodus",
+          pointerLabel: "Vrij Spelen Zonder Klok",
+          title: "1, 2, 3 - Direct Feestmodus",
+          steps: [
+            "<strong>Feestmodus staat standaard aan</strong> - zonder timers of rondes.",
+            "Klik op <strong>Feestmodus</strong> of <strong>Stop Spel</strong> om op elk moment terug te keren.",
+            "Open bovenin <strong>Scores</strong> voor vrijblijvende punten."
+          ]
+        },
+        {
+          modeLabel: "Feestmodus",
+          pointerLabel: "Filter Mix & Categorieën",
+          title: "1, 2, 3 - Kies Je Thema",
+          steps: [
+            "Kies een <strong>Mix</strong> of selecteer je favoriete <strong>Categorieën</strong>.",
+            "Wissel op elk moment tussen <strong>1 Kaart</strong> en <strong>4 Kaarten</strong>.",
+            "<strong>Tik op een kaart</strong> of druk op <strong>Spatie</strong> voor eindeloze vragen."
+          ]
+        },
+        {
+          modeLabel: "Feestmodus",
+          pointerLabel: "Bewaar & Wissel van Taal",
+          title: "1, 2, 3 - Opslaan & Vertalen",
+          steps: [
+            "Tik op het <strong>Hartje</strong> om op te slaan of <strong>Kopieer</strong> om te delen.",
+            "Kies bovenin uit <strong>8 talen</strong> (inclusief Zweeds &amp; Nederlands)!",
+            "Woordjes oefenen? Schakel over naar <strong>🗣️ Langomizer</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Schakel Hier naar Langomizer",
+          title: "1 - Kies Je Talen",
+          steps: [
+            "Klik op <strong>🗣️ Langomizer</strong> voor <strong>1.000 taalkaarten</strong>.",
+            "Kies je <strong>Hoofdtaal</strong> (wat je spreekt) en je <strong>Leertaal</strong> uit <strong>8 talen</strong>.",
+            "Gebruik <strong>⇄ Wisselen</strong> op elk moment om richtingen te wisselen!"
+          ]
+        },
+        {
+          modeLabel: "Langomizer",
+          pointerLabel: "Coquí Leert, Draai voor Antwoord!",
+          title: "2 - Draai, Luister & Scoor",
+          steps: [
+            "Kaarten liggen altijd op de <strong>Coquí-zijde</strong> met het woord in je <strong>Leertaal</strong> + <strong>🔊 Audio</strong>.",
+            "<strong>Tik op de kaart</strong> om het antwoord in je <strong>Hoofdtaal</strong> te zien!",
+            "Filter op <strong>Leercategorieën</strong> of speel Spelmodus met <strong>10–100 PTN</strong>!"
           ]
         }
       ]
@@ -8204,7 +9652,7 @@
         if (isTopMenuCollapsed) {
           toggleTopMenuCollapsed(false);
         }
-        currentTutorialStep = gameState.enabled ? 0 : 0;
+        currentTutorialStep = isLingoModeActive() ? 8 : 0;
         modal.classList.remove("hidden");
         renderTutorialStep();
       } else {
@@ -8238,18 +9686,27 @@
       var nextBtn = document.getElementById("tut-next-btn");
       var gameTrackBtn = document.getElementById("tut-track-game");
       var partyTrackBtn = document.getElementById("tut-track-party");
+      var lingoTrackBtn = document.getElementById("tut-track-lingo");
       var pointerTextEl = document.getElementById("tutorial-pointer-text");
 
+      var isLingoTrack = meta.mode === "lingo";
       var isPartyTrack = meta.mode === "party";
+      var isGameTrack = !isLingoTrack && !isPartyTrack;
+
       if (gameTrackBtn) {
-        gameTrackBtn.className = !isPartyTrack
-          ? "py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-gradient-to-r from-emerald-500 to-cyan-600 text-white shadow"
-          : "py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70";
+        gameTrackBtn.className = isGameTrack
+          ? "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer bg-gradient-to-r from-emerald-500 to-cyan-600 text-white shadow"
+          : "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70";
       }
       if (partyTrackBtn) {
         partyTrackBtn.className = isPartyTrack
-          ? "py-2 px-2.5 rounded-xl text-xs font-extrabold transition-all flex items-center justify-center gap-1.5 cursor-pointer bg-gradient-to-r from-indigo-600 to-pink-600 text-white shadow"
-          : "py-2 px-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70";
+          ? "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer bg-gradient-to-r from-indigo-600 to-pink-600 text-white shadow"
+          : "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70";
+      }
+      if (lingoTrackBtn) {
+        lingoTrackBtn.className = isLingoTrack
+          ? "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer bg-gradient-to-r from-cyan-500 via-emerald-500 to-teal-500 text-slate-950 shadow"
+          : "py-2 px-2 rounded-xl text-[11px] sm:text-xs font-bold transition-all flex items-center justify-center gap-1 cursor-pointer text-slate-600 dark:text-slate-400 hover:bg-slate-200/70 dark:hover:bg-slate-800/70";
       }
 
       if (pointerTextEl && step) {
@@ -8257,12 +9714,16 @@
       }
 
       if (bodyEl && step) {
-        var badgeColor = isPartyTrack
-          ? "bg-pink-500/15 text-pink-600 dark:text-pink-300 border-pink-400/40"
-          : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-400/40";
-        var numBg = isPartyTrack
-          ? "bg-gradient-to-br from-indigo-500 to-pink-600 text-white"
-          : "bg-gradient-to-br from-emerald-500 to-cyan-600 text-white";
+        var badgeColor = isLingoTrack
+          ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-400/40"
+          : (isPartyTrack
+              ? "bg-pink-500/15 text-pink-600 dark:text-pink-300 border-pink-400/40"
+              : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-400/40");
+        var numBg = isLingoTrack
+          ? "bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950"
+          : (isPartyTrack
+              ? "bg-gradient-to-br from-indigo-500 to-pink-600 text-white"
+              : "bg-gradient-to-br from-emerald-500 to-cyan-600 text-white");
 
         var listHtml = step.steps.map(function(text, idx) {
           return '<div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80">' +
@@ -8282,12 +9743,12 @@
       }
 
       if (dotsEl) {
-        var trackStart = isPartyTrack ? 5 : 0;
-        var trackLen = meta.trackTotal || (isPartyTrack ? 3 : 5);
+        var trackStart = isLingoTrack ? 8 : (isPartyTrack ? 5 : 0);
+        var trackLen = meta.trackTotal || (isLingoTrack ? 2 : (isPartyTrack ? 3 : 5));
         var dotsHtml = "";
         for (var d = 0; d < trackLen; d++) {
           var stepIdx = trackStart + d;
-          var activeDotColor = isPartyTrack ? "w-6 bg-pink-500" : "w-6 bg-emerald-500";
+          var activeDotColor = isLingoTrack ? "w-6 bg-cyan-500" : (isPartyTrack ? "w-6 bg-pink-500" : "w-6 bg-emerald-500");
           dotsHtml += '<button onclick="setTutorialStep(' + stepIdx + ')" class="h-2 rounded-full transition-all cursor-pointer ' +
             (stepIdx === currentTutorialStep ? activeDotColor : "w-2 bg-slate-300 dark:bg-slate-700") + '" title="Step ' + (d + 1) + '"></button>';
         }
@@ -9265,10 +10726,16 @@
     function getNellieAndChatomizerMarkup(viewCount) {
       var logoSizeClass = viewCount === 1 ? "w-40 h-14 sm:w-48 sm:h-16" : "w-32 h-11 sm:w-36 sm:h-12";
       var headSizeClass = viewCount === 1 ? "w-14 h-14 sm:w-16 sm:h-16" : "w-11 h-11 sm:w-12 sm:h-12";
+      var lingoOn = isLingoModeActive();
+      var badgeTitle = lingoOn ? "Langomizer Language Learn" : "Chatomizer Party Edition";
+      var mainText = lingoOn ? "LANGOMIZER" : "CHATOMIZER";
+      var mainFontSize = lingoOn ? "20.5" : "21.5";
+      var subText = lingoOn ? "LANGUAGE LEARN" : "PARTY EDITION";
+      var subColor = lingoOn ? "#34D399" : "#F472B6";
 
       return '<div class="flex items-end gap-0.5 pointer-events-none select-none z-20 ml-auto -mb-2 -mr-1">' +
         '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="card-character-avatar anim-grow-shrink ' + headSizeClass + ' shrink-0">' +
-        '<div class="chatomizer-logo-badge -ml-1.5" title="Chatomizer Party Edition">' +
+        '<div class="chatomizer-logo-badge -ml-1.5" title="' + badgeTitle + '">' +
           '<svg class="' + logoSizeClass + '" viewBox="0 0 230 70" fill="none" xmlns="http://www.w3.org/2000/svg">' +
             '<defs>' +
               '<linearGradient id="chatBg" x1="0" y1="0" x2="220" y2="60" gradientUnits="userSpaceOnUse">' +
@@ -9289,7 +10756,7 @@
             '</defs>' +
             '<path d="M18 10H210C217.7 10 224 16.3 224 24V42C224 49.7 217.7 56 210 56H34L10 68L22 56H18C10.3 56 4 49.7 4 42V24C4 16.3 10.3 10 18 10Z" fill="url(#chatBg)" stroke="url(#chatBorder)" stroke-width="3.2"/>' +
             '<g transform="translate(14, 18) rotate(-10)">' +
-              '<rect x="2" y="2" width="24" height="24" rx="6" fill="#FF007F" stroke="#FFFFFF" stroke-width="1.8"/>' +
+              '<rect x="2" y="2" width="24" height="24" rx="6" fill="' + (lingoOn ? "#0EA5E9" : "#FF007F") + '" stroke="#FFFFFF" stroke-width="1.8"/>' +
               '<circle cx="9" cy="9" r="2.2" fill="#FFFFFF"/>' +
               '<circle cx="19" cy="9" r="2.2" fill="#FFFFFF"/>' +
               '<circle cx="14" cy="14" r="2.4" fill="#FACC15"/>' +
@@ -9298,9 +10765,9 @@
             '</g>' +
             '<path d="M210 16L211.5 19.5L215 21L211.5 22.5L210 26L208.5 22.5L205 21L208.5 19.5L210 16Z" fill="#FACC15"/>' +
             '<circle cx="48" cy="17" r="1.6" fill="#00F2FE"/>' +
-            '<text x="48" y="40" font-family="\'Fredoka\', \'Orbitron\', sans-serif" font-weight="900" font-size="21.5" letter-spacing="0.8" fill="#090D16" stroke="#090D16" stroke-width="3.5" stroke-linejoin="round">CHATOMIZER</text>' +
-            '<text x="48" y="40" font-family="\'Fredoka\', \'Orbitron\', sans-serif" font-weight="900" font-size="21.5" letter-spacing="0.8" fill="url(#chatTextGrad)">CHATOMIZER</text>' +
-            '<text x="50" y="50.5" font-family="\'Orbitron\', sans-serif" font-weight="800" font-size="6.8" letter-spacing="2.2" fill="#F472B6">PARTY EDITION</text>' +
+            '<text x="48" y="40" font-family="\'Fredoka\', \'Orbitron\', sans-serif" font-weight="900" font-size="' + mainFontSize + '" letter-spacing="0.8" fill="#090D16" stroke="#090D16" stroke-width="3.5" stroke-linejoin="round">' + mainText + '</text>' +
+            '<text x="48" y="40" font-family="\'Fredoka\', \'Orbitron\', sans-serif" font-weight="900" font-size="' + mainFontSize + '" letter-spacing="0.8" fill="url(#chatTextGrad)">' + mainText + '</text>' +
+            '<text x="50" y="50.5" font-family="\'Orbitron\', sans-serif" font-weight="800" font-size="6.8" letter-spacing="2.2" fill="' + subColor + '">' + subText + '</text>' +
           '</svg>' +
         '</div>' +
       '</div>';
@@ -9336,6 +10803,9 @@
       var textToType = String(fullText || "");
       cardResolvedTexts[index] = textToType;
       var shouldPlaySound = Boolean(playSound);
+      var isLingoCard = Boolean(currentTopics[index] && currentTopics[index].isLingo);
+      var qOpen = isLingoCard ? "" : "&quot;";
+      var qClose = isLingoCard ? "" : "&quot;";
       cardTypingProgress[index] = 0;
 
       var renderTypingFrame = function(isComplete) {
@@ -9344,13 +10814,13 @@
         var lockedFinal = cardResolvedTexts[index] !== undefined ? cardResolvedTexts[index] : textToType;
         if (isComplete || normalizeLangCode(currentLanguage) !== langAtStart) {
           cardTypingProgress[index] = lockedFinal.length;
-          textEl.innerHTML = '&quot;' + escapeHtml(lockedFinal) + '&quot;';
+          textEl.innerHTML = qOpen + escapeHtml(lockedFinal) + qClose;
           return;
         }
         var currentLen = cardTypingProgress[index];
         var shown = lockedFinal.slice(0, currentLen);
         var isDone = currentLen >= lockedFinal.length;
-        textEl.innerHTML = '&quot;' + escapeHtml(shown) + (isDone ? '&quot;' : '<span class="typing-caret"></span>');
+        textEl.innerHTML = qOpen + escapeHtml(shown) + (isDone ? qClose : '<span class="typing-caret"></span>');
       };
 
       renderTypingFrame(false);
@@ -9390,6 +10860,13 @@
       var activeLang = normalizeLangCode(currentLanguage || "en");
 
       clearCardTypingTimer(index);
+
+      if (topic.isLingo && topic.words) {
+        var primaryWord = topic.words[lingoState.primaryLang] || topic.words.en || topic.text || "";
+        cardResolvedTexts[index] = primaryWord;
+        startLiveTyping(index, primaryWord, playSound, activeLang);
+        return;
+      }
 
       var textEl = document.getElementById("typed-question-" + index);
       if (textEl) {
@@ -9484,6 +10961,55 @@
             '</svg>' +
           '</div>' +
         '</div>';
+
+      if (topic && topic.isLingo && topic.words) {
+        var learnLangCode = lingoState.learnLang || "es";
+        var lMeta = getLingoLangMeta(learnLangCode);
+        var learnWord = topic.words[learnLangCode] || topic.words.es || topic.words.en || "";
+        var posLabel = String(topic.pos || "word").toUpperCase();
+        var wordSizeClass = (cardCountView === 1)
+          ? "text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow-[0_2px_12px_rgba(34,211,238,0.45)]"
+          : "text-xl sm:text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(34,211,238,0.45)]";
+
+        return '<div class="deck-back-surface rounded-[14px] h-full w-full p-4 sm:p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-cyan-400/25">' +
+          '<div class="deck-back-sheen"></div>' +
+          '<div id="card-cameo-slot-' + index + '" class="card-cameo-slot' + (cardCountView === 1 ? ' card-cameo-slot-single' : '') + ' pointer-events-none select-none" aria-hidden="true"></div>' +
+          '<div class="relative z-10 flex items-center justify-between w-full gap-2 text-[10px] font-black uppercase tracking-widest text-amber-300">' +
+            getBountyBadgeMarkup(true, index) +
+            '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-300/45 text-cyan-200 font-extrabold text-[9px] tracking-wider">🗣️ Langomizer</span>' +
+            '<span class="ml-auto">' + escapeHtml(t("tapToFlip")) + '</span>' +
+          '</div>' +
+          '<div class="relative z-10 my-1 flex flex-col items-center justify-center gap-2 max-w-full">' +
+            '<div class="flex items-center justify-center gap-1.5 flex-wrap">' +
+              '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200 font-black text-[10px] uppercase tracking-wider">' +
+                lMeta.flag + ' ' + escapeHtml(lMeta.label) +
+              '</span>' +
+              '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white/10 border border-white/25 text-amber-200 font-extrabold text-[9px] uppercase tracking-widest">' +
+                escapeHtml(posLabel) +
+              '</span>' +
+            '</div>' +
+            '<div class="flex items-center justify-center gap-2 max-w-full">' +
+              '<span class="' + wordSizeClass + ' break-words">' + escapeHtml(learnWord) + '</span>' +
+              '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(learnLangCode) + '\')" title="Listen" class="w-8 h-8 rounded-full bg-cyan-500/25 hover:bg-cyan-400/40 border border-cyan-300/60 text-cyan-100 flex items-center justify-center cursor-pointer transition-all shrink-0 shadow">' +
+                '<i class="fa-solid fa-volume-high text-xs"></i>' +
+              '</button>' +
+            '</div>' +
+            '<div class="flex items-center justify-center gap-2 mt-0.5">' +
+              '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-7 h-7 rounded-full object-contain border border-amber-300/60 bg-slate-900/80 anim-grow-shrink pointer-events-none shrink-0">' +
+              '<span class="inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider ' + catStyle.bg + " " + catStyle.text + " border " + catStyle.border + ' shadow-md">' +
+                escapeHtml(categoryLabel) +
+              '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative z-10 w-full flex items-end justify-between gap-2">' +
+            '<div id="card-refresh-cue-' + index + '" class="touch-flip-cue-pill text-[11px] font-bold text-slate-300/90 flex items-center gap-1.5' + (cardRefreshCueActive[index] ? ' touch-flip-refresh-cue' : '') + '">' +
+              '<i class="fa-solid fa-hand-pointer text-cyan-400 touch-flip-hand-icon"></i> ' +
+              '<span class="touch-flip-label">' + escapeHtml(t("clickToReveal")) + '</span>' +
+            '</div>' +
+            coquiSvg +
+          '</div>' +
+        '</div>';
+      }
 
       return '<div class="deck-back-surface rounded-[14px] h-full w-full p-4 sm:p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-white/15">' +
         '<div class="deck-back-sheen"></div>' +
@@ -9934,6 +11460,7 @@
       var restoreBar = document.getElementById("collapsed-menu-restore-bar");
       var controlsWrapper = document.getElementById("top-controls-wrapper");
       var controlsRow = document.getElementById("top-controls-row");
+      var lingoBar = document.getElementById("lingo-control-bar");
       var globalTicker = document.getElementById("global-ticker-container");
       var tutorialNote = document.getElementById("tutorial-finder-note");
       var mainArea = document.getElementById("main-content-area");
@@ -9946,6 +11473,7 @@
       if (restoreBar) restoreBar.classList.toggle("hidden", !isTopMenuCollapsed);
 
       if (isTopMenuCollapsed) {
+        if (lingoBar) lingoBar.classList.add("hidden");
         if (globalTicker) globalTicker.classList.add("hidden");
         if (tutorialNote) tutorialNote.classList.add("hidden");
         if (mainArea) {
@@ -9958,6 +11486,7 @@
         if (roundBar) roundBar.classList.remove("mt-2");
         if (knockarooBanner) knockarooBanner.classList.remove("mt-2");
       } else {
+        if (lingoBar) lingoBar.classList.toggle("hidden", !isLingoModeActive() || kActive);
         if (globalTicker) {
           globalTicker.classList.toggle("hidden", !kActive && cardCountView === 1);
         }
@@ -10023,7 +11552,44 @@
       applyTopMenuCollapsedUI();
     }
 
+    function generateSequentialLingoTopic(categoryOverride) {
+      var availCategories = Array.from(selectedLingoCategories).filter(function(cat) {
+        return Array.isArray(LINGO_WORDS_BY_CAT[cat]) && LINGO_WORDS_BY_CAT[cat].length > 0;
+      });
+      if (availCategories.length === 0) {
+        availCategories = Object.keys(LINGO_CATEGORY_STYLES).filter(function(cat) {
+          return Array.isArray(LINGO_WORDS_BY_CAT[cat]) && LINGO_WORDS_BY_CAT[cat].length > 0;
+        });
+      }
+      var category = (categoryOverride && LINGO_WORDS_BY_CAT[categoryOverride] && LINGO_WORDS_BY_CAT[categoryOverride].length > 0)
+        ? categoryOverride
+        : availCategories[Math.floor(Math.random() * availCategories.length)];
+
+      var wordList = LINGO_WORDS_BY_CAT[category] || LINGO_FALLBACK_WORDS;
+      var pointer = lingoCategoryPointers[category] || 0;
+      var entry = wordList[pointer % wordList.length];
+      lingoCategoryPointers[category] = (pointer + 1) % wordList.length;
+
+      var primaryText = (entry && entry.words)
+        ? (entry.words[lingoState.primaryLang] || entry.words.en || "")
+        : "";
+      var topic = {
+        id: "lingo-" + (entry ? entry.id : (pointer + 1)),
+        category: category,
+        pos: entry ? (entry.pos || "word") : "word",
+        isLingo: true,
+        words: entry ? entry.words : {},
+        text: primaryText
+      };
+      topicCache[topic.id] = topic;
+      try { localStorage.setItem("nellieb_cache", JSON.stringify(topicCache)); } catch (e) {}
+      return topic;
+    }
+
     function generateSequentialTopic(categoryOverride) {
+      if (isLingoModeActive()) {
+        return generateSequentialLingoTopic(categoryOverride);
+      }
       var availCategories = getPopulatedCategories();
       if (availCategories.length === 0) {
         availCategories = Object.keys(FALLBACK_QUESTIONS);
@@ -10072,8 +11638,11 @@
     function renderModePills() {
       var container = document.getElementById("mode-pills");
       if (!container) return;
-      container.innerHTML = PRESET_MODES.map(function(mode) {
-        var isActive = activePreset === mode.id;
+      var lingoOn = isLingoModeActive();
+      var list = lingoOn ? LINGO_PRESET_MODES : PRESET_MODES;
+      var curActive = lingoOn ? activeLingoPreset : activePreset;
+      container.innerHTML = list.map(function(mode) {
+        var isActive = curActive === mode.id;
         var disp = getPresetDisplay(mode.id);
         return '<button onclick="selectPreset(\'' + mode.id + '\')" class="w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between gap-3 cursor-pointer ' +
           (isActive
@@ -10090,10 +11659,19 @@
     }
 
     function selectPreset(modeId) {
-      activePreset = modeId;
-      var preset = PRESET_MODES.find(function(m) { return m.id === modeId; });
-      if (preset) {
-        selectedCategories = createCompatSet(preset.categories);
+      if (isLingoModeActive()) {
+        activeLingoPreset = modeId;
+        var lPreset = LINGO_PRESET_MODES.find(function(m) { return m.id === modeId; });
+        if (lPreset) {
+          selectedLingoCategories = createCompatSet(lPreset.categories);
+        }
+        saveLingoState();
+      } else {
+        activePreset = modeId;
+        var preset = PRESET_MODES.find(function(m) { return m.id === modeId; });
+        if (preset) {
+          selectedCategories = createCompatSet(preset.categories);
+        }
       }
       updateFilterButtonsUI();
       renderModePills();
@@ -10103,8 +11681,14 @@
     }
 
     function selectAllCategories() {
-      activePreset = "all";
-      selectedCategories = createCompatSet(Object.keys(CATEGORY_STYLES));
+      if (isLingoModeActive()) {
+        activeLingoPreset = "all";
+        selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
+        saveLingoState();
+      } else {
+        activePreset = "all";
+        selectedCategories = createCompatSet(Object.keys(CATEGORY_STYLES));
+      }
       updateFilterButtonsUI();
       renderModePills();
       renderCategoryPills();
@@ -10113,8 +11697,14 @@
     }
 
     function unselectAllCategories() {
-      activePreset = "custom";
-      selectedCategories.clear();
+      if (isLingoModeActive()) {
+        activeLingoPreset = "custom";
+        selectedLingoCategories.clear();
+        saveLingoState();
+      } else {
+        activePreset = "custom";
+        selectedCategories.clear();
+      }
       updateFilterButtonsUI();
       renderModePills();
       renderCategoryPills();
@@ -10126,9 +11716,12 @@
       var bulkContainer = document.getElementById("category-bulk-actions");
       var summaryEl = document.getElementById("modal-selected-summary");
 
-      var allCategories = Object.keys(CATEGORY_STYLES);
-      var allSelected = selectedCategories.size === allCategories.length;
-      var hasAnySelected = selectedCategories.size > 0;
+      var lingoOn = isLingoModeActive();
+      var stylesMap = lingoOn ? LINGO_CATEGORY_STYLES : CATEGORY_STYLES;
+      var activeSet = lingoOn ? selectedLingoCategories : selectedCategories;
+      var allCategories = Object.keys(stylesMap);
+      var allSelected = activeSet.size === allCategories.length;
+      var hasAnySelected = activeSet.size > 0;
 
       if (bulkContainer) {
         bulkContainer.innerHTML =
@@ -10146,16 +11739,16 @@
 
       if (summaryEl) {
         summaryEl.innerText = t("selectedSummary")
-          .replace("{count}", String(selectedCategories.size))
+          .replace("{count}", String(activeSet.size))
           .replace("{total}", String(allCategories.length));
       }
 
       if (!container) return;
 
       container.innerHTML = allCategories.map(function(cat) {
-        var isSelected = selectedCategories.has(cat);
-        var style = CATEGORY_STYLES[cat];
-        return '<button onclick="toggleCategory(\'' + cat + '\')" class="px-3.5 py-2.5 rounded-xl border font-bold text-xs transition-all flex items-center justify-between gap-2 cursor-pointer ' +
+        var isSelected = activeSet.has(cat);
+        var style = stylesMap[cat];
+        return '<button onclick="toggleCategory(\'' + escapeQuotes(cat) + '\')" class="px-3.5 py-2.5 rounded-xl border font-bold text-xs transition-all flex items-center justify-between gap-2 cursor-pointer ' +
           (isSelected
             ? (style.bg + " " + style.text + " " + style.border + " shadow-sm")
             : "bg-slate-100/70 dark:bg-slate-800/40 text-slate-400 border-slate-200/60 dark:border-slate-800 opacity-65 hover:opacity-100") +
@@ -10164,15 +11757,29 @@
     }
 
     function toggleCategory(cat) {
-      activePreset = "custom";
-      if (selectedCategories.has(cat)) {
-        if (selectedCategories.size === 1) {
-          showToast(t("selectedSummary").replace("{count}", "1").replace("{total}", String(Object.keys(CATEGORY_STYLES).length)), "warning");
-          return;
+      if (isLingoModeActive()) {
+        activeLingoPreset = "custom";
+        if (selectedLingoCategories.has(cat)) {
+          if (selectedLingoCategories.size === 1) {
+            showToast(t("selectedSummary").replace("{count}", "1").replace("{total}", String(Object.keys(LINGO_CATEGORY_STYLES).length)), "warning");
+            return;
+          }
+          selectedLingoCategories.delete(cat);
+        } else {
+          selectedLingoCategories.add(cat);
         }
-        selectedCategories.delete(cat);
+        saveLingoState();
       } else {
-        selectedCategories.add(cat);
+        activePreset = "custom";
+        if (selectedCategories.has(cat)) {
+          if (selectedCategories.size === 1) {
+            showToast(t("selectedSummary").replace("{count}", "1").replace("{total}", String(Object.keys(CATEGORY_STYLES).length)), "warning");
+            return;
+          }
+          selectedCategories.delete(cat);
+        } else {
+          selectedCategories.add(cat);
+        }
       }
       updateFilterButtonsUI();
       renderModePills();
@@ -10181,7 +11788,9 @@
     }
 
     function generateTopics() {
-      if (selectedCategories.size === 0) {
+      var lingoOn = isLingoModeActive();
+      var activeSet = lingoOn ? selectedLingoCategories : selectedCategories;
+      if (activeSet.size === 0) {
         showToast(t("unselectAll"), "warning");
         toggleCategoriesModal(true);
         return;
@@ -10195,13 +11804,13 @@
       }
 
       triggerCardFlip(indicesToFlip, function() {
-        var shouldHideInitially = (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
+        var shouldHideInitially = lingoOn || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         var nextTopics = [];
         var cueIndices = [];
         for (var i = 0; i < cardCountView; i++) {
           nextTopics[i] = generateSequentialTopic();
           cardPointValues[i] = pickRandomCardPoints();
-          cardResolvedTexts[i] = getImmediateTranslatedString(nextTopics[i].text, currentLanguage);
+          cardResolvedTexts[i] = getCardInitialDisplayText(nextTopics[i]);
           cardRevealedStates[i] = !shouldHideInitially;
           cardTypingProgress[i] = 0;
           if (!cardRevealedStates[i]) {
@@ -10264,7 +11873,7 @@
           cardTypingProgress[index] = 0;
           currentTopics[index] = generateSequentialTopic(prevCategory);
           cardPointValues[index] = pickRandomCardPoints();
-          cardResolvedTexts[index] = getImmediateTranslatedString(currentTopics[index].text, currentLanguage);
+          cardResolvedTexts[index] = getCardInitialDisplayText(currentTopics[index]);
           triggerCardRefreshCue([index]);
           updateGameModeUI();
           renderTopicCards();
@@ -10277,7 +11886,9 @@
     }
 
     function refreshCardAtIndex(index) {
-      if (selectedCategories.size === 0) {
+      var lingoOn = isLingoModeActive();
+      var activeSet = lingoOn ? selectedLingoCategories : selectedCategories;
+      if (activeSet.size === 0) {
         showToast(t("unselectAll"), "warning");
         toggleCategoriesModal(true);
         return;
@@ -10290,7 +11901,8 @@
       var playTypingAudio = true;
 
       triggerCardFlip([index], function() {
-        cardRevealedStates[index] = true;
+        var nextFaceDown = lingoOn;
+        cardRevealedStates[index] = !nextFaceDown;
         cardTypingProgress[index] = 0;
         currentTopics[index] = generateSequentialTopic(prevCategory);
         cardPointValues[index] = pickRandomCardPoints();
@@ -10299,15 +11911,20 @@
           saveGameState();
           updateGameModeUI();
         }
-        cardResolvedTexts[index] = getImmediateTranslatedString(currentTopics[index].text, currentLanguage);
+        cardResolvedTexts[index] = getCardInitialDisplayText(currentTopics[index]);
+        if (nextFaceDown) {
+          triggerCardRefreshCue([index]);
+        }
         renderTopicCards();
-        if (currentTopics[index]) {
+        if (nextFaceDown) {
+          scheduleCardCameoOnDeckBack(index, 320);
+        } else if (currentTopics[index]) {
           translateThenTypeCard(index, currentTopics[index], playTypingAudio);
         }
       }, true);
 
       if (cardCountView === 1) {
-        resetBombTimer(Boolean(gameState.enabled && gameState.roundStarted && !isRoundOrWinnerModalOpen()));
+        resetBombTimer(Boolean(!lingoOn && gameState.enabled && gameState.roundStarted && !isRoundOrWinnerModalOpen()));
       }
     }
 
@@ -10383,12 +12000,14 @@
         if (!topic) return "";
 
         var isFav = favoritedTopicIds.has(topic.id);
-        var catStyle = CATEGORY_STYLES[topic.category] || CATEGORY_STYLES["Philosophy"];
+        var catStyle = (topic.isLingo ? LINGO_CATEGORY_STYLES[topic.category] : CATEGORY_STYLES[topic.category]) || CATEGORY_STYLES["Philosophy"];
         var isFaceDown = !cardRevealedStates[index];
         var displayCat = translateCategoryLabel(topic.category);
-        var displayText = (cardResolvedTexts[index] && cardResolvedTexts[index].trim())
-          ? cardResolvedTexts[index]
-          : getTranslatedTopicText(topic, currentLanguage);
+        var displayText = (topic.isLingo && topic.words)
+          ? (topic.words[lingoState.primaryLang] || topic.words.en || topic.text || "")
+          : ((cardResolvedTexts[index] && cardResolvedTexts[index].trim())
+              ? cardResolvedTexts[index]
+              : getTranslatedTopicText(topic, currentLanguage));
 
         if (isFaceDown) {
           return '<div class="card-container h-full w-full min-h-[185px]">' +
@@ -10402,9 +12021,41 @@
           "<span>" + escapeHtml(displayCat) + "</span>" +
         '</span>';
 
-        var questionBodyHtml = (cardCountView === 4)
-          ? '<p id="typed-question-' + index + '" class="tiktok-card-text text-base sm:text-lg leading-snug font-extrabold tracking-tight">&quot;' + escapeHtml(displayText) + '&quot;</p>'
-          : '<p id="typed-question-' + index + '" class="tiktok-card-text text-lg sm:text-2xl text-center leading-relaxed font-extrabold tracking-tight">&quot;' + escapeHtml(displayText) + '&quot;</p>';
+        var questionBodyHtml = "";
+        if (topic.isLingo && topic.words) {
+          var pCode = lingoState.primaryLang || "en";
+          var lCode = lingoState.learnLang || "es";
+          var pMeta = getLingoLangMeta(pCode);
+          var lMeta = getLingoLangMeta(lCode);
+          var learnWord = topic.words[lCode] || topic.words.es || topic.words.en || "";
+          var posBadge = String(topic.pos || "word").toUpperCase();
+          var textSizeClass = (cardCountView === 4)
+            ? "tiktok-card-text text-xl sm:text-3xl leading-tight font-black tracking-tight text-center"
+            : "tiktok-card-text text-3xl sm:text-5xl text-center leading-tight font-black tracking-tight";
+
+          questionBodyHtml =
+            '<div class="flex flex-col items-center justify-center gap-2 w-full">' +
+              '<div class="flex items-center justify-center gap-1.5 flex-wrap">' +
+                '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-300/50 text-indigo-100 font-black text-[10px] uppercase tracking-wider">' +
+                  pMeta.flag + ' ' + escapeHtml(pMeta.label) +
+                '</span>' +
+                '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-amber-200 font-extrabold text-[9px] uppercase tracking-widest">' +
+                  escapeHtml(posBadge) +
+                '</span>' +
+              '</div>' +
+              '<p id="typed-question-' + index + '" class="' + textSizeClass + '">' + escapeHtml(displayText) + '</p>' +
+              '<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/35 border border-cyan-300/35 text-xs font-bold text-cyan-200">' +
+                '<span>' + lMeta.flag + ' ' + escapeHtml(learnWord) + '</span>' +
+                '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(lCode) + '\')" title="Listen" class="w-5 h-5 rounded-full bg-cyan-500/30 hover:bg-cyan-400/50 text-white flex items-center justify-center cursor-pointer transition-all">' +
+                  '<i class="fa-solid fa-volume-high text-[9px]"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>';
+        } else {
+          questionBodyHtml = (cardCountView === 4)
+            ? '<p id="typed-question-' + index + '" class="tiktok-card-text text-base sm:text-lg leading-snug font-extrabold tracking-tight">&quot;' + escapeHtml(displayText) + '&quot;</p>'
+            : '<p id="typed-question-' + index + '" class="tiktok-card-text text-lg sm:text-2xl text-center leading-relaxed font-extrabold tracking-tight">&quot;' + escapeHtml(displayText) + '&quot;</p>';
+        }
 
         var middleBountySlot = (cardCountView === 1 && gameState.enabled)
           ? '<div class="flex-1 flex items-center justify-center px-1">' + getBountyBadgeMarkup(false, 0) + '</div>'
@@ -10573,6 +12224,11 @@
       if (knockarooToggle) {
         gameState.knockarooMode = knockarooToggle.getAttribute("aria-checked") === "true";
       }
+      if (gameState.knockarooMode && lingoState.enabled) {
+        lingoState.enabled = false;
+        saveLingoState();
+        updateLingoControlsUI();
+      }
       if (gameState.enabled && gameState.knockarooMode && sessionScores.length === 0) {
         sessionScores.push({ name: "Player 1", points: 0 });
       }
@@ -10607,7 +12263,7 @@
         for (var ci = 0; ci < cardCountView; ci++) {
           currentTopics[ci] = generateSequentialTopic();
           cardPointValues[ci] = pickRandomCardPoints();
-          cardResolvedTexts[ci] = getImmediateTranslatedString(currentTopics[ci].text, currentLanguage);
+          cardResolvedTexts[ci] = getCardInitialDisplayText(currentTopics[ci]);
           cardRevealedStates[ci] = false;
           cardTypingProgress[ci] = 0;
           startCueIndices.push(ci);
@@ -10630,7 +12286,7 @@
       }
       toggleScoresModal(false);
       if (kActive && startingGame) {
-        showToast("🚪 Knockaroo! Round " + gameState.currentRound + " — " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
+        showToast("🚪 Knockaroo! Round " + gameState.currentRound + " - " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
       } else if (startingGame) {
         showToast(
           cardCountView === 1
@@ -10726,7 +12382,10 @@
         savedTopicsData[id] = {
           id: topicCache[id].id || id,
           category: topicCache[id].category,
-          text: topicCache[id].text
+          text: topicCache[id].text,
+          isLingo: Boolean(topicCache[id].isLingo),
+          pos: topicCache[id].pos || "",
+          words: topicCache[id].words || null
         };
         return savedTopicsData[id];
       }
@@ -10735,9 +12394,31 @@
           savedTopicsData[id] = {
             id: currentTopics[ci].id,
             category: currentTopics[ci].category,
-            text: currentTopics[ci].text
+            text: currentTopics[ci].text,
+            isLingo: Boolean(currentTopics[ci].isLingo),
+            pos: currentTopics[ci].pos || "",
+            words: currentTopics[ci].words || null
           };
           return savedTopicsData[id];
+        }
+      }
+      if (id.indexOf("lingo-") === 0) {
+        var targetWordId = id.slice(6);
+        for (var li = 0; li < LINGO_WORDS_BANK.length; li++) {
+          var lw = LINGO_WORDS_BANK[li];
+          if (lw && String(lw.id) === targetWordId) {
+            var recoveredLingo = {
+              id: id,
+              category: lw.category,
+              pos: lw.pos || "word",
+              isLingo: true,
+              words: lw.words,
+              text: (lw.words && (lw.words[lingoState.primaryLang] || lw.words.en)) || ""
+            };
+            savedTopicsData[id] = recoveredLingo;
+            topicCache[id] = recoveredLingo;
+            return recoveredLingo;
+          }
         }
       }
       var catKeys = Object.keys(CATEGORY_FILES);
@@ -10822,7 +12503,14 @@
         showToast("Removed from saved topics", "info");
       } else {
         if (!topic) return;
-        var storedTopic = { id: topic.id, category: topic.category, text: topic.text };
+        var storedTopic = {
+          id: topic.id,
+          category: topic.category,
+          text: topic.text,
+          isLingo: Boolean(topic.isLingo),
+          pos: topic.pos || "",
+          words: topic.words || null
+        };
         savedTopicsData[topic.id] = storedTopic;
         topicCache[topic.id] = storedTopic;
         try { localStorage.setItem("nellieb_cache", JSON.stringify(topicCache)); } catch (e) {}
@@ -10879,8 +12567,10 @@
 
       container.innerHTML = savedItems.map(function(tp) {
         var id = tp.id;
-        var catStyle = CATEGORY_STYLES[tp.category] || CATEGORY_STYLES["Philosophy"];
-        var localizedText = getTranslatedTopicText(tp, currentLanguage);
+        var catStyle = (tp.isLingo ? LINGO_CATEGORY_STYLES[tp.category] : CATEGORY_STYLES[tp.category]) || CATEGORY_STYLES["Philosophy"];
+        var localizedText = (tp.isLingo && tp.words)
+          ? ((tp.words[lingoState.learnLang] || tp.words.es || tp.words.en || "") + " → " + (tp.words[lingoState.primaryLang] || tp.words.en || ""))
+          : getTranslatedTopicText(tp, currentLanguage);
         var localizedCat = translateCategoryLabel(tp.category);
         return '<div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 hover:border-indigo-300 dark:hover:border-indigo-700 transition-all group">' +
           '<div class="flex items-center justify-between gap-2 mb-1.5">' +
@@ -10919,8 +12609,15 @@
       if (!tp) return;
       clearCardTypingTimer(0);
       clearCardCameo(0);
-      currentTopics[0] = { id: tp.id, category: tp.category, text: tp.text };
-      cardResolvedTexts[0] = getImmediateTranslatedString(tp.text, currentLanguage);
+      currentTopics[0] = {
+        id: tp.id,
+        category: tp.category,
+        text: tp.text,
+        isLingo: Boolean(tp.isLingo),
+        pos: tp.pos || "",
+        words: tp.words || null
+      };
+      cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
       cardRevealedStates[0] = true;
       toggleFavoritesDrawer(false);
       renderTopicCards();
@@ -11057,9 +12754,16 @@
 
     function resetToInitial() {
       clearAllCardTypingTimers();
-      activePreset = "all";
-      selectedCategories = createCompatSet(Object.keys(CATEGORY_STYLES));
-      Object.keys(categoryPointers).forEach(function(k) { categoryPointers[k] = 0; });
+      if (isLingoModeActive()) {
+        activeLingoPreset = "all";
+        selectedLingoCategories = createCompatSet(Object.keys(LINGO_CATEGORY_STYLES));
+        Object.keys(lingoCategoryPointers).forEach(function(k) { lingoCategoryPointers[k] = 0; });
+        saveLingoState();
+      } else {
+        activePreset = "all";
+        selectedCategories = createCompatSet(Object.keys(CATEGORY_STYLES));
+        Object.keys(categoryPointers).forEach(function(k) { categoryPointers[k] = 0; });
+      }
       resetBombTimer(false);
       updateFilterButtonsUI();
       renderModePills();
@@ -11143,7 +12847,7 @@
       function finishStartup() {
         questionBanksLoaded = true;
         reconcileSavedFavorites(true);
-        var shouldHideInitially = (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
+        var shouldHideInitially = isLingoModeActive() || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         currentTopics = [];
         var initCueIndices = [];
         for (var i = 0; i < cardCountView; i++) {
@@ -11151,7 +12855,7 @@
           if (!gameState.roundStarted || i > 0) {
             cardPointValues[i] = pickRandomCardPoints();
           }
-          cardResolvedTexts[i] = getImmediateTranslatedString(currentTopics[i].text, currentLanguage);
+          cardResolvedTexts[i] = getCardInitialDisplayText(currentTopics[i]);
           cardRevealedStates[i] = !shouldHideInitially;
           cardTypingProgress[i] = 0;
           if (!cardRevealedStates[i]) {
@@ -11169,6 +12873,7 @@
           updateGameModeUI();
         }
 
+        updateLingoControlsUI();
         updateToggleUI();
         renderTopicCards();
         if (!isKnockarooActive() && initCueIndices.length > 0) {
@@ -11181,7 +12886,7 @@
           }
         }
         startAmbientCameoLoop();
-        if (normalizeLangCode(currentLanguage) !== "en") {
+        if (normalizeLangCode(currentLanguage) !== "en" && !isLingoModeActive()) {
           refreshVisibleCardTranslations();
         }
         renderLeaderboardTicker();
@@ -11196,7 +12901,11 @@
         }
       }
 
-      loadAllQuestionBanks().then(finishStartup, finishStartup);
+      if (typeof Promise === "function" && Promise.all) {
+        Promise.all([loadAllQuestionBanks(), loadLingoWordBank()]).then(finishStartup, finishStartup);
+      } else {
+        loadAllQuestionBanks().then(finishStartup, finishStartup);
+      }
     })();
   </script>
 </body>
