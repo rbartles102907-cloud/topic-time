@@ -1362,6 +1362,14 @@
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
     }
 
+    .parade-player-follower-pet {
+      height: 54px;
+    }
+
+    .parade-player-follower-pet .parade-player-badge {
+      top: -14px;
+    }
+
     .parade-nellie-badge {
       top: auto;
       bottom: -2px;
@@ -2057,6 +2065,29 @@
       background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.55) 0%, rgba(236, 72, 153, 0.3) 55%, transparent 85%);
     }
 
+    /* Langomizer Single-Card Left Flip Counter & Right Speaker */
+    @keyframes lingoCounterPop {
+      0% { transform: translateY(-50%) scale(1); }
+      45% { transform: translateY(-50%) scale(1.1); }
+      100% { transform: translateY(-50%) scale(1); }
+    }
+
+    .lingo-flip-counter-slot {
+      position: absolute;
+      top: 50%;
+      left: 12px;
+      transform: translateY(-50%);
+      z-index: 25;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    @media (min-width: 640px) {
+      .lingo-flip-counter-slot {
+        left: 18px;
+      }
+    }
+
     @keyframes cameoBreakdanceSpin {
       0% { transform: translateY(0) rotate(0deg) scale(1); }
       20% { transform: translateY(-6px) rotate(110deg) scale(1.06); }
@@ -2323,9 +2354,9 @@
           <span id="header-tutorial-label" class="hidden lg:inline">Tutorial</span>
         </button>
 
-        <button id="header-scores-btn" onclick="openScoresModal(false)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer shrink-0" title="Manage Session Scores">
+        <button id="header-scores-btn" onclick="openScoresModal(false)" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-white transition-all active:scale-95 text-xs font-bold shadow-sm cursor-pointer shrink-0" title="Setup &amp; Session Scores">
           <i class="fa-solid fa-trophy text-sm text-yellow-200"></i>
-          <span id="header-scores-label" class="hidden lg:inline">Scores</span>
+          <span id="header-scores-label" class="hidden lg:inline">Setup/Scores</span>
         </button>
 
         <a href="https://www.tiktok.com/@nellie_b" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-black dark:bg-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-700 transition-all active:scale-95 text-xs font-bold shadow-sm shrink-0" title="TikTok">
@@ -2370,8 +2401,8 @@
   <main id="main-content-area" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between">
     <div id="top-controls-wrapper" class="shrink-0 mb-2">
       <div id="top-controls-row" class="flex flex-wrap items-center justify-center sm:justify-between gap-2 py-0.5 text-xs">
-        <div id="game-party-controls-group" class="flex flex-wrap items-center gap-1.5 shrink-0">
-          <div id="view-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+        <div id="game-party-controls-group" class="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
+          <div id="view-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
             <button id="view-btn-1" onclick="setLayoutView(1)" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
               <i class="fa-solid fa-square text-[11px]"></i> <span id="view-label-1">1 Card</span>
             </button>
@@ -2380,7 +2411,7 @@
             </button>
           </div>
 
-          <div id="mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+          <div id="mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
             <button id="party-mode-btn" onclick="switchToPartyMode()" class="h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Switch to Party Mode (Free Play)">
               <i class="fa-solid fa-champagne-glasses text-[11px]"></i>
               <span id="party-mode-btn-label">Party Mode</span>
@@ -2392,7 +2423,7 @@
             </button>
           </div>
 
-          <div id="deck-mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+          <div id="deck-mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
             <button id="deck-topics-btn" onclick="setLingoMode(false)" class="h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Standard Conversation Topics">
               <i class="fa-solid fa-comments text-[11px]"></i>
               <span id="deck-topics-label">Topics</span>
@@ -2404,7 +2435,7 @@
           </div>
         </div>
 
-        <div id="presets-categories-group" class="flex items-center gap-2 shrink-0">
+        <div id="presets-categories-group" class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
           <button onclick="togglePresetsModal(true)" class="h-10 px-3 rounded-xl bg-indigo-600/15 dark:bg-indigo-500/20 hover:bg-indigo-600/25 dark:hover:bg-indigo-500/30 border border-indigo-400/50 dark:border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Choose a Preset Mix">
             <i class="fa-solid fa-sliders text-indigo-500 dark:text-indigo-300"></i>
             <span id="presets-prefix-label">Presets:</span>
@@ -2422,7 +2453,7 @@
 
       <!-- Langomizer Language Learning Control Bar -->
       <div id="lingo-control-bar" class="hidden mt-2 px-3 py-2 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-amber-500/15 dark:from-cyan-950/75 dark:via-slate-900/95 dark:to-emerald-950/75 border border-cyan-400/50 dark:border-cyan-500/45 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
           <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-sm shrink-0">
             <span>🗣️</span>
             <span id="lingo-bar-brand-label">Langomizer</span>
@@ -2431,15 +2462,16 @@
             <span id="lingo-bar-know-label" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">I Know:</span>
             <select id="lingo-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1.5 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
           </div>
-          <button type="button" onclick="swapLingoLanguages()" title="Swap Languages" aria-label="Swap Primary and Learning Languages" class="w-8 h-8 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-cyan-300 flex items-center justify-center transition-colors cursor-pointer shrink-0 shadow-sm">
-            <i class="fa-solid fa-right-left text-[11px]"></i>
+          <button type="button" id="lingo-swap-hint-btn" onclick="swapLingoLanguages()" title="Swap Languages or Swap for Hint" aria-label="Swap Languages or Swap for Hint" class="px-3 py-1.5 min-h-[36px] rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-cyan-500 hover:text-slate-950 border border-cyan-500/50 dark:border-cyan-400/60 text-slate-800 dark:text-cyan-200 font-black text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer shrink-0 shadow-sm">
+            <i class="fa-solid fa-right-left text-xs"></i>
+            <span id="lingo-swap-hint-label">Swap/Hint</span>
           </button>
           <div class="flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl p-0.5 pl-2 shadow-sm">
             <span id="lingo-bar-learn-label" class="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Learn:</span>
             <select id="lingo-learn-select" onchange="setLingoLearnLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1.5 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
           </div>
         </div>
-        <div class="flex items-center gap-1.5 ml-auto">
+        <div class="flex flex-wrap items-center gap-1.5 ml-auto max-w-full">
           <span id="lingo-word-count-badge" class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 border border-cyan-500/40 text-[10px] font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">1,000 Words</span>
           <button type="button" onclick="toggleLingoSetupModal(true)" class="px-2.5 py-1 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-[11px] flex items-center gap-1 shadow-sm cursor-pointer transition-colors">
             <i class="fa-solid fa-language"></i>
@@ -3034,9 +3066,9 @@
         </button>
         <button id="tut-track-party" onclick="setTutorialStep(5)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer">
           <i class="fa-solid fa-champagne-glasses"></i>
-          <span id="tut-track-party-label" class="truncate">Party Mode (1 - 3)</span>
+          <span id="tut-track-party-label" class="truncate">Party Mode (1 - 4)</span>
         </button>
-        <button id="tut-track-lingo" onclick="setTutorialStep(8)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer">
+        <button id="tut-track-lingo" onclick="setTutorialStep(9)" class="py-2 px-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all flex items-center justify-center gap-1 cursor-pointer">
           <span>🗣️</span>
           <span id="tut-track-lingo-label" class="truncate">Langomizer</span>
         </button>
@@ -3066,7 +3098,7 @@
   <!-- Manage Session Scores & Game Mode Modal -->
   <div id="scores-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
-    <div class="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
+    <div onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 id="scores-modal-title" class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
           <i class="fa-solid fa-trophy text-amber-500"></i> Game Mode &amp; Session Leaderboard
@@ -3215,7 +3247,7 @@
         Up to 10 players. Live ranked ticker.
       </p>
 
-      <div class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-x-auto overflow-y-auto max-h-[42vh] custom-scroll">
+      <div onscroll="hideScoreCharHoverZoom()" class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-x-auto overflow-y-auto max-h-[42vh] custom-scroll">
         <table class="w-full text-left text-xs border-collapse">
           <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 sticky top-0 z-10">
             <tr>
@@ -3247,6 +3279,12 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Floating Character Hover Zoom Preview -->
+  <div id="score-char-hover-zoom" class="hidden fixed z-[90] pointer-events-none rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-400 dark:border-cyan-400 shadow-2xl p-2.5 flex flex-col items-center gap-1.5 transition-opacity duration-150">
+    <div id="score-char-hover-svg" class="w-24 h-24 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-1.5 flex items-center justify-center overflow-hidden"></div>
+    <span id="score-char-hover-name" class="text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">Character</span>
   </div>
 
   <!-- Round Winner Picker Modal -->
@@ -4146,6 +4184,7 @@
       pointsPerRound: cardPointValues[0],
       currentRound: 1,
       currentQuestionInRound: 1,
+      roundFlipCount: 0,
       roundStarted: false
     }));
     gameState.stacyMode = Number(gameState.stacyMode) === 1 ? 1 : 0;
@@ -4159,6 +4198,7 @@
     }
     gameState.currentRound = Math.max(1, parseInt(gameState.currentRound) || 1);
     gameState.currentQuestionInRound = Math.max(1, Math.min(gameState.questionsPerRound, parseInt(gameState.currentQuestionInRound) || 1));
+    gameState.roundFlipCount = Math.max(0, parseInt(gameState.roundFlipCount) || 0);
     gameState.roundStarted = Boolean(gameState.roundStarted);
 
     var knockarooState = {
@@ -4382,7 +4422,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Switch to Spanish",
         tutorial: "Tutorial",
-        scores: "Scores",
+        scores: "Setup/Scores",
         gameMode: "Game Mode",
         partyMode: "Party Mode",
         endRound: "End Round",
@@ -4428,7 +4468,7 @@
         tutHeroBadge: "Interactive Spotlight Tour",
         tutHeroTitlePrefix: "Quick Guide to ",
         tutTrackGame: "Game Mode (1 - 5)",
-        tutTrackParty: "Party Mode (1, 2, 3)",
+        tutTrackParty: "Party Mode (1 - 4)",
         tutLookHere: "Highlighted Control",
         tutStepLabel: "Step",
         tutOfLabel: "of",
@@ -4462,7 +4502,7 @@
         bookmarkTitle: "Save topic to favorites",
         copyTitle: "Copy Prompt",
         ptsSuffix: "PTS",
-        emptyPodium: "No players yet. Click \"Game Mode\" or \"Scores\" to add up to 10 contenders!",
+        emptyPodium: "No players yet. Click \"Game Mode\" or \"Setup/Scores\" to add up to 10 contenders!",
         noSavedEmpty: "No saved topics yet.",
         noSavedSub: "Tap the heart icon on any card to save it!",
         clickToLoad: "Click to load topic",
@@ -4487,7 +4527,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Alternar entre español e inglés",
         tutorial: "Tutorial",
-        scores: "Marcador",
+        scores: "Ajustes/Marcador",
         gameMode: "Modo Juego",
         partyMode: "Modo Fiesta",
         endRound: "Fin Ronda",
@@ -4533,7 +4573,7 @@
         tutHeroBadge: "Tour Interactivo en Vivo",
         tutHeroTitlePrefix: "Guía Rápida de ",
         tutTrackGame: "Modo Juego (1 - 5)",
-        tutTrackParty: "Modo Fiesta (1, 2, 3)",
+        tutTrackParty: "Modo Fiesta (1 - 4)",
         tutLookHere: "Área Destacada",
         tutStepLabel: "Paso",
         tutOfLabel: "de",
@@ -4567,7 +4607,7 @@
         bookmarkTitle: "Guardar tema en favoritos",
         copyTitle: "Copiar pregunta",
         ptsSuffix: "PTS",
-        emptyPodium: "Aún no hay jugadores. ¡Haz clic en \"Modo Juego\" o \"Marcador\" para agregar hasta 10!",
+        emptyPodium: "Aún no hay jugadores. ¡Haz clic en \"Modo Juego\" o \"Ajustes/Marcador\" para agregar hasta 10!",
         noSavedEmpty: "No hay temas guardados aún.",
         noSavedSub: "¡Toca el ícono de corazón en cualquier carta para guardarlo!",
         clickToLoad: "Toca para cargar el tema",
@@ -4592,7 +4632,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Basculer espagnol / anglais",
         tutorial: "Tutoriel",
-        scores: "Scores",
+        scores: "Config/Scores",
         gameMode: "Mode Jeu",
         partyMode: "Mode Fête",
         endRound: "Fin Manche",
@@ -4638,7 +4678,7 @@
         tutHeroBadge: "Visite Guidée Interactive",
         tutHeroTitlePrefix: "Guide Rapide ",
         tutTrackGame: "Mode Jeu (1 - 5)",
-        tutTrackParty: "Mode Fête (1, 2, 3)",
+        tutTrackParty: "Mode Fête (1 - 4)",
         tutLookHere: "Zone Mise en Avant",
         tutStepLabel: "Étape",
         tutOfLabel: "sur",
@@ -4672,7 +4712,7 @@
         bookmarkTitle: "Enregistrer aux favoris",
         copyTitle: "Copier le sujet",
         ptsSuffix: "PTS",
-        emptyPodium: "Aucun joueur. Cliquez sur « Mode Jeu » ou « Scores » pour en ajouter jusqu'à 10 !",
+        emptyPodium: "Aucun joueur. Cliquez sur « Mode Jeu » ou « Config/Scores » pour en ajouter jusqu'à 10 !",
         noSavedEmpty: "Aucun sujet enregistré.",
         noSavedSub: "Touchez le cœur sur une carte pour le garder !",
         clickToLoad: "Charger ce sujet",
@@ -4697,7 +4737,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Spanisch / Englisch wechseln",
         tutorial: "Anleitung",
-        scores: "Punkte",
+        scores: "Setup/Punkte",
         gameMode: "Spielmodus",
         partyMode: "Partymodus",
         endRound: "Runde Ende",
@@ -4743,7 +4783,7 @@
         tutHeroBadge: "Interaktive Spotlight-Tour",
         tutHeroTitlePrefix: "Kurzanleitung für ",
         tutTrackGame: "Spielmodus (1 - 5)",
-        tutTrackParty: "Partymodus (1, 2, 3)",
+        tutTrackParty: "Partymodus (1 - 4)",
         tutLookHere: "Hervorgehobener Bereich",
         tutStepLabel: "Schritt",
         tutOfLabel: "von",
@@ -4777,7 +4817,7 @@
         bookmarkTitle: "Als Favorit speichern",
         copyTitle: "Frage kopieren",
         ptsSuffix: "PKT",
-        emptyPodium: "Noch keine Spieler. Klicke auf \"Spielmodus\" oder \"Punkte\" (max. 10)!",
+        emptyPodium: "Noch keine Spieler. Klicke auf \"Spielmodus\" oder \"Setup/Punkte\" (max. 10)!",
         noSavedEmpty: "Keine gespeicherten Themen.",
         noSavedSub: "Tippe auf das Herz einer Karte!",
         clickToLoad: "Thema laden",
@@ -4802,7 +4842,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Alternar espanhol / inglês",
         tutorial: "Tutorial",
-        scores: "Placar",
+        scores: "Setup/Placar",
         gameMode: "Modo Jogo",
         partyMode: "Modo Festa",
         endRound: "Fim Rodada",
@@ -4848,7 +4888,7 @@
         tutHeroBadge: "Tour Interativo em Destaque",
         tutHeroTitlePrefix: "Guia Rápido do ",
         tutTrackGame: "Modo Jogo (1 - 5)",
-        tutTrackParty: "Modo Festa (1, 2, 3)",
+        tutTrackParty: "Modo Festa (1 - 4)",
         tutLookHere: "Controle em Destaque",
         tutStepLabel: "Passo",
         tutOfLabel: "de",
@@ -4882,7 +4922,7 @@
         bookmarkTitle: "Salvar nos favoritos",
         copyTitle: "Copiar pergunta",
         ptsSuffix: "PTS",
-        emptyPodium: "Sem jogadores ainda. Clique em \"Modo Jogo\" ou \"Placar\" para adicionar até 10!",
+        emptyPodium: "Sem jogadores ainda. Clique em \"Modo Jogo\" ou \"Setup/Placar\" para adicionar até 10!",
         noSavedEmpty: "Nenhum tema salvo.",
         noSavedSub: "Toque no coração em qualquer carta!",
         clickToLoad: "Carregar tema",
@@ -4907,7 +4947,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Alterna spagnolo / inglese",
         tutorial: "Tutorial",
-        scores: "Punteggi",
+        scores: "Setup/Punteggi",
         gameMode: "Modalità Gioco",
         partyMode: "Modalità Festa",
         endRound: "Fine Turno",
@@ -4953,7 +4993,7 @@
         tutHeroBadge: "Tour Guidato Interattivo",
         tutHeroTitlePrefix: "Guida Rapida a ",
         tutTrackGame: "Modalità Gioco (1 - 5)",
-        tutTrackParty: "Modalità Festa (1, 2, 3)",
+        tutTrackParty: "Modalità Festa (1 - 4)",
         tutLookHere: "Area Evidenziata",
         tutStepLabel: "Passo",
         tutOfLabel: "di",
@@ -4987,7 +5027,7 @@
         bookmarkTitle: "Salva nei preferiti",
         copyTitle: "Copia domanda",
         ptsSuffix: "PT",
-        emptyPodium: "Nessun giocatore. Clicca \"Modalità Gioco\" o \"Punteggi\" per aggiungerne fino a 10!",
+        emptyPodium: "Nessun giocatore. Clicca \"Modalità Gioco\" o \"Setup/Punteggi\" per aggiungerne fino a 10!",
         noSavedEmpty: "Nessun argomento salvato.",
         noSavedSub: "Tocca il cuore su una carta per salvarlo!",
         clickToLoad: "Carica argomento",
@@ -5012,7 +5052,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Växla spanska / engelska",
         tutorial: "Guide",
-        scores: "Poäng",
+        scores: "Setup/Poäng",
         gameMode: "Spelläge",
         partyMode: "Festläge",
         endRound: "Avsluta Runda",
@@ -5058,7 +5098,7 @@
         tutHeroBadge: "Interaktiv Spotlight-tur",
         tutHeroTitlePrefix: "Snabbguide till ",
         tutTrackGame: "Spelläge (1 - 5)",
-        tutTrackParty: "Festläge (1 - 3)",
+        tutTrackParty: "Festläge (1 - 4)",
         tutTrackLingo: "Langomizer",
         tutLookHere: "Markerat Område",
         tutStepLabel: "Steg",
@@ -5093,7 +5133,7 @@
         bookmarkTitle: "Spara som favorit",
         copyTitle: "Kopiera",
         ptsSuffix: "PTS",
-        emptyPodium: "Inga spelare än. Klicka på \"Spelläge\" eller \"Poäng\" för att lägga till!",
+        emptyPodium: "Inga spelare än. Klicka på \"Spelläge\" eller \"Setup/Poäng\" för att lägga till!",
         noSavedEmpty: "Inga sparade ämnen ännu.",
         noSavedSub: "Tryck på hjärtat på ett kort för att spara!",
         clickToLoad: "Ladda ämne",
@@ -5117,7 +5157,7 @@
         quickToggleLabel: "ES",
         quickToggleTitle: "Wissel Spaans / Engels",
         tutorial: "Uitleg",
-        scores: "Scores",
+        scores: "Setup/Scores",
         gameMode: "Spelmodus",
         partyMode: "Feestmodus",
         endRound: "Einde Ronde",
@@ -5163,7 +5203,7 @@
         tutHeroBadge: "Interactieve Rondleiding",
         tutHeroTitlePrefix: "Snelle Gids voor ",
         tutTrackGame: "Spelmodus (1 - 5)",
-        tutTrackParty: "Feestmodus (1 - 3)",
+        tutTrackParty: "Feestmodus (1 - 4)",
         tutTrackLingo: "Langomizer",
         tutLookHere: "Uitgelicht",
         tutStepLabel: "Stap",
@@ -5198,7 +5238,7 @@
         bookmarkTitle: "Bewaar als favoriet",
         copyTitle: "Kopieer",
         ptsSuffix: "PTN",
-        emptyPodium: "Nog geen spelers. Klik op \"Spelmodus\" of \"Scores\" om spelers toe te voegen!",
+        emptyPodium: "Nog geen spelers. Klik op \"Spelmodus\" of \"Setup/Scores\" om spelers toe te voegen!",
         noSavedEmpty: "Nog geen opgeslagen kaarten.",
         noSavedSub: "Tik op het hartje op een kaart om op te slaan!",
         clickToLoad: "Laad onderwerp",
@@ -6002,6 +6042,7 @@
         gameState.currentQuestionInRound = 1;
       }
       if (!gameState.roundStarted) {
+        gameState.roundFlipCount = 0;
         assignRandomCardPoints();
         gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
       }
@@ -6025,6 +6066,7 @@
       gameState.currentRound = 1;
       gameState.currentQuestionInRound = 1;
       gameState.roundStarted = false;
+      gameState.roundFlipCount = 0;
       saveGameState();
       restorePartyModeCategories(true);
 
@@ -6815,6 +6857,7 @@
     function onCardFlippedInGameMode(index) {
       if (!gameState.enabled) return;
 
+      var lingoSingle = (cardCountView === 1 && isLingoModeActive());
       var cardPts = cardPointValues[index] || pickRandomCardPoints();
       cardPointValues[index] = cardPts;
       gameState.pointsPerRound = cardPts;
@@ -6822,6 +6865,7 @@
       if (!gameState.roundStarted) {
         gameState.roundStarted = true;
         gameState.currentQuestionInRound = 1;
+        gameState.roundFlipCount = lingoSingle ? 1 : 0;
         saveGameState();
         updateGameModeUI();
         playRoundCelebrationSound();
@@ -6838,9 +6882,12 @@
         saveGameState();
         updateGameModeUI();
       } else if (cardCountView === 1) {
+        if (lingoSingle) {
+          gameState.roundFlipCount = (parseInt(gameState.roundFlipCount) || 0) + 1;
+        }
         saveGameState();
         updateGameModeUI();
-        if (!isRoundOrWinnerModalOpen()) {
+        if (!lingoSingle && !isRoundOrWinnerModalOpen()) {
           resetBombTimer(true);
         }
       }
@@ -6886,7 +6933,12 @@
         return;
       }
       pauseBombTimerSilently();
-      openRoundWinnerModal("Round " + gameState.currentRound + " Complete!");
+      var summaryLabel = "Round " + gameState.currentRound + " Complete!";
+      if (cardCountView === 1 && isLingoModeActive()) {
+        var flips = parseInt(gameState.roundFlipCount) || 0;
+        summaryLabel += " • " + flips + (flips === 1 ? " Flip" : " Flips");
+      }
+      openRoundWinnerModal(summaryLabel);
     }
 
     function openRoundWinnerModal(subtitleText) {
@@ -7272,8 +7324,13 @@
       { id: "disco_afro", name: "Disco Afro", icon: "🪩", jacket: "#DB2777", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#500724", shoe: "#F59E0B", hair: "#3F200E", skin: "#9A5D3C", gem: "#34D399", gag: "disco_afro", gagColor: "#FACC15", prop: "mic" },
       { id: "panda_beanie", name: "Panda Beanie", icon: "🐼", jacket: "#0891B2", trim: "#FDE047", camisole: "#FFFFFF", pants: "#164E63", shoe: "#FBBF24", hair: "#1F2937", skin: "#F7C8A6", gem: "#22D3EE", gag: "panda_beanie", gagColor: "#FFFFFF", prop: "star_wand" },
       { id: "dapper_tophat", name: "Top Hat", icon: "🎩", jacket: "#CA8A04", trim: "#FEF08A", camisole: "#FFFFFF", pants: "#422006", shoe: "#F8FAFC", hair: "#451A03", skin: "#D9946A", gem: "#F472B6", gag: "dapper_tophat", gagColor: "#0F172A", prop: "mic" },
-      { id: "space_bubble", name: "Space Bubble", icon: "🚀", jacket: "#E11D48", trim: "#FDE047", camisole: "#FFFFFF", pants: "#4C0519", shoe: "#38BDF8", hair: "#B45309", skin: "#F5BA8C", gem: "#22D3EE", gag: "space_bubble", gagColor: "#38BDF8", prop: "star_wand" }
+      { id: "space_bubble", name: "Space Bubble", icon: "🚀", jacket: "#E11D48", trim: "#FDE047", camisole: "#FFFFFF", pants: "#4C0519", shoe: "#38BDF8", hair: "#B45309", skin: "#F5BA8C", gem: "#22D3EE", gag: "space_bubble", gagColor: "#38BDF8", prop: "star_wand" },
+      { id: "pet_bruno", name: "Bruno (Dog)", icon: "🐶", petKind: "dog" },
+      { id: "pet_comet", name: "Comet (Tabby)", icon: "🐱", petKind: "tabby" },
+      { id: "pet_midnight", name: "Midnight (Tux Cat)", icon: "🐈‍⬛", petKind: "tux" },
+      { id: "pet_momo", name: "Momo (Guinea Pig)", icon: "🐹", petKind: "gp" }
     ];
+    var HUMAN_STYLE_COUNT = 10;
 
     function getEffectivePlayerCharacterIdx(playerObj, fallbackIdx) {
       if (playerObj && typeof playerObj.characterIdx === "number" && !isNaN(playerObj.characterIdx)) {
@@ -7283,10 +7340,10 @@
       var nameStr = playerObj && playerObj.name ? String(playerObj.name).trim() : "";
       if (nameStr) {
         var hash = 0;
-        for (var i = 0; i < nameStr.length; i++) hash = (hash * 31 + nameStr.charCodeAt(i)) % PARADE_PLAYER_STYLES.length;
-        return Math.abs(hash + (Number(fallbackIdx) || 0)) % PARADE_PLAYER_STYLES.length;
+        for (var i = 0; i < nameStr.length; i++) hash = (hash * 31 + nameStr.charCodeAt(i)) % HUMAN_STYLE_COUNT;
+        return Math.abs(hash + (Number(fallbackIdx) || 0)) % HUMAN_STYLE_COUNT;
       }
-      return Math.abs(Number(fallbackIdx) || 0) % PARADE_PLAYER_STYLES.length;
+      return Math.abs(Number(fallbackIdx) || 0) % HUMAN_STYLE_COUNT;
     }
 
     function buildParadeHeadMarkup(palette) {
@@ -7416,8 +7473,128 @@
       return headMarkup;
     }
 
+    var petSvgUidSeq = 0;
+
+    function buildParadePetSvg(petKind, svgClass, extraStyle, headPreviewOnly) {
+      petSvgUidSeq += 1;
+      var uid = "u" + petSvgUidSeq;
+      var styleAttr = extraStyle ? (' style="' + extraStyle + '"') : '';
+
+      if (petKind === "dog") {
+        var gid = "schnauzerCoat3D-" + uid;
+        var vb = headPreviewOnly ? "28 3 27 30" : "0 0 60 52";
+        return '<svg class="' + svgClass + '"' + styleAttr + ' viewBox="' + vb + '" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="' + gid + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#94A3B8"/><stop offset="55%" stop-color="#64748B"/><stop offset="100%" stop-color="#334155"/></linearGradient></defs>' +
+          (headPreviewOnly ? '' :
+            '<g class="pet-tail-wag"><path d="M13 28 L8 18" stroke="url(#' + gid + ')" stroke-width="4.2" stroke-linecap="round"/></g>' +
+            '<g class="pet-leg-back"><path d="M17 34 L16 46" stroke="#475569" stroke-width="4.6" stroke-linecap="round"/><path d="M15.5 39 L15.5 46" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/></g>' +
+            '<g class="pet-leg-front"><path d="M35 34 L37 46" stroke="#475569" stroke-width="4.6" stroke-linecap="round"/><path d="M36 39 L37 46" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round"/></g>' +
+            '<rect x="12" y="24" width="26" height="14" rx="7" fill="url(#' + gid + ')" stroke="#CBD5E1" stroke-width="0.7"/>' +
+            '<g class="pet-leg-front" style="animation-delay: 0.22s;"><path d="M23 35 L22.5 46.5" stroke="#64748B" stroke-width="4.6" stroke-linecap="round"/><path d="M22.5 40 L22.5 46.5" stroke="#F1F5F9" stroke-width="2.2" stroke-linecap="round"/></g>'
+          ) +
+          '<path d="M32 23 L38 30" stroke="#EF4444" stroke-width="2.6" stroke-linecap="round"/>' +
+          '<circle cx="37.5" cy="31.5" r="1.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.5"/>' +
+          '<polygon points="31,15 32,5 37,12" fill="#475569" stroke="#CBD5E1" stroke-width="0.6"/>' +
+          '<polygon points="40,12 43,5 46,15" fill="#475569" stroke="#CBD5E1" stroke-width="0.6"/>' +
+          '<rect x="31" y="12" width="15" height="14" rx="5.5" fill="url(#' + gid + ')" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<path d="M40 19 H52 C53.5 19, 54 22.5, 52.5 25 L49.5 31 L46 28.5 L42.5 31.5 L39.5 26.5 Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="0.6" stroke-linejoin="round"/>' +
+          '<path d="M35.5 16 Q38 14 40.5 15.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+          '<path d="M42.5 15.8 Q45 14 47.5 16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" fill="none"/>' +
+          '<circle cx="38.2" cy="17.8" r="1.4" fill="#0F172A"/>' +
+          '<circle cx="44.8" cy="17.8" r="1.4" fill="#0F172A"/>' +
+          '<ellipse cx="51.2" cy="20.6" rx="2" ry="1.5" fill="#0F172A"/>' +
+        '</svg>';
+      }
+
+      if (petKind === "tabby") {
+        var gidTab = "tabbyFur3D-" + uid;
+        var vbTab = headPreviewOnly ? "27 3 27 28" : "0 0 60 52";
+        return '<svg class="' + svgClass + '"' + styleAttr + ' viewBox="' + vbTab + '" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="' + gidTab + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D2B48C"/><stop offset="55%" stop-color="#8B6240"/><stop offset="100%" stop-color="#4A321F"/></linearGradient></defs>' +
+          (headPreviewOnly ? '' :
+            '<g class="pet-tail-wag" style="animation-delay: 0.08s;"><path d="M13 30 C4 26, 4 14, 11 11" stroke="url(#' + gidTab + ')" stroke-width="4.5" stroke-linecap="round"/><path d="M6.5 23 L9.5 21.5 M6 17.5 L9.5 17" stroke="#291A0E" stroke-width="1.5" stroke-linecap="round"/></g>' +
+            '<g class="pet-leg-back" style="animation-delay: 0.14s;"><path d="M18 35 L16 45" stroke="url(#' + gidTab + ')" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="16.8" cy="46.2" rx="3.1" ry="1.9" fill="#F5EBD9"/></g>' +
+            '<g class="pet-leg-front" style="animation-delay: 0.14s;"><path d="M35 35 L38 45" stroke="url(#' + gidTab + ')" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="38.8" cy="46.2" rx="3.2" ry="1.9" fill="#F5EBD9"/></g>' +
+            '<ellipse cx="26" cy="32" rx="14" ry="9" fill="url(#' + gidTab + ')" stroke="#E7D3B8" stroke-width="0.6"/>' +
+            '<path d="M19 25 Q21 29 19 32" stroke="#291A0E" stroke-width="1.9" stroke-linecap="round" fill="none"/>' +
+            '<path d="M24 23.8 Q26 28.5 24 32" stroke="#291A0E" stroke-width="1.9" stroke-linecap="round" fill="none"/>' +
+            '<path d="M29 24.5 Q31 28.5 29 32" stroke="#291A0E" stroke-width="1.9" stroke-linecap="round" fill="none"/>' +
+            '<path d="M34.5 26.5 C39.5 28, 40 35, 35 38.5 C31.5 36.5, 31 30, 34.5 26.5 Z" fill="#F5EBD9"/>' +
+            '<g class="pet-leg-front" style="animation-delay: 0.34s;"><path d="M23 36 L22 46" stroke="#785334" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="22.8" cy="47" rx="3.1" ry="1.9" fill="#F5EBD9"/></g>'
+          ) +
+          '<polygon points="31,14 34,5 39,12" fill="url(#' + gidTab + ')"/>' +
+          '<polygon points="33.5,12 34.8,7.5 37.5,11.5" fill="#E7B8B0"/>' +
+          '<polygon points="41,12 46,5 48,15" fill="url(#' + gidTab + ')"/>' +
+          '<polygon points="42.5,11.5 45.4,7.5 46.6,12.5" fill="#E7B8B0"/>' +
+          '<circle cx="40.5" cy="19.5" r="9.5" fill="url(#' + gidTab + ')" stroke="#E7D3B8" stroke-width="0.65"/>' +
+          '<path d="M37 13.5 L38.8 11.5 L40.5 13.5 L42.2 11.5 L44 13.5" stroke="#291A0E" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+          '<ellipse cx="41.5" cy="24" rx="5.2" ry="3.4" fill="#F5EBD9"/>' +
+          '<circle cx="37.5" cy="18" r="1.9" fill="#84CC16"/><circle cx="37.8" cy="18" r="0.95" fill="#020617"/>' +
+          '<circle cx="44.2" cy="18" r="1.9" fill="#84CC16"/><circle cx="44.5" cy="18" r="0.95" fill="#020617"/>' +
+          '<polygon points="41,22 43,22 42,23.6" fill="#E17E8E"/>' +
+          '<line x1="34" y1="22.5" x2="29" y2="21.5" stroke="#F5EBD9" stroke-width="0.7" stroke-linecap="round"/>' +
+          '<line x1="47.5" y1="22.5" x2="52" y2="21.5" stroke="#F5EBD9" stroke-width="0.7" stroke-linecap="round"/>' +
+        '</svg>';
+      }
+
+      if (petKind === "tux") {
+        var gidTux = "tuxFur3D-" + uid;
+        var vbTux = headPreviewOnly ? "27 3 27 28" : "0 0 60 52";
+        return '<svg class="' + svgClass + '"' + styleAttr + ' viewBox="' + vbTux + '" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs><linearGradient id="' + gidTux + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#334155"/><stop offset="55%" stop-color="#0F172A"/><stop offset="100%" stop-color="#020617"/></linearGradient></defs>' +
+          (headPreviewOnly ? '' :
+            '<g class="pet-tail-wag" style="animation-delay: 0.2s;"><path d="M13 30 C4 26, 4 14, 11 11" stroke="url(#' + gidTux + ')" stroke-width="4.5" stroke-linecap="round"/><circle cx="11.2" cy="11.2" r="2.3" fill="#F8FAFC"/></g>' +
+            '<g class="pet-leg-back" style="animation-delay: 0.28s;"><path d="M18 35 L16 45" stroke="url(#' + gidTux + ')" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="16.8" cy="46.2" rx="3.2" ry="2" fill="#FFFFFF"/></g>' +
+            '<g class="pet-leg-front" style="animation-delay: 0.28s;"><path d="M35 35 L38 45" stroke="url(#' + gidTux + ')" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="38.8" cy="46.2" rx="3.3" ry="2" fill="#FFFFFF"/></g>' +
+            '<ellipse cx="26" cy="32" rx="14" ry="9" fill="url(#' + gidTux + ')" stroke="#475569" stroke-width="0.6"/>' +
+            '<path d="M34 26 C40 27, 41 35, 35 39 C31 37, 30 30, 34 26 Z" fill="#F8FAFC"/>' +
+            '<g class="pet-leg-front" style="animation-delay: 0.12s;"><path d="M23 36 L22 46" stroke="#1E293B" stroke-width="4.2" stroke-linecap="round"/><ellipse cx="22.8" cy="47" rx="3.2" ry="2" fill="#FFFFFF"/></g>'
+          ) +
+          '<polygon points="31,14 34,5 39,12" fill="url(#' + gidTux + ')" stroke="#475569" stroke-width="0.6"/>' +
+          '<polygon points="33.5,12 34.8,7.5 37.5,11.5" fill="#FDA4AF"/>' +
+          '<polygon points="41,12 46,5 48,15" fill="url(#' + gidTux + ')" stroke="#475569" stroke-width="0.6"/>' +
+          '<polygon points="42.5,11.5 45.4,7.5 46.6,12.5" fill="#FDA4AF"/>' +
+          '<circle cx="40.5" cy="19.5" r="9.5" fill="url(#' + gidTux + ')" stroke="#475569" stroke-width="0.7"/>' +
+          '<path d="M40.5 16 L38.5 21 C35.5 22, 35.5 26.8, 40.5 27.2 C45.5 27, 47.5 22.5, 44 20.5 Z" fill="#FFFFFF"/>' +
+          '<circle cx="37.5" cy="18" r="2" fill="#A3E635"/><circle cx="37.8" cy="18" r="1" fill="#020617"/>' +
+          '<circle cx="44.2" cy="18" r="2" fill="#A3E635"/><circle cx="44.5" cy="18" r="1" fill="#020617"/>' +
+          '<polygon points="41,22 43,22 42,23.6" fill="#FB7185"/>' +
+          '<line x1="34" y1="22.5" x2="29" y2="21.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
+          '<line x1="34" y1="24" x2="29" y2="24.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
+          '<line x1="47.5" y1="22.5" x2="52" y2="21.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
+          '<line x1="47.5" y1="24" x2="52" y2="24.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
+        '</svg>';
+      }
+
+      // gp (Momo)
+      var gidGp = "gpBrown3D-" + uid;
+      var vbGp = headPreviewOnly ? "28 8 27 27" : "0 0 56 40";
+      return '<svg class="' + svgClass + '"' + styleAttr + ' viewBox="' + vbGp + '" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs><linearGradient id="' + gidGp + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#C68642"/><stop offset="55%" stop-color="#8B4513"/><stop offset="100%" stop-color="#5C2D0C"/></linearGradient></defs>' +
+        (headPreviewOnly ? '' :
+          '<g class="pet-leg-back" style="animation-duration: 0.38s; animation-delay: 0.16s;"><ellipse cx="16" cy="33.5" rx="3.2" ry="2" fill="#FDA4AF" stroke="#E2E8F0" stroke-width="0.5"/></g>' +
+          '<g class="pet-leg-front" style="animation-duration: 0.38s; animation-delay: 0.16s;"><ellipse cx="38" cy="33.5" rx="3.2" ry="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.5"/></g>' +
+          '<ellipse cx="26" cy="23.5" rx="16.5" ry="10.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<path d="M10.5 22 C11 13, 21 12.5, 25.5 16.5 C27 19, 25 26, 19 29 C13.5 30, 10 26.5, 10.5 22 Z" fill="url(#' + gidGp + ')"/>' +
+          '<g class="pet-leg-front" style="animation-duration: 0.38s;"><ellipse cx="24" cy="34" rx="3.1" ry="1.9" fill="#FDA4AF" stroke="#CBD5E1" stroke-width="0.5"/></g>'
+        ) +
+        '<ellipse cx="40.5" cy="21" rx="9.5" ry="8.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.65"/>' +
+        '<path d="M33 15.5 C36 11.5, 43.5 12, 45.5 16.5 C46 20, 41 23, 36.5 22 C33.5 20.5, 32 18, 33 15.5 Z" fill="url(#' + gidGp + ')"/>' +
+        '<ellipse cx="35.5" cy="14.5" rx="3.4" ry="2.4" transform="rotate(-22 35.5 14.5)" fill="#5C2D0C" stroke="#D2B48C" stroke-width="0.6"/>' +
+        '<ellipse cx="35.6" cy="14.8" rx="1.7" ry="1.1" transform="rotate(-22 35.6 14.8)" fill="#FDA4AF"/>' +
+        '<circle cx="42.5" cy="18.2" r="1.8" fill="#0F172A"/>' +
+        '<circle cx="43.1" cy="17.6" r="0.65" fill="#FFFFFF"/>' +
+        '<ellipse cx="49.2" cy="21.8" rx="1.8" ry="1.4" fill="#FB7185"/>' +
+        '<line x1="46.5" y1="22.8" x2="53.5" y2="21.5" stroke="#94A3B8" stroke-width="0.7" stroke-linecap="round"/>' +
+        '<line x1="46.5" y1="24" x2="53" y2="24.5" stroke="#94A3B8" stroke-width="0.7" stroke-linecap="round"/>' +
+      '</svg>';
+    }
+
     function buildParadeCharacterPreviewSvg(styleSlot) {
       var palette = PARADE_PLAYER_STYLES[(Number(styleSlot) || 0) % PARADE_PLAYER_STYLES.length];
+      if (palette && palette.petKind) {
+        return buildParadePetSvg(palette.petKind, "w-full h-full overflow-visible", "", true);
+      }
       return '<svg class="w-full h-full overflow-visible" viewBox="10 0 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">' +
         buildParadeHeadMarkup(palette) +
       '</svg>';
@@ -7426,6 +7603,16 @@
     function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot) {
       var palette = PARADE_PLAYER_STYLES[(typeof styleSlot === "number" ? styleSlot : idx) % PARADE_PLAYER_STYLES.length];
       var animDelay = ((idx % 4) * 0.11).toFixed(2);
+      if (palette && palette.petKind) {
+        var petSizeClass = palette.petKind === "gp"
+          ? "pet-3d-rig w-[48px] h-[36px] overflow-visible"
+          : (palette.petKind === "dog"
+              ? "pet-3d-rig w-[52px] h-[46px] overflow-visible"
+              : "pet-3d-rig w-[48px] h-[42px] overflow-visible");
+        return '<div class="pet-floor-shadow" style="width: 30px; animation-delay: ' + animDelay + 's;"></div>' +
+          '<div class="parade-player-badge" title="' + escapeHtml(playerName) + '">' + escapeHtml(playerName) + '</div>' +
+          buildParadePetSvg(palette.petKind, petSizeClass, "animation-delay: " + animDelay + "s;", false);
+      }
       var headMarkup = buildParadeHeadMarkup(palette);
 
       var propMarkup = palette.prop === "mic"
@@ -7913,8 +8100,9 @@
           var pItem = paradePlayers[k];
           var uniqueStyleIdx = (pItem.characterIdx !== null && pItem.characterIdx >= 0 && pItem.characterIdx < PARADE_PLAYER_STYLES.length)
             ? pItem.characterIdx
-            : ((seed + k) % PARADE_PLAYER_STYLES.length);
-          followerEl.className = "parade-player-follower parade-jumper-unit";
+            : ((seed + k) % HUMAN_STYLE_COUNT);
+          var chosenPalette = PARADE_PLAYER_STYLES[uniqueStyleIdx];
+          followerEl.className = "parade-player-follower parade-jumper-unit" + (chosenPalette && chosenPalette.petKind ? " parade-player-follower-pet" : "");
           followerEl.style.left = leftPos + "px";
           followerEl.innerHTML = buildParadePlayerCharacterMarkup(pItem.name, k, uniqueStyleIdx);
           playersContainer.appendChild(followerEl);
@@ -8489,6 +8677,7 @@
       gameState.currentRound = 1;
       gameState.currentQuestionInRound = 1;
       gameState.roundStarted = false;
+      gameState.roundFlipCount = 0;
       saveGameState();
       if (isKnockarooActive()) {
         initKnockarooRound(true);
@@ -8523,6 +8712,7 @@
         return;
       }
       gameState.roundStarted = false;
+      gameState.roundFlipCount = 0;
       assignRandomCardPoints();
       gameState.pointsPerRound = cardPointValues[0];
       saveGameState();
@@ -8757,6 +8947,7 @@
       var next = Boolean(enabled);
       lingoState.enabled = next;
       if (next) {
+        clearAllCardCameos();
         if (gameState.knockarooMode) {
           gameState.knockarooMode = false;
           saveGameState();
@@ -8876,9 +9067,10 @@
       { mode: "game", trackStep: 3, trackTotal: 5, targets: ["#topics-grid", "#header-scores-btn"] },
       { mode: "game", trackStep: 4, trackTotal: 5, targets: ["#game-mode-btn", "#header-scores-btn"] },
       { mode: "game", trackStep: 5, trackTotal: 5, targets: ["#game-mode-btn", "#topics-grid"] },
-      { mode: "party", trackStep: 1, trackTotal: 3, targets: ["#party-mode-btn", "#game-party-controls-group", "#game-mode-btn"] },
-      { mode: "party", trackStep: 2, trackTotal: 3, targets: ["#presets-categories-group"] },
-      { mode: "party", trackStep: 3, trackTotal: 3, targets: ["#topics-grid"] },
+      { mode: "party", trackStep: 1, trackTotal: 4, targets: ["#party-mode-btn", "#game-party-controls-group", "#game-mode-btn"] },
+      { mode: "party", trackStep: 2, trackTotal: 4, targets: ["#presets-categories-group"] },
+      { mode: "party", trackStep: 3, trackTotal: 4, targets: ["#topics-grid"] },
+      { mode: "party", trackStep: 4, trackTotal: 4, targets: ["#collapse-header-btn", "#app-top-header"] },
       { mode: "lingo", trackStep: 1, trackTotal: 2, targets: ["#deck-mode-toggle-group", "#lingo-control-bar"] },
       { mode: "lingo", trackStep: 2, trackTotal: 2, targets: ["#topics-grid", "#presets-categories-group"] }
     ];
@@ -8942,7 +9134,7 @@
           steps: [
             "<strong>Party Mode is on by default</strong> - zero timers, zero rounds, pure conversation.",
             "In Game Mode? Click <strong>Party Mode</strong> here or <strong>End Game</strong> anytime to switch back.",
-            "Want casual points? Open <strong>Scores</strong> in the top bar whenever you want."
+            "Want casual points or player setup? Open <strong>Setup/Scores</strong> in the top bar whenever you want."
           ]
         },
         {
@@ -8963,6 +9155,16 @@
             "Tap the <strong>Heart</strong> to save questions or <strong>Copy</strong> to paste &amp; share.",
             "Switch between <strong>8 languages</strong> (including Swedish &amp; Dutch) using the globe menu at the top!",
             "Ready to practice vocabulary? Switch to <strong>🗣️ Langomizer</strong> anytime!"
+          ]
+        },
+        {
+          modeLabel: "Party Mode",
+          pointerLabel: "Click Collapse for More Card Space",
+          title: "4 - Quick-Action Bar & Collapse",
+          steps: [
+            "Need a cleaner screen on phone or iPad? Click <strong>Collapse</strong> here to tuck away the top bar and quick-action buttons.",
+            "While collapsed, tap <strong>Show Menu</strong> at the very top anytime to bring back <strong>Setup/Scores</strong>, <strong>Langomizer</strong>, <strong>Presets</strong> &amp; <strong>Categories</strong>.",
+            "Use this top quick-action area for instant access to <strong>Tutorial</strong>, <strong>Setup/Scores</strong>, <strong>Saved Topics</strong> &amp; <strong>Dark/Light Theme</strong>!"
           ]
         },
         {
@@ -9044,7 +9246,7 @@
           steps: [
             "<strong>Modo Fiesta viene activo por defecto</strong>: cero relojes y cero rondas.",
             "¿En Modo Juego? Pulsa <strong>Modo Fiesta</strong> aquí o <strong>Terminar Juego</strong> cuando quieras.",
-            "Si deseas puntos casuales, abre <strong>Marcador</strong> arriba en cualquier momento."
+            "Para puntos casuales o configurar jugadores, abre <strong>Config/Marcador</strong> arriba."
           ]
         },
         {
@@ -9065,6 +9267,16 @@
             "Toca el <strong>Corazón</strong> para guardar preguntas o <strong>Copiar</strong> para compartir.",
             "¡Cambia entre <strong>8 idiomas</strong> (incluyendo Sueco y Neerlandés) en el menú superior!",
             "¿Quieres practicar vocabulario? ¡Activa <strong>🗣️ Langomizer</strong> cuando quieras!"
+          ]
+        },
+        {
+          modeLabel: "Modo Fiesta",
+          pointerLabel: "Pulsa Contraer Para Más Espacio",
+          title: "4 - Barra Rápida y Contraer",
+          steps: [
+            "¿Quieres más espacio para las cartas? Pulsa <strong>Contraer</strong> aquí para ocultar el menú superior y controles.",
+            "Cuando esté oculto, toca <strong>Mostrar Menú</strong> arriba para recuperar <strong>Config/Marcador</strong>, <strong>Langomizer</strong>, <strong>Modos</strong> y <strong>Categorías</strong>.",
+            "Usa esta barra de acciones rápidas para abrir <strong>Tutorial</strong>, <strong>Temas Guardados</strong>, <strong>Idioma</strong> y <strong>Tema</strong> al instante."
           ]
         },
         {
@@ -9146,7 +9358,7 @@
           steps: [
             "Le <strong>Mode Fête est actif par défaut</strong> - sans chrono ni manche.",
             "En Mode Jeu ? Cliquez sur <strong>Mode Fête</strong> ou <strong>Terminer</strong> à tout moment.",
-            "Ouvrez <strong>Scores</strong> en haut pour noter des points librement."
+            "Ouvrez <strong>Config/Scores</strong> en haut pour régler joueurs et points librement."
           ]
         },
         {
@@ -9167,6 +9379,16 @@
             "Touchez le <strong>Cœur</strong> pour sauvegarder ou <strong>Copier</strong> pour partager.",
             "Changez entre <strong>8 langues</strong> (dont Suédois &amp; Néerlandais) en haut !",
             "Envie d'apprendre du vocabulaire ? Passez en mode <strong>🗣️ Langomizer</strong> !"
+          ]
+        },
+        {
+          modeLabel: "Mode Fête",
+          pointerLabel: "Cliquez Réduire pour Agrandir",
+          title: "4 - Barre d'Actions & Réduire",
+          steps: [
+            "Besoin de plus d'espace pour les cartes ? Cliquez sur <strong>Réduire</strong> pour masquer l'en-tête et les contrôles.",
+            "Touchez <strong>Afficher le menu</strong> en haut pour retrouver <strong>Config/Scores</strong>, <strong>Langomizer</strong>, <strong>Mix</strong> et <strong>Catégories</strong>.",
+            "Accédez vite aux actions clés : <strong>Tutoriel</strong>, <strong>Favoris</strong>, <strong>Langue</strong> et <strong>Thème</strong> !"
           ]
         },
         {
@@ -9248,7 +9470,7 @@
           steps: [
             "<strong>Partymodus ist Standard</strong> - keine Timer, keine Runden.",
             "Im Spielmodus? Klicke jederzeit auf <strong>Partymodus</strong> oder <strong>Beenden</strong>.",
-            "Öffne oben <strong>Punkte</strong> für lockere Zwischenstände."
+            "Öffne oben <strong>Setup/Punkte</strong> für Spielerwahl und lockere Punkte."
           ]
         },
         {
@@ -9269,6 +9491,16 @@
             "Tippe auf <strong>Herz</strong> zum Speichern oder <strong>Kopieren</strong> zum Teilen.",
             "Wechsle oben jederzeit zwischen <strong>8 Sprachen</strong> (inkl. Schwedisch &amp; Niederländisch)!",
             "Vokabeln üben? Aktiviere jederzeit <strong>🗣️ Langomizer</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Partymodus",
+          pointerLabel: "Einklappen für Mehr Kartenplatz",
+          title: "4 - Aktionsleiste & Einklappen",
+          steps: [
+            "Mehr Platz auf Tablet oder Handy? Klicke hier auf <strong>Einklappen</strong>, um Kopfzeile &amp; Steuerelemente auszublenden.",
+            "Tippe oben auf <strong>Menü zeigen</strong>, um <strong>Setup/Punkte</strong>, <strong>Langomizer</strong>, <strong>Presets</strong> &amp; <strong>Kategorien</strong> zurückzuholen.",
+            "Nutze diese Schnellleiste für sofortigen Zugriff auf <strong>Anleitung</strong>, <strong>Favoriten</strong> &amp; <strong>Design</strong>!"
           ]
         },
         {
@@ -9350,7 +9582,7 @@
           steps: [
             "<strong>O Modo Festa já começa ativo</strong> - sem cronômetro e sem rodadas.",
             "No Modo Jogo? Clique em <strong>Modo Festa</strong> ou <strong>Encerrar</strong> quando quiser.",
-            "Use <strong>Placar</strong> no topo para pontos casuais."
+            "Use <strong>Config/Placar</strong> no topo para jogadores e pontos casuais."
           ]
         },
         {
@@ -9371,6 +9603,16 @@
             "Toque no <strong>Coração</strong> para salvar ou <strong>Copiar</strong> para enviar.",
             "Troque entre <strong>8 idiomas</strong> (incluindo Sueco e Holandês) no menu superior!",
             "Quer aprender idiomas? Ative <strong>🗣️ Langomizer</strong> quando quiser!"
+          ]
+        },
+        {
+          modeLabel: "Modo Festa",
+          pointerLabel: "Recolher Para Mais Espaço",
+          title: "4 - Barra Rápida e Recolher",
+          steps: [
+            "Quer mais espaço para as cartas? Clique em <strong>Recolher</strong> aqui para ocultar o topo e os botões rápidos.",
+            "Toque em <strong>Mostrar Menu</strong> no topo a qualquer hora para restaurar <strong>Config/Placar</strong>, <strong>Langomizer</strong>, <strong>Modos</strong> e <strong>Categorias</strong>.",
+            "Aproveite esta área de ação rápida para abrir <strong>Tutorial</strong>, <strong>Favoritos</strong> e <strong>Tema</strong> num toque!"
           ]
         },
         {
@@ -9452,7 +9694,7 @@
           steps: [
             "<strong>Modalità Festa è attiva di base</strong> - nessun timer e nessun turno.",
             "In Modalità Gioco? Clicca <strong>Modalità Festa</strong> o <strong>Fine Partita</strong> quando vuoi.",
-            "Apri <strong>Punteggi</strong> in alto per tenere punti liberi."
+            "Apri <strong>Setup/Punti</strong> in alto per gestire giocatori e punti liberi."
           ]
         },
         {
@@ -9473,6 +9715,16 @@
             "Tocca il <strong>Cuore</strong> per salvarla o <strong>Copia</strong> per condividerla.",
             "Cambia tra <strong>8 lingue</strong> (inclusi Svedese e Olandese) dal menu in alto!",
             "Vuoi imparare nuove parole? Attiva <strong>🗣️ Langomizer</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Modalità Festa",
+          pointerLabel: "Comprimi per Più Spazio",
+          title: "4 - Barra Rapida e Comprimi",
+          steps: [
+            "Vuoi più spazio per le carte? Clicca <strong>Comprimi</strong> qui per nascondere barra e azioni rapide.",
+            "Tocca <strong>Mostra Menu</strong> in alto per riaprire subito <strong>Setup/Punti</strong>, <strong>Langomizer</strong>, <strong>Mix</strong> e <strong>Categorie</strong>.",
+            "Usa quest'area di azione rapida per aprire subito <strong>Guida</strong>, <strong>Preferiti</strong> e <strong>Tema</strong>!"
           ]
         },
         {
@@ -9554,7 +9806,7 @@
           steps: [
             "<strong>Festläge är aktivt som standard</strong> - inga timers eller rundor.",
             "Klicka på <strong>Festläge</strong> eller <strong>Avsluta Spel</strong> när du vill återgå.",
-            "Öppna <strong>Poäng</strong> i toppmenyn för valfria poäng."
+            "Öppna <strong>Setup/Poäng</strong> i toppmenyn för spelare och valfria poäng."
           ]
         },
         {
@@ -9575,6 +9827,16 @@
             "Tryck på <strong>Hjärtat</strong> för att spara eller <strong>Kopiera</strong> för att dela.",
             "Byt mellan <strong>8 språk</strong> (inklusive Svenska &amp; Nederländska) längst upp!",
             "Vill du öva glosor? Byt till <strong>🗣️ Langomizer</strong> när som helst!"
+          ]
+        },
+        {
+          modeLabel: "Festläge",
+          pointerLabel: "Dölj för Mer Kortutrymme",
+          title: "4 - Snabbknappar & Dölj Meny",
+          steps: [
+            "Vill du ha extra plats för korten? Klicka på <strong>Dölj</strong> här för att fälla ihop toppmenyn och snabbkontrollerna.",
+            "Tryck på <strong>Visa Meny</strong> högst upp för att ta tillbaka <strong>Setup/Poäng</strong>, <strong>Langomizer</strong>, <strong>Mixar</strong> och <strong>Kategorier</strong>.",
+            "Använd detta snabbfält för direkt åtkomst till <strong>Guide</strong>, <strong>Sparade</strong>, <strong>Språk</strong> och <strong>Tema</strong>!"
           ]
         },
         {
@@ -9656,7 +9918,7 @@
           steps: [
             "<strong>Feestmodus staat standaard aan</strong> - zonder timers of rondes.",
             "Klik op <strong>Feestmodus</strong> of <strong>Stop Spel</strong> om op elk moment terug te keren.",
-            "Open bovenin <strong>Scores</strong> voor vrijblijvende punten."
+            "Open bovenin <strong>Setup/Scores</strong> voor spelers en vrijblijvende punten."
           ]
         },
         {
@@ -9677,6 +9939,16 @@
             "Tik op het <strong>Hartje</strong> om op te slaan of <strong>Kopieer</strong> om te delen.",
             "Kies bovenin uit <strong>8 talen</strong> (inclusief Zweeds &amp; Nederlands)!",
             "Woordjes oefenen? Schakel over naar <strong>🗣️ Langomizer</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Feestmodus",
+          pointerLabel: "Klik Inklappen voor Meer Ruimte",
+          title: "4 - Actiebalk & Inklappen",
+          steps: [
+            "Meer ruimte voor de kaarten nodig? Klik hier op <strong>Inklappen</strong> om de bovenste balk en knoppen te verbergen.",
+            "Tik bovenaan op <strong>Toon Menu</strong> om <strong>Setup/Scores</strong>, <strong>Langomizer</strong>, <strong>Mixen</strong> en <strong>Categorieën</strong> terug te halen.",
+            "Gebruik dit actiegebied voor snelle toegang tot <strong>Uitleg</strong>, <strong>Favorieten</strong>, <strong>Taal</strong> en <strong>Thema</strong>!"
           ]
         },
         {
@@ -9831,7 +10103,7 @@
         if (isTopMenuCollapsed) {
           toggleTopMenuCollapsed(false);
         }
-        currentTutorialStep = isLingoModeActive() ? 8 : 0;
+        currentTutorialStep = isLingoModeActive() ? 9 : 0;
         modal.classList.remove("hidden");
         renderTutorialStep();
       } else {
@@ -9922,8 +10194,8 @@
       }
 
       if (dotsEl) {
-        var trackStart = isLingoTrack ? 8 : (isPartyTrack ? 5 : 0);
-        var trackLen = meta.trackTotal || (isLingoTrack ? 2 : (isPartyTrack ? 3 : 5));
+        var trackStart = isLingoTrack ? 9 : (isPartyTrack ? 5 : 0);
+        var trackLen = meta.trackTotal || (isLingoTrack ? 2 : (isPartyTrack ? 4 : 5));
         var dotsHtml = "";
         for (var d = 0; d < trackLen; d++) {
           var stepIdx = trackStart + d;
@@ -10768,7 +11040,12 @@
         bombModalTimeout = setTimeout(function() {
           bombModalTimeout = null;
           if (!gameState.enabled || cardCountView !== 1 || isRoundOrWinnerModalOpen()) return;
-          advanceQuestionOrTriggerRoundEnd("Timer Expired");
+          var endReason = "Timer Expired";
+          if (isLingoModeActive()) {
+            var flips = parseInt(gameState.roundFlipCount) || 0;
+            endReason += " • " + flips + (flips === 1 ? " Flip" : " Flips");
+          }
+          advanceQuestionOrTriggerRoundEnd(endReason);
         }, 710);
       }
     }
@@ -10801,8 +11078,8 @@
           clearCardCameo(0);
           triggerCardFlip([0], function() {
             cardRevealedStates[0] = true;
-            renderTopicCards();
             onCardFlippedInGameMode(0);
+            renderTopicCards();
             var topic = currentTopics[0];
             if (topic) translateThenTypeCard(0, topic, true);
           }, true);
@@ -11146,19 +11423,41 @@
         var lMeta = getLingoLangMeta(learnLangCode);
         var learnWord = topic.words[learnLangCode] || topic.words.es || topic.words.en || "";
         var posLabel = String(topic.pos || "word").toUpperCase();
+        var showSingleCounter = (cardCountView === 1 && gameState.enabled);
+        var roundFlips = parseInt(gameState.roundFlipCount) || 0;
         var wordSizeClass = (cardCountView === 1)
           ? "text-3xl sm:text-5xl font-black tracking-tight text-white drop-shadow-[0_2px_12px_rgba(34,211,238,0.45)]"
           : "text-xl sm:text-3xl font-black tracking-tight text-white drop-shadow-[0_2px_10px_rgba(34,211,238,0.45)]";
+        var topRightBadge = (gameState.enabled && !gameState.roundStarted)
+          ? '<span class="ml-auto inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 via-pink-500 to-emerald-400 text-slate-950 font-black uppercase tracking-wider shadow-lg ring-2 ring-white/80 animate-pulse ' + (cardCountView === 1 ? 'px-3 py-1.5 text-xs sm:text-sm' : 'px-2.5 py-1 text-[10px] sm:text-xs') + '">' +
+              '<i class="fa-solid fa-play text-[10px]"></i> Tap to Start the Game' +
+            '</span>'
+          : '<span class="ml-auto">' + escapeHtml(t("tapToFlip")) + '</span>';
+        var leftFlipCounterHtml = showSingleCounter
+          ? '<div class="lingo-flip-counter-slot absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center justify-center min-w-[60px] sm:min-w-[82px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-slate-950/80 border-2 border-cyan-400/65 shadow-[0_8px_24px_rgba(34,211,238,0.3)] backdrop-blur-md">' +
+              '<span class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-cyan-300 leading-none">Flips</span>' +
+              '<span class="text-3xl sm:text-4xl font-black tabular-nums text-white leading-none mt-1 drop-shadow-[0_2px_8px_rgba(34,211,238,0.65)]">' + roundFlips + '</span>' +
+            '</div>'
+          : '';
+        var speakBtnSizeClass = (cardCountView === 1)
+          ? "w-14 h-14 sm:w-16 sm:h-16 text-xl sm:text-2xl right-2.5 sm:right-5"
+          : "w-12 h-12 sm:w-14 sm:h-14 text-lg sm:text-xl right-2.5 sm:right-4";
+        var centerPadClass = (cardCountView === 1)
+          ? (showSingleCounter ? "px-[74px] sm:px-28" : "px-16 sm:px-20")
+          : "pl-2 pr-14 sm:pr-16";
 
         return '<div class="deck-back-surface rounded-[14px] h-full w-full p-4 sm:p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-cyan-400/25">' +
           '<div class="deck-back-sheen"></div>' +
-          '<div id="card-cameo-slot-' + index + '" class="card-cameo-slot' + (cardCountView === 1 ? ' card-cameo-slot-single' : '') + ' pointer-events-none select-none" aria-hidden="true"></div>' +
+          leftFlipCounterHtml +
+          '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(learnLangCode) + '\')" title="Listen" aria-label="Listen to pronunciation" class="absolute top-1/2 -translate-y-1/2 z-20 ' + speakBtnSizeClass + ' rounded-full bg-gradient-to-br from-cyan-400/35 to-emerald-500/35 hover:from-cyan-400/60 hover:to-emerald-400/60 border-2 border-cyan-300/80 text-white flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-lg shadow-cyan-500/25">' +
+            '<i class="fa-solid fa-volume-high"></i>' +
+          '</button>' +
           '<div class="relative z-10 flex items-center justify-between w-full gap-2 text-[10px] font-black uppercase tracking-widest text-amber-300">' +
             getBountyBadgeMarkup(true, index) +
             '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-300/45 text-cyan-200 font-extrabold text-[9px] tracking-wider">🗣️ Langomizer</span>' +
-            '<span class="ml-auto">' + escapeHtml(t("tapToFlip")) + '</span>' +
+            topRightBadge +
           '</div>' +
-          '<div class="relative z-10 my-1 flex flex-col items-center justify-center gap-2 max-w-full">' +
+          '<div class="relative z-10 my-2 py-2 flex flex-col items-center justify-center gap-2 max-w-full w-full ' + centerPadClass + '">' +
             '<div class="flex items-center justify-center gap-1.5 flex-wrap">' +
               '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200 font-black text-[10px] uppercase tracking-wider">' +
                 lMeta.flag + ' ' + escapeHtml(lMeta.label) +
@@ -11167,11 +11466,8 @@
                 escapeHtml(posLabel) +
               '</span>' +
             '</div>' +
-            '<div class="flex items-center justify-center gap-2 max-w-full">' +
+            '<div class="flex items-center justify-center max-w-full">' +
               '<span class="' + wordSizeClass + ' break-words">' + escapeHtml(learnWord) + '</span>' +
-              '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(learnLangCode) + '\')" title="Listen" class="w-8 h-8 rounded-full bg-cyan-500/25 hover:bg-cyan-400/40 border border-cyan-300/60 text-cyan-100 flex items-center justify-center cursor-pointer transition-all shrink-0 shadow">' +
-                '<i class="fa-solid fa-volume-high text-xs"></i>' +
-              '</button>' +
             '</div>' +
             '<div class="flex items-center justify-center gap-2 mt-0.5">' +
               '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-7 h-7 rounded-full object-contain border border-amber-300/60 bg-slate-900/80 anim-grow-shrink pointer-events-none shrink-0">' +
@@ -11565,6 +11861,7 @@
     }
 
     function triggerCardCameo(index, forceRandomPool) {
+      if (isLingoModeActive()) return;
       if (index < 0 || index >= cardCountView) return;
       if (cardRevealedStates[index]) return;
       var slot = document.getElementById("card-cameo-slot-" + index);
@@ -11595,6 +11892,7 @@
     }
 
     function scheduleCardCameoOnDeckBack(index, delayMs) {
+      if (isLingoModeActive()) return;
       if (index < 0 || index > 3) return;
       clearCardCameo(index);
       cardCameoTimers[index] = setTimeout(function() {
@@ -11608,6 +11906,7 @@
         clearInterval(ambientCameoInterval);
       }
       ambientCameoInterval = setInterval(function() {
+        if (isLingoModeActive()) return;
         var visibleDeckBack = [];
         for (var i = 0; i < cardCountView; i++) {
           if (!cardRevealedStates[i] && !cardCameoActive[i]) {
@@ -12020,7 +12319,7 @@
         }
       }, true);
 
-      if (cardCountView === 1 && indicesToFlip.indexOf(0) !== -1) {
+      if (cardCountView === 1 && indicesToFlip.indexOf(0) !== -1 && !(lingoOn && gameState.enabled && gameState.roundStarted)) {
         resetBombTimer(false);
       }
     }
@@ -12033,8 +12332,8 @@
         clearCardCameo(index);
         triggerCardFlip([index], function() {
           cardRevealedStates[index] = true;
-          renderTopicCards();
           onCardFlippedInGameMode(index);
+          renderTopicCards();
           var topic = currentTopics[index];
           if (topic) {
             translateThenTypeCard(index, topic, true);
@@ -12102,7 +12401,7 @@
         }
       }, true);
 
-      if (cardCountView === 1) {
+      if (cardCountView === 1 && !(lingoOn && gameState.enabled && gameState.roundStarted)) {
         resetBombTimer(Boolean(!lingoOn && gameState.enabled && gameState.roundStarted && !isRoundOrWinnerModalOpen()));
       }
     }
@@ -12200,6 +12499,7 @@
           "<span>" + escapeHtml(displayCat) + "</span>" +
         '</span>';
 
+        var lingoFrontOverlays = "";
         var questionBodyHtml = "";
         if (topic.isLingo && topic.words) {
           var pCode = lingoState.primaryLang || "en";
@@ -12208,12 +12508,31 @@
           var lMeta = getLingoLangMeta(lCode);
           var learnWord = topic.words[lCode] || topic.words.es || topic.words.en || "";
           var posBadge = String(topic.pos || "word").toUpperCase();
+          var showFrontCounter = (cardCountView === 1 && gameState.enabled);
+          var frontRoundFlips = parseInt(gameState.roundFlipCount) || 0;
           var textSizeClass = (cardCountView === 4)
             ? "tiktok-card-text text-xl sm:text-3xl leading-tight font-black tracking-tight text-center"
             : "tiktok-card-text text-3xl sm:text-5xl text-center leading-tight font-black tracking-tight";
+          var frontSpeakSize = (cardCountView === 1)
+            ? "w-14 h-14 sm:w-16 sm:h-16 text-xl sm:text-2xl right-2.5 sm:right-5"
+            : "w-11 h-11 sm:w-12 sm:h-12 text-base sm:text-xl right-2.5 sm:right-4";
+          var frontPadClass = (cardCountView === 1)
+            ? (showFrontCounter ? "px-[74px] sm:px-28" : "px-16 sm:px-20")
+            : "pl-2 pr-14 sm:pr-16";
+
+          lingoFrontOverlays =
+            (showFrontCounter
+              ? '<div class="lingo-flip-counter-slot absolute left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-20 flex flex-col items-center justify-center min-w-[60px] sm:min-w-[82px] px-2.5 sm:px-3.5 py-2 sm:py-2.5 rounded-2xl bg-slate-950/75 border-2 border-cyan-300/65 shadow-[0_8px_24px_rgba(34,211,238,0.28)] backdrop-blur-md">' +
+                  '<span class="text-[9px] sm:text-[10px] font-black uppercase tracking-widest text-cyan-200 leading-none">Flips</span>' +
+                  '<span class="text-3xl sm:text-4xl font-black tabular-nums text-white leading-none mt-1 drop-shadow-[0_2px_8px_rgba(34,211,238,0.65)]">' + frontRoundFlips + '</span>' +
+                '</div>'
+              : '') +
+            '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(lCode) + '\')" title="Listen" aria-label="Listen to pronunciation" class="absolute top-1/2 -translate-y-1/2 z-20 ' + frontSpeakSize + ' rounded-full bg-gradient-to-br from-cyan-400/40 to-emerald-500/40 hover:from-cyan-400/65 hover:to-emerald-400/65 border-2 border-cyan-200/85 text-white flex items-center justify-center cursor-pointer transition-all hover:scale-105 active:scale-95 shadow-lg">' +
+              '<i class="fa-solid fa-volume-high"></i>' +
+            '</button>';
 
           questionBodyHtml =
-            '<div class="flex flex-col items-center justify-center gap-2 w-full">' +
+            '<div class="flex flex-col items-center justify-center gap-2 w-full ' + frontPadClass + '">' +
               '<div class="flex items-center justify-center gap-1.5 flex-wrap">' +
                 '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-300/50 text-indigo-100 font-black text-[10px] uppercase tracking-wider">' +
                   pMeta.flag + ' ' + escapeHtml(pMeta.label) +
@@ -12225,9 +12544,6 @@
               '<p id="typed-question-' + index + '" class="' + textSizeClass + '">' + escapeHtml(displayText) + '</p>' +
               '<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/35 border border-cyan-300/35 text-xs font-bold text-cyan-200">' +
                 '<span>' + lMeta.flag + ' ' + escapeHtml(learnWord) + '</span>' +
-                '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(lCode) + '\')" title="Listen" class="w-5 h-5 rounded-full bg-cyan-500/30 hover:bg-cyan-400/50 text-white flex items-center justify-center cursor-pointer transition-all">' +
-                  '<i class="fa-solid fa-volume-high text-[9px]"></i>' +
-                '</button>' +
               '</div>' +
             '</div>';
         } else {
@@ -12249,6 +12565,7 @@
 
         return '<div class="card-container h-full w-full min-h-[185px]">' +
           '<div id="card-inner-' + index + '" onclick="handleCardTap(event, ' + index + ')" class="glass-card topic-card-front rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative group h-full w-full cursor-pointer select-none">' +
+            lingoFrontOverlays +
             '<div class="flex items-center justify-between gap-2 mb-1 relative">' +
               '<div class="flex items-center gap-1.5 min-w-0">' +
                 '<span class="text-xs font-extrabold tracking-tight text-white/95 bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full backdrop-blur-sm truncate shadow-sm">' + escapeHtml(cardCountView === 4 ? t("flipBackHint") : t("changeCardHint")) + '</span>' +
@@ -12291,8 +12608,38 @@
     function toggleScoresModal(open) {
       var modal = document.getElementById("scores-modal");
       if (!modal) return;
+      hideScoreCharHoverZoom();
       if (open) openScoresModal(false);
       else modal.classList.add("hidden");
+    }
+
+    function showScoreCharHoverZoom(previewEl) {
+      var zoomBox = document.getElementById("score-char-hover-zoom");
+      var svgSlot = document.getElementById("score-char-hover-svg");
+      var nameEl = document.getElementById("score-char-hover-name");
+      if (!zoomBox || !svgSlot || !previewEl) return;
+      var row = previewEl.closest(".score-row");
+      var sel = row ? row.querySelector(".score-char") : null;
+      var charIdx = sel ? (parseInt(sel.value) || 0) : 0;
+      var st = PARADE_PLAYER_STYLES[charIdx] || PARADE_PLAYER_STYLES[0];
+      svgSlot.innerHTML = buildParadeCharacterPreviewSvg(charIdx);
+      if (nameEl) nameEl.innerText = (st ? (st.icon + " " + st.name) : "Character");
+      var rect = previewEl.getBoundingClientRect();
+      var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 768;
+      var left = Math.min(vw - 134, Math.max(8, Math.round(rect.left - 34)));
+      var top = rect.top - 136;
+      if (top < 8) {
+        top = Math.min(vh - 134, Math.round(rect.bottom + 8));
+      }
+      zoomBox.style.left = left + "px";
+      zoomBox.style.top = top + "px";
+      zoomBox.classList.remove("hidden");
+    }
+
+    function hideScoreCharHoverZoom() {
+      var zoomBox = document.getElementById("score-char-hover-zoom");
+      if (zoomBox) zoomBox.classList.add("hidden");
     }
 
     function buildScoreCharacterSelectHtml(selectedIdx) {
@@ -12300,8 +12647,8 @@
         var sel = (idx === selectedIdx) ? ' selected' : '';
         return '<option value="' + idx + '"' + sel + '>' + st.icon + ' ' + escapeHtml(st.name) + '</option>';
       }).join("");
-      return '<div class="flex items-center gap-1.5 min-w-[138px]">' +
-        '<span class="score-char-preview w-7 h-7 rounded-lg bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 p-0.5 flex items-center justify-center shrink-0 overflow-hidden">' +
+      return '<div class="flex items-center gap-1.5 min-w-[148px]">' +
+        '<span onmouseenter="showScoreCharHoverZoom(this)" onmouseleave="hideScoreCharHoverZoom()" title="Hover to see character bigger" class="score-char-preview w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-400 hover:scale-110 transition-transform p-0.5 flex items-center justify-center shrink-0 overflow-hidden cursor-zoom-in">' +
           buildParadeCharacterPreviewSvg(selectedIdx) +
         '</span>' +
         '<select onchange="onScoreCharacterChange(this)" class="score-char flex-1 min-w-0 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-1.5 py-1 text-[11px] font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">' +
@@ -12485,6 +12832,7 @@
         }
       } else if (startingGame) {
         gameState.roundStarted = false;
+        gameState.roundFlipCount = 0;
         gameState.currentQuestionInRound = 1;
         clearAllCardTypingTimers();
         clearAllCardCameos();
@@ -13121,7 +13469,11 @@
         }
         if (e.preventDefault) e.preventDefault();
         unlockAudioOnGesture();
-        generateTopics();
+        if (cardCountView === 1 && isLingoModeActive() && gameState.enabled) {
+          handleCardTap({ target: document.body }, 0);
+        } else {
+          generateTopics();
+        }
       }
     });
 
