@@ -1054,6 +1054,55 @@
       box-shadow: 0 0 16px rgba(56, 189, 248, 0.65), 0 0 24px rgba(250, 204, 21, 0.45);
     }
 
+    /* Clockomizer Random Trap Door Blast Effects */
+    .knockaroo-door-clockomizer .knockaroo-door-cavity {
+      background: radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.56) 0%, rgba(249, 115, 22, 0.36) 46%, #0f172a 92%);
+    }
+
+    @keyframes clockomizerPopBoom {
+      0% { opacity: 0; transform: scale(0.25) translateY(20px) rotate(-14deg); }
+      38% { opacity: 1; transform: scale(1.2) translateY(-6px) rotate(6deg); }
+      58% { transform: scale(0.95) rotate(-5deg); }
+      76% { transform: scale(1.06) rotate(3deg); }
+      100% { opacity: 1; transform: scale(1) translateY(0px) rotate(0deg); }
+    }
+
+    .clockomizer-pop-boom {
+      animation: clockomizerPopBoom 0.72s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+    }
+
+    @keyframes clockomizerBlastPulse {
+      0% { transform: scale(0.35); opacity: 0.95; }
+      75% { transform: scale(1.38); opacity: 0.2; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+
+    .clockomizer-shockwave-ring {
+      animation: clockomizerBlastPulse 1.15s ease-out infinite;
+    }
+
+    @keyframes clockomizerWildBellL {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-15deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    @keyframes clockomizerWildBellR {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(15deg); }
+      75% { transform: rotate(-10deg); }
+    }
+
+    .clockomizer-bell-l {
+      transform-origin: 41px 32px;
+      animation: clockomizerWildBellL 0.14s ease-in-out infinite;
+    }
+
+    .clockomizer-bell-r {
+      transform-origin: 99px 32px;
+      animation: clockomizerWildBellR 0.14s ease-in-out infinite;
+    }
+
     /* Final-Round Karen-Style Stacy Cash Heist (Clipped at Trap Pit Rim) */
     .stacy-heist-layer {
       position: absolute;
@@ -2388,63 +2437,78 @@
 
   <!-- Global Scrolling Leaderboard Ticker (All Players Up to 10) -->
   <div id="global-ticker-container" class="relative z-30 w-full bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-indigo-500/30 overflow-hidden py-1.5 shadow-sm transition-colors">
-    <div class="flex items-center">
-      <div id="global-ticker-badge" class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-3 py-1 z-10 shrink-0 flex items-center gap-1.5 shadow-md">
-        <i class="fa-solid fa-crown text-slate-950"></i> <span id="ticker-podium-label">LEADERBOARD</span>
-      </div>
-      <div class="overflow-hidden whitespace-nowrap flex-grow relative">
-        <div id="leaderboard-ticker" class="animate-marquee flex items-center gap-5 text-xs font-bold"></div>
-      </div>
+    <div class="overflow-hidden whitespace-nowrap w-full relative">
+      <div id="leaderboard-ticker" class="animate-marquee flex items-center gap-5 text-xs font-bold"></div>
     </div>
   </div>
 
-  <main id="main-content-area" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between">
-    <div id="top-controls-wrapper" class="shrink-0 mb-2">
-      <div id="top-controls-row" class="flex flex-wrap items-center justify-center sm:justify-between gap-2 py-0.5 text-xs">
-        <div id="game-party-controls-group" class="flex flex-wrap items-center gap-1.5 min-w-0 max-w-full">
-          <div id="view-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
-            <button id="view-btn-1" onclick="setLayoutView(1)" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-square text-[11px]"></i> <span id="view-label-1">1 Card</span>
-            </button>
-            <button id="view-btn-4" onclick="setLayoutView(4)" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-border-all text-[11px]"></i> <span id="view-label-4">4 Cards</span>
-            </button>
-          </div>
-
-          <div id="mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
-            <button id="party-mode-btn" onclick="switchToPartyMode()" class="h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Switch to Party Mode (Free Play)">
-              <i class="fa-solid fa-champagne-glasses text-[11px]"></i>
-              <span id="party-mode-btn-label">Party Mode</span>
-            </button>
-            <button id="game-mode-btn" onclick="activateGameModeAndOpenScores()" class="h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="Start or configure Game Mode">
-              <i class="fa-solid fa-gamepad text-[11px]"></i>
-              <span id="game-mode-btn-label">Game Mode</span>
-              <span id="game-mode-status-pill" class="hidden px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black leading-none tracking-wide whitespace-nowrap">Round 1 of 5</span>
-            </button>
-          </div>
-
-          <div id="deck-mode-toggle-group" class="h-10 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-1 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
-            <button id="deck-topics-btn" onclick="setLingoMode(false)" class="h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer" title="Standard Conversation Topics">
+  <main id="main-content-area" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between">
+    <div id="top-controls-wrapper" class="shrink-0 mb-1 space-y-1">
+      <div id="top-controls-row" class="flex flex-col items-center justify-center gap-1 py-0 text-xs">
+        <div id="game-party-controls-group" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 min-w-0 max-w-full w-full">
+          <div id="deck-mode-toggle-group" class="h-9 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-0.5 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1 overflow-x-auto">
+            <span id="step-1-gametype-label" class="h-full pl-2 pr-2 bg-transparent text-slate-600 dark:text-slate-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-slate-300/80 dark:border-slate-700/80 mr-0.5">
+              Step 1. Game Type
+            </span>
+            <button id="deck-topics-btn" onclick="selectGameType('topics')" class="h-full px-2 sm:px-2.5 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25" title="Standard Conversation Topics">
               <i class="fa-solid fa-comments text-[11px]"></i>
               <span id="deck-topics-label">Topics</span>
             </button>
-            <button id="deck-lingo-btn" onclick="openLingoModeOrToggle()" class="h-full px-2.5 sm:px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer" title="Langomizer Language Learn Mode">
+            <button id="deck-lingo-btn" onclick="selectGameType('lingo')" class="h-full px-2 sm:px-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25" title="Langomizer Language Learn Mode">
               <span>🗣️</span>
               <span id="deck-lingo-label">Langomizer</span>
             </button>
+            <button id="deck-knockaroo-btn" onclick="selectGameType('knockaroo')" class="h-full px-2 sm:px-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25" title="Direct Game: skips Step 2 & Step 3 straight into Mystery Doors">
+              <span>🚪</span>
+              <span id="deck-knockaroo-label">Knockaroo!</span>
+            </button>
+          </div>
+
+          <div id="step-2-mode-wrap" class="min-w-0 max-w-full transition-opacity duration-200">
+            <div id="mode-toggle-group" class="h-9 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-0.5 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1 overflow-x-auto">
+              <span id="step-2-mode-label" class="h-full pl-2 pr-2 bg-transparent text-slate-600 dark:text-slate-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-slate-300/80 dark:border-slate-700/80 mr-0.5">
+                Step 2. Mode
+              </span>
+              <button id="party-mode-btn" onclick="switchToPartyMode()" class="h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25" title="Switch to Party Mode (Free Play)">
+                <i class="fa-solid fa-champagne-glasses text-[11px]"></i>
+                <span id="party-mode-btn-label">Party Mode</span>
+              </button>
+              <button id="game-mode-btn" onclick="activateGameModeAndOpenScores()" class="h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25" title="Start or configure Game Mode">
+                <i class="fa-solid fa-gamepad text-[11px]"></i>
+                <span id="game-mode-btn-label">Game Mode</span>
+                <span id="game-mode-status-pill" class="hidden px-1.5 py-0.5 rounded-md bg-black/30 text-[10px] font-black leading-none tracking-wide whitespace-nowrap">Round 1 of 5</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="step-3-cards-wrap" class="min-w-0 max-w-full transition-opacity duration-200">
+            <div id="view-toggle-group" class="h-9 flex items-center bg-slate-200/90 dark:bg-slate-800/90 p-0.5 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1">
+              <span id="step-3-cards-label" class="h-full pl-2 pr-2 bg-transparent text-slate-600 dark:text-slate-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-slate-300/80 dark:border-slate-700/80 mr-0.5">
+                Step 3. Cards
+              </span>
+              <button id="view-btn-1" onclick="setLayoutView(1)" class="h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25">
+                <i class="fa-solid fa-square text-[11px]"></i> <span id="view-label-1">1 Card</span>
+              </button>
+              <button id="view-btn-4" onclick="setLayoutView(4)" class="h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25">
+                <i class="fa-solid fa-border-all text-[11px]"></i> <span id="view-label-4">4 Cards</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div id="presets-categories-group" class="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
-          <button onclick="togglePresetsModal(true)" class="h-10 px-3 rounded-xl bg-indigo-600/15 dark:bg-indigo-500/20 hover:bg-indigo-600/25 dark:hover:bg-indigo-500/30 border border-indigo-400/50 dark:border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Choose a Preset Mix">
-            <i class="fa-solid fa-sliders text-indigo-500 dark:text-indigo-300"></i>
+        <div id="presets-categories-group" class="h-9 flex items-center justify-center bg-slate-200/90 dark:bg-slate-800/90 p-0.5 rounded-xl shrink-0 max-w-full border border-slate-300 dark:border-slate-700 shadow-inner gap-1 overflow-x-auto transition-opacity duration-200">
+          <span id="deck-filter-chip-label" class="h-full pl-2 pr-2 bg-transparent text-slate-600 dark:text-slate-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-slate-300/80 dark:border-slate-700/80 mr-0.5">
+            Choose Presets or Any Category
+          </span>
+          <button onclick="togglePresetsModal(true)" class="h-full px-2.5 rounded-lg bg-indigo-600/15 dark:bg-indigo-500/20 hover:bg-indigo-600/25 dark:hover:bg-indigo-500/30 border border-indigo-400/40 text-indigo-700 dark:text-indigo-200 font-bold text-xs flex items-center gap-1 transition-all active:scale-95 cursor-pointer whitespace-nowrap" title="Choose a Preset Mix (e.g. Balanced Mix)">
+            <i class="fa-solid fa-sliders text-[10px] text-indigo-500 dark:text-indigo-300"></i>
             <span id="presets-prefix-label">Presets:</span>
             <span id="active-preset-label" class="font-extrabold text-slate-900 dark:text-white">Balanced Mix</span>
-            <i class="fa-solid fa-chevron-down text-[10px] opacity-70"></i>
+            <i class="fa-solid fa-chevron-down text-[9px] opacity-70"></i>
           </button>
 
-          <button onclick="toggleCategoriesModal(true)" class="h-10 px-3 rounded-xl bg-pink-600/15 dark:bg-pink-500/20 hover:bg-pink-600/25 dark:hover:bg-pink-500/30 border border-pink-400/50 dark:border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-xs flex items-center gap-1.5 transition-all active:scale-95 shadow-sm cursor-pointer" title="Select or Unselect Categories">
-            <i class="fa-solid fa-layer-group text-pink-500 dark:text-pink-300"></i>
+          <button onclick="toggleCategoriesModal(true)" class="h-full px-2.5 rounded-lg bg-pink-600/15 dark:bg-pink-500/20 hover:bg-pink-600/25 dark:hover:bg-pink-500/30 border border-pink-400/40 text-pink-700 dark:text-pink-200 font-bold text-xs flex items-center gap-1 transition-all active:scale-95 cursor-pointer whitespace-nowrap" title="Select or Unselect Categories">
+            <i class="fa-solid fa-layer-group text-[10px] text-pink-500 dark:text-pink-300"></i>
             <span id="categories-btn-label">Categories</span>
             <span id="active-categories-badge" class="px-1.5 py-0.5 rounded-md bg-pink-600 text-white text-[10px] font-black leading-none">10/10</span>
           </button>
@@ -2452,7 +2516,7 @@
       </div>
 
       <!-- Langomizer Language Learning Control Bar -->
-      <div id="lingo-control-bar" class="hidden mt-2 px-3 py-2 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-amber-500/15 dark:from-cyan-950/75 dark:via-slate-900/95 dark:to-emerald-950/75 border border-cyan-400/50 dark:border-cyan-500/45 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="lingo-control-bar" class="hidden max-w-5xl mx-auto w-full mt-1 px-3 py-2 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-amber-500/15 dark:from-cyan-950/75 dark:via-slate-900/95 dark:to-emerald-950/75 border border-cyan-400/50 dark:border-cyan-500/45 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
           <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-sm shrink-0">
             <span>🗣️</span>
@@ -2481,7 +2545,7 @@
       </div>
 
       <!-- Compact 4-Card Game Mode Round Bar -->
-      <div id="four-card-round-bar" class="hidden mt-2 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-indigo-400/40 dark:border-pink-500/40 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="four-card-round-bar" class="hidden max-w-5xl mx-auto w-full mt-1.5 px-3.5 py-2 rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-indigo-400/40 dark:border-pink-500/40 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
         <div class="flex items-center gap-2 flex-wrap">
           <span id="four-card-round-status" class="px-2.5 py-1 rounded-lg bg-indigo-600/15 dark:bg-indigo-500/20 text-indigo-700 dark:text-cyan-300 font-black text-[11px] uppercase tracking-wider">
             Round 1/5 &bull; Flipped 0/4
@@ -2497,7 +2561,7 @@
       </div>
 
       <!-- Knockaroo Mystery Door Turn Prompt Banner -->
-      <div id="knockaroo-turn-banner" class="hidden mt-2 px-3 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-2 border-amber-400/65 knockaroo-banner-glow flex flex-col gap-2 text-white shadow-xl">
+      <div id="knockaroo-turn-banner" class="hidden max-w-5xl mx-auto w-full mt-1.5 px-3 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-2 border-amber-400/65 knockaroo-banner-glow flex flex-col gap-2 text-white shadow-xl">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap min-w-0">
             <span id="knockaroo-banner-round-pill" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-black text-[11px] uppercase tracking-wider shrink-0">
@@ -2516,25 +2580,8 @@
       </div>
     </div>
 
-    <div id="tutorial-finder-note" class="hidden shrink-0 mb-2 px-3.5 py-2 rounded-xl bg-indigo-500/15 dark:bg-indigo-500/20 border border-indigo-400/40 text-slate-800 dark:text-slate-100 text-xs flex items-center justify-between gap-3 shadow-sm">
-      <div class="flex items-center gap-2">
-        <i class="fa-solid fa-circle-info text-indigo-500 dark:text-cyan-300 shrink-0"></i>
-        <span id="tutorial-note-text">
-          Need the guide later? Click the <strong class="text-indigo-700 dark:text-cyan-300">Tutorial</strong> button in the top bar anytime.
-        </span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="tutorial-note-open-btn" onclick="openTutorialFromNote()" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[11px] cursor-pointer transition-colors">
-          Open Tutorial
-        </button>
-        <button onclick="dismissTutorialNote()" class="p-1 rounded-lg text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white cursor-pointer" title="Dismiss note">
-          <i class="fa-solid fa-xmark text-xs"></i>
-        </button>
-      </div>
-    </div>
-
-    <div class="w-full flex flex-col items-center justify-center my-auto flex-grow min-h-[300px]">
-      <div id="single-card-stage" class="w-full flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3.5 py-1">
+    <div class="w-full max-w-5xl mx-auto flex flex-col items-center justify-start pt-1 flex-grow min-h-[300px]">
+      <div id="single-card-stage" class="w-full flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3.5 py-0.5">
         <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 w-full py-1"></div>
 
         <aside id="single-card-bomb-timer" class="hidden w-full md:w-60 shrink-0 bg-white/95 dark:bg-slate-900/95 border-2 border-slate-300 dark:border-cyan-500/40 rounded-2xl p-3.5 shadow-xl backdrop-blur-md flex flex-col items-center justify-between gap-2 transition-all duration-300">
@@ -3206,7 +3253,7 @@
                 </span>
               </div>
               <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 leading-tight mt-0.5">
-                Mystery Door Game! Doors match player count - call a number to win random points in turn order
+                Mystery Door Game! Random points behind doors - watch out for ⏰ Clockomizer (explodes for +0 PTS)!
               </span>
             </div>
 
@@ -4517,6 +4564,13 @@
         playKnockarooLevelUp: "Play Knockaroo! (Level Up)",
         deckTopics: "Topics",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Step 1. Game Type",
+        step2Mode: "Step 2. Mode",
+        step2ModeDirect: "Step 2. Skipped",
+        step3Cards: "Step 3. Cards",
+        step3CardsAuto: "Step 3. Doors Auto",
+        deckFilterChip: "Choose Presets or Any Category",
         tutTrackLingo: "Langomizer",
         lingoPresetsTitle: "Choose a Vocabulary Preset",
         lingoCategoriesTitle: "Select Learning Categories"
@@ -4622,6 +4676,13 @@
         playKnockarooLevelUp: "¡Jugar Knockaroo! (Subir Puntos)",
         deckTopics: "Temas",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Paso 1. Tipo",
+        step2Mode: "Paso 2. Modo",
+        step2ModeDirect: "Paso 2. Omitido",
+        step3Cards: "Paso 3. Cartas",
+        step3CardsAuto: "Paso 3. Puertas",
+        deckFilterChip: "Elige Mix o Categoría",
         tutTrackLingo: "Langomizer",
         lingoPresetsTitle: "Elige un Mix de Vocabulario",
         lingoCategoriesTitle: "Categorías de Aprendizaje"
@@ -4727,6 +4788,13 @@
         playKnockarooLevelUp: "Jouer à Knockaroo! (Bonus)",
         deckTopics: "Sujets",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo !",
+        step1GameType: "Étape 1. Jeu",
+        step2Mode: "Étape 2. Mode",
+        step2ModeDirect: "Étape 2. Sauté",
+        step3Cards: "Étape 3. Cartes",
+        step3CardsAuto: "Étape 3. Portes",
+        deckFilterChip: "Choisir Mix ou Catégorie",
         tutTrackLingo: "Langomizer",
         lingoPresetsTitle: "Choisir un Mix Vocabulaire",
         lingoCategoriesTitle: "Catégories d'Apprentissage"
@@ -4832,6 +4900,13 @@
         playKnockarooLevelUp: "Knockaroo! Spielen (Level-Up)",
         deckTopics: "Themen",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Schritt 1. Typ",
+        step2Mode: "Schritt 2. Modus",
+        step2ModeDirect: "Schritt 2. Skip",
+        step3Cards: "Schritt 3. Karten",
+        step3CardsAuto: "Schritt 3. Türen",
+        deckFilterChip: "Mix oder Kategorie wählen",
         tutTrackLingo: "Langomizer",
         lingoPresetsTitle: "Vokabel-Mix Wählen",
         lingoCategoriesTitle: "Lern-Kategorien"
@@ -4937,6 +5012,13 @@
         playKnockarooLevelUp: "Jogar Knockaroo! (Subir Nível)",
         deckTopics: "Temas",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Passo 1. Tipo",
+        step2Mode: "Passo 2. Modo",
+        step2ModeDirect: "Passo 2. Pulado",
+        step3Cards: "Passo 3. Cartas",
+        step3CardsAuto: "Passo 3. Portas",
+        deckFilterChip: "Escolha Mix ou Categoria",
         tutTrackLingo: "Langomizer",
         lingoPresetsTitle: "Escolha um Mix de Vocabulário",
         lingoCategoriesTitle: "Categorias de Aprendizado"
@@ -5042,6 +5124,13 @@
         playKnockarooLevelUp: "Gioca a Knockaroo! (Level Up)",
         deckTopics: "Argomenti",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Passo 1. Tipo",
+        step2Mode: "Passo 2. Mod.",
+        step2ModeDirect: "Passo 2. Saltato",
+        step3Cards: "Passo 3. Carte",
+        step3CardsAuto: "Passo 3. Porte",
+        deckFilterChip: "Scegli Mix o Categoria",
         tutTrackLingo: "Langomizer",
         lingoPresetsTitle: "Scegli un Mix Lessico",
         lingoCategoriesTitle: "Categorie di Apprendimento"
@@ -5148,6 +5237,13 @@
         playKnockarooLevelUp: "Spela Knockaroo! (Nivå Upp)",
         deckTopics: "Ämnen",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Steg 1. Speltyp",
+        step2Mode: "Steg 2. Läge",
+        step2ModeDirect: "Steg 2. Hoppas",
+        step3Cards: "Steg 3. Kort",
+        step3CardsAuto: "Steg 3. Dörrar",
+        deckFilterChip: "Välj Mix eller Kategori",
         lingoPresetsTitle: "Välj Ordlista-Mix",
         lingoCategoriesTitle: "Välj Språkkategorier"
       },
@@ -5253,6 +5349,13 @@
         playKnockarooLevelUp: "Speel Knockaroo! (Level Up)",
         deckTopics: "Thema's",
         deckLingo: "Langomizer",
+        deckKnockaroo: "Knockaroo!",
+        step1GameType: "Stap 1. Speltype",
+        step2Mode: "Stap 2. Modus",
+        step2ModeDirect: "Stap 2. Skip",
+        step3Cards: "Stap 3. Kaarten",
+        step3CardsAuto: "Stap 3. Deuren",
+        deckFilterChip: "Kies Mix of Categorie",
         lingoPresetsTitle: "Kies Woordenschat-Mix",
         lingoCategoriesTitle: "Kies Leercategorieën"
       }
@@ -5835,7 +5938,6 @@
       setText("header-tiktok-desktop", t("tiktokDesktop"));
       setText("collapse-menu-label", t("collapseMenu"));
       setText("expand-menu-label", t("expandMenu"));
-      setText("ticker-podium-label", t("podiumFull"));
       setText("floating-podium-label", t("podiumShort"));
       setText("view-label-1", t("oneCard"));
       setText("view-label-4", t("fourCards"));
@@ -5844,11 +5946,6 @@
       setText("gm-presets-prefix-label", t("presetsPrefix"));
       setText("gm-categories-btn-label", t("categoriesBtn"));
 
-      setHtml(
-        "tutorial-note-text",
-        t("tutorialNotePrefix") + '<strong class="text-indigo-700 dark:text-cyan-300">' + t("tutorial") + '</strong>' + t("tutorialNoteSuffix")
-      );
-      setText("tutorial-note-open-btn", t("openTutorial"));
       setText("bomb-boom-banner", t("boomBanner"));
       setText("privacy-link-btn", t("privacyLink"));
 
@@ -5877,6 +5974,9 @@
       setText("celebration-knockaroo-label", t("playKnockarooLevelUp"));
       setText("deck-topics-label", t("deckTopics"));
       setText("deck-lingo-label", t("deckLingo"));
+      setText("deck-knockaroo-label", t("deckKnockaroo"));
+      setText("step-1-gametype-label", t("step1GameType"));
+      setText("deck-filter-chip-label", t("deckFilterChip"));
 
       setHtml("scores-modal-title", '<i class="fa-solid fa-trophy text-amber-500"></i> ' + t("scoresTitle"));
       setText("scores-modal-desc", t("scoresDesc"));
@@ -6062,12 +6162,15 @@
     }
 
     function switchToPartyMode() {
+      var wasKnockaroo = Boolean(gameState.knockarooMode);
       gameState.enabled = false;
+      gameState.knockarooMode = false;
       gameState.currentRound = 1;
       gameState.currentQuestionInRound = 1;
       gameState.roundStarted = false;
       gameState.roundFlipCount = 0;
       saveGameState();
+      updateKnockarooModeCheckboxUI();
       restorePartyModeCategories(true);
 
       if (bombModalTimeout) {
@@ -6097,13 +6200,20 @@
       if (celebModal) celebModal.classList.add("hidden");
       pendingWinnerCelebrationData = null;
 
+      updateLingoControlsUI();
+      syncGameQprInputState(false);
+      updateScoresSaveButtonLabel();
       updateToggleUI();
       updateGameModeUI();
-      renderTopicCards();
-      for (var pi = 0; pi < cardCountView; pi++) {
-        if (!cardRevealedStates[pi]) {
-          scheduleCardCameoOnDeckBack(pi, 360);
-          break;
+      if (wasKnockaroo || !currentTopics || currentTopics.length < cardCountView || !currentTopics[0]) {
+        generateTopics();
+      } else {
+        renderTopicCards();
+        for (var pi = 0; pi < cardCountView; pi++) {
+          if (!cardRevealedStates[pi]) {
+            scheduleCardCameoOnDeckBack(pi, 360);
+            break;
+          }
         }
       }
       showToast("Party Mode active (No Rounds)", "info");
@@ -6338,13 +6448,38 @@
         gmRangeText.innerHTML = '<i class="fa-solid fa-dice mr-1"></i>' + (lingoOn ? "10 - 100" : "100 - 10,000");
       }
 
+      var step2Wrap = document.getElementById("step-2-mode-wrap");
+      var step2Label = document.getElementById("step-2-mode-label");
+      var step3Wrap = document.getElementById("step-3-cards-wrap");
+      var step3Label = document.getElementById("step-3-cards-label");
+      var presetsGroup = document.getElementById("presets-categories-group");
+
+      if (step2Wrap) step2Wrap.classList.toggle("opacity-50", kActive);
+      if (step2Label) {
+        step2Label.innerText = kActive ? t("step2ModeDirect") : t("step2Mode");
+        step2Label.className = kActive
+          ? "h-full pl-2 pr-2 bg-transparent text-amber-700 dark:text-amber-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-amber-500/30 mr-0.5"
+          : "h-full pl-2 pr-2 bg-transparent text-slate-600 dark:text-slate-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-slate-300/80 dark:border-slate-700/80 mr-0.5";
+      }
+      if (step3Wrap) step3Wrap.classList.toggle("opacity-50", kActive);
+      if (step3Label) {
+        step3Label.innerText = kActive ? t("step3CardsAuto") : t("step3Cards");
+        step3Label.className = kActive
+          ? "h-full pl-2 pr-2 bg-transparent text-amber-700 dark:text-amber-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-amber-500/30 mr-0.5"
+          : "h-full pl-2 pr-2 bg-transparent text-slate-600 dark:text-slate-300 text-[10px] font-black tracking-tight flex items-center whitespace-nowrap shrink-0 select-none pointer-events-none border-r border-slate-300/80 dark:border-slate-700/80 mr-0.5";
+      }
+      if (presetsGroup) {
+        presetsGroup.classList.toggle("opacity-45", kActive);
+        presetsGroup.classList.toggle("pointer-events-none", kActive);
+      }
+
       if (gameState.enabled) {
         if (partyBtn) {
-          partyBtn.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-700/50";
+          partyBtn.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25 whitespace-nowrap";
           partyBtn.setAttribute("aria-pressed", "false");
         }
         if (btn) {
-          btn.className = "h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:from-amber-400 hover:via-pink-500 hover:to-purple-500 text-white shadow-md shadow-pink-500/35 ring-1 ring-amber-300/75";
+          btn.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 hover:from-amber-400 hover:via-pink-500 hover:to-purple-500 text-white shadow-md shadow-pink-500/35 ring-1 ring-amber-300/75 whitespace-nowrap";
           btn.setAttribute("aria-pressed", "true");
         }
         if (statusPill) {
@@ -6391,11 +6526,11 @@
         }
       } else {
         if (partyBtn) {
-          partyBtn.className = "h-full px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white shadow-md shadow-indigo-500/30 ring-1 ring-indigo-300/60";
+          partyBtn.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white shadow-md shadow-indigo-500/30 ring-1 ring-indigo-300/60 whitespace-nowrap";
           partyBtn.setAttribute("aria-pressed", "true");
         }
         if (btn) {
-          btn.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 opacity-70 hover:opacity-100 hover:bg-white/50 dark:hover:bg-slate-700/50";
+          btn.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25 whitespace-nowrap";
           btn.setAttribute("aria-pressed", "false");
         }
         if (statusPill) statusPill.classList.add("hidden");
@@ -6436,6 +6571,27 @@
       }, 2200);
     }
 
+    function getCryptoRandomInt(maxExclusive) {
+      var max = Math.floor(Number(maxExclusive) || 0);
+      if (max <= 1) return 0;
+      try {
+        var cryptoObj = window.crypto || window.msCrypto;
+        if (cryptoObj && typeof cryptoObj.getRandomValues === "function") {
+          var arr = new Uint32Array(1);
+          var limit = Math.floor(0x100000000 / max) * max;
+          var guard = 0;
+          do {
+            cryptoObj.getRandomValues(arr);
+            guard += 1;
+          } while (arr[0] >= limit && guard < 16);
+          if (arr[0] < limit) {
+            return arr[0] % max;
+          }
+        }
+      } catch (e) {}
+      return Math.floor(Math.random() * max);
+    }
+
     function initKnockarooRound(showPromptBanner) {
       if (knockarooState.roundCompleteTimer) {
         clearTimeout(knockarooState.roundCompleteTimer);
@@ -6451,23 +6607,38 @@
         names = ["Player 1"];
       }
 
+      var doorTotal = names.length >= 2 ? names.length : 2;
       var doors = [];
       var hasHighTier = false;
-      for (var d = 0; d < names.length; d++) {
-        var pts = pickRandomCardPoints();
+      for (var d = 0; d < doorTotal; d++) {
+        var pts = CARD_POINT_TIERS[getCryptoRandomInt(CARD_POINT_TIERS.length)];
         if (pts >= 2500) hasHighTier = true;
         doors.push({
           number: d + 1,
           points: pts,
+          isClockomizer: false,
           opened: false,
           openedBy: "",
           paletteIdx: d % KNOCKAROO_DOOR_PALETTES.length
         });
       }
-      if (!hasHighTier && doors.length >= 2) {
-        var boostIdx = Math.floor(Math.random() * doors.length);
-        var highTiers = [2500, 5000, 7500, 10000];
-        doors[boostIdx].points = highTiers[Math.floor(Math.random() * highTiers.length)];
+
+      // Place Clockomizer behind 1 uniformly crypto-random door each round (0 pattern, awards +0 PTS & explodes)
+      var clockIdx = getCryptoRandomInt(doors.length);
+      doors[clockIdx].isClockomizer = true;
+      doors[clockIdx].points = 0;
+
+      // Ensure at least one high-tier prize exists among non-Clockomizer doors when 2+ safe doors exist
+      if (!hasHighTier && doors.length >= 3) {
+        var safeIndices = [];
+        for (var si = 0; si < doors.length; si++) {
+          if (si !== clockIdx) safeIndices.push(si);
+        }
+        if (safeIndices.length > 0) {
+          var boostIdx = safeIndices[getCryptoRandomInt(safeIndices.length)];
+          var highTiers = [2500, 5000, 7500, 10000];
+          doors[boostIdx].points = highTiers[getCryptoRandomInt(highTiers.length)];
+        }
       }
 
       knockarooState.turnOrder = names;
@@ -6503,7 +6674,8 @@
           promptEl.innerHTML =
             '<span class="inline-flex items-center gap-1.5 flex-wrap">' +
               '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs tracking-wide shadow">' + escapeHtml(curPlayer) + '\'s Turn</span>' +
-              '<span class="text-white">Pick a Door Number (1–' + totalDoors + ')!</span>' +
+              '<span class="text-white">Pick a Door Number (1-' + totalDoors + ')!</span>' +
+              '<span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[10px] font-black uppercase tracking-wider">⏰ Beware Clockomizer (+0)</span>' +
             '</span>';
         }
       }
@@ -6518,6 +6690,11 @@
             '</span>';
           }
           if (done) {
+            if (typeof ptsWon === "number" && ptsWon === 0) {
+              return '<span class="px-2 py-0.5 rounded-full bg-rose-500/30 text-rose-200 border border-rose-400/60 font-bold flex items-center gap-1">' +
+                '<span>⏰</span><span>' + escapeHtml(name) + ' +0</span>' +
+              '</span>';
+            }
             return '<span class="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/50 font-bold flex items-center gap-1">' +
               '<i class="fa-solid fa-check text-[9px]"></i><span>' + escapeHtml(name) + (typeof ptsWon === "number" ? ' +' + ptsWon.toLocaleString() : '') + '</span>' +
             '</span>';
@@ -6537,7 +6714,70 @@
       return { label: "✨ LUCKY!", color: "text-sky-200" };
     }
 
+    function buildClockomizerSvg(uniqueKey) {
+      var k = String(uniqueKey || "0").replace(/[^a-zA-Z0-9_-]/g, "");
+      return '<svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_4px_12px_rgba(244,63,94,0.8)] overflow-visible" viewBox="0 0 110 104" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+        '<defs>' +
+          '<radialGradient id="clockomizerBurstGrad-' + k + '" cx="50%" cy="52%" r="55%">' +
+            '<stop offset="0%" stop-color="#FEF08A"/>' +
+            '<stop offset="48%" stop-color="#F97316"/>' +
+            '<stop offset="100%" stop-color="#E11D48" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="clockomizerRimGrad-' + k + '" x1="0" y1="0" x2="1" y2="1">' +
+            '<stop offset="0%" stop-color="#FB7185"/>' +
+            '<stop offset="55%" stop-color="#E11D48"/>' +
+            '<stop offset="100%" stop-color="#881337"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="clockomizerFaceGrad-' + k + '" cx="45%" cy="40%" r="65%">' +
+            '<stop offset="0%" stop-color="#FFFBEB"/>' +
+            '<stop offset="100%" stop-color="#FDE68A"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<polygon points="55,4 64,21 82,10 78,28 99,28 84,44 103,56 85,64 95,84 74,78 68,98 55,83 41,98 35,78 14,84 24,64 6,56 25,44 10,28 31,28 27,10 45,21" fill="url(#clockomizerBurstGrad-' + k + ')"/>' +
+        '<polygon points="55,10 62,25 78,16 74,31 92,31 79,45 95,55 79,63 87,79 70,74 65,91 55,78 44,91 39,74 22,79 30,63 14,55 30,45 17,31 35,31 31,16 47,25" fill="none" stroke="#FDE047" stroke-width="2" stroke-linejoin="round" opacity="0.88"/>' +
+        '<line x1="36" y1="76" x2="27" y2="89" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>' +
+        '<line x1="74" y1="76" x2="83" y2="89" stroke="#FACC15" stroke-width="4" stroke-linecap="round"/>' +
+        '<g class="clockomizer-bell-l">' +
+          '<path d="M23 30 C16 20, 26 11, 38 17 L34 31 Z" fill="#FACC15" stroke="#78350F" stroke-width="2"/>' +
+          '<circle cx="23" cy="14" r="3.2" fill="#FEF08A"/>' +
+        '</g>' +
+        '<g class="clockomizer-bell-r">' +
+          '<path d="M87 30 C94 20, 84 11, 72 17 L76 31 Z" fill="#FACC15" stroke="#78350F" stroke-width="2"/>' +
+          '<circle cx="87" cy="14" r="3.2" fill="#FEF08A"/>' +
+        '</g>' +
+        '<rect x="52" y="13" width="6" height="9" rx="2" fill="#FACC15" stroke="#78350F" stroke-width="1.5"/>' +
+        '<circle cx="55" cy="54" r="28" fill="url(#clockomizerRimGrad-' + k + ')" stroke="#FEF08A" stroke-width="2.5"/>' +
+        '<circle cx="55" cy="54" r="22" fill="url(#clockomizerFaceGrad-' + k + ')" stroke="#9F1239" stroke-width="1.6"/>' +
+        '<path d="M55 34 L55 37 M75 54 L72 54 M55 74 L55 71 M35 54 L38 54" stroke="#9F1239" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M40 43 L49 46" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<path d="M70 43 L61 46" stroke="#881337" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="46" cy="49" r="3.6" fill="#0F172A"/>' +
+        '<circle cx="47.2" cy="48" r="1.2" fill="#FFFFFF"/>' +
+        '<circle cx="64" cy="49" r="3.6" fill="#0F172A"/>' +
+        '<circle cx="65.2" cy="48" r="1.2" fill="#FFFFFF"/>' +
+        '<path d="M55 54 L67 47" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="55" cy="54" r="2.3" fill="#E11D48"/>' +
+        '<path d="M43 60 Q55 68 67 60" stroke="#881337" stroke-width="2.4" stroke-linecap="round" fill="#F43F5E"/>' +
+        '<circle cx="15" cy="20" r="3" fill="#FEF08A"/>' +
+        '<circle cx="96" cy="20" r="3.2" fill="#FDE047"/>' +
+        '<circle cx="13" cy="73" r="2.6" fill="#FB923C"/>' +
+        '<circle cx="97" cy="72" r="2.8" fill="#FB923C"/>' +
+      '</svg>';
+    }
+
     function buildKnockarooRevealedInteriorMarkup(door) {
+      if (door && door.isClockomizer) {
+        return '<div class="clockomizer-shockwave-ring"></div>' +
+          '<div class="clockomizer-pop-boom flex flex-col items-center justify-center gap-0.5 text-center px-1.5 relative z-10">' +
+            buildClockomizerSvg(door.number) +
+            '<span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-600 via-orange-500 to-amber-400 text-slate-950 font-black text-[9px] sm:text-[10px] uppercase tracking-wider shadow border border-white/75">⏰ CLOCKOMIZER!</span>' +
+            '<div class="text-lg sm:text-2xl font-black text-rose-300 leading-none drop-shadow-[0_2px_8px_rgba(244,63,94,0.85)] mt-0.5">💥 +0 ' + escapeHtml(t("ptsSuffix")) + '</div>' +
+            '<span class="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-amber-200/90">BOOM! ZERO ADDED</span>' +
+            (door.openedBy
+              ? '<span class="mt-0.5 px-2 py-0.5 rounded-full bg-slate-950/90 border border-rose-400/70 text-rose-200 font-extrabold text-[10px] max-w-full truncate shadow">' + escapeHtml(door.openedBy) + '</span>'
+              : '') +
+          '</div>';
+      }
       var prize = getKnockarooPrizeBanner(door.points);
       return '<div class="door-points-pop flex flex-col items-center justify-center gap-1 text-center px-1.5 relative z-10">' +
         '<span class="text-[10px] sm:text-xs font-black uppercase tracking-wider ' + prize.color + ' drop-shadow">' + prize.label + '</span>' +
@@ -6566,6 +6806,7 @@
       var isJustOpened = isOpened && knockarooState.justOpenedDoorIdx === doorIdx;
       var frameClasses = "knockaroo-door-frame w-full h-full " + minHClass + " select-none cursor-pointer" +
         (isOpened ? " knockaroo-door-opened" : "") +
+        (isOpened && door.isClockomizer ? " knockaroo-door-clockomizer" : "") +
         (isJustOpened ? " knockaroo-door-just-opened" : "");
 
       var plateGradId = "doorPlateGrad-" + doorIdx;
@@ -6683,7 +6924,11 @@
       door.openedBy = currentPlayer;
       knockarooState.justOpenedDoorIdx = doorIdx;
 
-      // Add points to the player in sessionScores
+      var isTrap = Boolean(door.isClockomizer);
+      var gainedPts = isTrap ? 0 : (Number(door.points) || 0);
+      door.points = gainedPts;
+
+      // Add points to the player in sessionScores (0 added when Clockomizer explodes!)
       var targetPlayer = null;
       for (var i = 0; i < sessionScores.length; i++) {
         if (String(sessionScores[i].name || "").trim() === currentPlayer) {
@@ -6701,16 +6946,20 @@
         }
       }
       if (targetPlayer) {
-        targetPlayer.points = (parseInt(targetPlayer.points) || 0) + Number(door.points || 0);
+        targetPlayer.points = (parseInt(targetPlayer.points) || 0) + gainedPts;
       } else {
-        sessionScores.push({ name: currentPlayer, points: Number(door.points || 0) });
+        sessionScores.push({ name: currentPlayer, points: gainedPts });
       }
       sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
       localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
       renderLeaderboardTicker();
 
-      knockarooState.roundScores[currentPlayer] = (knockarooState.roundScores[currentPlayer] || 0) + Number(door.points || 0);
-      playDoorRevealSound(door.points);
+      knockarooState.roundScores[currentPlayer] = (knockarooState.roundScores[currentPlayer] || 0) + gainedPts;
+      if (isTrap) {
+        playClockomizerExplosionSound();
+      } else {
+        playDoorRevealSound(gainedPts);
+      }
 
       // Animate this single door directly in DOM without resetting siblings
       var doorCardEl = document.getElementById("knockaroo-door-card-" + doorIdx);
@@ -6719,13 +6968,19 @@
         revealEl.innerHTML = buildKnockarooRevealedInteriorMarkup(door);
       }
       if (doorCardEl) {
+        if (isTrap) doorCardEl.classList.add("knockaroo-door-clockomizer");
+        else doorCardEl.classList.remove("knockaroo-door-clockomizer");
         doorCardEl.classList.add("knockaroo-door-opened");
         doorCardEl.classList.remove("knockaroo-door-just-opened");
         void doorCardEl.offsetWidth;
         doorCardEl.classList.add("knockaroo-door-just-opened");
       }
 
-      showToast("🚪 Door #" + door.number + ": +" + Number(door.points).toLocaleString() + " " + t("ptsSuffix") + " for " + currentPlayer + "!", "success");
+      if (isTrap) {
+        showToast("⏰💥 CLOCKOMIZER! Door #" + door.number + " exploded on " + currentPlayer + " (+0 " + t("ptsSuffix") + ")!", "warning");
+      } else {
+        showToast("🚪 Door #" + door.number + ": +" + gainedPts.toLocaleString() + " " + t("ptsSuffix") + " for " + currentPlayer + "!", "success");
+      }
 
       knockarooState.currentTurnIdx += 1;
       if (knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
@@ -6737,7 +6992,7 @@
         knockarooState.roundCompleteTimer = setTimeout(function() {
           knockarooState.roundCompleteTimer = null;
           finishKnockarooRound();
-        }, 1550);
+        }, isTrap ? 2100 : 1550);
       } else {
         renderKnockarooTurnBanner();
       }
@@ -6757,7 +7012,10 @@
 
       if (wasFinalRound && sessionScores.length > 0) {
         winnerPlayer = sessionScores[0];
-        bestRoundPts = knockarooState.roundScores[winnerPlayer.name] || Number(gameState.pointsPerRound) || 0;
+        var recordedFinalRoundPts = knockarooState.roundScores[winnerPlayer.name];
+        bestRoundPts = (typeof recordedFinalRoundPts === "number")
+          ? recordedFinalRoundPts
+          : (Number(gameState.pointsPerRound) || 0);
       } else {
         for (var i = 0; i < knockarooState.turnOrder.length; i++) {
           var pName = knockarooState.turnOrder[i];
@@ -8749,22 +9007,6 @@
     function declineInitialTutorial() {
       localStorage.setItem("nellieb_tutorial_seen", "1");
       toggleWelcomeTutorialModal(false);
-      showTutorialFinderNote();
-    }
-
-    function showTutorialFinderNote() {
-      var noteEl = document.getElementById("tutorial-finder-note");
-      if (noteEl) noteEl.classList.remove("hidden");
-    }
-
-    function dismissTutorialNote() {
-      var noteEl = document.getElementById("tutorial-finder-note");
-      if (noteEl) noteEl.classList.add("hidden");
-    }
-
-    function openTutorialFromNote() {
-      dismissTutorialNote();
-      toggleTutorialModal(true);
     }
 
     var returnToLingoSetupOnFilterClose = false;
@@ -8858,15 +9100,25 @@
 
       var topicsBtn = document.getElementById("deck-topics-btn");
       var lingoBtn = document.getElementById("deck-lingo-btn");
+      var knockarooBtn = document.getElementById("deck-knockaroo-btn");
       if (topicsBtn) {
-        topicsBtn.className = !lingoOn
-          ? "h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-indigo-600 text-white shadow-sm"
-          : "h-full px-2.5 sm:px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200";
+        var topicsOn = !kActive && !lingoOn;
+        topicsBtn.className = topicsOn
+          ? "h-full px-2 sm:px-2.5 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-indigo-600 text-white shadow-sm"
+          : "h-full px-2 sm:px-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        topicsBtn.setAttribute("aria-pressed", topicsOn ? "true" : "false");
       }
       if (lingoBtn) {
-        lingoBtn.className = lingoOn
-          ? "h-full px-2.5 sm:px-3 rounded-lg text-xs font-black transition-all flex items-center gap-1.5 cursor-pointer bg-gradient-to-r from-cyan-500 via-emerald-500 to-teal-500 text-slate-950 shadow-md ring-1 ring-cyan-300/75"
-          : "h-full px-2.5 sm:px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+        lingoBtn.className = (!kActive && lingoOn)
+          ? "h-full px-2 sm:px-2.5 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-gradient-to-r from-cyan-500 via-emerald-500 to-teal-500 text-slate-950 shadow-md ring-1 ring-cyan-300/75"
+          : "h-full px-2 sm:px-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        lingoBtn.setAttribute("aria-pressed", (!kActive && lingoOn) ? "true" : "false");
+      }
+      if (knockarooBtn) {
+        knockarooBtn.className = kActive
+          ? "h-full px-2 sm:px-2.5 rounded-lg text-xs font-black transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-slate-950 shadow-md ring-1 ring-amber-200/80"
+          : "h-full px-2 sm:px-2.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        knockarooBtn.setAttribute("aria-pressed", kActive ? "true" : "false");
       }
 
       var bar = document.getElementById("lingo-control-bar");
@@ -8928,6 +9180,95 @@
       } else {
         modal.classList.add("hidden");
       }
+    }
+
+    function activateKnockarooDirect() {
+      clearAllCardTypingTimers();
+      clearAllCardCameos();
+      pauseBombTimerSilently();
+      if (bombModalTimeout) {
+        clearTimeout(bombModalTimeout);
+        bombModalTimeout = null;
+      }
+      if (knockarooState.roundCompleteTimer) {
+        clearTimeout(knockarooState.roundCompleteTimer);
+        knockarooState.roundCompleteTimer = null;
+      }
+      stopWinnerStageChoreography();
+      var modalIdsToHide = ["scores-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal"];
+      modalIdsToHide.forEach(function(mid) {
+        var m = document.getElementById(mid);
+        if (m) m.classList.add("hidden");
+      });
+      pendingWinnerCelebrationData = null;
+
+      if (lingoState.enabled) {
+        lingoState.enabled = false;
+        saveLingoState();
+        updateFilterButtonsUI();
+        renderModePills();
+        renderCategoryPills();
+      }
+
+      if (!sessionScores || sessionScores.length === 0) {
+        sessionScores = [{ name: "Player 1", points: 0 }];
+        localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+        renderLeaderboardTicker();
+      }
+
+      gameState.enabled = true;
+      gameState.knockarooMode = true;
+      gameState.questionsPerRound = 1;
+      gameState.currentQuestionInRound = 1;
+      gameState.roundFlipCount = 0;
+      if (!gameState.currentRound || gameState.currentRound < 1 || gameState.currentRound > gameState.totalRounds) {
+        gameState.currentRound = 1;
+      }
+
+      initKnockarooRound(true);
+      saveGameState();
+      updateKnockarooModeCheckboxUI();
+      updateLingoControlsUI();
+      syncGameQprInputState(false);
+      updateScoresSaveButtonLabel();
+      updateToggleUI();
+      updateGameModeUI();
+      renderTopicCards();
+      showToast("🚪 Knockaroo! Direct Mode - Watch out for ⏰ Clockomizer!", "success");
+    }
+
+    function selectGameType(type) {
+      if (type === "knockaroo") {
+        activateKnockarooDirect();
+        return;
+      }
+      var wasKnockaroo = isKnockarooActive();
+      if (wasKnockaroo) {
+        if (knockarooState.roundCompleteTimer) {
+          clearTimeout(knockarooState.roundCompleteTimer);
+          knockarooState.roundCompleteTimer = null;
+        }
+        knockarooState.doors = [];
+        knockarooState.turnOrder = [];
+        knockarooState.currentTurnIdx = 0;
+        knockarooState.roundComplete = false;
+        knockarooState.roundScores = {};
+        knockarooState.justOpenedDoorIdx = -1;
+        gameState.knockarooMode = false;
+        gameState.roundStarted = false;
+        gameState.roundFlipCount = 0;
+        gameState.currentQuestionInRound = 1;
+        saveGameState();
+        updateKnockarooModeCheckboxUI();
+        syncGameQprInputState(false);
+        updateScoresSaveButtonLabel();
+        resetBombTimer(false);
+      }
+      if (type === "lingo") {
+        openLingoModeOrToggle();
+        return;
+      }
+      setLingoMode(false);
     }
 
     function openLingoModeOrToggle() {
@@ -9079,12 +9420,12 @@
       en: [
         {
           modeLabel: "Game Mode",
-          pointerLabel: "Click Game Mode Here",
-          title: "1, 2, 3 - Setup Your Match",
+          pointerLabel: "Pick Game Type, Mode & Cards",
+          title: "1, 2, 3 - Quick Match Setup",
           steps: [
-            "Click the <strong>Game Mode</strong> button right here.",
-            "Set your <strong>Total Rounds</strong> (locked at <strong>1 Q/Round</strong>) &amp; up to <strong>10 players</strong> on the leaderboard.",
-            "Choose Cards or toggle <strong>🚪 Knockaroo!</strong>, then click <strong>Start Game</strong>!"
+            "Start with <strong>1. Game Type</strong>: pick <strong>Topics</strong>, <strong>Langomizer</strong>, or tap <strong>🚪 Knockaroo!</strong> to jump straight into the game (no Mode or Card choice needed!).",
+            "Next in <strong>2. Mode</strong>, click <strong>Party Mode</strong> (casual) or <strong>Game Mode</strong> for Rounds &amp; up to <strong>10 players</strong>.",
+            "Finally pick <strong>3. Cards</strong> (<strong>1 Card</strong> or <strong>4 Cards</strong>), or jump into <strong>Knockaroo!</strong> right away!"
           ]
         },
         {
@@ -9120,20 +9461,20 @@
         {
           modeLabel: "Game Mode",
           pointerLabel: "Try Knockaroo Mystery Doors!",
-          title: "5 - Play Knockaroo! Doors",
+          title: "5 - Knockaroo! & Clockomizer",
           steps: [
-            "Inside <strong>Game Mode</strong>, toggle on <strong>🚪 Play Knockaroo!</strong> (or launch it from the winner modal) to show auto-sized <strong>Mystery Doors</strong> (1 per player).",
-            "The prompt calls each player in order - they say a door number and the host taps it to burst open random points (<strong>100–10,000</strong>) added straight to their score.",
-            "Once every player opens a door, the round wraps up and deals fresh doors for the next round!"
+            "Click <strong>🚪 Knockaroo!</strong> in <strong>1. Game Type</strong> to jump straight into the Mystery Doors (Mode &amp; Card choices are skipped automatically!).",
+            "Each player picks a door number in order to reveal random points (<strong>100-10,000</strong>) - watch out for <strong>⏰ Clockomizer</strong>, who hides behind 1 random door each round and explodes for <strong>+0 PTS</strong>!",
+            "Edit players or rounds anytime in <strong>Setup/Scores</strong>, and enjoy fresh doors after every round!"
           ]
         },
         {
           modeLabel: "Party Mode",
-          pointerLabel: "Free-Play Mode Control",
+          pointerLabel: "1 -> 2 -> 3 Game Setup",
           title: "1, 2, 3 - Instant Party Mode",
           steps: [
-            "<strong>Party Mode is on by default</strong> - zero timers, zero rounds, pure conversation.",
-            "In Game Mode? Click <strong>Party Mode</strong> here or <strong>End Game</strong> anytime to switch back.",
+            "Follow <strong>1. Game Type</strong> (Topics, Langomizer, or direct Knockaroo!) -> <strong>2. Mode</strong> (<strong>Party Mode is default</strong>) -> <strong>3. Cards</strong>.",
+            "<strong>Knockaroo!</strong> skips Mode and Card count and takes you straight into Mystery Doors; click <strong>Party Mode</strong> anytime to switch back.",
             "Want casual points or player setup? Open <strong>Setup/Scores</strong> in the top bar whenever you want."
           ]
         },
@@ -9191,12 +9532,12 @@
       es: [
         {
           modeLabel: "Modo Juego",
-          pointerLabel: "Pulsa Modo Juego Aquí",
-          title: "1, 2, 3 - Configura tu Partida",
+          pointerLabel: "1 -> 2 -> 3 Configura Aquí",
+          title: "1, 2, 3 - Inicio Rápido",
           steps: [
-            "Haz clic en el botón <strong>Modo Juego</strong> señalado aquí.",
-            "Elige el <strong>Total de Rondas</strong> (fijo en <strong>1 Preg./Ronda</strong>) y hasta <strong>10 jugadores</strong>.",
-            "Elige Cartas o activa <strong>🚪 Knockaroo!</strong> y pulsa <strong>Iniciar Juego</strong>!"
+            "Paso <strong>1. Tipo de Juego</strong>: elige <strong>Temas</strong>, <strong>Langomizer</strong> o pulsa <strong>🚪 Knockaroo!</strong> para ir directo al juego (¡sin elegir Modo ni Cartas!).",
+            "Paso <strong>2. Modo</strong>: elige <strong>Modo Fiesta</strong> o <strong>Modo Juego</strong> para rondas y hasta <strong>10 jugadores</strong>.",
+            "Paso <strong>3. Cartas</strong>: elige <strong>1 Carta</strong> o <strong>4 Cartas</strong>, ¡y a jugar!"
           ]
         },
         {
@@ -9231,22 +9572,22 @@
         },
         {
           modeLabel: "Modo Juego",
-          pointerLabel: "¡Prueba Puertas Knockaroo!",
-          title: "5 - ¡Juega Knockaroo!",
+          pointerLabel: "¡Puertas Knockaroo y Clockomizer!",
+          title: "5 - ¡Knockaroo! y Clockomizer",
           steps: [
-            "En <strong>Modo Juego</strong>, activa <strong>🚪 Play Knockaroo!</strong> (o lánzalo desde el modal ganador) para mostrar tantas <strong>Puertas Misteriosas 3D</strong> como jugadores.",
-            "El aviso llama a cada jugador en orden: dice un número de puerta y el anfitrión la toca para sumar puntos sorpresa (<strong>100–10,000</strong>).",
-            "Al abrirse todas las puertas, la ronda termina y prepara puertas nuevas para la siguiente ronda!"
+            "Pulsa <strong>🚪 Knockaroo!</strong> en <strong>1. Tipo de Juego</strong> para ir directo a las <strong>Puertas Misteriosas 3D</strong> (omite Modo y Cartas).",
+            "Cada jugador elige una puerta para ganar puntos (<strong>100-10,000</strong>) - ¡cuidado con <strong>⏰ Clockomizer</strong> en 1 puerta aleatoria que explota y da <strong>+0 PTS</strong>!",
+            "Edita jugadores o rondas en <strong>Ajustes/Marcador</strong> cuando quieras."
           ]
         },
         {
           modeLabel: "Modo Fiesta",
-          pointerLabel: "Control de Juego Libre",
+          pointerLabel: "Guía 1 -> 2 -> 3",
           title: "1, 2, 3 - Modo Fiesta Sin Presión",
           steps: [
-            "<strong>Modo Fiesta viene activo por defecto</strong>: cero relojes y cero rondas.",
-            "¿En Modo Juego? Pulsa <strong>Modo Fiesta</strong> aquí o <strong>Terminar Juego</strong> cuando quieras.",
-            "Para puntos casuales o configurar jugadores, abre <strong>Config/Marcador</strong> arriba."
+            "Sigue <strong>1. Tipo de Juego</strong> -> <strong>2. Modo</strong> (<strong>Modo Fiesta</strong> activo por defecto) -> <strong>3. Cartas</strong>.",
+            "<strong>Knockaroo!</strong> va directo al juego sin pedir Modo ni Cartas; pulsa <strong>Modo Fiesta</strong> cuando quieras volver.",
+            "Para puntos casuales o configurar jugadores, abre <strong>Ajustes/Marcador</strong> arriba."
           ]
         },
         {
@@ -9303,12 +9644,12 @@
       fr: [
         {
           modeLabel: "Mode Jeu",
-          pointerLabel: "Cliquez sur Mode Jeu",
+          pointerLabel: "1 -> 2 -> 3 Réglage Rapide",
           title: "1, 2, 3 - Préparez la Partie",
           steps: [
-            "Cliquez ici sur le bouton <strong>Mode Jeu</strong>.",
-            "Réglez les <strong>Manches</strong> (fixé à <strong>1 Q/Manche</strong>) et jusqu'à <strong>10 joueurs</strong>.",
-            "Choisissez les Cartes ou <strong>🚪 Knockaroo!</strong>, puis cliquez sur <strong>Lancer la Partie</strong> !"
+            "<strong>1. Type de Jeu</strong> : choisissez <strong>Sujets</strong>, <strong>Langomizer</strong> ou cliquez sur <strong>🚪 Knockaroo !</strong> pour lancer le jeu direct (sans choisir Mode ni Cartes !).",
+            "<strong>2. Mode</strong> : choisissez <strong>Mode Fête</strong> ou <strong>Mode Jeu</strong> (jusqu'à <strong>10 joueurs</strong>).",
+            "<strong>3. Cartes</strong> : choisissez <strong>1 Carte</strong> ou <strong>4 Cartes</strong> pour jouer !"
           ]
         },
         {
@@ -9343,21 +9684,21 @@
         },
         {
           modeLabel: "Mode Jeu",
-          pointerLabel: "Portes Mystères Knockaroo !",
-          title: "5 - Jouer à Knockaroo !",
+          pointerLabel: "Knockaroo! & Clockomizer",
+          title: "5 - Knockaroo ! & Clockomizer",
           steps: [
-            "Dans <strong>Mode Jeu</strong>, activez <strong>🚪 Play Knockaroo!</strong> (ou depuis la fenêtre gagnant) pour afficher autant de <strong>Portes 3D</strong> que de joueurs.",
-            "Chaque joueur choisit un numéro à tour de rôle ; l'hôte clique sur la porte pour révéler des points aléatoires (<strong>100–10 000</strong>).",
-            "Quand toutes les portes sont ouvertes, la manche se termine et réinitialise de nouvelles portes !"
+            "Cliquez sur <strong>🚪 Knockaroo !</strong> dans <strong>1. Type de Jeu</strong> pour accéder directement aux <strong>Portes 3D</strong> (Mode & Cartes ignorés automatiquement).",
+            "Chaque joueur choisit un numéro pour révéler <strong>100-10 000 pts</strong> - méfiez-vous de <strong>⏰ Clockomizer</strong> caché au hasard qui explose pour <strong>+0 PTS</strong> !",
+            "Modifiez joueurs et manches dans <strong>Config/Scores</strong> quand vous voulez !"
           ]
         },
         {
           modeLabel: "Mode Fête",
-          pointerLabel: "Contrôle Jeu Libre",
+          pointerLabel: "Parcours 1 -> 2 -> 3",
           title: "1, 2, 3 - Mode Fête Sans Limite",
           steps: [
-            "Le <strong>Mode Fête est actif par défaut</strong> - sans chrono ni manche.",
-            "En Mode Jeu ? Cliquez sur <strong>Mode Fête</strong> ou <strong>Terminer</strong> à tout moment.",
+            "Suivez <strong>1. Type de Jeu</strong> -> <strong>2. Mode</strong> (<strong>Mode Fête</strong> par défaut) -> <strong>3. Cartes</strong>.",
+            "<strong>Knockaroo !</strong> passe directement au jeu ; cliquez sur <strong>Mode Fête</strong> à tout moment pour revenir.",
             "Ouvrez <strong>Config/Scores</strong> en haut pour régler joueurs et points librement."
           ]
         },
@@ -9415,12 +9756,12 @@
       de: [
         {
           modeLabel: "Spielmodus",
-          pointerLabel: "Hier Spielmodus klicken",
+          pointerLabel: "1 -> 2 -> 3 Schnellstart",
           title: "1, 2, 3 - Match Einrichten",
           steps: [
-            "Klicke hier auf den Button <strong>Spielmodus</strong>.",
-            "Stelle <strong>Runden</strong> (fest <strong>1 Frage/Runde</strong>) und bis zu <strong>10 Spieler</strong> ein.",
-            "Wähle Karten oder <strong>🚪 Knockaroo!</strong> und klicke auf <strong>Spiel Starten</strong>!"
+            "<strong>1. Spieltyp</strong>: Wähle <strong>Themen</strong>, <strong>Langomizer</strong> oder klicke auf <strong>🚪 Knockaroo!</strong> für den Direktstart (ohne Modus/Kartenwahl!).",
+            "<strong>2. Modus</strong>: Wähle <strong>Partymodus</strong> oder <strong>Spielmodus</strong> für Runden &amp; bis zu <strong>10 Spieler</strong>.",
+            "<strong>3. Karten</strong>: Wähle <strong>1 Karte</strong> oder <strong>4 Karten</strong>!"
           ]
         },
         {
@@ -9455,21 +9796,21 @@
         },
         {
           modeLabel: "Spielmodus",
-          pointerLabel: "Knockaroo Türen testen!",
-          title: "5 - Knockaroo! Spielen",
+          pointerLabel: "Knockaroo! & Clockomizer",
+          title: "5 - Knockaroo! & Clockomizer",
           steps: [
-            "Aktiviere im <strong>Spielmodus</strong> <strong>🚪 Play Knockaroo!</strong> (oder direkt im Siegerfenster), um pro Spieler eine <strong>3D-Überraschungstür</strong> anzuzeigen.",
-            "Der Reihe nach nennt jeder Spieler eine Türnummer; der Host tippt sie an und vergibt zufällige Punkte (<strong>100–10.000</strong>).",
-            "Sind alle Türen offen, endet die Runde und startet mit frischen Türen neu!"
+            "Klicke unter <strong>1. Spieltyp</strong> auf <strong>🚪 Knockaroo!</strong>, um direkt zu den <strong>3D-Türen</strong> zu springen (Modus &amp; Karten werden automatisch übersprungen).",
+            "Jeder Spieler wählt eine Tür für <strong>100-10.000 PKT</strong> - Vorsicht vor <strong>⏰ Clockomizer</strong> hinter 1 zufälligen Tür, der für <strong>+0 PKT</strong> explodiert!",
+            "Passe Spieler oder Runden jederzeit über <strong>Setup/Punkte</strong> an."
           ]
         },
         {
           modeLabel: "Partymodus",
-          pointerLabel: "Freies Spiel Steuern",
+          pointerLabel: "1 -> 2 -> 3 Ablauf",
           title: "1, 2, 3 - Lockerer Partymodus",
           steps: [
-            "<strong>Partymodus ist Standard</strong> - keine Timer, keine Runden.",
-            "Im Spielmodus? Klicke jederzeit auf <strong>Partymodus</strong> oder <strong>Beenden</strong>.",
+            "Folge <strong>1. Spieltyp</strong> -> <strong>2. Modus</strong> (<strong>Partymodus</strong> Standard) -> <strong>3. Karten</strong>.",
+            "<strong>Knockaroo!</strong> startet direkt ohne Modus- oder Kartenwahl; klicke jederzeit auf <strong>Partymodus</strong>, um zurückzukehren.",
             "Öffne oben <strong>Setup/Punkte</strong> für Spielerwahl und lockere Punkte."
           ]
         },
@@ -9527,12 +9868,12 @@
       pt: [
         {
           modeLabel: "Modo Jogo",
-          pointerLabel: "Clique em Modo Jogo",
+          pointerLabel: "1 -> 2 -> 3 Fluxo Rápido",
           title: "1, 2, 3 - Configure a Partida",
           steps: [
-            "Clique no botão <strong>Modo Jogo</strong> destacado aqui.",
-            "Defina <strong>Rodadas</strong> (fixo em <strong>1 Perg./Rodada</strong>) e até <strong>10 jogadores</strong>.",
-            "Escolha Cartas ou <strong>🚪 Knockaroo!</strong> e clique em <strong>Iniciar Jogo</strong>!"
+            "<strong>1. Tipo de Jogo</strong>: escolha <strong>Temas</strong>, <strong>Langomizer</strong> ou clique em <strong>🚪 Knockaroo!</strong> para ir direto ao jogo (sem escolher Modo ou Cartas!).",
+            "<strong>2. Modo</strong>: escolha <strong>Modo Festa</strong> ou <strong>Modo Jogo</strong> (até <strong>10 jogadores</strong>).",
+            "<strong>3. Cartas</strong>: escolha <strong>1 Carta</strong> ou <strong>4 Cartas</strong>!"
           ]
         },
         {
@@ -9567,22 +9908,22 @@
         },
         {
           modeLabel: "Modo Jogo",
-          pointerLabel: "Experimente Knockaroo!",
-          title: "5 - Jogue Knockaroo!",
+          pointerLabel: "Knockaroo! e Clockomizer",
+          title: "5 - Knockaroo! e Clockomizer",
           steps: [
-            "No <strong>Modo Jogo</strong>, ative <strong>🚪 Play Knockaroo!</strong> (ou abra pelo modal vencedor) para exibir uma <strong>Porta Misteriosa 3D</strong> para cada jogador.",
-            "O aviso chama cada jogador na ordem: ele escolhe o número e o anfitrião toca na porta para revelar pontos (<strong>100–10.000</strong>).",
-            "Quando todos abrirem uma porta, a rodada termina e prepara novas portas!"
+            "Clique em <strong>🚪 Knockaroo!</strong> em <strong>1. Tipo de Jogo</strong> para ir direto às <strong>Portas 3D</strong> (Modo e Cartas são pulados automaticamente!).",
+            "Cada jogador escolhe um número (<strong>100-10.000 PTS</strong>) - cuidado com <strong>⏰ Clockomizer</strong> em 1 porta aleatória que explode por <strong>+0 PTS</strong>!",
+            "Edite jogadores ou rodadas em <strong>Setup/Placar</strong> quando quiser."
           ]
         },
         {
           modeLabel: "Modo Festa",
-          pointerLabel: "Controle de Jogo Livre",
+          pointerLabel: "Guia 1 -> 2 -> 3",
           title: "1, 2, 3 - Modo Festa Sem Pressa",
           steps: [
-            "<strong>O Modo Festa já começa ativo</strong> - sem cronômetro e sem rodadas.",
-            "No Modo Jogo? Clique em <strong>Modo Festa</strong> ou <strong>Encerrar</strong> quando quiser.",
-            "Use <strong>Config/Placar</strong> no topo para jogadores e pontos casuais."
+            "Siga <strong>1. Tipo de Jogo</strong> -> <strong>2. Modo</strong> (<strong>Modo Festa</strong> padrão) -> <strong>3. Cartas</strong>.",
+            "<strong>Knockaroo!</strong> vai direto ao jogo sem precisar escolher Modo nem Cartas; clique em <strong>Modo Festa</strong> para voltar.",
+            "Use <strong>Setup/Placar</strong> no topo para jogadores e pontos casuais."
           ]
         },
         {
@@ -9639,12 +9980,12 @@
       it: [
         {
           modeLabel: "Modalità Gioco",
-          pointerLabel: "Clicca Modalità Gioco",
+          pointerLabel: "1 -> 2 -> 3 Imposta Qui",
           title: "1, 2, 3 - Imposta la Partita",
           steps: [
-            "Clicca qui sul pulsante <strong>Modalità Gioco</strong>.",
-            "Scegli i <strong>Turni</strong> (fisso a <strong>1 Dom./Turno</strong>) e fino a <strong>10 giocatori</strong>.",
-            "Scegli Carte o <strong>🚪 Knockaroo!</strong> e clicca <strong>Inizia Partita</strong>!"
+            "<strong>1. Tipo di Gioco</strong>: scegli <strong>Argomenti</strong>, <strong>Langomizer</strong> oppure clicca <strong>🚪 Knockaroo!</strong> per andare subito al gioco (senza scegliere Modalità o Carte!).",
+            "<strong>2. Modalità</strong>: scegli <strong>Modalità Festa</strong> o <strong>Modalità Gioco</strong> (fino a <strong>10 giocatori</strong>).",
+            "<strong>3. Carte</strong>: scegli <strong>1 Carta</strong> o <strong>4 Carte</strong>!"
           ]
         },
         {
@@ -9679,22 +10020,22 @@
         },
         {
           modeLabel: "Modalità Gioco",
-          pointerLabel: "Prova le Porte Knockaroo!",
-          title: "5 - Gioca a Knockaroo!",
+          pointerLabel: "Knockaroo! e Clockomizer",
+          title: "5 - Knockaroo! e Clockomizer",
           steps: [
-            "In <strong>Modalità Gioco</strong>, attiva <strong>🚪 Play Knockaroo!</strong> (o avvialo dal modale vincitore) per mostrare <strong>Porte Misteriose 3D</strong> (una per giocatore).",
-            "A turno ogni giocatore sceglie un numero e il conduttore apre la porta rivelando punti casuali (<strong>100–10.000</strong>).",
-            "Quando tutte le porte sono aperte, il turno si conclude e ne prepara di nuove!"
+            "Clicca <strong>🚪 Knockaroo!</strong> in <strong>1. Tipo di Gioco</strong> per andare subito alle <strong>Porte 3D</strong> (Modalità e Carte saltate in automatico).",
+            "Ogni giocatore sceglie una porta per <strong>100-10.000 PT</strong> - attento a <strong>⏰ Clockomizer</strong> in 1 porta casuale che esplode per <strong>+0 PT</strong>!",
+            "Modifica giocatori o turni da <strong>Setup/Punteggi</strong> quando vuoi."
           ]
         },
         {
           modeLabel: "Modalità Festa",
-          pointerLabel: "Controllo Gioco Libero",
+          pointerLabel: "Percorso 1 -> 2 -> 3",
           title: "1, 2, 3 - Modalità Festa Libera",
           steps: [
-            "<strong>Modalità Festa è attiva di base</strong> - nessun timer e nessun turno.",
-            "In Modalità Gioco? Clicca <strong>Modalità Festa</strong> o <strong>Fine Partita</strong> quando vuoi.",
-            "Apri <strong>Setup/Punti</strong> in alto per gestire giocatori e punti liberi."
+            "Segui <strong>1. Tipo di Gioco</strong> -> <strong>2. Modalità</strong> (<strong>Modalità Festa</strong> attiva di base) -> <strong>3. Carte</strong>.",
+            "<strong>Knockaroo!</strong> salta Modalità e Carte e apre subito il gioco; clicca <strong>Modalità Festa</strong> per tornare indietro.",
+            "Apri <strong>Setup/Punteggi</strong> in alto per gestire giocatori e punti liberi."
           ]
         },
         {
@@ -9751,12 +10092,12 @@
       sv: [
         {
           modeLabel: "Spelläge",
-          pointerLabel: "Klicka på Spelläge Här",
+          pointerLabel: "1 -> 2 -> 3 Snabbval",
           title: "1, 2, 3 - Ställ in Din Match",
           steps: [
-            "Klicka på knappen <strong>Spelläge</strong> här.",
-            "Välj <strong>Antal Rundor</strong> (låst på <strong>1 Fråga/Runda</strong>) och upp till <strong>10 spelare</strong>.",
-            "Välj Kort eller aktivera <strong>🚪 Knockaroo!</strong> och tryck <strong>Starta Spel</strong>!"
+            "<strong>1. Speltyp</strong>: Välj <strong>Ämnen</strong>, <strong>Langomizer</strong> eller klicka på <strong>🚪 Knockaroo!</strong> för att hoppa direkt till spelet (du behöver inte välja Läge eller Kort!).",
+            "<strong>2. Läge</strong>: Välj <strong>Festläge</strong> eller <strong>Spelläge</strong> för rundor och upp till <strong>10 spelare</strong>.",
+            "<strong>3. Kort</strong>: Välj <strong>1 Kort</strong> eller <strong>4 Kort</strong>!"
           ]
         },
         {
@@ -9791,21 +10132,21 @@
         },
         {
           modeLabel: "Spelläge",
-          pointerLabel: "Testa Knockaroo-Dörrar!",
-          title: "5 - Spela Knockaroo!",
+          pointerLabel: "Knockaroo! & Clockomizer",
+          title: "5 - Knockaroo! & Clockomizer",
           steps: [
-            "Aktivera <strong>🚪 Play Knockaroo!</strong> för en <strong>3D-Överraskningsdörr</strong> per spelare.",
-            "Varje spelare väljer ett nummer i turordning och får slumpade poäng (<strong>100–10 000</strong>).",
-            "När alla dörrar öppnats startar nya dörrar nästa runda!"
+            "Klicka på <strong>🚪 Knockaroo!</strong> under <strong>1. Speltyp</strong> för att gå direkt till <strong>3D-Dörrarna</strong> (Läge &amp; Kort hoppas över automatiskt).",
+            "Varje spelare väljer en dörr för <strong>100-10 000 PTS</strong> - se upp för <strong>⏰ Clockomizer</strong> i 1 slumpmässig dörr som exploderar för <strong>+0 PTS</strong>!",
+            "Ändra spelare eller rundor i <strong>Setup/Poäng</strong> när som helst."
           ]
         },
         {
           modeLabel: "Festläge",
-          pointerLabel: "Fritt Spel Utan Tidtagning",
+          pointerLabel: "Steg 1 -> 2 -> 3",
           title: "1, 2, 3 - Festläge Direkt",
           steps: [
-            "<strong>Festläge är aktivt som standard</strong> - inga timers eller rundor.",
-            "Klicka på <strong>Festläge</strong> eller <strong>Avsluta Spel</strong> när du vill återgå.",
+            "Följ <strong>1. Speltyp</strong> -> <strong>2. Läge</strong> (<strong>Festläge</strong> standard) -> <strong>3. Kort</strong>.",
+            "<strong>Knockaroo!</strong> går direkt till spelet utan Läge/Kortval; klicka <strong>Festläge</strong> när du vill tillbaka.",
             "Öppna <strong>Setup/Poäng</strong> i toppmenyn för spelare och valfria poäng."
           ]
         },
@@ -9863,12 +10204,12 @@
       nl: [
         {
           modeLabel: "Spelmodus",
-          pointerLabel: "Klik Hier op Spelmodus",
+          pointerLabel: "1 -> 2 -> 3 Snelkiezer",
           title: "1, 2, 3 - Stel Je Potje In",
           steps: [
-            "Klik hier op de knop <strong>Spelmodus</strong>.",
-            "Stel het aantal <strong>Rondes</strong> in (vast <strong>1 Vraag/Ronde</strong>) en tot <strong>10 spelers</strong>.",
-            "Kies Kaarten of <strong>🚪 Knockaroo!</strong> en klik op <strong>Start Spel</strong>!"
+            "<strong>1. Speltype</strong>: Kies <strong>Thema's</strong>, <strong>Langomizer</strong> of klik op <strong>🚪 Knockaroo!</strong> om direct naar het spel te gaan (geen Modus of Kaartkeuze nodig!).",
+            "<strong>2. Modus</strong>: Kies <strong>Feestmodus</strong> of <strong>Spelmodus</strong> voor rondes &amp; tot <strong>10 spelers</strong>.",
+            "<strong>3. Kaarten</strong>: Kies <strong>1 Kaart</strong> of <strong>4 Kaarten</strong>!"
           ]
         },
         {
@@ -9903,21 +10244,21 @@
         },
         {
           modeLabel: "Spelmodus",
-          pointerLabel: "Probeer Knockaroo-Deuren!",
-          title: "5 - Speel Knockaroo!",
+          pointerLabel: "Knockaroo! & Clockomizer",
+          title: "5 - Knockaroo! & Clockomizer",
           steps: [
-            "Zet <strong>🚪 Play Knockaroo!</strong> aan om per speler één <strong>3D-Verrassingsdeur</strong> te tonen.",
-            "Om de beurt noemt elke speler een deurnummer en wint willekeurige punten (<strong>100–10.000</strong>).",
-            "Zijn alle deuren open? Dan start de volgende ronde met nieuwe deuren!"
+            "Klik op <strong>🚪 Knockaroo!</strong> bij <strong>1. Speltype</strong> om direct naar de <strong>3D-Deuren</strong> te gaan (Modus &amp; Kaarten worden overgeslagen).",
+            "Elke speler kiest een deur voor <strong>100-10.000 PTN</strong> - pas op voor <strong>⏰ Clockomizer</strong> achter 1 willekeurige deur die ontploft voor <strong>+0 PTN</strong>!",
+            "Pas spelers of rondes aan via <strong>Setup/Scores</strong> wanneer je wilt."
           ]
         },
         {
           modeLabel: "Feestmodus",
-          pointerLabel: "Vrij Spelen Zonder Klok",
+          pointerLabel: "Stap 1 -> 2 -> 3",
           title: "1, 2, 3 - Direct Feestmodus",
           steps: [
-            "<strong>Feestmodus staat standaard aan</strong> - zonder timers of rondes.",
-            "Klik op <strong>Feestmodus</strong> of <strong>Stop Spel</strong> om op elk moment terug te keren.",
+            "Volg <strong>1. Speltype</strong> -> <strong>2. Modus</strong> (<strong>Feestmodus</strong> standaard) -> <strong>3. Kaarten</strong>.",
+            "<strong>Knockaroo!</strong> slaat Modus en Kaartkeuze over naar het spel; klik op <strong>Feestmodus</strong> om terug te keren.",
             "Open bovenin <strong>Setup/Scores</strong> voor spelers en vrijblijvende punten."
           ]
         },
@@ -10735,6 +11076,54 @@
           triggerSynthNote(ctx, 587.33, 0.16, 0.14, "triangle", 0.13);
           triggerSynthNote(ctx, 880, 0.23, 0.22, "sine", 0.13);
         }
+      } catch (e) {}
+    }
+
+    function playClockomizerExplosionSound() {
+      try {
+        unlockAudioOnGesture();
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        // Rapid twin-bell alarm chirps before the explosion
+        triggerSynthNote(ctx, 1180, 0.00, 0.055, "square", 0.08, 1520);
+        triggerSynthNote(ctx, 1480, 0.05, 0.055, "square", 0.08, 1180);
+        triggerSynthNote(ctx, 1260, 0.10, 0.055, "square", 0.08, 1620);
+
+        // Cartoon explosion bass drop + lowpass white-noise blast
+        var now = ctx.currentTime + 0.14;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(30, now + 0.52);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.56);
+
+        var sr = ctx.sampleRate || 44100;
+        var bufLen = Math.max(1, Math.floor(sr * 0.42));
+        var noiseBuf = ctx.createBuffer(1, bufLen, sr);
+        var data = noiseBuf.getChannelData(0);
+        for (var i = 0; i < bufLen; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufLen * 0.34));
+        }
+        var noiseSrc = ctx.createBufferSource();
+        noiseSrc.buffer = noiseBuf;
+        var lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(1400, now);
+        lp.frequency.exponentialRampToValueAtTime(160, now + 0.40);
+        var nGain = ctx.createGain();
+        nGain.gain.setValueAtTime(0.32, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+        noiseSrc.connect(lp);
+        lp.connect(nGain);
+        nGain.connect(ctx.destination);
+        noiseSrc.start(now);
+        noiseSrc.stop(now + 0.43);
       } catch (e) {}
     }
 
@@ -11924,6 +12313,8 @@
         gameState.knockarooMode = false;
         saveGameState();
         updateKnockarooModeCheckboxUI();
+        updateLingoControlsUI();
+        updateScoresSaveButtonLabel();
       }
       clearAllCardTypingTimers();
       clearAllCardCameos();
@@ -11940,7 +12331,6 @@
       var controlsRow = document.getElementById("top-controls-row");
       var lingoBar = document.getElementById("lingo-control-bar");
       var globalTicker = document.getElementById("global-ticker-container");
-      var tutorialNote = document.getElementById("tutorial-finder-note");
       var mainArea = document.getElementById("main-content-area");
       var roundBar = document.getElementById("four-card-round-bar");
       var knockarooBanner = document.getElementById("knockaroo-turn-banner");
@@ -11953,29 +12343,28 @@
       if (isTopMenuCollapsed) {
         if (lingoBar) lingoBar.classList.add("hidden");
         if (globalTicker) globalTicker.classList.add("hidden");
-        if (tutorialNote) tutorialNote.classList.add("hidden");
         if (mainArea) {
-          mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
+          mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         }
         var roundBarVisible = (roundBar && !roundBar.classList.contains("hidden")) || (knockarooBanner && !knockarooBanner.classList.contains("hidden"));
         if (controlsWrapper) {
-          controlsWrapper.className = roundBarVisible ? "shrink-0 mb-2" : "shrink-0 mb-0";
+          controlsWrapper.className = roundBarVisible ? "shrink-0 mb-1 space-y-1" : "shrink-0 mb-0 space-y-1";
         }
-        if (roundBar) roundBar.classList.remove("mt-2");
-        if (knockarooBanner) knockarooBanner.classList.remove("mt-2");
+        if (roundBar) roundBar.classList.remove("mt-1.5");
+        if (knockarooBanner) knockarooBanner.classList.remove("mt-1.5");
       } else {
         if (lingoBar) lingoBar.classList.toggle("hidden", !isLingoModeActive() || kActive);
         if (globalTicker) {
           globalTicker.classList.toggle("hidden", !kActive && cardCountView === 1);
         }
         if (mainArea) {
-          mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
+          mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         }
         if (controlsWrapper) {
-          controlsWrapper.className = "shrink-0 mb-2";
+          controlsWrapper.className = "shrink-0 mb-1 space-y-1";
         }
-        if (roundBar) roundBar.classList.add("mt-2");
-        if (knockarooBanner) knockarooBanner.classList.add("mt-2");
+        if (roundBar) roundBar.classList.add("mt-1.5");
+        if (knockarooBanner) knockarooBanner.classList.add("mt-1.5");
       }
     }
 
@@ -11996,9 +12385,9 @@
       var kActive = isKnockarooActive();
 
       if (kActive) {
-        if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
-        if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
-        if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
+        if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) {
           if (isTopMenuCollapsed) globalTicker.classList.add("hidden");
           else globalTicker.classList.remove("hidden");
@@ -12007,17 +12396,17 @@
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "grid gap-2.5 sm:gap-3.5 w-full py-1 mx-auto items-stretch";
       } else if (cardCountView === 1) {
-        if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
-        if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
-        if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
+        if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
+        if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) globalTicker.classList.add("hidden");
         if (bombTimerBox) bombTimerBox.classList.remove("hidden");
         if (floatingTicker) floatingTicker.classList.remove("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-xl py-1 flex-grow flex items-center";
       } else {
-        if (btn4) btn4.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm cursor-pointer";
-        if (btn1) btn1.className = "h-full px-3 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer";
-        if (mainArea) mainArea.className = "relative z-10 max-w-5xl mx-auto px-3 sm:px-6 pt-2 pb-3 flex-grow w-full flex flex-col justify-between";
+        if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
+        if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
+        if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) {
           if (isTopMenuCollapsed) globalTicker.classList.add("hidden");
           else globalTicker.classList.remove("hidden");
@@ -13551,8 +13940,6 @@
 
         if (!localStorage.getItem("nellieb_tutorial_seen")) {
           toggleWelcomeTutorialModal(true);
-        } else {
-          showTutorialFinderNote();
         }
       }
 
