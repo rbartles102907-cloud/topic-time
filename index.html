@@ -5488,9 +5488,37 @@
       { id: 7, title: "Strawberry", group: "Fruits & Treats", hint: "A sweet bright red berry topped with green leaves and tiny golden seeds.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg" },
       { id: 8, title: "Alarm Clock", group: "Household Items", hint: "A classic twin bell clock ready to ring loud on your bedside table.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/2010-07-20_Black_windup_alarm_clock_face.jpg/960px-2010-07-20_Black_windup_alarm_clock_face.jpg" }
     ];
-    var PUZZLAROO_IMAGES_BANK = PUZZLAROO_FALLBACK_IMAGES.slice();
+    function normalizePuzzlarooBankEntries(list) {
+      var usedKeys = new Set();
+      return (list || []).map(function(entry, idx) {
+        var copy = Object.assign({}, entry);
+        var rawId = (entry && entry.id !== undefined && entry.id !== null && String(entry.id).trim() !== "")
+          ? entry.id
+          : (idx + 1);
+        var baseKey = String(rawId);
+        var uniqueKey = baseKey;
+        if (usedKeys.has(uniqueKey)) {
+          uniqueKey = baseKey + "_" + (idx + 1);
+        }
+        usedKeys.add(uniqueKey);
+        copy.id = rawId;
+        copy._backendNo = idx + 1;
+        copy._puzzleKey = uniqueKey;
+        return copy;
+      });
+    }
+
+    var PUZZLAROO_IMAGES_BANK = normalizePuzzlarooBankEntries(PUZZLAROO_FALLBACK_IMAGES);
     var puzzlarooImagesLoaded = false;
     var puzzlarooImageQueue = [];
+
+    function getPuzzlarooItemKey(item, fallbackIdx) {
+      if (!item) return "";
+      if (item._puzzleKey) return String(item._puzzleKey);
+      if (item.id !== undefined && item.id !== null && String(item.id).trim() !== "") return String(item.id);
+      if (item._backendNo !== undefined && item._backendNo !== null) return String(item._backendNo);
+      return String(item.title || fallbackIdx || "");
+    }
 
     function getPuzzlarooSolvedSet() {
       try {
@@ -5510,11 +5538,51 @@
 
     function markPuzzlarooPuzzleSolved(puzzleItem) {
       if (!puzzleItem) return;
-      var key = String(puzzleItem.id || puzzleItem.title || "");
+      var key = getPuzzlarooItemKey(puzzleItem);
       if (!key) return;
       var setObj = getPuzzlarooSolvedSet();
       setObj.add(key);
       savePuzzlarooSolvedSet(setObj);
+    }
+
+    function getPuzzlarooDealtSet() {
+      try {
+        var raw = JSON.parse(localStorage.getItem("nellieb_puzzlaroo_dealt_ids") || "null");
+        if (Array.isArray(raw)) {
+          return new Set(raw.map(function(v) { return String(v); }));
+        }
+      } catch (e) {}
+      return getPuzzlarooSolvedSet();
+    }
+
+    function savePuzzlarooDealtSet(setObj) {
+      try {
+        localStorage.setItem("nellieb_puzzlaroo_dealt_ids", JSON.stringify(Array.from(setObj)));
+      } catch (e) {}
+    }
+
+    function getActivePuzzlarooCardKeys(skipCardIndex) {
+      var keys = new Set();
+      if (typeof puzzlarooState === "undefined" || !puzzlarooState || !puzzlarooState.cardItems) return keys;
+      for (var i = 0; i < 4; i++) {
+        if (typeof skipCardIndex === "number" && i === skipCardIndex) continue;
+        var item = puzzlarooState.cardItems[i];
+        if (item) {
+          var k = getPuzzlarooItemKey(item);
+          if (k) keys.add(k);
+        }
+      }
+      return keys;
+    }
+
+    function shufflePuzzlarooPool(pool) {
+      for (var s = pool.length - 1; s > 0; s--) {
+        var j = getCryptoRandomRange(0, s);
+        var tmp = pool[s];
+        pool[s] = pool[j];
+        pool[j] = tmp;
+      }
+      return pool;
     }
 
     function getPuzzlarooTotalCount() {
@@ -5525,37 +5593,133 @@
       return getPuzzlarooSolvedSet().size;
     }
 
-    function pickNextPuzzlarooItem() {
+    function pickNextPuzzlarooItem(excludeKeysSet, softAvoidKeysSet) {
       var bank = (Array.isArray(PUZZLAROO_IMAGES_BANK) && PUZZLAROO_IMAGES_BANK.length > 0)
         ? PUZZLAROO_IMAGES_BANK
         : PUZZLAROO_FALLBACK_IMAGES;
-      if (!puzzlarooImageQueue || puzzlarooImageQueue.length === 0) {
-        var solved = getPuzzlarooSolvedSet();
-        var unsolved = [];
-        var alreadySolved = [];
+      var dealt = getPuzzlarooDealtSet();
+      var blocked = new Set();
+      if (excludeKeysSet && typeof excludeKeysSet.forEach === "function") {
+        excludeKeysSet.forEach(function(k) { if (k) blocked.add(String(k)); });
+      }
+      var softAvoid = new Set();
+      if (softAvoidKeysSet && typeof softAvoidKeysSet.forEach === "function") {
+        softAvoidKeysSet.forEach(function(k) { if (k) softAvoid.add(String(k)); });
+      }
+
+      // Drop already-dealt or currently blocked items from the cached queue
+      puzzlarooImageQueue = (puzzlarooImageQueue || []).filter(function(item, qIdx) {
+        var k = getPuzzlarooItemKey(item, qIdx + 1);
+        return Boolean(k) && !blocked.has(k) && !dealt.has(k);
+      });
+
+      var preferredIdx = -1;
+      for (var qi = puzzlarooImageQueue.length - 1; qi >= 0; qi--) {
+        var qk = getPuzzlarooItemKey(puzzlarooImageQueue[qi], qi + 1);
+        if (!softAvoid.has(qk)) {
+          preferredIdx = qi;
+          break;
+        }
+      }
+
+      if (puzzlarooImageQueue.length === 0 || preferredIdx === -1) {
+        var unseen = [];
         for (var i = 0; i < bank.length; i++) {
           var item = bank[i];
-          var key = String(item.id || item.title || i);
-          if (solved.has(key)) alreadySolved.push(item);
-          else unsolved.push(item);
+          var key = getPuzzlarooItemKey(item, i + 1);
+          if (!dealt.has(key) && !blocked.has(key)) {
+            unseen.push(item);
+          }
         }
-        var pool = unsolved.length > 0 ? unsolved.slice() : bank.slice();
-        for (var s = pool.length - 1; s > 0; s--) {
-          var j = getCryptoRandomRange(0, s);
-          var tmp = pool[s];
-          pool[s] = pool[j];
-          pool[j] = tmp;
+
+        if (unseen.length > 0) {
+          puzzlarooImageQueue = shufflePuzzlarooPool(unseen.slice());
+        } else {
+          // Reached the end of all puzzles & flips: reset cycle cleanly,
+          // keeping only items currently on active cards excluded so 4 cards never duplicate.
+          var nextDealt = new Set();
+          blocked.forEach(function(bk) { nextDealt.add(bk); });
+          savePuzzlarooDealtSet(nextDealt);
+          dealt = nextDealt;
+
+          var freshPool = [];
+          for (var r = 0; r < bank.length; r++) {
+            var cand = bank[r];
+            var cKey = getPuzzlarooItemKey(cand, r + 1);
+            if (!blocked.has(cKey)) {
+              freshPool.push(cand);
+            }
+          }
+          if (freshPool.length === 0) {
+            freshPool = bank.slice();
+            dealt = new Set();
+            savePuzzlarooDealtSet(dealt);
+          }
+          puzzlarooImageQueue = shufflePuzzlarooPool(freshPool);
         }
-        puzzlarooImageQueue = pool;
+
+        preferredIdx = puzzlarooImageQueue.length - 1;
+        for (var qi2 = puzzlarooImageQueue.length - 1; qi2 >= 0; qi2--) {
+          var qk2 = getPuzzlarooItemKey(puzzlarooImageQueue[qi2], qi2 + 1);
+          if (!softAvoid.has(qk2)) {
+            preferredIdx = qi2;
+            break;
+          }
+        }
       }
-      return puzzlarooImageQueue.pop() || bank[0];
+
+      var picked = null;
+      if (preferredIdx >= 0 && preferredIdx < puzzlarooImageQueue.length) {
+        picked = puzzlarooImageQueue.splice(preferredIdx, 1)[0];
+      }
+      if (!picked) {
+        picked = bank[0];
+      }
+
+      var pickedKey = getPuzzlarooItemKey(picked, 1);
+      if (pickedKey) {
+        dealt.add(pickedKey);
+        savePuzzlarooDealtSet(dealt);
+      }
+      return picked;
     }
 
     function assignPuzzlarooItemsForDeal(forceReassign) {
       if (!puzzlarooState.cardItems) puzzlarooState.cardItems = {};
-      for (var i = 0; i < 4; i++) {
-        if (forceReassign || !puzzlarooState.cardItems[i]) {
-          puzzlarooState.cardItems[i] = pickNextPuzzlarooItem();
+      var targetCount = (cardCountView === 4) ? 4 : 1;
+
+      var prevKeys = new Set();
+      for (var p = 0; p < 4; p++) {
+        if (puzzlarooState.cardItems[p]) {
+          var pk = getPuzzlarooItemKey(puzzlarooState.cardItems[p]);
+          if (pk) prevKeys.add(pk);
+        }
+        if (forceReassign || p >= targetCount) {
+          delete puzzlarooState.cardItems[p];
+        }
+      }
+
+      var dealUsedKeys = new Set();
+      if (!forceReassign) {
+        for (var k = 0; k < targetCount; k++) {
+          var existing = puzzlarooState.cardItems[k];
+          if (existing) {
+            var ek = getPuzzlarooItemKey(existing);
+            if (ek && !dealUsedKeys.has(ek)) {
+              dealUsedKeys.add(ek);
+            } else {
+              delete puzzlarooState.cardItems[k];
+            }
+          }
+        }
+      }
+
+      for (var i = 0; i < targetCount; i++) {
+        if (!puzzlarooState.cardItems[i]) {
+          var nextItem = pickNextPuzzlarooItem(dealUsedKeys, prevKeys);
+          puzzlarooState.cardItems[i] = nextItem;
+          var nk = getPuzzlarooItemKey(nextItem);
+          if (nk) dealUsedKeys.add(nk);
         }
       }
       preloadPuzzlarooCardImages();
@@ -5564,7 +5728,8 @@
     function getPuzzlarooItemForCard(cardIndex) {
       if (!puzzlarooState.cardItems) puzzlarooState.cardItems = {};
       if (!puzzlarooState.cardItems[cardIndex]) {
-        puzzlarooState.cardItems[cardIndex] = pickNextPuzzlarooItem();
+        var otherKeys = getActivePuzzlarooCardKeys(cardIndex);
+        puzzlarooState.cardItems[cardIndex] = pickNextPuzzlarooItem(otherKeys);
       }
       return puzzlarooState.cardItems[cardIndex];
     }
@@ -5585,20 +5750,23 @@
       return httpGetJsonWithTimeout("data/puzzlaroo-images.json?v=" + v, 5000).then(function(json) {
         var list = (json && Array.isArray(json.puzzles)) ? json.puzzles : ((json && Array.isArray(json.images)) ? json.images : (Array.isArray(json) ? json : null));
         if (list && list.length > 0) {
-          PUZZLAROO_IMAGES_BANK = list.filter(function(entry) {
+          var validEntries = list.filter(function(entry) {
             return entry && typeof entry.image === "string" && entry.image.trim().length > 0;
           });
-          puzzlarooImagesLoaded = PUZZLAROO_IMAGES_BANK.length > 0;
-          puzzlarooImageQueue = [];
-          if (puzzlarooImagesLoaded && typeof isPuzzlarooActive === "function" && isPuzzlarooActive()) {
-            var anyOpen = false;
-            for (var k = 0; k < cardCountView; k++) {
-              if (cardRevealedStates[k]) anyOpen = true;
-            }
-            if (!anyOpen) {
-              assignPuzzlarooItemsForDeal(true);
-              renderTopicCards();
-              updatePuzzlarooControlsUI();
+          if (validEntries.length > 0) {
+            PUZZLAROO_IMAGES_BANK = normalizePuzzlarooBankEntries(validEntries);
+            puzzlarooImagesLoaded = true;
+            puzzlarooImageQueue = [];
+            if (questionBanksLoaded && typeof isPuzzlarooActive === "function" && isPuzzlarooActive()) {
+              var anyOpen = false;
+              for (var k = 0; k < cardCountView; k++) {
+                if (cardRevealedStates[k]) anyOpen = true;
+              }
+              if (!anyOpen) {
+                assignPuzzlarooItemsForDeal(true);
+                renderTopicCards();
+                updatePuzzlarooControlsUI();
+              }
             }
           }
         }
@@ -8087,9 +8255,14 @@
         gameState.currentQuestionInRound = 1;
       }
       if (isPuzzlarooActive() && typeof resetPuzzlarooBoards === "function") {
-        resetPuzzlarooBoards();
+        var wasAnyPuzzlarooOpen = false;
         for (var pi = 0; pi < cardCountView; pi++) {
+          if (cardRevealedStates[pi]) wasAnyPuzzlarooOpen = true;
           cardRevealedStates[pi] = false;
+        }
+        resetPuzzlarooBoards();
+        if (typeof assignPuzzlarooItemsForDeal === "function") {
+          assignPuzzlarooItemsForDeal(wasAnyPuzzlarooOpen);
         }
       }
       if (gameState.enabled && isKnockarooActive()) {
@@ -8571,11 +8744,12 @@
           }
         }
       }
-      var oldId = puzzlarooState.cardItems && puzzlarooState.cardItems[cardIndex] ? puzzlarooState.cardItems[cardIndex].id : null;
-      var nextItem = pickNextPuzzlarooItem();
-      if (oldId && nextItem && nextItem.id === oldId && getPuzzlarooTotalCount() > 1) {
-        nextItem = pickNextPuzzlarooItem();
-      }
+      var otherKeys = getActivePuzzlarooCardKeys(cardIndex);
+      var oldItem = puzzlarooState.cardItems ? puzzlarooState.cardItems[cardIndex] : null;
+      var oldKey = getPuzzlarooItemKey(oldItem);
+      var softAvoid = new Set();
+      if (oldKey) softAvoid.add(oldKey);
+      var nextItem = pickNextPuzzlarooItem(otherKeys, softAvoid);
       if (!puzzlarooState.cardItems) puzzlarooState.cardItems = {};
       puzzlarooState.cardItems[cardIndex] = nextItem;
       preloadPuzzlarooCardImages();
@@ -9908,6 +10082,12 @@
 
       if (gameState.currentQuestionInRound < gameState.questionsPerRound) {
         gameState.currentQuestionInRound += 1;
+        if (isPuzzlarooActive() && typeof resetPuzzlarooBoards === "function") {
+          resetPuzzlarooBoards();
+          if (typeof assignPuzzlarooItemsForDeal === "function") {
+            assignPuzzlarooItemsForDeal(true);
+          }
+        }
         if (cardCountView === 1) {
           clearCardTypingTimer(0);
           clearCardCameo(0);
@@ -11749,6 +11929,9 @@
       if (isPuzzlarooActive()) {
         clearAllCardTypingTimers();
         clearAllCardCameos();
+        if (typeof assignPuzzlarooItemsForDeal === "function") {
+          assignPuzzlarooItemsForDeal(true);
+        }
         for (var pi = 0; pi < cardCountView; pi++) {
           currentTopics[pi] = generateSequentialTopic();
           cardResolvedTexts[pi] = getCardInitialDisplayText(currentTopics[pi]);
@@ -11756,7 +11939,7 @@
           cardFlipScoredThisDeal[pi] = false;
           cardTypingProgress[pi] = 0;
         }
-        triggerCardRefreshCue([0]);
+        triggerCardRefreshCue(cardCountView === 4 ? [0, 1, 2, 3] : [0]);
         if (cardCountView === 1) resetBombTimer(false);
       } else if (cardCountView === 1) {
         clearCardTypingTimer(0);
