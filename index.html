@@ -2839,6 +2839,119 @@
       transform: rotateY(180deg);
     }
 
+    /* Welcome Parade Stage & 3D Rotating Full-Body Character Cards */
+    .welcome-parade-stage {
+      position: relative;
+      height: 136px;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(49, 46, 129, 0.88) 78%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      box-shadow: inset 0 8px 24px rgba(2, 6, 23, 0.72);
+      pointer-events: none;
+    }
+
+    @keyframes welcomeCardSpin3D {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+
+    .welcome-char-card {
+      perspective: 680px;
+      background: linear-gradient(180deg, #334155 0%, #1e293b 52%, #0f172a 100%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.42);
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      border-right: 1px solid rgba(2, 6, 23, 0.7);
+      border-bottom: 4px solid #020617;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .welcome-char-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .welcome-char-card-picked {
+      background: linear-gradient(180deg, #059669 0%, #047857 52%, #064e3b 100%);
+      border-top: 1.5px solid rgba(254, 240, 138, 0.85);
+      border-left: 1px solid rgba(167, 243, 208, 0.55);
+      border-right: 1px solid rgba(6, 78, 59, 0.9);
+      border-bottom: 4px solid #022c22;
+    }
+
+    .welcome-char-card-spin {
+      transform-style: preserve-3d;
+      animation: welcomeCardSpin3D 4.8s linear infinite;
+      will-change: transform;
+    }
+
+    .welcome-char-card:hover .welcome-char-card-spin {
+      animation-duration: 2.1s;
+    }
+
+    /* Puzzlaroo Raised 3D Jigsaw Styles (No Glow) */
+    .puzzlaroo-board-tray {
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      border-top: 2px solid #475569;
+      border-left: 2px solid #334155;
+      border-right: 2px solid #020617;
+      border-bottom: 5px solid #020617;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .puzzlaroo-piece-3d {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .puzzlaroo-piece-3d:active {
+      cursor: grabbing;
+    }
+
+    .puzzlaroo-piece-snapped {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    @keyframes puzzlarooPieceExplode {
+      0% {
+        opacity: 1;
+        transform: translate(var(--px0, 0px), var(--py0, 0px)) rotate(var(--pr0, 0deg)) scale(1);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(var(--px0, 0px) + var(--ex, 90px) * 0.25), calc(var(--py0, 0px) + var(--ey, -90px) * 0.25)) rotate(calc(var(--pr0, 0deg) + var(--erot, 160deg) * 0.25)) scale(1.14);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(var(--px0, 0px) + var(--ex, 90px)), calc(var(--py0, 0px) + var(--ey, -90px))) rotate(calc(var(--pr0, 0deg) + var(--erot, 160deg))) scale(0.18);
+      }
+    }
+
+    .puzzlaroo-piece-exploding {
+      pointer-events: none !important;
+      animation: puzzlarooPieceExplode 0.78s cubic-bezier(0.18, 0.85, 0.35, 1) forwards;
+    }
+
+    @keyframes puzzlarooShardFly {
+      0% { opacity: 1; transform: translate(0px, 0px) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--sx, 110px), var(--sy, -100px)) rotate(var(--srot, 280deg)) scale(0.25); }
+    }
+
+    .puzzlaroo-shard {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      border-radius: 4px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 3px solid #020617;
+      pointer-events: none;
+      animation: puzzlarooShardFly 0.82s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .clock-3d-rig,
       .clock-bell-left,
@@ -2902,7 +3015,8 @@
       .welcome-char-anim-3,
       .welcome-char-anim-4,
       .welcome-bubble-pop,
-      .welcome-flip-inner {
+      .welcome-flip-inner,
+      .welcome-char-card-spin {
         animation: none !important;
       }
       .tut-spotlight-ring,
@@ -3010,7 +3124,7 @@
                 Click Here for Setting or Changing Things Up!
               </span>
               <span id="main-setup-cta-sub" class="text-[11px] font-semibold text-indigo-100/95 leading-snug mt-0.5">
-                Switch Topics, Langafun or Knockaboom!, Game/Party Mode, 1 or 4 Cards, Presets, Categories, Stacy Mode &amp; Players
+                Switch Topics, Langafun, Knockaboom! or Puzzlaroo!, Game/Party Mode, 1 or 4 Cards, Presets, Categories, Stacy Mode &amp; Players
               </span>
             </div>
           </div>
@@ -3070,6 +3184,29 @@
           <button type="button" onclick="toggleLingoSetupModal(true)" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
             <i class="fa-solid fa-language"></i>
             <span id="lingo-setup-open-label">Language Setup</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Puzzlaroo 3D Jigsaw Control Bar -->
+      <div id="puzzlaroo-control-bar" class="hidden max-w-5xl mx-auto w-full mt-1 px-3 py-2 rounded-2xl bg-slate-900/95 border border-cyan-500/45 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs text-white">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shrink-0">
+            <span>🧩</span>
+            <span id="puzzlaroo-bar-brand-label">Puzzlaroo!</span>
+          </span>
+          <span id="puzzlaroo-bar-status" class="text-[11px] font-bold text-cyan-200 truncate">
+            Flip cards to shatter into 6 raised 3D pieces • Drag &amp; Tap to Rotate!
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 ml-auto pb-0.5">
+          <button type="button" id="puzzlaroo-flip-all-btn" onclick="handlePuzzlarooFlipAllBtn()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-puzzle-piece"></i>
+            <span id="puzzlaroo-flip-all-label">Flip All Cards</span>
+          </button>
+          <button type="button" id="puzzlaroo-explode-btn" onclick="handlePuzzlarooExplodeNowBtn()" class="btn-3d-metallic-red hidden px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-burst"></i>
+            <span id="puzzlaroo-explode-label">Boom &amp; Deal New</span>
           </button>
         </div>
       </div>
@@ -3460,10 +3597,10 @@
   <!-- Fun Animated Welcome Splash Screen for First-Time Users -->
   <div id="welcome-tutorial-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="declineInitialTutorial()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
-    <div class="relative w-full max-w-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/60 rounded-3xl p-4 sm:p-6 shadow-[0_0_50px_rgba(99,102,241,0.45)] z-10 text-center text-white space-y-3.5 max-h-[92vh] overflow-y-auto custom-scroll">
-      <div class="flex flex-col items-center gap-2">
+    <div class="relative w-full max-w-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/60 rounded-3xl p-4 sm:p-5 shadow-[0_0_50px_rgba(99,102,241,0.45)] z-10 text-center text-white space-y-3 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex flex-col items-center gap-1.5">
         <div class="flex items-center justify-center gap-3">
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-lg shrink-0">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-lg shrink-0">
             <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center overflow-hidden">
               <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie Host" class="w-full h-full object-cover anim-grow-shrink">
             </div>
@@ -3477,79 +3614,125 @@
             </h2>
           </div>
         </div>
-        <p id="welcome-desc" class="text-xs text-slate-200/95 leading-relaxed max-w-lg">
-          Party questions, Knockaboom mystery doors, Clockomizer countdowns &amp; Langafun language flips all in one place!
+        <p id="welcome-desc" class="text-xs text-slate-200/95 leading-relaxed max-w-xl">
+          Party questions, Knockaboom mystery doors, Puzzlaroo 3D puzzles, Clockomizer countdowns &amp; Langafun language flips all in one place!
         </p>
       </div>
 
-      <!-- Interactive Funny Character Lineup + Character Picker -->
-      <div class="p-3 rounded-2xl bg-slate-950/65 border border-indigo-400/40 shadow-inner space-y-2">
+      <!-- Live Winner-Style Parade Stage with Nellie, Pets, Selected Character & Stunt Loops -->
+      <div id="welcome-parade-stage" class="welcome-parade-stage" aria-hidden="true">
+        <div class="winner-stage-floor"></div>
+        <div id="welcome-stunt-layer" class="stage-stunt-layer"></div>
+        <div id="welcome-stunt-fx-burst" class="stunt-fx-burst"></div>
+        <div id="welcome-parade-crew" class="walking-character">
+          <div id="welcome-parade-player-slot" class="parade-player-follower parade-jumper-unit" style="left: 0px;"></div>
+          <div id="welcome-pet-gp" class="pet-parade-follower parade-jumper-unit" style="left: 78px;"></div>
+          <div id="welcome-pet-tux" class="pet-parade-follower parade-jumper-unit" style="left: 126px;"></div>
+          <div id="welcome-pet-tabby" class="pet-parade-follower parade-jumper-unit" style="left: 176px;"></div>
+          <div id="welcome-pet-dog" class="pet-parade-follower parade-jumper-unit" style="left: 226px;"></div>
+          <div id="welcome-parade-host-nellie" class="parade-jumper-unit relative w-[96px] h-[98px] ml-auto shrink-0">
+            <div id="welcome-host-speech-bubble" class="host-speech-bubble">Let's Play FlipChatPlay!</div>
+            <span class="host-sparkle text-amber-300 text-xs" style="top: 8px; left: -6px;">✦</span>
+            <span class="host-sparkle text-pink-400 text-[10px]" style="top: 30px; left: -12px; animation-delay: 0.45s;">★</span>
+            <span class="host-sparkle text-cyan-300 text-[10px]" style="top: 14px; right: 2px; animation-delay: 0.8s;">✧</span>
+            <div class="host-floor-shadow"></div>
+            <div id="welcome-host-nellie-svg-wrap" class="w-full h-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Rotating Collectible Character Cards (Modal Full-Body Style) -->
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/70 border border-indigo-400/40 shadow-inner space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span id="welcome-pick-char-label" class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i>
-            <span>Tap a Character Doing Antics to Pick Yours!</span>
+          <span id="welcome-pick-char-label" class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 text-left">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300 shrink-0"></i>
+            <span>Tap a Rotating 3D Character Card to Pick Yours!</span>
           </span>
           <button type="button" onclick="randomizeWelcomeCharacters()" class="btn-3d-metallic-blue px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer select-none flex items-center gap-1 shrink-0">
             <i class="fa-solid fa-shuffle text-[9px]"></i>
-            <span id="welcome-shuffle-chars-label">More Crew</span>
+            <span id="welcome-shuffle-chars-label">Remix Crew</span>
           </button>
         </div>
-        <div id="welcome-char-stage" class="grid grid-cols-5 gap-1.5 sm:gap-2 pt-3 pb-1"></div>
+        <div id="welcome-char-stage" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2 pt-2 pb-1"></div>
         <div id="welcome-char-picked-note" class="text-[11px] font-bold text-emerald-300 min-h-[16px]">
           Player 1 Character Ready!
         </div>
       </div>
 
-      <!-- Dual Animated Preview: Card Flips / Knockaboom Doors + Langafun Wordplay -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-        <div class="p-2.5 rounded-2xl bg-gradient-to-br from-indigo-900/75 to-purple-950/85 border border-pink-400/45 flex items-center gap-3">
-          <div class="welcome-flip-stage w-20 h-20 shrink-0">
+      <!-- Triple Animated Preview: Flip Cards/Doors, Langafun Wordplay & Puzzlaroo 3D Puzzle -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-left">
+        <div class="p-2 rounded-2xl bg-gradient-to-br from-indigo-900/75 to-purple-950/85 border border-pink-400/45 flex items-center gap-2.5">
+          <div class="welcome-flip-stage w-16 h-16 shrink-0">
             <div class="welcome-flip-inner">
-              <div class="welcome-flip-face rounded-xl bg-gradient-to-br from-pink-600 via-purple-600 to-indigo-700 border-2 border-amber-300/80 flex flex-col items-center justify-center p-1.5 text-center shadow-lg">
-                <span class="text-lg leading-none">🃏</span>
-                <span class="text-[9px] font-black uppercase tracking-wider text-amber-200 mt-1">Tap to Flip!</span>
-                <span class="text-[8px] font-bold text-white/85">1 or 4 Cards</span>
+              <div class="welcome-flip-face rounded-xl bg-gradient-to-br from-pink-600 via-purple-600 to-indigo-700 border-2 border-amber-300/80 flex flex-col items-center justify-center p-1 text-center shadow-lg">
+                <span class="text-base leading-none">🃏</span>
+                <span class="text-[8px] font-black uppercase tracking-wider text-amber-200 mt-1">Flip!</span>
+                <span class="text-[7px] font-bold text-white/85">1 or 4</span>
               </div>
-              <div class="welcome-flip-face welcome-flip-face-back rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 border-2 border-white/80 flex flex-col items-center justify-center p-1.5 text-center shadow-lg">
-                <span class="text-lg leading-none">🚪</span>
-                <span class="text-[9px] font-black uppercase tracking-wider text-white mt-1">Knockaboom!</span>
-                <span class="text-[9px] font-black text-yellow-200">+5,000 PTS</span>
+              <div class="welcome-flip-face welcome-flip-face-back rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 border-2 border-white/80 flex flex-col items-center justify-center p-1 text-center shadow-lg">
+                <span class="text-base leading-none">🚪</span>
+                <span class="text-[8px] font-black uppercase tracking-wider text-white mt-1">Boom!</span>
+                <span class="text-[8px] font-black text-yellow-200">+5,000</span>
               </div>
             </div>
           </div>
           <div class="min-w-0 space-y-0.5">
-            <div id="welcome-cards-preview-title" class="text-xs font-black text-amber-300 uppercase tracking-wider">Flip Cards &amp; Mystery Doors</div>
-            <p id="welcome-cards-preview-desc" class="text-[11px] text-slate-200 leading-snug">
+            <div id="welcome-cards-preview-title" class="text-[11px] font-black text-amber-300 uppercase tracking-wider leading-tight">Flip Cards &amp; Mystery Doors</div>
+            <p id="welcome-cards-preview-desc" class="text-[10px] text-slate-200 leading-snug">
               Flip hilarious party topics, beat Clockomizer, or open mystery doors for up to 10,000 PTS!
             </p>
           </div>
         </div>
 
-        <div class="p-2.5 rounded-2xl bg-gradient-to-br from-cyan-950/80 to-emerald-950/80 border border-cyan-400/50 flex items-center gap-3">
-          <div class="welcome-flip-stage w-20 h-20 shrink-0">
+        <div class="p-2 rounded-2xl bg-gradient-to-br from-cyan-950/80 to-emerald-950/80 border border-cyan-400/50 flex items-center gap-2.5">
+          <div class="welcome-flip-stage w-16 h-16 shrink-0">
             <div class="welcome-flip-inner" style="animation-delay: -2.6s;">
-              <div class="welcome-flip-face rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-600 border-2 border-white/80 flex flex-col items-center justify-center p-1.5 text-center shadow-lg">
-                <span class="text-base leading-none">🐸</span>
-                <span id="welcome-lingo-word-front" class="text-xs font-black text-white mt-0.5 leading-tight">&iexcl;Hola!</span>
-                <span class="text-[8px] font-black uppercase tracking-wider text-slate-950 bg-amber-300 px-1.5 rounded-full mt-0.5">Langafun</span>
+              <div class="welcome-flip-face rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-600 border-2 border-white/80 flex flex-col items-center justify-center p-1 text-center shadow-lg">
+                <span class="text-sm leading-none">🐸</span>
+                <span id="welcome-lingo-word-front" class="text-[11px] font-black text-white mt-0.5 leading-tight">&iexcl;Hola!</span>
+                <span class="text-[7px] font-black uppercase tracking-wider text-slate-950 bg-amber-300 px-1 rounded-full mt-0.5">Langafun</span>
               </div>
-              <div class="welcome-flip-face welcome-flip-face-back rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 border-2 border-cyan-200/90 flex flex-col items-center justify-center p-1.5 text-center shadow-lg">
-                <span class="text-base leading-none">🗣️</span>
-                <span id="welcome-lingo-word-back" class="text-xs font-black text-yellow-200 mt-0.5 leading-tight">Hello!</span>
-                <span class="text-[8px] font-bold text-white/90 mt-0.5">Flip &amp; Learn!</span>
+              <div class="welcome-flip-face welcome-flip-face-back rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 border-2 border-cyan-200/90 flex flex-col items-center justify-center p-1 text-center shadow-lg">
+                <span class="text-sm leading-none">🗣️</span>
+                <span id="welcome-lingo-word-back" class="text-[11px] font-black text-yellow-200 mt-0.5 leading-tight">Hello!</span>
+                <span class="text-[7px] font-bold text-white/90 mt-0.5">Flip &amp; Learn</span>
               </div>
             </div>
           </div>
           <div class="min-w-0 space-y-0.5">
-            <div id="welcome-lingo-preview-title" class="text-xs font-black text-cyan-300 uppercase tracking-wider">Play on Words with Langafun</div>
-            <p id="welcome-lingo-preview-desc" class="text-[11px] text-slate-200 leading-snug">
+            <div id="welcome-lingo-preview-title" class="text-[11px] font-black text-cyan-300 uppercase tracking-wider leading-tight">Play on Words with Langafun</div>
+            <p id="welcome-lingo-preview-desc" class="text-[10px] text-slate-200 leading-snug">
               1,000 words in 8 languages! Hear it, guess it, flip to check, or flip back to study again!
+            </p>
+          </div>
+        </div>
+
+        <div class="p-2 rounded-2xl bg-gradient-to-br from-amber-950/75 to-slate-900/90 border border-amber-400/50 flex items-center gap-2.5">
+          <div class="w-16 h-16 rounded-xl bg-slate-950 border-t border-white/40 border-b-4 border-slate-950 flex flex-col items-center justify-center p-1 text-center shrink-0 relative">
+            <svg viewBox="0 0 60 54" class="w-12 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(-3 2) rotate(-8 18 22)">
+                <rect x="6" y="10" width="22" height="20" rx="4" fill="#020617" transform="translate(0 3)"/>
+                <rect x="6" y="10" width="22" height="20" rx="4" fill="#4f46e5" stroke="#e0e7ff" stroke-width="1.2"/>
+                <circle cx="29" cy="20" r="4.2" fill="#4f46e5" stroke="#e0e7ff" stroke-width="1.1"/>
+              </g>
+              <g transform="translate(4 -1) rotate(10 42 26)">
+                <rect x="30" y="16" width="22" height="20" rx="4" fill="#020617" transform="translate(0 3)"/>
+                <rect x="30" y="16" width="22" height="20" rx="4" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2"/>
+                <circle cx="41" cy="37" r="4.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/>
+              </g>
+            </svg>
+            <span class="text-[7px] font-black uppercase tracking-wider text-amber-300 leading-none">6 Pieces 💥</span>
+          </div>
+          <div class="min-w-0 space-y-0.5">
+            <div id="welcome-puzzle-preview-title" class="text-[11px] font-black text-amber-300 uppercase tracking-wider leading-tight">Puzzlaroo! 3D Jigsaw Boom</div>
+            <p id="welcome-puzzle-preview-desc" class="text-[10px] text-slate-200 leading-snug">
+              Flip all 4 cards (or 1), drag &amp; rotate 6 raised 3D pieces per card, snap them together &amp; watch them BOOM!
             </p>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-1 pb-1">
+      <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-0.5 pb-1">
         <button id="welcome-decline-btn" onclick="declineInitialTutorial()" class="btn-3d-metallic-emerald w-full sm:flex-1 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-play"></i>
           <span id="welcome-decline-label">Jump Right In &amp; Play!</span>
@@ -3707,8 +3890,8 @@
         </button>
       </div>
 
-      <!-- Mode Track Selector (Game Mode vs Party Mode vs Langafun vs Knockaboom) -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-2 pb-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+      <!-- Mode Track Selector (Game Mode vs Party Mode vs Langafun vs Knockaboom vs Puzzlaroo) -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-2 pb-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
         <button id="tut-track-game" onclick="setTutorialStep(0)" class="btn-3d-metallic-emerald py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none">
           <i class="fa-solid fa-gamepad"></i>
           <span id="tut-track-game-label" class="truncate">Game Mode</span>
@@ -3724,6 +3907,10 @@
         <button id="tut-track-knock" onclick="setTutorialStep(10)" class="btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
           <span>🚪</span>
           <span id="tut-track-knock-label" class="truncate">Knockaboom</span>
+        </button>
+        <button id="tut-track-puzzle" onclick="setTutorialStep(12)" class="col-span-2 sm:col-span-1 btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
+          <span>🧩</span>
+          <span id="tut-track-puzzle-label" class="truncate">Puzzlaroo</span>
         </button>
       </div>
 
@@ -3791,7 +3978,7 @@
           <div>
             <label for="game-qpr-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
               <span>Questions / Round</span>
-              <i id="game-qpr-lock-icon" class="hidden fa-solid fa-lock text-[9px] text-amber-500" title="Locked to 1 per round in Knockaboom &amp; Langafun"></i>
+              <i id="game-qpr-lock-icon" class="hidden fa-solid fa-lock text-[9px] text-amber-500" title="Locked to 1 per round in Knockaboom, Langafun &amp; Puzzlaroo"></i>
             </label>
             <input id="game-qpr-input" type="number" min="1" max="25" value="1" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
           </div>
@@ -3841,7 +4028,7 @@
             </div>
           </div>
           <p id="gm-points-lingo-note" class="hidden text-[10px] font-semibold text-cyan-700 dark:text-cyan-300">
-            Langafun uses 10 - 100 PTS cards; this custom hundreds range applies to Topics &amp; Knockaboom!
+            Langafun uses 10 - 100 PTS cards; this custom hundreds range applies to Topics, Knockaboom &amp; Puzzlaroo!
           </p>
         </div>
 
@@ -3852,6 +4039,7 @@
               <span id="setup-card-view-label">Card Mode</span>
             </span>
             <span id="setup-card-view-knock-note" class="hidden text-[10px] font-bold text-amber-600 dark:text-amber-300">(Knockaboom uses Doors)</span>
+            <span id="setup-card-view-puzzlaroo-note" class="hidden text-[10px] font-bold text-cyan-600 dark:text-cyan-300">(Each card breaks into 6 3D pieces!)</span>
           </div>
           <div class="inline-flex items-center gap-2 p-1.5 rounded-xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80">
             <button type="button" id="setup-view-1-btn" onclick="setLayoutViewFromSetup(1)" aria-pressed="false" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-85">
@@ -3955,6 +4143,30 @@
             </span>
           </button>
         </div>
+
+        <div class="pt-2.5 pb-1 border-t border-emerald-400/25 dark:border-emerald-500/25">
+          <button type="button" id="game-mode-puzzlaroo-toggle" role="switch" aria-checked="false" onclick="togglePuzzlarooMode()" class="toggle-3d-metallic-card w-full min-h-[54px] px-3.5 py-2 rounded-xl flex items-center justify-between gap-3 cursor-pointer select-none touch-manipulation text-left">
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
+                  <span>🧩</span> <span>Play Puzzlaroo!</span>
+                </span>
+                <span id="puzzlaroo-mode-status-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner">
+                  Off
+                </span>
+              </div>
+              <span class="text-[11px] font-semibold text-slate-200/90 leading-tight mt-0.5">
+                3D Jigsaw Mode! Flips all cards &amp; breaks each into 6 raised pieces, then BOOMS!
+              </span>
+            </div>
+
+            <span id="puzzlaroo-switch-track" class="switch-track-3d-metallic relative inline-flex items-center w-14 h-8 rounded-full px-1 border-2 border-amber-300/85 transition-all duration-200 shrink-0">
+              <span id="puzzlaroo-switch-thumb" class="switch-thumb-3d-chrome w-6 h-6 rounded-full transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]">
+                🧩
+              </span>
+            </span>
+          </button>
+        </div>
       </div>
 
       <p id="scores-modal-desc" class="text-xs text-slate-500 dark:text-slate-400">
@@ -3997,7 +4209,7 @@
 
   <!-- Floating Character Hover Zoom Preview -->
   <div id="score-char-hover-zoom" class="hidden fixed z-[90] pointer-events-none rounded-2xl bg-white dark:bg-slate-900 border-2 border-indigo-400 dark:border-cyan-400 shadow-2xl p-2.5 flex flex-col items-center gap-1.5 transition-opacity duration-150">
-    <div id="score-char-hover-svg" class="w-24 h-24 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-1.5 flex items-center justify-center overflow-hidden"></div>
+    <div id="score-char-hover-svg" class="w-28 h-32 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-1.5 flex items-center justify-center overflow-hidden"></div>
     <span id="score-char-hover-name" class="text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">Character</span>
   </div>
 
@@ -4949,6 +5161,7 @@
       enabled: false,
       stacyMode: 0,
       knockarooMode: false,
+      puzzlarooMode: false,
       totalRounds: 5,
       questionsPerRound: 1,
       pointsMin: DEFAULT_POINTS_MIN,
@@ -4961,8 +5174,14 @@
     }));
     gameState.stacyMode = Number(gameState.stacyMode) === 1 ? 1 : 0;
     gameState.knockarooMode = Boolean(gameState.knockarooMode);
+    gameState.puzzlarooMode = Boolean(gameState.puzzlarooMode);
+    if (gameState.knockarooMode) {
+      gameState.puzzlarooMode = false;
+    } else if (gameState.puzzlarooMode && typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
+      gameState.puzzlarooMode = false;
+    }
     gameState.totalRounds = Math.max(1, parseInt(gameState.totalRounds) || 5);
-    gameState.questionsPerRound = gameState.knockarooMode ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
+    gameState.questionsPerRound = (gameState.knockarooMode || gameState.puzzlarooMode) ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
     var initRange = normalizePointsRange(gameState.pointsMin, gameState.pointsMax);
     gameState.pointsMin = initRange.min;
     gameState.pointsMax = initRange.max;
@@ -4990,6 +5209,10 @@
 
     function isKnockarooActive() {
       return Boolean(gameState.enabled && gameState.knockarooMode);
+    }
+
+    function isPuzzlarooActive() {
+      return Boolean(gameState.puzzlarooMode && !gameState.knockarooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
@@ -5232,17 +5455,19 @@
         privacyLink: "Privacy Policy",
         welcomeBadge: "Welcome to FlipChatPlay",
         welcomeTitle: "Pick Your Crew, Flip Cards & Play!",
-        welcomeDesc: "Party questions, Knockaboom mystery doors, Clockomizer countdowns & Langafun language flips all in one place!",
+        welcomeDesc: "Party topics, Puzzlaroo 3D card puzzles, Knockaboom mystery doors, Clockomizer countdowns & Langafun language flips all in one place!",
         welcomeNo: "Jump Right In & Play!",
         welcomeYes: "Watch Quick Tutorial",
-        welcomePickChar: "Tap a Character Doing Antics to Pick Yours!",
-        welcomeShuffleCrew: "More Crew",
+        welcomePickChar: "Tap Any Spinning 3D Character Card to Pick Player 1!",
+        welcomeShuffleCrew: "Shuffle Antics",
         welcomeCharReady: "Player 1 Character Ready!",
         welcomeCharPicked: "{name} picked {char} for Player 1!",
         welcomeCardsTitle: "Flip Cards & Mystery Doors",
-        welcomeCardsDesc: "Flip hilarious party topics, beat Clockomizer, or open mystery doors for up to 10,000 PTS!",
+        welcomeCardsDesc: "Flip hilarious party topics, beat Clockomizer, or open doors for up to 10,000 PTS!",
         welcomeLingoTitle: "Play on Words with Langafun",
         welcomeLingoDesc: "1,000 words in 8 languages! Hear it, guess it, flip to check, or flip back to study again!",
+        welcomePuzzleTitle: "Puzzlaroo! 3D Jigsaw Boom",
+        welcomePuzzleDesc: "Flip all 4 cards (or 1), drag & tap-rotate 6 raised 3D pieces per card, and BOOM!",
         presetsTitle: "Choose a Preset Mix",
         presetsSubtitle: "Pick a curated vibe to automatically select matching decks:",
         categoriesTitle: "Select Question Categories",
@@ -5304,6 +5529,7 @@
         deckTopics: "Topics",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "Puzzlaroo!",
         step1GameType: "Step 1. Game Type",
         step2Mode: "Step 2. Mode",
         step2ModeDirect: "Step 2. Skipped",
@@ -5311,10 +5537,13 @@
         step3CardsAuto: "Step 3. Doors Auto",
         deckFilterChip: "Choose Presets or Any Category",
         tutTrackLingo: "Langafun",
+        tutTrackPuzzle: "Puzzlaroo",
         lingoPresetsTitle: "Choose a Vocabulary Preset",
         lingoCategoriesTitle: "Select Learning Categories",
         lingoGoBack: "Go Back",
-        lingoGoBackTitle: "Flip back to learning word"
+        lingoGoBackTitle: "Flip back to learning word",
+        puzzlarooFlipAll: "Flip All Cards",
+        puzzlarooExplodeNew: "Boom & Deal New"
       },
       es: {
         tagline: "¡A CHARLAR SE HA DICHO!",
@@ -5355,17 +5584,19 @@
         privacyLink: "Política de Privacidad",
         welcomeBadge: "Bienvenido a FlipChatPlay",
         welcomeTitle: "¡Elige tu Personaje, Gira Cartas y Juega!",
-        welcomeDesc: "¡Preguntas de fiesta, puertas misteriosas Knockaboom, reloj Clockomizer y cartas de idiomas Langafun en un solo lugar!",
+        welcomeDesc: "¡Preguntas de fiesta, rompecabezas 3D Puzzlaroo, puertas Knockaboom, reloj Clockomizer e idiomas Langafun en un solo lugar!",
         welcomeNo: "¡Entrar y Jugar Ya!",
         welcomeYes: "Ver Tutorial Rápido",
-        welcomePickChar: "¡Toca un personaje haciendo travesuras para elegir el tuyo!",
-        welcomeShuffleCrew: "Más Equipo",
+        welcomePickChar: "¡Toca cualquier carta 3D giratoria para elegir al Jugador 1!",
+        welcomeShuffleCrew: "Mezclar",
         welcomeCharReady: "¡Personaje del Jugador 1 Listo!",
         welcomeCharPicked: "¡{name} eligió a {char} para el Jugador 1!",
         welcomeCardsTitle: "Gira Cartas y Puertas Misteriosas",
         welcomeCardsDesc: "¡Voltea temas divertidos, vence a Clockomizer o abre puertas por hasta 10,000 PTS!",
         welcomeLingoTitle: "Juega con Palabras en Langafun",
         welcomeLingoDesc: "¡1,000 palabras en 8 idiomas! Escucha, adivina, voltea y regresa para repasar!",
+        welcomePuzzleTitle: "¡Puzzlaroo! Rompecabezas 3D",
+        welcomePuzzleDesc: "¡Voltea las 4 cartas (o 1), mueve y gira 6 piezas 3D por carta y hazlas explotar!",
         presetsTitle: "Elige un Modo Predefinido",
         presetsSubtitle: "Selecciona un ambiente para activar los mazos correspondientes:",
         categoriesTitle: "Selecciona Categorías de Preguntas",
@@ -5427,6 +5658,7 @@
         deckTopics: "Temas",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "¡Puzzlaroo!",
         step1GameType: "Paso 1. Tipo",
         step2Mode: "Paso 2. Modo",
         step2ModeDirect: "Paso 2. Omitido",
@@ -5434,10 +5666,13 @@
         step3CardsAuto: "Paso 3. Puertas",
         deckFilterChip: "Elige Mix o Categoría",
         tutTrackLingo: "Langafun",
+        tutTrackPuzzle: "Puzzlaroo",
         lingoPresetsTitle: "Elige un Mix de Vocabulario",
         lingoCategoriesTitle: "Categorías de Aprendizaje",
         lingoGoBack: "Volver",
-        lingoGoBackTitle: "Voltear a la palabra de estudio"
+        lingoGoBackTitle: "Voltear a la palabra de estudio",
+        puzzlarooFlipAll: "Voltear Todas",
+        puzzlarooExplodeNew: "Explotar y Nuevo"
       },
       fr: {
         tagline: "À NOUS LA DISCUSSION !",
@@ -5478,17 +5713,19 @@
         privacyLink: "Confidentialité",
         welcomeBadge: "Bienvenue sur FlipChatPlay",
         welcomeTitle: "Choisis ton Perso, Retourne & Joue !",
-        welcomeDesc: "Sujets festifs, portes mystères Knockaboom, chrono Clockomizer et cartes de langues Langafun réunis au même endroit !",
+        welcomeDesc: "Sujets festifs, puzzles 3D Puzzlaroo, portes Knockaboom, chrono Clockomizer et cartes Langafun réunis au même endroit !",
         welcomeNo: "Entrer et Jouer !",
         welcomeYes: "Voir le Tutoriel Rapide",
-        welcomePickChar: "Touche un personnage en train de faire le fou pour le choisir !",
-        welcomeShuffleCrew: "Autre Équipe",
+        welcomePickChar: "Touche une carte 3D rotative pour choisir le Joueur 1 !",
+        welcomeShuffleCrew: "Mélanger",
         welcomeCharReady: "Perso Joueur 1 Prêt !",
         welcomeCharPicked: "{name} a choisi {char} pour Joueur 1 !",
         welcomeCardsTitle: "Cartes & Portes Mystères",
         welcomeCardsDesc: "Retourne des sujets drôles, bats Clockomizer ou ouvre des portes jusqu'à 10 000 PTS !",
         welcomeLingoTitle: "Jeux de Mots avec Langafun",
         welcomeLingoDesc: "1 000 mots en 8 langues ! Écoute, devine, retourne et reviens en arrière pour réviser !",
+        welcomePuzzleTitle: "Puzzlaroo ! Puzzle 3D Boom",
+        welcomePuzzleDesc: "Retourne les 4 cartes (ou 1), place 6 pièces 3D par carte et BOUM !",
         presetsTitle: "Choisir un Mix",
         presetsSubtitle: "Sélectionnez une ambiance pour activer les paquets associés :",
         categoriesTitle: "Choisir les Catégories",
@@ -5550,6 +5787,7 @@
         deckTopics: "Sujets",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom !",
+        deckPuzzlaroo: "Puzzlaroo !",
         step1GameType: "Étape 1. Jeu",
         step2Mode: "Étape 2. Mode",
         step2ModeDirect: "Étape 2. Sauté",
@@ -5557,10 +5795,13 @@
         step3CardsAuto: "Étape 3. Portes",
         deckFilterChip: "Choisir Mix ou Catégorie",
         tutTrackLingo: "Langafun",
+        tutTrackPuzzle: "Puzzlaroo",
         lingoPresetsTitle: "Choisir un Mix Vocabulaire",
         lingoCategoriesTitle: "Catégories d'Apprentissage",
         lingoGoBack: "Retour",
-        lingoGoBackTitle: "Revenir au mot appris"
+        lingoGoBackTitle: "Revenir au mot appris",
+        puzzlarooFlipAll: "Tout Retourner",
+        puzzlarooExplodeNew: "Boum & Nouveau"
       },
       de: {
         tagline: "LASST UNS REDEN!",
@@ -5601,17 +5842,19 @@
         privacyLink: "Datenschutz",
         welcomeBadge: "Willkommen bei FlipChatPlay",
         welcomeTitle: "Wähle deine Crew, Drehe & Spiele!",
-        welcomeDesc: "Party-Fragen, Knockaboom-Geheimtüren, Clockomizer-Timer & Langafun-Sprachkarten an einem Ort!",
+        welcomeDesc: "Party-Fragen, 3D-Puzzles in Puzzlaroo, Knockaboom-Türen, Clockomizer-Timer & Langafun-Sprachkarten an einem Ort!",
         welcomeNo: "Direkt Loslegen & Spielen!",
         welcomeYes: "Kurze Anleitung Ansehen",
-        welcomePickChar: "Tippe auf eine lustige Figur, um deinen Charakter zu wählen!",
-        welcomeShuffleCrew: "Mehr Crew",
+        welcomePickChar: "Tippe auf eine drehende 3D-Karte für Spieler 1!",
+        welcomeShuffleCrew: "Mischen",
         welcomeCharReady: "Spieler 1 Charakter Bereit!",
         welcomeCharPicked: "{name} hat {char} für Spieler 1 gewählt!",
         welcomeCardsTitle: "Karten & Geheimtüren",
         welcomeCardsDesc: "Drehe lustige Themen, schlage Clockomizer oder öffne Türen für bis zu 10.000 PKT!",
         welcomeLingoTitle: "Wortspiel mit Langafun",
         welcomeLingoDesc: "1.000 Wörter in 8 Sprachen! Hören, raten, umdrehen und wieder zurück zum Üben!",
+        welcomePuzzleTitle: "Puzzlaroo! 3D-Puzzle-Boom",
+        welcomePuzzleDesc: "Drehe alle 4 Karten (oder 1), ordne 6 3D-Teile pro Karte und BUMM!",
         presetsTitle: "Preset-Mix wählen",
         presetsSubtitle: "Wähle eine Stimmung für passende Kartendecks:",
         categoriesTitle: "Kategorien Auswählen",
@@ -5673,6 +5916,7 @@
         deckTopics: "Themen",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "Puzzlaroo!",
         step1GameType: "Schritt 1. Typ",
         step2Mode: "Schritt 2. Modus",
         step2ModeDirect: "Schritt 2. Skip",
@@ -5680,10 +5924,13 @@
         step3CardsAuto: "Schritt 3. Türen",
         deckFilterChip: "Mix oder Kategorie wählen",
         tutTrackLingo: "Langafun",
+        tutTrackPuzzle: "Puzzlaroo",
         lingoPresetsTitle: "Vokabel-Mix Wählen",
         lingoCategoriesTitle: "Lern-Kategorien",
         lingoGoBack: "Zurück",
-        lingoGoBackTitle: "Zurück zum Lernwort drehen"
+        lingoGoBackTitle: "Zurück zum Lernwort drehen",
+        puzzlarooFlipAll: "Alle Drehen",
+        puzzlarooExplodeNew: "Bumm & Neu"
       },
       pt: {
         tagline: "BORA CONVERSAR!",
@@ -5724,17 +5971,19 @@
         privacyLink: "Privacidade",
         welcomeBadge: "Bem-vindo ao FlipChatPlay",
         welcomeTitle: "Escolha sua Turma, Vire Cartas e Jogue!",
-        welcomeDesc: "Perguntas divertidas, portas misteriosas Knockaboom, relógio Clockomizer e idiomas no Langafun tudo aqui!",
+        welcomeDesc: "Perguntas divertidas, quebra-cabeças 3D Puzzlaroo, portas Knockaboom, relógio Clockomizer e Langafun tudo aqui!",
         welcomeNo: "Entrar e Jogar Agora!",
         welcomeYes: "Ver Tutorial Rápido",
-        welcomePickChar: "Toque em um personagem fazendo graça para escolher o seu!",
-        welcomeShuffleCrew: "Mais Turma",
+        welcomePickChar: "Toque em uma carta 3D giratória para escolher o Jogador 1!",
+        welcomeShuffleCrew: "Misturar",
         welcomeCharReady: "Personagem do Jogador 1 Pronto!",
         welcomeCharPicked: "{name} escolheu {char} para o Jogador 1!",
         welcomeCardsTitle: "Cartas e Portas Misteriosas",
         welcomeCardsDesc: "Vire temas incríveis, vença o Clockomizer ou abra portas por até 10.000 PTS!",
         welcomeLingoTitle: "Brinque com Palavras no Langafun",
         welcomeLingoDesc: "1.000 palavras em 8 idiomas! Ouça, adivinhe, vire e volte para revisar!",
+        welcomePuzzleTitle: "Puzzlaroo! Quebra-Cabeça 3D",
+        welcomePuzzleDesc: "Vire as 4 cartas (ou 1), encaixe 6 peças 3D por carta e BUM!",
         presetsTitle: "Escolha um Mix",
         presetsSubtitle: "Selecione um estilo para ativar os baralhos:",
         categoriesTitle: "Selecionar Categorias",
@@ -5796,6 +6045,7 @@
         deckTopics: "Temas",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "Puzzlaroo!",
         step1GameType: "Passo 1. Tipo",
         step2Mode: "Passo 2. Modo",
         step2ModeDirect: "Passo 2. Pulado",
@@ -5803,10 +6053,13 @@
         step3CardsAuto: "Passo 3. Portas",
         deckFilterChip: "Escolha Mix ou Categoria",
         tutTrackLingo: "Langafun",
+        tutTrackPuzzle: "Puzzlaroo",
         lingoPresetsTitle: "Escolha um Mix de Vocabulário",
         lingoCategoriesTitle: "Categorias de Aprendizado",
         lingoGoBack: "Voltar",
-        lingoGoBackTitle: "Voltar para a palavra"
+        lingoGoBackTitle: "Voltar para a palavra",
+        puzzlarooFlipAll: "Virar Todas",
+        puzzlarooExplodeNew: "Bum e Novo"
       },
       it: {
         tagline: "FACCIAMO DUE CHIACCHIERE!",
@@ -5847,17 +6100,19 @@
         privacyLink: "Privacy",
         welcomeBadge: "Benvenuto su FlipChatPlay",
         welcomeTitle: "Scegli la Squadra, Gira & Gioca!",
-        welcomeDesc: "Domande festa, porte misteriose Knockaboom, conto alla rovescia Clockomizer e lingue con Langafun!",
+        welcomeDesc: "Domande festa, puzzle 3D Puzzlaroo, porte Knockaboom, conto alla rovescia Clockomizer e lingue con Langafun!",
         welcomeNo: "Entra e Gioca Subito!",
         welcomeYes: "Guarda il Tutorial Rapido",
-        welcomePickChar: "Tocca un personaggio scatenato per scegliere il tuo!",
-        welcomeShuffleCrew: "Altra Crew",
+        welcomePickChar: "Tocca una carta 3D rotante per scegliere il Giocatore 1!",
+        welcomeShuffleCrew: "Mescola",
         welcomeCharReady: "Personaggio Giocatore 1 Pronto!",
         welcomeCharPicked: "{name} ha scelto {char} per Giocatore 1!",
         welcomeCardsTitle: "Carte e Porte Misteriose",
         welcomeCardsDesc: "Gira carte divertenti, batti Clockomizer o apri porte fino a 10.000 PT!",
         welcomeLingoTitle: "Gioca con le Parole su Langafun",
         welcomeLingoDesc: "1.000 parole in 8 lingue! Ascolta, indovina, gira e torna indietro per ripassare!",
+        welcomePuzzleTitle: "Puzzlaroo! Puzzle 3D Boom",
+        welcomePuzzleDesc: "Gira tutte e 4 le carte (o 1), sposta e ruota 6 pezzi 3D per carta e BOOM!",
         presetsTitle: "Scegli un Mix",
         presetsSubtitle: "Seleziona un tema per attivare i mazzi:",
         categoriesTitle: "Seleziona Categorie",
@@ -5919,6 +6174,7 @@
         deckTopics: "Argomenti",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "Puzzlaroo!",
         step1GameType: "Passo 1. Tipo",
         step2Mode: "Passo 2. Mod.",
         step2ModeDirect: "Passo 2. Saltato",
@@ -5926,10 +6182,13 @@
         step3CardsAuto: "Passo 3. Porte",
         deckFilterChip: "Scegli Mix o Categoria",
         tutTrackLingo: "Langafun",
+        tutTrackPuzzle: "Puzzlaroo",
         lingoPresetsTitle: "Scegli un Mix Lessico",
         lingoCategoriesTitle: "Categorie di Apprendimento",
         lingoGoBack: "Indietro",
-        lingoGoBackTitle: "Torna alla parola da imparare"
+        lingoGoBackTitle: "Torna alla parola da imparare",
+        puzzlarooFlipAll: "Gira Tutte",
+        puzzlarooExplodeNew: "Boom e Nuovo"
       },
       sv: {
         tagline: "NU SNACKAR VI!",
@@ -5970,17 +6229,19 @@
         privacyLink: "Integritetspolicy",
         welcomeBadge: "Välkommen till FlipChatPlay",
         welcomeTitle: "Välj Ditt Gäng, Vänd Kort & Spela!",
-        welcomeDesc: "Festfrågor, Knockaboom-dörrar, Clockomizer-klockan & Langafun-språkkort på samma ställe!",
+        welcomeDesc: "Festfrågor, Puzzlaroo 3D-pussel, Knockaboom-dörrar, Clockomizer-klockan & Langafun på samma ställe!",
         welcomeNo: "Hoppa In & Spela!",
         welcomeYes: "Se Snabbguide",
-        welcomePickChar: "Tryck på en tokig figur för att välja din!",
-        welcomeShuffleCrew: "Fler Figurer",
+        welcomePickChar: "Tryck på ett snurrande 3D-kort för att välja Spelare 1!",
+        welcomeShuffleCrew: "Blanda",
         welcomeCharReady: "Spelare 1 Figur Redo!",
         welcomeCharPicked: "{name} valde {char} till Spelare 1!",
         welcomeCardsTitle: "Vänd Kort & Hemliga Dörrar",
         welcomeCardsDesc: "Vänd roliga kort, slå Clockomizer eller öppna dörrar för upp till 10 000 PTS!",
         welcomeLingoTitle: "Lek med Ord i Langafun",
         welcomeLingoDesc: "1 000 ord på 8 språk! Lyssna, gissa, vänd och vänd tillbaka för att öva igen!",
+        welcomePuzzleTitle: "Puzzlaroo! 3D-Pusselboom",
+        welcomePuzzleDesc: "Vänd alla 4 kort (eller 1), dra & snurra 6 3D-bitar per kort och BOOM!",
         presetsTitle: "Välj en Förinställning",
         presetsSubtitle: "Välj en stil för att automatiskt välja kortlekar:",
         categoriesTitle: "Välj Kategorier",
@@ -5994,6 +6255,7 @@
         tutTrackParty: "Festläge",
         tutTrackLingo: "Langafun",
         tutTrackKnock: "Knockaboom",
+        tutTrackPuzzle: "Puzzlaroo",
         tutLookHere: "Markerat Område",
         tutStepLabel: "Steg",
         tutOfLabel: "av",
@@ -6043,6 +6305,7 @@
         deckTopics: "Ämnen",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "Puzzlaroo!",
         step1GameType: "Steg 1. Speltyp",
         step2Mode: "Steg 2. Läge",
         step2ModeDirect: "Steg 2. Hoppas",
@@ -6052,7 +6315,9 @@
         lingoPresetsTitle: "Välj Ordlista-Mix",
         lingoCategoriesTitle: "Välj Språkkategorier",
         lingoGoBack: "Tillbaka",
-        lingoGoBackTitle: "Vänd tillbaka till övningsordet"
+        lingoGoBackTitle: "Vänd tillbaka till övningsordet",
+        puzzlarooFlipAll: "Vänd Alla Kort",
+        puzzlarooExplodeNew: "Boom & Nytt"
       },
       nl: {
         tagline: "LATEN WE KLETSEN!",
@@ -6093,17 +6358,19 @@
         privacyLink: "Privacybeleid",
         welcomeBadge: "Welkom bij FlipChatPlay",
         welcomeTitle: "Kies je Crew, Draai Kaarten & Speel!",
-        welcomeDesc: "Feestvragen, Knockaboom-mysteriedeuren, Clockomizer-aftellen & Langafun-taalkaarten op één plek!",
+        welcomeDesc: "Feestvragen, Puzzlaroo 3D-puzzels, Knockaboom-deuren, Clockomizer-aftellen & Langafun-taalkaarten op één plek!",
         welcomeNo: "Direct Spelen!",
         welcomeYes: "Bekijk Korte Uitleg",
-        welcomePickChar: "Tik op een gek figuurtje om jouw speler te kiezen!",
-        welcomeShuffleCrew: "Meer Crew",
+        welcomePickChar: "Tik op een draaiend 3D-karakterkaartje om Speler 1 te kiezen!",
+        welcomeShuffleCrew: "Schudden",
         welcomeCharReady: "Speler 1 Karakter Klaar!",
         welcomeCharPicked: "{name} koos {char} voor Speler 1!",
         welcomeCardsTitle: "Kaarten & Mysteriedeuren",
         welcomeCardsDesc: "Draai leuke onderwerpen, versla Clockomizer of open deuren tot 10.000 PTN!",
         welcomeLingoTitle: "Speel met Woorden in Langafun",
         welcomeLingoDesc: "1.000 woorden in 8 talen! Luister, raad, draai om en draai terug om opnieuw te leren!",
+        welcomePuzzleTitle: "Puzzlaroo! 3D-Puzzelboem",
+        welcomePuzzleDesc: "Draai alle 4 kaarten (of 1), sleep & draai 6 3D-stukjes per kaart en BOEM!",
         presetsTitle: "Kies een Mix",
         presetsSubtitle: "Kies een thema om bijpassende kaarten te selecteren:",
         categoriesTitle: "Kies Categorieën",
@@ -6117,6 +6384,7 @@
         tutTrackParty: "Feestmodus",
         tutTrackLingo: "Langafun",
         tutTrackKnock: "Knockaboom",
+        tutTrackPuzzle: "Puzzlaroo",
         tutLookHere: "Uitgelicht",
         tutStepLabel: "Stap",
         tutOfLabel: "van",
@@ -6166,6 +6434,7 @@
         deckTopics: "Thema's",
         deckLingo: "Langafun",
         deckKnockaroo: "Knockaboom!",
+        deckPuzzlaroo: "Puzzlaroo!",
         step1GameType: "Stap 1. Speltype",
         step2Mode: "Stap 2. Modus",
         step2ModeDirect: "Stap 2. Skip",
@@ -6175,7 +6444,9 @@
         lingoPresetsTitle: "Kies Woordenschat-Mix",
         lingoCategoriesTitle: "Kies Leercategorieën",
         lingoGoBack: "Terug",
-        lingoGoBackTitle: "Draai terug naar het leerwoord"
+        lingoGoBackTitle: "Draai terug naar het leerwoord",
+        puzzlarooFlipAll: "Draai Alles Om",
+        puzzlarooExplodeNew: "Boem & Nieuw"
       }
     };
 
@@ -6778,6 +7049,8 @@
       setText("welcome-cards-preview-desc", t("welcomeCardsDesc"));
       setText("welcome-lingo-preview-title", t("welcomeLingoTitle"));
       setText("welcome-lingo-preview-desc", t("welcomeLingoDesc"));
+      setText("welcome-puzzle-preview-title", t("welcomePuzzleTitle"));
+      setText("welcome-puzzle-preview-desc", t("welcomePuzzleDesc"));
 
       setHtml("presets-modal-title", '<i class="fa-solid fa-sliders text-indigo-500"></i> ' + (isLingoModeActive() ? t("lingoPresetsTitle") : t("presetsTitle")));
       setText("presets-modal-subtitle", t("presetsSubtitle"));
@@ -6794,6 +7067,9 @@
       setText("tut-track-party-label", t("tutTrackParty"));
       setText("tut-track-lingo-label", t("tutTrackLingo"));
       setText("tut-track-knock-label", t("tutTrackKnock"));
+      setText("tut-track-puzzle-label", t("tutTrackPuzzle"));
+      setText("puzzlaroo-flip-all-label", t("puzzlarooFlipAll"));
+      setText("puzzlaroo-explode-label", t("puzzlarooExplodeNew"));
       setText("tut-skip-btn", t("tutSkip"));
       setText("tut-prev-label", t("tutBack"));
       setText("celebration-knockaroo-label", t("playKnockarooLevelUp"));
@@ -6988,14 +7264,18 @@
 
     function switchToPartyMode() {
       var wasKnockaroo = Boolean(gameState.knockarooMode);
+      var wasPuzzlaroo = Boolean(gameState.puzzlarooMode);
       gameState.enabled = false;
       gameState.knockarooMode = false;
+      gameState.puzzlarooMode = false;
       gameState.currentRound = 1;
       gameState.currentQuestionInRound = 1;
       gameState.roundStarted = false;
       gameState.roundFlipCount = 0;
       saveGameState();
+      if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
       updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
       restorePartyModeCategories(true);
 
       if (bombModalTimeout) {
@@ -7035,7 +7315,7 @@
       updateScoresSaveButtonLabel();
       updateToggleUI();
       updateGameModeUI();
-      if (wasKnockaroo || !currentTopics || currentTopics.length < cardCountView || !currentTopics[0]) {
+      if (wasKnockaroo || wasPuzzlaroo || !currentTopics || currentTopics.length < cardCountView || !currentTopics[0]) {
         generateTopics();
       } else {
         renderTopicCards();
@@ -7123,12 +7403,80 @@
       }
     }
 
+    function updatePuzzlarooModeCheckboxUI() {
+      var pToggle = document.getElementById("game-mode-puzzlaroo-toggle");
+      var track = document.getElementById("puzzlaroo-switch-track");
+      var thumb = document.getElementById("puzzlaroo-switch-thumb");
+      var badge = document.getElementById("puzzlaroo-mode-status-badge");
+      var isActive = Boolean(gameState.puzzlarooMode && !gameState.knockarooMode && !lingoState.enabled);
+      if (pToggle) {
+        pToggle.setAttribute("aria-checked", isActive ? "true" : "false");
+        pToggle.className = (isActive ? "toggle-3d-metallic-card-knock ring-2 ring-amber-300/85 " : "toggle-3d-metallic-card ") +
+          "w-full min-h-[54px] px-3.5 py-2 rounded-xl flex items-center justify-between gap-3 cursor-pointer select-none touch-manipulation text-left";
+      }
+      if (track) {
+        track.className = isActive
+          ? "switch-track-3d-knock-on relative inline-flex items-center w-14 h-8 rounded-full px-1 border-2 border-amber-200 transition-all duration-200 shrink-0"
+          : "switch-track-3d-metallic relative inline-flex items-center w-14 h-8 rounded-full px-1 border-2 border-amber-300/85 transition-all duration-200 shrink-0";
+      }
+      if (thumb) {
+        thumb.className = isActive
+          ? "switch-thumb-3d-chrome w-6 h-6 rounded-full transform translate-x-5 transition-transform duration-200 flex items-center justify-center text-[11px]"
+          : "switch-thumb-3d-chrome w-6 h-6 rounded-full transform translate-x-0 transition-transform duration-200 flex items-center justify-center text-[11px]";
+      }
+      if (badge) {
+        if (isActive) {
+          badge.innerText = "Active";
+          badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 border border-white/60 text-slate-950 uppercase tracking-wider shadow-sm";
+        } else {
+          badge.innerText = "Off";
+          badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
+        }
+      }
+    }
+
+    function updatePuzzlarooControlsUI() {
+      var bar = document.getElementById("puzzlaroo-control-bar");
+      var statusEl = document.getElementById("puzzlaroo-bar-status");
+      var flipBtn = document.getElementById("puzzlaroo-flip-all-btn");
+      var explodeBtn = document.getElementById("puzzlaroo-explode-btn");
+      var pActive = isPuzzlarooActive();
+      if (!bar) return;
+      if (!pActive || isTopMenuCollapsed) {
+        bar.classList.add("hidden");
+        return;
+      }
+      bar.classList.remove("hidden");
+
+      var stats = (typeof getPuzzlarooProgressStats === "function")
+        ? getPuzzlarooProgressStats()
+        : { activeCount: cardCountView, anyRevealed: false, allRevealed: false, snappedPieces: 0, totalPieces: cardCountView * 6, solvedBoards: 0, exploding: false };
+
+      if (statusEl) {
+        if (stats.exploding) {
+          statusEl.innerText = "💥 BOOM! Puzzles shattered!";
+        } else if (!stats.anyRevealed) {
+          statusEl.innerText = (cardCountView === 4 ? "Flip all 4 cards" : "Flip card") + " to break into 6 raised 3D pieces • Drag & Tap to Rotate!";
+        } else {
+          statusEl.innerText = "Snapped: " + stats.snappedPieces + "/" + stats.totalPieces + " pieces (" + stats.solvedBoards + "/" + stats.activeCount + " solved) • Drag & Tap to Rotate 90°";
+        }
+      }
+      if (flipBtn) {
+        flipBtn.classList.toggle("hidden", stats.allRevealed || stats.exploding);
+      }
+      if (explodeBtn) {
+        explodeBtn.classList.toggle("hidden", !stats.anyRevealed || stats.exploding);
+      }
+    }
+
     function isQprLockedBySubmode() {
       var kToggle = document.getElementById("game-mode-knockaroo-toggle");
       var lToggle = document.getElementById("game-mode-lingo-toggle");
+      var pToggle = document.getElementById("game-mode-puzzlaroo-toggle");
       var kOn = kToggle ? kToggle.getAttribute("aria-checked") === "true" : Boolean(gameState.knockarooMode);
       var lOn = lToggle ? lToggle.getAttribute("aria-checked") === "true" : Boolean(lingoState.enabled);
-      return Boolean(kOn || lOn);
+      var pOn = pToggle ? pToggle.getAttribute("aria-checked") === "true" : Boolean(gameState.puzzlarooMode);
+      return Boolean(kOn || lOn || pOn);
     }
 
     function syncGameQprInputState(useSavedValue) {
@@ -7141,7 +7489,7 @@
         qprInput.disabled = true;
         qprInput.readOnly = true;
         qprInput.setAttribute("aria-disabled", "true");
-        qprInput.title = "Locked to 1 per round in Knockaboom & Langafun";
+        qprInput.title = "Locked to 1 per round in Knockaboom, Langafun & Puzzlaroo";
         qprInput.className = "w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-400 dark:text-slate-500 opacity-75 cursor-not-allowed select-none";
         if (lockIcon) lockIcon.classList.remove("hidden");
       } else {
@@ -7268,10 +7616,13 @@
       }
 
       var kActive = isKnockarooActive();
+      var pActive = isPuzzlarooActive();
       var v1Btn = document.getElementById("setup-view-1-btn");
       var v4Btn = document.getElementById("setup-view-4-btn");
       var kNote = document.getElementById("setup-card-view-knock-note");
+      var pNote = document.getElementById("setup-card-view-puzzlaroo-note");
       if (kNote) kNote.classList.toggle("hidden", !kActive);
+      if (pNote) pNote.classList.toggle("hidden", !pActive || kActive);
 
       if (v1Btn) {
         var active1 = !kActive && cardCountView === 1;
@@ -7330,6 +7681,7 @@
 
       var kActive = isKnockarooActive();
       var lingoOn = isLingoModeActive();
+      var pActive = isPuzzlarooActive();
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
 
       if (kActive) {
@@ -7347,30 +7699,32 @@
         if (countKickerEl) countKickerEl.innerText = "DOORS IN PLAY";
         if (countTextEl) countTextEl.innerText = doorCount + (doorCount === 1 ? " DOOR" : " DOORS");
       } else if (gameState.enabled) {
-        var deckPrefix = lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICS";
+        var deckPrefix = pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICS");
         modeTagEl.innerText = deckPrefix + " • GAME MODE";
-        modeTagEl.className = "px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap";
+        modeTagEl.className = pActive
+          ? "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap"
+          : "px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap";
         if (ptsTagEl) {
           ptsTagEl.innerText = gameState.roundStarted
             ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
             : (rangeLabel + " " + t("ptsSuffix"));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/50 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = "GAME MODE • R" + gameState.currentRound + "/" + gameState.totalRounds;
+        roundTextEl.innerText = (pActive ? "PUZZLAROO • R" : "GAME MODE • R") + gameState.currentRound + "/" + gameState.totalRounds;
         roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = "CARDS IN PLAY";
+        if (countKickerEl) countKickerEl.innerText = pActive ? "6 PIECES / CARD" : "CARDS IN PLAY";
         if (countTextEl) countTextEl.innerText = cardCountView === 1 ? "1 CARD" : "4 CARDS";
       } else {
-        var partyDeckPrefix = lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICS";
+        var partyDeckPrefix = pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICS");
         modeTagEl.innerText = partyDeckPrefix + " • PARTY MODE";
         modeTagEl.className = "px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = "FREE PLAY";
+          ptsTagEl.innerText = pActive ? "6 PIECES • BOOM!" : "FREE PLAY";
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/40 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = "PARTY MODE";
+        roundTextEl.innerText = pActive ? "PUZZLAROO PARTY" : "PARTY MODE";
         roundTextEl.className = "flashy-3d-gold-title text-2xl sm:text-[26px] leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = "CARDS IN PLAY";
+        if (countKickerEl) countKickerEl.innerText = pActive ? "6 PIECES / CARD" : "CARDS IN PLAY";
         if (countTextEl) countTextEl.innerText = cardCountView === 1 ? "1 CARD" : "4 CARDS";
       }
     }
@@ -7378,10 +7732,16 @@
     function toggleKnockarooMode() {
       gameState.knockarooMode = !gameState.knockarooMode;
       var turnedOffLingo = false;
+      var turnedOffPuzzlaroo = false;
       if (gameState.knockarooMode) {
         gameState.enabled = true;
         gameState.questionsPerRound = 1;
         gameState.currentQuestionInRound = 1;
+        if (gameState.puzzlarooMode) {
+          gameState.puzzlarooMode = false;
+          turnedOffPuzzlaroo = true;
+          if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+        }
         if (lingoState.enabled) {
           lingoState.enabled = false;
           turnedOffLingo = true;
@@ -7410,6 +7770,7 @@
       }
       saveGameState();
       updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
       updateLingoControlsUI();
       updateSetupModeAndViewButtons();
       syncGameQprInputState(false);
@@ -7417,10 +7778,64 @@
       updateToggleUI();
       updateGameModeUI();
       renderTopicCards();
-      if (turnedOffLingo) {
-        showToast("🚪 Knockaboom! activated - Langafun turned off (one mode at a time).", "info");
+      if (turnedOffLingo || turnedOffPuzzlaroo) {
+        showToast("🚪 Knockaboom! activated (switched from other mode).", "info");
       } else if (gameState.knockarooMode) {
         showToast("🚪 Knockaboom! active - Game Mode enabled.", "success");
+      }
+    }
+
+    function togglePuzzlarooMode() {
+      gameState.puzzlarooMode = !gameState.puzzlarooMode;
+      var switchedNote = false;
+      if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+      if (gameState.puzzlarooMode) {
+        gameState.questionsPerRound = 1;
+        gameState.currentQuestionInRound = 1;
+        if (gameState.knockarooMode) {
+          gameState.knockarooMode = false;
+          switchedNote = true;
+          if (knockarooState.roundCompleteTimer) {
+            clearTimeout(knockarooState.roundCompleteTimer);
+            knockarooState.roundCompleteTimer = null;
+          }
+          knockarooState.doors = [];
+          knockarooState.turnOrder = [];
+          knockarooState.currentTurnIdx = 0;
+          knockarooState.roundComplete = false;
+          knockarooState.roundScores = {};
+          knockarooState.justOpenedDoorIdx = -1;
+        }
+        if (lingoState.enabled) {
+          lingoState.enabled = false;
+          switchedNote = true;
+          saveLingoState();
+          updateFilterButtonsUI();
+          renderModePills();
+          renderCategoryPills();
+        }
+        gameState.roundStarted = false;
+        gameState.roundFlipCount = 0;
+      }
+      saveGameState();
+      updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
+      updateLingoControlsUI();
+      updateSetupModeAndViewButtons();
+      syncGameQprInputState(false);
+      updateScoresSaveButtonLabel();
+      updateToggleUI();
+      updateGameModeUI();
+      generateTopics();
+      if (gameState.puzzlarooMode) {
+        showToast(
+          switchedNote
+            ? "🧩 Puzzlaroo! active — flip cards to shatter into 6 3D pieces!"
+            : "🧩 Puzzlaroo! active — flip cards, solve 6 raised 3D pieces & BOOM!",
+          "success"
+        );
+      } else {
+        showToast("💬 Topics Mode restored.", "info");
       }
     }
 
@@ -7438,6 +7853,7 @@
       updateSetupModeAndViewButtons();
       updateStacyModeCheckboxUI();
       updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
       updateLingoControlsUI();
       syncGameQprInputState(true);
 
@@ -7610,6 +8026,7 @@
       }
       updateMainFlashyDisplay();
       updateSetupModeAndViewButtons();
+      updatePuzzlarooControlsUI();
       applyTopMenuCollapsedUI();
     }
 
