@@ -2900,20 +2900,81 @@
       -webkit-user-select: none;
     }
 
+    .glass-card.puzzlaroo-card-static,
+    .glass-card.puzzlaroo-card-static:hover,
+    .glass-card.puzzlaroo-card-static:active {
+      transform: none !important;
+      transform-style: flat !important;
+      transition: none !important;
+    }
+
     .puzzlaroo-piece-3d {
-      cursor: grab;
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
+      pointer-events: none;
     }
 
-    .puzzlaroo-piece-3d:active {
+    .puzzlaroo-piece-hit {
+      cursor: grab;
+      pointer-events: auto;
+    }
+
+    .puzzlaroo-piece-hit:active {
       cursor: grabbing;
     }
 
-    .puzzlaroo-piece-snapped {
+    .puzzlaroo-piece-snapped,
+    .puzzlaroo-piece-snapped .puzzlaroo-piece-hit {
       cursor: default;
       pointer-events: none;
+    }
+
+    .puzzlaroo-rotate-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.34);
+      color: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.48);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      cursor: pointer;
+      z-index: 20;
+      pointer-events: auto;
+      touch-action: manipulation;
+      transition: background-color 0.14s ease, transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .puzzlaroo-rotate-btn:hover {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(251, 191, 36, 0.92);
+      color: #fde047;
+    }
+
+    .puzzlaroo-rotate-btn:active {
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    .puzzlaroo-rotate-btn i {
+      pointer-events: none;
+    }
+
+    .puzzlaroo-deck-back-surface {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.12), transparent 46%),
+        radial-gradient(circle at 82% 78%, rgba(56, 189, 248, 0.12), transparent 48%),
+        linear-gradient(155deg, #172038 0%, #0f172a 58%, #090d1a 100%);
+      border-top: 2px solid rgba(148, 163, 184, 0.45);
+      border-left: 2px solid rgba(100, 116, 139, 0.35);
+      border-right: 2px solid rgba(2, 6, 23, 0.85);
+      border-bottom: 4px solid rgba(2, 6, 23, 0.95);
     }
 
     @keyframes puzzlarooPieceExplode {
@@ -3114,22 +3175,22 @@
   <main id="main-content-area" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between">
     <div id="top-controls-wrapper" class="shrink-0 mb-1 space-y-1">
       <div id="top-controls-row" class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch py-0.5 text-xs">
-        <button id="main-setup-cta-btn" type="button" onclick="openScoresModal(false)" title="Open Setup for Game Types, Modes, Cards, Presets, Categories, Twists &amp; Players" class="btn-3d-metallic-purple setup-cta-card lg:col-span-7 w-full min-h-[60px] px-4 py-2.5 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer touch-manipulation select-none">
+        <button id="main-setup-cta-btn" type="button" onclick="openScoresModal(false)" title="Open Setup for Game Types, Modes, Cards, Presets, Categories, Stacy Mode, Players &amp; Tutorial Guide" class="btn-3d-metallic-purple setup-cta-card lg:col-span-7 w-full min-h-[60px] px-4 py-2.5 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer touch-manipulation select-none">
           <div class="flex items-center gap-3 min-w-0">
             <span class="w-10 h-10 rounded-xl bg-slate-950/40 border border-white/30 flex items-center justify-center text-lg text-amber-300 shrink-0 shadow-inner">
               <i class="fa-solid fa-sliders"></i>
             </span>
             <div class="min-w-0 flex flex-col">
               <span id="main-setup-cta-title" class="text-sm sm:text-base font-black tracking-tight text-white leading-tight">
-                Click Here for Setting or Changing Things Up!
+                Setup, Game Modes &amp; Tutorial Guide!
               </span>
               <span id="main-setup-cta-sub" class="text-[11px] font-semibold text-indigo-100/95 leading-snug mt-0.5">
-                Switch Topics, Langafun, Knockaboom! or Puzzlaroo!, Game/Party Mode, 1 or 4 Cards, Presets, Categories, Stacy Mode &amp; Players
+                Switch Topics, Langafun, Knockaboom! or Puzzlaroo!, Cards, Stacy Mode, Players &amp; Tutorial
               </span>
             </div>
           </div>
           <span class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider shrink-0 flex items-center gap-1.5">
-            <span id="main-setup-cta-pill">Setup</span>
+            <span id="main-setup-cta-pill">Setup / Tutorial</span>
             <i class="fa-solid fa-chevron-right text-[10px]"></i>
           </span>
         </button>
@@ -3196,7 +3257,7 @@
             <span id="puzzlaroo-bar-brand-label">Puzzlaroo!</span>
           </span>
           <span id="puzzlaroo-bar-status" class="text-[11px] font-bold text-cyan-200 truncate">
-            Flip cards to shatter into 6 raised 3D pieces • Drag &amp; Tap to Rotate!
+            Flip cards into 6 raised 3D photo pieces • Drag piece • Tap center ↻ inside piece to rotate!
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 ml-auto pb-0.5">
@@ -3939,13 +4000,23 @@
   <div id="scores-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
     <div onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
-      <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 flex-wrap">
         <h3 id="scores-modal-title" class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
           <i class="fa-solid fa-trophy text-amber-500"></i> Game Mode &amp; Session Leaderboard
         </h3>
-        <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
-          <span>Close Window</span>
-        </button>
+        <div class="flex items-center gap-2 shrink-0 ml-auto flex-wrap">
+          <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple px-3 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span id="setup-welcome-btn-label">Welcome</span>
+          </button>
+          <button type="button" id="setup-open-tutorial-btn" onclick="toggleScoresModal(false); toggleTutorialModal(true);" title="Open the Interactive Spotlight Tutorial for the active game mode" class="btn-3d-metallic-emerald px-3 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span id="setup-tutorial-btn-label">Tutorial</span>
+          </button>
+          <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
+            <span>Close Window</span>
+          </button>
+        </div>
       </div>
 
       <div id="game-mode-settings-panel" class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/10 to-pink-500/10 border border-emerald-400/40 dark:border-emerald-500/40 space-y-3">
@@ -5404,6 +5475,135 @@
           lingoWordBankLoaded = false;
           rebuildLingoIndex();
         });
+      });
+    }
+
+    var PUZZLAROO_FALLBACK_IMAGES = [
+      { id: 1, title: "Grand Canyon", group: "Famous Places", hint: "A giant red rock canyon in Arizona with the Colorado River winding deep below.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Canyon_River_Tree_%28165872763%29.jpeg/960px-Canyon_River_Tree_%28165872763%29.jpeg" },
+      { id: 2, title: "Eagle Beach, Aruba", group: "Famous Places", hint: "Soft white sand, crystal blue water, and leaning fofoti trees on a sunny Aruba beach.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Mangrove_tree_%28Conocarpus_erectus%29_at_Eagle_Beach%2C_Aruba_2019.jpg/960px-Mangrove_tree_%28Conocarpus_erectus%29_at_Eagle_Beach%2C_Aruba_2019.jpg" },
+      { id: 3, title: "El Morro, Puerto Rico", group: "Famous Places", hint: "An old stone ocean fortress keeping watch over Old San Juan in Puerto Rico.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Castillo_San_Felipe_Del_Morro_%2816869927311%29.jpg/960px-Castillo_San_Felipe_Del_Morro_%2816869927311%29.jpg" },
+      { id: 4, title: "Colosseum, Italy", group: "Famous Places", hint: "The famous ancient round stone arena right in the center of Rome, Italy.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/960px-Colosseo_2020.jpg" },
+      { id: 5, title: "Niagara Falls", group: "Famous Places", hint: "Massive roaring waterfalls right on the border between New York and Canada.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/3Falls_Niagara.jpg/960px-3Falls_Niagara.jpg" },
+      { id: 6, title: "Red Panda", group: "Adorable Animals", hint: "A fluffy red forest cutie with a striped tail and sweet white cheek patches.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Red_Panda_%2824986761703%29.jpg/960px-Red_Panda_%2824986761703%29.jpg" },
+      { id: 7, title: "Strawberry", group: "Fruits & Treats", hint: "A sweet bright red berry topped with green leaves and tiny golden seeds.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg/960px-Garden_strawberry_%28Fragaria_%C3%97_ananassa%29_single2.jpg" },
+      { id: 8, title: "Alarm Clock", group: "Household Items", hint: "A classic twin bell clock ready to ring loud on your bedside table.", image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/2010-07-20_Black_windup_alarm_clock_face.jpg/960px-2010-07-20_Black_windup_alarm_clock_face.jpg" }
+    ];
+    var PUZZLAROO_IMAGES_BANK = PUZZLAROO_FALLBACK_IMAGES.slice();
+    var puzzlarooImagesLoaded = false;
+    var puzzlarooImageQueue = [];
+
+    function getPuzzlarooSolvedSet() {
+      try {
+        var raw = JSON.parse(localStorage.getItem("nellieb_puzzlaroo_solved_ids") || "[]");
+        if (Array.isArray(raw)) {
+          return new Set(raw.map(function(v) { return String(v); }));
+        }
+      } catch (e) {}
+      return new Set();
+    }
+
+    function savePuzzlarooSolvedSet(setObj) {
+      try {
+        localStorage.setItem("nellieb_puzzlaroo_solved_ids", JSON.stringify(Array.from(setObj)));
+      } catch (e) {}
+    }
+
+    function markPuzzlarooPuzzleSolved(puzzleItem) {
+      if (!puzzleItem) return;
+      var key = String(puzzleItem.id || puzzleItem.title || "");
+      if (!key) return;
+      var setObj = getPuzzlarooSolvedSet();
+      setObj.add(key);
+      savePuzzlarooSolvedSet(setObj);
+    }
+
+    function getPuzzlarooTotalCount() {
+      return PUZZLAROO_IMAGES_BANK.length || PUZZLAROO_FALLBACK_IMAGES.length;
+    }
+
+    function getPuzzlarooFinishedCount() {
+      return getPuzzlarooSolvedSet().size;
+    }
+
+    function pickNextPuzzlarooItem() {
+      var bank = (Array.isArray(PUZZLAROO_IMAGES_BANK) && PUZZLAROO_IMAGES_BANK.length > 0)
+        ? PUZZLAROO_IMAGES_BANK
+        : PUZZLAROO_FALLBACK_IMAGES;
+      if (!puzzlarooImageQueue || puzzlarooImageQueue.length === 0) {
+        var solved = getPuzzlarooSolvedSet();
+        var unsolved = [];
+        var alreadySolved = [];
+        for (var i = 0; i < bank.length; i++) {
+          var item = bank[i];
+          var key = String(item.id || item.title || i);
+          if (solved.has(key)) alreadySolved.push(item);
+          else unsolved.push(item);
+        }
+        var pool = unsolved.length > 0 ? unsolved.slice() : bank.slice();
+        for (var s = pool.length - 1; s > 0; s--) {
+          var j = getCryptoRandomRange(0, s);
+          var tmp = pool[s];
+          pool[s] = pool[j];
+          pool[j] = tmp;
+        }
+        puzzlarooImageQueue = pool;
+      }
+      return puzzlarooImageQueue.pop() || bank[0];
+    }
+
+    function assignPuzzlarooItemsForDeal(forceReassign) {
+      if (!puzzlarooState.cardItems) puzzlarooState.cardItems = {};
+      for (var i = 0; i < 4; i++) {
+        if (forceReassign || !puzzlarooState.cardItems[i]) {
+          puzzlarooState.cardItems[i] = pickNextPuzzlarooItem();
+        }
+      }
+      preloadPuzzlarooCardImages();
+    }
+
+    function getPuzzlarooItemForCard(cardIndex) {
+      if (!puzzlarooState.cardItems) puzzlarooState.cardItems = {};
+      if (!puzzlarooState.cardItems[cardIndex]) {
+        puzzlarooState.cardItems[cardIndex] = pickNextPuzzlarooItem();
+      }
+      return puzzlarooState.cardItems[cardIndex];
+    }
+
+    function preloadPuzzlarooCardImages() {
+      if (typeof Image === "undefined" || !puzzlarooState.cardItems) return;
+      for (var i = 0; i < cardCountView; i++) {
+        var item = puzzlarooState.cardItems[i];
+        if (item && item.image) {
+          var img = new Image();
+          img.src = item.image;
+        }
+      }
+    }
+
+    function loadPuzzlarooImageBank() {
+      var v = Date.now();
+      return httpGetJsonWithTimeout("data/puzzlaroo-images.json?v=" + v, 5000).then(function(json) {
+        var list = (json && Array.isArray(json.puzzles)) ? json.puzzles : ((json && Array.isArray(json.images)) ? json.images : (Array.isArray(json) ? json : null));
+        if (list && list.length > 0) {
+          PUZZLAROO_IMAGES_BANK = list.filter(function(entry) {
+            return entry && typeof entry.image === "string" && entry.image.trim().length > 0;
+          });
+          puzzlarooImagesLoaded = PUZZLAROO_IMAGES_BANK.length > 0;
+          puzzlarooImageQueue = [];
+          if (puzzlarooImagesLoaded && typeof isPuzzlarooActive === "function" && isPuzzlarooActive()) {
+            var anyOpen = false;
+            for (var k = 0; k < cardCountView; k++) {
+              if (cardRevealedStates[k]) anyOpen = true;
+            }
+            if (!anyOpen) {
+              assignPuzzlarooItemsForDeal(true);
+              renderTopicCards();
+              updatePuzzlarooControlsUI();
+            }
+          }
+        }
+      }).catch(function() {
+        puzzlarooImagesLoaded = false;
       });
     }
 
@@ -7019,6 +7219,7 @@
 
       setText("footer-tutorial-btn", t("tutorial"));
       setText("info-open-tutorial-label", t("tutorial"));
+      setText("setup-tutorial-btn-label", t("tutorial"));
       setText("game-mode-btn-label", t("gameMode"));
       setText("party-mode-btn-label", t("partyMode"));
       setText("end-round-label", t("endRound"));
@@ -7238,6 +7439,7 @@
     function activateGameModeAndOpenScores() {
       gameState.enabled = true;
       applyGameModeCategories(true);
+      syncTimerDefaultForActiveMode();
       if (!gameState.currentRound || gameState.currentRound > gameState.totalRounds) {
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
@@ -7274,6 +7476,7 @@
       gameState.roundFlipCount = 0;
       saveGameState();
       if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+      syncTimerDefaultForActiveMode();
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       restorePartyModeCategories(true);
@@ -7453,12 +7656,14 @@
         : { activeCount: cardCountView, anyRevealed: false, allRevealed: false, snappedPieces: 0, totalPieces: cardCountView * 6, solvedBoards: 0, exploding: false };
 
       if (statusEl) {
+        var finishedCnt = (typeof getPuzzlarooFinishedCount === "function") ? getPuzzlarooFinishedCount() : 0;
+        var totalCnt = (typeof getPuzzlarooTotalCount === "function") ? getPuzzlarooTotalCount() : 100;
         if (stats.exploding) {
-          statusEl.innerText = "💥 BOOM! Puzzles shattered!";
+          statusEl.innerText = "💥 BOOM! Dealing fresh puzzles (" + finishedCnt + " of " + totalCnt + " finished)!";
         } else if (!stats.anyRevealed) {
-          statusEl.innerText = (cardCountView === 4 ? "Flip all 4 cards" : "Flip card") + " to break into 6 raised 3D pieces • Drag & Tap to Rotate!";
+          statusEl.innerText = (cardCountView === 4 ? "Flip all 4 cards" : "Flip card") + " into 6-piece photo puzzles • Finished " + finishedCnt + " of " + totalCnt;
         } else {
-          statusEl.innerText = "Snapped: " + stats.snappedPieces + "/" + stats.totalPieces + " pieces (" + stats.solvedBoards + "/" + stats.activeCount + " solved) • Drag & Tap to Rotate 90°";
+          statusEl.innerText = "Snapped: " + stats.snappedPieces + "/" + stats.totalPieces + " • Finished " + finishedCnt + " of " + totalCnt + " • Drag piece & tap ↻ to rotate";
         }
       }
       if (flipBtn) {
@@ -7769,6 +7974,7 @@
         knockarooState.justOpenedDoorIdx = -1;
       }
       saveGameState();
+      syncTimerDefaultForActiveMode();
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateLingoControlsUI();
@@ -7818,6 +8024,7 @@
         gameState.roundFlipCount = 0;
       }
       saveGameState();
+      syncTimerDefaultForActiveMode();
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateLingoControlsUI();
@@ -7830,8 +8037,8 @@
       if (gameState.puzzlarooMode) {
         showToast(
           switchedNote
-            ? "🧩 Puzzlaroo! active — flip cards to shatter into 6 3D pieces!"
-            : "🧩 Puzzlaroo! active — flip cards, solve 6 raised 3D pieces & BOOM!",
+            ? "🧩 Puzzlaroo! active: flip cards to shatter into 6 3D pieces!"
+            : "🧩 Puzzlaroo! active: flip cards, solve 6 raised 3D pieces & BOOM!",
           "success"
         );
       } else {
@@ -7874,9 +8081,16 @@
       } else {
         restorePartyModeCategories(true);
       }
+      syncTimerDefaultForActiveMode();
       if (gameState.enabled && (!gameState.currentRound || gameState.currentRound < 1)) {
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
+      }
+      if (isPuzzlarooActive() && typeof resetPuzzlarooBoards === "function") {
+        resetPuzzlarooBoards();
+        for (var pi = 0; pi < cardCountView; pi++) {
+          cardRevealedStates[pi] = false;
+        }
       }
       if (gameState.enabled && isKnockarooActive()) {
         if (!knockarooState.doors || knockarooState.doors.length === 0) {
@@ -7889,7 +8103,7 @@
         resetBombTimer(false);
       } else if (!gameState.enabled && cardCountView === 1) {
         clearCardCameo(0);
-        cardRevealedStates[0] = isLingoModeActive() ? false : true;
+        cardRevealedStates[0] = (isLingoModeActive() || isPuzzlarooActive()) ? false : true;
       }
       saveGameState();
       updateSetupModeAndViewButtons();
@@ -7897,6 +8111,7 @@
       updateGameModeUI();
       syncGameQprInputState(false);
       updateScoresSaveButtonLabel();
+      updatePuzzlarooControlsUI();
       renderTopicCards();
       if (!isKnockarooActive() && cardCountView === 1 && !cardRevealedStates[0]) {
         scheduleCardCameoOnDeckBack(0, 380);
@@ -8028,6 +8243,647 @@
       updateSetupModeAndViewButtons();
       updatePuzzlarooControlsUI();
       applyTopMenuCollapsedUI();
+    }
+
+    var puzzlarooState = {
+      boards: {},
+      cardItems: {},
+      exploding: false,
+      explodeTimer: null,
+      seedSeq: 1,
+      dragBound: false
+    };
+
+    var PUZZLAROO_TRAY_W = 360;
+    var PUZZLAROO_TRAY_H = 230;
+    var PUZZLAROO_CARD_X = 30;
+    var PUZZLAROO_CARD_Y = 25;
+    var PUZZLAROO_CELL_W = 100;
+    var PUZZLAROO_CELL_H = 90;
+    var PUZZLAROO_PAD = 20;
+    var PUZZLAROO_PIECE_W = PUZZLAROO_CELL_W + PUZZLAROO_PAD * 2;
+    var PUZZLAROO_PIECE_H = PUZZLAROO_CELL_H + PUZZLAROO_PAD * 2;
+
+    var PUZZLAROO_CARD_PALETTES = [
+      { top: "#4f46e5", mid: "#3730a3", bot: "#1e1b4b", stripe: "#818cf8", badge: "#38bdf8" },
+      { top: "#db2777", mid: "#9d174d", bot: "#500724", stripe: "#f472b6", badge: "#fde047" },
+      { top: "#059669", mid: "#065f46", bot: "#022c22", stripe: "#34d399", badge: "#fde047" },
+      { top: "#d97706", mid: "#92400e", bot: "#451a03", stripe: "#fbbf24", badge: "#ffffff" },
+      { top: "#0284c7", mid: "#075985", bot: "#082f49", stripe: "#38bdf8", badge: "#fde047" },
+      { top: "#7c3aed", mid: "#5b21b6", bot: "#2e1065", stripe: "#c084fc", badge: "#22d3ee" }
+    ];
+
+    function resetPuzzlarooBoards() {
+      if (puzzlarooState.explodeTimer) {
+        clearTimeout(puzzlarooState.explodeTimer);
+        puzzlarooState.explodeTimer = null;
+      }
+      puzzlarooState.boards = {};
+      puzzlarooState.exploding = false;
+    }
+
+    function appendPuzzlarooEdge(parts, ax, ay, bx, by, dir) {
+      if (dir === 0) {
+        parts.push("L " + bx.toFixed(2) + " " + by.toFixed(2));
+        return;
+      }
+      var dx = bx - ax;
+      var dy = by - ay;
+      var len = Math.sqrt(dx * dx + dy * dy) || 1;
+      var tx = dx / len;
+      var ty = dy / len;
+      var nx = ty * dir;
+      var ny = -tx * dir;
+      var p = function(u, v) {
+        return (ax + dx * u + nx * v).toFixed(2) + " " + (ay + dy * u + ny * v).toFixed(2);
+      };
+      var d = 14.5;
+      parts.push("L " + p(0.36, 0));
+      parts.push("C " + p(0.41, 0) + ", " + p(0.37, d * 0.68) + ", " + p(0.33, d * 0.86));
+      parts.push("C " + p(0.29, d * 1.15) + ", " + p(0.71, d * 1.15) + ", " + p(0.67, d * 0.86));
+      parts.push("C " + p(0.63, d * 0.68) + ", " + p(0.59, 0) + ", " + p(0.64, 0));
+      parts.push("L " + bx.toFixed(2) + " " + by.toFixed(2));
+    }
+
+    function buildPuzzlarooPiecePath(row, col, hEdges, vEdges) {
+      var x0 = col * PUZZLAROO_CELL_W;
+      var y0 = row * PUZZLAROO_CELL_H;
+      var w = PUZZLAROO_CELL_W;
+      var h = PUZZLAROO_CELL_H;
+      var topDir = (row === 0) ? 0 : -hEdges[col];
+      var rightDir = (col === 2) ? 0 : vEdges[row][col];
+      var bottomDir = (row === 1) ? 0 : hEdges[col];
+      var leftDir = (col === 0) ? 0 : -vEdges[row][col - 1];
+
+      var parts = ["M " + x0.toFixed(2) + " " + y0.toFixed(2)];
+      appendPuzzlarooEdge(parts, x0, y0, x0 + w, y0, topDir);
+      appendPuzzlarooEdge(parts, x0 + w, y0, x0 + w, y0 + h, rightDir);
+      appendPuzzlarooEdge(parts, x0 + w, y0 + h, x0, y0 + h, bottomDir);
+      appendPuzzlarooEdge(parts, x0, y0 + h, x0, y0, leftDir);
+      parts.push("Z");
+      return parts.join(" ");
+    }
+
+    function wrapPuzzlarooQuestionLines(textStr, maxChars, maxLines) {
+      var words = String(textStr || "").trim().split(/\s+/).filter(Boolean);
+      if (words.length === 0) return ["Flip & Solve!"];
+      var lines = [];
+      var cur = "";
+      for (var i = 0; i < words.length; i++) {
+        var w = words[i];
+        var next = cur ? (cur + " " + w) : w;
+        if (next.length > maxChars && cur) {
+          lines.push(cur);
+          cur = w;
+          if (lines.length >= maxLines - 1) {
+            var rest = words.slice(i).join(" ");
+            if (rest.length > maxChars) rest = rest.slice(0, maxChars - 3).trim() + "...";
+            lines.push(rest);
+            cur = "";
+            break;
+          }
+        } else {
+          cur = next;
+        }
+      }
+      if (cur && lines.length < maxLines) lines.push(cur);
+      return lines;
+    }
+
+    function initPuzzlarooBoardForCard(cardIndex) {
+      puzzlarooState.seedSeq += 1;
+      var seed = puzzlarooState.seedSeq;
+      var hEdges = [
+        getCryptoRandomRange(0, 1) ? 1 : -1,
+        getCryptoRandomRange(0, 1) ? 1 : -1,
+        getCryptoRandomRange(0, 1) ? 1 : -1
+      ];
+      var vEdges = [
+        [getCryptoRandomRange(0, 1) ? 1 : -1, getCryptoRandomRange(0, 1) ? 1 : -1],
+        [getCryptoRandomRange(0, 1) ? 1 : -1, getCryptoRandomRange(0, 1) ? 1 : -1]
+      ];
+
+      var slotOrder = [0, 1, 2, 3, 4, 5];
+      for (var s = slotOrder.length - 1; s > 0; s--) {
+        var j = getCryptoRandomRange(0, s);
+        var tmp = slotOrder[s];
+        slotOrder[s] = slotOrder[j];
+        slotOrder[j] = tmp;
+      }
+
+      var rotChoices = [90, 180, 270];
+      var pieces = [];
+      for (var row = 0; row < 2; row++) {
+        for (var col = 0; col < 3; col++) {
+          var id = row * 3 + col;
+          var targetX = PUZZLAROO_CARD_X + col * PUZZLAROO_CELL_W - PUZZLAROO_PAD;
+          var targetY = PUZZLAROO_CARD_Y + row * PUZZLAROO_CELL_H - PUZZLAROO_PAD;
+
+          var sIdx = slotOrder[id];
+          var sRow = Math.floor(sIdx / 3);
+          var sCol = sIdx % 3;
+          var jitterX = getCryptoRandomRange(-16, 16);
+          var jitterY = getCryptoRandomRange(-14, 14);
+          var startX = Math.max(2, Math.min(PUZZLAROO_TRAY_W - PUZZLAROO_PIECE_W - 2, sCol * 102 + 8 + jitterX));
+          var startY = Math.max(2, Math.min(PUZZLAROO_TRAY_H - PUZZLAROO_PIECE_H - 2, sRow * 94 + 4 + jitterY));
+
+          if (Math.hypot(startX - targetX, startY - targetY) < 42) {
+            startX = (startX < 110) ? Math.min(PUZZLAROO_TRAY_W - PUZZLAROO_PIECE_W - 4, startX + 82) : Math.max(4, startX - 82);
+          }
+
+          var startRot = (getCryptoRandomRange(0, 4) === 0 && Math.hypot(startX - targetX, startY - targetY) > 50)
+            ? 0
+            : rotChoices[getCryptoRandomRange(0, rotChoices.length - 1)];
+
+          pieces.push({
+            id: id,
+            row: row,
+            col: col,
+            targetX: targetX,
+            targetY: targetY,
+            x: startX,
+            y: startY,
+            rot: startRot,
+            visualRot: startRot,
+            snapped: false,
+            pathD: buildPuzzlarooPiecePath(row, col, hEdges, vEdges),
+            z: 14 + getCryptoRandomRange(0, 8)
+          });
+        }
+      }
+
+      puzzlarooState.boards[cardIndex] = {
+        cardIndex: cardIndex,
+        seed: seed,
+        paletteIdx: (cardIndex + seed + getCryptoRandomRange(0, PUZZLAROO_CARD_PALETTES.length - 1)) % PUZZLAROO_CARD_PALETTES.length,
+        puzzleItem: getPuzzlarooItemForCard(cardIndex),
+        pieces: pieces,
+        solved: false
+      };
+      return puzzlarooState.boards[cardIndex];
+    }
+
+    function getPuzzlarooProgressStats() {
+      var activeCount = cardCountView;
+      var anyRevealed = false;
+      var allRevealed = true;
+      var snappedPieces = 0;
+      var solvedBoards = 0;
+      for (var i = 0; i < activeCount; i++) {
+        if (cardRevealedStates[i]) {
+          anyRevealed = true;
+          var b = puzzlarooState.boards[i];
+          if (b && Array.isArray(b.pieces)) {
+            if (b.solved) solvedBoards += 1;
+            for (var p = 0; p < b.pieces.length; p++) {
+              if (b.pieces[p].snapped) snappedPieces += 1;
+            }
+          }
+        } else {
+          allRevealed = false;
+        }
+      }
+      return {
+        activeCount: activeCount,
+        anyRevealed: anyRevealed,
+        allRevealed: anyRevealed && allRevealed,
+        snappedPieces: snappedPieces,
+        totalPieces: activeCount * 6,
+        solvedBoards: solvedBoards,
+        exploding: Boolean(puzzlarooState.exploding)
+      };
+    }
+
+    function buildPuzzlarooPieceSvgMarkup(board, piece, topic, displayCat, displayText, cardIndex) {
+      var pal = PUZZLAROO_CARD_PALETTES[board.paletteIdx % PUZZLAROO_CARD_PALETTES.length];
+      var clipId = "pz-clip-" + board.seed + "-" + piece.id;
+      var bgId = "pz-bg-" + board.seed + "-" + piece.id;
+      var vbX = piece.col * PUZZLAROO_CELL_W - PUZZLAROO_PAD;
+      var vbY = piece.row * PUZZLAROO_CELL_H - PUZZLAROO_PAD;
+      var pItem = board.puzzleItem || getPuzzlarooItemForCard(cardIndex);
+      var imgUrl = (pItem && pItem.image) ? pItem.image : "";
+
+      var depthY = piece.snapped ? 1.5 : 4.5;
+      var midDepthY = piece.snapped ? 0.8 : 2.3;
+
+      return '<svg class="w-full h-full block overflow-visible pointer-events-none" viewBox="' + vbX + ' ' + vbY + ' ' + PUZZLAROO_PIECE_W + ' ' + PUZZLAROO_PIECE_H + '" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+          '<clipPath id="' + clipId + '"><path d="' + piece.pathD + '"/></clipPath>' +
+          '<linearGradient id="' + bgId + '" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + pal.top + '"/>' +
+            '<stop offset="55%" stop-color="' + pal.mid + '"/>' +
+            '<stop offset="100%" stop-color="' + pal.bot + '"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<path d="' + piece.pathD + '" transform="translate(0, ' + depthY + ')" fill="#020617"/>' +
+        '<path d="' + piece.pathD + '" transform="translate(0, ' + midDepthY + ')" fill="#1e293b"/>' +
+        '<g clip-path="url(#' + clipId + ')">' +
+          '<rect x="0" y="0" width="300" height="180" fill="url(#' + bgId + ')"/>' +
+          (imgUrl ? '<image href="' + escapeHtml(imgUrl) + '" x="0" y="0" width="300" height="180" preserveAspectRatio="xMidYMid slice"/>' : '') +
+          '<rect x="0" y="0" width="300" height="4" fill="rgba(255, 255, 255, 0.24)"/>' +
+        '</g>' +
+        '<path d="' + piece.pathD + '" fill="none" stroke="rgba(255, 255, 255, 0.72)" stroke-width="1.6"/>' +
+        '<path d="' + piece.pathD + '" fill="none" stroke="#020617" stroke-width="1.05"/>' +
+        '<path class="puzzlaroo-piece-hit" d="' + piece.pathD + '" fill="rgba(0, 0, 0, 0)"/>' +
+      '</svg>';
+    }
+
+    function renderPuzzlarooCardSurface(cardIndex, topic, catStyle) {
+      var board = puzzlarooState.boards[cardIndex] || initPuzzlarooBoardForCard(cardIndex);
+      var pItem = board.puzzleItem || getPuzzlarooItemForCard(cardIndex);
+      var puzzleNum = (pItem && pItem.id) ? pItem.id : (cardIndex + 1);
+      var totalPuzzles = getPuzzlarooTotalCount();
+      var finishedPuzzles = getPuzzlarooFinishedCount();
+      var puzzleHint = (pItem && pItem.hint) ? pItem.hint : "Assemble the 6 photo pieces!";
+      var cardBounty = gameState.enabled ? getBountyBadgeMarkup(true, cardIndex) : '';
+      var swapBtnHtml = '<button type="button" onclick="event.stopPropagation(); swapPuzzlarooCard(' + cardIndex + ');" title="Swap this card for a new puzzle" class="btn-3d-metallic-blue inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-black text-[10px] uppercase tracking-wider cursor-pointer shrink-0 select-none">' +
+        '<i class="fa-solid fa-arrows-rotate text-[9px]"></i>' +
+        '<span>Swap Puzzle</span>' +
+      '</button>';
+
+      var piecesHtml = board.pieces.map(function(piece) {
+        var leftPct = (piece.x / PUZZLAROO_TRAY_W * 100).toFixed(4);
+        var topPct = (piece.y / PUZZLAROO_TRAY_H * 100).toFixed(4);
+        var wPct = (PUZZLAROO_PIECE_W / PUZZLAROO_TRAY_W * 100).toFixed(4);
+        var hPct = (PUZZLAROO_PIECE_H / PUZZLAROO_TRAY_H * 100).toFixed(4);
+        var zIdx = piece.snapped ? 5 : piece.z;
+        var visRot = (typeof piece.visualRot === "number") ? piece.visualRot : piece.rot;
+        var pieceCls = "puzzlaroo-piece-3d absolute " + (piece.snapped ? "puzzlaroo-piece-snapped" : "");
+        var rotateBtnHtml = piece.snapped
+          ? ""
+          : '<button type="button" class="puzzlaroo-rotate-btn" data-rotate-card="' + cardIndex + '" data-rotate-piece="' + piece.id + '" onclick="event.stopPropagation(); handlePuzzlarooRotateBtnClick(this, ' + cardIndex + ', ' + piece.id + ');" title="Rotate 90°" aria-label="Rotate piece 90°">' +
+              '<i class="fa-solid fa-rotate-right"></i>' +
+            '</button>';
+        return '<div data-puzzle-card="' + cardIndex + '" data-puzzle-piece="' + piece.id + '" class="' + pieceCls + '" ' +
+          'style="left:' + leftPct + '%; top:' + topPct + '%; width:' + wPct + '%; height:' + hPct + '%; z-index:' + zIdx + '; transform: rotate(' + visRot + 'deg); transform-origin: 50% 50%; transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);" ' +
+          'title="Drag piece • Tap center ↻ button to rotate">' +
+          buildPuzzlarooPieceSvgMarkup(board, piece, topic, "", "", cardIndex) +
+          rotateBtnHtml +
+        '</div>';
+      }).join("");
+
+      var frameLeftPct = (PUZZLAROO_CARD_X / PUZZLAROO_TRAY_W * 100).toFixed(4);
+      var frameTopPct = (PUZZLAROO_CARD_Y / PUZZLAROO_TRAY_H * 100).toFixed(4);
+      var frameWPct = (PUZZLAROO_CELL_W * 3 / PUZZLAROO_TRAY_W * 100).toFixed(4);
+      var frameHPct = (PUZZLAROO_CELL_H * 2 / PUZZLAROO_TRAY_H * 100).toFixed(4);
+
+      return '<div class="card-container h-full w-full min-h-[235px]">' +
+        '<div id="card-inner-' + cardIndex + '" class="glass-card puzzlaroo-card-static rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between relative h-full w-full select-none bg-slate-900 border-2 border-slate-700">' +
+          '<div class="flex items-center justify-between gap-1.5 mb-2 flex-wrap">' +
+            '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider shrink-0">' +
+              '<span>🧩</span>' +
+              '<span>Puzzle #' + escapeHtml(String(puzzleNum)) + ' &bull; ' + escapeHtml(String(finishedPuzzles)) + ' of ' + escapeHtml(String(totalPuzzles)) + '</span>' +
+            '</span>' +
+            '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
+              cardBounty +
+              swapBtnHtml +
+            '</div>' +
+          '</div>' +
+          '<div id="puzzlaroo-tray-' + cardIndex + '" class="puzzlaroo-board-tray relative w-full rounded-xl overflow-hidden mx-auto" style="aspect-ratio: ' + PUZZLAROO_TRAY_W + ' / ' + PUZZLAROO_TRAY_H + ';">' +
+            '<div class="absolute pointer-events-none rounded-xl border-2 border-dashed border-slate-500/55 bg-slate-950/55" ' +
+              'style="left:' + frameLeftPct + '%; top:' + frameTopPct + '%; width:' + frameWPct + '%; height:' + frameHPct + '%;">' +
+              '<div class="w-full h-full grid grid-cols-3 grid-rows-2 opacity-30">' +
+                '<div class="border-r border-b border-slate-400/50"></div><div class="border-r border-b border-slate-400/50"></div><div class="border-b border-slate-400/50"></div>' +
+                '<div class="border-r border-slate-400/50"></div><div class="border-r border-slate-400/50"></div><div></div>' +
+              '</div>' +
+            '</div>' +
+            piecesHtml +
+            '<div id="puzzlaroo-burst-' + cardIndex + '" class="pointer-events-none absolute inset-0 overflow-visible z-50"></div>' +
+          '</div>' +
+          '<div class="mt-2 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-slate-700/80 text-[11px] font-bold text-slate-200 leading-snug">' +
+            '<span class="text-amber-300 font-black uppercase tracking-wider mr-1.5">Hint:</span>' +
+            '<span>' + escapeHtml(puzzleHint) + '</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function swapPuzzlarooCard(cardIndex) {
+      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      unlockAudioOnGesture();
+      playCardFlipSound();
+      var prevBoard = puzzlarooState.boards[cardIndex];
+      if (prevBoard && prevBoard.pieces) {
+        for (var i = 0; i < prevBoard.pieces.length; i++) {
+          if (prevBoard.pieces[i]._snapTimer) {
+            clearTimeout(prevBoard.pieces[i]._snapTimer);
+            prevBoard.pieces[i]._snapTimer = null;
+          }
+        }
+      }
+      var oldId = puzzlarooState.cardItems && puzzlarooState.cardItems[cardIndex] ? puzzlarooState.cardItems[cardIndex].id : null;
+      var nextItem = pickNextPuzzlarooItem();
+      if (oldId && nextItem && nextItem.id === oldId && getPuzzlarooTotalCount() > 1) {
+        nextItem = pickNextPuzzlarooItem();
+      }
+      if (!puzzlarooState.cardItems) puzzlarooState.cardItems = {};
+      puzzlarooState.cardItems[cardIndex] = nextItem;
+      preloadPuzzlarooCardImages();
+      initPuzzlarooBoardForCard(cardIndex);
+      renderTopicCards();
+      updatePuzzlarooControlsUI();
+      showToast("🧩 Swapped in a new puzzle!", "info");
+    }
+
+    function checkAndSnapPuzzlarooPiece(board, piece) {
+      if (!board || !piece || piece.snapped) return false;
+      var normRot = ((piece.rot % 360) + 360) % 360;
+      if (normRot !== 0) return false;
+      var dist = Math.hypot(piece.x - piece.targetX, piece.y - piece.targetY);
+      if (dist <= 34) {
+        piece.x = piece.targetX;
+        piece.y = piece.targetY;
+        piece.rot = 0;
+        piece.visualRot = 0;
+        piece.snapped = true;
+        piece.z = 5;
+        return true;
+      }
+      return false;
+    }
+
+    function handlePuzzlarooBoardUpdate(cardIndex, didSnap) {
+      var board = puzzlarooState.boards[cardIndex];
+      if (!board) return;
+      if (didSnap && typeof playPuzzlarooLockSound === "function") {
+        playPuzzlarooLockSound();
+      }
+      var nowSolved = board.pieces.every(function(p) { return p.snapped; });
+      if (nowSolved && !board.solved) {
+        board.solved = true;
+        markPuzzlarooPuzzleSolved(board.puzzleItem);
+        var remainingUnsolved = 0;
+        for (var bi = 0; bi < cardCountView; bi++) {
+          if (bi !== cardIndex && (!puzzlarooState.boards[bi] || !puzzlarooState.boards[bi].solved)) {
+            remainingUnsolved += 1;
+          }
+        }
+        if (remainingUnsolved > 0) {
+          if (didSnap) {
+            setTimeout(function() { playRoundCelebrationSound(); }, 130);
+          } else {
+            playRoundCelebrationSound();
+          }
+        }
+      }
+      renderTopicCards();
+      updatePuzzlarooControlsUI();
+
+      var stats = getPuzzlarooProgressStats();
+      if (stats.anyRevealed && stats.solvedBoards === stats.activeCount && !puzzlarooState.exploding) {
+        explodePuzzlarooCards("complete");
+      }
+    }
+
+    function handlePuzzlarooRotateBtnClick(btnEl, cardIndex, pieceId) {
+      if (btnEl && btnEl._pdRotatedAt && (Date.now() - btnEl._pdRotatedAt) < 350) {
+        btnEl._pdRotatedAt = 0;
+        return;
+      }
+      rotatePuzzlarooPiece(cardIndex, pieceId);
+    }
+
+    function rotatePuzzlarooPiece(cardIndex, pieceId) {
+      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      var board = puzzlarooState.boards[cardIndex];
+      var piece = board && board.pieces && board.pieces[pieceId];
+      if (!piece || piece.snapped) return;
+      unlockAudioOnGesture();
+      if (piece._snapTimer) {
+        clearTimeout(piece._snapTimer);
+        piece._snapTimer = null;
+      }
+      var curVis = (typeof piece.visualRot === "number") ? piece.visualRot : piece.rot;
+      piece.visualRot = curVis + 90;
+      piece.rot = ((piece.visualRot % 360) + 360) % 360;
+      piece.z = 38;
+      if (typeof playHoleJumpPopSound === "function") playHoleJumpPopSound();
+
+      var trayEl = document.getElementById("puzzlaroo-tray-" + cardIndex);
+      var pieceEl = trayEl ? trayEl.querySelector('[data-puzzle-piece="' + pieceId + '"]') : null;
+      if (pieceEl) {
+        pieceEl.style.zIndex = "38";
+        pieceEl.style.transition = "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)";
+        pieceEl.style.transform = "rotate(" + piece.visualRot + "deg)";
+      }
+
+      piece._snapTimer = setTimeout(function() {
+        piece._snapTimer = null;
+        if (!isPuzzlarooActive() || puzzlarooState.exploding || piece.snapped) return;
+        var snapped = checkAndSnapPuzzlarooPiece(board, piece);
+        if (snapped) {
+          handlePuzzlarooBoardUpdate(cardIndex, true);
+        } else {
+          piece.z = 26;
+        }
+      }, 175);
+    }
+
+    function bindPuzzlarooPointerHandlers() {
+      if (puzzlarooState.dragBound) return;
+      puzzlarooState.dragBound = true;
+
+      var activeDrag = null;
+
+      document.addEventListener("pointerdown", function(e) {
+        if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+        var rotateBtn = e.target && e.target.closest ? e.target.closest(".puzzlaroo-rotate-btn") : null;
+        if (rotateBtn) {
+          if (e.preventDefault) e.preventDefault();
+          if (e.stopPropagation) e.stopPropagation();
+          rotateBtn._pdRotatedAt = Date.now();
+          var rc = parseInt(rotateBtn.getAttribute("data-rotate-card"), 10);
+          var rp = parseInt(rotateBtn.getAttribute("data-rotate-piece"), 10);
+          rotatePuzzlarooPiece(rc, rp);
+          return;
+        }
+
+        var hitEl = e.target && e.target.closest ? e.target.closest(".puzzlaroo-piece-hit") : null;
+        var pieceEl = hitEl ? hitEl.closest(".puzzlaroo-piece-3d") : (e.target && e.target.closest ? e.target.closest(".puzzlaroo-piece-3d") : null);
+        if (!pieceEl || pieceEl.classList.contains("puzzlaroo-piece-snapped")) return;
+
+        var cIdx = parseInt(pieceEl.getAttribute("data-puzzle-card"), 10);
+        var pId = parseInt(pieceEl.getAttribute("data-puzzle-piece"), 10);
+        var board = puzzlarooState.boards[cIdx];
+        if (!board || !board.pieces || !board.pieces[pId]) return;
+        var piece = board.pieces[pId];
+        if (piece.snapped) return;
+
+        var trayEl = document.getElementById("puzzlaroo-tray-" + cIdx);
+        if (!trayEl) return;
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+        unlockAudioOnGesture();
+
+        piece.z = 38;
+        pieceEl.style.zIndex = "38";
+        pieceEl.style.transition = "none";
+
+        activeDrag = {
+          cardIndex: cIdx,
+          pieceId: pId,
+          board: board,
+          piece: piece,
+          pieceEl: pieceEl,
+          trayEl: trayEl,
+          pointerId: e.pointerId,
+          startClientX: e.clientX,
+          startClientY: e.clientY,
+          origX: piece.x,
+          origY: piece.y
+        };
+        if (pieceEl.setPointerCapture) {
+          try { pieceEl.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+      });
+
+      document.addEventListener("pointermove", function(e) {
+        if (!activeDrag || e.pointerId !== activeDrag.pointerId) return;
+        var rect = activeDrag.trayEl.getBoundingClientRect();
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
+
+        var dxPx = e.clientX - activeDrag.startClientX;
+        var dyPx = e.clientY - activeDrag.startClientY;
+        var scaleX = PUZZLAROO_TRAY_W / rect.width;
+        var scaleY = PUZZLAROO_TRAY_H / rect.height;
+        var nx = Math.max(0, Math.min(PUZZLAROO_TRAY_W - PUZZLAROO_PIECE_W, activeDrag.origX + dxPx * scaleX));
+        var ny = Math.max(0, Math.min(PUZZLAROO_TRAY_H - PUZZLAROO_PIECE_H, activeDrag.origY + dyPx * scaleY));
+
+        activeDrag.piece.x = nx;
+        activeDrag.piece.y = ny;
+        activeDrag.pieceEl.style.left = (nx / PUZZLAROO_TRAY_W * 100).toFixed(4) + "%";
+        activeDrag.pieceEl.style.top = (ny / PUZZLAROO_TRAY_H * 100).toFixed(4) + "%";
+      });
+
+      var finishDrag = function(e) {
+        if (!activeDrag || (e && typeof e.pointerId === "number" && e.pointerId !== activeDrag.pointerId)) return;
+        var drag = activeDrag;
+        activeDrag = null;
+        drag.pieceEl.style.transition = "transform 0.16s cubic-bezier(0.22, 1, 0.36, 1)";
+
+        var snapped = checkAndSnapPuzzlarooPiece(drag.board, drag.piece);
+        if (!snapped) {
+          drag.piece.z = 24;
+        }
+        handlePuzzlarooBoardUpdate(drag.cardIndex, snapped);
+      };
+
+      document.addEventListener("pointerup", finishDrag);
+      document.addEventListener("pointercancel", finishDrag);
+    }
+
+    function handlePuzzlarooFlipAllBtn() {
+      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      unlockAudioOnGesture();
+      var indices = [];
+      for (var i = 0; i < cardCountView; i++) {
+        indices.push(i);
+        clearCardTypingTimer(i);
+        clearCardCameo(i);
+      }
+      triggerCardFlip(indices, function() {
+        for (var k = 0; k < cardCountView; k++) {
+          cardRevealedStates[k] = true;
+          if (!puzzlarooState.boards[k]) {
+            initPuzzlarooBoardForCard(k);
+          }
+        }
+        onCardFlippedInGameMode(0);
+        renderTopicCards();
+        updatePuzzlarooControlsUI();
+      }, true);
+    }
+
+    function handlePuzzlarooExplodeNowBtn() {
+      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      unlockAudioOnGesture();
+      explodePuzzlarooCards("manual");
+    }
+
+    function explodePuzzlarooCards(reason, onDone) {
+      if (puzzlarooState.explodeTimer) {
+        clearTimeout(puzzlarooState.explodeTimer);
+        puzzlarooState.explodeTimer = null;
+      }
+      puzzlarooState.exploding = true;
+      updatePuzzlarooControlsUI();
+
+      try {
+        playClockomizerExplosionSound();
+      } catch (e) {
+        playExplosionTone();
+      }
+
+      var pieceNodes = document.querySelectorAll("#topics-grid .puzzlaroo-piece-3d");
+      var shardColors = ["#f59e0b", "#38bdf8", "#ec4899", "#34d399", "#f43f5e", "#a855f7"];
+
+      pieceNodes.forEach(function(el) {
+        var cIdx = parseInt(el.getAttribute("data-puzzle-card"), 10);
+        var pId = parseInt(el.getAttribute("data-puzzle-piece"), 10);
+        var board = puzzlarooState.boards[cIdx];
+        var piece = board && board.pieces && board.pieces[pId];
+        var rotDeg = piece ? piece.rot : 0;
+        var ex = getCryptoRandomRange(-160, 160);
+        var ey = getCryptoRandomRange(-150, 110);
+        var erot = getCryptoRandomRange(-260, 260);
+        el.style.setProperty("--px0", "0px");
+        el.style.setProperty("--py0", "0px");
+        el.style.setProperty("--pr0", rotDeg + "deg");
+        el.style.setProperty("--ex", ex + "px");
+        el.style.setProperty("--ey", ey + "px");
+        el.style.setProperty("--erot", erot + "deg");
+        el.classList.add("puzzlaroo-piece-exploding");
+      });
+
+      for (var i = 0; i < cardCountView; i++) {
+        var burstEl = document.getElementById("puzzlaroo-burst-" + i);
+        if (!burstEl) continue;
+        burstEl.innerHTML = "";
+        for (var s = 0; s < 14; s++) {
+          var sh = document.createElement("span");
+          sh.className = "puzzlaroo-shard";
+          var sx = getCryptoRandomRange(-135, 135);
+          var sy = getCryptoRandomRange(-125, 105);
+          var srot = getCryptoRandomRange(-320, 320);
+          var size = getCryptoRandomRange(9, 17);
+          sh.style.width = size + "px";
+          sh.style.height = Math.round(size * 0.72) + "px";
+          sh.style.background = shardColors[(s + i) % shardColors.length];
+          sh.style.setProperty("--sx", sx + "px");
+          sh.style.setProperty("--sy", sy + "px");
+          sh.style.setProperty("--srot", srot + "deg");
+          sh.style.animationDelay = ((s % 5) * 0.025) + "s";
+          burstEl.appendChild(sh);
+        }
+      }
+
+      if (reason === "complete") {
+        var solvedTitle = "";
+        if (cardCountView === 1 && puzzlarooState.boards[0] && puzzlarooState.boards[0].puzzleItem && puzzlarooState.boards[0].puzzleItem.title) {
+          solvedTitle = puzzlarooState.boards[0].puzzleItem.title;
+        }
+        showToast(solvedTitle ? ("💥 SOLVED: " + solvedTitle + "! BOOM!") : "💥 PUZZLES SOLVED! BOOM!", "success");
+      } else if (reason === "manual") {
+        showToast("💥 BOOM! Dealing new puzzle cards!", "info");
+      }
+
+      puzzlarooState.explodeTimer = setTimeout(function() {
+        puzzlarooState.explodeTimer = null;
+        resetPuzzlarooBoards();
+        updatePuzzlarooControlsUI();
+        if (typeof onDone === "function") {
+          onDone();
+        } else if (reason === "complete") {
+          if (gameState.enabled) {
+            pauseBombTimerSilently();
+            openRoundWinnerModal("Puzzle Complete! 💥");
+          } else {
+            generateTopics();
+          }
+        } else {
+          generateTopics();
+        }
+      }, 780);
     }
 
     var KNOCKAROO_DOOR_PALETTES = [
@@ -8241,6 +9097,13 @@
         }
       } catch (e) {}
       return Math.floor(Math.random() * max);
+    }
+
+    function getCryptoRandomRange(minInclusive, maxInclusive) {
+      var lo = Math.ceil(Number(minInclusive) || 0);
+      var hi = Math.floor(Number(maxInclusive) || 0);
+      if (hi <= lo) return lo;
+      return lo + getCryptoRandomInt(hi - lo + 1);
     }
 
     function initKnockarooRound(showPromptBanner) {
@@ -9085,6 +9948,16 @@
       if (cardCountView === 1 && isLingoModeActive()) {
         var flips = parseInt(gameState.roundFlipCount) || 0;
         summaryLabel += " • " + flips + (flips === 1 ? " Flip" : " Flips");
+      }
+      if (isPuzzlarooActive()) {
+        var pStats = (typeof getPuzzlarooProgressStats === "function") ? getPuzzlarooProgressStats() : null;
+        if (pStats && pStats.anyRevealed && !puzzlarooState.exploding) {
+          explodePuzzlarooCards("roundEnd", function() {
+            openRoundWinnerModal(summaryLabel);
+          });
+          return;
+        }
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
       }
       openRoundWinnerModal(summaryLabel);
     }
@@ -10792,6 +11665,10 @@
     function handleWinnerModalPlayKnockaroo() {
       var wasFinal = Boolean(pendingWinnerCelebrationData && pendingWinnerCelebrationData.isFinalRound);
       closeWinnerCelebrationModal(true);
+      if (gameState.puzzlarooMode) {
+        gameState.puzzlarooMode = false;
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+      }
       if (lingoState.enabled) {
         lingoState.enabled = false;
         saveLingoState();
@@ -10807,6 +11684,7 @@
       }
       saveGameState();
       updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
       initKnockarooRound(true);
       updateToggleUI();
       updateGameModeUI();
@@ -10827,6 +11705,7 @@
       gameState.roundStarted = false;
       gameState.roundFlipCount = 0;
       cardFlipScoredThisDeal = [false, false, false, false];
+      if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
       saveGameState();
       if (isKnockarooActive()) {
         initKnockarooRound(true);
@@ -10860,13 +11739,26 @@
         renderTopicCards();
         return;
       }
+      if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
       gameState.roundStarted = false;
       gameState.roundFlipCount = 0;
       assignRandomCardPoints();
       gameState.pointsPerRound = cardPointValues[0];
       saveGameState();
       updateGameModeUI();
-      if (cardCountView === 1) {
+      if (isPuzzlarooActive()) {
+        clearAllCardTypingTimers();
+        clearAllCardCameos();
+        for (var pi = 0; pi < cardCountView; pi++) {
+          currentTopics[pi] = generateSequentialTopic();
+          cardResolvedTexts[pi] = getCardInitialDisplayText(currentTopics[pi]);
+          cardRevealedStates[pi] = false;
+          cardFlipScoredThisDeal[pi] = false;
+          cardTypingProgress[pi] = 0;
+        }
+        triggerCardRefreshCue([0]);
+        if (cardCountView === 1) resetBombTimer(false);
+      } else if (cardCountView === 1) {
         clearCardTypingTimer(0);
         clearCardCameo(0);
         currentTopics[0] = generateSequentialTopic();
@@ -10877,6 +11769,7 @@
         resetBombTimer(false);
       }
       renderTopicCards();
+      updatePuzzlarooControlsUI();
       if (cardCountView === 1 && !cardRevealedStates[0]) {
         scheduleCardCameoOnDeckBack(0, 380);
       }
@@ -10911,6 +11804,382 @@
       "Squeak!"
     ];
 
+    function buildParadeFullBodyCardSvg(styleSlot) {
+      if (typeof PARADE_PLAYER_STYLES === "undefined") return "";
+      var palette = PARADE_PLAYER_STYLES[(Math.floor(Number(styleSlot) || 0) % PARADE_PLAYER_STYLES.length + PARADE_PLAYER_STYLES.length) % PARADE_PLAYER_STYLES.length];
+      if (!palette) return "";
+      if (palette.petKind) {
+        return buildParadePetSvg(palette.petKind, "w-11 h-11 sm:w-12 sm:h-12 overflow-visible mx-auto", "", false);
+      }
+      var headMarkup = buildParadeHeadMarkup(palette);
+      var propMarkup = palette.prop === "mic"
+        ? '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>'
+        : '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
+      return '<svg class="w-10 h-14 sm:w-11 sm:h-14 overflow-visible mx-auto" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<path d="M26 57 L22 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
+        '<ellipse cx="23.5" cy="77.5" rx="5.2" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
+        '<path d="M37 57 L41 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
+        '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
+        '<path d="M22 51 H42 L43 59 H21 Z" fill="' + palette.pants + '"/>' +
+        '<rect x="26.5" y="34" width="11" height="8" fill="' + palette.skin + '"/>' +
+        '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + palette.camisole + '"/>' +
+        '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
+        '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
+        '<path d="M27 39.2 L24.5 43.2 L31.2 51.5 L27.8 39.4 Z" fill="' + palette.trim + '"/>' +
+        '<path d="M37 39.2 L39.5 43.2 L32.8 51.5 L36.2 39.4 Z" fill="' + palette.trim + '"/>' +
+        '<rect x="23" y="50.5" width="18" height="2.8" rx="1.2" fill="' + palette.trim + '" stroke="#FFFBEB" stroke-width="0.6"/>' +
+        '<rect x="30" y="49.8" width="4" height="4.2" rx="1" fill="' + palette.gem + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
+        '<path d="M22 42 C17 44, 15 41, 13.5 37.5" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
+        '<circle cx="13" cy="36.5" r="3" fill="' + palette.skin + '"/>' +
+        '<path d="M42 42 C47 43, 51 40, 53 36" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
+        '<circle cx="53.5" cy="35.5" r="3.2" fill="' + palette.skin + '"/>' +
+        propMarkup +
+        '<g transform="translate(32, 37) scale(1.4) translate(-32, -37)">' +
+          headMarkup +
+        '</g>' +
+      '</svg>';
+    }
+
+    function buildWelcomeHostNellieSvg() {
+      return '<svg class="host-3d-rig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+          '<radialGradient id="wHostSkin3D" cx="38%" cy="32%" r="68%">' +
+            '<stop offset="0%" stop-color="#FFE3C6"/><stop offset="55%" stop-color="#F7B787"/><stop offset="100%" stop-color="#C97344"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="wHostSuitBerry" x1="12%" y1="0%" x2="88%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FF47A3"/><stop offset="50%" stop-color="#D946EF"/><stop offset="100%" stop-color="#701A75"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="wHostPantBerry" x1="20%" y1="0%" x2="80%" y2="100%">' +
+            '<stop offset="0%" stop-color="#EC4899"/><stop offset="55%" stop-color="#A21CAF"/><stop offset="100%" stop-color="#4A044E"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="wHostLapelGold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="wHostHeel3D" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FEF08A"/><stop offset="45%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="wHostMicHead" cx="35%" cy="30%" r="70%">' +
+            '<stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#92400E"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<g class="host-arm-wave">' +
+          '<path d="M25.5 43.2 C23.5 41, 22 39, 20.5 36" stroke="url(#wHostSkin3D)" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M36.5 46.5 C31.5 47.2, 27.8 45.8, 24.8 42.6" stroke="url(#wHostSuitBerry)" stroke-width="5.6" stroke-linecap="round"/>' +
+          '<line x1="23.4" y1="44.2" x2="26.8" y2="41.2" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<line x1="20.2" y1="38.2" x2="23.4" y2="36.2" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<circle cx="20" cy="35" r="3.6" fill="url(#wHostSkin3D)"/>' +
+          '<line x1="19.5" y1="34.5" x2="15.5" y2="21.5" stroke="#FDE047" stroke-width="1.9" stroke-linecap="round"/>' +
+          '<polygon points="15.5,14.5 17.3,19.2 22.2,19.2 18.3,22 19.7,26.8 15.5,24 11.3,26.8 12.7,22 8.8,19.2 13.7,19.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>' +
+        '</g>' +
+        '<g class="host-leg-back">' +
+          '<path d="M38.5 79.5 L37.8 84.5" stroke="url(#wHostSkin3D)" stroke-width="3.8" stroke-linecap="round"/>' +
+          '<path d="M38.5 63.5 L44.2 63.5 L42.4 74 L41.2 81.2 L35.2 80.8 L37.2 73 Z" fill="url(#wHostPantBerry)" stroke="#FDE047" stroke-width="0.7" stroke-linejoin="round"/>' +
+          '<path d="M35.5 84.4 L35.7 89.1 L37.1 89.1 L38 86.1 C40.6 87.2, 43.4 88.8, 46.5 88.8 C47.4 88.8, 47.2 87.2, 45.4 86.4 L39.8 84.4 Z" fill="url(#wHostHeel3D)" stroke="#FFFBEB" stroke-width="0.65" stroke-linejoin="round"/>' +
+        '</g>' +
+        '<g class="host-leg-front">' +
+          '<path d="M52 79.5 L53.4 84.5" stroke="url(#wHostSkin3D)" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M45.8 63.5 L51.8 63.5 L53.5 73 L55.8 81.2 L49.5 81.4 L48.2 73.5 Z" fill="url(#wHostSuitBerry)" stroke="#FDE047" stroke-width="0.75" stroke-linejoin="round"/>' +
+          '<path d="M51 84.4 L51.2 89.3 L52.7 89.3 L53.7 86.2 C56.6 87.3, 59.8 89, 63 89 C64 89, 63.8 87.3, 61.8 86.5 L55.6 84.4 Z" fill="url(#wHostHeel3D)" stroke="#FFFBEB" stroke-width="0.7" stroke-linejoin="round"/>' +
+        '</g>' +
+        '<path d="M37.8 57.5 H52.2 L53 65.2 H37 Z" fill="url(#wHostPantBerry)"/>' +
+        '<path d="M40 42 H50 L49 50 H41 Z" fill="url(#wHostSkin3D)"/>' +
+        '<path d="M40 46 Q45 48.8 50 46 L49.5 58 H40.5 Z" fill="#FFFDF7"/>' +
+        '<path d="M35.5 44.5 C35 49, 37 52.5, 38.2 55.8 C37.2 59.2, 36.2 61.8, 35.8 63.8 Q40 65.2 44.4 63.4 L45 56.2 L41.2 44.5 Z" fill="url(#wHostSuitBerry)" stroke="#FDE047" stroke-width="0.85" stroke-linejoin="round"/>' +
+        '<path d="M54.5 44.5 C55 49, 53 52.5, 51.8 55.8 C52.8 59.2, 53.8 61.8, 54.2 63.8 Q50 65.2 45.6 63.4 L45 56.2 L48.8 44.5 Z" fill="url(#wHostSuitBerry)" stroke="#FDE047" stroke-width="0.85" stroke-linejoin="round"/>' +
+        '<path d="M40.8 44.6 L38.6 48.2 L44.2 55.8 L41.4 44.8 Z" fill="url(#wHostLapelGold)"/>' +
+        '<path d="M49.2 44.6 L51.4 48.2 L45.8 55.8 L48.6 44.8 Z" fill="url(#wHostLapelGold)"/>' +
+        '<rect x="37.8" y="54.8" width="14.4" height="2.4" rx="1.1" fill="url(#wHostLapelGold)" stroke="#FFFBEB" stroke-width="0.55"/>' +
+        '<rect x="43.5" y="54.3" width="3" height="3.4" rx="0.8" fill="#00F2FE" stroke="#FFFFFF" stroke-width="0.6"/>' +
+        '<image href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" x="20" y="1" width="50" height="45" preserveAspectRatio="xMidYMid meet"/>' +
+        '<path d="M39.8 44.8 Q45 47.8 50.2 44.8" stroke="#FEF9C3" stroke-width="1.1" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="45" cy="47.1" r="1.45" fill="#00F2FE" stroke="#FFFFFF" stroke-width="0.55"/>' +
+        '<g class="host-arm-mic">' +
+          '<path d="M64.8 43.2 C66.6 41.2, 67.8 39.2, 68.5 36.8" stroke="url(#wHostSkin3D)" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M53.5 46.5 C58.5 47.2, 62.2 45.8, 65.2 42.6" stroke="url(#wHostSuitBerry)" stroke-width="5.6" stroke-linecap="round"/>' +
+          '<circle cx="68.8" cy="35.8" r="3.6" fill="url(#wHostSkin3D)"/>' +
+          '<rect x="68" y="25.5" width="3.6" height="10.5" rx="1.5" transform="rotate(15 69 30.5)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.8"/>' +
+          '<circle cx="72.4" cy="22.4" r="5.2" fill="url(#wHostMicHead)" stroke="#FFFBEB" stroke-width="1.1"/>' +
+        '</g>' +
+      '</svg>';
+    }
+
+    var welcomeChoreoRafId = null;
+
+    function stopWelcomeParadeChoreography() {
+      if (welcomeChoreoRafId) {
+        cancelAnimationFrame(welcomeChoreoRafId);
+        welcomeChoreoRafId = null;
+      }
+      var stuntLayer = document.getElementById("welcome-stunt-layer");
+      var stuntFx = document.getElementById("welcome-stunt-fx-burst");
+      if (stuntLayer) stuntLayer.innerHTML = "";
+      if (stuntFx) stuntFx.innerHTML = "";
+    }
+
+    function populateWelcomeParadeStage() {
+      var playerSlot = document.getElementById("welcome-parade-player-slot");
+      var gpEl = document.getElementById("welcome-pet-gp");
+      var tuxEl = document.getElementById("welcome-pet-tux");
+      var tabbyEl = document.getElementById("welcome-pet-tabby");
+      var dogEl = document.getElementById("welcome-pet-dog");
+      var nellieWrap = document.getElementById("welcome-host-nellie-svg-wrap");
+
+      if (playerSlot && typeof PARADE_PLAYER_STYLES !== "undefined") {
+        var selectedIdx = (sessionScores && sessionScores[0])
+          ? getEffectivePlayerCharacterIdx(sessionScores[0], 0)
+          : 0;
+        var p1Name = (sessionScores && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(p1Name, 0, selectedIdx);
+      }
+      if (gpEl && !gpEl.innerHTML) gpEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.08s;"></div>' + buildParadePetSvg("gp", "pet-3d-rig w-[46px] h-[34px] overflow-visible", "animation-delay: 0.08s;", false);
+      if (tuxEl && !tuxEl.innerHTML) tuxEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.22s;"></div>' + buildParadePetSvg("tux", "pet-3d-rig w-[46px] h-[40px] overflow-visible", "animation-delay: 0.22s;", false);
+      if (tabbyEl && !tabbyEl.innerHTML) tabbyEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.36s;"></div>' + buildParadePetSvg("tabby", "pet-3d-rig w-[46px] h-[40px] overflow-visible", "animation-delay: 0.36s;", false);
+      if (dogEl && !dogEl.innerHTML) dogEl.innerHTML = '<div class="pet-floor-shadow" style="width: 32px; animation-delay: 0.50s;"></div>' + buildParadePetSvg("dog", "pet-3d-rig w-[50px] h-[44px] overflow-visible", "animation-delay: 0.50s;", false);
+      if (nellieWrap && !nellieWrap.innerHTML) {
+        nellieWrap.innerHTML = buildWelcomeHostNellieSvg();
+      }
+    }
+
+    function spawnWelcomeStuntFxBurst(stuntId, stuntX) {
+      var el = document.getElementById("welcome-stunt-fx-burst");
+      if (!el) return;
+      el.style.left = stuntX + "px";
+      el.innerHTML = "";
+      var fxMap = {
+        steps: [{ txt: "⭐", sx: 26, sy: -52 }, { txt: "✨", sx: 40, sy: -38 }],
+        fire_hoops: [{ txt: "🔥", sx: -18, sy: -62 }, { txt: "✨ CLEAR!", sx: 2, sy: -78 }],
+        flipchatplay_bus: [{ txt: "🚌 HOP IN!", sx: 26, sy: -66 }, { txt: "📯 BEEP BEEP!", sx: 54, sy: -78 }],
+        baseball: [{ txt: "💥 CRACK!", sx: 6, sy: -58 }, { txt: "🌟 HOME RUN!", sx: 36, sy: -82 }],
+        football: [{ txt: "🙌 IT'S GOOD!", sx: 34, sy: -78 }],
+        soccer: [{ txt: "🥅 GOOOAL!", sx: 38, sy: -68 }],
+        paint: [{ txt: "🎨", sx: -14, sy: -56 }, { txt: "✨", sx: 22, sy: -62 }],
+        trampoline: [{ txt: "BOING!", sx: 0, sy: -78 }, { txt: "🌟", sx: 28, sy: -68 }],
+        skateboard: [{ txt: "🛹 OLLIE!", sx: 26, sy: -68 }],
+        limbo: [{ txt: "🌴 SMOOTH!", sx: 0, sy: -68 }]
+      };
+      var items = fxMap[stuntId] || [{ txt: "✨", sx: 12, sy: -56 }];
+      for (var i = 0; i < items.length; i++) {
+        var span = document.createElement("span");
+        span.className = "stunt-fx-item text-sm text-amber-200 drop-shadow";
+        span.style.setProperty("--sx", items[i].sx + "px");
+        span.style.setProperty("--sy", items[i].sy + "px");
+        span.style.animationDelay = (i * 0.06) + "s";
+        span.innerText = items[i].txt;
+        el.appendChild(span);
+      }
+    }
+
+    function startWelcomeParadeChoreography() {
+      stopWelcomeParadeChoreography();
+      populateWelcomeParadeStage();
+      var stageEl = document.getElementById("welcome-parade-stage");
+      var crewEl = document.getElementById("welcome-parade-crew");
+      var stuntLayerEl = document.getElementById("welcome-stunt-layer");
+      var hostBubble = document.getElementById("welcome-host-speech-bubble");
+      var playerSlot = document.getElementById("welcome-parade-player-slot");
+      var gpEl = document.getElementById("welcome-pet-gp");
+      var tuxEl = document.getElementById("welcome-pet-tux");
+      var tabbyEl = document.getElementById("welcome-pet-tabby");
+      var dogEl = document.getElementById("welcome-pet-dog");
+      var nellieEl = document.getElementById("welcome-parade-host-nellie");
+      if (!stageEl || !crewEl || typeof WINNER_STAGE_STUNTS === "undefined") return;
+
+      var paradeWidth = 376;
+      crewEl.style.width = paradeWidth + "px";
+      var stageWidth = stageEl.clientWidth || 540;
+      var units = [];
+      var rawUnits = [
+        { el: playerSlot, center: 28, isHost: false },
+        { el: gpEl, center: 101, isHost: false },
+        { el: tuxEl, center: 149, isHost: false },
+        { el: tabbyEl, center: 199, isHost: false },
+        { el: dogEl, center: 251, isHost: false },
+        { el: nellieEl, center: 328, isHost: true }
+      ];
+      for (var r = 0; r < rawUnits.length; r++) {
+        if (rawUnits[r].el) {
+          units.push({
+            el: rawUnits[r].el,
+            centerOffsetX: rawUnits[r].center,
+            isHost: rawUnits[r].isHost,
+            stuntTriggered: false,
+            boardedBus: false
+          });
+        }
+      }
+
+      var busState = { departing: false, driveOffset: 0, speed: 140, wheelRot: 0, boardCount: 0, honked: false };
+      var paintCountThisPass = 0;
+      var stuntIndex = Math.floor(Math.random() * WINNER_STAGE_STUNTS.length);
+
+      function mountWelcomeStunt(idx) {
+        var stunt = WINNER_STAGE_STUNTS[idx % WINNER_STAGE_STUNTS.length];
+        stageWidth = stageEl.clientWidth || stageWidth;
+        var sxPos = Math.round(stageWidth * 0.55);
+        paintCountThisPass = 0;
+        busState.departing = false;
+        busState.driveOffset = 0;
+        busState.speed = 140;
+        busState.wheelRot = 0;
+        busState.boardCount = 0;
+        busState.honked = false;
+        if (stuntLayerEl) {
+          var safeMarkup = buildStageStuntMarkup(stunt.id).replace(/id="/g, 'id="w-');
+          stuntLayerEl.innerHTML = '<div id="w-active-stunt-prop" class="stage-stunt-prop" style="left:' + sxPos + 'px">' + safeMarkup + '</div>';
+        }
+        var fxEl = document.getElementById("welcome-stunt-fx-burst");
+        if (fxEl) fxEl.innerHTML = "";
+        for (var u = 0; u < units.length; u++) {
+          units[u].stuntTriggered = false;
+          units[u].boardedBus = false;
+          units[u].el.style.transform = "";
+          units[u].el.style.opacity = "";
+        }
+        if (hostBubble) {
+          hostBubble.innerText = stunt.cheer + " Let's Play!";
+        }
+        return stunt;
+      }
+
+      var currentStunt = mountWelcomeStunt(stuntIndex);
+      var loopX = -paradeWidth - 16;
+      crewEl.style.transform = "translate3d(" + loopX + "px, 0, 0)";
+      var lastTs = 0;
+
+      function tickWelcomeParade(ts) {
+        if (!lastTs) lastTs = ts;
+        var dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        stageWidth = stageEl.clientWidth || stageWidth;
+        var sxPos = Math.round(stageWidth * 0.55);
+        var propEl = document.getElementById("w-active-stunt-prop");
+        if (propEl) propEl.style.left = sxPos + "px";
+
+        if (!(currentStunt.id === "flipchatplay_bus" && busState.departing)) {
+          loopX += 118 * dt;
+        }
+
+        var closestRelX = 9999;
+        var allBoarded = true;
+        for (var u = 0; u < units.length; u++) {
+          var uObj = units[u];
+          var relX = (loopX + uObj.centerOffsetX) - sxPos;
+          if (Math.abs(relX) < Math.abs(closestRelX)) closestRelX = relX;
+
+          if (currentStunt.id === "flipchatplay_bus") {
+            if (uObj.boardedBus || relX >= 30) {
+              if (!uObj.boardedBus) {
+                uObj.boardedBus = true;
+                uObj.el.style.opacity = "0";
+                uObj.el.style.transform = "";
+                var paxEl = document.getElementById("w-bus-pax-" + (busState.boardCount % 3));
+                if (paxEl) paxEl.setAttribute("opacity", "1");
+                busState.boardCount += 1;
+                if (busState.boardCount === 1 || u === 0) spawnWelcomeStuntFxBurst("flipchatplay_bus", sxPos);
+              }
+              continue;
+            }
+            allBoarded = false;
+          }
+
+          var pose = computeUnitStuntPose(currentStunt.id, relX, ts / 1000);
+          if (pose.tx !== 0 || pose.ty !== 0 || pose.rot !== 0 || pose.sx !== 1 || pose.sy !== 1) {
+            uObj.el.style.transform = "translate3d(" + pose.tx.toFixed(1) + "px, " + pose.ty.toFixed(1) + "px, 0) rotate(" + pose.rot.toFixed(1) + "deg) scale(" + pose.sx.toFixed(2) + ", " + pose.sy.toFixed(2) + ")";
+          } else {
+            uObj.el.style.transform = "";
+          }
+          if (pose.triggered && !uObj.stuntTriggered) {
+            uObj.stuntTriggered = true;
+            if (currentStunt.id === "paint") {
+              var layerEl = document.getElementById("w-paint-layer-" + (paintCountThisPass % 6));
+              if (layerEl) layerEl.setAttribute("opacity", "1");
+              paintCountThisPass += 1;
+            }
+            if (uObj.isHost || u === 0) spawnWelcomeStuntFxBurst(currentStunt.id, sxPos);
+          }
+        }
+
+        var busFinished = false;
+        if (currentStunt.id === "flipchatplay_bus") {
+          if (allBoarded && units.length > 0 && !busState.departing) {
+            busState.departing = true;
+            busState.speed = 150;
+            if (propEl) propEl.classList.add("bus-departing");
+            var doorEl = document.getElementById("w-stunt-bus-door");
+            if (doorEl) doorEl.setAttribute("opacity", "0.94");
+            var beamEl = document.getElementById("w-stunt-bus-beam");
+            if (beamEl) beamEl.setAttribute("opacity", "0.85");
+            if (!busState.honked) {
+              busState.honked = true;
+              spawnWelcomeStuntFxBurst("flipchatplay_bus", sxPos);
+            }
+            if (hostBubble) hostBubble.innerText = "Beep Beep! FlipChatPlay!";
+          }
+          if (busState.departing) {
+            busState.speed = Math.min(440, busState.speed + 400 * dt);
+            busState.driveOffset += busState.speed * dt;
+            busState.wheelRot += busState.speed * dt * 2.4;
+            var busBodyEl = document.getElementById("w-stunt-bus-body");
+            if (busBodyEl) busBodyEl.setAttribute("transform", "translate(" + busState.driveOffset.toFixed(1) + " 0)");
+            var wheelL = document.getElementById("w-bus-wheel-l");
+            var wheelR = document.getElementById("w-bus-wheel-r");
+            if (wheelL) wheelL.setAttribute("transform", "rotate(" + busState.wheelRot.toFixed(1) + " 54 75)");
+            if (wheelR) wheelR.setAttribute("transform", "rotate(" + busState.wheelRot.toFixed(1) + " 148 75)");
+            busFinished = (sxPos + busState.driveOffset) > (stageWidth + 165);
+          }
+        } else if (currentStunt.id === "baseball") {
+          var batEl = document.getElementById("w-stunt-bb-bat");
+          var bbBall = document.getElementById("w-stunt-bb-ball");
+          if (batEl && bbBall) {
+            if (closestRelX >= -6 && closestRelX <= 36) {
+              var pHit = Math.min(1, Math.max(0, (closestRelX + 6) / 38));
+              batEl.setAttribute("transform", "rotate(" + (-35 + Math.min(1, pHit * 3.5) * 115).toFixed(1) + " 70 86)");
+              bbBall.setAttribute("transform", "translate(" + (pHit * 135).toFixed(1) + " " + (-pHit * 92 - Math.sin(pHit * Math.PI) * 28).toFixed(1) + ")");
+            } else {
+              batEl.setAttribute("transform", "rotate(-35 70 86)");
+              bbBall.setAttribute("transform", "translate(0 0)");
+            }
+          }
+        } else if (currentStunt.id === "football") {
+          var fbBall = document.getElementById("w-stunt-fb-ball");
+          if (fbBall) {
+            if (closestRelX >= -24 && closestRelX <= 46) {
+              var pKick = Math.min(1, Math.max(0, (closestRelX + 24) / 62));
+              fbBall.setAttribute("transform", "translate(" + (pKick * 92).toFixed(1) + " " + (-Math.sin(pKick * Math.PI * 0.85) * 76 - pKick * 12).toFixed(1) + ") rotate(" + (pKick * 540).toFixed(1) + " 51 100)");
+            } else {
+              fbBall.setAttribute("transform", "translate(0 0)");
+            }
+          }
+        } else if (currentStunt.id === "soccer") {
+          var scBall = document.getElementById("w-stunt-sc-ball");
+          var scNet = document.getElementById("w-stunt-sc-net");
+          if (scBall && scNet) {
+            if (closestRelX >= -24 && closestRelX <= 44) {
+              var pShot = Math.min(1, Math.max(0, (closestRelX + 24) / 56));
+              scBall.setAttribute("transform", "translate(" + (Math.min(1, pShot * 1.45) * 94).toFixed(1) + " " + (-Math.sin(Math.min(1, pShot * 1.45) * Math.PI * 0.75) * 34).toFixed(1) + ")");
+              scNet.setAttribute("transform", "translate(" + ((pShot > 0.55) ? Math.sin((pShot - 0.55) * 24) * 5 : 0).toFixed(1) + " 0)");
+            } else {
+              scBall.setAttribute("transform", "translate(0 0)");
+              scNet.setAttribute("transform", "translate(0 0)");
+            }
+          }
+        }
+
+        var normalDone = currentStunt.id !== "flipchatplay_bus" && loopX > stageWidth + 28;
+        if (busFinished || normalDone) {
+          loopX = -paradeWidth - 18;
+          stuntIndex = (stuntIndex + 1) % WINNER_STAGE_STUNTS.length;
+          currentStunt = mountWelcomeStunt(stuntIndex);
+        }
+        crewEl.style.transform = "translate3d(" + loopX.toFixed(2) + "px, 0, 0)";
+        welcomeChoreoRafId = requestAnimationFrame(tickWelcomeParade);
+      }
+
+      welcomeChoreoRafId = requestAnimationFrame(tickWelcomeParade);
+    }
+
     function renderWelcomeCharacters() {
       var stage = document.getElementById("welcome-char-stage");
       if (!stage || typeof PARADE_PLAYER_STYLES === "undefined") return;
@@ -10919,28 +12188,28 @@
         ? getEffectivePlayerCharacterIdx(sessionScores[0], 0)
         : 0;
       var html = "";
-      for (var slot = 0; slot < 5; slot++) {
+      for (var slot = 0; slot < 7; slot++) {
         var charIdx = (welcomeCrewOffset + slot) % totalStyles;
         var styleObj = PARADE_PLAYER_STYLES[charIdx];
         var isPicked = charIdx === selectedIdx;
         var antic = WELCOME_CREW_ANTICS[charIdx % WELCOME_CREW_ANTICS.length] || "Pick me!";
-        var ringCls = isPicked
-          ? "border-emerald-300 bg-gradient-to-b from-emerald-500/35 to-cyan-600/35 ring-2 ring-amber-300 shadow-[0_0_18px_rgba(52,211,153,0.5)] scale-[1.03]"
-          : "border-white/20 bg-slate-900/80 hover:border-cyan-300/70 hover:bg-indigo-900/55";
+        var cardSurfaceCls = isPicked
+          ? "welcome-char-card welcome-char-card-picked ring-2 ring-amber-300 scale-[1.03]"
+          : "welcome-char-card hover:border-cyan-300/75";
         html +=
-          '<button type="button" onclick="selectWelcomeCharacter(' + charIdx + ')" class="relative flex flex-col items-center justify-end p-1.5 pt-4 rounded-xl border transition-all cursor-pointer select-none group ' + ringCls + '" title="' + escapeHtml(styleObj.name) + '">' +
-            '<span class="welcome-bubble-pop absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-white text-slate-950 font-black text-[9px] leading-none shadow border border-amber-300 whitespace-nowrap z-20" style="animation-delay:' + (slot * 0.35).toFixed(2) + 's;">' +
+          '<button type="button" onclick="selectWelcomeCharacter(' + charIdx + ')" class="' + cardSurfaceCls + ' relative flex flex-col items-center justify-end p-1.5 pt-4 rounded-xl cursor-pointer select-none group" title="' + escapeHtml(styleObj.name) + '">' +
+            '<span class="welcome-bubble-pop absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-white text-slate-950 font-black text-[8px] leading-none shadow border border-amber-300 whitespace-nowrap z-20" style="animation-delay:' + (slot * 0.3).toFixed(2) + 's;">' +
               escapeHtml(antic) +
             '</span>' +
-            '<div class="welcome-char-anim-' + slot + ' w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center">' +
-              buildParadeCharacterPreviewSvg(charIdx) +
+            '<div class="welcome-char-card-spin w-full h-14 sm:h-[60px] flex items-center justify-center" style="animation-delay:-' + (slot * 0.65).toFixed(2) + 's;">' +
+              buildParadeFullBodyCardSvg(charIdx) +
             '</div>' +
             '<span class="text-[9px] font-black text-slate-100 truncate max-w-full mt-1 leading-tight">' +
               escapeHtml(styleObj.name.split(" ")[0]) +
             '</span>' +
             (isPicked
-              ? '<span class="mt-0.5 px-1.5 py-0.2 rounded-full bg-emerald-400 text-slate-950 font-black text-[8px] uppercase tracking-wider">Picked</span>'
-              : '<span class="mt-0.5 text-[8px] font-bold text-cyan-300/80 group-hover:text-cyan-200">Tap</span>') +
+              ? '<span class="mt-0.5 px-1.5 py-0.2 rounded-full bg-amber-300 text-slate-950 font-black text-[8px] uppercase tracking-wider">Picked</span>'
+              : '<span class="mt-0.5 text-[8px] font-bold text-cyan-300/85 group-hover:text-cyan-200">Tap</span>') +
           '</button>';
       }
       stage.innerHTML = html;
@@ -10965,6 +12234,11 @@
       }
       localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
       renderWelcomeCharacters();
+      var playerSlot = document.getElementById("welcome-parade-player-slot");
+      if (playerSlot) {
+        var p1Name = (sessionScores && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(p1Name, 0, idx);
+      }
       renderLeaderboardTicker();
       try {
         if (typeof playHoleJumpPopSound === "function") playHoleJumpPopSound();
@@ -10973,7 +12247,7 @@
 
     function randomizeWelcomeCharacters() {
       if (typeof PARADE_PLAYER_STYLES === "undefined") return;
-      welcomeCrewOffset = (welcomeCrewOffset + 5) % PARADE_PLAYER_STYLES.length;
+      welcomeCrewOffset = (welcomeCrewOffset + 7) % PARADE_PLAYER_STYLES.length;
       renderWelcomeCharacters();
     }
 
@@ -11007,8 +12281,10 @@
         renderWelcomeCharacters();
         startWelcomeWordplayLoop();
         modal.classList.remove("hidden");
+        startWelcomeParadeChoreography();
       } else {
         stopWelcomeWordplayLoop();
+        stopWelcomeParadeChoreography();
         modal.classList.add("hidden");
       }
     }
@@ -11213,6 +12489,7 @@
         clearTimeout(knockarooState.roundCompleteTimer);
         knockarooState.roundCompleteTimer = null;
       }
+      if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
       stopWinnerStageChoreography();
       var modalIdsToHide = ["scores-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal"];
       modalIdsToHide.forEach(function(mid) {
@@ -11221,6 +12498,7 @@
       });
       pendingWinnerCelebrationData = null;
 
+      gameState.puzzlarooMode = false;
       if (lingoState.enabled) {
         lingoState.enabled = false;
         saveLingoState();
@@ -11246,7 +12524,9 @@
 
       initKnockarooRound(true);
       saveGameState();
+      syncTimerDefaultForActiveMode();
       updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
       updateLingoControlsUI();
       syncGameQprInputState(false);
       updateScoresSaveButtonLabel();
@@ -11260,6 +12540,13 @@
       if (type === "knockaroo") {
         activateKnockarooDirect();
         return;
+      }
+      if (type !== "puzzlaroo" && gameState.puzzlarooMode) {
+        gameState.puzzlarooMode = false;
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+        saveGameState();
+        syncTimerDefaultForActiveMode();
+        updatePuzzlarooModeCheckboxUI();
       }
       var wasKnockaroo = isKnockarooActive();
       if (wasKnockaroo) {
@@ -11308,10 +12595,14 @@
       lingoState.enabled = next;
       if (next) {
         clearAllCardCameos();
-        if (gameState.knockarooMode) {
+        if (gameState.knockarooMode || gameState.puzzlarooMode) {
           gameState.knockarooMode = false;
+          gameState.puzzlarooMode = false;
+          if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
           saveGameState();
+          syncTimerDefaultForActiveMode();
           updateKnockarooModeCheckboxUI();
+          updatePuzzlarooModeCheckboxUI();
           updateScoresSaveButtonLabel();
         }
         if (gameState.questionsPerRound !== 1) {
@@ -11434,7 +12725,9 @@
       { mode: "lingo", trackStep: 2, trackTotal: 3, requireMode: "lingo", targets: ["#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "lingo", trackStep: 3, trackTotal: 3, targets: ["#main-flashy-round-display", "#lingo-control-bar", "#main-setup-cta-btn"] },
       { mode: "knock", trackStep: 1, trackTotal: 2, requireMode: "knock", targets: ["#knockaroo-turn-banner"], fallbackTargets: ["#main-setup-cta-btn"] },
-      { mode: "knock", trackStep: 2, trackTotal: 2, requireMode: "knock", targets: ["#topics-grid", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] }
+      { mode: "knock", trackStep: 2, trackTotal: 2, requireMode: "knock", targets: ["#topics-grid", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "puzzle", trackStep: 1, trackTotal: 2, targets: ["#puzzlaroo-control-bar", "#main-setup-cta-btn", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "puzzle", trackStep: 2, trackTotal: 2, requireMode: "puzzle", targets: ["#topics-grid", "#puzzlaroo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] }
     ];
 
     var TUTORIAL_SPOTLIGHT_DATA = {
@@ -11558,6 +12851,26 @@
             "Watch out for <strong>⏰ Clockomizer</strong>, hiding behind <strong>1 random door</strong> each round. Opening it triggers a dramatic explosion for <strong>+0 PTS</strong>!",
             "Once everyone opens a door, tap <strong>End Round</strong> (or finish the round) to reveal fresh shuffled doors!"
           ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Read the Hint & Flip Into 3D Photo Pieces",
+          title: "1 - Puzzlaroo! 6-Piece 3D Photo Puzzles",
+          steps: [
+            "Read the <strong>Puzzle Hint</strong> and puzzle counter on the back of any Puzzlaroo card to guess the photo waiting underneath!",
+            "<strong>Tap any face-down card</strong> (or press <strong>Flip All Cards</strong>) to flip the whole board and shatter each image into <strong>6 raised 3D puzzle pieces</strong>!",
+            "Only one game runs at a time, and you can still pair <strong>💼 Stacy Mode</strong> with Puzzlaroo for final-round chaos."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Drag Pieces, Tap ↻ Handle & Explode!",
+          title: "2 - Snap Photos, Race Clockomizer & Boom",
+          steps: [
+            "<strong>Drag any piece</strong> freely without accidentally rotating it, and tap the <strong>round ↻ button inside each piece</strong> to rotate it 90° until it snaps!",
+            "Play in <strong>1-Card</strong> or <strong>4-Card Puzzle</strong> mode with famous places, adorable animals, fruits, and household items, and watch your finished counter climb!",
+            "Solve the board, tap <strong>End Round</strong>, or let <strong>Clockomizer</strong> hit zero to make the puzzles <strong>explode into pieces</strong>!"
+          ]
         }
       ],
       es: [
@@ -11679,6 +12992,26 @@
             "En tu turno toca <strong>Tocar para Abrir</strong> en tu <strong>Puerta #</strong> para ganar de <strong>100 - 10,000 PTS</strong>.",
             "Cuidado con <strong>⏰ Clockomizer</strong>, escondido tras <strong>1 puerta</strong> cada ronda: si la abres, explota por <strong>+0 PTS</strong>.",
             "Cuando todos abran puerta, pulsa <strong>Fin Ronda</strong> para barajar puertas nuevas."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Lee la Pista y Voltea en 3D",
+          title: "1 - ¡Puzzlaroo! Fotos 3D de 6 Piezas",
+          steps: [
+            "Lee la <strong>Pista</strong> y el contador de puzzles al reverso de cada carta para adivinar la foto oculta.",
+            "<strong>Toca cualquier carta</strong> (o pulsa <strong>Voltear Todas</strong>) para dividir cada imagen en <strong>6 piezas 3D aleatorias</strong>.",
+            "Solo corre un juego a la vez, y puedes combinar <strong>💼 Modo Stacy</strong> con Puzzlaroo."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Arrastra, Usa el Botón ↻ y Explota",
+          title: "2 - Encaja la Foto y Explota el Tablero",
+          steps: [
+            "<strong>Arrastra cada pieza</strong> sin que gire por error y toca el <strong>botón redondo ↻ dentro de la pieza</strong> para girarla 90° hasta que encaje.",
+            "Arma fotos de lugares famosos, animales adorables, frutas y objetos mientras sube tu conteo de puzzles completados.",
+            "Completa el puzzle, pulsa <strong>Fin Ronda</strong> o deja que termine <strong>Clockomizer</strong> para que <strong>exploten en pedazos</strong>."
           ]
         }
       ],
@@ -11802,6 +13135,26 @@
             "Méfiez-vous de <strong>⏰ Clockomizer</strong> caché derrière <strong>1 porte</strong> aléatoire : il explose pour <strong>+0 PTS</strong> !",
             "Quand tous les joueurs ont choisi, cliquez sur <strong>Fin Manche</strong> pour de nouvelles portes."
           ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Lisez l'Indice & Retournez en 3D",
+          title: "1 - Puzzlaroo ! Puzzles Photo 3D",
+          steps: [
+            "Lisez l'<strong>Indice</strong> et votre progression au dos de chaque carte pour deviner la photo cachée.",
+            "<strong>Touchez une carte</strong> (ou <strong>Tout Retourner</strong>) pour briser chaque image en <strong>6 pièces 3D aléatoires</strong> !",
+            "Un seul mode de jeu est actif à la fois, tout en gardant <strong>💼 Mode Stacy</strong> disponible."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Glissez, Bouton ↻ & Explosez !",
+          title: "2 - Emboîtez la Photo & Explosez",
+          steps: [
+            "<strong>Glissez une pièce</strong> librement sans rotation accidentelle, puis touchez le <strong>bouton rond ↻ au centre de la pièce</strong> pour la pivoter de 90°.",
+            "Découvrez des lieux célèbres, animaux adorables, fruits et objets du quotidien tout en suivant vos puzzles terminés.",
+            "Terminez le puzzle, cliquez <strong>Fin Manche</strong> ou laissez le chrono <strong>Clockomizer</strong> expirer pour tout faire <strong>exploser</strong> !"
+          ]
         }
       ],
       de: [
@@ -11923,6 +13276,26 @@
             "Tippe auf <strong>Öffnen</strong> an deiner <strong>Tür #</strong> für zufällige <strong>100 - 10.000 PKT</strong>.",
             "Vorsicht vor <strong>⏰ Clockomizer</strong> hinter <strong>1 zufälligen Tür</strong>: Er explodiert spektakulär für <strong>+0 PKT</strong>!",
             "Wenn alle geöffnet haben, klicke <strong>Runde Ende</strong> für frische Türen!"
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Hinweis Lesen & 3D-Foto Teilen",
+          title: "1 - Puzzlaroo! 3D-Fotopuzzles",
+          steps: [
+            "Lies den <strong>Hinweis</strong> und den Zähler auf der Rückseite jeder Puzzlaroo-Karte, um das versteckte Foto zu erraten.",
+            "<strong>Tippe auf eine Karte</strong> (oder <strong>Alle Drehen</strong>), um jedes Bild in <strong>6 zufällige 3D-Puzzleteile</strong> zu zerlegen!",
+            "Es läuft immer nur ein Spielmodus gleichzeitig, kombinierbar mit <strong>💼 Stacy-Modus</strong>."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Ziehen, ↻-Button & Sprengen!",
+          title: "2 - Foto Puzzeln & Explodieren",
+          steps: [
+            "<strong>Ziehe Teile</strong> frei ohne versehentliches Drehen, und tippe auf den <strong>runden ↻-Knopf in der Mitte jedes Teils</strong> für 90°-Drehungen.",
+            "Löse berühmte Orte, süße Tiere, Früchte und Alltagsdinge und verfolge deine abgeschlossenen Puzzles.",
+            "Löse das Puzzle, drücke <strong>Runde Ende</strong> oder warte auf <strong>Clockomizer</strong>, damit alles <strong>explodiert</strong>!"
           ]
         }
       ],
@@ -12046,6 +13419,26 @@
             "Cuidado com <strong>⏰ Clockomizer</strong> atrás de <strong>1 porta</strong> aleatória: ele explode por <strong>+0 PTS</strong>!",
             "Quando todos abrirem, toque em <strong>Fim Rodada</strong> para novas portas!"
           ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Leia a Dica e Vire em 3D",
+          title: "1 - Puzzlaroo! Quebra-Cabeças 3D",
+          steps: [
+            "Leia a <strong>Dica</strong> e o número do puzzle no verso da carta para descobrir qual foto está escondida.",
+            "<strong>Toque em qualquer carta</strong> (ou em <strong>Virar Todas</strong>) para dividir cada foto em <strong>6 peças 3D aleatórias</strong>!",
+            "Apenas um jogo fica ativo por vez, e você pode combinar com o <strong>💼 Modo Stacy</strong>."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Arraste, Botão ↻ e Exploda!",
+          title: "2 - Monte a Foto e Faça Explodir",
+          steps: [
+            "<strong>Arraste as peças</strong> livremente sem girar por acidente, e toque no <strong>botão redondo ↻ dentro da peça</strong> para girar 90°.",
+            "Monte fotos de lugares famosos, animais fofos, frutas e objetos enquanto acompanha quantos puzzles já concluiu.",
+            "Resolva tudo, clique em <strong>Fim Rodada</strong> ou deixe <strong>Clockomizer</strong> zerar para os puzzles <strong>explodirem</strong>!"
+          ]
         }
       ],
       it: [
@@ -12167,6 +13560,26 @@
             "Al tuo turno tocca <strong>Tocca per Aprire</strong> sulla tua <strong>Porta #</strong> per vincere <strong>100 - 10.000 PT</strong>.",
             "Attento a <strong>⏰ Clockomizer</strong> nascosto dietro <strong>1 porta</strong> casuale: esplode per <strong>+0 PT</strong>!",
             "Quando tutti hanno aperto, clicca <strong>Fine Turno</strong> per nuove porte!"
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Leggi l'Indizio & Gira in 3D",
+          title: "1 - Puzzlaroo! Puzzle Fotografici 3D",
+          steps: [
+            "Leggi l'<strong>Indizio</strong> e il contatore sul retro della carta per indovinare la foto nascosta.",
+            "<strong>Tocca una carta</strong> (o premi <strong>Gira Tutte</strong>) per dividere ogni foto in <strong>6 pezzi 3D casuali</strong>!",
+            "Può essere attivo un solo gioco alla volta, abbinabile alla <strong>💼 Modalità Stacy</strong>."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Trascina, Tasto ↻ ed Esplodi!",
+          title: "2 - Completa la Foto ed Esplodi",
+          steps: [
+            "<strong>Trascina ogni pezzo</strong> senza rotazioni involontarie e tocca il <strong>tasto tondo ↻ dentro il pezzo</strong> per ruotarlo di 90°.",
+            "Componi luoghi famosi, animali adorabili, frutta e oggetti mentre sale il tuo conteggio di puzzle completati.",
+            "Completa il puzzle, tocca <strong>Fine Turno</strong> o lascia scadere <strong>Clockomizer</strong> per far <strong>esplodere</strong> i puzzle!"
           ]
         }
       ],
@@ -12290,6 +13703,26 @@
             "Se upp för <strong>⏰ Clockomizer</strong> bakom <strong>1 slumpad dörr</strong>: den exploderar för <strong>+0 PTS</strong>!",
             "När alla öppnat, klicka <strong>Avsluta Runda</strong> för nya dörrar!"
           ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Läs Ledtråden & Vänd till 3D-Foto",
+          title: "1 - Puzzlaroo! 3D-Fotopussel",
+          steps: [
+            "Läs <strong>Ledtråden</strong> och pusselräknaren på baksidan för att gissa fotot under kortet.",
+            "<strong>Tryck på valfritt kort</strong> (eller <strong>Vänd Alla</strong>) för att bryta upp varje bild i <strong>6 slumpade 3D-bitar</strong>!",
+            "Endast ett spelläge kan vara aktivt åt gången, men <strong>💼 Stacy-läge</strong> kan alltid kombineras."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Dra Bitar, Tryck ↻ & Spräng!",
+          title: "2 - Pussla Fotot & Spräng Rundan",
+          steps: [
+            "<strong>Dra bitarna</strong> fritt utan att de roterar av misstag, och tryck på den <strong>runda ↻-knappen inuti biten</strong> för att rotera 90°.",
+            "Lägg pussel med kända platser, söta djur, frukter och prylar och se hur många du klarat.",
+            "Lös pusslet, tryck <strong>Avsluta Runda</strong> eller låt <strong>Clockomizer</strong> gå ut för att <strong>spränga pusslen</strong>!"
+          ]
         }
       ],
       nl: [
@@ -12412,6 +13845,26 @@
             "Pas op voor <strong>⏰ Clockomizer</strong> achter <strong>1 willekeurige deur</strong>: die ontploft voor <strong>+0 PTN</strong>!",
             "Als iedereen geopend heeft, klik op <strong>Einde Ronde</strong> voor nieuwe deuren!"
           ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Lees de Hint & Draai naar 3D-Foto",
+          title: "1 - Puzzlaroo! 3D-Fotopuzzels",
+          steps: [
+            "Lees de <strong>Hint</strong> en puzzelteller op de achterkant om te raden welke foto er schuilgaat.",
+            "<strong>Tik op een kaart</strong> (of op <strong>Draai Alles</strong>) om elke foto op te breken in <strong>6 willekeurige 3D-stukjes</strong>!",
+            "Er draait steeds één spel tegelijk, wel te combineren met de <strong>💼 Stacy-Modus</strong>."
+          ]
+        },
+        {
+          modeLabel: "Puzzlaroo",
+          pointerLabel: "Sleep, Tik ↻ & Laat Knallen!",
+          title: "2 - Leg de Foto & Laat Ontploffen",
+          steps: [
+            "<strong>Sleep elk stukje</strong> zonder per ongeluk te draaien, en tik op de <strong>ronde ↻-knop midden in het stukje</strong> om 90° te draaien.",
+            "Puzzel wereldplekken, schattige dieren, fruit en huisspullen en zie je voltooide puzzelteller stijgen.",
+            "Los op, druk op <strong>Einde Ronde</strong> of laat <strong>Clockomizer</strong> aflopen om de puzzels te <strong>laten ontploffen</strong>!"
+          ]
         }
       ]
     };
@@ -12425,6 +13878,7 @@
 
     function getCurrentActiveTutorialMode() {
       if (typeof isKnockarooActive === "function" && isKnockarooActive()) return "knock";
+      if (typeof isPuzzlarooActive === "function" && isPuzzlarooActive()) return "puzzle";
       if (typeof isLingoModeActive === "function" && isLingoModeActive()) return "lingo";
       if (typeof gameState === "object" && gameState && gameState.enabled) return "game";
       return "party";
@@ -12569,6 +14023,7 @@
         }
         var activeMode = getCurrentActiveTutorialMode();
         if (activeMode === "knock") currentTutorialStep = 10;
+        else if (activeMode === "puzzle") currentTutorialStep = 12;
         else if (activeMode === "lingo") currentTutorialStep = 7;
         else if (activeMode === "game") currentTutorialStep = 0;
         else currentTutorialStep = 4;
@@ -12607,12 +14062,14 @@
       var partyTrackBtn = document.getElementById("tut-track-party");
       var lingoTrackBtn = document.getElementById("tut-track-lingo");
       var knockTrackBtn = document.getElementById("tut-track-knock");
+      var puzzleTrackBtn = document.getElementById("tut-track-puzzle");
       var pointerTextEl = document.getElementById("tutorial-pointer-text");
 
+      var isPuzzleTrack = meta.mode === "puzzle";
       var isKnockTrack = meta.mode === "knock";
       var isLingoTrack = meta.mode === "lingo";
       var isPartyTrack = meta.mode === "party";
-      var isGameTrack = !isKnockTrack && !isLingoTrack && !isPartyTrack;
+      var isGameTrack = !isKnockTrack && !isLingoTrack && !isPartyTrack && !isPuzzleTrack;
 
       if (gameTrackBtn) {
         gameTrackBtn.className = isGameTrack
@@ -12634,26 +14091,35 @@
           ? "btn-3d-metallic-amber py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
           : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
       }
+      if (puzzleTrackBtn) {
+        puzzleTrackBtn.className = isPuzzleTrack
+          ? "col-span-2 sm:col-span-1 btn-3d-metallic-pink py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
+          : "col-span-2 sm:col-span-1 btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
+      }
 
       if (pointerTextEl && step) {
         pointerTextEl.innerText = step.pointerLabel || t("tutLookHere");
       }
 
       if (bodyEl && step) {
-        var badgeColor = isKnockTrack
-          ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-400/40"
-          : (isLingoTrack
-              ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-400/40"
-              : (isPartyTrack
-                  ? "bg-pink-500/15 text-pink-600 dark:text-pink-300 border-pink-400/40"
-                  : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-400/40"));
-        var numBg = isKnockTrack
-          ? "bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950"
-          : (isLingoTrack
-              ? "bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950"
-              : (isPartyTrack
-                  ? "bg-gradient-to-br from-indigo-500 to-pink-600 text-white"
-                  : "bg-gradient-to-br from-emerald-500 to-cyan-600 text-white"));
+        var badgeColor = isPuzzleTrack
+          ? "bg-pink-500/15 text-pink-600 dark:text-pink-300 border-pink-400/40"
+          : (isKnockTrack
+              ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-400/40"
+              : (isLingoTrack
+                  ? "bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-400/40"
+                  : (isPartyTrack
+                      ? "bg-purple-500/15 text-purple-600 dark:text-purple-300 border-purple-400/40"
+                      : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-400/40")));
+        var numBg = isPuzzleTrack
+          ? "bg-gradient-to-br from-pink-500 to-rose-600 text-white"
+          : (isKnockTrack
+              ? "bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950"
+              : (isLingoTrack
+                  ? "bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950"
+                  : (isPartyTrack
+                      ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white"
+                      : "bg-gradient-to-br from-emerald-500 to-cyan-600 text-white")));
 
         var listHtml = step.steps.map(function(text, idx) {
           return '<div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/80">' +
@@ -12673,14 +14139,16 @@
       }
 
       if (dotsEl) {
-        var trackStart = isKnockTrack ? 10 : (isLingoTrack ? 7 : (isPartyTrack ? 4 : 0));
-        var trackLen = meta.trackTotal || (isKnockTrack ? 2 : (isLingoTrack ? 3 : (isPartyTrack ? 3 : 4)));
+        var trackStart = isPuzzleTrack ? 12 : (isKnockTrack ? 10 : (isLingoTrack ? 7 : (isPartyTrack ? 4 : 0)));
+        var trackLen = meta.trackTotal || (isPuzzleTrack ? 2 : (isKnockTrack ? 2 : (isLingoTrack ? 3 : (isPartyTrack ? 3 : 4))));
         var dotsHtml = "";
         for (var d = 0; d < trackLen; d++) {
           var stepIdx = trackStart + d;
-          var activeDotColor = isKnockTrack
-            ? "w-6 bg-amber-500"
-            : (isLingoTrack ? "w-6 bg-cyan-500" : (isPartyTrack ? "w-6 bg-pink-500" : "w-6 bg-emerald-500"));
+          var activeDotColor = isPuzzleTrack
+            ? "w-6 bg-pink-500"
+            : (isKnockTrack
+                ? "w-6 bg-amber-500"
+                : (isLingoTrack ? "w-6 bg-cyan-500" : (isPartyTrack ? "w-6 bg-purple-500" : "w-6 bg-emerald-500")));
           dotsHtml += '<button onclick="setTutorialStep(' + stepIdx + ')" class="h-2 rounded-full transition-all cursor-pointer ' +
             (stepIdx === currentTutorialStep ? activeDotColor : "w-2 bg-slate-300 dark:bg-slate-700") + '" title="Step ' + (d + 1) + '"></button>';
         }
@@ -12717,6 +14185,7 @@
     }
 
     var bombDuration = 30;
+    var bombDurationAutoForPuzzlaroo = false;
     var bombRemaining = 30;
     var bombRemainingExact = 30;
     var bombEndTimestamp = 0;
@@ -13172,6 +14641,30 @@
       } catch (e) {}
     }
 
+    function playPuzzlarooLockSound() {
+      var wavNotes = [
+        { t: 0.00, d: 0.08, f: 587.33, v: 0.34 },
+        { t: 0.05, d: 0.14, f: 880.00, v: 0.38 },
+        { t: 0.10, d: 0.22, f: 1174.66, v: 0.36 }
+      ];
+      try {
+        unlockAudioOnGesture();
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") {
+          playWavMelodyFallback("puzzlaroo_lock_chime", 0.34, wavNotes, false, 0.62);
+          if (!ctx) return;
+        }
+        // Tactile slot-click followed by sparkling ascending mini-success triad (D5 -> A5 -> D6)
+        triggerSynthNote(ctx, 210, 0.00, 0.036, "triangle", 0.14, 130);
+        triggerSynthNote(ctx, 587.33, 0.012, 0.09, "triangle", 0.13);
+        triggerSynthNote(ctx, 880.00, 0.058, 0.14, "triangle", 0.15);
+        triggerSynthNote(ctx, 1174.66, 0.105, 0.22, "sine", 0.16);
+        triggerSynthNote(ctx, 1760.00, 0.125, 0.18, "sine", 0.06);
+      } catch (e) {
+        playWavMelodyFallback("puzzlaroo_lock_chime", 0.34, wavNotes, false, 0.62);
+      }
+    }
+
     function playDigTrapSound() {
       try {
         var ctx = ensureAudioContext();
@@ -13588,6 +15081,20 @@
       updateBombUI();
       playExplosionTone();
       showToast(t("boomBanner"), "warning");
+      if (isPuzzlarooActive() && typeof getPuzzlarooProgressStats === "function" && getPuzzlarooProgressStats().anyRevealed && !puzzlarooState.exploding) {
+        if (bombModalTimeout) {
+          clearTimeout(bombModalTimeout);
+          bombModalTimeout = null;
+        }
+        explodePuzzlarooCards("timer", function() {
+          if (gameState.enabled && cardCountView === 1 && !isRoundOrWinnerModalOpen()) {
+            advanceQuestionOrTriggerRoundEnd("Timer Expired");
+          } else {
+            generateTopics();
+          }
+        });
+        return;
+      }
       if (gameState.enabled && cardCountView === 1 && !isRoundOrWinnerModalOpen()) {
         if (bombModalTimeout) clearTimeout(bombModalTimeout);
         bombModalTimeout = setTimeout(function() {
@@ -13628,6 +15135,10 @@
 
       if (gameState.enabled && cardCountView === 1) {
         if (!cardRevealedStates[0]) {
+          if (isPuzzlarooActive()) {
+            handlePuzzlarooFlipAllBtn();
+            return;
+          }
           clearCardCameo(0);
           triggerCardFlip([0], function() {
             cardRevealedStates[0] = true;
@@ -13701,8 +15212,28 @@
     }
 
     function setBombDuration(seconds) {
+      bombDurationAutoForPuzzlaroo = false;
       bombDuration = seconds;
       resetBombTimer(false);
+    }
+
+    function syncTimerDefaultForActiveMode() {
+      var isPuzzlarooGame = Boolean(typeof isPuzzlarooActive === "function" && isPuzzlarooActive() && gameState && gameState.enabled);
+      if (isPuzzlarooGame) {
+        if (!bombDurationAutoForPuzzlaroo) {
+          bombDurationAutoForPuzzlaroo = true;
+          if (bombDuration !== 60) {
+            bombDuration = 60;
+            resetBombTimer(false);
+          }
+        }
+      } else if (bombDurationAutoForPuzzlaroo) {
+        bombDurationAutoForPuzzlaroo = false;
+        if (bombDuration === 60) {
+          bombDuration = 30;
+          resetBombTimer(false);
+        }
+      }
     }
 
     function loadAllQuestionBanks() {
@@ -14032,6 +15563,56 @@
           '</div>' +
           '<div class="relative z-10 w-full flex items-end justify-between gap-2">' +
             '<div id="card-refresh-cue-' + index + '" class="touch-flip-cue-pill text-[11px] font-bold text-slate-300/90 flex items-center gap-1.5' + (cardRefreshCueActive[index] ? ' touch-flip-refresh-cue' : '') + '">' +
+              '<i class="fa-solid fa-hand-pointer text-cyan-400 touch-flip-hand-icon"></i> ' +
+              '<span class="touch-flip-label">' + escapeHtml(t("clickToReveal")) + '</span>' +
+            '</div>' +
+            coquiSvg +
+          '</div>' +
+        '</div>';
+      }
+
+      var puzzlarooOn = isPuzzlarooActive();
+      if (puzzlarooOn) {
+        var pItem = getPuzzlarooItemForCard(index);
+        var pNum = (pItem && pItem.id) ? pItem.id : (index + 1);
+        var pTotal = getPuzzlarooTotalCount();
+        var pDone = getPuzzlarooFinishedCount();
+        var pHint = (pItem && pItem.hint) ? pItem.hint : "Flip to reveal and solve the 6-piece photo puzzle!";
+        var puzzleBgPattern =
+          '<svg class="absolute inset-0 w-full h-full opacity-[0.14] pointer-events-none select-none" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+            '<defs>' +
+              '<pattern id="pz-back-pat-' + index + '" width="75" height="66" patternUnits="userSpaceOnUse">' +
+                '<path d="M0 0 H28 C28 -8, 47 -8, 47 0 H75 V24 C83 24, 83 42, 75 42 V66 H47 C47 58, 28 58, 28 66 H0 V42 C8 42, 8 24, 0 24 Z" fill="none" stroke="#fbbf24" stroke-width="1.35"/>' +
+              '</pattern>' +
+            '</defs>' +
+            '<rect width="300" height="200" fill="url(#pz-back-pat-' + index + ')"/>' +
+          '</svg>';
+
+        return '<div class="puzzlaroo-deck-back-surface rounded-[14px] h-full w-full p-4 sm:p-5 flex flex-col items-center justify-between text-center relative overflow-hidden">' +
+          '<div class="deck-back-sheen"></div>' +
+          puzzleBgPattern +
+          '<div class="relative z-10 flex items-center justify-between w-full gap-2 text-[10px] font-black uppercase tracking-widest text-amber-300">' +
+            getBountyBadgeMarkup(true, index) +
+            '<span class="ml-auto inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] tracking-wider shadow-sm">' +
+              '<span>🧩</span><span>Puzzlaroo</span>' +
+            '</span>' +
+          '</div>' +
+          '<div class="relative z-10 my-2 w-full flex flex-col items-center justify-center gap-2.5 px-1 sm:px-3">' +
+            '<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/90 border border-amber-400/50 text-amber-200 font-black text-[10px] uppercase tracking-wider">' +
+              '<span>🧩 Puzzle #' + escapeHtml(String(pNum)) + '</span>' +
+              '<span class="text-slate-400">&bull;</span>' +
+              '<span class="text-cyan-300">' + escapeHtml(String(pDone)) + ' of ' + escapeHtml(String(pTotal)) + ' Done</span>' +
+            '</div>' +
+            '<div class="w-full max-w-md px-3.5 py-3 rounded-2xl bg-slate-950/80 border-2 border-slate-600/75 shadow-inner flex flex-col items-center gap-1.5">' +
+              '<div class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest text-cyan-300">' +
+                '<i class="fa-solid fa-lightbulb text-amber-300"></i>' +
+                '<span>Puzzle Hint</span>' +
+              '</div>' +
+              '<p class="' + (cardCountView === 1 ? 'text-sm sm:text-lg' : 'text-xs sm:text-sm') + ' font-extrabold text-white leading-snug">' + escapeHtml(pHint) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="relative z-10 w-full flex items-end justify-between gap-2">' +
+            '<div id="card-refresh-cue-' + index + '" class="touch-flip-cue-pill text-[11px] font-bold text-slate-300/95 flex items-center gap-1.5' + (cardRefreshCueActive[index] ? ' touch-flip-refresh-cue' : '') + '">' +
               '<i class="fa-solid fa-hand-pointer text-cyan-400 touch-flip-hand-icon"></i> ' +
               '<span class="touch-flip-label">' + escapeHtml(t("clickToReveal")) + '</span>' +
             '</div>' +
@@ -14446,7 +16027,7 @@
     }
 
     function scheduleCardCameoOnDeckBack(index, delayMs) {
-      if (isLingoModeActive()) return;
+      if (isLingoModeActive() || isPuzzlarooActive()) return;
       if (index < 0 || index > 3) return;
       clearCardCameo(index);
       cardCameoTimers[index] = setTimeout(function() {
@@ -14460,7 +16041,7 @@
         clearInterval(ambientCameoInterval);
       }
       ambientCameoInterval = setInterval(function() {
-        if (isLingoModeActive()) return;
+        if (isLingoModeActive() || isPuzzlarooActive()) return;
         var visibleDeckBack = [];
         for (var i = 0; i < cardCountView; i++) {
           if (!cardRevealedStates[i] && !cardCameoActive[i]) {
@@ -14496,6 +16077,7 @@
       var controlsWrapper = document.getElementById("top-controls-wrapper");
       var controlsRow = document.getElementById("top-controls-row");
       var lingoBar = document.getElementById("lingo-control-bar");
+      var puzzlarooBar = document.getElementById("puzzlaroo-control-bar");
       var globalTicker = document.getElementById("global-ticker-container");
       var mainArea = document.getElementById("main-content-area");
       var roundBar = document.getElementById("four-card-round-bar");
@@ -14508,6 +16090,7 @@
 
       if (isTopMenuCollapsed) {
         if (lingoBar) lingoBar.classList.add("hidden");
+        if (puzzlarooBar) puzzlarooBar.classList.add("hidden");
         if (globalTicker) globalTicker.classList.add("hidden");
         if (mainArea) {
           mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
@@ -14520,6 +16103,7 @@
         if (knockarooBanner) knockarooBanner.classList.remove("mt-1.5");
       } else {
         if (lingoBar) lingoBar.classList.toggle("hidden", !isLingoModeActive() || kActive);
+        if (puzzlarooBar) puzzlarooBar.classList.toggle("hidden", !isPuzzlarooActive());
         if (globalTicker) {
           globalTicker.classList.toggle("hidden", !kActive && cardCountView === 1);
         }
@@ -14822,11 +16406,19 @@
 
     function generateTopics() {
       var lingoOn = isLingoModeActive();
+      var puzzlarooOn = isPuzzlarooActive();
       var activeSet = lingoOn ? selectedLingoCategories : selectedCategories;
       if (activeSet.size === 0) {
         showToast(t("unselectAll"), "warning");
         toggleCategoriesModal(true);
         return;
+      }
+
+      if (typeof resetPuzzlarooBoards === "function") {
+        resetPuzzlarooBoards();
+      }
+      if (puzzlarooOn && typeof assignPuzzlarooItemsForDeal === "function") {
+        assignPuzzlarooItemsForDeal(true);
       }
 
       var indicesToFlip = [];
@@ -14837,7 +16429,7 @@
       }
 
       triggerCardFlip(indicesToFlip, function() {
-        var shouldHideInitially = lingoOn || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
+        var shouldHideInitially = lingoOn || puzzlarooOn || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         var nextTopics = [];
         var cueIndices = [];
         for (var i = 0; i < cardCountView; i++) {
@@ -14870,7 +16462,7 @@
             scheduleCardCameoOnDeckBack(secondBackIdx, 1050);
           }
         }
-        if (cardCountView === 1 && currentTopics[0] && indicesToFlip.indexOf(0) !== -1 && cardRevealedStates[0]) {
+        if (cardCountView === 1 && currentTopics[0] && indicesToFlip.indexOf(0) !== -1 && cardRevealedStates[0] && !puzzlarooOn) {
           translateThenTypeCard(0, currentTopics[0], true);
         }
       }, true);
@@ -14883,6 +16475,14 @@
     function handleCardTap(e, index) {
       if (e.target.closest("button") || e.target.closest("a")) return;
       unlockAudioOnGesture();
+
+      if (isPuzzlarooActive()) {
+        if (puzzlarooState.exploding) return;
+        if (!cardRevealedStates[index]) {
+          handlePuzzlarooFlipAllBtn();
+        }
+        return;
+      }
 
       if (!cardRevealedStates[index]) {
         clearCardCameo(index);
@@ -15036,6 +16636,8 @@
         return;
       }
 
+      var puzzlarooOn = isPuzzlarooActive();
+
       if (cardCountView === 1) {
         grid.className = "w-full max-w-xl py-1 flex-grow flex items-center";
       } else {
@@ -15064,6 +16666,10 @@
               getDeckBackMarkup(topic, index, catStyle) +
             '</div>' +
           '</div>';
+        }
+
+        if (puzzlarooOn) {
+          return renderPuzzlarooCardSurface(index, topic, catStyle);
         }
 
         var pillMarkup = '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ' + catStyle.bg + " " + catStyle.text + " border " + catStyle.border + '">' +
@@ -15174,6 +16780,10 @@
       }).join("");
 
       grid.innerHTML = cardsHtml;
+      if (puzzlarooOn) {
+        bindPuzzlarooPointerHandlers();
+        updatePuzzlarooControlsUI();
+      }
     }
 
     function followModelLeftHelper(viewCount) {
@@ -15370,11 +16980,14 @@
         knockarooState.doors.length > 0 &&
         !knockarooState.roundComplete
       );
+      var wasPuzzlarooGameBeforeSave = Boolean(isPuzzlarooActive() && gameState.enabled);
       var prevRoundBeforeSave = gameState.currentRound;
 
       var cb = document.getElementById("game-mode-enabled-checkbox");
       var stacyToggle = document.getElementById("game-mode-stacy-toggle");
       var knockarooToggle = document.getElementById("game-mode-knockaroo-toggle");
+      var lingoToggle = document.getElementById("game-mode-lingo-toggle");
+      var puzzlarooToggle = document.getElementById("game-mode-puzzlaroo-toggle");
       var roundsInput = document.getElementById("game-rounds-input");
       var qprInput = document.getElementById("game-qpr-input");
 
@@ -15385,11 +16998,29 @@
       if (knockarooToggle) {
         gameState.knockarooMode = knockarooToggle.getAttribute("aria-checked") === "true";
       }
-      if (gameState.knockarooMode && lingoState.enabled) {
-        lingoState.enabled = false;
-        saveLingoState();
-        updateLingoControlsUI();
+      if (puzzlarooToggle) {
+        gameState.puzzlarooMode = puzzlarooToggle.getAttribute("aria-checked") === "true";
       }
+      if (lingoToggle) {
+        lingoState.enabled = lingoToggle.getAttribute("aria-checked") === "true";
+      }
+
+      // Enforce single active game mode (Knockaboom vs Puzzlaroo vs Langafun) while preserving Stacy Mode
+      if (gameState.knockarooMode) {
+        gameState.puzzlarooMode = false;
+        lingoState.enabled = false;
+      } else if (gameState.puzzlarooMode) {
+        lingoState.enabled = false;
+      }
+      saveLingoState();
+      var isPuzzlarooGameAfterSave = Boolean(isPuzzlarooActive() && gameState.enabled);
+      if (wasPuzzlarooGameBeforeSave !== isPuzzlarooGameAfterSave) {
+        syncTimerDefaultForActiveMode();
+      }
+      updateKnockarooModeCheckboxUI();
+      updatePuzzlarooModeCheckboxUI();
+      updateLingoControlsUI();
+
       if (gameState.enabled && gameState.knockarooMode && sessionScores.length === 0) {
         sessionScores.push({ name: "Player 1", points: 0, characterIdx: 0 });
       }
@@ -15404,7 +17035,7 @@
       }
 
       gameState.totalRounds = Math.max(1, parseInt(roundsInput && roundsInput.value) || 5);
-      var qprLocked = Boolean(gameState.knockarooMode || lingoState.enabled);
+      var qprLocked = Boolean(gameState.knockarooMode || lingoState.enabled || gameState.puzzlarooMode);
       gameState.questionsPerRound = qprLocked ? 1 : Math.max(1, Math.min(25, parseInt(qprInput && qprInput.value) || 1));
       if (gameState.currentRound > gameState.totalRounds) {
         gameState.currentRound = 1;
@@ -15415,12 +17046,14 @@
 
       var startingGame = (gameState.enabled && (!gameState.roundStarted || scoresModalOpenedForGameMode));
       var kActive = isKnockarooActive();
+      var pActive = isPuzzlarooActive();
       var knockSyncResult = null;
       var knockStartedFresh = false;
 
       if (kActive) {
         clearAllCardTypingTimers();
         clearAllCardCameos();
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
         resetBombTimer(false);
         var keepMidRound = Boolean(wasKnockActiveBeforeSave && gameState.currentRound === prevRoundBeforeSave);
         if (keepMidRound) {
@@ -15429,10 +17062,14 @@
           initKnockarooRound(true);
           knockStartedFresh = true;
         }
-      } else if (startingGame) {
-        gameState.roundStarted = false;
-        gameState.roundFlipCount = 0;
-        gameState.currentQuestionInRound = 1;
+      } else if (startingGame || pActive) {
+        if (startingGame) {
+          gameState.roundStarted = false;
+          gameState.roundFlipCount = 0;
+          gameState.currentQuestionInRound = 1;
+        }
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+        if (pActive && typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
         clearAllCardTypingTimers();
         clearAllCardCameos();
         var startCueIndices = [];
@@ -15458,8 +17095,9 @@
       updateSetupModeAndViewButtons();
       updateToggleUI();
       updateGameModeUI();
+      updatePuzzlarooControlsUI();
       renderTopicCards();
-      if (startingGame && !kActive) {
+      if (startingGame && !kActive && !pActive) {
         scheduleCardCameoOnDeckBack(0, 380);
       }
       toggleScoresModal(false);
@@ -15474,6 +17112,8 @@
         } else {
           showToast("Knockaboom roster & scores updated!", "success");
         }
+      } else if (pActive) {
+        showToast("🧩 Puzzlaroo! Tap a card to flip & break into 6 3D pieces!", "success");
       } else if (startingGame) {
         showToast(
           cardCountView === 1
@@ -15859,6 +17499,7 @@
         gameState.currentQuestionInRound = 1;
         restorePartyModeCategories(false);
         saveGameState();
+        syncTimerDefaultForActiveMode();
         updateKnockarooModeCheckboxUI();
       }
 
@@ -16113,7 +17754,11 @@
       function finishStartup() {
         questionBanksLoaded = true;
         reconcileSavedFavorites(true);
-        var shouldHideInitially = isLingoModeActive() || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
+        bindPuzzlarooPointerHandlers();
+        if (isPuzzlarooActive() && typeof assignPuzzlarooItemsForDeal === "function") {
+          assignPuzzlarooItemsForDeal(true);
+        }
+        var shouldHideInitially = isLingoModeActive() || isPuzzlarooActive() || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         currentTopics = [];
         var initCueIndices = [];
         for (var i = 0; i < cardCountView; i++) {
@@ -16139,11 +17784,13 @@
         }
 
         updateLingoControlsUI();
+        updatePuzzlarooModeCheckboxUI();
+        updatePuzzlarooControlsUI();
         updateSetupModeAndViewButtons();
         updateToggleUI();
         updateGameModeUI();
         renderTopicCards();
-        if (!isKnockarooActive() && initCueIndices.length > 0) {
+        if (!isKnockarooActive() && !isPuzzlarooActive() && initCueIndices.length > 0) {
           var initPickA = initCueIndices[Math.floor(Math.random() * initCueIndices.length)];
           scheduleCardCameoOnDeckBack(initPickA, 480);
           if (initCueIndices.length > 1) {
@@ -16159,6 +17806,7 @@
         renderLeaderboardTicker();
         updateFavoritesUI();
         renderFavoritesList();
+        syncTimerDefaultForActiveMode();
         updateBombUI();
 
         if (!localStorage.getItem("nellieb_tutorial_seen")) {
@@ -16167,7 +17815,7 @@
       }
 
       if (typeof Promise === "function" && Promise.all) {
-        Promise.all([loadAllQuestionBanks(), loadLingoWordBank()]).then(finishStartup, finishStartup);
+        Promise.all([loadAllQuestionBanks(), loadLingoWordBank(), loadPuzzlarooImageBank()]).then(finishStartup, finishStartup);
       } else {
         loadAllQuestionBanks().then(finishStartup, finishStartup);
       }
