@@ -11,16 +11,22 @@
     gtag('config', 'G-E3K0G736WX');
   </script>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Nellie B - FlipChatPlay</title>
   <meta name="description" content="FlipChatPlay (flipchatplay.com) - Interactive party and game-mode conversation, Knockaboom mystery doors, and Langafun language learning card game with animated winner celebrations.">
   <meta property="og:title" content="Nellie B - FlipChatPlay">
   <meta property="og:description" content="FlipChatPlay (flipchatplay.com) - Interactive party and game-mode conversation, Knockaboom mystery doors, and Langafun language learning card game with animated winner celebrations.">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#020617">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="FlipChatPlay">
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png">
   <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png">
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -39,7 +45,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Fredoka:wght@700&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; }
+    html {
+      min-height: 100dvh;
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .custom-scroll { overscroll-behavior: contain; }
     .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.5); }
     .dark .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
 
@@ -3245,7 +3266,7 @@
     }
   </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300 flex flex-col justify-between overflow-x-hidden overflow-y-auto relative font-['Plus_Jakarta_Sans']">
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen min-h-[100dvh] transition-colors duration-300 flex flex-col justify-between overflow-x-hidden overflow-y-auto relative font-['Plus_Jakarta_Sans']">
 
   <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
   <div id="round-start-float-layer" class="pointer-events-none fixed inset-0 z-50 overflow-hidden"></div>
@@ -3309,6 +3330,11 @@
         <button onclick="toggleDarkMode()" title="Toggle Theme" aria-label="Toggle Theme" class="btn-3d-metallic-slate h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
           <i class="fa-solid fa-sun text-amber-300 dark:hidden text-sm"></i>
           <i class="fa-solid fa-moon hidden dark:block text-cyan-200 text-sm"></i>
+        </button>
+
+        <button id="header-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="btn-3d-metallic-emerald h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none leading-none">
+          <i class="fa-solid fa-mobile-screen-button text-xs text-white"></i>
+          <span id="header-install-label" class="hidden sm:inline">Install App</span>
         </button>
 
         <button id="header-info-btn" onclick="toggleInfoHelpModal(true)" title="About, Tutorial, Privacy & Cache Help" aria-label="About, Tutorial, Privacy and Help" class="btn-3d-metallic-slate h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
@@ -4011,14 +4037,20 @@
         </button>
       </div>
 
-      <div id="welcome-privacy-footer" class="pt-2 border-t border-slate-700/75 text-[10px] sm:text-[11px] text-slate-300 leading-snug flex flex-col items-center gap-1">
+      <div id="welcome-privacy-footer" class="pt-2 border-t border-slate-700/75 text-[10px] sm:text-[11px] text-slate-300 leading-snug flex flex-col items-center gap-1.5">
         <p id="welcome-privacy-statement" class="max-w-xl">
           <i class="fa-solid fa-shield-halved text-cyan-300 mr-1"></i>
-          <strong>Your Privacy Matters:</strong> This website is an interactive topic &amp; game tool. We do not require account registration, nor do we collect or request personal identifying information.
+          <strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox. No account, no invasive permissions, and no personal data collected or stored.
         </p>
-        <button type="button" id="welcome-privacy-link-btn" onclick="togglePrivacyModal(true)" class="text-cyan-300 hover:text-cyan-200 underline font-bold cursor-pointer">
-          Privacy Policy
-        </button>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" id="welcome-install-app-btn" onclick="handlePwaInstallClick()" class="btn-3d-metallic-blue px-3 py-1 rounded-lg text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-download text-cyan-200 text-[10px]"></i>
+            <span id="welcome-install-label">Install App</span>
+          </button>
+          <button type="button" id="welcome-privacy-link-btn" onclick="togglePrivacyModal(true)" class="text-cyan-300 hover:text-cyan-200 underline font-bold cursor-pointer">
+            Privacy Policy
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -5054,8 +5086,8 @@
           Close Window
         </button>
       </div>
-      <div class="text-xs space-y-2 max-h-[60vh] overflow-y-auto pr-1">
-        <p id="privacy-modal-body"><strong>Your Privacy Matters:</strong> This website is an interactive topic generation tool. We do not require account registration, nor do we collect or request personal identifying information.</p>
+      <div class="text-xs space-y-2 max-h-[60vh] overflow-y-auto custom-scroll pr-1">
+        <p id="privacy-modal-body"><strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox without invasive app permissions. We do not require account registration, nor do we collect, store, or request personal identifying information.</p>
       </div>
       <div class="pt-2 pb-0.5 border-t border-slate-200 dark:border-slate-800 text-right">
         <button id="privacy-close-btn" onclick="togglePrivacyModal(false)" class="btn-3d-metallic-blue px-4 py-1.5 rounded-xl font-black text-xs cursor-pointer select-none">Close</button>
@@ -5076,13 +5108,13 @@
         </button>
       </div>
 
-      <div class="text-xs space-y-3 max-h-[60vh] overflow-y-auto pr-1 leading-relaxed">
+      <div class="text-xs space-y-3 max-h-[60vh] overflow-y-auto custom-scroll pr-1 leading-relaxed">
         <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-400/30 space-y-1">
           <div id="info-help-privacy-heading" class="font-black text-indigo-700 dark:text-cyan-300 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
             <i class="fa-solid fa-shield-halved"></i> Privacy &amp; How It Works
           </div>
           <p id="info-help-privacy-body">
-            Nellie B - FlipChatPlay (flipchatplay.com) is a 100% browser-based party and conversation game. Just like our <strong>Privacy Policy</strong> at the bottom of the page, no account or sign-in is required and we never collect personal identifying information - your scores, favorites, and settings stay privately in your browser.
+            Nellie B - FlipChatPlay (flipchatplay.com) is a 100% browser-based party and conversation game running over encrypted HTTPS (required for Progressive Web Apps). Just like our <strong>Privacy Policy</strong>, it runs safely inside your device's browser sandbox without invasive app permissions, no account is required, and your scores, favorites, and settings stay privately in your browser.
           </p>
         </div>
 
@@ -5106,6 +5138,96 @@
           </button>
         </div>
         <button id="info-help-close-btn" onclick="toggleInfoHelpModal(false)" class="btn-3d-metallic-blue px-4 py-1.5 rounded-xl font-black text-xs cursor-pointer select-none">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cross-Platform PWA Install Guide Modal (iOS Safari Visual Steps + HTTPS Trust Note) -->
+  <div id="pwa-install-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center p-4">
+    <div onclick="togglePwaInstallModal(false)" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-cyan-400/50 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-200 space-y-4 max-h-[90dvh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl border border-indigo-400/60 bg-slate-950 overflow-hidden shrink-0">
+            <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-cover">
+          </div>
+          <h3 id="pwa-install-modal-title" class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white leading-tight truncate">
+            Install FlipChatPlay App
+          </h3>
+        </div>
+        <button type="button" onclick="togglePwaInstallModal(false)" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-xs shrink-0 cursor-pointer select-none">
+          Close Window
+        </button>
+      </div>
+
+      <p id="pwa-install-modal-subtitle" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+        Add FlipChatPlay to your Home Screen or Desktop for full-screen standalone play, faster flips, and smooth offline caching!
+      </p>
+
+      <div id="pwa-modal-native-wrap" class="hidden">
+        <button type="button" id="pwa-modal-native-btn" onclick="triggerNativePwaPrompt()" class="btn-3d-metallic-emerald w-full py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+          <i class="fa-solid fa-download"></i>
+          <span id="pwa-modal-native-label">Install FlipChatPlay Now</span>
+        </button>
+      </div>
+
+      <div id="pwa-modal-ios-guide" class="space-y-2.5 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950/85 border border-cyan-500/35">
+        <div class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-indigo-600 dark:text-cyan-300">
+          <i class="fa-brands fa-apple text-sm"></i>
+          <span id="pwa-ios-heading">iPhone &amp; iPad (Safari)</span>
+        </div>
+
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 border border-sky-400/50 flex items-center justify-center shrink-0 text-sky-500 dark:text-sky-300" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12"/>
+              <path d="m8 7 4-4 4 4"/>
+              <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>
+            </svg>
+          </div>
+          <div id="pwa-ios-step1" class="text-xs leading-snug">
+            <span class="font-black text-slate-900 dark:text-white">1. Tap the Share icon</span> in Safari&apos;s bottom or top bar.
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-400/50 flex items-center justify-center shrink-0 text-indigo-500 dark:text-indigo-300" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <path d="M12 8v8"/>
+              <path d="M8 12h8"/>
+            </svg>
+          </div>
+          <div id="pwa-ios-step2" class="text-xs leading-snug">
+            <span class="font-black text-slate-900 dark:text-white">2. Scroll and tap &quot;Add to Home Screen&quot;.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 p-2 rounded-xl bg-white/80 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-400/50 flex items-center justify-center shrink-0 text-emerald-500 dark:text-emerald-300 font-black text-xs" aria-hidden="true">
+            Add
+          </div>
+          <div id="pwa-ios-step3" class="text-xs leading-snug">
+            <span class="font-black text-slate-900 dark:text-white">3. Tap &quot;Add&quot;</span> in the top corner to launch FlipChatPlay full-screen!
+          </div>
+        </div>
+      </div>
+
+      <div id="pwa-modal-browser-guide" class="hidden space-y-2 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950/85 border border-emerald-500/35 text-xs leading-relaxed">
+        <div class="font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
+          <i class="fa-solid fa-mobile-screen-button"></i>
+          <span id="pwa-browser-heading">Android &amp; Desktop (Chrome / Edge)</span>
+        </div>
+        <p id="pwa-browser-steps">
+          Click the <strong>Install</strong> icon in your browser&apos;s address bar, or open the browser menu (<strong>&#8942;</strong>) and choose <strong>&quot;Install app&quot;</strong> or <strong>&quot;Add to Home screen&quot;</strong>.
+        </p>
+      </div>
+
+      <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 flex items-start gap-2.5 text-[11px] leading-relaxed">
+        <i class="fa-solid fa-lock text-emerald-500 dark:text-emerald-300 text-sm mt-0.5 shrink-0"></i>
+        <p id="pwa-security-note">
+          <strong>Verified Encrypted HTTPS:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps). It is a safe, verified site running strictly inside your device&apos;s browser sandbox with zero invasive app permissions and zero personal data stored.
+        </p>
       </div>
     </div>
   </div>
@@ -6058,7 +6180,12 @@
         welcomeNoStoreNote: "Don't worry, we don't store your info!",
         welcomeCharPendingName: "Picked {char}! Now type your name above and tap Assign Character.",
         welcomeCharAssigned: "{name} is all set with {char}!",
-        welcomePrivacyStatement: "<strong>Your Privacy Matters:</strong> This website is an interactive topic &amp; game tool. We do not require account registration, nor do we collect or request personal identifying information.",
+        welcomePrivacyStatement: "<strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox. No account, no invasive permissions, and no personal data collected or stored.",
+        installApp: "Install App",
+        installModalTitle: "Install FlipChatPlay App",
+        installModalSubtitle: "Add FlipChatPlay to your Home Screen or Desktop for full-screen standalone play, faster flips, and smooth offline caching!",
+        installNativeBtn: "Install FlipChatPlay Now",
+        installSecurityNote: "<strong>Verified Encrypted HTTPS:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps). It is a safe, verified site running strictly inside your device's browser sandbox with zero invasive app permissions and zero personal data stored.",
         welcomeCardsTitle: "Flip Cards & Mystery Doors",
         welcomeCardsDesc: "Flip hilarious party topics, beat Clockomizer, or open doors for up to 10,000 PTS!",
         welcomeLingoTitle: "Play on Words with Langafun",
@@ -6095,7 +6222,7 @@
         saveStartGame: "Start Game",
         brokenClockResetHint: "Click broken clock to reset",
         privacyTitle: "Privacy Policy",
-        privacyBody: "<strong>Your Privacy Matters:</strong> This website is an interactive topic generation tool. We do not require account registration, nor do we collect or request personal identifying information.",
+        privacyBody: "<strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox without invasive app permissions. We do not require account registration, nor do we collect, store, or request personal identifying information.",
         closeBtn: "Close",
         savedTitle: "Saved Topics",
         savedSub: "Click any prompt to load it",
@@ -6118,7 +6245,7 @@
         gameModePresetName: "Game Mode Mix",
         infoHelpTitle: "About, Privacy & Help",
         infoHelpPrivacyHeading: "Privacy & How It Works",
-        infoHelpPrivacyBody: "Nellie B - FlipChatPlay (flipchatplay.com) is a 100% browser-based party and conversation game. Just like our <strong>Privacy Policy</strong> at the bottom of the page, no account or sign-in is required and we never collect personal identifying information - your scores, favorites, and settings stay privately in your browser.",
+        infoHelpPrivacyBody: "Nellie B - FlipChatPlay (flipchatplay.com) is a 100% browser-based party and conversation game running over encrypted HTTPS (required for Progressive Web Apps). Just like our <strong>Privacy Policy</strong>, it runs safely inside your device's browser sandbox without invasive app permissions, no account is required, and your scores, favorites, and settings stay privately in your browser.",
         infoHelpCacheHeading: "Experiencing Any Technical Issues?",
         infoHelpCacheBody: "Because this game runs directly in your browser, if it works for one person it should work for everyone! If anything ever looks stuck or wonky, try doing a hard refresh or <strong>clearing your browser cache</strong> (press <strong>Ctrl + Shift + R</strong> on Windows or <strong>Cmd + Shift + R</strong> on Mac, or clear cached images &amp; files in browser settings).",
         infoHelpClearBtn: "Clear Saved Cache & Reload",
@@ -6199,7 +6326,12 @@
         welcomeNoStoreNote: "¡No te preocupes, no guardamos tu información!",
         welcomeCharPendingName: "¡Elegiste a {char}! Ahora escribe tu nombre y toca Asignar.",
         welcomeCharAssigned: "¡{name} ya está listo con {char}!",
-        welcomePrivacyStatement: "<strong>Tu privacidad importa:</strong> Este sitio es una herramienta interactiva de temas y juegos. No requiere registro ni solicita información de identificación personal.",
+        welcomePrivacyStatement: "<strong>Tu privacidad y seguridad HTTPS:</strong> FlipChatPlay funciona bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas), de forma segura en el entorno aislado de tu navegador, sin permisos invasivos ni recopilación de datos personales.",
+        installApp: "Instalar App",
+        installModalTitle: "Instalar FlipChatPlay",
+        installModalSubtitle: "Agrega FlipChatPlay a tu pantalla de inicio o escritorio para jugar en pantalla completa, con volteos más rápidos y caché sin conexión.",
+        installNativeBtn: "Instalar FlipChatPlay Ahora",
+        installSecurityNote: "<strong>HTTPS Cifrado Verificado:</strong> FlipChatPlay funciona bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas). Es un sitio seguro que corre en el entorno aislado de tu navegador, sin permisos invasivos y sin almacenar datos personales.",
         welcomeCardsTitle: "Gira Cartas y Puertas Misteriosas",
         welcomeCardsDesc: "¡Voltea temas divertidos, vence a Clockomizer o abre puertas por hasta 10,000 PTS!",
         welcomeLingoTitle: "Juega con Palabras en Langafun",
@@ -6236,7 +6368,7 @@
         saveStartGame: "Iniciar Juego",
         brokenClockResetHint: "Toca el reloj roto para reiniciar",
         privacyTitle: "Política de Privacidad",
-        privacyBody: "<strong>Tu privacidad importa:</strong> Este sitio es una herramienta interactiva de temas. No requiere registro ni solicita información de identificación personal.",
+        privacyBody: "<strong>Tu privacidad y seguridad HTTPS:</strong> FlipChatPlay funciona bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas), dentro del entorno seguro de tu navegador y sin permisos invasivos. No requiere registro ni solicita datos personales.",
         closeBtn: "Cerrar",
         savedTitle: "Temas Guardados",
         savedSub: "Toca una pregunta para cargarla",
@@ -6259,7 +6391,7 @@
         gameModePresetName: "Mix Modo Juego",
         infoHelpTitle: "Información, Privacidad y Ayuda",
         infoHelpPrivacyHeading: "Privacidad y Cómo Funciona",
-        infoHelpPrivacyBody: "Nellie B - FlipChatPlay (flipchatplay.com) funciona 100% en tu navegador. Tal como indica nuestra <strong>Política de Privacidad</strong> al final de la página, no requiere cuenta ni registro y nunca recopilamos datos personales; tus puntos, favoritos y ajustes permanecen en tu navegador.",
+        infoHelpPrivacyBody: "Nellie B - FlipChatPlay (flipchatplay.com) funciona 100% en tu navegador bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas). Tal como indica nuestra <strong>Política de Privacidad</strong>, corre en el entorno seguro de tu navegador sin permisos invasivos ni registro; tus puntos, favoritos y ajustes permanecen en tu navegador.",
         infoHelpCacheHeading: "¿Tienes Algún Problema Técnico?",
         infoHelpCacheBody: "Como el juego funciona directamente en tu navegador, ¡si le funciona a una persona debería funcionarles a todos! Si algo se ve trabado, prueba recargar con fuerza o <strong>borrar la caché de tu navegador</strong> (presiona <strong>Ctrl + Shift + R</strong> en Windows o <strong>Cmd + Shift + R</strong> en Mac).",
         infoHelpClearBtn: "Borrar Caché y Recargar",
@@ -7716,6 +7848,12 @@
       setHtml("info-help-cache-body", t("infoHelpCacheBody"));
       setHtml("info-clear-cache-btn", '<i class="fa-solid fa-rotate-right"></i> <span>' + escapeHtml(t("infoHelpClearBtn")) + '</span>');
       setText("info-help-close-btn", t("closeBtn"));
+      setText("header-install-label", t("installApp"));
+      setText("welcome-install-label", t("installApp"));
+      setText("pwa-install-modal-title", t("installModalTitle"));
+      setText("pwa-install-modal-subtitle", t("installModalSubtitle"));
+      setText("pwa-modal-native-label", t("installNativeBtn"));
+      setHtml("pwa-security-note", t("installSecurityNote"));
 
       setText("favorites-drawer-title", t("savedTitle"));
       setText("favorites-drawer-sub", t("savedSub"));
@@ -15077,33 +15215,82 @@
       var Ctx = window.AudioContext || window.webkitAudioContext;
       if (!Ctx) return null;
       if (!audioCtx) audioCtx = new Ctx();
-      if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+      if (audioCtx.state === "running") {
+        audioUnlocked = true;
+      } else if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
         try {
           var rp = audioCtx.resume();
-          if (rp && typeof rp.catch === "function") rp.catch(function() {});
+          if (rp && typeof rp.then === "function") {
+            rp.then(function() {
+              if (audioCtx && audioCtx.state === "running") audioUnlocked = true;
+            }, function() {});
+          }
         } catch (e) {}
       }
       return audioCtx;
     }
 
+    function runWithAudioReady(fn) {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx) return false;
+        if (ctx.state === "running") {
+          fn(ctx);
+          return true;
+        }
+        if (typeof ctx.resume === "function") {
+          var rp = ctx.resume();
+          if (rp && typeof rp.then === "function") {
+            rp.then(function() {
+              if (ctx && ctx.state === "running") {
+                audioUnlocked = true;
+                try { fn(ctx); } catch (err) {}
+              }
+            }, function() {});
+          }
+        }
+        return false;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function unlockAudioOnGesture() {
       try {
         var ctx = ensureAudioContext();
-        if (ctx && !audioUnlocked) {
-          var silentBuf = ctx.createBuffer(1, 1, 22050);
-          var silentSrc = ctx.createBufferSource();
-          silentSrc.buffer = silentBuf;
-          silentSrc.connect(ctx.destination);
-          if (typeof silentSrc.start === "function") silentSrc.start(0);
-          else if (typeof silentSrc.noteOn === "function") silentSrc.noteOn(0);
-          if (ctx.state === "running") audioUnlocked = true;
+        if (ctx && (!audioUnlocked || ctx.state !== "running")) {
+          var triggerSilent = function(c) {
+            try {
+              var silentBuf = c.createBuffer(1, 1, 22050);
+              var silentSrc = c.createBufferSource();
+              silentSrc.buffer = silentBuf;
+              silentSrc.connect(c.destination);
+              if (typeof silentSrc.start === "function") silentSrc.start(0);
+              else if (typeof silentSrc.noteOn === "function") silentSrc.noteOn(0);
+              if (c.state === "running") audioUnlocked = true;
+            } catch (err) {}
+          };
+          triggerSilent(ctx);
+          if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+            var rp = ctx.resume();
+            if (rp && typeof rp.then === "function") {
+              rp.then(function() {
+                triggerSilent(ctx);
+              }, function() {});
+            }
+          }
         }
         buildTypeClickWavUri();
       } catch (e) {}
     }
 
-    ["pointerdown", "touchstart", "mousedown", "keydown", "click"].forEach(function(evtName) {
+    ["pointerdown", "touchstart", "touchend", "mousedown", "keydown", "click"].forEach(function(evtName) {
       document.addEventListener(evtName, unlockAudioOnGesture, { capture: true, passive: true });
+    });
+    document.addEventListener("visibilitychange", function() {
+      if (document.visibilityState === "visible" && audioCtx && audioCtx.state === "suspended") {
+        ensureAudioContext();
+      }
     });
 
     function playAnticipationTick(remainingSec) {
@@ -15494,19 +15681,19 @@
     function playDoorRevealSound(pts) {
       try {
         unlockAudioOnGesture();
-        var ctx = ensureAudioContext();
-        if (!ctx || ctx.state !== "running") return;
-        triggerSynthNote(ctx, 220, 0.0, 0.09, "triangle", 0.12, 340);
-        if (Number(pts) >= 5000) {
-          triggerSynthNote(ctx, 523.25, 0.09, 0.16, "triangle", 0.15);
-          triggerSynthNote(ctx, 659.25, 0.16, 0.16, "triangle", 0.15);
-          triggerSynthNote(ctx, 783.99, 0.23, 0.18, "triangle", 0.15);
-          triggerSynthNote(ctx, 1046.5, 0.31, 0.34, "sine", 0.17);
-        } else {
-          triggerSynthNote(ctx, 440, 0.09, 0.12, "triangle", 0.12);
-          triggerSynthNote(ctx, 587.33, 0.16, 0.14, "triangle", 0.13);
-          triggerSynthNote(ctx, 880, 0.23, 0.22, "sine", 0.13);
-        }
+        runWithAudioReady(function(ctx) {
+          triggerSynthNote(ctx, 220, 0.0, 0.09, "triangle", 0.12, 340);
+          if (Number(pts) >= 5000) {
+            triggerSynthNote(ctx, 523.25, 0.09, 0.16, "triangle", 0.15);
+            triggerSynthNote(ctx, 659.25, 0.16, 0.16, "triangle", 0.15);
+            triggerSynthNote(ctx, 783.99, 0.23, 0.18, "triangle", 0.15);
+            triggerSynthNote(ctx, 1046.5, 0.31, 0.34, "sine", 0.17);
+          } else {
+            triggerSynthNote(ctx, 440, 0.09, 0.12, "triangle", 0.12);
+            triggerSynthNote(ctx, 587.33, 0.16, 0.14, "triangle", 0.13);
+            triggerSynthNote(ctx, 880, 0.23, 0.22, "sine", 0.13);
+          }
+        });
       } catch (e) {}
     }
 
@@ -18395,16 +18582,21 @@
         localStorage.removeItem("nellieb_cache");
         localStorage.removeItem("nellieb_tx_cache");
       } catch (err) {}
+      var finishReload = function() {
+        if (navigator.serviceWorker && typeof navigator.serviceWorker.getRegistrations === "function") {
+          navigator.serviceWorker.getRegistrations().then(function(regs) {
+            return Promise.all(regs.map(function(r) { return r.update(); }));
+          }).then(function() { window.location.reload(); }, function() { window.location.reload(); });
+        } else {
+          window.location.reload();
+        }
+      };
       if (window.caches && typeof window.caches.keys === "function") {
         window.caches.keys().then(function(keys) {
           return Promise.all(keys.map(function(k) { return window.caches.delete(k); }));
-        }).then(function() {
-          window.location.reload();
-        }, function() {
-          window.location.reload();
-        });
+        }).then(finishReload, finishReload);
       } else {
-        window.location.reload();
+        finishReload();
       }
     }
 
@@ -18475,6 +18667,11 @@
     document.addEventListener("keydown", function(e) {
       var key = e.key || "";
       if (key === "Escape" || e.keyCode === 27) {
+        var installModal = document.getElementById("pwa-install-modal");
+        if (installModal && !installModal.classList.contains("hidden")) {
+          togglePwaInstallModal(false);
+          return;
+        }
         var infoModal = document.getElementById("info-help-modal");
         if (infoModal && !infoModal.classList.contains("hidden")) {
           toggleInfoHelpModal(false);
@@ -18618,6 +18815,166 @@
         loadAllQuestionBanks().then(finishStartup, finishStartup);
       }
     })();
+
+    // Progressive Web App (PWA): Cross-Platform Install UI & Service Worker Auto-Update
+    var deferredPwaPrompt = null;
+    var pwaSwRefreshing = false;
+
+    function isStandalonePwa() {
+      try {
+        if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+        if (window.matchMedia && window.matchMedia("(display-mode: fullscreen)").matches) return true;
+        if (window.navigator && window.navigator.standalone === true) return true;
+      } catch (e) {}
+      return false;
+    }
+
+    function isIosSafariBrowser() {
+      try {
+        var ua = window.navigator.userAgent || "";
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (window.navigator.platform === "MacIntel" && window.navigator.maxTouchPoints > 1);
+        return isIOS;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updatePwaInstallUI() {
+      var standalone = isStandalonePwa();
+      var headerBtn = document.getElementById("header-install-app-btn");
+      var welcomeBtn = document.getElementById("welcome-install-app-btn");
+      if (headerBtn) {
+        if (standalone) headerBtn.classList.add("hidden");
+        else headerBtn.classList.remove("hidden");
+      }
+      if (welcomeBtn) {
+        if (standalone) welcomeBtn.classList.add("hidden");
+        else welcomeBtn.classList.remove("hidden");
+      }
+
+      var nativeWrap = document.getElementById("pwa-modal-native-wrap");
+      var iosGuide = document.getElementById("pwa-modal-ios-guide");
+      var browserGuide = document.getElementById("pwa-modal-browser-guide");
+      var isIOS = isIosSafariBrowser();
+
+      if (nativeWrap) {
+        if (deferredPwaPrompt && !standalone) nativeWrap.classList.remove("hidden");
+        else nativeWrap.classList.add("hidden");
+      }
+      if (iosGuide) {
+        if (isIOS) iosGuide.classList.remove("hidden");
+        else if (deferredPwaPrompt) iosGuide.classList.add("hidden");
+        else iosGuide.classList.remove("hidden");
+      }
+      if (browserGuide) {
+        if (!isIOS) browserGuide.classList.remove("hidden");
+        else browserGuide.classList.add("hidden");
+      }
+    }
+
+    function togglePwaInstallModal(open) {
+      var modal = document.getElementById("pwa-install-modal");
+      if (!modal) return;
+      if (open) {
+        updatePwaInstallUI();
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+      }
+    }
+
+    function triggerNativePwaPrompt() {
+      if (!deferredPwaPrompt) {
+        togglePwaInstallModal(true);
+        return;
+      }
+      var promptEvt = deferredPwaPrompt;
+      deferredPwaPrompt = null;
+      updatePwaInstallUI();
+      try {
+        promptEvt.prompt();
+        if (promptEvt.userChoice && typeof promptEvt.userChoice.then === "function") {
+          promptEvt.userChoice.then(function(choice) {
+            if (choice && choice.outcome === "accepted") {
+              togglePwaInstallModal(false);
+              showToast("FlipChatPlay is installing!", "success");
+            }
+            updatePwaInstallUI();
+          }, function() {
+            updatePwaInstallUI();
+          });
+        }
+      } catch (e) {
+        togglePwaInstallModal(true);
+      }
+    }
+
+    function handlePwaInstallClick() {
+      if (isStandalonePwa()) {
+        updatePwaInstallUI();
+        return;
+      }
+      if (deferredPwaPrompt) {
+        triggerNativePwaPrompt();
+        return;
+      }
+      togglePwaInstallModal(true);
+    }
+
+    window.addEventListener("beforeinstallprompt", function(e) {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+      updatePwaInstallUI();
+    });
+
+    window.addEventListener("appinstalled", function() {
+      deferredPwaPrompt = null;
+      togglePwaInstallModal(false);
+      updatePwaInstallUI();
+      showToast("FlipChatPlay installed!", "success");
+    });
+
+    if (window.matchMedia) {
+      try {
+        var displayMq = window.matchMedia("(display-mode: standalone)");
+        if (typeof displayMq.addEventListener === "function") {
+          displayMq.addEventListener("change", updatePwaInstallUI);
+        } else if (typeof displayMq.addListener === "function") {
+          displayMq.addListener(updatePwaInstallUI);
+        }
+      } catch (e) {}
+    }
+
+    updatePwaInstallUI();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function() {
+        var hadController = Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.register("/sw.js").then(function(reg) {
+          document.addEventListener("visibilitychange", function() {
+            if (document.visibilityState === "visible" && reg && typeof reg.update === "function") {
+              reg.update().catch(function() {});
+            }
+          });
+          reg.addEventListener("updatefound", function() {
+            var newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener("statechange", function() {
+              if (newWorker.state === "installed" && navigator.serviceWorker.controller) {
+                newWorker.postMessage({ type: "SKIP_WAITING" });
+              }
+            });
+          });
+        }).catch(function() {});
+
+        navigator.serviceWorker.addEventListener("controllerchange", function() {
+          if (hadController && !pwaSwRefreshing) {
+            pwaSwRefreshing = true;
+            window.location.reload();
+          }
+        });
+      });
+    }
   </script>
 </body>
 </html>
