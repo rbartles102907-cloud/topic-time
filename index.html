@@ -2163,7 +2163,7 @@
     }
     .tut-coachmark-card {
       position: fixed;
-      z-index: 52;
+      z-index: 54;
       width: 440px;
       max-width: calc(100vw - 24px);
       max-height: calc(100vh - 24px);
@@ -2842,13 +2842,141 @@
     /* Welcome Parade Stage & 3D Rotating Full-Body Character Cards */
     .welcome-parade-stage {
       position: relative;
-      height: 136px;
+      height: 168px;
       border-radius: 1rem;
       overflow: hidden;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(49, 46, 129, 0.88) 78%, rgba(15, 23, 42, 0.98) 100%);
       border: 1px solid rgba(56, 189, 248, 0.4);
       box-shadow: inset 0 8px 24px rgba(2, 6, 23, 0.72);
       pointer-events: none;
+    }
+
+    .welcome-floating-msg-layer {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 62px;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 22;
+    }
+
+    @keyframes welcomeFloatingMsgRise {
+      0% {
+        opacity: 0;
+        transform: translate3d(-50%, 18px, 0) scale(0.9);
+      }
+      14% {
+        opacity: 1;
+        transform: translate3d(-50%, 0px, 0) scale(1.02);
+      }
+      50% {
+        opacity: 1;
+        transform: translate3d(-50%, -4px, 0) scale(1);
+      }
+      84% {
+        opacity: 1;
+        transform: translate3d(-50%, -8px, 0) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(-50%, -22px, 0) scale(0.95);
+      }
+    }
+
+    .welcome-floating-msg {
+      position: absolute;
+      top: 10px;
+      max-width: min(92%, 440px);
+      padding: 6px 13px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 8px 20px rgba(2, 6, 23, 0.65);
+      pointer-events: none;
+      animation: welcomeFloatingMsgRise 3.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes welcomeBannerSlideIn {
+      0% { opacity: 0; transform: translate3d(100%, 0, 0); }
+      70% { opacity: 1; transform: translate3d(-10px, 0, 0); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    .welcome-banner-slide-in {
+      animation: welcomeBannerSlideIn 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes welcomeFlipWord3D {
+      0% { transform: perspective(360px) rotateY(0deg) scale(1); }
+      32% { transform: perspective(360px) rotateY(360deg) scale(1.1); }
+      50%, 100% { transform: perspective(360px) rotateY(360deg) scale(1); }
+    }
+
+    .welcome-word-flip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transform-style: preserve-3d;
+      animation: welcomeFlipWord3D 3.6s cubic-bezier(0.22, 1, 0.36, 1) 0.35s infinite;
+    }
+
+    @keyframes welcomeChatTalkBob {
+      0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+      35% { transform: translateY(-3px) rotate(6deg) scale(1.08); }
+      65% { transform: translateY(1px) rotate(-2deg) scale(1.02); }
+    }
+
+    .welcome-chat-talker-1 {
+      display: inline-block;
+      animation: welcomeChatTalkBob 1.3s ease-in-out infinite;
+    }
+    .welcome-chat-talker-2 {
+      display: inline-block;
+      animation: welcomeChatTalkBob 1.3s ease-in-out 0.45s infinite;
+    }
+
+    @keyframes welcomePlayJoyBounce {
+      0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+      30% { transform: translateY(-4px) scale(1.12) rotate(-6deg); }
+      60% { transform: translateY(0px) scale(1.04) rotate(6deg); }
+    }
+
+    .welcome-play-bounce {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      animation: welcomePlayJoyBounce 1.8s ease-in-out 0.25s infinite;
+    }
+
+    @keyframes welcomeMsgFloatTwice {
+      0%, 100% { transform: translate3d(0, 0px, 0) scale(1); }
+      45% { transform: translate3d(0, -7px, 0) scale(1.05); }
+      75% { transform: translate3d(0, 2px, 0) scale(0.99); }
+    }
+
+    .welcome-note-float-twice {
+      display: inline-block;
+      animation: welcomeMsgFloatTwice 0.68s cubic-bezier(0.22, 1, 0.36, 1) 2;
+      will-change: transform;
+    }
+
+    @keyframes welcomeCtaJiggle {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      20% { transform: translate3d(-4px, -2px, 0) rotate(-2.5deg) scale(1.04); }
+      45% { transform: translate3d(4px, -3px, 0) rotate(2.5deg) scale(1.05); }
+      70% { transform: translate3d(-3px, 0px, 0) rotate(-1.5deg) scale(1.02); }
+      85% { transform: translate3d(2px, 0px, 0) rotate(1deg) scale(1.01); }
+    }
+
+    .welcome-cta-jiggle {
+      animation: welcomeCtaJiggle 0.55s ease-in-out 3;
+      will-change: transform;
     }
 
     @keyframes welcomeCardSpin3D {
@@ -3013,6 +3141,27 @@
       animation: puzzlarooShardFly 0.82s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
     }
 
+    @keyframes puzzlarooSolvedShrinkGrow {
+      0% { transform: scale(1); }
+      22% { transform: scale(0.84); }
+      52% { transform: scale(1.09); }
+      76% { transform: scale(0.92); }
+      100% { transform: scale(1.06); }
+    }
+
+    .puzzlaroo-celebrate-overlay {
+      position: absolute;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 2.5px solid #fde047;
+      box-shadow: 0 10px 24px rgba(2, 6, 23, 0.85);
+      pointer-events: none;
+      transform-origin: center center;
+      animation: puzzlarooSolvedShrinkGrow 1.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform;
+      z-index: 42;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .clock-3d-rig,
       .clock-bell-left,
@@ -3077,7 +3226,16 @@
       .welcome-char-anim-4,
       .welcome-bubble-pop,
       .welcome-flip-inner,
-      .welcome-char-card-spin {
+      .welcome-char-card-spin,
+      .welcome-floating-msg,
+      .welcome-banner-slide-in,
+      .welcome-word-flip,
+      .welcome-chat-talker-1,
+      .welcome-chat-talker-2,
+      .welcome-play-bounce,
+      .welcome-note-float-twice,
+      .welcome-cta-jiggle,
+      .puzzlaroo-celebrate-overlay {
         animation: none !important;
       }
       .tut-spotlight-ring,
@@ -3658,65 +3816,36 @@
   <!-- Fun Animated Welcome Splash Screen for First-Time Users -->
   <div id="welcome-tutorial-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="declineInitialTutorial()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
-    <div class="relative w-full max-w-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/60 rounded-3xl p-4 sm:p-5 shadow-[0_0_50px_rgba(99,102,241,0.45)] z-10 text-center text-white space-y-3 max-h-[92vh] overflow-y-auto custom-scroll">
-      <div class="flex flex-col items-center gap-1.5">
-        <div class="flex items-center justify-center gap-3">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-lg shrink-0">
-            <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center overflow-hidden">
+    <div id="welcome-modal-scroll" class="relative w-full max-w-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/60 rounded-3xl p-4 sm:p-5 shadow-[0_0_50px_rgba(99,102,241,0.45)] z-10 text-center text-white space-y-3 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex flex-col items-center gap-1.5 overflow-hidden">
+        <span id="welcome-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[10px] font-black uppercase tracking-widest">
+          <i class="fa-solid fa-sparkles"></i> Welcome to
+        </span>
+        <div id="welcome-fcp-hero-banner" class="welcome-banner-slide-in w-full rounded-2xl bg-gradient-to-r from-indigo-700/95 via-fuchsia-700/90 to-cyan-600/90 border border-white/40 px-3 py-2 sm:px-4 sm:py-2.5 shadow-xl flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-md shrink-0">
+            <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center overflow-hidden">
               <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie Host" class="w-full h-full object-cover anim-grow-shrink">
             </div>
           </div>
-          <div class="text-left min-w-0">
-            <span id="welcome-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[10px] font-black uppercase tracking-widest">
-              <i class="fa-solid fa-sparkles"></i> Welcome to FlipChatPlay
+          <div id="welcome-banner-headline" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-lg font-black tracking-tight text-white leading-tight">
+            <span class="text-amber-200">Come</span>
+            <span class="welcome-word-flip inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-amber-300/80 text-amber-300 shadow">
+              <span aria-hidden="true">🃏</span>
+              <span>Flip</span>
             </span>
-            <h2 id="welcome-title" class="text-lg sm:text-2xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-200 to-pink-300 bg-clip-text text-transparent leading-tight mt-0.5">
-              Pick Your Crew, Flip Cards &amp; Play!
-            </h2>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-cyan-300/80 text-cyan-200 shadow">
+              <span class="welcome-chat-talker-1 text-xs sm:text-sm" aria-hidden="true">🗣️</span>
+              <span>Chat</span>
+              <span class="welcome-chat-talker-2 text-xs sm:text-sm" aria-hidden="true">💬</span>
+            </span>
+            <span class="welcome-play-bounce inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-pink-300/80 text-pink-200 shadow">
+              <span>Play!</span>
+              <span class="text-xs sm:text-sm" aria-hidden="true">🎲</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow">
+              Easy as 1-2-3
+            </span>
           </div>
-        </div>
-        <p id="welcome-desc" class="text-xs text-slate-200/95 leading-relaxed max-w-xl">
-          Party questions, Knockaboom mystery doors, Puzzlaroo 3D puzzles, Clockomizer countdowns &amp; Langafun language flips all in one place!
-        </p>
-      </div>
-
-      <!-- Live Winner-Style Parade Stage with Nellie, Pets, Selected Character & Stunt Loops -->
-      <div id="welcome-parade-stage" class="welcome-parade-stage" aria-hidden="true">
-        <div class="winner-stage-floor"></div>
-        <div id="welcome-stunt-layer" class="stage-stunt-layer"></div>
-        <div id="welcome-stunt-fx-burst" class="stunt-fx-burst"></div>
-        <div id="welcome-parade-crew" class="walking-character">
-          <div id="welcome-parade-player-slot" class="parade-player-follower parade-jumper-unit" style="left: 0px;"></div>
-          <div id="welcome-pet-gp" class="pet-parade-follower parade-jumper-unit" style="left: 78px;"></div>
-          <div id="welcome-pet-tux" class="pet-parade-follower parade-jumper-unit" style="left: 126px;"></div>
-          <div id="welcome-pet-tabby" class="pet-parade-follower parade-jumper-unit" style="left: 176px;"></div>
-          <div id="welcome-pet-dog" class="pet-parade-follower parade-jumper-unit" style="left: 226px;"></div>
-          <div id="welcome-parade-host-nellie" class="parade-jumper-unit relative w-[96px] h-[98px] ml-auto shrink-0">
-            <div id="welcome-host-speech-bubble" class="host-speech-bubble">Let's Play FlipChatPlay!</div>
-            <span class="host-sparkle text-amber-300 text-xs" style="top: 8px; left: -6px;">✦</span>
-            <span class="host-sparkle text-pink-400 text-[10px]" style="top: 30px; left: -12px; animation-delay: 0.45s;">★</span>
-            <span class="host-sparkle text-cyan-300 text-[10px]" style="top: 14px; right: 2px; animation-delay: 0.8s;">✧</span>
-            <div class="host-floor-shadow"></div>
-            <div id="welcome-host-nellie-svg-wrap" class="w-full h-full"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3D Rotating Collectible Character Cards (Modal Full-Body Style) -->
-      <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/70 border border-indigo-400/40 shadow-inner space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span id="welcome-pick-char-label" class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 text-left">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-300 shrink-0"></i>
-            <span>Tap a Rotating 3D Character Card to Pick Yours!</span>
-          </span>
-          <button type="button" onclick="randomizeWelcomeCharacters()" class="btn-3d-metallic-blue px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer select-none flex items-center gap-1 shrink-0">
-            <i class="fa-solid fa-shuffle text-[9px]"></i>
-            <span id="welcome-shuffle-chars-label">Remix Crew</span>
-          </button>
-        </div>
-        <div id="welcome-char-stage" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2 pt-2 pb-1"></div>
-        <div id="welcome-char-picked-note" class="text-[11px] font-bold text-emerald-300 min-h-[16px]">
-          Player 1 Character Ready!
         </div>
       </div>
 
@@ -3769,20 +3898,36 @@
         </div>
 
         <div class="p-2 rounded-2xl bg-gradient-to-br from-amber-950/75 to-slate-900/90 border border-amber-400/50 flex items-center gap-2.5">
-          <div class="w-16 h-16 rounded-xl bg-slate-950 border-t border-white/40 border-b-4 border-slate-950 flex flex-col items-center justify-center p-1 text-center shrink-0 relative">
-            <svg viewBox="0 0 60 54" class="w-12 h-11" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <g transform="translate(-3 2) rotate(-8 18 22)">
-                <rect x="6" y="10" width="22" height="20" rx="4" fill="#020617" transform="translate(0 3)"/>
-                <rect x="6" y="10" width="22" height="20" rx="4" fill="#4f46e5" stroke="#e0e7ff" stroke-width="1.2"/>
-                <circle cx="29" cy="20" r="4.2" fill="#4f46e5" stroke="#e0e7ff" stroke-width="1.1"/>
+          <div class="w-20 h-16 rounded-xl bg-slate-950 border-t border-white/40 border-b-4 border-slate-950 flex flex-col items-center justify-between p-1 text-center shrink-0 relative shadow-md overflow-hidden">
+            <div class="w-full flex items-center justify-between px-0.5">
+              <span class="text-[6px] font-black uppercase tracking-wider text-amber-300 leading-none">🧩 Puzzlaroo</span>
+              <span class="text-[6px] font-black text-cyan-300 leading-none">6 pcs</span>
+            </div>
+            <svg viewBox="0 0 76 44" class="w-full h-10 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="wPzSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <rect x="4" y="4" width="66" height="36" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/>
+              <g>
+                <rect x="6" y="6" width="20" height="16" rx="2" fill="url(#wPzSky)" stroke="#fff" stroke-width="0.8"/>
+                <circle cx="13" cy="12" r="3" fill="#fde047"/>
+                <rect x="26" y="6" width="20" height="16" rx="2" fill="#0ea5e9" stroke="#fff" stroke-width="0.8"/>
+                <path d="M27 21 L35 11 L45 21 Z" fill="#1e293b"/>
+                <rect x="6" y="22" width="20" height="16" rx="2" fill="#059669" stroke="#fff" stroke-width="0.8"/>
+                <rect x="26" y="22" width="20" height="16" rx="2" fill="#10b981" stroke="#fff" stroke-width="0.8"/>
+                <rect x="46" y="22" width="20" height="16" rx="2" fill="#047857" stroke="#fff" stroke-width="0.8"/>
               </g>
-              <g transform="translate(4 -1) rotate(10 42 26)">
-                <rect x="30" y="16" width="22" height="20" rx="4" fill="#020617" transform="translate(0 3)"/>
-                <rect x="30" y="16" width="22" height="20" rx="4" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.2"/>
-                <circle cx="41" cy="37" r="4.2" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/>
+              <g transform="translate(5 1) rotate(14 58 13)">
+                <rect x="48" y="4" width="20" height="16" rx="2.5" fill="#f97316" stroke="#fef08a" stroke-width="1.1"/>
+                <path d="M51 17 L58 8 L65 17 Z" fill="#fef08a"/>
+                <circle cx="58" cy="12" r="4.5" fill="rgba(15,23,42,0.65)" stroke="#fff" stroke-width="0.7"/>
+                <path d="M56.5 11 A2 2 0 1 1 56.5 13" stroke="#fff" stroke-width="0.9" stroke-linecap="round"/>
               </g>
             </svg>
-            <span class="text-[7px] font-black uppercase tracking-wider text-amber-300 leading-none">6 Pieces 💥</span>
+            <span class="text-[6.5px] font-bold text-slate-300 leading-none truncate max-w-full">Snap &amp; 💥 BOOM!</span>
           </div>
           <div class="min-w-0 space-y-0.5">
             <div id="welcome-puzzle-preview-title" class="text-[11px] font-black text-amber-300 uppercase tracking-wider leading-tight">Puzzlaroo! 3D Jigsaw Boom</div>
@@ -3790,6 +3935,68 @@
               Flip all 4 cards (or 1), drag &amp; rotate 6 raised 3D pieces per card, snap them together &amp; watch them BOOM!
             </p>
           </div>
+        </div>
+      </div>
+
+      <h2 id="welcome-title" class="text-base sm:text-xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-200 to-pink-300 bg-clip-text text-transparent leading-tight">
+        Flip alone or with friends, co-workers or family!
+      </h2>
+
+      <!-- Live Winner-Style Parade Stage with Nellie, Pets, Selected Character, Stunt Loops & Floating Teasers -->
+      <div id="welcome-parade-stage" class="welcome-parade-stage" aria-hidden="true">
+        <div class="winner-stage-floor"></div>
+        <div id="welcome-floating-msg-layer" class="welcome-floating-msg-layer"></div>
+        <div id="welcome-stunt-layer" class="stage-stunt-layer"></div>
+        <div id="welcome-stunt-fx-burst" class="stunt-fx-burst"></div>
+        <div id="welcome-parade-crew" class="walking-character">
+          <div id="welcome-parade-player-slot" class="parade-player-follower parade-jumper-unit" style="left: 0px;"></div>
+          <div id="welcome-pet-gp" class="pet-parade-follower parade-jumper-unit" style="left: 78px;"></div>
+          <div id="welcome-pet-tux" class="pet-parade-follower parade-jumper-unit" style="left: 126px;"></div>
+          <div id="welcome-pet-tabby" class="pet-parade-follower parade-jumper-unit" style="left: 176px;"></div>
+          <div id="welcome-pet-dog" class="pet-parade-follower parade-jumper-unit" style="left: 226px;"></div>
+          <div id="welcome-parade-host-nellie" class="parade-jumper-unit relative w-[96px] h-[98px] ml-auto shrink-0">
+            <div id="welcome-host-speech-bubble" class="host-speech-bubble">Let's Play FlipChatPlay!</div>
+            <span class="host-sparkle text-amber-300 text-xs" style="top: 8px; left: -6px;">✦</span>
+            <span class="host-sparkle text-pink-400 text-[10px]" style="top: 30px; left: -12px; animation-delay: 0.45s;">★</span>
+            <span class="host-sparkle text-cyan-300 text-[10px]" style="top: 14px; right: 2px; animation-delay: 0.8s;">✧</span>
+            <div class="host-floor-shadow"></div>
+            <div id="welcome-host-nellie-svg-wrap" class="w-full h-full"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Rotating Collectible Character Cards + Player Name Assignment -->
+      <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/70 border border-indigo-400/40 shadow-inner space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="welcome-pick-char-label" class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 text-left">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300 shrink-0"></i>
+            <span>Tap a Rotating 3D Character Card to Pick Yours!</span>
+          </span>
+          <button type="button" onclick="randomizeWelcomeCharacters()" class="btn-3d-metallic-blue px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer select-none flex items-center gap-1 shrink-0">
+            <i class="fa-solid fa-shuffle text-[9px]"></i>
+            <span id="welcome-shuffle-chars-label">Remix Crew</span>
+          </button>
+        </div>
+        <div id="welcome-char-stage" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2 pt-2 pb-1"></div>
+        <div id="welcome-name-assign-box" class="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/40 space-y-1.5 text-left">
+          <label for="welcome-player-name-input" id="welcome-name-prompt-label" class="block text-[11px] font-extrabold text-amber-200 leading-snug">
+            <i class="fa-solid fa-user-tag text-cyan-300 mr-1"></i>
+            <span>What&apos;s your name? Pick a character above &amp; enter your name to assign it!</span>
+          </label>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="welcome-player-name-input" type="text" maxlength="24" placeholder="Enter your name..." onkeydown="if(event.key==='Enter'){event.preventDefault();assignWelcomePlayerCharacter();}" class="flex-1 min-h-[40px] rounded-xl bg-slate-950 border border-indigo-400/60 focus:border-cyan-300 px-3 py-2 text-xs sm:text-sm font-bold text-white placeholder:text-slate-400 focus:outline-none">
+            <button type="button" id="welcome-assign-char-btn" onclick="assignWelcomePlayerCharacter()" class="btn-3d-metallic-amber min-h-[40px] px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none shrink-0 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-check"></i>
+              <span id="welcome-assign-btn-label">Assign Character</span>
+            </button>
+          </div>
+          <p id="welcome-no-store-note" class="text-[10px] font-semibold text-cyan-200/90 flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-emerald-300 text-[9px]"></i>
+            <span>Don&apos;t worry, we don&apos;t store your info!</span>
+          </p>
+        </div>
+        <div id="welcome-char-picked-note" class="text-[11px] font-bold text-emerald-300 min-h-[18px]">
+          Player 1 Character Ready!
         </div>
       </div>
 
@@ -3801,6 +4008,16 @@
         <button id="welcome-accept-btn" onclick="acceptInitialTutorial()" class="btn-3d-metallic-purple w-full sm:flex-1 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5">
           <i class="fa-solid fa-graduation-cap text-cyan-200"></i>
           <span id="welcome-accept-label">Watch Quick Tutorial</span>
+        </button>
+      </div>
+
+      <div id="welcome-privacy-footer" class="pt-2 border-t border-slate-700/75 text-[10px] sm:text-[11px] text-slate-300 leading-snug flex flex-col items-center gap-1">
+        <p id="welcome-privacy-statement" class="max-w-xl">
+          <i class="fa-solid fa-shield-halved text-cyan-300 mr-1"></i>
+          <strong>Your Privacy Matters:</strong> This website is an interactive topic &amp; game tool. We do not require account registration, nor do we collect or request personal identifying information.
+        </p>
+        <button type="button" id="welcome-privacy-link-btn" onclick="togglePrivacyModal(true)" class="text-cyan-300 hover:text-cyan-200 underline font-bold cursor-pointer">
+          Privacy Policy
         </button>
       </div>
     </div>
@@ -3999,7 +4216,7 @@
   <!-- Manage Session Scores & Game Mode Modal -->
   <div id="scores-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
-    <div onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
+    <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 flex-wrap">
         <h3 id="scores-modal-title" class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
           <i class="fa-solid fa-trophy text-amber-500"></i> Game Mode &amp; Session Leaderboard
@@ -4826,7 +5043,7 @@
   </div>
 
   <!-- Privacy Modal -->
-  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+  <div id="privacy-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
     <div onclick="togglePrivacyModal(false)" class="absolute inset-0 bg-slate-900/70 backdrop-blur-sm cursor-pointer"></div>
     <div class="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-3">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
@@ -5821,15 +6038,27 @@
         shortcutHintPrefix: "Tap or click any card or press ",
         shortcutHintSuffix: " to flip topics.",
         privacyLink: "Privacy Policy",
-        welcomeBadge: "Welcome to FlipChatPlay",
-        welcomeTitle: "Pick Your Crew, Flip Cards & Play!",
-        welcomeDesc: "Party topics, Puzzlaroo 3D card puzzles, Knockaboom mystery doors, Clockomizer countdowns & Langafun language flips all in one place!",
+        welcomeBadge: "Welcome to",
+        welcomeTitle: "Flip alone or with friends, co-workers or family!",
+        welcomeBannerCome: "Come",
+        welcomeBannerFlip: "Flip",
+        welcomeBannerChat: "Chat",
+        welcomeBannerPlay: "Play!",
+        welcomeBannerEasy: "Easy as 1-2-3",
         welcomeNo: "Jump Right In & Play!",
         welcomeYes: "Watch Quick Tutorial",
-        welcomePickChar: "Tap Any Spinning 3D Character Card to Pick Player 1!",
-        welcomeShuffleCrew: "Shuffle Antics",
+        welcomePickChar: "Tap Any Spinning 3D Character Card to Pick Yours!",
+        welcomeShuffleCrew: "Remix Crew",
         welcomeCharReady: "Player 1 Character Ready!",
         welcomeCharPicked: "{name} picked {char} for Player 1!",
+        welcomeNamePrompt: "What's your name? Pick a character above & enter your name to assign it!",
+        welcomeNamePromptForChar: "What's your name? Enter it below to assign {char}!",
+        welcomeNamePlaceholder: "Enter your name...",
+        welcomeAssignBtn: "Assign Character",
+        welcomeNoStoreNote: "Don't worry, we don't store your info!",
+        welcomeCharPendingName: "Picked {char}! Now type your name above and tap Assign Character.",
+        welcomeCharAssigned: "{name} is all set with {char}!",
+        welcomePrivacyStatement: "<strong>Your Privacy Matters:</strong> This website is an interactive topic &amp; game tool. We do not require account registration, nor do we collect or request personal identifying information.",
         welcomeCardsTitle: "Flip Cards & Mystery Doors",
         welcomeCardsDesc: "Flip hilarious party topics, beat Clockomizer, or open doors for up to 10,000 PTS!",
         welcomeLingoTitle: "Play on Words with Langafun",
@@ -5950,15 +6179,27 @@
         shortcutHintPrefix: "Toca cualquier carta o presiona ",
         shortcutHintSuffix: " para girar temas.",
         privacyLink: "Política de Privacidad",
-        welcomeBadge: "Bienvenido a FlipChatPlay",
-        welcomeTitle: "¡Elige tu Personaje, Gira Cartas y Juega!",
-        welcomeDesc: "¡Preguntas de fiesta, rompecabezas 3D Puzzlaroo, puertas Knockaboom, reloj Clockomizer e idiomas Langafun en un solo lugar!",
+        welcomeBadge: "Bienvenido a",
+        welcomeTitle: "¡Voltea solo o con amigos, compañeros o familia!",
+        welcomeBannerCome: "Ven,",
+        welcomeBannerFlip: "Voltea",
+        welcomeBannerChat: "Charla",
+        welcomeBannerPlay: "¡Juega!",
+        welcomeBannerEasy: "Fácil 1-2-3",
         welcomeNo: "¡Entrar y Jugar Ya!",
         welcomeYes: "Ver Tutorial Rápido",
-        welcomePickChar: "¡Toca cualquier carta 3D giratoria para elegir al Jugador 1!",
+        welcomePickChar: "¡Toca cualquier carta 3D giratoria para elegir tu personaje!",
         welcomeShuffleCrew: "Mezclar",
         welcomeCharReady: "¡Personaje del Jugador 1 Listo!",
         welcomeCharPicked: "¡{name} eligió a {char} para el Jugador 1!",
+        welcomeNamePrompt: "¿Cómo te llamas? ¡Elige un personaje arriba y escribe tu nombre para asignarlo!",
+        welcomeNamePromptForChar: "¿Cómo te llamas? ¡Escribe tu nombre abajo para asignar a {char}!",
+        welcomeNamePlaceholder: "Escribe tu nombre...",
+        welcomeAssignBtn: "Asignar Personaje",
+        welcomeNoStoreNote: "¡No te preocupes, no guardamos tu información!",
+        welcomeCharPendingName: "¡Elegiste a {char}! Ahora escribe tu nombre y toca Asignar.",
+        welcomeCharAssigned: "¡{name} ya está listo con {char}!",
+        welcomePrivacyStatement: "<strong>Tu privacidad importa:</strong> Este sitio es una herramienta interactiva de temas y juegos. No requiere registro ni solicita información de identificación personal.",
         welcomeCardsTitle: "Gira Cartas y Puertas Misteriosas",
         welcomeCardsDesc: "¡Voltea temas divertidos, vence a Clockomizer o abre puertas por hasta 10,000 PTS!",
         welcomeLingoTitle: "Juega con Palabras en Langafun",
@@ -6079,9 +6320,8 @@
         shortcutHintPrefix: "Touchez une carte ou appuyez sur ",
         shortcutHintSuffix: " pour retourner les sujets.",
         privacyLink: "Confidentialité",
-        welcomeBadge: "Bienvenue sur FlipChatPlay",
-        welcomeTitle: "Choisis ton Perso, Retourne & Joue !",
-        welcomeDesc: "Sujets festifs, puzzles 3D Puzzlaroo, portes Knockaboom, chrono Clockomizer et cartes Langafun réunis au même endroit !",
+        welcomeBadge: "Bienvenue sur",
+        welcomeTitle: "Retourne seul ou avec tes amis, collègues ou famille !",
         welcomeNo: "Entrer et Jouer !",
         welcomeYes: "Voir le Tutoriel Rapide",
         welcomePickChar: "Touche une carte 3D rotative pour choisir le Joueur 1 !",
@@ -6208,9 +6448,8 @@
         shortcutHintPrefix: "Karte antippen oder ",
         shortcutHintSuffix: " drücken, um Themen zu drehen.",
         privacyLink: "Datenschutz",
-        welcomeBadge: "Willkommen bei FlipChatPlay",
-        welcomeTitle: "Wähle deine Crew, Drehe & Spiele!",
-        welcomeDesc: "Party-Fragen, 3D-Puzzles in Puzzlaroo, Knockaboom-Türen, Clockomizer-Timer & Langafun-Sprachkarten an einem Ort!",
+        welcomeBadge: "Willkommen bei",
+        welcomeTitle: "Drehe allein oder mit Freunden, Kollegen oder Familie!",
         welcomeNo: "Direkt Loslegen & Spielen!",
         welcomeYes: "Kurze Anleitung Ansehen",
         welcomePickChar: "Tippe auf eine drehende 3D-Karte für Spieler 1!",
@@ -6337,9 +6576,8 @@
         shortcutHintPrefix: "Toque em qualquer carta ou pressione ",
         shortcutHintSuffix: " para virar os temas.",
         privacyLink: "Privacidade",
-        welcomeBadge: "Bem-vindo ao FlipChatPlay",
-        welcomeTitle: "Escolha sua Turma, Vire Cartas e Jogue!",
-        welcomeDesc: "Perguntas divertidas, quebra-cabeças 3D Puzzlaroo, portas Knockaboom, relógio Clockomizer e Langafun tudo aqui!",
+        welcomeBadge: "Bem-vindo ao",
+        welcomeTitle: "Vire sozinho ou com amigos, colegas ou família!",
         welcomeNo: "Entrar e Jogar Agora!",
         welcomeYes: "Ver Tutorial Rápido",
         welcomePickChar: "Toque em uma carta 3D giratória para escolher o Jogador 1!",
@@ -6466,9 +6704,8 @@
         shortcutHintPrefix: "Tocca una carta o premi ",
         shortcutHintSuffix: " per girare gli argomenti.",
         privacyLink: "Privacy",
-        welcomeBadge: "Benvenuto su FlipChatPlay",
-        welcomeTitle: "Scegli la Squadra, Gira & Gioca!",
-        welcomeDesc: "Domande festa, puzzle 3D Puzzlaroo, porte Knockaboom, conto alla rovescia Clockomizer e lingue con Langafun!",
+        welcomeBadge: "Benvenuto su",
+        welcomeTitle: "Gira da solo o con amici, colleghi o famiglia!",
         welcomeNo: "Entra e Gioca Subito!",
         welcomeYes: "Guarda il Tutorial Rapido",
         welcomePickChar: "Tocca una carta 3D rotante per scegliere il Giocatore 1!",
@@ -6595,9 +6832,8 @@
         shortcutHintPrefix: "Tryck på ett kort eller ",
         shortcutHintSuffix: " för att vända ämnen.",
         privacyLink: "Integritetspolicy",
-        welcomeBadge: "Välkommen till FlipChatPlay",
-        welcomeTitle: "Välj Ditt Gäng, Vänd Kort & Spela!",
-        welcomeDesc: "Festfrågor, Puzzlaroo 3D-pussel, Knockaboom-dörrar, Clockomizer-klockan & Langafun på samma ställe!",
+        welcomeBadge: "Välkommen till",
+        welcomeTitle: "Vänd själv eller med vänner, kollegor eller familj!",
         welcomeNo: "Hoppa In & Spela!",
         welcomeYes: "Se Snabbguide",
         welcomePickChar: "Tryck på ett snurrande 3D-kort för att välja Spelare 1!",
@@ -6724,9 +6960,8 @@
         shortcutHintPrefix: "Tik op een kaart of druk op ",
         shortcutHintSuffix: " om kaarten te draaien.",
         privacyLink: "Privacybeleid",
-        welcomeBadge: "Welkom bij FlipChatPlay",
-        welcomeTitle: "Kies je Crew, Draai Kaarten & Speel!",
-        welcomeDesc: "Feestvragen, Puzzlaroo 3D-puzzels, Knockaboom-deuren, Clockomizer-aftellen & Langafun-taalkaarten op één plek!",
+        welcomeBadge: "Welkom bij",
+        welcomeTitle: "Draai alleen of met vrienden, collega's of familie!",
         welcomeNo: "Direct Spelen!",
         welcomeYes: "Bekijk Korte Uitleg",
         welcomePickChar: "Tik op een draaiend 3D-karakterkaartje om Speler 1 te kiezen!",
@@ -7409,11 +7644,24 @@
 
       setHtml("welcome-badge", '<i class="fa-solid fa-sparkles"></i> ' + t("welcomeBadge"));
       setText("welcome-title", t("welcomeTitle"));
-      setText("welcome-desc", t("welcomeDesc"));
+      setHtml(
+        "welcome-banner-headline",
+        '<span class="text-amber-200">' + escapeHtml(t("welcomeBannerCome")) + '</span>' +
+        '<span class="welcome-word-flip inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-amber-300/80 text-amber-300 shadow"><span aria-hidden="true">🃏</span><span>' + escapeHtml(t("welcomeBannerFlip")) + '</span></span>' +
+        '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-cyan-300/80 text-cyan-200 shadow"><span class="welcome-chat-talker-1 text-xs sm:text-sm" aria-hidden="true">🗣️</span><span>' + escapeHtml(t("welcomeBannerChat")) + '</span><span class="welcome-chat-talker-2 text-xs sm:text-sm" aria-hidden="true">💬</span></span>' +
+        '<span class="welcome-play-bounce inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-pink-300/80 text-pink-200 shadow"><span>' + escapeHtml(t("welcomeBannerPlay")) + '</span><span class="text-xs sm:text-sm" aria-hidden="true">🎲</span></span>' +
+        '<span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow">' + escapeHtml(t("welcomeBannerEasy")) + '</span>'
+      );
       setText("welcome-decline-label", t("welcomeNo"));
       setText("welcome-accept-label", t("welcomeYes"));
-      setHtml("welcome-pick-char-label", '<i class="fa-solid fa-wand-magic-sparkles text-amber-300"></i> <span>' + escapeHtml(t("welcomePickChar")) + '</span>');
+      setHtml("welcome-pick-char-label", '<i class="fa-solid fa-wand-magic-sparkles text-amber-300 shrink-0"></i> <span>' + escapeHtml(t("welcomePickChar")) + '</span>');
       setText("welcome-shuffle-chars-label", t("welcomeShuffleCrew"));
+      setText("welcome-assign-btn-label", t("welcomeAssignBtn"));
+      setHtml("welcome-no-store-note", '<i class="fa-solid fa-lock text-emerald-300 text-[9px]"></i> <span>' + escapeHtml(t("welcomeNoStoreNote")) + '</span>');
+      var wNameInput = document.getElementById("welcome-player-name-input");
+      if (wNameInput) wNameInput.placeholder = t("welcomeNamePlaceholder");
+      setHtml("welcome-privacy-statement", '<i class="fa-solid fa-shield-halved text-cyan-300 mr-1"></i> ' + t("welcomePrivacyStatement"));
+      setText("welcome-privacy-link-btn", t("privacyLink"));
       setText("welcome-cards-preview-title", t("welcomeCardsTitle"));
       setText("welcome-cards-preview-desc", t("welcomeCardsDesc"));
       setText("welcome-lingo-preview-title", t("welcomeLingoTitle"));
@@ -7821,13 +8069,15 @@
 
       var stats = (typeof getPuzzlarooProgressStats === "function")
         ? getPuzzlarooProgressStats()
-        : { activeCount: cardCountView, anyRevealed: false, allRevealed: false, snappedPieces: 0, totalPieces: cardCountView * 6, solvedBoards: 0, exploding: false };
+        : { activeCount: cardCountView, anyRevealed: false, allRevealed: false, snappedPieces: 0, totalPieces: cardCountView * 6, solvedBoards: 0, celebrating: false, exploding: false };
 
       if (statusEl) {
         var finishedCnt = (typeof getPuzzlarooFinishedCount === "function") ? getPuzzlarooFinishedCount() : 0;
         var totalCnt = (typeof getPuzzlarooTotalCount === "function") ? getPuzzlarooTotalCount() : 100;
         if (stats.exploding) {
           statusEl.innerText = "💥 BOOM! Dealing fresh puzzles (" + finishedCnt + " of " + totalCnt + " finished)!";
+        } else if (stats.celebrating) {
+          statusEl.innerText = "✨ PUZZLE COMPLETE! Look at that finish, BOOM coming up!";
         } else if (!stats.anyRevealed) {
           statusEl.innerText = (cardCountView === 4 ? "Flip all 4 cards" : "Flip card") + " into 6-piece photo puzzles • Finished " + finishedCnt + " of " + totalCnt;
         } else {
@@ -7835,10 +8085,10 @@
         }
       }
       if (flipBtn) {
-        flipBtn.classList.toggle("hidden", stats.allRevealed || stats.exploding);
+        flipBtn.classList.toggle("hidden", stats.allRevealed || stats.celebrating || stats.exploding);
       }
       if (explodeBtn) {
-        explodeBtn.classList.toggle("hidden", !stats.anyRevealed || stats.exploding);
+        explodeBtn.classList.toggle("hidden", !stats.anyRevealed || stats.celebrating || stats.exploding);
       }
     }
 
@@ -8237,9 +8487,17 @@
       updateScoresSaveButtonLabel();
       updateGameModeUI();
       modal.classList.remove("hidden");
+      var scrollBox = document.getElementById("scores-modal-scroll");
+      if (scrollBox) scrollBox.scrollTop = 0;
+      modal.scrollTop = 0;
       if (focusGameMode && roundsInput) {
-        roundsInput.focus();
+        try {
+          roundsInput.focus({ preventScroll: true });
+        } catch (e) {}
       }
+      requestAnimationFrame(function() {
+        if (scrollBox) scrollBox.scrollTop = 0;
+      });
     }
 
     function onGameModeToggleCheckbox(checked) {
@@ -8421,6 +8679,8 @@
     var puzzlarooState = {
       boards: {},
       cardItems: {},
+      celebrating: false,
+      celebrateTimer: null,
       exploding: false,
       explodeTimer: null,
       seedSeq: 1,
@@ -8447,6 +8707,11 @@
     ];
 
     function resetPuzzlarooBoards() {
+      if (puzzlarooState.celebrateTimer) {
+        clearTimeout(puzzlarooState.celebrateTimer);
+        puzzlarooState.celebrateTimer = null;
+      }
+      puzzlarooState.celebrating = false;
       if (puzzlarooState.explodeTimer) {
         clearTimeout(puzzlarooState.explodeTimer);
         puzzlarooState.explodeTimer = null;
@@ -8623,6 +8888,7 @@
         snappedPieces: snappedPieces,
         totalPieces: activeCount * 6,
         solvedBoards: solvedBoards,
+        celebrating: Boolean(puzzlarooState.celebrating),
         exploding: Boolean(puzzlarooState.exploding)
       };
     }
@@ -8700,6 +8966,19 @@
       var frameWPct = (PUZZLAROO_CELL_W * 3 / PUZZLAROO_TRAY_W * 100).toFixed(4);
       var frameHPct = (PUZZLAROO_CELL_H * 2 / PUZZLAROO_TRAY_H * 100).toFixed(4);
 
+      var solvedTitle = (pItem && pItem.title) ? pItem.title : "Solved!";
+      var solvedImgUrl = (pItem && pItem.image) ? pItem.image : "";
+      var celebrateOverlayHtml = (puzzlarooState.celebrating && board.solved && solvedImgUrl)
+        ? '<div class="puzzlaroo-celebrate-overlay bg-slate-950" ' +
+            'style="left:' + frameLeftPct + '%; top:' + frameTopPct + '%; width:' + frameWPct + '%; height:' + frameHPct + '%;">' +
+            '<img src="' + escapeHtml(solvedImgUrl) + '" alt="' + escapeQuotes(solvedTitle) + '" class="w-full h-full object-cover">' +
+            '<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/55 to-transparent px-2.5 py-1.5 flex items-center justify-between gap-2">' +
+              '<span class="text-[11px] font-black text-amber-300 truncate">' + escapeHtml(solvedTitle) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 font-black text-[9px] uppercase tracking-wider shrink-0">Solved!</span>' +
+            '</div>' +
+          '</div>'
+        : '';
+
       return '<div class="card-container h-full w-full min-h-[235px]">' +
         '<div id="card-inner-' + cardIndex + '" class="glass-card puzzlaroo-card-static rounded-2xl p-2.5 sm:p-3 flex flex-col justify-between relative h-full w-full select-none bg-slate-900 border-2 border-slate-700">' +
           '<div class="flex items-center justify-between gap-1.5 mb-2 flex-wrap">' +
@@ -8721,6 +9000,7 @@
               '</div>' +
             '</div>' +
             piecesHtml +
+            celebrateOverlayHtml +
             '<div id="puzzlaroo-burst-' + cardIndex + '" class="pointer-events-none absolute inset-0 overflow-visible z-50"></div>' +
           '</div>' +
           '<div class="mt-2 px-2.5 py-1.5 rounded-xl bg-slate-950/75 border border-slate-700/80 text-[11px] font-bold text-slate-200 leading-snug">' +
@@ -8732,7 +9012,7 @@
     }
 
     function swapPuzzlarooCard(cardIndex) {
-      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      if (!isPuzzlarooActive() || puzzlarooState.exploding || puzzlarooState.celebrating) return;
       unlockAudioOnGesture();
       playCardFlipSound();
       var prevBoard = puzzlarooState.boards[cardIndex];
@@ -8804,8 +9084,28 @@
       updatePuzzlarooControlsUI();
 
       var stats = getPuzzlarooProgressStats();
-      if (stats.anyRevealed && stats.solvedBoards === stats.activeCount && !puzzlarooState.exploding) {
-        explodePuzzlarooCards("complete");
+      if (stats.anyRevealed && stats.solvedBoards === stats.activeCount && !puzzlarooState.exploding && !puzzlarooState.celebrating) {
+        puzzlarooState.celebrating = true;
+        if (gameState.enabled) {
+          pauseBombTimerSilently();
+        }
+        if (didSnap) {
+          setTimeout(function() { playRoundCelebrationSound(); }, 130);
+        } else {
+          playRoundCelebrationSound();
+        }
+        renderTopicCards();
+        updatePuzzlarooControlsUI();
+        var doneItem = board.puzzleItem;
+        var doneLabel = (doneItem && doneItem.title) ? ("🎉 Solved: " + doneItem.title + "!") : "🎉 Puzzle Solved!";
+        showToast(doneLabel, "success", 1500);
+        puzzlarooState.celebrateTimer = setTimeout(function() {
+          puzzlarooState.celebrateTimer = null;
+          puzzlarooState.celebrating = false;
+          if (isPuzzlarooActive() && !puzzlarooState.exploding) {
+            explodePuzzlarooCards("complete");
+          }
+        }, 1500);
       }
     }
 
@@ -8818,7 +9118,7 @@
     }
 
     function rotatePuzzlarooPiece(cardIndex, pieceId) {
-      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      if (!isPuzzlarooActive() || puzzlarooState.exploding || puzzlarooState.celebrating) return;
       var board = puzzlarooState.boards[cardIndex];
       var piece = board && board.pieces && board.pieces[pieceId];
       if (!piece || piece.snapped) return;
@@ -8860,7 +9160,7 @@
       var activeDrag = null;
 
       document.addEventListener("pointerdown", function(e) {
-        if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+        if (!isPuzzlarooActive() || puzzlarooState.exploding || puzzlarooState.celebrating) return;
         var rotateBtn = e.target && e.target.closest ? e.target.closest(".puzzlaroo-rotate-btn") : null;
         if (rotateBtn) {
           if (e.preventDefault) e.preventDefault();
@@ -8947,7 +9247,7 @@
     }
 
     function handlePuzzlarooFlipAllBtn() {
-      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      if (!isPuzzlarooActive() || puzzlarooState.exploding || puzzlarooState.celebrating) return;
       unlockAudioOnGesture();
       var indices = [];
       for (var i = 0; i < cardCountView; i++) {
@@ -8969,18 +9269,27 @@
     }
 
     function handlePuzzlarooExplodeNowBtn() {
-      if (!isPuzzlarooActive() || puzzlarooState.exploding) return;
+      if (!isPuzzlarooActive() || puzzlarooState.exploding || puzzlarooState.celebrating) return;
       unlockAudioOnGesture();
       explodePuzzlarooCards("manual");
     }
 
     function explodePuzzlarooCards(reason, onDone) {
+      if (puzzlarooState.celebrateTimer) {
+        clearTimeout(puzzlarooState.celebrateTimer);
+        puzzlarooState.celebrateTimer = null;
+      }
+      puzzlarooState.celebrating = false;
       if (puzzlarooState.explodeTimer) {
         clearTimeout(puzzlarooState.explodeTimer);
         puzzlarooState.explodeTimer = null;
       }
       puzzlarooState.exploding = true;
       updatePuzzlarooControlsUI();
+
+      document.querySelectorAll("#topics-grid .puzzlaroo-celebrate-overlay").forEach(function(ov) {
+        if (ov && ov.parentNode) ov.parentNode.removeChild(ov);
+      });
 
       try {
         playClockomizerExplosionSound();
@@ -10517,12 +10826,12 @@
 
     var PARADE_PLAYER_STYLES = [
       { id: "star_shades", name: "Star Shades", icon: "😎", jacket: "#EC4899", trim: "#FDE047", camisole: "#FFFDF7", pants: "#86198F", shoe: "#F59E0B", hair: "#5C2D0C", skin: "#F7B787", gem: "#00F2FE", gag: "star_shades", gagColor: "#FACC15", prop: "star_wand" },
-      { id: "dj_headphones", name: "DJ Beats", icon: "🎧", jacket: "#2563EB", trim: "#FACC15", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#38BDF8", hair: "#1E293B", skin: "#C98256", gem: "#F472B6", gag: "dj_headphones", gagColor: "#22D3EE", prop: "mic" },
+      { id: "dj_headphones", name: "DJ H", icon: "🎧", jacket: "#2563EB", trim: "#FACC15", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#38BDF8", hair: "#1E293B", skin: "#C98256", gem: "#F472B6", gag: "dj_headphones", gagColor: "#22D3EE", prop: "mic" },
       { id: "royal_crown", name: "Royal Crown", icon: "👑", jacket: "#7C3AED", trim: "#FDE047", camisole: "#FFFBEB", pants: "#3B0764", shoe: "#FACC15", hair: "#EAB308", skin: "#FFE3C6", gem: "#22D3EE", gag: "royal_crown", gagColor: "#FACC15", prop: "star_wand" },
       { id: "frog_hat", name: "Froggy Hat", icon: "🐸", jacket: "#059669", trim: "#FDE047", camisole: "#FFFFFF", pants: "#064E3B", shoe: "#34D399", hair: "#78350F", skin: "#F9D0B4", gem: "#FACC15", gag: "frog_hat", gagColor: "#22C55E", prop: "star_wand" },
-      { id: "skater_cap", name: "Skater Cap", icon: "🧢", jacket: "#EA580C", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#7C2D12", shoe: "#FACC15", hair: "#FBBF24", skin: "#F4B98E", gem: "#38BDF8", gag: "skater_cap", gagColor: "#EC4899", prop: "mic" },
+      { id: "skater_cap", name: "Skater Sam", icon: "🧢", jacket: "#EA580C", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#7C2D12", shoe: "#FACC15", hair: "#FBBF24", skin: "#F4B98E", gem: "#38BDF8", gag: "skater_cap", gagColor: "#EC4899", prop: "mic" },
       { id: "cozy_wizard", name: "Cozy Wizard", icon: "🧙", jacket: "#4F46E5", trim: "#FDE047", camisole: "#FFFFFF", pants: "#1E1B4B", shoe: "#FACC15", hair: "#E2E8F0", skin: "#E8B088", gem: "#F43F5E", gag: "cozy_wizard", gagColor: "#6366F1", prop: "star_wand" },
-      { id: "disco_afro", name: "Disco Afro", icon: "🪩", jacket: "#DB2777", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#500724", shoe: "#F59E0B", hair: "#3F200E", skin: "#9A5D3C", gem: "#34D399", gag: "disco_afro", gagColor: "#FACC15", prop: "mic" },
+      { id: "disco_afro", name: "Disco Doug", icon: "🪩", jacket: "#DB2777", trim: "#FEF08A", camisole: "#FFFDF7", pants: "#500724", shoe: "#F59E0B", hair: "#3F200E", skin: "#9A5D3C", gem: "#34D399", gag: "disco_afro", gagColor: "#FACC15", prop: "mic" },
       { id: "panda_beanie", name: "Panda Beanie", icon: "🐼", jacket: "#0891B2", trim: "#FDE047", camisole: "#FFFFFF", pants: "#164E63", shoe: "#FBBF24", hair: "#1F2937", skin: "#F7C8A6", gem: "#22D3EE", gag: "panda_beanie", gagColor: "#FFFFFF", prop: "star_wand" },
       { id: "dapper_tophat", name: "Top Hat", icon: "🎩", jacket: "#CA8A04", trim: "#FEF08A", camisole: "#FFFFFF", pants: "#422006", shoe: "#F8FAFC", hair: "#451A03", skin: "#D9946A", gem: "#F472B6", gag: "dapper_tophat", gagColor: "#0F172A", prop: "mic" },
       { id: "space_bubble", name: "Space Bubble", icon: "🚀", jacket: "#E11D48", trim: "#FDE047", camisole: "#FFFFFF", pants: "#4C0519", shoe: "#38BDF8", hair: "#B45309", skin: "#F5BA8C", gem: "#22D3EE", gag: "space_bubble", gagColor: "#38BDF8", prop: "star_wand" },
@@ -11961,6 +12270,38 @@
     var welcomeCrewOffset = 0;
     var welcomeWordplayTimer = null;
     var welcomeWordplayIdx = 0;
+    var welcomeFloatingTimer = null;
+    var welcomeFloatingIdx = 0;
+    var welcomeSelectedCharIdx = 0;
+    var welcomeAssignedPlayerKey = "";
+    var welcomeCtaJiggleTimer = null;
+    var WELCOME_FLOATING_MESSAGES = [
+      {
+        text: "🗣️ Learn Languages with a Flip of a Card!",
+        bg: "linear-gradient(135deg, rgba(8, 145, 178, 0.95), rgba(5, 150, 105, 0.95))",
+        left: "34%"
+      },
+      {
+        text: "💬 Just Hanging Out & Need Topics? We Got You!",
+        bg: "linear-gradient(135deg, rgba(79, 70, 229, 0.95), rgba(168, 85, 247, 0.95))",
+        left: "64%"
+      },
+      {
+        text: "💼 Watch Out! Stacy Takes the Loser's Money & Gives it to the Winner!",
+        bg: "linear-gradient(135deg, rgba(219, 39, 119, 0.95), rgba(217, 119, 6, 0.95))",
+        left: "50%"
+      },
+      {
+        text: "⏰ Watch Out for Clockomizer, He Makes Your Money Go Boom Boom Away!",
+        bg: "linear-gradient(135deg, rgba(225, 29, 72, 0.95), rgba(234, 88, 12, 0.95))",
+        left: "48%"
+      },
+      {
+        text: "🧩 Snap 6 3D Pieces Together in Puzzlaroo, Then Watch Them BOOM!",
+        bg: "linear-gradient(135deg, rgba(217, 119, 6, 0.95), rgba(37, 99, 235, 0.95))",
+        left: "52%"
+      }
+    ];
     var WELCOME_WORDPLAY_PAIRS = [
       ["¡Hola!", "Hello!"],
       ["Amigos", "Friends"],
@@ -12101,6 +12442,20 @@
       if (stuntFx) stuntFx.innerHTML = "";
     }
 
+    function getWelcomePreviewPlayerName() {
+      var inputEl = document.getElementById("welcome-player-name-input");
+      var typed = inputEl ? inputEl.value.trim() : "";
+      if (typed) return typed;
+      if (welcomeAssignedPlayerKey && sessionScores) {
+        for (var i = 0; i < sessionScores.length; i++) {
+          if (sessionScores[i] && String(sessionScores[i].name || "").trim().toLowerCase() === welcomeAssignedPlayerKey) {
+            return sessionScores[i].name;
+          }
+        }
+      }
+      return "You";
+    }
+
     function populateWelcomeParadeStage() {
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       var gpEl = document.getElementById("welcome-pet-gp");
@@ -12110,11 +12465,9 @@
       var nellieWrap = document.getElementById("welcome-host-nellie-svg-wrap");
 
       if (playerSlot && typeof PARADE_PLAYER_STYLES !== "undefined") {
-        var selectedIdx = (sessionScores && sessionScores[0])
-          ? getEffectivePlayerCharacterIdx(sessionScores[0], 0)
-          : 0;
-        var p1Name = (sessionScores && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(p1Name, 0, selectedIdx);
+        var selectedIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(welcomeSelectedCharIdx) || 0));
+        var pName = getWelcomePreviewPlayerName();
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pName, 0, selectedIdx);
       }
       if (gpEl && !gpEl.innerHTML) gpEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.08s;"></div>' + buildParadePetSvg("gp", "pet-3d-rig w-[46px] h-[34px] overflow-visible", "animation-delay: 0.08s;", false);
       if (tuxEl && !tuxEl.innerHTML) tuxEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.22s;"></div>' + buildParadePetSvg("tux", "pet-3d-rig w-[46px] h-[40px] overflow-visible", "animation-delay: 0.22s;", false);
@@ -12363,13 +12716,39 @@
       welcomeChoreoRafId = requestAnimationFrame(tickWelcomeParade);
     }
 
+    function updateWelcomeNamePromptAndNote(hasExplicitCharPick) {
+      if (typeof PARADE_PLAYER_STYLES === "undefined") return;
+      var selectedIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(welcomeSelectedCharIdx) || 0));
+      var pickedStyle = PARADE_PLAYER_STYLES[selectedIdx] || PARADE_PLAYER_STYLES[0];
+      var charLabel = pickedStyle.icon + " " + pickedStyle.name;
+
+      var promptLabel = document.getElementById("welcome-name-prompt-label");
+      if (promptLabel) {
+        var promptText = hasExplicitCharPick
+          ? t("welcomeNamePromptForChar").replace("{char}", charLabel)
+          : t("welcomeNamePrompt");
+        promptLabel.innerHTML = '<i class="fa-solid fa-user-tag text-cyan-300 mr-1"></i> <span>' + escapeHtml(promptText) + '</span>';
+      }
+
+      var pickedNote = document.getElementById("welcome-char-picked-note");
+      if (pickedNote) {
+        var inputEl = document.getElementById("welcome-player-name-input");
+        var typedName = inputEl ? inputEl.value.trim() : "";
+        if (welcomeAssignedPlayerKey && typedName && typedName.toLowerCase() === welcomeAssignedPlayerKey) {
+          pickedNote.innerText = "✅ " + t("welcomeCharAssigned").replace("{name}", typedName).replace("{char}", charLabel);
+          pickedNote.className = "text-[11px] font-bold text-emerald-300 min-h-[16px]";
+        } else {
+          pickedNote.innerText = t("welcomeCharPendingName").replace("{char}", charLabel);
+          pickedNote.className = "text-[11px] font-bold text-cyan-200 min-h-[16px]";
+        }
+      }
+    }
+
     function renderWelcomeCharacters() {
       var stage = document.getElementById("welcome-char-stage");
       if (!stage || typeof PARADE_PLAYER_STYLES === "undefined") return;
       var totalStyles = PARADE_PLAYER_STYLES.length;
-      var selectedIdx = (sessionScores && sessionScores[0])
-        ? getEffectivePlayerCharacterIdx(sessionScores[0], 0)
-        : 0;
+      var selectedIdx = Math.max(0, Math.min(totalStyles - 1, Number(welcomeSelectedCharIdx) || 0));
       var html = "";
       for (var slot = 0; slot < 7; slot++) {
         var charIdx = (welcomeCrewOffset + slot) % totalStyles;
@@ -12387,8 +12766,8 @@
             '<div class="welcome-char-card-spin w-full h-14 sm:h-[60px] flex items-center justify-center" style="animation-delay:-' + (slot * 0.65).toFixed(2) + 's;">' +
               buildParadeFullBodyCardSvg(charIdx) +
             '</div>' +
-            '<span class="text-[9px] font-black text-slate-100 truncate max-w-full mt-1 leading-tight">' +
-              escapeHtml(styleObj.name.split(" ")[0]) +
+            '<span class="text-[8.5px] sm:text-[9px] font-black text-slate-100 truncate max-w-full mt-1 leading-tight">' +
+              escapeHtml(styleObj.name.replace(/\s*\(.*\)$/, "")) +
             '</span>' +
             (isPicked
               ? '<span class="mt-0.5 px-1.5 py-0.2 rounded-full bg-amber-300 text-slate-950 font-black text-[8px] uppercase tracking-wider">Picked</span>'
@@ -12396,42 +12775,178 @@
           '</button>';
       }
       stage.innerHTML = html;
-
-      var pickedNote = document.getElementById("welcome-char-picked-note");
-      if (pickedNote) {
-        var pickedStyle = PARADE_PLAYER_STYLES[selectedIdx] || PARADE_PLAYER_STYLES[0];
-        var p1Name = (sessionScores && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
-        pickedNote.innerText = t("welcomeCharPicked")
-          .replace("{name}", p1Name)
-          .replace("{char}", pickedStyle.icon + " " + pickedStyle.name);
-      }
+      updateWelcomeNamePromptAndNote(false);
     }
 
     function selectWelcomeCharacter(charIdx) {
       if (typeof PARADE_PLAYER_STYLES === "undefined") return;
       var idx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Math.floor(Number(charIdx) || 0)));
-      if (!sessionScores || sessionScores.length === 0) {
-        sessionScores = [{ name: "Player 1", points: 0, characterIdx: idx }];
-      } else {
-        sessionScores[0].characterIdx = idx;
-      }
-      localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+      welcomeSelectedCharIdx = idx;
       renderWelcomeCharacters();
+      updateWelcomeNamePromptAndNote(true);
+
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       if (playerSlot) {
-        var p1Name = (sessionScores && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(p1Name, 0, idx);
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(getWelcomePreviewPlayerName(), 0, idx);
       }
-      renderLeaderboardTicker();
+
+      var inputEl = document.getElementById("welcome-player-name-input");
+      if (inputEl) {
+        var curTyped = inputEl.value.trim();
+        if (curTyped && welcomeAssignedPlayerKey && curTyped.toLowerCase() === welcomeAssignedPlayerKey) {
+          // If already assigned, automatically update their character too
+          assignWelcomePlayerCharacter(true);
+        } else {
+          inputEl.focus();
+        }
+      }
       try {
         if (typeof playHoleJumpPopSound === "function") playHoleJumpPopSound();
       } catch (e) {}
+    }
+
+    function assignWelcomePlayerCharacter(silent) {
+      if (typeof PARADE_PLAYER_STYLES === "undefined") return false;
+      var inputEl = document.getElementById("welcome-player-name-input");
+      var rawName = inputEl ? inputEl.value.trim() : "";
+      if (!rawName) {
+        if (!silent) {
+          var pickedNote = document.getElementById("welcome-char-picked-note");
+          if (pickedNote) {
+            pickedNote.innerText = "⚠️ Please type your name above first, then tap Assign Character!";
+            pickedNote.className = "text-[11px] font-bold text-amber-300 min-h-[16px]";
+          }
+          if (inputEl) inputEl.focus();
+          showToast("Enter your name to assign this character!", "warning");
+        }
+        return false;
+      }
+
+      var cleanName = rawName.slice(0, 24);
+      var idx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Math.floor(Number(welcomeSelectedCharIdx) || 0)));
+      var pickedStyle = PARADE_PLAYER_STYLES[idx] || PARADE_PLAYER_STYLES[0];
+      var lowerNew = cleanName.toLowerCase();
+
+      if (!Array.isArray(sessionScores)) sessionScores = [];
+      var targetIdx = -1;
+      for (var i = 0; i < sessionScores.length; i++) {
+        if (sessionScores[i] && String(sessionScores[i].name || "").trim().toLowerCase() === lowerNew) {
+          targetIdx = i;
+          break;
+        }
+      }
+      if (targetIdx === -1 && welcomeAssignedPlayerKey) {
+        for (var j = 0; j < sessionScores.length; j++) {
+          if (sessionScores[j] && String(sessionScores[j].name || "").trim().toLowerCase() === welcomeAssignedPlayerKey) {
+            targetIdx = j;
+            break;
+          }
+        }
+      }
+
+      if (targetIdx !== -1) {
+        sessionScores[targetIdx].name = cleanName;
+        sessionScores[targetIdx].characterIdx = idx;
+      } else if (sessionScores.length === 1 && String(sessionScores[0].name || "").trim() === "Player 1") {
+        sessionScores[0].name = cleanName;
+        sessionScores[0].characterIdx = idx;
+      } else {
+        sessionScores.unshift({ name: cleanName, points: 0, characterIdx: idx });
+        if (sessionScores.length > MAX_GAME_PLAYERS) {
+          sessionScores = sessionScores.slice(0, MAX_GAME_PLAYERS);
+        }
+      }
+
+      welcomeAssignedPlayerKey = cleanName.toLowerCase();
+      localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+
+      var playerSlot = document.getElementById("welcome-parade-player-slot");
+      if (playerSlot) {
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(cleanName, 0, idx);
+      }
+      renderLeaderboardTicker();
+      updateWelcomeNamePromptAndNote(true);
+
+      if (!silent) {
+        triggerWelcomeAssignCelebrateCues();
+        showToast("✅ " + cleanName + " assigned to " + pickedStyle.icon + " " + pickedStyle.name + "!", "success");
+        try {
+          if (typeof playRoundCelebrationSound === "function") playRoundCelebrationSound();
+        } catch (e) {}
+      }
+      return true;
+    }
+
+    function clearWelcomeAssignCelebrateCues() {
+      if (welcomeCtaJiggleTimer) {
+        clearTimeout(welcomeCtaJiggleTimer);
+        welcomeCtaJiggleTimer = null;
+      }
+      var noteEl = document.getElementById("welcome-char-picked-note");
+      var declineBtn = document.getElementById("welcome-decline-btn");
+      var acceptBtn = document.getElementById("welcome-accept-btn");
+      if (noteEl) noteEl.classList.remove("welcome-note-float-twice");
+      if (declineBtn) declineBtn.classList.remove("welcome-cta-jiggle");
+      if (acceptBtn) acceptBtn.classList.remove("welcome-cta-jiggle");
+    }
+
+    function triggerWelcomeAssignCelebrateCues() {
+      clearWelcomeAssignCelebrateCues();
+      var noteEl = document.getElementById("welcome-char-picked-note");
+      if (noteEl) {
+        void noteEl.offsetWidth;
+        noteEl.classList.add("welcome-note-float-twice");
+      }
+      welcomeCtaJiggleTimer = setTimeout(function() {
+        welcomeCtaJiggleTimer = null;
+        var declineBtn = document.getElementById("welcome-decline-btn");
+        var acceptBtn = document.getElementById("welcome-accept-btn");
+        if (declineBtn) {
+          void declineBtn.offsetWidth;
+          declineBtn.classList.add("welcome-cta-jiggle");
+        }
+        if (acceptBtn) {
+          void acceptBtn.offsetWidth;
+          acceptBtn.classList.add("welcome-cta-jiggle");
+        }
+      }, 1360);
     }
 
     function randomizeWelcomeCharacters() {
       if (typeof PARADE_PLAYER_STYLES === "undefined") return;
       welcomeCrewOffset = (welcomeCrewOffset + 7) % PARADE_PLAYER_STYLES.length;
       renderWelcomeCharacters();
+    }
+
+    function stopWelcomeFloatingMessages() {
+      if (welcomeFloatingTimer) {
+        clearInterval(welcomeFloatingTimer);
+        welcomeFloatingTimer = null;
+      }
+      var layer = document.getElementById("welcome-floating-msg-layer");
+      if (layer) layer.innerHTML = "";
+    }
+
+    function spawnNextWelcomeFloatingMessage() {
+      var layer = document.getElementById("welcome-floating-msg-layer");
+      if (!layer || !WELCOME_FLOATING_MESSAGES || WELCOME_FLOATING_MESSAGES.length === 0) return;
+      var msg = WELCOME_FLOATING_MESSAGES[welcomeFloatingIdx % WELCOME_FLOATING_MESSAGES.length];
+      welcomeFloatingIdx = (welcomeFloatingIdx + 1) % WELCOME_FLOATING_MESSAGES.length;
+      layer.innerHTML = "";
+      var bubble = document.createElement("div");
+      bubble.className = "welcome-floating-msg";
+      bubble.style.left = msg.left || "50%";
+      bubble.style.background = msg.bg || "linear-gradient(135deg, rgba(79,70,229,0.95), rgba(236,72,153,0.95))";
+      bubble.innerText = msg.text;
+      layer.appendChild(bubble);
+    }
+
+    function startWelcomeFloatingMessages() {
+      stopWelcomeFloatingMessages();
+      spawnNextWelcomeFloatingMessage();
+      welcomeFloatingTimer = setInterval(function() {
+        spawnNextWelcomeFloatingMessage();
+      }, 3600);
     }
 
     function stopWelcomeWordplayLoop() {
@@ -12461,11 +12976,41 @@
       var modal = document.getElementById("welcome-tutorial-modal");
       if (!modal) return;
       if (open) {
+        clearWelcomeAssignCelebrateCues();
+        var inputEl = document.getElementById("welcome-player-name-input");
+        if (welcomeAssignedPlayerKey && sessionScores) {
+          var found = sessionScores.find(function(p) {
+            return p && String(p.name || "").trim().toLowerCase() === welcomeAssignedPlayerKey;
+          });
+          if (found) {
+            welcomeSelectedCharIdx = getEffectivePlayerCharacterIdx(found, 0);
+            if (inputEl) inputEl.value = found.name || "";
+          }
+        } else {
+          welcomeSelectedCharIdx = (sessionScores && sessionScores[0])
+            ? getEffectivePlayerCharacterIdx(sessionScores[0], 0)
+            : 0;
+          if (inputEl) inputEl.value = "";
+        }
         renderWelcomeCharacters();
         startWelcomeWordplayLoop();
         modal.classList.remove("hidden");
+        var wScroll = document.getElementById("welcome-modal-scroll");
+        if (wScroll) wScroll.scrollTop = 0;
+        var heroBanner = document.getElementById("welcome-fcp-hero-banner");
+        if (heroBanner) {
+          heroBanner.classList.remove("welcome-banner-slide-in");
+          void heroBanner.offsetWidth;
+          heroBanner.classList.add("welcome-banner-slide-in");
+        }
+        requestAnimationFrame(function() {
+          if (wScroll) wScroll.scrollTop = 0;
+        });
         startWelcomeParadeChoreography();
+        startWelcomeFloatingMessages();
       } else {
+        clearWelcomeAssignCelebrateCues();
+        stopWelcomeFloatingMessages();
         stopWelcomeWordplayLoop();
         stopWelcomeParadeChoreography();
         modal.classList.add("hidden");
@@ -12473,12 +13018,14 @@
     }
 
     function acceptInitialTutorial() {
+      assignWelcomePlayerCharacter(true);
       localStorage.setItem("nellieb_tutorial_seen", "1");
       toggleWelcomeTutorialModal(false);
       toggleTutorialModal(true);
     }
 
     function declineInitialTutorial() {
+      assignWelcomePlayerCharacter(true);
       localStorage.setItem("nellieb_tutorial_seen", "1");
       toggleWelcomeTutorialModal(false);
     }
@@ -12883,6 +13430,46 @@
       showToast("⇄ Coquí: " + lMeta.flag + " " + lMeta.label + " • Flip: " + pMeta.flag + " " + pMeta.label, "info");
     }
 
+    var _lastLingoSpeakTapAt = 0;
+    var _lingoSpeakLockUntil = 0;
+    var _lingoSpeakTouchStart = null;
+
+    function markLingoSpeakTouch(e) {
+      _lastLingoSpeakTapAt = Date.now();
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (e && e.touches && e.touches[0]) {
+        _lingoSpeakTouchStart = {
+          x: e.touches[0].clientX,
+          y: e.touches[0].clientY,
+          t: _lastLingoSpeakTapAt
+        };
+      }
+    }
+
+    function handleSpeakLingoTouchEnd(e, word, langCode) {
+      _lastLingoSpeakTapAt = Date.now();
+      if (e && e.stopPropagation) e.stopPropagation();
+      var tStart = _lingoSpeakTouchStart;
+      _lingoSpeakTouchStart = null;
+      if (e && e.changedTouches && e.changedTouches[0] && tStart) {
+        var dx = e.changedTouches[0].clientX - tStart.x;
+        var dy = e.changedTouches[0].clientY - tStart.y;
+        if (Math.hypot(dx, dy) > 28) return;
+      }
+      if (e && e.preventDefault) e.preventDefault();
+      _lingoSpeakLockUntil = Date.now() + 500;
+      speakLingoWord(word, langCode);
+    }
+
+    function handleSpeakLingoClick(e, word, langCode) {
+      _lastLingoSpeakTapAt = Date.now();
+      if (e && e.preventDefault) e.preventDefault();
+      if (e && e.stopPropagation) e.stopPropagation();
+      if (Date.now() < _lingoSpeakLockUntil) return;
+      _lingoSpeakLockUntil = Date.now() + 300;
+      speakLingoWord(word, langCode);
+    }
+
     function speakLingoWord(word, langCode) {
       try {
         if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== "function") return;
@@ -13048,7 +13635,7 @@
         {
           modeLabel: "Puzzlaroo",
           pointerLabel: "Drag Pieces, Tap ↻ Handle & Explode!",
-          title: "2 - Snap Photos, Race Clockomizer & Boom",
+          title: "2 - Solve Puzzles, Race Clockomizer Before Time Runs Out!",
           steps: [
             "<strong>Drag any piece</strong> freely without accidentally rotating it, and tap the <strong>round ↻ button inside each piece</strong> to rotate it 90° until it snaps!",
             "Play in <strong>1-Card</strong> or <strong>4-Card Puzzle</strong> mode with famous places, adorable animals, fruits, and household items, and watch your finished counter climb!",
@@ -14159,12 +14746,14 @@
         pointerAboveCard = false;
       }
 
+      var cardTopVal = cardTop;
       cardEl.style.left = cardLeft + "px";
-      cardEl.style.top = cardTop + "px";
+      cardEl.style.top = cardTopVal + "px";
 
       if (pointerEl) {
         pointerEl.classList.remove("hidden");
         var ptrW = pointerEl.offsetWidth || 150;
+        var ptrH = pointerEl.offsetHeight || 28;
         var ptrLeft = Math.max(margin, Math.min(vw - ptrW - margin, Math.round(spotLeft + (spotW - ptrW) / 2)));
         var ptrTop;
         if (spotH > vh * 0.44) {
@@ -14173,13 +14762,39 @@
         } else if (pointerAboveCard) {
           ptrTop = Math.max(8, spotBottom + 4);
           if (pointerIconEl) pointerIconEl.className = "fa-solid fa-arrow-up text-[10px]";
-          if (cardTop < ptrTop + 30) {
-            cardEl.style.top = Math.min(vh - cardH - margin, ptrTop + 34) + "px";
+          if (cardTopVal < ptrTop + ptrH + 6) {
+            cardTopVal = Math.min(vh - cardH - margin, ptrTop + ptrH + 8);
+            cardEl.style.top = cardTopVal + "px";
           }
         } else {
-          ptrTop = Math.max(8, spotTop - 30);
+          ptrTop = Math.max(8, spotTop - ptrH - 4);
           if (pointerIconEl) pointerIconEl.className = "fa-solid fa-arrow-down text-[10px]";
         }
+
+        var rectsOverlap = function(ax, ay, aw, ah, bx, by, bw, bh) {
+          return ax < bx + bw + 4 && ax + aw + 4 > bx && ay < by + bh + 4 && ay + ah + 4 > by;
+        };
+
+        if (rectsOverlap(ptrLeft, ptrTop, ptrW, ptrH, cardLeft, cardTopVal, cardW, cardH)) {
+          // Try placing pointer above the spotlight if space is free and clear of the card
+          var altAboveTop = spotTop - ptrH - 6;
+          if (altAboveTop >= 8 && !rectsOverlap(ptrLeft, altAboveTop, ptrW, ptrH, cardLeft, cardTopVal, cardW, cardH)) {
+            ptrTop = altAboveTop;
+            if (pointerIconEl) pointerIconEl.className = "fa-solid fa-arrow-down text-[10px]";
+          } else {
+            // Try placing pointer below the spotlight if free
+            var altBelowTop = spotBottom + 6;
+            if (altBelowTop + ptrH <= vh - 8 && !rectsOverlap(ptrLeft, altBelowTop, ptrW, ptrH, cardLeft, cardTopVal, cardW, cardH)) {
+              ptrTop = altBelowTop;
+              if (pointerIconEl) pointerIconEl.className = "fa-solid fa-arrow-up text-[10px]";
+            } else {
+              // Keep Step text 100% unobstructed by hiding the overlapping pointer tag
+              pointerEl.classList.add("hidden");
+              return;
+            }
+          }
+        }
+
         pointerEl.style.left = ptrLeft + "px";
         pointerEl.style.top = ptrTop + "px";
       }
@@ -15717,8 +16332,8 @@
         return '<div class="deck-back-surface rounded-[14px] h-full w-full p-4 sm:p-5 flex flex-col items-center justify-between text-center relative overflow-hidden border border-cyan-400/25">' +
           '<div class="deck-back-sheen"></div>' +
           leftFlipCounterHtml +
-          '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(learnLangCode) + '\')" title="Listen" aria-label="Listen to pronunciation" class="btn-3d-metallic-emerald absolute top-1/2 -translate-y-1/2 z-20 ' + speakBtnSizeClass + ' rounded-full flex items-center justify-center cursor-pointer select-none">' +
-            '<i class="fa-solid fa-volume-high"></i>' +
+          '<button type="button" onpointerdown="markLingoSpeakTouch(event)" ontouchstart="markLingoSpeakTouch(event)" ontouchend="handleSpeakLingoTouchEnd(event, \'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(learnLangCode) + '\')" onclick="handleSpeakLingoClick(event, \'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(learnLangCode) + '\')" title="Listen" aria-label="Listen to pronunciation" class="lingo-speak-btn touch-manipulation btn-3d-metallic-emerald absolute top-1/2 -translate-y-1/2 z-20 ' + speakBtnSizeClass + ' rounded-full flex items-center justify-center cursor-pointer select-none">' +
+            '<i class="fa-solid fa-volume-high pointer-events-none"></i>' +
           '</button>' +
           '<div class="relative z-10 flex items-center justify-between w-full gap-2 text-[10px] font-black uppercase tracking-widest text-amber-300">' +
             getBountyBadgeMarkup(true, index) +
@@ -16656,7 +17271,7 @@
     }
 
     function handleCardTap(e, index) {
-      if (e.target.closest("button") || e.target.closest("a")) return;
+      if ((_lastLingoSpeakTapAt && (Date.now() - _lastLingoSpeakTapAt) < 550) || (e && e.target && e.target.closest && (e.target.closest(".lingo-speak-btn") || e.target.closest("button") || e.target.closest("a")))) return;
       unlockAudioOnGesture();
 
       if (isPuzzlarooActive()) {
@@ -16887,8 +17502,8 @@
                   '<span class="text-3xl sm:text-4xl font-black tabular-nums text-white leading-none mt-1 drop-shadow-[0_2px_8px_rgba(34,211,238,0.65)]">' + frontRoundFlips + '</span>' +
                 '</div>'
               : '') +
-            '<button type="button" onclick="event.stopPropagation(); speakLingoWord(\'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(lCode) + '\')" title="Listen" aria-label="Listen to pronunciation" class="btn-3d-metallic-emerald absolute top-1/2 -translate-y-1/2 z-20 ' + frontSpeakSize + ' rounded-full flex items-center justify-center cursor-pointer select-none">' +
-              '<i class="fa-solid fa-volume-high"></i>' +
+            '<button type="button" onpointerdown="markLingoSpeakTouch(event)" ontouchstart="markLingoSpeakTouch(event)" ontouchend="handleSpeakLingoTouchEnd(event, \'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(lCode) + '\')" onclick="handleSpeakLingoClick(event, \'' + escapeQuotes(learnWord) + '\', \'' + escapeQuotes(lCode) + '\')" title="Listen" aria-label="Listen to pronunciation" class="lingo-speak-btn touch-manipulation btn-3d-metallic-emerald absolute top-1/2 -translate-y-1/2 z-20 ' + frontSpeakSize + ' rounded-full flex items-center justify-center cursor-pointer select-none">' +
+              '<i class="fa-solid fa-volume-high pointer-events-none"></i>' +
             '</button>';
 
           questionBodyHtml =
