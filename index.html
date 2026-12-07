@@ -1003,15 +1003,89 @@
       z-index: 5;
     }
 
+    .stage-scene-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .stage-scene-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .winner-card-scene-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+      transition: background 0.55s ease;
+    }
+
+    .round-winner-scene-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      opacity: 0.24;
+      transition: opacity 0.3s ease;
+    }
+
+    html.dark .round-winner-scene-bg {
+      opacity: 0.88;
+    }
+
+    .round-winner-card-3d {
+      box-shadow:
+        0 25px 55px -12px rgba(2, 6, 23, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -16px 34px rgba(15, 23, 42, 0.16);
+    }
+
+    html.dark .round-winner-card-3d {
+      box-shadow:
+        0 28px 65px -12px rgba(0, 0, 0, 0.85),
+        0 0 36px rgba(250, 204, 21, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 -20px 40px rgba(2, 6, 23, 0.72);
+    }
+
+    @keyframes sceneCloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(18px); }
+    }
+
+    .scene-cloud-drift {
+      animation: sceneCloudDrift 9s ease-in-out infinite;
+    }
+
+    @keyframes sceneBeamSway {
+      0%, 100% { opacity: 0.72; transform: rotate(-2deg); }
+      50% { opacity: 1; transform: rotate(2.5deg); }
+    }
+
+    .scene-beam-sway {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: sceneBeamSway 4.8s ease-in-out infinite;
+    }
+
     .winner-stage-floor {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
       height: 22px;
-      background: linear-gradient(90deg, rgba(250, 204, 21, 0.06), rgba(236, 72, 153, 0.22), rgba(56, 189, 248, 0.24), rgba(250, 204, 21, 0.06));
-      border-top: 1px solid rgba(250, 204, 21, 0.35);
-      box-shadow: inset 0 6px 14px rgba(250, 204, 21, 0.14);
+      z-index: 4;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(15, 23, 42, 0.46) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 6px 14px rgba(250, 204, 21, 0.12);
     }
 
     .walking-character {
@@ -2967,8 +3041,11 @@
       border-radius: 1rem;
       overflow: hidden;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(49, 46, 129, 0.88) 78%, rgba(15, 23, 42, 0.98) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      box-shadow: inset 0 8px 24px rgba(2, 6, 23, 0.72);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      box-shadow:
+        inset 0 10px 26px rgba(2, 6, 23, 0.65),
+        inset 0 -8px 18px rgba(2, 6, 23, 0.55),
+        0 8px 22px rgba(2, 6, 23, 0.45);
       pointer-events: none;
     }
 
@@ -4285,6 +4362,7 @@
 
       <!-- Live Winner-Style Parade Stage with Nellie, Pets, Selected Character, Stunt Loops & Floating Teasers -->
       <div id="welcome-parade-stage" class="welcome-parade-stage" aria-hidden="true">
+        <div id="welcome-stage-scene-bg" class="stage-scene-bg"></div>
         <div class="winner-stage-floor"></div>
         <div id="welcome-floating-msg-layer" class="welcome-floating-msg-layer"></div>
         <div id="welcome-stunt-layer" class="stage-stunt-layer"></div>
@@ -4851,8 +4929,9 @@
   <!-- Round Winner Picker Modal -->
   <div id="round-winner-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div onclick="closeRoundWinnerModal()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
-    <div id="round-winner-card" class="relative w-full max-w-xl bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-4 overflow-hidden box-border">
-      <div class="flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+    <div id="round-winner-card" class="round-winner-card-3d relative w-full max-w-xl bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-4 overflow-hidden box-border">
+      <div id="round-winner-scene-bg" class="round-winner-scene-bg" aria-hidden="true"></div>
+      <div class="relative z-10 flex items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-700/70 pb-3">
         <div class="min-w-0 flex-1">
           <span id="winner-modal-round-tag" class="block text-[10px] font-black uppercase tracking-widest text-amber-500 break-words">Round Complete</span>
           <h3 id="winner-modal-title" class="font-black text-lg text-slate-900 dark:text-white flex items-center gap-2 mt-0.5">
@@ -4864,15 +4943,15 @@
         </button>
       </div>
 
-      <div id="round-winner-prize-box" class="p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-cyan-500/20 border border-amber-400/40 text-center">
+      <div id="round-winner-prize-box" class="relative z-10 p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-cyan-500/20 border border-amber-400/40 text-center backdrop-blur-[2px]">
         <div class="text-[10px] font-black uppercase tracking-widest text-amber-600 dark:text-amber-300">Round Prize</div>
         <div id="winner-modal-prize" class="text-2xl font-black pts-gold mt-0.5">+100 PTS</div>
         <div id="winner-modal-card-pts-options" class="hidden flex flex-wrap items-center justify-center gap-1.5 mt-1.5 pb-0.5"></div>
       </div>
 
-      <div id="winner-candidates-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[45vh] overflow-y-auto custom-scroll pr-1 pb-1 w-full"></div>
+      <div id="winner-candidates-list" class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[45vh] overflow-y-auto custom-scroll pr-1 pb-1 w-full"></div>
 
-      <div id="round-winner-footer" class="flex flex-wrap items-center justify-between gap-2 pt-3 pb-0.5 border-t border-slate-200 dark:border-slate-800 w-full">
+      <div id="round-winner-footer" class="relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 pb-0.5 border-t border-slate-200 dark:border-slate-700/70 w-full">
         <button type="button" onclick="openScoresModal(true)" class="btn-3d-metallic-blue px-4 py-2 rounded-xl text-xs font-black cursor-pointer select-none flex items-center gap-1.5">
           <i class="fa-solid fa-user-plus"></i> <span>Players</span>
         </button>
@@ -4887,7 +4966,8 @@
   <div id="winner-celebration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeWinnerCelebrationModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
     <div id="winner-celebration-card" class="relative w-full max-w-lg sm:max-w-xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 sm:p-7 pb-36 sm:pb-40 shadow-2xl z-10 text-center text-white space-y-4 overflow-hidden box-border transition-all duration-300">
-      <div id="celebration-fanfare-strip" class="hidden fanfare-glow-bar h-1.5 w-full rounded-full"></div>
+      <div id="winner-card-scene-glow" class="winner-card-scene-glow" aria-hidden="true"></div>
+      <div id="celebration-fanfare-strip" class="relative z-10 hidden fanfare-glow-bar h-1.5 w-full rounded-full"></div>
 
       <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300 w-full">
         <span id="celebration-round-badge" class="flex-1 min-w-0 text-left break-words">ROUND WINNER</span>
@@ -4952,6 +5032,7 @@
 
       <!-- 3D Caricature Game-Show Host Walking Across the Bottom Stage -->
       <div id="winner-host-stage" class="winner-host-stage" aria-hidden="true">
+        <div id="winner-stage-scene-bg" class="stage-scene-bg"></div>
         <div class="winner-stage-floor"></div>
         <div id="stage-stunt-layer" class="stage-stunt-layer"></div>
         <div id="stunt-fx-burst" class="stunt-fx-burst"></div>
@@ -5268,6 +5349,7 @@
             <span class="host-sparkle text-pink-400 text-[10px]" style="top: 30px; left: -12px; animation-delay: 0.45s;">★</span>
             <span class="host-sparkle text-cyan-300 text-[10px]" style="top: 14px; right: 2px; animation-delay: 0.8s;">✧</span>
             <div class="host-floor-shadow"></div>
+            <div id="parade-host-nellie-svg-wrap" class="w-full h-full">
             <svg class="host-3d-rig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <radialGradient id="hostSkin3D" cx="38%" cy="32%" r="68%">
@@ -5383,6 +5465,7 @@
                 <path d="M61 29 L69 27" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>
               </g>
             </svg>
+            </div>
           </div>
         </div>
       </div>
@@ -10967,24 +11050,27 @@
       var isCompactSingle = cardCountView === 1;
       if (cardEl) {
         cardEl.className = isCompactSingle
-          ? "relative w-full max-w-3xl lg:max-w-4xl bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-4 sm:px-6 sm:py-4 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-2.5 overflow-hidden box-border"
-          : "relative w-full max-w-xl bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-4 overflow-hidden box-border";
+          ? "round-winner-card-3d relative w-full max-w-3xl lg:max-w-4xl bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-4 sm:px-6 sm:py-4 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-2.5 overflow-hidden box-border"
+          : "round-winner-card-3d relative w-full max-w-xl bg-white dark:bg-slate-900 border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl z-10 text-slate-800 dark:text-slate-100 space-y-4 overflow-hidden box-border";
       }
       if (prizeBoxEl) {
         prizeBoxEl.className = isCompactSingle
-          ? "px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-cyan-500/20 border border-amber-400/40 flex items-center justify-between gap-3"
-          : "p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-cyan-500/20 border border-amber-400/40 text-center";
+          ? "relative z-10 px-4 py-1.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-cyan-500/20 border border-amber-400/40 flex items-center justify-between gap-3 backdrop-blur-[2px]"
+          : "relative z-10 p-3 rounded-2xl bg-gradient-to-r from-amber-500/20 via-pink-500/20 to-cyan-500/20 border border-amber-400/40 text-center backdrop-blur-[2px]";
       }
       if (footerEl) {
         footerEl.className = isCompactSingle
-          ? "flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 w-full"
-          : "flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-800 w-full";
+          ? "relative z-10 flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700/70 w-full"
+          : "relative z-10 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200 dark:border-slate-700/70 w-full";
       }
       listEl.className = isCompactSingle
-        ? "grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[34vh] overflow-y-auto custom-scroll pr-1 w-full"
-        : "grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[45vh] overflow-y-auto custom-scroll pr-1 w-full";
+        ? "relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-[34vh] overflow-y-auto custom-scroll pr-1 pb-1 w-full"
+        : "relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[45vh] overflow-y-auto custom-scroll pr-1 pb-1 w-full";
 
       var isFinalRound = gameState.currentRound >= gameState.totalRounds;
+      if (typeof renderRoundWinnerSceneBackdrop === "function") {
+        renderRoundWinnerSceneBackdrop(isFinalRound);
+      }
       if (tagEl) {
         tagEl.innerText = (isFinalRound ? "FINAL ROUND • " : "") + "ROUND " + gameState.currentRound + " OF " + gameState.totalRounds + " • " + subtitleText.toUpperCase();
       }
@@ -11648,7 +11734,160 @@
       '</svg>';
     }
 
-    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot) {
+    function getSceneCharacterTheme(palette, sceneId) {
+      var sid = sceneId || "flipchatplay_bus";
+      var base = {
+        jacket: palette.jacket,
+        trim: palette.trim,
+        camisole: palette.camisole,
+        pants: palette.pants,
+        shoe: palette.shoe,
+        gem: palette.gem,
+        prop: palette.prop,
+        chestBadge: "",
+        sleeveless: false,
+        stripeColor: palette.trim,
+        beltColor: palette.trim
+      };
+      if (sid === "moto_flip") {
+        return {
+          jacket: "#EA580C",
+          trim: "#FEF08A",
+          camisole: "#0F172A",
+          pants: "#1E293B",
+          shoe: "#FACC15",
+          gem: "#38BDF8",
+          prop: "flag",
+          chestBadge: "MX",
+          sleeveless: false,
+          stripeColor: "#38BDF8",
+          beltColor: "#F97316"
+        };
+      }
+      if (sid === "bmx_flip") {
+        return {
+          jacket: palette.jacket,
+          trim: "#22D3EE",
+          camisole: "#0F172A",
+          pants: "#334155",
+          shoe: "#EC4899",
+          gem: "#FACC15",
+          prop: "star_wand",
+          chestBadge: "BMX",
+          sleeveless: false,
+          stripeColor: "#22D3EE",
+          beltColor: "#0EA5E9"
+        };
+      }
+      if (sid === "skateboard") {
+        return {
+          jacket: palette.jacket,
+          trim: "#FDE047",
+          camisole: "#F8FAFC",
+          pants: "#0F766E",
+          shoe: "#FB7185",
+          gem: "#22D3EE",
+          prop: "mini_deck",
+          chestBadge: "FLIP",
+          sleeveless: false,
+          stripeColor: "#F472B6",
+          beltColor: "#FACC15"
+        };
+      }
+      if (sid === "skydiving") {
+        return {
+          jacket: "#0284C7",
+          trim: "#FDE047",
+          camisole: "#E0F2FE",
+          pants: "#0369A1",
+          shoe: "#1E293B",
+          gem: "#F43F5E",
+          prop: "star_wand",
+          chestBadge: "SKY",
+          sleeveless: false,
+          stripeColor: "#0F172A",
+          beltColor: "#CBD5E1"
+        };
+      }
+      if (sid === "basketball") {
+        return {
+          jacket: palette.jacket,
+          trim: "#FACC15",
+          camisole: palette.jacket,
+          pants: palette.pants,
+          shoe: "#FFFFFF",
+          gem: "#FB923C",
+          prop: "mini_bball",
+          chestBadge: "24",
+          sleeveless: true,
+          stripeColor: "#FACC15",
+          beltColor: "#FFFFFF"
+        };
+      }
+      if (sid === "parkour") {
+        return {
+          jacket: "#334155",
+          trim: "#34D399",
+          camisole: "#0F172A",
+          pants: "#1E293B",
+          shoe: "#34D399",
+          gem: "#38BDF8",
+          prop: "bolt",
+          chestBadge: "PK",
+          sleeveless: false,
+          stripeColor: "#34D399",
+          beltColor: "#10B981"
+        };
+      }
+      if (sid === "trampoline") {
+        return {
+          jacket: "#7C3AED",
+          trim: "#FDE047",
+          camisole: "#EC4899",
+          pants: "#4C1D95",
+          shoe: "#38BDF8",
+          gem: "#FACC15",
+          prop: "star_wand",
+          chestBadge: "AIR",
+          sleeveless: false,
+          stripeColor: "#FACC15",
+          beltColor: "#F472B6"
+        };
+      }
+      if (sid === "fire_hoops") {
+        return {
+          jacket: "#F8FAFC",
+          trim: "#EF4444",
+          camisole: "#FACC15",
+          pants: "#F1F5F9",
+          shoe: "#DC2626",
+          gem: "#F97316",
+          prop: "torch",
+          chestBadge: "★",
+          sleeveless: false,
+          stripeColor: "#EF4444",
+          beltColor: "#F59E0B"
+        };
+      }
+      if (sid === "limbo") {
+        return {
+          jacket: "#06B6D4",
+          trim: "#FEF08A",
+          camisole: "#FB7185",
+          pants: "#F59E0B",
+          shoe: "#FDE047",
+          gem: "#34D399",
+          prop: "star_wand",
+          chestBadge: "🌺",
+          sleeveless: false,
+          stripeColor: "#FEF08A",
+          beltColor: "#EC4899"
+        };
+      }
+      return base;
+    }
+
+    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot, sceneId) {
       var palette = PARADE_PLAYER_STYLES[(typeof styleSlot === "number" ? styleSlot : idx) % PARADE_PLAYER_STYLES.length];
       var animDelay = ((idx % 4) * 0.11).toFixed(2);
       if (palette && palette.petKind) {
@@ -11662,37 +11901,63 @@
           buildParadePetSvg(palette.petKind, petSizeClass, "animation-delay: " + animDelay + "s;", false);
       }
       var headMarkup = buildParadeHeadMarkup(palette);
+      var outfit = getSceneCharacterTheme(palette, sceneId);
 
-      var propMarkup = palette.prop === "mic"
-        ? '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
-          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>'
-        : '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
+      var propMarkup = "";
+      if (outfit.prop === "mic") {
+        propMarkup = '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>';
+      } else if (outfit.prop === "flag") {
+        propMarkup = '<line x1="53" y1="36" x2="56.5" y2="20" stroke="#E2E8F0" stroke-width="1.6" stroke-linecap="round"/>' +
+          '<path d="M56.5 20 L66 22.5 L56.5 27 Z" fill="#FACC15" stroke="#0F172A" stroke-width="0.7"/>';
+      } else if (outfit.prop === "mini_deck") {
+        propMarkup = '<rect x="50" y="22" width="11" height="4.2" rx="2.1" transform="rotate(-24 55 24)" fill="#22D3EE" stroke="#FEF08A" stroke-width="0.8"/>';
+      } else if (outfit.prop === "mini_bball") {
+        propMarkup = '<circle cx="56" cy="28" r="4.5" fill="#F97316" stroke="#0F172A" stroke-width="0.8"/>' +
+          '<path d="M52.5 28 H59.5 M56 24 V32" stroke="#0F172A" stroke-width="0.65"/>';
+      } else if (outfit.prop === "bolt") {
+        propMarkup = '<polygon points="56,19 52.5,27 56,27 54,34 60,25.5 56.5,25.5" fill="#34D399" stroke="#FFFBEB" stroke-width="0.7"/>';
+      } else if (outfit.prop === "torch") {
+        propMarkup = '<line x1="54" y1="35" x2="57" y2="25" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M54 25 C54 19, 60 19, 58 25 Z" fill="#FACC15" stroke="#EF4444" stroke-width="0.8"/>';
+      } else {
+        propMarkup = '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
           '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
+      }
+
+      var armStrokeL = outfit.sleeveless ? palette.skin : outfit.jacket;
+      var armStrokeR = outfit.sleeveless ? palette.skin : outfit.jacket;
+      var harnessExtra = sceneId === "skydiving"
+        ? '<path d="M25.5 40 L28 53 M38.5 40 L36 53" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>'
+        : (outfit.chestBadge
+            ? '<text x="32" y="48.5" text-anchor="middle" fill="' + outfit.stripeColor + '" font-size="6.4" font-weight="900" font-family="sans-serif">' + outfit.chestBadge + '</text>'
+            : '');
 
       return '<div class="pet-floor-shadow" style="width: 34px; animation-delay: ' + animDelay + 's;"></div>' +
         '<div class="parade-player-badge" title="' + escapeHtml(playerName) + '">' + escapeHtml(playerName) + '</div>' +
         '<svg class="parade-player-rig overflow-visible" style="animation-delay: ' + animDelay + 's;" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
           '<g class="parade-player-leg-back" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M26 57 L22 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
-            '<ellipse cx="23.5" cy="77.5" rx="5.2" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
+            '<path d="M26 57 L22 76" stroke="' + outfit.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
+            '<ellipse cx="23.5" cy="77.5" rx="5.2" ry="2.6" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
           '</g>' +
           '<g class="parade-player-leg-front" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M37 57 L41 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
-            '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
+            '<path d="M37 57 L41 76" stroke="' + outfit.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
+            '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
           '</g>' +
-          '<path d="M22 51 H42 L43 59 H21 Z" fill="' + palette.pants + '"/>' +
+          '<path d="M22 51 H42 L43 59 H21 Z" fill="' + outfit.pants + '"/>' +
           '<rect x="26.5" y="34" width="11" height="8" fill="' + palette.skin + '"/>' +
-          '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + palette.camisole + '"/>' +
-          '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
-          '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
-          '<path d="M27 39.2 L24.5 43.2 L31.2 51.5 L27.8 39.4 Z" fill="' + palette.trim + '"/>' +
-          '<path d="M37 39.2 L39.5 43.2 L32.8 51.5 L36.2 39.4 Z" fill="' + palette.trim + '"/>' +
-          '<rect x="23" y="50.5" width="18" height="2.8" rx="1.2" fill="' + palette.trim + '" stroke="#FFFBEB" stroke-width="0.6"/>' +
-          '<rect x="30" y="49.8" width="4" height="4.2" rx="1" fill="' + palette.gem + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
-          '<path d="M22 42 C17 44, 15 41, 13.5 37.5" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
+          '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + outfit.camisole + '"/>' +
+          '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + outfit.jacket + '" stroke="' + outfit.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
+          '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + outfit.jacket + '" stroke="' + outfit.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
+          '<path d="M27 39.2 L24.5 43.2 L31.2 51.5 L27.8 39.4 Z" fill="' + outfit.trim + '"/>' +
+          '<path d="M37 39.2 L39.5 43.2 L32.8 51.5 L36.2 39.4 Z" fill="' + outfit.trim + '"/>' +
+          harnessExtra +
+          '<rect x="23" y="50.5" width="18" height="2.8" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<rect x="30" y="49.8" width="4" height="4.2" rx="1" fill="' + outfit.gem + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
+          '<path d="M22 42 C17 44, 15 41, 13.5 37.5" stroke="' + armStrokeL + '" stroke-width="4.8" stroke-linecap="round"/>' +
           '<circle cx="13" cy="36.5" r="3" fill="' + palette.skin + '"/>' +
           '<g class="parade-player-arm" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M42 42 C47 43, 51 40, 53 36" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
+            '<path d="M42 42 C47 43, 51 40, 53 36" stroke="' + armStrokeR + '" stroke-width="4.8" stroke-linecap="round"/>' +
             '<circle cx="53.5" cy="35.5" r="3.2" fill="' + palette.skin + '"/>' +
             propMarkup +
           '</g>' +
@@ -11702,40 +11967,611 @@
         '</svg>';
     }
 
+    function getNellieSceneColors(sceneId) {
+      var sid = sceneId || "flipchatplay_bus";
+      if (sid === "moto_flip") return { s1: "#FB923C", s2: "#EA580C", s3: "#9A3412", p1: "#334155", p2: "#1E293B", p3: "#0F172A", gem: "#38BDF8" };
+      if (sid === "bmx_flip") return { s1: "#22D3EE", s2: "#0284C7", s3: "#1E3A8A", p1: "#334155", p2: "#0F172A", p3: "#020617", gem: "#EC4899" };
+      if (sid === "skateboard") return { s1: "#2DD4BF", s2: "#0D9488", s3: "#115E59", p1: "#F472B6", p2: "#BE185D", p3: "#831843", gem: "#FACC15" };
+      if (sid === "skydiving") return { s1: "#38BDF8", s2: "#2563EB", s3: "#1E3A8A", p1: "#0284C7", p2: "#1D4ED8", p3: "#172554", gem: "#FACC15" };
+      if (sid === "basketball") return { s1: "#A855F7", s2: "#7E22CE", s3: "#4C1D95", p1: "#FACC15", p2: "#D97706", p3: "#78350F", gem: "#FFFFFF" };
+      if (sid === "parkour") return { s1: "#34D399", s2: "#059669", s3: "#064E3B", p1: "#334155", p2: "#1E293B", p3: "#0F172A", gem: "#38BDF8" };
+      if (sid === "fire_hoops") return { s1: "#F87171", s2: "#DC2626", s3: "#7F1D1D", p1: "#F8FAFC", p2: "#CBD5E1", p3: "#64748B", gem: "#FACC15" };
+      if (sid === "limbo") return { s1: "#F472B6", s2: "#06B6D4", s3: "#0E7490", p1: "#FBBF24", p2: "#F59E0B", p3: "#B45309", gem: "#FFFFFF" };
+      return { s1: "#FF47A3", s2: "#D946EF", s3: "#701A75", p1: "#EC4899", p2: "#A21CAF", p3: "#4A044E", gem: "#00F2FE" };
+    }
+
+    function buildHostNellieSvg(sceneId, idPrefix, includeShovel) {
+      var nc = getNellieSceneColors(sceneId);
+      var px = idPrefix || "nh";
+      var shovelMarkup = includeShovel
+        ? '<g id="host-nellie-shovel" class="nellie-shovel-group">' +
+            '<line x1="65" y1="32" x2="86" y2="78" stroke="#D97706" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<line x1="65" y1="32" x2="86" y2="78" stroke="#FEF08A" stroke-width="1.1" stroke-linecap="round"/>' +
+            '<path d="M80 74 L92 71 L91 88 C88 92, 83 92, 80 88 Z" fill="#CBD5E1" stroke="#F8FAFC" stroke-width="0.9" stroke-linejoin="round"/>' +
+            '<path d="M61 29 L69 27" stroke="#FACC15" stroke-width="3" stroke-linecap="round"/>' +
+          '</g>'
+        : '';
+
+      return '<svg class="host-3d-rig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+          '<radialGradient id="' + px + 'Skin3D" cx="38%" cy="32%" r="68%">' +
+            '<stop offset="0%" stop-color="#FFE3C6"/><stop offset="55%" stop-color="#F7B787"/><stop offset="100%" stop-color="#C97344"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="' + px + 'Suit" x1="12%" y1="0%" x2="88%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + nc.s1 + '"/><stop offset="50%" stop-color="' + nc.s2 + '"/><stop offset="100%" stop-color="' + nc.s3 + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'Pant" x1="20%" y1="0%" x2="80%" y2="100%">' +
+            '<stop offset="0%" stop-color="' + nc.p1 + '"/><stop offset="55%" stop-color="' + nc.p2 + '"/><stop offset="100%" stop-color="' + nc.p3 + '"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'Gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="' + px + 'Mic" cx="35%" cy="30%" r="70%">' +
+            '<stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#92400E"/>' +
+          '</radialGradient>' +
+        '</defs>' +
+        '<g class="host-arm-wave">' +
+          '<path d="M25.5 43.2 C23.5 41, 22 39, 20.5 36" stroke="url(#' + px + 'Skin3D)" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M36.5 46.5 C31.5 47.2, 27.8 45.8, 24.8 42.6" stroke="url(#' + px + 'Suit)" stroke-width="5.6" stroke-linecap="round"/>' +
+          '<line x1="23.4" y1="44.2" x2="26.8" y2="41.2" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
+          '<line x1="20.2" y1="38.2" x2="23.4" y2="36.2" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<circle cx="20" cy="35" r="3.6" fill="url(#' + px + 'Skin3D)"/>' +
+          '<line x1="19.5" y1="34.5" x2="15.5" y2="21.5" stroke="#FDE047" stroke-width="1.9" stroke-linecap="round"/>' +
+          '<polygon points="15.5,14.5 17.3,19.2 22.2,19.2 18.3,22 19.7,26.8 15.5,24 11.3,26.8 12.7,22 8.8,19.2 13.7,19.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>' +
+        '</g>' +
+        '<g class="host-leg-back">' +
+          '<path d="M38.5 79.5 L37.8 84.5" stroke="url(#' + px + 'Skin3D)" stroke-width="3.8" stroke-linecap="round"/>' +
+          '<path d="M38.5 63.5 L44.2 63.5 L42.4 74 L41.2 81.2 L35.2 80.8 L37.2 73 Z" fill="url(#' + px + 'Pant)" stroke="#FDE047" stroke-width="0.7" stroke-linejoin="round"/>' +
+          '<path d="M35.5 84.4 L35.7 89.1 L37.1 89.1 L38 86.1 C40.6 87.2, 43.4 88.8, 46.5 88.8 C47.4 88.8, 47.2 87.2, 45.4 86.4 L39.8 84.4 Z" fill="url(#' + px + 'Gold)" stroke="#FFFBEB" stroke-width="0.65" stroke-linejoin="round"/>' +
+        '</g>' +
+        '<g class="host-leg-front">' +
+          '<path d="M52 79.5 L53.4 84.5" stroke="url(#' + px + 'Skin3D)" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M45.8 63.5 L51.8 63.5 L53.5 73 L55.8 81.2 L49.5 81.4 L48.2 73.5 Z" fill="url(#' + px + 'Suit)" stroke="#FDE047" stroke-width="0.75" stroke-linejoin="round"/>' +
+          '<path d="M51 84.4 L51.2 89.3 L52.7 89.3 L53.7 86.2 C56.6 87.3, 59.8 89, 63 89 C64 89, 63.8 87.3, 61.8 86.5 L55.6 84.4 Z" fill="url(#' + px + 'Gold)" stroke="#FFFBEB" stroke-width="0.7" stroke-linejoin="round"/>' +
+        '</g>' +
+        '<path d="M37.8 57.5 H52.2 L53 65.2 H37 Z" fill="url(#' + px + 'Pant)"/>' +
+        '<path d="M40 42 H50 L49 50 H41 Z" fill="url(#' + px + 'Skin3D)"/>' +
+        '<path d="M40 46 Q45 48.8 50 46 L49.5 58 H40.5 Z" fill="#FFFDF7"/>' +
+        '<path d="M35.5 44.5 C35 49, 37 52.5, 38.2 55.8 C37.2 59.2, 36.2 61.8, 35.8 63.8 Q40 65.2 44.4 63.4 L45 56.2 L41.2 44.5 Z" fill="url(#' + px + 'Suit)" stroke="#FDE047" stroke-width="0.85" stroke-linejoin="round"/>' +
+        '<path d="M54.5 44.5 C55 49, 53 52.5, 51.8 55.8 C52.8 59.2, 53.8 61.8, 54.2 63.8 Q50 65.2 45.6 63.4 L45 56.2 L48.8 44.5 Z" fill="url(#' + px + 'Suit)" stroke="#FDE047" stroke-width="0.85" stroke-linejoin="round"/>' +
+        '<path d="M40.8 44.6 L38.6 48.2 L44.2 55.8 L41.4 44.8 Z" fill="url(#' + px + 'Gold)"/>' +
+        '<path d="M49.2 44.6 L51.4 48.2 L45.8 55.8 L48.6 44.8 Z" fill="url(#' + px + 'Gold)"/>' +
+        '<rect x="37.8" y="54.8" width="14.4" height="2.4" rx="1.1" fill="url(#' + px + 'Gold)" stroke="#FFFBEB" stroke-width="0.55"/>' +
+        '<rect x="43.5" y="54.3" width="3" height="3.4" rx="0.8" fill="' + nc.gem + '" stroke="#FFFFFF" stroke-width="0.6"/>' +
+        '<image href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" x="20" y="1" width="50" height="45" preserveAspectRatio="xMidYMid meet"/>' +
+        '<path d="M39.8 44.8 Q45 47.8 50.2 44.8" stroke="#FEF9C3" stroke-width="1.1" stroke-linecap="round" fill="none"/>' +
+        '<circle cx="45" cy="47.1" r="1.45" fill="' + nc.gem + '" stroke="#FFFFFF" stroke-width="0.55"/>' +
+        '<g class="host-arm-mic">' +
+          '<path d="M64.8 43.2 C66.6 41.2, 67.8 39.2, 68.5 36.8" stroke="url(#' + px + 'Skin3D)" stroke-width="4" stroke-linecap="round"/>' +
+          '<path d="M53.5 46.5 C58.5 47.2, 62.2 45.8, 65.2 42.6" stroke="url(#' + px + 'Suit)" stroke-width="5.6" stroke-linecap="round"/>' +
+          '<circle cx="68.8" cy="35.8" r="3.6" fill="url(#' + px + 'Skin3D)"/>' +
+          '<rect x="68" y="25.5" width="3.6" height="10.5" rx="1.5" transform="rotate(15 69 30.5)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.8"/>' +
+          '<circle cx="72.4" cy="22.4" r="5.2" fill="url(#' + px + 'Mic)" stroke="#FFFBEB" stroke-width="1.1"/>' +
+        '</g>' +
+        shovelMarkup +
+      '</svg>';
+    }
+
+    function getSceneTopGlowCss(sceneId) {
+      var sid = sceneId || "flipchatplay_bus";
+      if (sid === "moto_flip") return "radial-gradient(circle at 50% 20%, rgba(251,146,60,0.28), rgba(154,52,18,0.12) 48%, transparent 80%)";
+      if (sid === "bmx_flip") return "radial-gradient(circle at 50% 18%, rgba(34,211,238,0.26), rgba(168,85,247,0.14) 50%, transparent 80%)";
+      if (sid === "skateboard") return "radial-gradient(circle at 50% 20%, rgba(45,212,191,0.26), rgba(244,114,182,0.15) 52%, transparent 82%)";
+      if (sid === "skydiving") return "radial-gradient(circle at 50% 15%, rgba(56,189,248,0.34), rgba(14,165,233,0.14) 52%, transparent 82%)";
+      if (sid === "basketball") return "radial-gradient(circle at 50% 18%, rgba(250,204,21,0.24), rgba(124,58,237,0.18) 52%, transparent 82%)";
+      if (sid === "parkour") return "radial-gradient(circle at 50% 20%, rgba(52,211,153,0.22), rgba(76,29,149,0.2) 52%, transparent 82%)";
+      if (sid === "fire_hoops") return "radial-gradient(circle at 50% 20%, rgba(239,68,68,0.28), rgba(249,115,22,0.14) 50%, transparent 82%)";
+      if (sid === "limbo") return "radial-gradient(circle at 50% 20%, rgba(251,146,60,0.26), rgba(236,72,153,0.18) 52%, transparent 82%)";
+      if (sid === "stacy_heist") return "radial-gradient(circle at 50% 20%, rgba(16,185,129,0.24), rgba(15,23,42,0.16) 52%, transparent 82%)";
+      return "radial-gradient(circle at 50% 18%, rgba(250,204,21,0.24), rgba(79,70,229,0.18) 52%, transparent 82%)";
+    }
+
+    function buildParadeSceneBackdropSvg(sceneId, uidPrefix) {
+      var sid = sceneId || "flipchatplay_bus";
+      var p = (uidPrefix || "sc") + "-" + sid;
+
+      if (sid === "round_arena") {
+        return '<svg class="w-full h-full block" viewBox="0 0 800 520" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#0f172a"/><stop offset="48%" stop-color="#1e1b4b"/><stop offset="82%" stop-color="#312e81"/><stop offset="100%" stop-color="#020617"/>' +
+            '</linearGradient>' +
+            '<radialGradient id="' + p + '-halo" cx="50%" cy="22%" r="60%">' +
+              '<stop offset="0%" stop-color="#fde047" stop-opacity="0.34"/><stop offset="55%" stop-color="#38bdf8" stop-opacity="0.14"/><stop offset="100%" stop-color="#020617" stop-opacity="0"/>' +
+            '</radialGradient>' +
+            '<linearGradient id="' + p + '-floor" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#1e1b4b"/><stop offset="45%" stop-color="#0f172a"/><stop offset="100%" stop-color="#020617"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="520" fill="url(#' + p + '-sky)"/>' +
+          '<rect width="800" height="520" fill="url(#' + p + '-halo)"/>' +
+          '<g class="scene-beam-sway" opacity="0.28">' +
+            '<polygon points="150,0 245,0 470,435 280,435" fill="#38bdf8" opacity="0.35"/>' +
+            '<polygon points="555,0 650,0 520,435 330,435" fill="#f472b6" opacity="0.32"/>' +
+            '<polygon points="365,0 435,0 560,435 240,435" fill="#fde047" opacity="0.22"/>' +
+          '</g>' +
+          '<path d="M0 315 Q210 268 400 284 Q590 268 800 315 L800 425 L0 425 Z" fill="#1e293b" opacity="0.58"/>' +
+          '<path d="M0 348 L120 330 L260 348 L400 322 L540 348 L680 330 L800 348 L800 425 L0 425 Z" fill="#0f172a" opacity="0.72"/>' +
+          '<g opacity="0.52">' +
+            '<circle cx="95" cy="95" r="2.2" fill="#fde047"/><circle cx="215" cy="68" r="1.8" fill="#7dd3fc"/>' +
+            '<circle cx="605" cy="76" r="2" fill="#f9a8d4"/><circle cx="712" cy="112" r="2.2" fill="#fde047"/>' +
+            '<circle cx="400" cy="48" r="2.5" fill="#fef08a"/>' +
+          '</g>' +
+          '<polygon points="0,425 800,425 800,520 0,520" fill="url(#' + p + '-floor)"/>' +
+          '<line x1="0" y1="425" x2="800" y2="425" stroke="#38bdf8" stroke-width="2" opacity="0.48"/>' +
+          '<g stroke="#6366f1" stroke-width="1.2" opacity="0.34">' +
+            '<line x1="400" y1="300" x2="40" y2="520"/><line x1="400" y1="300" x2="195" y2="520"/>' +
+            '<line x1="400" y1="300" x2="400" y2="520"/><line x1="400" y1="300" x2="605" y2="520"/>' +
+            '<line x1="400" y1="300" x2="760" y2="520"/>' +
+            '<line x1="0" y1="454" x2="800" y2="454"/><line x1="0" y1="488" x2="800" y2="488"/>' +
+          '</g>' +
+          '<ellipse cx="400" cy="462" rx="185" ry="18" fill="#facc15" opacity="0.16" stroke="#fde047" stroke-width="1.2"/>' +
+        '</svg>';
+      }
+
+      if (sid === "moto_flip") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#1e1b4b"/><stop offset="46%" stop-color="#9a3412"/><stop offset="82%" stop-color="#f97316"/><stop offset="100%" stop-color="#fde047"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-dirt" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#7c2d12"/><stop offset="55%" stop-color="#451a03"/><stop offset="100%" stop-color="#1c0d04"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<circle cx="620" cy="72" r="34" fill="#fef08a" opacity="0.72"/>' +
+          '<circle cx="620" cy="72" r="56" fill="#fb923c" opacity="0.22"/>' +
+          '<path d="M0 112 L55 74 L145 74 L185 104 L265 104 L308 64 L410 64 L455 106 L575 106 L620 72 L728 72 L768 102 L800 102 L800 142 L0 142 Z" fill="#431407" opacity="0.82"/>' +
+          '<path d="M55 74 L110 74 L132 142 L55 142 Z" fill="#9a3412" opacity="0.45"/>' +
+          '<path d="M308 64 L365 64 L390 142 L308 142 Z" fill="#b45309" opacity="0.42"/>' +
+          '<g opacity="0.34">' +
+            '<polygon points="190,12 212,12 310,142 150,142" fill="#fef08a"/>' +
+            '<polygon points="585,12 608,12 670,142 490,142" fill="#fde047"/>' +
+          '</g>' +
+          '<rect x="194" y="10" width="14" height="8" rx="2" fill="#0f172a" stroke="#facc15"/>' +
+          '<rect x="590" y="10" width="14" height="8" rx="2" fill="#0f172a" stroke="#facc15"/>' +
+          '<path d="M0 132 Q180 120 380 134 Q580 122 800 132 L800 142 L0 142 Z" fill="#57210c"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-dirt)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#fdba74" stroke-width="1.6" opacity="0.55"/>' +
+          '<g stroke="#ea580c" stroke-width="1.4" opacity="0.45">' +
+            '<line x1="400" y1="108" x2="40" y2="174"/><line x1="400" y1="108" x2="210" y2="174"/>' +
+            '<line x1="400" y1="108" x2="590" y2="174"/><line x1="400" y1="108" x2="760" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "bmx_flip") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#090d1f"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#312e81"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-road" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<g fill="#0f172a">' +
+            '<rect x="28" y="66" width="46" height="74"/><rect x="86" y="42" width="54" height="98"/>' +
+            '<rect x="155" y="72" width="44" height="68"/><rect x="598" y="48" width="58" height="92"/>' +
+            '<rect x="668" y="62" width="48" height="78"/><rect x="728" y="38" width="52" height="102"/>' +
+          '</g>' +
+          '<path d="M210 140 Q310 56 410 140 M430 140 Q520 68 595 140" stroke="#38bdf8" stroke-width="2" opacity="0.32" fill="none"/>' +
+          '<g fill="#38bdf8" opacity="0.48">' +
+            '<rect x="96" y="54" width="6" height="6"/><rect x="112" y="54" width="6" height="6"/>' +
+            '<rect x="96" y="72" width="6" height="6"/><rect x="610" y="60" width="7" height="7"/><rect x="628" y="60" width="7" height="7"/>' +
+          '</g>' +
+          '<path d="M0 122 Q85 112 165 134 L635 134 Q715 112 800 122 L800 142 L0 142 Z" fill="#1e1b4b" stroke="#ec4899" stroke-width="1.3" opacity="0.88"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-road)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#22d3ee" stroke-width="2" opacity="0.72"/>' +
+          '<g stroke="#22d3ee" stroke-width="1.3" opacity="0.36">' +
+            '<line x1="400" y1="106" x2="70" y2="174"/><line x1="400" y1="106" x2="235" y2="174"/>' +
+            '<line x1="400" y1="106" x2="565" y2="174"/><line x1="400" y1="106" x2="730" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "skateboard") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#0f172a"/><stop offset="44%" stop-color="#0e7490"/><stop offset="80%" stop-color="#fb7185"/><stop offset="100%" stop-color="#fde68a"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-plaza" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<circle cx="195" cy="86" r="28" fill="#fef08a" opacity="0.82"/>' +
+          '<rect x="0" y="106" width="800" height="32" fill="#0369a1" opacity="0.65"/>' +
+          '<line x1="0" y1="118" x2="800" y2="118" stroke="#bae6fd" stroke-width="1" opacity="0.4"/>' +
+          '<g fill="#0f172a" opacity="0.86">' +
+            '<rect x="78" y="68" width="6" height="68" rx="2"/>' +
+            '<path d="M81 70 Q58 54 44 64 Q64 68 81 70 M81 70 Q105 56 118 68 Q98 70 81 70 M81 70 Q66 44 52 46 Q68 54 81 70 M81 70 Q98 44 114 48 Q95 56 81 70"/>' +
+            '<rect x="708" y="62" width="6" height="74" rx="2"/>' +
+            '<path d="M711 64 Q686 48 672 58 Q694 62 711 64 M711 64 Q736 50 750 62 Q730 64 711 64 M711 64 Q695 38 682 40 Q698 48 711 64 M711 64 Q728 38 742 42 Q725 50 711 64"/>' +
+          '</g>' +
+          '<line x1="0" y1="130" x2="800" y2="130" stroke="#e2e8f0" stroke-width="2" opacity="0.45"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-plaza)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#fde047" stroke-width="1.8" opacity="0.7"/>' +
+          '<g stroke="#94a3b8" stroke-width="1.2" opacity="0.38">' +
+            '<line x1="400" y1="104" x2="60" y2="174"/><line x1="400" y1="104" x2="230" y2="174"/>' +
+            '<line x1="400" y1="104" x2="570" y2="174"/><line x1="400" y1="104" x2="740" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "skydiving") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#0c4a6e"/><stop offset="45%" stop-color="#0284c7"/><stop offset="82%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-meadow" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<g class="scene-cloud-drift" opacity="0.88">' +
+            '<ellipse cx="145" cy="48" rx="56" ry="18" fill="#ffffff"/><ellipse cx="120" cy="42" rx="28" ry="16" fill="#ffffff"/><ellipse cx="168" cy="43" rx="30" ry="15" fill="#f0f9ff"/>' +
+            '<ellipse cx="145" cy="54" rx="48" ry="8" fill="#93c5fd" opacity="0.5"/>' +
+            '<ellipse cx="645" cy="42" rx="64" ry="19" fill="#ffffff"/><ellipse cx="615" cy="36" rx="32" ry="17" fill="#ffffff"/><ellipse cx="672" cy="37" rx="32" ry="16" fill="#f0f9ff"/>' +
+            '<ellipse cx="645" cy="49" rx="54" ry="8" fill="#93c5fd" opacity="0.5"/>' +
+            '<ellipse cx="390" cy="30" rx="46" ry="13" fill="#e0f2fe" opacity="0.72"/>' +
+          '</g>' +
+          '<path d="M0 128 Q200 106 400 122 Q600 108 800 128 L800 142 L0 142 Z" fill="#0369a1" opacity="0.42"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-meadow)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#86efac" stroke-width="1.6" opacity="0.75"/>' +
+          '<g stroke="#22c55e" stroke-width="1.2" opacity="0.34">' +
+            '<line x1="400" y1="108" x2="90" y2="174"/><line x1="400" y1="108" x2="710" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "basketball") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#020617"/><stop offset="55%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#312e81"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-court" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#b45309"/><stop offset="55%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<rect x="315" y="10" width="170" height="34" rx="6" fill="#0f172a" stroke="#facc15" stroke-width="1.6" opacity="0.9"/>' +
+          '<text x="400" y="31" text-anchor="middle" fill="#fde047" font-size="11" font-weight="900" font-family="sans-serif" letter-spacing="1">FLIP JAM ARENA</text>' +
+          '<g opacity="0.28">' +
+            '<polygon points="180,0 245,0 385,142 120,142" fill="#facc15"/>' +
+            '<polygon points="555,0 620,0 680,142 415,142" fill="#38bdf8"/>' +
+          '</g>' +
+          '<path d="M0 95 H800 V140 H0 Z" fill="#0f172a" opacity="0.65"/>' +
+          '<line x1="0" y1="108" x2="800" y2="108" stroke="#475569" stroke-width="1" opacity="0.6"/>' +
+          '<line x1="0" y1="124" x2="800" y2="124" stroke="#475569" stroke-width="1" opacity="0.6"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-court)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#fef08a" stroke-width="2" opacity="0.72"/>' +
+          '<g stroke="#fde68a" stroke-width="1.3" opacity="0.45">' +
+            '<line x1="400" y1="106" x2="90" y2="174"/><line x1="400" y1="106" x2="260" y2="174"/>' +
+            '<line x1="400" y1="106" x2="540" y2="174"/><line x1="400" y1="106" x2="710" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "parkour") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#020617"/><stop offset="52%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#4c1d95"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-roof" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#334155"/><stop offset="100%" stop-color="#0f172a"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<circle cx="110" cy="36" r="14" fill="#fef9c3" opacity="0.9"/>' +
+          '<circle cx="116" cy="33" r="12" fill="#0f172a"/>' +
+          '<g fill="#090d1f">' +
+            '<rect x="44" y="54" width="46" height="86"/><rect x="104" y="34" width="52" height="106"/>' +
+            '<rect x="170" y="64" width="44" height="76"/><rect x="574" y="42" width="54" height="98"/>' +
+            '<rect x="642" y="28" width="58" height="112"/><rect x="714" y="56" width="50" height="84"/>' +
+          '</g>' +
+          '<g fill="#34d399" opacity="0.52">' +
+            '<rect x="114" y="46" width="5" height="5"/><rect x="128" y="46" width="5" height="5"/>' +
+            '<rect x="654" y="42" width="6" height="6"/><rect x="672" y="42" width="6" height="6"/><rect x="654" y="60" width="6" height="6"/>' +
+          '</g>' +
+          '<rect x="64" y="106" width="26" height="20" rx="2" fill="#1e293b" stroke="#475569"/>' +
+          '<line x1="70" y1="126" x2="70" y2="140" stroke="#475569" stroke-width="2"/><line x1="84" y1="126" x2="84" y2="140" stroke="#475569" stroke-width="2"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-roof)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#34d399" stroke-width="2" opacity="0.72"/>' +
+          '<g stroke="#64748b" stroke-width="1.2" opacity="0.4">' +
+            '<line x1="400" y1="108" x2="90" y2="174"/><line x1="400" y1="108" x2="260" y2="174"/>' +
+            '<line x1="400" y1="108" x2="540" y2="174"/><line x1="400" y1="108" x2="710" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "trampoline") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#0f172a"/><stop offset="52%" stop-color="#3b0764"/><stop offset="100%" stop-color="#581c87"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-deck" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#312e81"/><stop offset="100%" stop-color="#090d1f"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<path d="M0 0 Q100 32 200 0 Q300 32 400 0 Q500 32 600 0 Q700 32 800 0 Z" fill="#be185d" opacity="0.58"/>' +
+          '<g class="scene-beam-sway" opacity="0.3">' +
+            '<polygon points="180,0 240,0 380,145 110,145" fill="#facc15"/>' +
+            '<polygon points="560,0 620,0 690,145 420,145" fill="#38bdf8"/>' +
+          '</g>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-deck)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#f472b6" stroke-width="2" opacity="0.72"/>' +
+          '<g stroke="#a855f7" stroke-width="1.2" opacity="0.38">' +
+            '<line x1="400" y1="106" x2="80" y2="174"/><line x1="400" y1="106" x2="260" y2="174"/>' +
+            '<line x1="400" y1="106" x2="540" y2="174"/><line x1="400" y1="106" x2="720" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "fire_hoops") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#09090b"/><stop offset="56%" stop-color="#450a0a"/><stop offset="100%" stop-color="#9a3412"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-pad" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#27272a"/><stop offset="100%" stop-color="#09090b"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<path d="M0 110 Q200 84 400 96 Q600 84 800 110 L800 140 L0 140 Z" fill="#18181b" opacity="0.82"/>' +
+          '<g opacity="0.58">' +
+            '<ellipse cx="140" cy="128" rx="45" ry="20" fill="#f97316" opacity="0.45"/>' +
+            '<ellipse cx="660" cy="128" rx="45" ry="20" fill="#ef4444" opacity="0.45"/>' +
+            '<circle cx="155" cy="48" r="2" fill="#fde047"/><circle cx="290" cy="36" r="2.2" fill="#fb923c"/>' +
+            '<circle cx="525" cy="42" r="2" fill="#fde047"/><circle cx="650" cy="30" r="2.2" fill="#fb923c"/>' +
+          '</g>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-pad)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#fb923c" stroke-width="2" opacity="0.72"/>' +
+          '<g stroke="#f97316" stroke-width="1.2" opacity="0.35">' +
+            '<line x1="400" y1="106" x2="80" y2="174"/><line x1="400" y1="106" x2="260" y2="174"/>' +
+            '<line x1="400" y1="106" x2="540" y2="174"/><line x1="400" y1="106" x2="720" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "limbo") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#3b0764"/><stop offset="42%" stop-color="#be185d"/><stop offset="78%" stop-color="#f97316"/><stop offset="100%" stop-color="#fde047"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-sand" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<circle cx="400" cy="96" r="34" fill="#fef08a" opacity="0.78"/>' +
+          '<rect x="0" y="110" width="800" height="30" fill="#0891b2" opacity="0.58"/>' +
+          '<path d="M560 112 Q645 78 730 112 Z" fill="#4c1d95" opacity="0.75"/>' +
+          '<g fill="#090d1f" opacity="0.88">' +
+            '<rect x="70" y="64" width="6" height="76"/><path d="M73 65 Q48 48 36 58 Q56 62 73 65 M73 65 Q98 50 110 62 Q92 64 73 65"/>' +
+            '<rect x="720" y="62" width="6" height="78"/><path d="M723 63 Q698 46 686 56 Q706 60 723 63 M723 63 Q748 48 760 60 Q742 62 723 63"/>' +
+          '</g>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-sand)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#fef08a" stroke-width="1.8" opacity="0.75"/>' +
+          '<g stroke="#fbbf24" stroke-width="1.2" opacity="0.34">' +
+            '<line x1="400" y1="108" x2="90" y2="174"/><line x1="400" y1="108" x2="710" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (sid === "stacy_heist") {
+        return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<defs>' +
+            '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#020617"/><stop offset="56%" stop-color="#064e3b"/><stop offset="100%" stop-color="#0f172a"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="' + p + '-stage" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+          '<g opacity="0.28"><polygon points="220,0 280,0 440,142 150,142" fill="#34d399"/><polygon points="520,0 580,0 650,142 360,142" fill="#facc15"/></g>' +
+          '<circle cx="145" cy="86" r="38" fill="#0f172a" stroke="#10b981" stroke-width="3" opacity="0.45"/>' +
+          '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-stage)"/>' +
+          '<line x1="0" y1="140" x2="800" y2="140" stroke="#34d399" stroke-width="2" opacity="0.68"/>' +
+          '<g stroke="#22c55e" stroke-width="1.1" opacity="0.32">' +
+            '<line x1="400" y1="106" x2="80" y2="174"/><line x1="400" y1="106" x2="260" y2="174"/>' +
+            '<line x1="400" y1="106" x2="540" y2="174"/><line x1="400" y1="106" x2="720" y2="174"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      // flipchatplay_bus & default Showtime VIP Boulevard
+      return '<svg viewBox="0 0 800 174" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+          '<linearGradient id="' + p + '-sky" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#020617"/><stop offset="56%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#312e81"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + p + '-street" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#020617"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<rect width="800" height="174" fill="url(#' + p + '-sky)"/>' +
+        '<g class="scene-beam-sway" opacity="0.28">' +
+          '<polygon points="150,0 215,0 340,142 95,142" fill="#fde047"/>' +
+          '<polygon points="585,0 650,0 705,142 460,142" fill="#ec4899"/>' +
+        '</g>' +
+        '<g fill="#0f172a" opacity="0.88">' +
+          '<rect x="34" y="64" width="42" height="76"/><rect x="86" y="46" width="46" height="94"/>' +
+          '<rect x="668" y="48" width="46" height="92"/><rect x="724" y="66" width="44" height="74"/>' +
+        '</g>' +
+        '<circle cx="145" cy="36" r="1.8" fill="#fef08a"/><circle cx="310" cy="24" r="1.6" fill="#7dd3fc"/>' +
+        '<circle cx="490" cy="26" r="2" fill="#fde047"/><circle cx="645" cy="34" r="1.6" fill="#f9a8d4"/>' +
+        '<polygon points="0,140 800,140 800,174 0,174" fill="url(#' + p + '-street)"/>' +
+        '<polygon points="60,152 740,152 785,174 15,174" fill="#9f1239" opacity="0.58"/>' +
+        '<line x1="0" y1="140" x2="800" y2="140" stroke="#facc15" stroke-width="2" opacity="0.72"/>' +
+        '<g stroke="#fde047" stroke-width="1.2" opacity="0.34">' +
+          '<line x1="400" y1="106" x2="80" y2="174"/><line x1="400" y1="106" x2="260" y2="174"/>' +
+          '<line x1="400" y1="106" x2="540" y2="174"/><line x1="400" y1="106" x2="720" y2="174"/>' +
+        '</g>' +
+      '</svg>';
+    }
+
+    function renderRoundWinnerSceneBackdrop(isFinalRound) {
+      var bgEl = document.getElementById("round-winner-scene-bg");
+      if (!bgEl) return;
+      bgEl.innerHTML = buildParadeSceneBackdropSvg("round_arena", isFinalRound ? "rwf" : "rwn");
+    }
+
     var WINNER_STAGE_STUNTS = [
-      { id: "steps", cheer: "Step-up & leap!" },
-      { id: "fire_hoops", cheer: "Ring of Fire!" },
-      { id: "flipchatplay_bus", cheer: "All aboard the FlipChatPlay Bus!" },
-      { id: "baseball", cheer: "Home Run!" },
-      { id: "football", cheer: "Touchdown!" },
-      { id: "soccer", cheer: "GOOOAAAL!" },
-      { id: "paint", cheer: "Art Attack!" },
-      { id: "trampoline", cheer: "Mega Flip!" },
-      { id: "skateboard", cheer: "Sick Ollie!" },
-      { id: "limbo", cheer: "Limbo Low!" }
+      { id: "moto_flip", cheer: "Moto Backflip!" },
+      { id: "bmx_flip", cheer: "BMX 360 Flip!" },
+      { id: "skateboard", cheer: "360 Kickflip!" },
+      { id: "skydiving", cheer: "Skydive Flip!" },
+      { id: "basketball", cheer: "Slam Flip Dunk!" },
+      { id: "parkour", cheer: "Rooftop Flip!" },
+      { id: "trampoline", cheer: "Mega Double Flip!" },
+      { id: "fire_hoops", cheer: "Fire Ring Flip!" },
+      { id: "limbo", cheer: "Limbo Handspring!" },
+      { id: "flipchatplay_bus", cheer: "All aboard the FlipChatPlay Bus!" }
     ];
 
     function buildStageStuntMarkup(stuntId) {
-      if (stuntId === "steps") {
-        return '<svg width="116" height="62" viewBox="0 0 116 62" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<rect x="6" y="42" width="26" height="20" rx="2" fill="#312E81" stroke="#38BDF8" stroke-width="1.6"/>' +
-          '<rect x="32" y="28" width="26" height="34" rx="2" fill="#4338CA" stroke="#F472B6" stroke-width="1.6"/>' +
-          '<rect x="58" y="14" width="30" height="48" rx="2" fill="#6D28D9" stroke="#FACC15" stroke-width="1.8"/>' +
-          '<line x1="8" y1="45" x2="30" y2="45" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round"/>' +
-          '<line x1="34" y1="31" x2="56" y2="31" stroke="#FBCFE8" stroke-width="2" stroke-linecap="round"/>' +
-          '<line x1="60" y1="17" x2="86" y2="17" stroke="#FEF08A" stroke-width="2.2" stroke-linecap="round"/>' +
-          '<polygon points="94,54 110,54 102,48" fill="#22D3EE" opacity="0.7"/>' +
+      if (stuntId === "moto_flip") {
+        return '<svg width="196" height="122" viewBox="0 0 196 122" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<polygon points="10,120 68,120 68,78" fill="#431407" stroke="#FB923C" stroke-width="2" stroke-linejoin="round"/>' +
+          '<path d="M14 118 Q44 106 66 81" stroke="#FACC15" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<polygon points="128,84 186,120 128,120" fill="#431407" stroke="#F97316" stroke-width="2" stroke-linejoin="round"/>' +
+          '<line x1="172" y1="70" x2="172" y2="112" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M172 70 L192 75 L172 82 Z" fill="#FACC15" stroke="#0F172A" stroke-width="0.9"/>' +
+          '<g id="stunt-moto-bike" transform="translate(0 0)">' +
+            '<g id="stunt-moto-wl" transform="rotate(0 30 100)">' +
+              '<circle cx="30" cy="100" r="10.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.2"/>' +
+              '<circle cx="30" cy="100" r="4" fill="#FB923C"/>' +
+              '<line x1="22" y1="100" x2="38" y2="100" stroke="#FACC15" stroke-width="1.5"/>' +
+              '<line x1="30" y1="92" x2="30" y2="108" stroke="#38BDF8" stroke-width="1.5"/>' +
+            '</g>' +
+            '<g id="stunt-moto-wr" transform="rotate(0 64 96)">' +
+              '<circle cx="64" cy="96" r="10.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="2.2"/>' +
+              '<circle cx="64" cy="96" r="4" fill="#FB923C"/>' +
+              '<line x1="56" y1="96" x2="72" y2="96" stroke="#FACC15" stroke-width="1.5"/>' +
+              '<line x1="64" y1="88" x2="64" y2="104" stroke="#38BDF8" stroke-width="1.5"/>' +
+            '</g>' +
+            '<path d="M28 96 L44 82 L56 80 L64 96" stroke="#E2E8F0" stroke-width="3" stroke-linejoin="round" fill="none"/>' +
+            '<path d="M36 81 L54 76 L62 82 L43 86 Z" fill="#EA580C" stroke="#FEF08A" stroke-width="1.2"/>' +
+            '<line x1="56" y1="74" x2="64" y2="96" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>' +
+            '<line x1="51" y1="73" x2="60" y2="71" stroke="#F8FAFC" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<polygon id="stunt-moto-flame" points="20,90 10,87 13,94" fill="#FACC15" opacity="0.85"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "bmx_flip") {
+        return '<svg width="188" height="114" viewBox="0 0 188 114" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M12 112 Q46 106 66 70 L122 70 Q142 106 176 112 Z" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<line x1="66" y1="70" x2="122" y2="70" stroke="#EC4899" stroke-width="3.2" stroke-linecap="round"/>' +
+          '<g id="stunt-bmx-bike" transform="translate(0 0)">' +
+            '<g id="stunt-bmx-wl" transform="rotate(0 28 94)">' +
+              '<circle cx="28" cy="94" r="9.5" fill="none" stroke="#0F172A" stroke-width="3.4"/>' +
+              '<circle cx="28" cy="94" r="7.5" fill="none" stroke="#22D3EE" stroke-width="1.2"/>' +
+              '<line x1="21" y1="94" x2="35" y2="94" stroke="#E2E8F0" stroke-width="1.1"/>' +
+              '<line x1="28" y1="87" x2="28" y2="101" stroke="#E2E8F0" stroke-width="1.1"/>' +
+            '</g>' +
+            '<g id="stunt-bmx-wr" transform="rotate(0 58 94)">' +
+              '<circle cx="58" cy="94" r="9.5" fill="none" stroke="#0F172A" stroke-width="3.4"/>' +
+              '<circle cx="58" cy="94" r="7.5" fill="none" stroke="#EC4899" stroke-width="1.2"/>' +
+              '<line x1="51" y1="94" x2="65" y2="94" stroke="#E2E8F0" stroke-width="1.1"/>' +
+              '<line x1="58" y1="87" x2="58" y2="101" stroke="#E2E8F0" stroke-width="1.1"/>' +
+            '</g>' +
+            '<polygon points="28,94 40,80 54,82 43,94" stroke="#FACC15" stroke-width="2.5" stroke-linejoin="round" fill="none"/>' +
+            '<line x1="50" y1="72" x2="58" y2="94" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<line x1="46" y1="72" x2="55" y2="71" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>' +
+            '<line x1="36" y1="78" x2="43" y2="78" stroke="#EC4899" stroke-width="2.6" stroke-linecap="round"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "skateboard") {
+        return '<svg width="176" height="96" viewBox="0 0 176 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<path d="M12 94 Q54 88 74 52 L74 94 Z" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2.2" stroke-linejoin="round"/>' +
+          '<path d="M18 91 Q52 84 70 56" stroke="#EC4899" stroke-width="2" stroke-linecap="round"/>' +
+          '<line x1="88" y1="78" x2="150" y2="78" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<line x1="98" y1="78" x2="98" y2="94" stroke="#94A3B8" stroke-width="3"/><line x1="140" y1="78" x2="140" y2="94" stroke="#94A3B8" stroke-width="3"/>' +
+          '<g id="stunt-skate-deck" transform="translate(0 0)">' +
+            '<rect x="26" y="79" width="28" height="5" rx="2.5" fill="#FACC15" stroke="#FFFFFF" stroke-width="1"/>' +
+            '<circle cx="32" cy="86" r="3" fill="#EC4899"/><circle cx="48" cy="86" r="3" fill="#38BDF8"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "skydiving") {
+        return '<svg width="194" height="148" viewBox="0 0 194 148" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<ellipse cx="144" cy="140" rx="34" ry="7.5" fill="#EF4444" stroke="#FFFFFF" stroke-width="1.8"/>' +
+          '<ellipse cx="144" cy="140" rx="21" ry="4.5" fill="#FFFFFF"/><ellipse cx="144" cy="140" rx="10" ry="2.2" fill="#FACC15"/>' +
+          '<line x1="178" y1="102" x2="178" y2="142" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M178 104 L194 108 L192 115 L178 113 Z" fill="#F97316" stroke="#FFFFFF" stroke-width="0.8"/>' +
+          '<g id="stunt-sky-chute" opacity="0" transform="translate(0 0)">' +
+            '<path d="M62 34 C66 8, 128 8, 132 34 Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="1.6"/>' +
+            '<path d="M80 34 C82 14, 112 14, 114 34 Z" fill="#38BDF8"/>' +
+            '<path d="M90 34 C91 18, 103 18, 104 34 Z" fill="#FACC15"/>' +
+            '<line x1="65" y1="34" x2="94" y2="62" stroke="#E2E8F0" stroke-width="1.1"/>' +
+            '<line x1="82" y1="34" x2="95" y2="62" stroke="#E2E8F0" stroke-width="1.1"/>' +
+            '<line x1="112" y1="34" x2="99" y2="62" stroke="#E2E8F0" stroke-width="1.1"/>' +
+            '<line x1="129" y1="34" x2="100" y2="62" stroke="#E2E8F0" stroke-width="1.1"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "basketball") {
+        return '<svg width="190" height="134" viewBox="0 0 190 134" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<ellipse cx="44" cy="122" rx="22" ry="6.5" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2.4"/>' +
+          '<line x1="34" y1="126" x2="34" y2="134" stroke="#94A3B8" stroke-width="3"/><line x1="54" y1="126" x2="54" y2="134" stroke="#94A3B8" stroke-width="3"/>' +
+          '<line x1="158" y1="54" x2="158" y2="134" stroke="#94A3B8" stroke-width="5.5" stroke-linecap="round"/>' +
+          '<line x1="138" y1="54" x2="158" y2="54" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>' +
+          '<rect x="134" y="18" width="10" height="44" rx="2" fill="rgba(226,232,240,0.32)" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<rect x="134" y="34" width="6" height="14" stroke="#F97316" stroke-width="1.5" fill="none"/>' +
+          '<line x1="112" y1="50" x2="136" y2="50" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>' +
+          '<g id="stunt-bball-net" transform="translate(0 0)">' +
+            '<path d="M114 52 L119 72 L129 72 L134 52" stroke="#F8FAFC" stroke-width="1.6" stroke-dasharray="3 2" fill="none"/>' +
+            '<line x1="118" y1="52" x2="129" y2="72" stroke="#E2E8F0" stroke-width="1"/>' +
+            '<line x1="130" y1="52" x2="119" y2="72" stroke="#E2E8F0" stroke-width="1"/>' +
+          '</g>' +
+          '<g id="stunt-bball-ball" transform="translate(0 0)">' +
+            '<circle cx="48" cy="96" r="8.5" fill="#F97316" stroke="#0F172A" stroke-width="1.4"/>' +
+            '<path d="M40 96 H56 M48 88 V104" stroke="#0F172A" stroke-width="1.1"/>' +
+          '</g>' +
+        '</svg>';
+      }
+      if (stuntId === "parkour") {
+        return '<svg width="188" height="100" viewBox="0 0 188 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<rect x="14" y="64" width="44" height="36" rx="3" fill="#334155" stroke="#34D399" stroke-width="2"/>' +
+          '<path d="M16 69 H56" stroke="#FACC15" stroke-width="3" stroke-dasharray="6 4"/>' +
+          '<polygon points="78,98 84,82 90,98" fill="#F97316" stroke="#FFFFFF" stroke-width="0.9"/>' +
+          '<polygon points="98,98 104,82 110,98" fill="#F97316" stroke="#FFFFFF" stroke-width="0.9"/>' +
+          '<rect x="122" y="52" width="52" height="48" rx="3" fill="#1E293B" stroke="#38BDF8" stroke-width="2"/>' +
+          '<path d="M125 58 H171" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>' +
+          '<polygon points="88,42 102,42 98,37 110,44 98,51 102,46 88,46" fill="#34D399" opacity="0.88"/>' +
+        '</svg>';
+      }
+      if (stuntId === "trampoline") {
+        return '<svg width="118" height="48" viewBox="0 0 118 48" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<line x1="22" y1="30" x2="20" y2="48" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="59" y1="32" x2="59" y2="48" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
+          '<line x1="96" y1="30" x2="98" y2="48" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
+          '<ellipse cx="59" cy="24" rx="48" ry="11" fill="#0F172A" stroke="#EC4899" stroke-width="4.5"/>' +
+          '<ellipse cx="59" cy="24" rx="39" ry="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>' +
         '</svg>';
       }
       if (stuntId === "fire_hoops") {
-        return '<svg width="160" height="124" viewBox="0 0 160 124" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<polygon points="10,122 40,122 40,104" fill="#1E1B4B" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>' +
-          '<line x1="80" y1="90" x2="80" y2="124" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<ellipse cx="80" cy="52" rx="26" ry="38" stroke="#F97316" stroke-width="6.5" fill="rgba(251,146,60,0.08)"/>' +
-          '<ellipse cx="80" cy="52" rx="23" ry="35" stroke="#FEF08A" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>' +
-          '<path class="stunt-fire-flame" d="M64 16 L70 3 L78 14 L84 1 L92 14 L98 4 L96 18 Z" fill="#EF4444"/>' +
-          '<path class="stunt-fire-flame" d="M68 17 L76 6 L84 16 L90 7 L92 17 Z" fill="#FACC15"/>' +
-          '<rect x="116" y="114" width="34" height="10" rx="4" fill="#312E81" stroke="#F472B6" stroke-width="1.6"/>' +
+        return '<svg width="166" height="126" viewBox="0 0 166 126" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          '<polygon points="10,124 42,124 42,104" fill="#1E1B4B" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>' +
+          '<line x1="83" y1="90" x2="83" y2="126" stroke="#94A3B8" stroke-width="4.5" stroke-linecap="round"/>' +
+          '<ellipse cx="83" cy="52" rx="26" ry="38" stroke="#F97316" stroke-width="6.5" fill="rgba(251,146,60,0.08)"/>' +
+          '<ellipse cx="83" cy="52" rx="23" ry="35" stroke="#FEF08A" stroke-width="2.4" stroke-dasharray="7 5" fill="none"/>' +
+          '<path class="stunt-fire-flame" d="M67 16 L73 3 L81 14 L87 1 L95 14 L101 4 L99 18 Z" fill="#EF4444"/>' +
+          '<path class="stunt-fire-flame" d="M71 17 L79 6 L87 16 L93 7 L95 17 Z" fill="#FACC15"/>' +
+          '<rect x="118" y="114" width="38" height="10" rx="4" fill="#312E81" stroke="#F472B6" stroke-width="1.6"/>' +
         '</svg>';
       }
       if (stuntId === "flipchatplay_bus") {
@@ -11755,21 +12591,9 @@
               '<rect x="31" y="25" width="24" height="20" rx="4" fill="#0F172A" stroke="#93C5FD" stroke-width="1.6"/>' +
               '<rect x="60" y="25" width="24" height="20" rx="4" fill="#0F172A" stroke="#93C5FD" stroke-width="1.6"/>' +
               '<rect x="89" y="25" width="24" height="20" rx="4" fill="#0F172A" stroke="#93C5FD" stroke-width="1.6"/>' +
-              '<g id="bus-pax-0" opacity="0">' +
-                '<circle cx="43" cy="35" r="5.5" fill="#FBBF24"/>' +
-                '<circle cx="41.2" cy="34" r="1" fill="#0F172A"/><circle cx="44.8" cy="34" r="1" fill="#0F172A"/>' +
-                '<path d="M40.8 37 Q43 39 45.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/>' +
-              '</g>' +
-              '<g id="bus-pax-1" opacity="0">' +
-                '<circle cx="72" cy="35" r="5.5" fill="#F472B6"/>' +
-                '<circle cx="70.2" cy="34" r="1" fill="#0F172A"/><circle cx="73.8" cy="34" r="1" fill="#0F172A"/>' +
-                '<path d="M69.8 37 Q72 39 74.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/>' +
-              '</g>' +
-              '<g id="bus-pax-2" opacity="0">' +
-                '<circle cx="101" cy="35" r="5.5" fill="#34D399"/>' +
-                '<circle cx="99.2" cy="34" r="1" fill="#0F172A"/><circle cx="102.8" cy="34" r="1" fill="#0F172A"/>' +
-                '<path d="M98.8 37 Q101 39 103.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/>' +
-              '</g>' +
+              '<g id="bus-pax-0" opacity="0"><circle cx="43" cy="35" r="5.5" fill="#FBBF24"/><circle cx="41.2" cy="34" r="1" fill="#0F172A"/><circle cx="44.8" cy="34" r="1" fill="#0F172A"/><path d="M40.8 37 Q43 39 45.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/></g>' +
+              '<g id="bus-pax-1" opacity="0"><circle cx="72" cy="35" r="5.5" fill="#F472B6"/><circle cx="70.2" cy="34" r="1" fill="#0F172A"/><circle cx="73.8" cy="34" r="1" fill="#0F172A"/><path d="M69.8 37 Q72 39 74.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/></g>' +
+              '<g id="bus-pax-2" opacity="0"><circle cx="101" cy="35" r="5.5" fill="#34D399"/><circle cx="99.2" cy="34" r="1" fill="#0F172A"/><circle cx="102.8" cy="34" r="1" fill="#0F172A"/><path d="M98.8 37 Q101 39 103.2 37" stroke="#0F172A" stroke-width="1.1" fill="none"/></g>' +
               '<rect x="119" y="26" width="20" height="45" rx="3" fill="#090D1F" stroke="#FDE047" stroke-width="1.5"/>' +
               '<rect id="stunt-bus-door" x="119" y="26" width="20" height="45" rx="3" fill="#38BDF8" stroke="#FFFFFF" stroke-width="1.4" opacity="0.16"/>' +
               '<rect x="145" y="24" width="26" height="23" rx="5" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.6"/>' +
@@ -11777,102 +12601,19 @@
               '<circle cx="175" cy="58" r="4.5" fill="#FEF08A" stroke="#FFFFFF" stroke-width="1"/>' +
               '<rect x="172" y="64" width="6" height="5" rx="1.5" fill="#E2E8F0"/>' +
             '</g>' +
-            '<g id="bus-wheel-l" transform="rotate(0 54 75)">' +
-              '<circle cx="54" cy="75" r="11.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/>' +
-              '<circle cx="54" cy="75" r="5" fill="#E2E8F0"/>' +
-              '<line x1="46" y1="75" x2="62" y2="75" stroke="#38BDF8" stroke-width="1.8"/>' +
-              '<line x1="54" y1="67" x2="54" y2="83" stroke="#EC4899" stroke-width="1.8"/>' +
-            '</g>' +
-            '<g id="bus-wheel-r" transform="rotate(0 148 75)">' +
-              '<circle cx="148" cy="75" r="11.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/>' +
-              '<circle cx="148" cy="75" r="5" fill="#E2E8F0"/>' +
-              '<line x1="140" y1="75" x2="156" y2="75" stroke="#38BDF8" stroke-width="1.8"/>' +
-              '<line x1="148" y1="67" x2="148" y2="83" stroke="#EC4899" stroke-width="1.8"/>' +
-            '</g>' +
+            '<g id="bus-wheel-l" transform="rotate(0 54 75)"><circle cx="54" cy="75" r="11.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/><circle cx="54" cy="75" r="5" fill="#E2E8F0"/><line x1="46" y1="75" x2="62" y2="75" stroke="#38BDF8" stroke-width="1.8"/><line x1="54" y1="67" x2="54" y2="83" stroke="#EC4899" stroke-width="1.8"/></g>' +
+            '<g id="bus-wheel-r" transform="rotate(0 148 75)"><circle cx="148" cy="75" r="11.5" fill="#0F172A" stroke="#94A3B8" stroke-width="2.2"/><circle cx="148" cy="75" r="5" fill="#E2E8F0"/><line x1="140" y1="75" x2="156" y2="75" stroke="#38BDF8" stroke-width="1.8"/><line x1="148" y1="67" x2="148" y2="83" stroke="#EC4899" stroke-width="1.8"/></g>' +
           '</g>' +
         '</svg>';
       }
-      if (stuntId === "baseball") {
-        return '<svg width="180" height="110" viewBox="0 0 180 110" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<polygon points="62,102 78,102 80,107 70,110 60,107" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>' +
-          '<g id="stunt-bb-bat" transform="rotate(-35 70 86)">' +
-            '<line x1="70" y1="86" x2="46" y2="60" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>' +
-            '<line x1="70" y1="86" x2="46" y2="60" stroke="#FEF08A" stroke-width="2" stroke-linecap="round"/>' +
-          '</g>' +
-          '<g id="stunt-bb-ball" transform="translate(0 0)">' +
-            '<circle cx="72" cy="84" r="6.5" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.4"/>' +
-            '<path d="M68 81 Q72 84 68 87 M76 81 Q72 84 76 87" stroke="#EF4444" stroke-width="1.1" fill="none"/>' +
-          '</g>' +
-        '</svg>';
-      }
-      if (stuntId === "football") {
-        return '<svg width="180" height="116" viewBox="0 0 180 116" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<line x1="138" y1="74" x2="138" y2="116" stroke="#FACC15" stroke-width="5.5" stroke-linecap="round"/>' +
-          '<line x1="114" y1="74" x2="162" y2="74" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>' +
-          '<line x1="114" y1="14" x2="114" y2="74" stroke="#FACC15" stroke-width="4.2" stroke-linecap="round"/>' +
-          '<line x1="162" y1="14" x2="162" y2="74" stroke="#FACC15" stroke-width="4.2" stroke-linecap="round"/>' +
-          '<path d="M46 106 L56 106 L51 115 Z" fill="#F97316"/>' +
-          '<g id="stunt-fb-ball" transform="translate(0 0)">' +
-            '<ellipse cx="51" cy="100" rx="10" ry="6" transform="rotate(-24 51 100)" fill="#92400E" stroke="#FDE68A" stroke-width="1.3"/>' +
-            '<line x1="47.5" y1="99" x2="54.5" y2="101.5" stroke="#FFFFFF" stroke-width="1.5"/>' +
-          '</g>' +
-        '</svg>';
-      }
-      if (stuntId === "soccer") {
-        return '<svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<g id="stunt-sc-net" transform="translate(0 0)">' +
-            '<path d="M112 88 L112 26 L164 26 L172 88" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" fill="rgba(56,189,248,0.16)"/>' +
-            '<path d="M124 26 L126 88 M138 26 L140 88 M152 26 L156 88 M112 44 L166 44 M112 64 L169 64" stroke="#CBD5E1" stroke-width="1.3" opacity="0.72"/>' +
-          '</g>' +
-          '<g id="stunt-sc-ball" transform="translate(0 0)">' +
-            '<circle cx="56" cy="79" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>' +
-            '<polygon points="56,74 60,77 58.5,82 53.5,82 52,77" fill="#0F172A"/>' +
-          '</g>' +
-        '</svg>';
-      }
-      if (stuntId === "paint") {
-        return '<svg width="130" height="96" viewBox="0 0 130 96" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<line x1="65" y1="8" x2="40" y2="94" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<line x1="65" y1="8" x2="90" y2="94" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>' +
-          '<line x1="65" y1="8" x2="65" y2="90" stroke="#92400E" stroke-width="3.5" stroke-linecap="round"/>' +
-          '<rect x="33" y="12" width="64" height="50" rx="4" fill="#FFFDF7" stroke="#F59E0B" stroke-width="2.6"/>' +
-          '<path id="paint-layer-0" opacity="0" d="M36 42 Q50 32 65 40 Q80 48 94 38 L94 58 L36 58 Z" fill="#22C55E"/>' +
-          '<path id="paint-layer-1" opacity="0" d="M36 16 H94 V34 Q78 24 65 32 Q50 38 36 30 Z" fill="#38BDF8"/>' +
-          '<circle id="paint-layer-2" opacity="0" cx="80" cy="24" r="6.5" fill="#FACC15"/>' +
-          '<path id="paint-layer-3" opacity="0" d="M40 42 Q65 18 90 42" stroke="#EC4899" stroke-width="4" stroke-linecap="round" fill="none"/>' +
-          '<path id="paint-layer-4" opacity="0" d="M43 44 Q65 24 87 44" stroke="#A855F7" stroke-width="3" stroke-linecap="round" fill="none"/>' +
-          '<polygon id="paint-layer-5" opacity="0" points="54,22 56,27 61,27 57,30 58.5,35 54,32 49.5,35 51,30 47,27 52,27" fill="#FACC15" stroke="#EA580C" stroke-width="0.9"/>' +
-        '</svg>';
-      }
-      if (stuntId === "trampoline") {
-        return '<svg width="110" height="46" viewBox="0 0 110 46" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<line x1="20" y1="30" x2="18" y2="46" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
-          '<line x1="55" y1="32" x2="55" y2="46" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
-          '<line x1="90" y1="30" x2="92" y2="46" stroke="#94A3B8" stroke-width="4" stroke-linecap="round"/>' +
-          '<ellipse cx="55" cy="24" rx="46" ry="11" fill="#0F172A" stroke="#EC4899" stroke-width="4.5"/>' +
-          '<ellipse cx="55" cy="24" rx="38" ry="7" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="4 3"/>' +
-        '</svg>';
-      }
-      if (stuntId === "skateboard") {
-        return '<svg width="124" height="58" viewBox="0 0 124 58" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-          '<path d="M10 56 Q54 52 78 18 L78 56 Z" fill="#1E1B4B" stroke="#22D3EE" stroke-width="2.4" stroke-linejoin="round"/>' +
-          '<path d="M16 54 Q52 49 74 22" stroke="#EC4899" stroke-width="2" stroke-linecap="round"/>' +
-          '<rect x="86" y="48" width="26" height="5" rx="2.5" fill="#FACC15" stroke="#FFFFFF" stroke-width="1"/>' +
-          '<circle cx="92" cy="55" r="3" fill="#EC4899"/>' +
-          '<circle cx="106" cy="55" r="3" fill="#38BDF8"/>' +
-        '</svg>';
-      }
-      // limbo (high-clearance tiki poles + bright bar at y=28 -> 72px off floor!)
+      // limbo
       return '<svg width="124" height="104" viewBox="0 0 124 104" fill="none" xmlns="http://www.w3.org/2000/svg">' +
         '<rect x="18" y="18" width="8" height="86" rx="3" fill="#92400E" stroke="#FDE68A" stroke-width="1.2"/>' +
         '<rect x="98" y="18" width="8" height="86" rx="3" fill="#92400E" stroke="#FDE68A" stroke-width="1.2"/>' +
-        '<circle cx="22" cy="18" r="5" fill="#22C55E" stroke="#FEF08A" stroke-width="1"/>' +
-        '<circle cx="102" cy="18" r="5" fill="#22C55E" stroke="#FEF08A" stroke-width="1"/>' +
+        '<circle cx="22" cy="18" r="5" fill="#22C55E" stroke="#FEF08A" stroke-width="1"/><circle cx="102" cy="18" r="5" fill="#22C55E" stroke="#FEF08A" stroke-width="1"/>' +
         '<rect x="14" y="25" width="96" height="7" rx="3.5" fill="#F43F5E" stroke="#FEF08A" stroke-width="1.4"/>' +
-        '<line x1="28" y1="25.5" x2="36" y2="31.5" stroke="#FACC15" stroke-width="3"/>' +
-        '<line x1="50" y1="25.5" x2="58" y2="31.5" stroke="#38BDF8" stroke-width="3"/>' +
-        '<line x1="72" y1="25.5" x2="80" y2="31.5" stroke="#34D399" stroke-width="3"/>' +
-        '<line x1="92" y1="25.5" x2="100" y2="31.5" stroke="#FACC15" stroke-width="3"/>' +
+        '<line x1="28" y1="25.5" x2="36" y2="31.5" stroke="#FACC15" stroke-width="3"/><line x1="50" y1="25.5" x2="58" y2="31.5" stroke="#38BDF8" stroke-width="3"/>' +
+        '<line x1="72" y1="25.5" x2="80" y2="31.5" stroke="#34D399" stroke-width="3"/><line x1="92" y1="25.5" x2="100" y2="31.5" stroke="#FACC15" stroke-width="3"/>' +
       '</svg>';
     }
 
@@ -11882,50 +12623,16 @@
       el.style.left = stuntX + "px";
       el.innerHTML = "";
       var fxMap = {
-        steps: [
-          { txt: "⭐", sx: 26, sy: -52 },
-          { txt: "💨", sx: -16, sy: -24 },
-          { txt: "✨", sx: 40, sy: -38 }
-        ],
-        fire_hoops: [
-          { txt: "🔥", sx: -18, sy: -62 },
-          { txt: "🔥", sx: 20, sy: -66 },
-          { txt: "✨ CLEAR!", sx: 2, sy: -78 }
-        ],
-        flipchatplay_bus: [
-          { txt: "🚌 HOP IN!", sx: 26, sy: -66 },
-          { txt: "📯 BEEP BEEP!", sx: 54, sy: -78 },
-          { txt: "✨", sx: -12, sy: -54 }
-        ],
-        baseball: [
-          { txt: "💥 CRACK!", sx: 6, sy: -58 },
-          { txt: "🌟 HOME RUN!", sx: 36, sy: -82 }
-        ],
-        football: [
-          { txt: "🙌 IT'S GOOD!", sx: 34, sy: -78 },
-          { txt: "⚡", sx: -8, sy: -54 }
-        ],
-        soccer: [
-          { txt: "🥅 GOOOAL!", sx: 38, sy: -68 },
-          { txt: "✨", sx: 14, sy: -52 }
-        ],
-        paint: [
-          { txt: "🎨", sx: -14, sy: -56 },
-          { txt: "✨", sx: 22, sy: -62 }
-        ],
-        trampoline: [
-          { txt: "BOING!", sx: 0, sy: -78 },
-          { txt: "✨", sx: -26, sy: -66 },
-          { txt: "🌟", sx: 28, sy: -68 }
-        ],
-        skateboard: [
-          { txt: "🛹 OLLIE!", sx: 26, sy: -68 },
-          { txt: "⚡", sx: -16, sy: -52 }
-        ],
-        limbo: [
-          { txt: "🌴 SMOOTH!", sx: 0, sy: -68 },
-          { txt: "🎶", sx: 28, sy: -54 }
-        ]
+        moto_flip: [{ txt: "🏍️ BRAAAP!", sx: -10, sy: -62 }, { txt: "🔄 BACKFLIP!", sx: 28, sy: -82 }, { txt: "🔥", sx: 46, sy: -54 }],
+        bmx_flip: [{ txt: "🚲 360 FLIP!", sx: 14, sy: -78 }, { txt: "⚡ TAILWHIP!", sx: 42, sy: -60 }],
+        skateboard: [{ txt: "🛹 KICKFLIP!", sx: 22, sy: -74 }, { txt: "⚡ SICK!", sx: -16, sy: -54 }],
+        skydiving: [{ txt: "🪂 CHUTE OPEN!", sx: 4, sy: -86 }, { txt: "🎯 BULLSEYE!", sx: 42, sy: -64 }],
+        basketball: [{ txt: "🏀 SLAM DUNK!", sx: 30, sy: -84 }, { txt: "💥 BOOM!", sx: -8, sy: -60 }],
+        parkour: [{ txt: "🤸 PARKOUR!", sx: 14, sy: -78 }, { txt: "✨ CLEAN!", sx: 44, sy: -58 }],
+        trampoline: [{ txt: "BOING!", sx: 0, sy: -78 }, { txt: "✨", sx: -26, sy: -66 }, { txt: "🌟 360!", sx: 28, sy: -68 }],
+        fire_hoops: [{ txt: "🔥", sx: -18, sy: -62 }, { txt: "🔥", sx: 20, sy: -66 }, { txt: "✨ FLIP CLEAR!", sx: 2, sy: -80 }],
+        limbo: [{ txt: "🌴 HANDSPRING!", sx: 12, sy: -74 }, { txt: "🎶", sx: 36, sy: -54 }],
+        flipchatplay_bus: [{ txt: "🚌 FLIP IN!", sx: 26, sy: -68 }, { txt: "📯 BEEP BEEP!", sx: 54, sy: -80 }]
       };
       var items = fxMap[stuntId] || [{ txt: "✨", sx: 12, sy: -56 }];
       for (var i = 0; i < items.length; i++) {
@@ -11947,18 +12654,87 @@
       var sy = 1;
       var triggered = false;
 
-      if (stuntId === "steps") {
-        if (relX >= -46 && relX < -22) {
-          ty = -14;
-        } else if (relX >= -22 && relX < 2) {
-          ty = -28;
-        } else if (relX >= 2 && relX < 26) {
-          ty = -42;
-        } else if (relX >= 26 && relX <= 68) {
-          var p = (relX - 26) / 42;
-          ty = -42 * (1 - p) - Math.sin(p * Math.PI) * 24;
-          rot = p < 0.5 ? -10 : 12;
-          triggered = true;
+      if (stuntId === "moto_flip") {
+        if (relX >= -62 && relX < -16) {
+          var pm0 = (relX + 62) / 46;
+          ty = -pm0 * 38;
+          rot = -24 * pm0;
+        } else if (relX >= -16 && relX <= 54) {
+          var pm1 = (relX + 16) / 70;
+          ty = -38 * (1 - pm1 * 0.45) - Math.sin(pm1 * Math.PI) * 38;
+          rot = -pm1 * 360;
+          if (pm1 > 0.3 && pm1 < 0.65) triggered = true;
+        } else if (relX > 54 && relX <= 86) {
+          var pm2 = (relX - 54) / 32;
+          ty = -21 * (1 - pm2);
+          rot = 16 * (1 - pm2);
+        }
+      } else if (stuntId === "bmx_flip") {
+        if (relX >= -60 && relX < -14) {
+          var pb0 = (relX + 60) / 46;
+          ty = -Math.pow(pb0, 1.3) * 34;
+          rot = -18 * pb0;
+        } else if (relX >= -14 && relX <= 46) {
+          var pb1 = (relX + 14) / 60;
+          ty = -34 - Math.sin(pb1 * Math.PI) * 34;
+          rot = pb1 * 360;
+          if (pb1 > 0.28 && pb1 < 0.62) triggered = true;
+        } else if (relX > 46 && relX <= 80) {
+          var pb2 = (relX - 46) / 34;
+          ty = -34 * (1 - pb2);
+        }
+      } else if (stuntId === "skateboard") {
+        if (relX >= -62 && relX < -4) {
+          var pr = (relX + 62) / 58;
+          ty = -Math.pow(pr, 1.35) * 34;
+          rot = -18 * pr;
+        } else if (relX >= -4 && relX <= 58) {
+          var po = (relX + 4) / 62;
+          ty = -34 * (1 - po) - Math.sin(po * Math.PI) * 30;
+          rot = po * 360;
+          if (po > 0.18 && po < 0.45) triggered = true;
+        }
+      } else if (stuntId === "skydiving") {
+        if (relX >= -76 && relX < -42) {
+          var psd0 = (relX + 76) / 34;
+          ty = -psd0 * 64;
+          rot = -16 * psd0;
+        } else if (relX >= -42 && relX < 8) {
+          var psd1 = (relX + 42) / 50;
+          ty = -64 - Math.sin(psd1 * Math.PI) * 14;
+          rot = psd1 * 720;
+          if (psd1 > 0.4 && psd1 < 0.75) triggered = true;
+        } else if (relX >= 8 && relX <= 68) {
+          var psd2 = (relX - 8) / 60;
+          ty = -64 * (1 - psd2);
+          rot = Math.sin(psd2 * Math.PI * 2) * 8;
+        }
+      } else if (stuntId === "basketball") {
+        if (relX >= -62 && relX < -38) {
+          var pbb0 = (relX + 62) / 24;
+          ty = pbb0 * 3;
+          sy = 0.88;
+          sx = 1.08;
+        } else if (relX >= -38 && relX <= 46) {
+          var pbb1 = (relX + 38) / 84;
+          ty = -Math.sin(pbb1 * Math.PI) * 66;
+          rot = pbb1 * 360;
+          if (pbb1 > 0.45 && pbb1 < 0.72) triggered = true;
+        }
+      } else if (stuntId === "parkour") {
+        if (relX >= -66 && relX < -28) {
+          var ppk0 = (relX + 66) / 38;
+          ty = -Math.sin(ppk0 * Math.PI * 0.5) * 30;
+          rot = -14 * ppk0;
+        } else if (relX >= -28 && relX < 34) {
+          var ppk1 = (relX + 28) / 62;
+          ty = -30 - Math.sin(ppk1 * Math.PI) * 34;
+          rot = -ppk1 * 360;
+          if (ppk1 > 0.35 && ppk1 < 0.65) triggered = true;
+        } else if (relX >= 34 && relX <= 74) {
+          var ppk2 = (relX - 34) / 40;
+          ty = -30 * (1 - ppk2);
+          rot = 10 * (1 - ppk2);
         }
       } else if (stuntId === "fire_hoops") {
         if (relX >= -68 && relX < -40) {
@@ -11967,56 +12743,21 @@
           rot = -10 * psb;
         } else if (relX >= -40 && relX <= 54) {
           var pArc = (relX + 40) / 94;
-          ty = -12 - Math.sin(pArc * Math.PI) * 44;
-          rot = -20 + pArc * 42;
+          ty = -12 - Math.sin(pArc * Math.PI) * 46;
+          rot = pArc * 360;
           if (pArc > 0.42 && pArc < 0.58) triggered = true;
         }
       } else if (stuntId === "flipchatplay_bus") {
-        if (relX >= -24 && relX < 30) {
-          var pHop = (relX + 24) / 54;
-          ty = -Math.sin(pHop * Math.PI) * 30 - pHop * 12;
-          rot = -10 + pHop * 18;
+        if (relX >= -28 && relX < 30) {
+          var pHop = (relX + 28) / 58;
+          ty = -Math.sin(pHop * Math.PI) * 34 - pHop * 12;
+          rot = pHop * 360;
           sx = 1 - pHop * 0.24;
           sy = 1 - pHop * 0.24;
           if (pHop > 0.72) triggered = true;
         } else if (relX >= 30) {
           ty = -14;
           triggered = true;
-        }
-      } else if (stuntId === "baseball") {
-        if (relX >= -34 && relX < -10) {
-          rot = -16 * ((relX + 34) / 24);
-        } else if (relX >= -10 && relX <= 22) {
-          var pb = (relX + 10) / 32;
-          rot = -16 + Math.sin(pb * Math.PI) * 42;
-          ty = -Math.sin(pb * Math.PI) * 18;
-          if (pb > 0.2 && pb < 0.45) triggered = true;
-        }
-      } else if (stuntId === "football") {
-        if (relX >= -56 && relX < -30) {
-          var pfb0 = (relX + 56) / 26;
-          rot = -14 * pfb0;
-        } else if (relX >= -30 && relX <= 6) {
-          var pfb1 = (relX + 30) / 36;
-          ty = -Math.sin(pfb1 * Math.PI) * 26;
-          rot = -14 + Math.sin(pfb1 * Math.PI) * 38;
-          if (pfb1 > 0.15 && pfb1 < 0.42) triggered = true;
-        }
-      } else if (stuntId === "soccer") {
-        if (relX >= -54 && relX < -28) {
-          rot = -12 * ((relX + 54) / 26);
-        } else if (relX >= -28 && relX <= 8) {
-          var psc = (relX + 28) / 36;
-          ty = -Math.sin(psc * Math.PI) * 22;
-          rot = -12 + Math.sin(psc * Math.PI) * 34;
-          if (psc > 0.12 && psc < 0.4) triggered = true;
-        }
-      } else if (stuntId === "paint") {
-        if (relX >= -28 && relX <= 28) {
-          var pp = (relX + 28) / 56;
-          ty = -Math.sin(pp * Math.PI) * 24;
-          rot = Math.sin(pp * Math.PI * 2) * 14;
-          if (pp > 0.36 && pp < 0.62) triggered = true;
         }
       } else if (stuntId === "trampoline") {
         if (relX >= -44 && relX <= 44) {
@@ -12027,32 +12768,22 @@
             sx = 1.08;
           } else {
             var airP = (ptr - 0.16) / 0.84;
-            ty = -Math.sin(airP * Math.PI) * 60;
+            ty = -Math.sin(airP * Math.PI) * 66;
             rot = airP * 360;
-            if (airP > 0.1 && airP < 0.25) triggered = true;
+            if (airP > 0.12 && airP < 0.3) triggered = true;
           }
         }
-      } else if (stuntId === "skateboard") {
-        if (relX >= -56 && relX < 10) {
-          var pr = (relX + 56) / 66;
-          ty = -Math.pow(pr, 1.35) * 34;
-          rot = -16 * pr;
-        } else if (relX >= 10 && relX <= 66) {
-          var po = (relX - 10) / 56;
-          ty = -34 * (1 - po) - Math.sin(po * Math.PI) * 28;
-          rot = po * 360;
-          if (po > 0.15 && po < 0.35) triggered = true;
-        }
       } else if (stuntId === "limbo") {
-        if (relX >= -48 && relX <= 48) {
-          var plb = (relX + 48) / 96;
+        if (relX >= -48 && relX <= 42) {
+          var plb = (relX + 48) / 90;
           var depth = Math.sin(plb * Math.PI);
           ty = depth * 6;
-          rot = -54 * depth;
+          rot = -56 * depth;
           if (plb > 0.44 && plb < 0.6) triggered = true;
-        } else if (relX > 48 && relX <= 74) {
-          var phop = (relX - 48) / 26;
-          ty = -Math.sin(phop * Math.PI) * 18;
+        } else if (relX > 42 && relX <= 82) {
+          var phop = (relX - 42) / 40;
+          ty = -Math.sin(phop * Math.PI) * 32;
+          rot = -phop * 360;
         }
       }
 
@@ -12102,7 +12833,7 @@
       }
     }
 
-    function populateWinnerParadeCrew() {
+    function populateWinnerParadeCrew(initialSceneId) {
       var crewEl = document.getElementById("winner-parade-crew");
       var playersContainer = document.getElementById("parade-players-container");
       var gpEl = document.getElementById("parade-pet-gp");
@@ -12110,7 +12841,9 @@
       var tabbyEl = document.getElementById("parade-pet-tabby");
       var dogEl = document.getElementById("parade-pet-dog");
       var nellieEl = document.getElementById("parade-host-nellie");
+      var nellieWrap = document.getElementById("parade-host-nellie-svg-wrap");
       var nellieBadgeEl = document.getElementById("nellie-player-badge");
+      var sid = initialSceneId || "flipchatplay_bus";
 
       var nellieIsPlaying = false;
       var paradePlayers = [];
@@ -12140,7 +12873,6 @@
       if (playersContainer) {
         playersContainer.innerHTML = "";
         playersContainer.style.width = playersOffset + "px";
-        // Guarantee each player uses their chosen character or a distinct fallback archetype
         var seed = paradePlayers.length ? (paradePlayers[0].name.charCodeAt(0) + (gameState.currentRound || 1)) : 0;
         for (var k = 0; k < paradePlayers.length; k++) {
           var followerEl = document.createElement("div");
@@ -12150,14 +12882,19 @@
             ? pItem.characterIdx
             : ((seed + k) % HUMAN_STYLE_COUNT);
           var chosenPalette = PARADE_PLAYER_STYLES[uniqueStyleIdx];
-          followerEl.className = "parade-player-follower parade-jumper-unit" + (chosenPalette && chosenPalette.petKind ? " parade-player-follower-pet" : "");
+          var isPetChoice = Boolean(chosenPalette && chosenPalette.petKind);
+          followerEl.className = "parade-player-follower parade-jumper-unit" + (isPetChoice ? " parade-player-follower-pet" : "");
           followerEl.style.left = leftPos + "px";
-          followerEl.innerHTML = buildParadePlayerCharacterMarkup(pItem.name, k, uniqueStyleIdx);
+          followerEl.innerHTML = buildParadePlayerCharacterMarkup(pItem.name, k, uniqueStyleIdx, sid);
           playersContainer.appendChild(followerEl);
           units.push({
             el: followerEl,
             centerOffsetX: leftPos + 30,
             isHost: false,
+            isPet: isPetChoice,
+            playerName: pItem.name,
+            playerIdx: k,
+            styleIdx: uniqueStyleIdx,
             jumpedThisPass: false,
             stuntTriggered: false
           });
@@ -12166,22 +12903,23 @@
 
       if (gpEl) {
         gpEl.style.left = playersOffset + "px";
-        units.push({ el: gpEl, centerOffsetX: playersOffset + 21, isHost: false, jumpedThisPass: false, stuntTriggered: false });
+        units.push({ el: gpEl, centerOffsetX: playersOffset + 21, isHost: false, isPet: true, jumpedThisPass: false, stuntTriggered: false });
       }
       if (tuxEl) {
         tuxEl.style.left = (playersOffset + 48) + "px";
-        units.push({ el: tuxEl, centerOffsetX: playersOffset + 70, isHost: false, jumpedThisPass: false, stuntTriggered: false });
+        units.push({ el: tuxEl, centerOffsetX: playersOffset + 70, isHost: false, isPet: true, jumpedThisPass: false, stuntTriggered: false });
       }
       if (tabbyEl) {
         tabbyEl.style.left = (playersOffset + 98) + "px";
-        units.push({ el: tabbyEl, centerOffsetX: playersOffset + 120, isHost: false, jumpedThisPass: false, stuntTriggered: false });
+        units.push({ el: tabbyEl, centerOffsetX: playersOffset + 120, isHost: false, isPet: true, jumpedThisPass: false, stuntTriggered: false });
       }
       if (dogEl) {
         dogEl.style.left = (playersOffset + 148) + "px";
-        units.push({ el: dogEl, centerOffsetX: playersOffset + 172, isHost: false, jumpedThisPass: false, stuntTriggered: false });
+        units.push({ el: dogEl, centerOffsetX: playersOffset + 172, isHost: false, isPet: true, jumpedThisPass: false, stuntTriggered: false });
       }
       if (nellieEl) {
-        units.push({ el: nellieEl, centerOffsetX: playersOffset + 246, isHost: true, jumpedThisPass: false, stuntTriggered: false });
+        if (nellieWrap) nellieWrap.innerHTML = buildHostNellieSvg(sid, "nh", true);
+        units.push({ el: nellieEl, centerOffsetX: playersOffset + 246, isHost: true, isPet: false, jumpedThisPass: false, stuntTriggered: false });
       }
 
       var paradeWidth = playersOffset + 294;
@@ -12194,6 +12932,22 @@
         nellieCenterOffset: playersOffset + 246,
         units: units
       };
+    }
+
+    function applyWinnerCrewSceneStyle(units, sceneId) {
+      var bgEl = document.getElementById("winner-stage-scene-bg");
+      if (bgEl) bgEl.innerHTML = buildParadeSceneBackdropSvg(sceneId, "winbg");
+      var topGlowEl = document.getElementById("winner-card-scene-glow");
+      if (topGlowEl) topGlowEl.style.background = getSceneTopGlowCss(sceneId);
+      var nellieWrap = document.getElementById("parade-host-nellie-svg-wrap");
+      if (nellieWrap) nellieWrap.innerHTML = buildHostNellieSvg(sceneId, "nh", true);
+      if (!units) return;
+      for (var i = 0; i < units.length; i++) {
+        var u = units[i];
+        if (!u.isHost && !u.isPet && u.el && u.playerName !== undefined) {
+          u.el.innerHTML = buildParadePlayerCharacterMarkup(u.playerName, u.playerIdx, u.styleIdx, sceneId);
+        }
+      }
     }
 
     function spawnTrapParticleBurst(containerId, holeX, isCashSplash) {
@@ -12226,6 +12980,97 @@
       }
     }
 
+    function applyReactiveStuntPropMotion(stuntId, closestRelX, idPrefix) {
+      var px = idPrefix || "";
+      if (stuntId === "moto_flip") {
+        var motoBike = document.getElementById(px + "stunt-moto-bike");
+        var mWl = document.getElementById(px + "stunt-moto-wl");
+        var mWr = document.getElementById(px + "stunt-moto-wr");
+        var mFlame = document.getElementById(px + "stunt-moto-flame");
+        if (motoBike) {
+          if (closestRelX >= -52 && closestRelX <= 68) {
+            var p = Math.min(1, Math.max(0, (closestRelX + 52) / 116));
+            var mx = p * 98;
+            var my = p < 0.25 ? -(p / 0.25) * 28 : (-28 - Math.sin(((p - 0.25) / 0.75) * Math.PI) * 44 + (p - 0.25) * 20);
+            var mrot = p < 0.25 ? -(p / 0.25) * 24 : (-24 - ((p - 0.25) / 0.75) * 360);
+            motoBike.setAttribute("transform", "translate(" + mx.toFixed(1) + " " + my.toFixed(1) + ") rotate(" + mrot.toFixed(1) + " 47 92)");
+            var spin = p * 1080;
+            if (mWl) mWl.setAttribute("transform", "rotate(" + spin.toFixed(1) + " 30 100)");
+            if (mWr) mWr.setAttribute("transform", "rotate(" + spin.toFixed(1) + " 64 96)");
+            if (mFlame) mFlame.setAttribute("opacity", p > 0.15 && p < 0.85 ? "1" : "0.35");
+          } else {
+            motoBike.setAttribute("transform", "translate(0 0)");
+            if (mWl) mWl.setAttribute("transform", "rotate(0 30 100)");
+            if (mWr) mWr.setAttribute("transform", "rotate(0 64 96)");
+          }
+        }
+      } else if (stuntId === "bmx_flip") {
+        var bmxBike = document.getElementById(px + "stunt-bmx-bike");
+        var bWl = document.getElementById(px + "stunt-bmx-wl");
+        var bWr = document.getElementById(px + "stunt-bmx-wr");
+        if (bmxBike) {
+          if (closestRelX >= -48 && closestRelX <= 58) {
+            var pb = Math.min(1, Math.max(0, (closestRelX + 48) / 102));
+            var bx = pb * 94;
+            var by = pb < 0.25 ? -(pb / 0.25) * 28 : (-28 - Math.sin(((pb - 0.25) / 0.75) * Math.PI) * 38 + (pb - 0.25) * 26);
+            var brot = pb < 0.22 ? 0 : ((pb - 0.22) / 0.78) * 360;
+            bmxBike.setAttribute("transform", "translate(" + bx.toFixed(1) + " " + by.toFixed(1) + ") rotate(" + brot.toFixed(1) + " 43 88)");
+            var bspin = pb * 900;
+            if (bWl) bWl.setAttribute("transform", "rotate(" + bspin.toFixed(1) + " 28 94)");
+            if (bWr) bWr.setAttribute("transform", "rotate(" + bspin.toFixed(1) + " 58 94)");
+          } else {
+            bmxBike.setAttribute("transform", "translate(0 0)");
+          }
+        }
+      } else if (stuntId === "skateboard") {
+        var skDeck = document.getElementById(px + "stunt-skate-deck");
+        if (skDeck) {
+          if (closestRelX >= -52 && closestRelX <= 58) {
+            var psk = Math.min(1, Math.max(0, (closestRelX + 52) / 106));
+            var sxm = psk * 86;
+            var sym = -Math.sin(psk * Math.PI) * 54;
+            var srot = psk * 720;
+            skDeck.setAttribute("transform", "translate(" + sxm.toFixed(1) + " " + sym.toFixed(1) + ") rotate(" + srot.toFixed(1) + " 40 82)");
+          } else {
+            skDeck.setAttribute("transform", "translate(0 0)");
+          }
+        }
+      } else if (stuntId === "skydiving") {
+        var chute = document.getElementById(px + "stunt-sky-chute");
+        if (chute) {
+          if (closestRelX >= 2 && closestRelX <= 72) {
+            var pcd = Math.min(1, Math.max(0, (closestRelX - 2) / 70));
+            chute.setAttribute("opacity", pcd < 0.85 ? "0.96" : String(Math.max(0, (1 - pcd) * 6)));
+            var cx = pcd * 54;
+            var cy = pcd * 48;
+            var crot = Math.sin(pcd * Math.PI * 2) * 8;
+            chute.setAttribute("transform", "translate(" + cx.toFixed(1) + " " + cy.toFixed(1) + ") rotate(" + crot.toFixed(1) + " 97 34)");
+          } else {
+            chute.setAttribute("opacity", "0");
+            chute.setAttribute("transform", "translate(0 0)");
+          }
+        }
+      } else if (stuntId === "basketball") {
+        var bball = document.getElementById(px + "stunt-bball-ball");
+        var bnet = document.getElementById(px + "stunt-bball-net");
+        if (bball && bnet) {
+          if (closestRelX >= -44 && closestRelX <= 52) {
+            var pdunk = Math.min(1, Math.max(0, (closestRelX + 44) / 92));
+            var dkx = pdunk * 76;
+            var dky = pdunk < 0.65
+              ? -Math.sin((pdunk / 0.65) * Math.PI * 0.68) * 62
+              : (-56 + ((pdunk - 0.65) / 0.35) * 64);
+            bball.setAttribute("transform", "translate(" + dkx.toFixed(1) + " " + dky.toFixed(1) + ") rotate(" + (pdunk * 540).toFixed(1) + " 48 96)");
+            var swish = pdunk > 0.64 ? Math.sin((pdunk - 0.64) * 30) * 5 : 0;
+            bnet.setAttribute("transform", "translate(" + swish.toFixed(1) + " 0)");
+          } else {
+            bball.setAttribute("transform", "translate(0 0)");
+            bnet.setAttribute("transform", "translate(0 0)");
+          }
+        }
+      }
+    }
+
     function startWinnerStageChoreography(isStacyActive, data, hostGoodJobText) {
       stopWinnerStageChoreography();
 
@@ -12241,10 +13086,14 @@
       var stuntLayerEl = document.getElementById("stage-stunt-layer");
       if (!stageEl || !crewEl) return;
 
-      var crewInfo = populateWinnerParadeCrew();
+      var initialScene = isStacyActive ? "stacy_heist" : WINNER_STAGE_STUNTS[0].id;
+      var crewInfo = populateWinnerParadeCrew(initialScene);
       var paradeWidth = crewInfo.paradeWidth;
       var nellieOffset = crewInfo.nellieCenterOffset;
       var units = crewInfo.units;
+      if (isStacyActive) {
+        applyWinnerCrewSceneStyle(units, "stacy_heist");
+      }
 
       var stageWidth = stageEl.clientWidth || 760;
       var holeX = Math.round(stageWidth * 0.56);
@@ -12261,7 +13110,6 @@
       if (hostBubble) hostBubble.innerText = hostGoodJobText;
 
       var stuntIndex = 0;
-      var paintCountThisPass = 0;
       var busState = {
         departing: false,
         driveOffset: 0,
@@ -12284,8 +13132,8 @@
         var stunt = WINNER_STAGE_STUNTS[idx % WINNER_STAGE_STUNTS.length];
         stageWidth = stageEl.clientWidth || stageWidth;
         var sxPos = Math.round(stageWidth * 0.55);
-        paintCountThisPass = 0;
         resetBusState();
+        applyWinnerCrewSceneStyle(units, stunt.id);
         if (stuntLayerEl) {
           stuntLayerEl.innerHTML = '<div id="active-stunt-prop" class="stage-stunt-prop" style="left:' + sxPos + 'px">' + buildStageStuntMarkup(stunt.id) + '</div>';
         }
@@ -12344,11 +13192,6 @@
           }
           if (pose.triggered && !uObj.stuntTriggered) {
             uObj.stuntTriggered = true;
-            if (stuntId === "paint") {
-              var layerEl = document.getElementById("paint-layer-" + (paintCountThisPass % 6));
-              if (layerEl) layerEl.setAttribute("opacity", "1");
-              paintCountThisPass += 1;
-            }
             if (uObj.isHost || u === 0 || (uObj === units[units.length - 2])) {
               spawnStuntFxBurst(stuntId, sxPos);
               playHoleJumpPopSound();
@@ -12392,53 +13235,7 @@
           return false;
         }
 
-        // Synchronized reactive stage props driven by nearest passing character!
-        if (stuntId === "baseball") {
-          var batEl = document.getElementById("stunt-bb-bat");
-          var bbBall = document.getElementById("stunt-bb-ball");
-          if (batEl && bbBall) {
-            if (closestRelX >= -6 && closestRelX <= 36) {
-              var pHit = Math.min(1, Math.max(0, (closestRelX + 6) / 38));
-              var batAng = -35 + Math.min(1, pHit * 3.5) * 115;
-              batEl.setAttribute("transform", "rotate(" + batAng.toFixed(1) + " 70 86)");
-              var bx = pHit * 135;
-              var by = -pHit * 92 - Math.sin(pHit * Math.PI) * 28;
-              bbBall.setAttribute("transform", "translate(" + bx.toFixed(1) + " " + by.toFixed(1) + ")");
-            } else {
-              batEl.setAttribute("transform", "rotate(-35 70 86)");
-              bbBall.setAttribute("transform", "translate(0 0)");
-            }
-          }
-        } else if (stuntId === "football") {
-          var fbBall = document.getElementById("stunt-fb-ball");
-          if (fbBall) {
-            if (closestRelX >= -24 && closestRelX <= 46) {
-              var pKick = Math.min(1, Math.max(0, (closestRelX + 24) / 62));
-              var fx = pKick * 92;
-              var fy = -Math.sin(pKick * Math.PI * 0.85) * 76 - pKick * 12;
-              var frot = pKick * 540;
-              fbBall.setAttribute("transform", "translate(" + fx.toFixed(1) + " " + fy.toFixed(1) + ") rotate(" + frot.toFixed(1) + " 51 100)");
-            } else {
-              fbBall.setAttribute("transform", "translate(0 0)");
-            }
-          }
-        } else if (stuntId === "soccer") {
-          var scBall = document.getElementById("stunt-sc-ball");
-          var scNet = document.getElementById("stunt-sc-net");
-          if (scBall && scNet) {
-            if (closestRelX >= -24 && closestRelX <= 44) {
-              var pShot = Math.min(1, Math.max(0, (closestRelX + 24) / 56));
-              var sxMove = Math.min(1, pShot * 1.45) * 94;
-              var syMove = -Math.sin(Math.min(1, pShot * 1.45) * Math.PI * 0.75) * 34;
-              scBall.setAttribute("transform", "translate(" + sxMove.toFixed(1) + " " + syMove.toFixed(1) + ")");
-              var netShake = (pShot > 0.55) ? Math.sin((pShot - 0.55) * 24) * 5 : 0;
-              scNet.setAttribute("transform", "translate(" + netShake.toFixed(1) + " 0)");
-            } else {
-              scBall.setAttribute("transform", "translate(0 0)");
-              scNet.setAttribute("transform", "translate(0 0)");
-            }
-          }
-        }
+        applyReactiveStuntPropMotion(stuntId, closestRelX, "");
         return false;
       }
 
@@ -12472,7 +13269,7 @@
         return;
       }
 
-      // Stacy Mode Final-Round 3-Pass Trap Choreography, then 10-Pass Fun Stunt Cycle
+      // Stacy Mode Final-Round 3-Pass Trap Choreography, then 10-Pass Flipping Stunt Cycle
       if (stacyLayerEl) stacyLayerEl.classList.remove("hidden");
       if (stacyBubble) {
         stacyBubble.classList.remove("stacy-speech-panic");
@@ -12813,11 +13610,17 @@
     var welcomeSelectedCharIdx = 0;
     var welcomeAssignedPlayerKey = "";
     var welcomeCtaJiggleTimer = null;
+    var welcomeCurrentSceneId = "moto_flip";
     var WELCOME_FLOATING_MESSAGES = [
       {
         text: "🗣️ Learn Languages with a Flip of a Card!",
         bg: "linear-gradient(135deg, rgba(8, 145, 178, 0.95), rgba(5, 150, 105, 0.95))",
         left: "34%"
+      },
+      {
+        text: "🏍️ Flip Into Action: Moto Backflips, BMX, Parkour, Skydiving & More!",
+        bg: "linear-gradient(135deg, rgba(234, 88, 12, 0.95), rgba(219, 39, 119, 0.95))",
+        left: "52%"
       },
       {
         text: "💬 Just Hanging Out & Need Topics? We Got You!",
@@ -12850,14 +13653,14 @@
       ["Gracias", "Thanks!"]
     ];
     var WELCOME_CREW_ANTICS = [
-      "Pick me!",
+      "Do a 360!",
       "Boing!",
       "Flip it!",
-      "¡Olé!",
-      "Watch ⏰!",
-      "Ta-da!",
-      "Groovy!",
-      "Ooh!",
+      "Send it!",
+      "Backflip!",
+      "Parkour!",
+      "Kickflip!",
+      "Blast off!",
       "Winner!",
       "Zoom!",
       "Woof!",
@@ -12905,67 +13708,8 @@
       '</svg>';
     }
 
-    function buildWelcomeHostNellieSvg() {
-      return '<svg class="host-3d-rig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-        '<defs>' +
-          '<radialGradient id="wHostSkin3D" cx="38%" cy="32%" r="68%">' +
-            '<stop offset="0%" stop-color="#FFE3C6"/><stop offset="55%" stop-color="#F7B787"/><stop offset="100%" stop-color="#C97344"/>' +
-          '</radialGradient>' +
-          '<linearGradient id="wHostSuitBerry" x1="12%" y1="0%" x2="88%" y2="100%">' +
-            '<stop offset="0%" stop-color="#FF47A3"/><stop offset="50%" stop-color="#D946EF"/><stop offset="100%" stop-color="#701A75"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="wHostPantBerry" x1="20%" y1="0%" x2="80%" y2="100%">' +
-            '<stop offset="0%" stop-color="#EC4899"/><stop offset="55%" stop-color="#A21CAF"/><stop offset="100%" stop-color="#4A044E"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="wHostLapelGold" x1="0%" y1="0%" x2="100%" y2="100%">' +
-            '<stop offset="0%" stop-color="#FEF08A"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>' +
-          '</linearGradient>' +
-          '<linearGradient id="wHostHeel3D" x1="0%" y1="0%" x2="100%" y2="100%">' +
-            '<stop offset="0%" stop-color="#FEF08A"/><stop offset="45%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#B45309"/>' +
-          '</linearGradient>' +
-          '<radialGradient id="wHostMicHead" cx="35%" cy="30%" r="70%">' +
-            '<stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#92400E"/>' +
-          '</radialGradient>' +
-        '</defs>' +
-        '<g class="host-arm-wave">' +
-          '<path d="M25.5 43.2 C23.5 41, 22 39, 20.5 36" stroke="url(#wHostSkin3D)" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M36.5 46.5 C31.5 47.2, 27.8 45.8, 24.8 42.6" stroke="url(#wHostSuitBerry)" stroke-width="5.6" stroke-linecap="round"/>' +
-          '<line x1="23.4" y1="44.2" x2="26.8" y2="41.2" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
-          '<line x1="20.2" y1="38.2" x2="23.4" y2="36.2" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<circle cx="20" cy="35" r="3.6" fill="url(#wHostSkin3D)"/>' +
-          '<line x1="19.5" y1="34.5" x2="15.5" y2="21.5" stroke="#FDE047" stroke-width="1.9" stroke-linecap="round"/>' +
-          '<polygon points="15.5,14.5 17.3,19.2 22.2,19.2 18.3,22 19.7,26.8 15.5,24 11.3,26.8 12.7,22 8.8,19.2 13.7,19.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>' +
-        '</g>' +
-        '<g class="host-leg-back">' +
-          '<path d="M38.5 79.5 L37.8 84.5" stroke="url(#wHostSkin3D)" stroke-width="3.8" stroke-linecap="round"/>' +
-          '<path d="M38.5 63.5 L44.2 63.5 L42.4 74 L41.2 81.2 L35.2 80.8 L37.2 73 Z" fill="url(#wHostPantBerry)" stroke="#FDE047" stroke-width="0.7" stroke-linejoin="round"/>' +
-          '<path d="M35.5 84.4 L35.7 89.1 L37.1 89.1 L38 86.1 C40.6 87.2, 43.4 88.8, 46.5 88.8 C47.4 88.8, 47.2 87.2, 45.4 86.4 L39.8 84.4 Z" fill="url(#wHostHeel3D)" stroke="#FFFBEB" stroke-width="0.65" stroke-linejoin="round"/>' +
-        '</g>' +
-        '<g class="host-leg-front">' +
-          '<path d="M52 79.5 L53.4 84.5" stroke="url(#wHostSkin3D)" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M45.8 63.5 L51.8 63.5 L53.5 73 L55.8 81.2 L49.5 81.4 L48.2 73.5 Z" fill="url(#wHostSuitBerry)" stroke="#FDE047" stroke-width="0.75" stroke-linejoin="round"/>' +
-          '<path d="M51 84.4 L51.2 89.3 L52.7 89.3 L53.7 86.2 C56.6 87.3, 59.8 89, 63 89 C64 89, 63.8 87.3, 61.8 86.5 L55.6 84.4 Z" fill="url(#wHostHeel3D)" stroke="#FFFBEB" stroke-width="0.7" stroke-linejoin="round"/>' +
-        '</g>' +
-        '<path d="M37.8 57.5 H52.2 L53 65.2 H37 Z" fill="url(#wHostPantBerry)"/>' +
-        '<path d="M40 42 H50 L49 50 H41 Z" fill="url(#wHostSkin3D)"/>' +
-        '<path d="M40 46 Q45 48.8 50 46 L49.5 58 H40.5 Z" fill="#FFFDF7"/>' +
-        '<path d="M35.5 44.5 C35 49, 37 52.5, 38.2 55.8 C37.2 59.2, 36.2 61.8, 35.8 63.8 Q40 65.2 44.4 63.4 L45 56.2 L41.2 44.5 Z" fill="url(#wHostSuitBerry)" stroke="#FDE047" stroke-width="0.85" stroke-linejoin="round"/>' +
-        '<path d="M54.5 44.5 C55 49, 53 52.5, 51.8 55.8 C52.8 59.2, 53.8 61.8, 54.2 63.8 Q50 65.2 45.6 63.4 L45 56.2 L48.8 44.5 Z" fill="url(#wHostSuitBerry)" stroke="#FDE047" stroke-width="0.85" stroke-linejoin="round"/>' +
-        '<path d="M40.8 44.6 L38.6 48.2 L44.2 55.8 L41.4 44.8 Z" fill="url(#wHostLapelGold)"/>' +
-        '<path d="M49.2 44.6 L51.4 48.2 L45.8 55.8 L48.6 44.8 Z" fill="url(#wHostLapelGold)"/>' +
-        '<rect x="37.8" y="54.8" width="14.4" height="2.4" rx="1.1" fill="url(#wHostLapelGold)" stroke="#FFFBEB" stroke-width="0.55"/>' +
-        '<rect x="43.5" y="54.3" width="3" height="3.4" rx="0.8" fill="#00F2FE" stroke="#FFFFFF" stroke-width="0.6"/>' +
-        '<image href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" x="20" y="1" width="50" height="45" preserveAspectRatio="xMidYMid meet"/>' +
-        '<path d="M39.8 44.8 Q45 47.8 50.2 44.8" stroke="#FEF9C3" stroke-width="1.1" stroke-linecap="round" fill="none"/>' +
-        '<circle cx="45" cy="47.1" r="1.45" fill="#00F2FE" stroke="#FFFFFF" stroke-width="0.55"/>' +
-        '<g class="host-arm-mic">' +
-          '<path d="M64.8 43.2 C66.6 41.2, 67.8 39.2, 68.5 36.8" stroke="url(#wHostSkin3D)" stroke-width="4" stroke-linecap="round"/>' +
-          '<path d="M53.5 46.5 C58.5 47.2, 62.2 45.8, 65.2 42.6" stroke="url(#wHostSuitBerry)" stroke-width="5.6" stroke-linecap="round"/>' +
-          '<circle cx="68.8" cy="35.8" r="3.6" fill="url(#wHostSkin3D)"/>' +
-          '<rect x="68" y="25.5" width="3.6" height="10.5" rx="1.5" transform="rotate(15 69 30.5)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.8"/>' +
-          '<circle cx="72.4" cy="22.4" r="5.2" fill="url(#wHostMicHead)" stroke="#FFFBEB" stroke-width="1.1"/>' +
-        '</g>' +
-      '</svg>';
+    function buildWelcomeHostNellieSvg(sceneId) {
+      return buildHostNellieSvg(sceneId || welcomeCurrentSceneId || "moto_flip", "wh", false);
     }
 
     var welcomeChoreoRafId = null;
@@ -12995,7 +13739,14 @@
       return "You";
     }
 
-    function populateWelcomeParadeStage() {
+    function populateWelcomeParadeStage(sceneId) {
+      var sid = sceneId || welcomeCurrentSceneId || "moto_flip";
+      welcomeCurrentSceneId = sid;
+      var bgEl = document.getElementById("welcome-stage-scene-bg");
+      if (bgEl && typeof buildParadeSceneBackdropSvg === "function") {
+        bgEl.innerHTML = buildParadeSceneBackdropSvg(sid, "wbg");
+      }
+
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       var gpEl = document.getElementById("welcome-pet-gp");
       var tuxEl = document.getElementById("welcome-pet-tux");
@@ -13006,14 +13757,14 @@
       if (playerSlot && typeof PARADE_PLAYER_STYLES !== "undefined") {
         var selectedIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(welcomeSelectedCharIdx) || 0));
         var pName = getWelcomePreviewPlayerName();
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pName, 0, selectedIdx);
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pName, 0, selectedIdx, sid);
       }
       if (gpEl && !gpEl.innerHTML) gpEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.08s;"></div>' + buildParadePetSvg("gp", "pet-3d-rig w-[46px] h-[34px] overflow-visible", "animation-delay: 0.08s;", false);
       if (tuxEl && !tuxEl.innerHTML) tuxEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.22s;"></div>' + buildParadePetSvg("tux", "pet-3d-rig w-[46px] h-[40px] overflow-visible", "animation-delay: 0.22s;", false);
       if (tabbyEl && !tabbyEl.innerHTML) tabbyEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.36s;"></div>' + buildParadePetSvg("tabby", "pet-3d-rig w-[46px] h-[40px] overflow-visible", "animation-delay: 0.36s;", false);
       if (dogEl && !dogEl.innerHTML) dogEl.innerHTML = '<div class="pet-floor-shadow" style="width: 32px; animation-delay: 0.50s;"></div>' + buildParadePetSvg("dog", "pet-3d-rig w-[50px] h-[44px] overflow-visible", "animation-delay: 0.50s;", false);
-      if (nellieWrap && !nellieWrap.innerHTML) {
-        nellieWrap.innerHTML = buildWelcomeHostNellieSvg();
+      if (nellieWrap) {
+        nellieWrap.innerHTML = buildWelcomeHostNellieSvg(sid);
       }
     }
 
@@ -13023,16 +13774,16 @@
       el.style.left = stuntX + "px";
       el.innerHTML = "";
       var fxMap = {
-        steps: [{ txt: "⭐", sx: 26, sy: -52 }, { txt: "✨", sx: 40, sy: -38 }],
-        fire_hoops: [{ txt: "🔥", sx: -18, sy: -62 }, { txt: "✨ CLEAR!", sx: 2, sy: -78 }],
-        flipchatplay_bus: [{ txt: "🚌 HOP IN!", sx: 26, sy: -66 }, { txt: "📯 BEEP BEEP!", sx: 54, sy: -78 }],
-        baseball: [{ txt: "💥 CRACK!", sx: 6, sy: -58 }, { txt: "🌟 HOME RUN!", sx: 36, sy: -82 }],
-        football: [{ txt: "🙌 IT'S GOOD!", sx: 34, sy: -78 }],
-        soccer: [{ txt: "🥅 GOOOAL!", sx: 38, sy: -68 }],
-        paint: [{ txt: "🎨", sx: -14, sy: -56 }, { txt: "✨", sx: 22, sy: -62 }],
-        trampoline: [{ txt: "BOING!", sx: 0, sy: -78 }, { txt: "🌟", sx: 28, sy: -68 }],
-        skateboard: [{ txt: "🛹 OLLIE!", sx: 26, sy: -68 }],
-        limbo: [{ txt: "🌴 SMOOTH!", sx: 0, sy: -68 }]
+        moto_flip: [{ txt: "🏍️ BRAAAP!", sx: -10, sy: -62 }, { txt: "🔄 BACKFLIP!", sx: 28, sy: -82 }],
+        bmx_flip: [{ txt: "🚲 360 FLIP!", sx: 14, sy: -78 }, { txt: "⚡ TAILWHIP!", sx: 42, sy: -60 }],
+        skateboard: [{ txt: "🛹 KICKFLIP!", sx: 22, sy: -74 }, { txt: "⚡ SICK!", sx: -16, sy: -54 }],
+        skydiving: [{ txt: "🪂 CHUTE OPEN!", sx: 4, sy: -86 }, { txt: "🎯 BULLSEYE!", sx: 42, sy: -64 }],
+        basketball: [{ txt: "🏀 SLAM DUNK!", sx: 30, sy: -84 }, { txt: "💥 BOOM!", sx: -8, sy: -60 }],
+        parkour: [{ txt: "🤸 PARKOUR!", sx: 14, sy: -78 }, { txt: "✨ CLEAN!", sx: 44, sy: -58 }],
+        trampoline: [{ txt: "BOING!", sx: 0, sy: -78 }, { txt: "🌟 360!", sx: 28, sy: -68 }],
+        fire_hoops: [{ txt: "🔥", sx: -18, sy: -62 }, { txt: "✨ FLIP CLEAR!", sx: 2, sy: -80 }],
+        limbo: [{ txt: "🌴 HANDSPRING!", sx: 12, sy: -74 }, { txt: "🎶", sx: 36, sy: -54 }],
+        flipchatplay_bus: [{ txt: "🚌 FLIP IN!", sx: 26, sy: -66 }, { txt: "📯 BEEP BEEP!", sx: 54, sy: -78 }]
       };
       var items = fxMap[stuntId] || [{ txt: "✨", sx: 12, sy: -56 }];
       for (var i = 0; i < items.length; i++) {
@@ -13048,7 +13799,12 @@
 
     function startWelcomeParadeChoreography() {
       stopWelcomeParadeChoreography();
-      populateWelcomeParadeStage();
+      if (typeof WINNER_STAGE_STUNTS === "undefined") return;
+      var stuntIndex = Math.floor(Math.random() * WINNER_STAGE_STUNTS.length);
+      var firstStunt = WINNER_STAGE_STUNTS[stuntIndex % WINNER_STAGE_STUNTS.length];
+      welcomeCurrentSceneId = firstStunt.id;
+      populateWelcomeParadeStage(firstStunt.id);
+
       var stageEl = document.getElementById("welcome-parade-stage");
       var crewEl = document.getElementById("welcome-parade-crew");
       var stuntLayerEl = document.getElementById("welcome-stunt-layer");
@@ -13059,7 +13815,9 @@
       var tabbyEl = document.getElementById("welcome-pet-tabby");
       var dogEl = document.getElementById("welcome-pet-dog");
       var nellieEl = document.getElementById("welcome-parade-host-nellie");
-      if (!stageEl || !crewEl || typeof WINNER_STAGE_STUNTS === "undefined") return;
+      var nellieWrap = document.getElementById("welcome-host-nellie-svg-wrap");
+      var bgEl = document.getElementById("welcome-stage-scene-bg");
+      if (!stageEl || !crewEl) return;
 
       var paradeWidth = 376;
       crewEl.style.width = paradeWidth + "px";
@@ -13086,20 +13844,28 @@
       }
 
       var busState = { departing: false, driveOffset: 0, speed: 140, wheelRot: 0, boardCount: 0, honked: false };
-      var paintCountThisPass = 0;
-      var stuntIndex = Math.floor(Math.random() * WINNER_STAGE_STUNTS.length);
 
       function mountWelcomeStunt(idx) {
         var stunt = WINNER_STAGE_STUNTS[idx % WINNER_STAGE_STUNTS.length];
+        welcomeCurrentSceneId = stunt.id;
         stageWidth = stageEl.clientWidth || stageWidth;
         var sxPos = Math.round(stageWidth * 0.55);
-        paintCountThisPass = 0;
         busState.departing = false;
         busState.driveOffset = 0;
         busState.speed = 140;
         busState.wheelRot = 0;
         busState.boardCount = 0;
         busState.honked = false;
+        if (bgEl && typeof buildParadeSceneBackdropSvg === "function") {
+          bgEl.innerHTML = buildParadeSceneBackdropSvg(stunt.id, "wbg");
+        }
+        if (playerSlot && typeof PARADE_PLAYER_STYLES !== "undefined") {
+          var selectedIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(welcomeSelectedCharIdx) || 0));
+          playerSlot.innerHTML = buildParadePlayerCharacterMarkup(getWelcomePreviewPlayerName(), 0, selectedIdx, stunt.id);
+        }
+        if (nellieWrap) {
+          nellieWrap.innerHTML = buildWelcomeHostNellieSvg(stunt.id);
+        }
         if (stuntLayerEl) {
           var safeMarkup = buildStageStuntMarkup(stunt.id).replace(/id="/g, 'id="w-');
           stuntLayerEl.innerHTML = '<div id="w-active-stunt-prop" class="stage-stunt-prop" style="left:' + sxPos + 'px">' + safeMarkup + '</div>';
@@ -13167,11 +13933,6 @@
           }
           if (pose.triggered && !uObj.stuntTriggered) {
             uObj.stuntTriggered = true;
-            if (currentStunt.id === "paint") {
-              var layerEl = document.getElementById("w-paint-layer-" + (paintCountThisPass % 6));
-              if (layerEl) layerEl.setAttribute("opacity", "1");
-              paintCountThisPass += 1;
-            }
             if (uObj.isHost || u === 0) spawnWelcomeStuntFxBurst(currentStunt.id, sxPos);
           }
         }
@@ -13204,42 +13965,8 @@
             if (wheelR) wheelR.setAttribute("transform", "rotate(" + busState.wheelRot.toFixed(1) + " 148 75)");
             busFinished = (sxPos + busState.driveOffset) > (stageWidth + 165);
           }
-        } else if (currentStunt.id === "baseball") {
-          var batEl = document.getElementById("w-stunt-bb-bat");
-          var bbBall = document.getElementById("w-stunt-bb-ball");
-          if (batEl && bbBall) {
-            if (closestRelX >= -6 && closestRelX <= 36) {
-              var pHit = Math.min(1, Math.max(0, (closestRelX + 6) / 38));
-              batEl.setAttribute("transform", "rotate(" + (-35 + Math.min(1, pHit * 3.5) * 115).toFixed(1) + " 70 86)");
-              bbBall.setAttribute("transform", "translate(" + (pHit * 135).toFixed(1) + " " + (-pHit * 92 - Math.sin(pHit * Math.PI) * 28).toFixed(1) + ")");
-            } else {
-              batEl.setAttribute("transform", "rotate(-35 70 86)");
-              bbBall.setAttribute("transform", "translate(0 0)");
-            }
-          }
-        } else if (currentStunt.id === "football") {
-          var fbBall = document.getElementById("w-stunt-fb-ball");
-          if (fbBall) {
-            if (closestRelX >= -24 && closestRelX <= 46) {
-              var pKick = Math.min(1, Math.max(0, (closestRelX + 24) / 62));
-              fbBall.setAttribute("transform", "translate(" + (pKick * 92).toFixed(1) + " " + (-Math.sin(pKick * Math.PI * 0.85) * 76 - pKick * 12).toFixed(1) + ") rotate(" + (pKick * 540).toFixed(1) + " 51 100)");
-            } else {
-              fbBall.setAttribute("transform", "translate(0 0)");
-            }
-          }
-        } else if (currentStunt.id === "soccer") {
-          var scBall = document.getElementById("w-stunt-sc-ball");
-          var scNet = document.getElementById("w-stunt-sc-net");
-          if (scBall && scNet) {
-            if (closestRelX >= -24 && closestRelX <= 44) {
-              var pShot = Math.min(1, Math.max(0, (closestRelX + 24) / 56));
-              scBall.setAttribute("transform", "translate(" + (Math.min(1, pShot * 1.45) * 94).toFixed(1) + " " + (-Math.sin(Math.min(1, pShot * 1.45) * Math.PI * 0.75) * 34).toFixed(1) + ")");
-              scNet.setAttribute("transform", "translate(" + ((pShot > 0.55) ? Math.sin((pShot - 0.55) * 24) * 5 : 0).toFixed(1) + " 0)");
-            } else {
-              scBall.setAttribute("transform", "translate(0 0)");
-              scNet.setAttribute("transform", "translate(0 0)");
-            }
-          }
+        } else {
+          applyReactiveStuntPropMotion(currentStunt.id, closestRelX, "w-");
         }
 
         var normalDone = currentStunt.id !== "flipchatplay_bus" && loopX > stageWidth + 28;
@@ -13326,7 +14053,7 @@
 
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       if (playerSlot) {
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(getWelcomePreviewPlayerName(), 0, idx);
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(getWelcomePreviewPlayerName(), 0, idx, welcomeCurrentSceneId);
       }
 
       var inputEl = document.getElementById("welcome-player-name-input");
@@ -13401,7 +14128,7 @@
 
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       if (playerSlot) {
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(cleanName, 0, idx);
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(cleanName, 0, idx, welcomeCurrentSceneId);
       }
       renderLeaderboardTicker();
       updateWelcomeNamePromptAndNote(true);
