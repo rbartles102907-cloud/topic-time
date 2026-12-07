@@ -60,7 +60,14 @@
       overscroll-behavior-y: none;
       -webkit-tap-highlight-color: transparent;
     }
-    .custom-scroll { overscroll-behavior: contain; }
+    .custom-scroll {
+      overscroll-behavior: contain;
+      scrollbar-width: auto;
+      scrollbar-color: rgba(56, 189, 248, 0.78) rgba(15, 23, 42, 0.14);
+    }
+    .dark .custom-scroll {
+      scrollbar-color: rgba(56, 189, 248, 0.78) rgba(2, 6, 23, 0.55);
+    }
     .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.5); }
     .dark .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
     #app-top-header {
@@ -581,9 +588,77 @@
       text-shadow: 0 2px 12px rgba(2, 6, 23, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9) !important;
     }
 
-    .custom-scroll::-webkit-scrollbar { height: 4px; width: 4px; }
-    .custom-scroll::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.05); border-radius: 8px; }
-    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(56, 189, 248, 0.6); border-radius: 8px; }
+    .custom-scroll::-webkit-scrollbar { height: 14px; width: 14px; }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.12);
+      border-radius: 10px;
+    }
+    .dark .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(2, 6, 23, 0.55);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.75);
+      border-radius: 10px;
+      border: 3px solid transparent;
+      background-clip: padding-box;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(56, 189, 248, 0.95);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+    }
+
+    .setup-recessed-input {
+      background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 42%, #f1f5f9 100%);
+      border: 1.5px solid #94a3b8;
+      color: #0f172a;
+      text-align: center;
+      box-shadow:
+        inset 0 5px 10px rgba(15, 23, 42, 0.34),
+        inset 0 2px 4px rgba(15, 23, 42, 0.24),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dark .setup-recessed-input {
+      background: linear-gradient(180deg, #020617 0%, #091122 52%, #0f172a 100%);
+      border: 1.5px solid rgba(51, 65, 85, 0.95);
+      color: #f8fafc;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      box-shadow:
+        inset 0 6px 12px rgba(0, 0, 0, 0.92),
+        inset 0 2px 5px rgba(0, 0, 0, 0.82),
+        inset 0 -1px 0 rgba(148, 163, 184, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    .setup-recessed-input:focus {
+      outline: none;
+      border-color: #10b981;
+      box-shadow:
+        inset 0 5px 10px rgba(15, 23, 42, 0.34),
+        inset 0 2px 4px rgba(15, 23, 42, 0.24),
+        0 0 0 2px rgba(16, 185, 129, 0.4);
+    }
+    .dark .setup-recessed-input:focus {
+      border-color: #34d399;
+      box-shadow:
+        inset 0 6px 12px rgba(0, 0, 0, 0.92),
+        inset 0 2px 5px rgba(0, 0, 0, 0.82),
+        0 0 0 2px rgba(52, 211, 153, 0.45);
+    }
+    .setup-recessed-input.setup-recessed-input-locked {
+      background: linear-gradient(180deg, #cbd5e1 0%, #dbe3ec 100%);
+      color: #64748b;
+      cursor: not-allowed;
+      opacity: 0.82;
+    }
+    .dark .setup-recessed-input.setup-recessed-input-locked {
+      background: linear-gradient(180deg, #020617 0%, #0b1324 100%);
+      color: #94a3b8;
+      border-color: rgba(51, 65, 85, 0.75);
+      cursor: not-allowed;
+      opacity: 0.82;
+    }
 
     @keyframes spin-once { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     .animate-spin-once { animation: spin-once 0.4s ease-in-out; }
@@ -3645,30 +3720,30 @@
       </div>
 
       <!-- Langafun Language Learning Control Bar -->
-      <div id="lingo-control-bar" class="hidden max-w-5xl mx-auto w-full mt-1 px-3 py-2 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-amber-500/15 dark:from-cyan-950/75 dark:via-slate-900/95 dark:to-emerald-950/75 border border-cyan-400/50 dark:border-cyan-500/45 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0 max-w-full">
+      <div id="lingo-control-bar" class="hidden max-w-5xl mx-auto w-full mt-1 px-3 py-2.5 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-emerald-500/15 to-amber-500/15 dark:from-cyan-950/75 dark:via-slate-900/95 dark:to-emerald-950/75 border border-cyan-400/50 dark:border-cyan-500/45 shadow-md flex flex-col gap-2 text-xs">
+        <div class="flex items-center justify-between gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shadow-sm shrink-0">
             <span>🗣️</span>
             <span id="lingo-bar-brand-label">Langafun</span>
           </span>
-          <div class="flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl p-0.5 pl-2 shadow-sm">
-            <span id="lingo-bar-know-label" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">I Know:</span>
-            <select id="lingo-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1.5 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
-          </div>
-          <button type="button" id="lingo-swap-hint-btn" onclick="swapLingoLanguages()" title="Swap Languages or Swap for Hint" aria-label="Swap Languages or Swap for Hint" class="btn-3d-metallic-slate px-3 py-1.5 min-h-[34px] rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer shrink-0 select-none">
-            <i class="fa-solid fa-right-left text-xs text-cyan-200"></i>
-            <span id="lingo-swap-hint-label">Swap/Hint</span>
-          </button>
-          <div class="flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl p-0.5 pl-2 shadow-sm">
-            <span id="lingo-bar-learn-label" class="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Learn:</span>
-            <select id="lingo-learn-select" onchange="setLingoLearnLanguage(this.value)" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1.5 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
-          </div>
+          <span id="lingo-word-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 border border-cyan-500/40 text-[10px] font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">1,000 Words</span>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5 ml-auto max-w-full pb-0.5">
-          <span id="lingo-word-count-badge" class="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 border border-cyan-500/40 text-[10px] font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">1,000 Words</span>
-          <button type="button" onclick="toggleLingoSetupModal(true)" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
-            <i class="fa-solid fa-language"></i>
-            <span id="lingo-setup-open-label">Language Setup</span>
+        <div class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 items-stretch">
+          <div class="order-1 md:order-1 w-full min-h-[42px] flex items-center justify-between gap-1.5 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-1 shadow-sm min-w-0">
+            <span id="lingo-bar-know-label" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 shrink-0">I Know:</span>
+            <select id="lingo-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="flex-1 min-w-0 bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
+          </div>
+          <button type="button" id="lingo-swap-hint-btn" onclick="swapLingoLanguages()" title="Swap Languages or Swap for Hint" aria-label="Swap Languages or Swap for Hint" class="order-3 md:order-2 btn-3d-metallic-slate w-full min-h-[42px] px-3 py-1.5 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-right-left text-xs text-cyan-200 shrink-0"></i>
+            <span id="lingo-swap-hint-label" class="truncate">Swap/Hint</span>
+          </button>
+          <div class="order-2 md:order-3 w-full min-h-[42px] flex items-center justify-between gap-1.5 bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl px-2.5 py-1 shadow-sm min-w-0">
+            <span id="lingo-bar-learn-label" class="text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300 shrink-0">Learn:</span>
+            <select id="lingo-learn-select" onchange="setLingoLearnLanguage(this.value)" class="flex-1 min-w-0 bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1 py-1 rounded-lg focus:outline-none cursor-pointer"></select>
+          </div>
+          <button type="button" onclick="toggleLingoSetupModal(true)" class="order-4 md:order-4 btn-3d-metallic-blue w-full min-h-[42px] px-3 py-1.5 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-language shrink-0"></i>
+            <span id="lingo-setup-open-label" class="truncate">Language Setup</span>
           </button>
         </div>
       </div>
@@ -4360,40 +4435,40 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
-          <label for="lingo-modal-primary-select" id="lingo-modal-primary-label" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <label for="lingo-modal-primary-select" id="lingo-modal-primary-label" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
             My Primary Language (Flip Reveal)
           </label>
-          <select id="lingo-modal-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="w-full bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 cursor-pointer shadow-sm"></select>
+          <select id="lingo-modal-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="w-full min-h-[42px] bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 cursor-pointer shadow-sm"></select>
         </div>
         <div class="p-3 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-400/50 space-y-1.5">
-          <label for="lingo-modal-learn-select" id="lingo-modal-learn-label" class="block text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+          <label for="lingo-modal-learn-select" id="lingo-modal-learn-label" class="block text-center text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
             Language to Learn (Coquí Side)
           </label>
-          <select id="lingo-modal-learn-select" onchange="setLingoLearnLanguage(this.value)" class="w-full bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm"></select>
+          <select id="lingo-modal-learn-select" onchange="setLingoLearnLanguage(this.value)" class="w-full min-h-[42px] bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm"></select>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-pink-500/10 border border-cyan-400/35">
-        <div class="flex items-center gap-2">
+      <div class="p-3 rounded-xl bg-gradient-to-r from-indigo-500/10 via-cyan-500/10 to-pink-500/10 border border-cyan-400/35 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-center gap-2 text-center">
           <span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] uppercase tracking-wider">10–100 PTS</span>
           <span id="lingo-modal-bank-status" class="text-xs font-bold text-slate-700 dark:text-slate-200">1,000 Words Loaded (8 Languages)</span>
         </div>
-        <div class="flex items-center gap-2 pb-0.5">
-          <button type="button" onclick="openFilterModalFromLingoSetup('presets')" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer select-none">
-            <i class="fa-solid fa-sliders mr-1"></i> Presets
+        <div class="w-full grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="openFilterModalFromLingoSetup('presets')" class="btn-3d-metallic-blue w-full min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-sliders"></i> Presets
           </button>
-          <button type="button" onclick="openFilterModalFromLingoSetup('categories')" class="btn-3d-metallic-pink px-3 py-1.5 rounded-xl font-black text-[11px] cursor-pointer select-none">
-            <i class="fa-solid fa-layer-group mr-1"></i> Categories
+          <button type="button" onclick="openFilterModalFromLingoSetup('categories')" class="btn-3d-metallic-pink w-full min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-layer-group"></i> Categories
           </button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 pb-0.5 border-t border-slate-200 dark:border-slate-800">
-        <button type="button" onclick="setLingoMode(false); toggleLingoSetupModal(false);" class="btn-3d-metallic-slate px-3.5 py-2 rounded-xl text-xs font-black cursor-pointer select-none">
+      <div class="w-full grid grid-cols-2 gap-2.5 pt-2.5 pb-0.5 border-t border-slate-200 dark:border-slate-800">
+        <button type="button" onclick="setLingoMode(false); toggleLingoSetupModal(false);" class="btn-3d-metallic-slate w-full min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center cursor-pointer select-none touch-manipulation">
           Topics Mode
         </button>
-        <button type="button" id="lingo-start-btn" onclick="startLingoFromModal()" class="btn-3d-metallic-emerald px-4 py-2 rounded-xl font-black text-xs cursor-pointer select-none">
-          Start Learning! <i class="fa-solid fa-arrow-right ml-1"></i>
+        <button type="button" id="lingo-start-btn" onclick="startLingoFromModal()" class="btn-3d-metallic-emerald w-full min-h-[44px] px-4 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
+          <span>Start Learning!</span> <i class="fa-solid fa-arrow-right"></i>
         </button>
       </div>
     </div>
@@ -4489,64 +4564,61 @@
   <div id="scores-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
     <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
-      <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 flex-wrap">
-        <h3 id="scores-modal-title" class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
+      <div class="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
+        <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0">
           <i class="fa-solid fa-trophy text-amber-500"></i> Game Mode &amp; Session Leaderboard
         </h3>
-        <div class="flex items-center gap-2 shrink-0 ml-auto flex-wrap">
-          <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple px-3 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span id="setup-welcome-btn-label">Welcome</span>
+        <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
+          <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+            <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i>
+            <span id="setup-welcome-btn-label" class="truncate">Welcome</span>
           </button>
-          <button type="button" id="setup-open-tutorial-btn" onclick="toggleScoresModal(false); toggleTutorialModal(true);" title="Open the Interactive Spotlight Tutorial for the active game mode" class="btn-3d-metallic-emerald px-3 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
-            <i class="fa-solid fa-graduation-cap"></i>
-            <span id="setup-tutorial-btn-label">Tutorial</span>
+          <button type="button" id="setup-open-tutorial-btn" onclick="toggleScoresModal(false); toggleTutorialModal(true);" title="Open the Interactive Spotlight Tutorial for the active game mode" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+            <i class="fa-solid fa-graduation-cap shrink-0"></i>
+            <span id="setup-tutorial-btn-label" class="truncate">Tutorial</span>
           </button>
-          <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
-            <span>Close Window</span>
+          <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+            <span class="truncate">Close Window</span>
           </button>
         </div>
       </div>
 
-      <div id="game-mode-settings-panel" class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/10 to-pink-500/10 border border-emerald-400/40 dark:border-emerald-500/40 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <div id="game-mode-settings-panel" class="p-3.5 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/10 to-pink-500/10 border border-emerald-400/40 dark:border-emerald-500/40 space-y-3.5">
+        <div class="w-full">
           <input id="game-mode-enabled-checkbox" type="checkbox" onchange="onGameModeToggleCheckbox(this.checked)" class="sr-only" aria-hidden="true" tabindex="-1">
-          <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80">
-            <button type="button" id="setup-party-mode-btn" onclick="setSetupGameMode(false)" aria-pressed="true" class="btn-3d-metallic-purple px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none">
+          <div class="w-full grid grid-cols-2 gap-2.5 p-2 rounded-2xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80 shadow-inner">
+            <button type="button" id="setup-party-mode-btn" onclick="setSetupGameMode(false)" aria-pressed="true" class="btn-3d-metallic-purple w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation">
               <i class="fa-solid fa-champagne-glasses"></i>
               <span>Party Mode</span>
               <span id="setup-party-active-pill" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
             </button>
-            <button type="button" id="setup-game-mode-btn" onclick="setSetupGameMode(true)" aria-pressed="false" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-85">
+            <button type="button" id="setup-game-mode-btn" onclick="setSetupGameMode(true)" aria-pressed="false" class="btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75">
               <i class="fa-solid fa-gamepad"></i>
               <span>Game Mode</span>
               <span id="setup-game-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-slate-950/25 text-[9px] font-black uppercase tracking-wider">Active</span>
             </button>
           </div>
-          <span id="game-mode-player-count-badge" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-indigo-600/20 text-indigo-700 dark:text-cyan-300">
-            3 / 10 Players
-          </span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-3 gap-2.5 items-end">
           <div>
-            <label for="game-rounds-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            <label for="game-rounds-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               How Many Rounds
             </label>
-            <input id="game-rounds-input" type="number" min="1" max="99" value="5" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+            <input id="game-rounds-input" type="number" min="1" max="99" value="5" class="setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center">
           </div>
           <div>
-            <label for="game-qpr-input" class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1 flex items-center gap-1">
+            <label for="game-qpr-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center justify-center gap-1">
               <span>Questions / Round</span>
               <i id="game-qpr-lock-icon" class="hidden fa-solid fa-lock text-[9px] text-amber-500" title="Locked to 1 per round in Knockaboom, Langafun &amp; Puzzlaroo"></i>
             </label>
-            <input id="game-qpr-input" type="number" min="1" max="25" value="1" class="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500">
+            <input id="game-qpr-input" type="number" min="1" max="25" value="1" class="setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center">
           </div>
           <div>
-            <span class="block text-[10px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+            <span class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Points / Card
             </span>
-            <button type="button" id="gm-points-range-box" onclick="togglePointsRangeEditor()" aria-expanded="false" title="Click to set rounded Points / Card range (100 - 10,000 in steps of 100)" class="btn-3d-metallic-amber w-full rounded-xl px-2.5 py-1.5 text-[11px] font-black flex items-center justify-between gap-1 cursor-pointer select-none">
+            <button type="button" id="gm-points-range-box" onclick="togglePointsRangeEditor()" aria-expanded="false" title="Click to set rounded Points / Card range (100 - 10,000 in steps of 100)" class="btn-3d-metallic-amber w-full min-h-[42px] rounded-xl px-2.5 py-2 text-[11px] font-black flex items-center justify-between gap-1 cursor-pointer select-none touch-manipulation">
               <span id="gm-points-range-text" class="truncate"><i class="fa-solid fa-dice mr-1"></i>100 - 10,000</span>
               <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-slate-950/25 text-white shrink-0 flex items-center gap-0.5">
                 <i class="fa-solid fa-sliders"></i>
@@ -4592,24 +4664,26 @@
           </p>
         </div>
 
-        <div class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+        <div class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25 space-y-2">
+          <div class="flex flex-col items-center justify-center text-center gap-0.5">
+            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-clone text-indigo-500 dark:text-cyan-400"></i>
-              <span id="setup-card-view-label">Card Mode</span>
+              <span id="setup-card-view-label">Card Count</span>
             </span>
             <span id="setup-card-view-knock-note" class="hidden text-[10px] font-bold text-amber-600 dark:text-amber-300">(Knockaboom uses Doors)</span>
             <span id="setup-card-view-puzzlaroo-note" class="hidden text-[10px] font-bold text-cyan-600 dark:text-cyan-300">(Each card breaks into 6 3D pieces!)</span>
           </div>
-          <div class="inline-flex items-center gap-2 p-1.5 rounded-xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80">
-            <button type="button" id="setup-view-1-btn" onclick="setLayoutViewFromSetup(1)" aria-pressed="false" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-85">
+          <div class="w-full grid grid-cols-2 gap-2.5 p-2 rounded-2xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80 shadow-inner">
+            <button type="button" id="setup-view-1-btn" onclick="setLayoutViewFromSetup(1)" aria-pressed="false" class="btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75">
               <i class="fa-solid fa-square"></i>
               <span id="setup-view-1-label">Single Card</span>
+              <span id="setup-view-1-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
               <span id="setup-mobile-best-badge" class="hidden px-1.5 py-0.5 rounded-md bg-emerald-400/95 text-slate-950 text-[9px] font-black uppercase tracking-wider leading-none">Best on Mobile</span>
             </button>
-            <button type="button" id="setup-view-4-btn" onclick="setLayoutViewFromSetup(4)" aria-pressed="true" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none">
+            <button type="button" id="setup-view-4-btn" onclick="setLayoutViewFromSetup(4)" aria-pressed="true" class="btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95">
               <i class="fa-solid fa-table-cells-large"></i>
               <span id="setup-view-4-label">4 Cards</span>
+              <span id="setup-view-4-active-pill" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
             </button>
           </div>
         </div>
@@ -4748,21 +4822,21 @@
         </table>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 pb-1">
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="scores-add-btn" onclick="addScoreRow('', 0)" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl font-black text-xs flex items-center gap-1.5 cursor-pointer select-none">
+      <div class="pt-2.5 pb-1 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+        <div class="w-full grid grid-cols-2 gap-2.5">
+          <button id="scores-add-btn" onclick="addScoreRow('', 0)" class="btn-3d-metallic-slate w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
             <i class="fa-solid fa-plus text-cyan-200"></i> Add User
           </button>
-          <button id="scores-expand-10-btn" onclick="expandRowsToMaxPlayers()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-xs flex items-center gap-1.5 cursor-pointer select-none" title="Expand rows up to 10 players">
+          <button id="scores-expand-10-btn" onclick="expandRowsToMaxPlayers()" class="btn-3d-metallic-blue w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation" title="Expand rows up to 10 players">
             <i class="fa-solid fa-users-plus"></i> Fill 10 Slots
           </button>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" onclick="endGameAndReturnToPartyMode()" class="btn-3d-metallic-red px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer select-none">
+        <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
+          <button type="button" onclick="endGameAndReturnToPartyMode()" class="btn-3d-metallic-red w-full min-h-[44px] px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation">
             End Game
           </button>
-          <button id="scores-clear-btn" onclick="clearAllScores()" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer select-none">Clear All</button>
-          <button id="scores-save-btn" onclick="saveAndApplyScores()" class="btn-3d-metallic-blue px-4 py-1.5 rounded-xl font-black text-xs cursor-pointer select-none">Save &amp; Apply</button>
+          <button id="scores-clear-btn" onclick="clearAllScores()" class="btn-3d-metallic-slate w-full min-h-[44px] px-2 sm:px-3 py-2 rounded-xl text-[11px] sm:text-xs font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation">Clear All</button>
+          <button id="scores-save-btn" onclick="saveAndApplyScores()" class="btn-3d-metallic-blue w-full min-h-[44px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation">Save &amp; Apply</button>
         </div>
       </div>
     </div>
@@ -5503,7 +5577,7 @@
             Close Window
           </button>
         </div>
-        <div id="saved-topics-list" class="space-y-2.5 overflow-y-auto max-h-[70vh] pr-1"></div>
+        <div id="saved-topics-list" class="space-y-2.5 overflow-y-auto max-h-[70vh] pr-1 custom-scroll"></div>
       </div>
       <div class="pt-3 pb-1 border-t border-slate-200 dark:border-slate-800">
         <button id="favorites-clear-btn" onclick="clearAllFavorites()" class="btn-3d-metallic-red w-full py-2 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer select-none">
@@ -8182,10 +8256,10 @@
       var isGameActive = cb ? Boolean(cb.checked) : Boolean(gameState.enabled);
       if (isGameActive && (!gameState.roundStarted || scoresModalOpenedForGameMode)) {
         saveBtn.innerText = t("saveStartGame");
-        saveBtn.className = "btn-3d-metallic-emerald px-4 py-1.5 rounded-xl font-black text-xs cursor-pointer select-none";
+        saveBtn.className = "btn-3d-metallic-emerald w-full min-h-[44px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation";
       } else {
         saveBtn.innerText = t("saveApply");
-        saveBtn.className = "btn-3d-metallic-blue px-4 py-1.5 rounded-xl font-black text-xs cursor-pointer select-none";
+        saveBtn.className = "btn-3d-metallic-blue w-full min-h-[44px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation";
       }
     }
 
@@ -8529,7 +8603,7 @@
         qprInput.readOnly = true;
         qprInput.setAttribute("aria-disabled", "true");
         qprInput.title = "Locked to 1 per round in Knockaboom, Langafun & Puzzlaroo";
-        qprInput.className = "w-full bg-slate-100 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/70 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-400 dark:text-slate-500 opacity-75 cursor-not-allowed select-none";
+        qprInput.className = "setup-recessed-input setup-recessed-input-locked w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center select-none";
         if (lockIcon) lockIcon.classList.remove("hidden");
       } else {
         qprInput.disabled = false;
@@ -8543,7 +8617,7 @@
           qprInput.value = Math.max(1, Math.min(25, parseInt(qprInput.value) || parseInt(gameState.questionsPerRound) || 1));
         }
         qprInput.title = "Number of questions per round (1 - 25)";
-        qprInput.className = "w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-500";
+        qprInput.className = "setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center";
         if (lockIcon) lockIcon.classList.add("hidden");
       }
     }
@@ -8636,8 +8710,8 @@
 
       if (partySetupBtn) {
         partySetupBtn.className = !isGameOn
-          ? "btn-3d-metallic-purple px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none ring-2 ring-amber-300/85"
-          : "btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-80";
+          ? "btn-3d-metallic-purple w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-amber-300/90"
+          : "btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75";
         partySetupBtn.setAttribute("aria-pressed", !isGameOn ? "true" : "false");
       }
       if (partyActivePill) {
@@ -8646,8 +8720,8 @@
 
       if (gameSetupBtn) {
         gameSetupBtn.className = isGameOn
-          ? "btn-3d-metallic-emerald px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none ring-2 ring-emerald-200/90"
-          : "btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-80";
+          ? "btn-3d-metallic-emerald w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/95"
+          : "btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75";
         gameSetupBtn.setAttribute("aria-pressed", isGameOn ? "true" : "false");
       }
       if (gameActivePill) {
@@ -8658,24 +8732,32 @@
       var pActive = isPuzzlarooActive();
       var v1Btn = document.getElementById("setup-view-1-btn");
       var v4Btn = document.getElementById("setup-view-4-btn");
+      var v1ActivePill = document.getElementById("setup-view-1-active-pill");
+      var v4ActivePill = document.getElementById("setup-view-4-active-pill");
       var kNote = document.getElementById("setup-card-view-knock-note");
       var pNote = document.getElementById("setup-card-view-puzzlaroo-note");
       if (kNote) kNote.classList.toggle("hidden", !kActive);
       if (pNote) pNote.classList.toggle("hidden", !pActive || kActive);
 
+      var active1 = !kActive && cardCountView === 1;
+      var active4 = !kActive && cardCountView === 4;
       if (v1Btn) {
-        var active1 = !kActive && cardCountView === 1;
         v1Btn.className = active1
-          ? "btn-3d-metallic-blue px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none ring-2 ring-cyan-200/90"
-          : "btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-80";
+          ? "btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95"
+          : "btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75";
         v1Btn.setAttribute("aria-pressed", active1 ? "true" : "false");
       }
+      if (v1ActivePill) {
+        v1ActivePill.classList.toggle("hidden", !active1);
+      }
       if (v4Btn) {
-        var active4 = !kActive && cardCountView === 4;
         v4Btn.className = active4
-          ? "btn-3d-metallic-blue px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none ring-2 ring-cyan-200/90"
-          : "btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black flex items-center gap-1.5 cursor-pointer select-none opacity-80";
+          ? "btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95"
+          : "btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75";
         v4Btn.setAttribute("aria-pressed", active4 ? "true" : "false");
+      }
+      if (v4ActivePill) {
+        v4ActivePill.classList.toggle("hidden", !active4);
       }
 
       var lingoNote = document.getElementById("gm-points-lingo-note");
