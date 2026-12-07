@@ -65,15 +65,28 @@
     .dark .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
     #app-top-header {
       padding-top: env(safe-area-inset-top, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
     }
     #collapsed-menu-restore-bar {
-      padding-top: calc(0.375rem + env(safe-area-inset-top, 0px));
+      padding-top: calc(0.3rem + env(safe-area-inset-top, 0px));
+      padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+    }
+    #main-content-area {
+      padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
     }
     #toast-container {
       top: calc(4rem + env(safe-area-inset-top, 0px));
     }
     #drawer-content {
       padding-top: max(1.25rem, env(safe-area-inset-top, 0px));
+    }
+    footer {
+      padding-bottom: max(0.375rem, env(safe-area-inset-bottom, 0px));
+      padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
     }
 
     #language-select,
@@ -3275,6 +3288,200 @@
       .tut-coachmark-card {
         transition: none !important;
       }
+      .expand-tab-attention {
+        animation: none !important;
+      }
+    }
+
+    @keyframes expandTabAttention {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45), 0 0 0 0 rgba(34, 211, 238, 0.65);
+      }
+      30% {
+        transform: scale(1.07);
+        box-shadow: 0 10px 26px rgba(37, 99, 235, 0.65), 0 0 0 8px rgba(34, 211, 238, 0);
+      }
+      60% {
+        transform: scale(1.04);
+        box-shadow: 0 8px 22px rgba(56, 189, 248, 0.55), 0 0 0 4px rgba(34, 211, 238, 0.25);
+      }
+    }
+
+    .expand-tab-attention {
+      animation: expandTabAttention 0.9s ease-in-out 2;
+    }
+
+    /* Mobile App Portrait & Landscape Viewport Fit Optimizations */
+    html.vp-mobile-portrait #main-content-area {
+      padding-top: 0.2rem;
+      padding-bottom: 0.25rem;
+    }
+    html.vp-mobile-portrait #single-card-stage {
+      gap: 0.55rem;
+    }
+    html.vp-mobile-portrait #single-card-stage .card-container {
+      min-height: 168px !important;
+    }
+    html.vp-mobile-portrait .glass-card.topic-card-front {
+      padding: 0.95rem 1rem !important;
+    }
+    html.vp-mobile-portrait #single-card-bomb-timer {
+      padding: 0.65rem 0.75rem;
+      gap: 0.4rem;
+    }
+    html.vp-mobile-portrait #single-card-bomb-timer .clock-3d-stage {
+      width: 108px;
+      height: 108px;
+    }
+    html.vp-mobile-portrait #single-card-bomb-timer .clock-3d-rig {
+      width: 106px;
+      height: 106px;
+    }
+    html.vp-mobile-portrait #single-card-bomb-timer .min-h-\[136px\] {
+      min-height: 108px !important;
+    }
+    html.vp-mobile-portrait #single-card-floating-ticker {
+      margin-top: 0.35rem;
+    }
+    html.vp-mobile-portrait #single-card-floating-ticker .floating-ticker-card {
+      padding-top: 0.35rem;
+      padding-bottom: 0.35rem;
+    }
+    html.vp-mobile-portrait #bottom-ad-slot {
+      min-height: 24px !important;
+      padding-top: 0.25rem !important;
+      padding-bottom: 0.1rem !important;
+    }
+    html.vp-mobile-compact.menu-is-collapsed #bottom-ad-slot {
+      display: none !important;
+    }
+
+    html.vp-mobile-landscape #main-content-area {
+      padding-top: 0.15rem;
+      padding-bottom: 0.15rem;
+    }
+    html.vp-mobile-landscape #main-content-area > div:first-of-type {
+      min-height: 0 !important;
+    }
+    html.vp-mobile-landscape #top-controls-row {
+      gap: 0.4rem;
+    }
+    html.vp-mobile-landscape #main-setup-cta-btn,
+    html.vp-mobile-landscape #main-flashy-round-display {
+      min-height: 46px !important;
+      padding: 0.35rem 0.75rem !important;
+    }
+    html.vp-mobile-landscape #four-card-round-bar,
+    html.vp-mobile-landscape #knockaroo-turn-banner,
+    html.vp-mobile-landscape #lingo-control-bar,
+    html.vp-mobile-landscape #puzzlaroo-control-bar {
+      padding: 0.35rem 0.65rem !important;
+      margin-top: 0.25rem !important;
+    }
+    html.vp-mobile-landscape #single-card-stage {
+      flex-direction: row !important;
+      align-items: stretch !important;
+      justify-content: center !important;
+      gap: 0.65rem !important;
+      padding-top: 0.1rem;
+      padding-bottom: 0.1rem;
+    }
+    html.vp-mobile-landscape #single-card-stage #topics-grid {
+      flex: 1 1 0%;
+      min-width: 0;
+      max-width: 100% !important;
+      padding-top: 0.1rem;
+      padding-bottom: 0.1rem;
+    }
+    html.vp-mobile-landscape #single-card-stage #topics-grid.grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.5rem !important;
+    }
+    html.vp-mobile-landscape.vp-knockaroo-wide #single-card-stage #topics-grid.grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    }
+    html.vp-mobile-landscape #single-card-stage .card-container {
+      min-height: 142px !important;
+    }
+    html.vp-mobile-landscape .glass-card.topic-card-front {
+      padding: 0.65rem 0.85rem !important;
+    }
+    html.vp-mobile-landscape .glass-card.puzzlaroo-card-static {
+      padding: 0.45rem 0.55rem !important;
+    }
+    html.vp-mobile-landscape .puzzlaroo-board-tray {
+      max-height: calc(100dvh - 150px);
+      width: auto !important;
+      max-width: 100%;
+    }
+    html.vp-mobile-landscape #single-card-stage #topics-grid.grid .puzzlaroo-board-tray {
+      max-height: calc(50dvh - 95px);
+    }
+    html.vp-mobile-landscape .tiktok-card-text {
+      font-size: clamp(0.95rem, 2.5vw, 1.3rem) !important;
+      line-height: 1.25 !important;
+    }
+    html.vp-mobile-landscape .knockaroo-door-frame {
+      min-height: 110px !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer {
+      width: 170px !important;
+      min-width: 160px;
+      padding: 0.45rem 0.55rem !important;
+      gap: 0.3rem !important;
+      justify-content: center !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer #bomb-timer-display {
+      font-size: 1.35rem !important;
+      line-height: 1.1 !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer #bomb-tension-status {
+      font-size: 10px !important;
+      margin-top: 0 !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer .clock-3d-stage {
+      width: 80px !important;
+      height: 80px !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer .clock-3d-rig,
+    html.vp-mobile-landscape #single-card-bomb-timer .nellie-exploded-placeholder {
+      width: 78px !important;
+      height: 78px !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer .min-h-\[136px\] {
+      min-height: 80px !important;
+      margin: 0 !important;
+    }
+    html.vp-mobile-landscape #single-card-bomb-timer button {
+      padding-top: 0.25rem !important;
+      padding-bottom: 0.25rem !important;
+      font-size: 10px !important;
+    }
+    html.vp-mobile-landscape #single-card-floating-ticker {
+      margin-top: 0.25rem !important;
+    }
+    html.vp-mobile-landscape #single-card-floating-ticker .floating-ticker-card {
+      padding: 0.25rem 0.35rem !important;
+    }
+    html.vp-mobile-landscape #floating-leaderboard-ticker {
+      font-size: 0.95rem !important;
+    }
+    html.vp-mobile-landscape #bottom-ad-slot {
+      display: none !important;
+    }
+    html.vp-mobile-landscape footer {
+      padding-top: 0.15rem !important;
+      padding-bottom: max(0.15rem, env(safe-area-inset-bottom, 0px)) !important;
+      font-size: 9px !important;
+    }
+    html.vp-mobile-landscape #welcome-modal-scroll,
+    html.vp-mobile-landscape #scores-modal-scroll,
+    html.vp-mobile-landscape #round-winner-modal > div:last-child,
+    html.vp-mobile-landscape #winner-celebration-modal > div:last-child,
+    html.vp-mobile-landscape #pwa-install-modal > div:last-child {
+      max-height: calc(100dvh - 1rem) !important;
+      padding: 0.75rem 1rem !important;
     }
   </style>
 </head>
@@ -3285,9 +3492,10 @@
 
   <!-- Collapsed Top Menu Restore Bar (Visible Only When Menu Is Collapsed) -->
   <div id="collapsed-menu-restore-bar" class="hidden relative z-40 w-full flex justify-center pt-1.5 pb-1 px-3 shrink-0">
-    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu and controls" aria-label="Expand top menu and controls" class="btn-3d-metallic-blue px-3.5 py-1 rounded-full text-[11px] font-black flex items-center gap-1.5 cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
-      <i class="fa-solid fa-angles-down text-cyan-200 text-[10px]"></i>
-      <span id="expand-menu-label">Show Menu</span>
+    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu and controls" aria-label="Expand top menu and controls" class="btn-3d-metallic-blue min-h-[40px] px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide flex items-center gap-2 cursor-pointer select-none shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-cyan-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
+      <i class="fa-solid fa-angles-down text-cyan-200 text-xs"></i>
+      <span id="expand-menu-label">Expand Menu</span>
+      <span id="expand-menu-context-pill" class="px-2 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/45 text-[10px] font-extrabold text-cyan-200 uppercase tracking-wider leading-none">1 Card</span>
     </button>
   </div>
 
@@ -5514,6 +5722,8 @@
     var ambientCameoInterval = null;
     var languageSwitchSeq = 0;
     var isTopMenuCollapsed = localStorage.getItem("nellieb_menu_collapsed") === "1";
+    var mobileAutoCollapseSuppressed = false;
+    var expandTabPulseTimer = null;
     var topicCache = {};
     try { topicCache = JSON.parse(localStorage.getItem("nellieb_cache") || "{}") || {}; } catch (e) { topicCache = {}; }
     var savedTopicsData = {};
@@ -6180,7 +6390,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Collapse",
-        expandMenu: "Show Menu",
+        expandMenu: "Expand Menu",
         podiumFull: "ALL PLAYERS",
         podiumShort: "PLAYERS",
         oneCard: "1 Card",
@@ -6334,7 +6544,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Ocultar",
-        expandMenu: "Mostrar Menú",
+        expandMenu: "Expandir Menú",
         podiumFull: "TODOS LOS JUGADORES",
         podiumShort: "JUGADORES",
         oneCard: "1 Carta",
@@ -6488,7 +6698,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Réduire",
-        expandMenu: "Afficher Menu",
+        expandMenu: "Déplier Menu",
         podiumFull: "TOUS LES JOUEURS",
         podiumShort: "JOUEURS",
         oneCard: "1 Carte",
@@ -6616,7 +6826,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Einklappen",
-        expandMenu: "Menü Zeigen",
+        expandMenu: "Menü Erweitern",
         podiumFull: "ALLE SPIELER",
         podiumShort: "SPIELER",
         oneCard: "1 Karte",
@@ -6744,7 +6954,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Recolher",
-        expandMenu: "Mostrar Menu",
+        expandMenu: "Expandir Menu",
         podiumFull: "TODOS OS JOGADORES",
         podiumShort: "JOGADORES",
         oneCard: "1 Carta",
@@ -6872,7 +7082,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Comprimi",
-        expandMenu: "Mostra Menu",
+        expandMenu: "Espandi Menu",
         podiumFull: "TUTTI I GIOCATORI",
         podiumShort: "GIOCATORI",
         oneCard: "1 Carta",
@@ -7000,7 +7210,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Dölj",
-        expandMenu: "Visa Meny",
+        expandMenu: "Expandera Meny",
         podiumFull: "ALLA SPELARE",
         podiumShort: "SPELARE",
         oneCard: "1 Kort",
@@ -7128,7 +7338,7 @@
         tiktokDesktop: "TikTok",
         tiktokMobile: "TikTok",
         collapseMenu: "Inklappen",
-        expandMenu: "Toon Menu",
+        expandMenu: "Menu Uitklappen",
         podiumFull: "ALLE SPELERS",
         podiumShort: "SPELERS",
         oneCard: "1 Kaart",
@@ -7823,6 +8033,7 @@
       setText("header-tiktok-desktop", t("tiktokDesktop"));
       setText("collapse-menu-label", t("collapseMenu"));
       setText("expand-menu-label", t("expandMenu"));
+      if (typeof updateExpandMenuContextPill === "function") updateExpandMenuContextPill();
       setText("floating-podium-label", t("podiumShort"));
       setText("view-label-1", t("oneCard"));
       setText("view-label-4", t("fourCards"));
@@ -9455,6 +9666,7 @@
     function handlePuzzlarooFlipAllBtn() {
       if (!isPuzzlarooActive() || puzzlarooState.exploding || puzzlarooState.celebrating) return;
       unlockAudioOnGesture();
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       var indices = [];
       for (var i = 0; i < cardCountView; i++) {
         indices.push(i);
@@ -10339,6 +10551,7 @@
       }
 
       unlockAudioOnGesture();
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       var currentPlayer = knockarooState.turnOrder[knockarooState.currentTurnIdx];
       if (!currentPlayer) return;
 
@@ -13507,6 +13720,7 @@
       updateToggleUI();
       updateGameModeUI();
       renderTopicCards();
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(true);
       showToast("🚪 Knockaboom! Direct Mode - Watch out for ⏰ Clockomizer!", "success");
     }
 
@@ -16250,6 +16464,7 @@
         }
       }
 
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       bombRunning = true;
       bombEndTimestamp = Date.now() + (bombRemainingExact * 1000);
       bombLastTickWhole = Math.ceil(bombRemainingExact);
@@ -17162,6 +17377,39 @@
       generateTopics();
     }
 
+    function updateExpandMenuContextPill() {
+      var pill = document.getElementById("expand-menu-context-pill");
+      if (!pill) return;
+      var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
+      var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
+      var lActive = typeof isLingoModeActive === "function" && isLingoModeActive();
+      var modeLabel = kActive
+        ? "Knockaboom"
+        : pActive
+          ? "Puzzlaroo"
+          : lActive
+            ? "Langafun"
+            : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
+      if (gameState && gameState.enabled) {
+        pill.innerText = modeLabel + " • R" + gameState.currentRound + "/" + gameState.totalRounds;
+      } else {
+        pill.innerText = modeLabel;
+      }
+    }
+
+    function pulseExpandMenuTab() {
+      var btn = document.getElementById("expand-header-btn");
+      if (!btn) return;
+      btn.classList.remove("expand-tab-attention");
+      void btn.offsetWidth;
+      btn.classList.add("expand-tab-attention");
+      if (expandTabPulseTimer) clearTimeout(expandTabPulseTimer);
+      expandTabPulseTimer = setTimeout(function() {
+        btn.classList.remove("expand-tab-attention");
+        expandTabPulseTimer = null;
+      }, 1900);
+    }
+
     function applyTopMenuCollapsedUI() {
       var headerEl = document.getElementById("app-top-header");
       var restoreBar = document.getElementById("collapsed-menu-restore-bar");
@@ -17178,6 +17426,10 @@
       if (headerEl) headerEl.classList.toggle("hidden", isTopMenuCollapsed);
       if (controlsRow) controlsRow.classList.toggle("hidden", isTopMenuCollapsed);
       if (restoreBar) restoreBar.classList.toggle("hidden", !isTopMenuCollapsed);
+      if (document.documentElement) {
+        document.documentElement.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
+      }
+      updateExpandMenuContextPill();
 
       if (isTopMenuCollapsed) {
         if (lingoBar) lingoBar.classList.add("hidden");
@@ -17207,12 +17459,22 @@
         if (roundBar) roundBar.classList.add("mt-1.5");
         if (knockarooBanner) knockarooBanner.classList.add("mt-1.5");
       }
-      if (typeof updateMobileSingleCardTipUI === "function") updateMobileSingleCardTipUI();
+      if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
+      else if (typeof updateMobileSingleCardTipUI === "function") updateMobileSingleCardTipUI();
     }
 
-    function toggleTopMenuCollapsed(collapsed) {
-      isTopMenuCollapsed = Boolean(collapsed);
-      localStorage.setItem("nellieb_menu_collapsed", isTopMenuCollapsed ? "1" : "0");
+    function toggleTopMenuCollapsed(collapsed, opts) {
+      var nextCollapsed = Boolean(collapsed);
+      var isAuto = Boolean(opts && opts.auto);
+      isTopMenuCollapsed = nextCollapsed;
+      if (isAuto) {
+        if (nextCollapsed) pulseExpandMenuTab();
+      } else {
+        mobileAutoCollapseSuppressed = !nextCollapsed;
+        try {
+          localStorage.setItem("nellieb_menu_collapsed", isTopMenuCollapsed ? "1" : "0");
+        } catch (e) {}
+      }
       applyTopMenuCollapsedUI();
     }
 
@@ -17567,6 +17829,7 @@
     function handleCardTap(e, index) {
       if ((_lastLingoSpeakTapAt && (Date.now() - _lastLingoSpeakTapAt) < 550) || (e && e.target && e.target.closest && (e.target.closest(".lingo-speak-btn") || e.target.closest("button") || e.target.closest("a")))) return;
       unlockAudioOnGesture();
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
 
       if (isPuzzlarooActive()) {
         if (puzzlarooState.exploding) return;
@@ -18193,6 +18456,9 @@
         scheduleCardCameoOnDeckBack(0, 380);
       }
       toggleScoresModal(false);
+      if (typeof autoCollapseForMobilePlay === "function") {
+        autoCollapseForMobilePlay(Boolean(startingGame || kActive || pActive));
+      }
       if (kActive && knockStartedFresh) {
         showToast("🚪 Knockaboom! Round " + gameState.currentRound + " - " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
       } else if (kActive && knockSyncResult) {
@@ -19007,9 +19273,59 @@
       updateMobileSingleCardTipUI();
     }
 
-    window.addEventListener("resize", updateMobileSingleCardTipUI);
+    function isMobileAppViewport() {
+      try {
+        var w = window.innerWidth || document.documentElement.clientWidth || 1024;
+        var h = window.innerHeight || document.documentElement.clientHeight || 768;
+        if (isMobileSuggestedDevice()) return true;
+        if (h <= 560 && w <= 1024) return true;
+        if (typeof isStandalonePwa === "function" && isStandalonePwa() && w <= 1024) return true;
+        return false;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function autoCollapseForMobilePlay(forceUnsuppress) {
+      if (forceUnsuppress) mobileAutoCollapseSuppressed = false;
+      if (!isMobileAppViewport() || mobileAutoCollapseSuppressed || isTopMenuCollapsed) return false;
+      var tutOverlay = document.getElementById("tutorial-spotlight-overlay");
+      if (tutOverlay && !tutOverlay.classList.contains("hidden")) return false;
+      var welcomeModal = document.getElementById("welcome-tutorial-modal");
+      if (welcomeModal && !welcomeModal.classList.contains("hidden")) return false;
+      toggleTopMenuCollapsed(true, { auto: true });
+      return true;
+    }
+
+    function syncViewportOrientationUI() {
+      try {
+        var root = document.documentElement;
+        if (root) {
+          var w = window.innerWidth || root.clientWidth || 1024;
+          var h = window.innerHeight || root.clientHeight || 768;
+          var isLandscape = w > h;
+          var isMobilePortrait = !isLandscape && w <= 767;
+          var isMobileLandscape = isLandscape && h <= 560 && w <= 1024;
+          var isCompactMobile = isMobilePortrait || isMobileLandscape;
+          var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
+          var kWide = Boolean(isMobileLandscape && kActive && typeof knockarooState !== "undefined" && knockarooState.doors && knockarooState.doors.length >= 3);
+
+          root.classList.toggle("vp-mobile-portrait", isMobilePortrait);
+          root.classList.toggle("vp-mobile-landscape", isMobileLandscape);
+          root.classList.toggle("vp-mobile-compact", isCompactMobile);
+          root.classList.toggle("vp-knockaroo-wide", kWide);
+          root.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
+        }
+      } catch (e) {}
+      updateMobileSingleCardTipUI();
+    }
+
+    window.addEventListener("resize", syncViewportOrientationUI);
+    window.addEventListener("orientationchange", function() {
+      setTimeout(syncViewportOrientationUI, 120);
+    });
     syncThemeColorMeta();
-    updateMobileSingleCardTipUI();
+    syncViewportOrientationUI();
 
     function updatePwaInstallUI() {
       var standalone = isStandalonePwa();
