@@ -1,5 +1,5 @@
 /* Nellie B - FlipChatPlay Service Worker */
-const CACHE_VERSION = "flipchatplay-v1";
+const CACHE_VERSION = "flipchatplay-v5";
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
