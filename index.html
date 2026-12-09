@@ -3726,6 +3726,8 @@
     }
     html.vp-mobile-landscape #four-card-round-bar,
     html.vp-mobile-landscape #knockaroo-turn-banner,
+    html.vp-mobile-landscape #mazaroo-turn-banner,
+    html.vp-mobile-landscape #mazaroo-control-bar,
     html.vp-mobile-landscape #lingo-control-bar,
     html.vp-mobile-landscape #puzzlaroo-control-bar {
       padding: 0.35rem 0.65rem !important;
@@ -3830,10 +3832,26 @@
     html.vp-mobile-landscape #welcome-modal-scroll,
     html.vp-mobile-landscape #scores-modal-scroll,
     html.vp-mobile-landscape #round-winner-modal > div:last-child,
-    html.vp-mobile-landscape #winner-celebration-modal > div:last-child,
     html.vp-mobile-landscape #pwa-install-modal > div:last-child {
       max-height: calc(100dvh - 1rem) !important;
       padding: 0.75rem 1rem !important;
+    }
+    html.vp-mobile-landscape #mazaroo-pass-play-modal > div:last-child {
+      max-height: calc(100dvh - 0.65rem) !important;
+      padding: 0.6rem 0.85rem !important;
+    }
+    html.vp-mobile-landscape #mazaroo-pass-play-modal > div:last-child > * + * {
+      margin-top: 0.45rem !important;
+    }
+    html.vp-mobile-landscape #mazaroo-pass-avatar-ring {
+      width: 50px !important;
+      height: 50px !important;
+    }
+    html.vp-mobile-landscape #mazaroo-pass-start-btn {
+      min-height: 48px !important;
+      padding-top: 0.55rem !important;
+      padding-bottom: 0.55rem !important;
+      font-size: 1rem !important;
     }
 
     /* Langafun enlarged readable fonts on mobile & landscape */
@@ -3855,40 +3873,58 @@
       padding: 0.3rem 0.65rem !important;
     }
 
-    /* Mobile landscape: keep Winner Parade & Round-End buttons upper-left above characters */
+    /* Mobile landscape: anchor Winner Parade as dedicated bottom flex stage so upper-left buttons never push or overlap it */
     html.vp-mobile-landscape #winner-celebration-modal {
-      padding: 0.35rem !important;
+      padding: 0.25rem !important;
     }
     html.vp-mobile-landscape #winner-celebration-card {
-      max-height: calc(100dvh - 0.6rem) !important;
-      padding: 0.45rem 0.75rem 96px 0.75rem !important;
-      overflow-y: auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 0.25rem !important;
+      max-height: calc(100dvh - 0.5rem) !important;
+      padding: 0.4rem 0.75rem 0 0.75rem !important;
+      overflow: hidden !important;
     }
     html.vp-mobile-landscape #winner-celebration-card > * + * {
-      margin-top: 0.35rem !important;
+      margin-top: 0 !important;
+    }
+    html.vp-mobile-landscape #celebration-top-bar {
+      flex: 0 0 auto !important;
+      gap: 0.35rem !important;
+    }
+    html.vp-mobile-landscape #celebration-top-bar button {
+      padding: 0.26rem 0.6rem !important;
+      font-size: 11px !important;
     }
     html.vp-mobile-landscape #celebration-main-layout {
+      flex: 0 1 auto !important;
+      min-height: 0 !important;
       flex-direction: row !important;
-      flex-wrap: wrap !important;
-      align-items: flex-start !important;
-      justify-content: flex-start !important;
-      gap: 0.5rem !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 0.55rem !important;
+      overflow-y: auto !important;
+      padding-top: 0.1rem !important;
+      padding-bottom: 0.1rem !important;
     }
     html.vp-mobile-landscape #celebration-actions-wrap {
       order: -1 !important;
+      flex: 0 0 auto !important;
       width: auto !important;
-      max-width: 48% !important;
+      max-width: 44% !important;
       flex-direction: row !important;
       flex-wrap: wrap !important;
-      align-items: flex-start !important;
+      align-items: center !important;
       justify-content: flex-start !important;
-      align-self: flex-start !important;
+      align-self: center !important;
       gap: 0.3rem !important;
       padding-bottom: 0 !important;
     }
     html.vp-mobile-landscape #celebration-actions-wrap button {
       width: auto !important;
-      padding: 0.35rem 0.6rem !important;
+      padding: 0.32rem 0.58rem !important;
       font-size: 11px !important;
     }
     html.vp-mobile-landscape #celebration-final-round-actions {
@@ -3896,30 +3932,77 @@
       width: auto !important;
       gap: 0.3rem !important;
     }
+    html.vp-mobile-landscape #celebration-trophy-wrap {
+      order: 0 !important;
+      flex: 0 0 auto !important;
+    }
     html.vp-mobile-landscape #celebration-trophy-box {
-      width: 52px !important;
-      height: 52px !important;
-      border-radius: 0.9rem !important;
-    }
-    html.vp-mobile-landscape #celebration-trophy-icon {
-      font-size: 1.5rem !important;
-    }
-    html.vp-mobile-landscape #celebration-avatar-ring {
       width: 44px !important;
       height: 44px !important;
+      border-radius: 0.75rem !important;
     }
-    html.vp-mobile-landscape #celebration-winner-name {
+    html.vp-mobile-landscape #celebration-trophy-icon {
       font-size: 1.25rem !important;
     }
+    html.vp-mobile-landscape #celebration-avatar-ring {
+      width: 40px !important;
+      height: 40px !important;
+    }
+    html.vp-mobile-landscape #celebration-winner-name {
+      font-size: clamp(1rem, 2.8vw, 1.35rem) !important;
+      line-height: 1.1 !important;
+    }
     html.vp-mobile-landscape #celebration-identity-wrap {
+      order: 1 !important;
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
       align-items: flex-start !important;
-      gap: 0.25rem !important;
+      text-align: left !important;
+      gap: 0.2rem !important;
+    }
+    html.vp-mobile-landscape #celebration-identity-top {
+      justify-content: flex-start !important;
+      gap: 0.45rem !important;
+      width: 100% !important;
     }
     html.vp-mobile-landscape #celebration-pills-row {
       justify-content: flex-start !important;
+      gap: 0.25rem !important;
+    }
+    html.vp-mobile-landscape #celebration-points-earned,
+    html.vp-mobile-landscape #celebration-stacy-heist-pill {
+      font-size: 10.5px !important;
+      padding: 0.15rem 0.55rem !important;
+      white-space: normal !important;
+      text-align: left !important;
     }
     html.vp-mobile-landscape #winner-host-stage {
-      height: 92px !important;
+      position: relative !important;
+      bottom: auto !important;
+      left: auto !important;
+      right: auto !important;
+      flex: 0 0 auto !important;
+      width: calc(100% + 1.5rem) !important;
+      margin: 0.15rem -0.75rem 0 -0.75rem !important;
+      height: clamp(134px, 41dvh, 174px) !important;
+      border-radius: 0 0 1.35rem 1.35rem !important;
+      overflow: hidden !important;
+    }
+    html.vp-mobile-landscape .walking-character .host-speech-bubble {
+      top: -12px !important;
+      font-size: 11px !important;
+    }
+    html.vp-mobile-landscape .stacy-speech-bubble {
+      top: -15px !important;
+      font-size: 10px !important;
+    }
+    html.vp-mobile-landscape .parade-player-badge {
+      top: -20px !important;
+      font-size: 10px !important;
+    }
+    html.vp-mobile-landscape .parade-nellie-badge {
+      top: auto !important;
+      bottom: -2px !important;
     }
     html.vp-mobile-landscape #round-winner-modal {
       padding: 0.35rem !important;
@@ -5488,7 +5571,7 @@
             Player 1
           </h2>
           <p id="mazaroo-pass-instructions" class="text-xs sm:text-sm font-semibold text-amber-100/90 max-w-md mx-auto leading-snug pt-0.5">
-            Hand the phone, tablet, or mouse to this player. Grab the Golden Ankh for bonus points, avoid the slow sand, and reach the Exit before Clockomizer hits zero!
+            Hand the phone, tablet, or mouse to this player. Highest points wins the round (even if you take longer grabbing the ☥ Ankh!), and points stay on the board for Stacy Mode!
           </p>
         </div>
 
@@ -5531,7 +5614,7 @@
       <div id="winner-card-scene-glow" class="winner-card-scene-glow" aria-hidden="true"></div>
       <div id="celebration-fanfare-strip" class="relative z-10 hidden fanfare-glow-bar h-1.5 w-full rounded-full"></div>
 
-      <div class="relative z-10 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300 w-full">
+      <div id="celebration-top-bar" class="relative z-10 flex items-center justify-between gap-2 text-[10px] sm:text-xs font-black uppercase tracking-widest text-amber-300 w-full">
         <span id="celebration-round-badge" class="flex-1 min-w-0 text-left break-words">ROUND WINNER</span>
         <button type="button" onclick="closeWinnerCelebrationModal()" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs normal-case tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
           <span>Close Window</span>
@@ -11724,11 +11807,28 @@
       var bestRoundPts = -1;
       var bestElapsed = 999999;
 
+      // Always keep scoreboard sorted by highest accumulated points (tie-break: higher round pts, then faster time)
+      if (sessionScores.length > 1) {
+        sessionScores.sort(function(a, b) {
+          var diffTotal = (parseInt(b.points) || 0) - (parseInt(a.points) || 0);
+          if (diffTotal !== 0) return diffTotal;
+          var rA = (typeof mazarooTurnState.roundScores[a.name] === "number") ? mazarooTurnState.roundScores[a.name] : 0;
+          var rB = (typeof mazarooTurnState.roundScores[b.name] === "number") ? mazarooTurnState.roundScores[b.name] : 0;
+          if (rB !== rA) return rB - rA;
+          var dA = mazarooTurnState.roundDetails[a.name];
+          var dB = mazarooTurnState.roundDetails[b.name];
+          var tA = (dA && typeof dA.elapsedSec === "number") ? dA.elapsedSec : 999999;
+          var tB = (dB && typeof dB.elapsedSec === "number") ? dB.elapsedSec : 999999;
+          return tA - tB;
+        });
+      }
+
       if (wasFinalRound && sessionScores.length > 0) {
         winnerPlayer = sessionScores[0];
         var recFinalPts = mazarooTurnState.roundScores[winnerPlayer.name];
         bestRoundPts = (typeof recFinalPts === "number") ? recFinalPts : 0;
       } else {
+        // Most points in the round ALWAYS wins; even if they finished in a longer time! Time only breaks exact point ties.
         for (var i = 0; i < mazarooTurnState.turnOrder.length; i++) {
           var pName = mazarooTurnState.turnOrder[i];
           var rPts = mazarooTurnState.roundScores[pName];
@@ -11797,6 +11897,75 @@
         stacyHeist: stacyHeist,
         characterIdx: winnerCharIdx,
         avatar: getFunWinnerAvatar(winnerPlayer.name, newRank >= 0 ? newRank : 0)
+      };
+      openWinnerCelebrationModal(pendingWinnerCelebrationData);
+    }
+
+    function finishMazarooSinglePlayerRound(escaped, earnedPts, ankhPts) {
+      if (!isMazarooActive()) return;
+      if (mazarooTurnState.transitionTimer) {
+        clearTimeout(mazarooTurnState.transitionTimer);
+        mazarooTurnState.transitionTimer = null;
+      }
+      if (mazarooState.celebrateTimer) {
+        clearTimeout(mazarooState.celebrateTimer);
+        mazarooState.celebrateTimer = null;
+      }
+      pauseBombTimerSilently();
+      stopMazarooLoop(true);
+      closeMazarooPassPlayModal();
+      mazarooTurnState.roundComplete = true;
+
+      var ptsEarned = escaped ? Math.max(0, Number(earnedPts) || Number(cardPointValues[0]) || Number(gameState.pointsPerRound) || 0) : 0;
+      var completedRoundNum = gameState.currentRound;
+      var wasFinalRound = completedRoundNum >= gameState.totalRounds;
+
+      var winnerPlayer = null;
+      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+        winnerPlayer = sessionScores[0];
+        if (ptsEarned > 0) {
+          winnerPlayer.points = (parseInt(winnerPlayer.points) || 0) + ptsEarned;
+        }
+        sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+        localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+        renderLeaderboardTicker();
+      } else {
+        winnerPlayer = { name: "Explorer", points: ptsEarned, characterIdx: 0 };
+      }
+
+      var stacyHeist = null;
+      if (wasFinalRound && Number(gameState.stacyMode) === 1) {
+        stacyHeist = {
+          victimName: sessionScores.length > 1 ? sessionScores[sessionScores.length - 1].name : "Last Place",
+          stolenAmount: 0,
+          winnerName: winnerPlayer.name
+        };
+      }
+
+      mazarooState.variantIndex = (mazarooState.variantIndex + 1) % 1000;
+      saveMazarooVariantIndex(mazarooState.variantIndex);
+      if (ptsEarned > 0) {
+        gameState.pointsPerRound = ptsEarned;
+      }
+      saveGameState();
+
+      var rankIdx = Array.isArray(sessionScores) ? sessionScores.findIndex(function(p) { return p.name === winnerPlayer.name; }) : 0;
+      var winnerCharIdx = getEffectivePlayerCharacterIdx(winnerPlayer, rankIdx >= 0 ? rankIdx : 0);
+
+      advanceRoundCounterAfterWinner();
+
+      pendingWinnerCelebrationData = {
+        name: winnerPlayer.name,
+        pointsEarned: ptsEarned,
+        totalPoints: parseInt(winnerPlayer.points) || ptsEarned,
+        roundNumber: completedRoundNum,
+        totalRounds: gameState.totalRounds,
+        isFinalRound: wasFinalRound,
+        isKnockaroo: false,
+        isMazaroo: true,
+        stacyHeist: stacyHeist,
+        characterIdx: winnerCharIdx,
+        avatar: getFunWinnerAvatar(winnerPlayer.name, rankIdx >= 0 ? rankIdx : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
     }
@@ -11938,14 +12107,7 @@
           return;
         }
         if (gameState.enabled) {
-          mazarooState.variantIndex = (mazarooState.variantIndex + 1) % 1000;
-          saveMazarooVariantIndex(mazarooState.variantIndex);
-          gameState.pointsPerRound = totalEarned;
-          saveGameState();
-          var winSub = ankhPts > 0
-            ? ("Maze Escaped + ☥ Ankh Bonus (+" + ankhPts.toLocaleString() + ")! 🏺")
-            : "Maze Escaped! 🏺";
-          openRoundWinnerModal(winSub);
+          finishMazarooSinglePlayerRound(true, totalEarned, ankhPts);
         } else {
           initMazarooMazeDeal(true);
           renderTopicCards();
@@ -13674,14 +13836,13 @@
         finishKnockarooRound();
         return;
       }
-      if (typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer() && typeof mazarooTurnState === "object" && mazarooTurnState.currentTurnIdx > 0) {
-        finishMazarooMultiPlayerRound();
+      if (isMazarooActive()) {
+        if (typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer()) {
+          finishMazarooMultiPlayerRound();
+        } else {
+          finishMazarooSinglePlayerRound(Boolean(mazarooState.won));
+        }
         return;
-      }
-      pauseBombTimerSilently();
-      if (typeof closeMazarooPassPlayModal === "function") closeMazarooPassPlayModal();
-      if (isMazarooActive() && typeof stopMazarooLoop === "function") {
-        stopMazarooLoop(false);
       }
       var summaryLabel = "Round " + gameState.currentRound + " Complete!";
       if (cardCountView === 1 && isLingoModeActive()) {
@@ -17654,7 +17815,7 @@
           steps: [
             "<strong>Slide your finger or move your mouse</strong> across the card (or use Arrow keys) to tilt it in 3D and roll the steel ball cleanly through corridors.",
             "Detour to grab the glowing <strong>☥ Golden Ankh</strong> for bonus points before exiting, steer through slow golden <strong>Sand</strong> patches, and reach the pulsing <strong>Exit Portal</strong>!",
-            "Reach the exit to celebrate! With <strong>2+ players</strong> in Game Mode, a <strong>Pass &amp; Play</strong> screen hands controls to the next player before crowning the round winner!"
+            "Reach the exit to celebrate! Highest <strong>points</strong> wins automatically (no winner picker needed, even if you took longer grabbing the ☥ Ankh), and points stay on the board so <strong>Stacy Mode</strong> can swipe &amp; gift them on the Final Round!"
           ]
         }
       ],
@@ -20109,6 +20270,10 @@
         stopMazarooLoop(false);
         if (typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer() && typeof handleMazarooTurnTimeout === "function") {
           handleMazarooTurnTimeout();
+          return;
+        }
+        if (gameState.enabled && typeof finishMazarooSinglePlayerRound === "function") {
+          finishMazarooSinglePlayerRound(Boolean(mazarooState.won), 0, 0);
           return;
         }
       }
