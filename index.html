@@ -3253,13 +3253,40 @@
     .setup-card-parade-window {
       position: relative;
       width: 100%;
-      height: 92px;
+      height: 104px;
       flex-shrink: 0;
       border-radius: 0.75rem;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.56) 76%, rgba(30, 41, 59, 0.88) 76%, rgba(2, 6, 23, 0.92) 100%);
       border: 1px solid rgba(125, 211, 252, 0.45);
       box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.72);
       overflow: hidden;
+    }
+    .setup-card-flip-cta {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.15rem 0.25rem;
+    }
+    .setup-card-flip-cta-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      line-height: 1.15;
+      color: #e0f2fe;
+      text-shadow: 0 1px 6px rgba(2, 6, 23, 0.85), 0 0 12px rgba(56, 189, 248, 0.45);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .setup-game-card-perspective:hover .setup-card-flip-cta-label {
+      color: #fef08a;
+      transform: scale(1.04);
     }
     .setup-card-summary-box {
       flex: 1 1 auto;
@@ -3312,24 +3339,54 @@
       box-shadow: 0 2px 0 #064e3b, 0 0 12px rgba(16, 185, 129, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
     @keyframes setupCardParadeMarch {
-      0% { transform: translate3d(-44px, 0, 0); opacity: 0; }
-      1.8% { opacity: 1; }
-      18.2% { opacity: 1; }
-      20% { transform: translate3d(195px, 0, 0); opacity: 0; }
-      100% { transform: translate3d(-44px, 0, 0); opacity: 0; }
+      0% { transform: translate3d(-78px, 0, 0); opacity: 0; }
+      1.6% { opacity: 1; }
+      17.4% { opacity: 1; }
+      19.2% { transform: translate3d(214px, 0, 0); opacity: 0; }
+      100% { transform: translate3d(-78px, 0, 0); opacity: 0; }
     }
     .setup-card-parade-walker {
       position: absolute;
       left: 0;
       bottom: 8px;
-      width: 44px;
-      height: 60px;
+      width: 46px;
+      height: 62px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
       pointer-events: none;
-      animation: setupCardParadeMarch 15s linear infinite;
+      animation: setupCardParadeMarch 16s linear infinite;
       will-change: transform, opacity;
+    }
+    .setup-card-parade-walker.is-nellie-walker {
+      bottom: 1px;
+      width: 78px;
+      height: 92px;
+      z-index: 4;
+    }
+    .setup-card-parade-walker.is-stacy-walker {
+      bottom: 2px;
+      width: 72px;
+      height: 96px;
+      z-index: 5;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .setup-stacy-quip {
+      position: relative;
+      margin-bottom: 1px;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fef08a, #fbcfe8);
+      color: #831843;
+      border: 1px solid #f472b6;
+      font-size: 8.5px;
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(2, 6, 23, 0.72);
+      pointer-events: none;
     }
     .setup-card-parade-window .parade-player-badge,
     .setup-card-parade-window .pet-floor-shadow {
@@ -3340,12 +3397,100 @@
       height: 60px;
     }
     .setup-card-parade-window .host-3d-rig {
-      width: 60px;
-      height: 60px;
+      width: 90px;
+      height: 90px;
+    }
+    .setup-card-parade-window .stacy-3d-rig {
+      width: 66px;
+      height: 62px;
+      margin: 0 auto;
     }
     .setup-card-parade-window .pet-3d-rig {
       width: 44px !important;
       height: 36px !important;
+    }
+    @keyframes setupEasterEggDash {
+      0% { transform: translate3d(-76px, 0, 0) scale(0.95); opacity: 0; }
+      8% { opacity: 1; }
+      50% { transform: translate3d(72px, -3px, 0) scale(1.06); opacity: 1; }
+      92% { opacity: 1; }
+      100% { transform: translate3d(218px, 0, 0) scale(0.95); opacity: 0; }
+    }
+    .setup-easter-egg-runner {
+      position: absolute;
+      left: 0;
+      bottom: 2px;
+      width: 78px;
+      height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      pointer-events: none;
+      z-index: 12;
+      animation: setupEasterEggDash 1.72s linear forwards;
+      will-change: transform, opacity;
+    }
+    .setup-easter-egg-runner .setup-easter-egg-tag {
+      margin-bottom: 1px;
+      padding: 1.5px 6px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: #451a03;
+      border: 1px solid #fffbeb;
+      font-size: 8.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.88);
+    }
+    @keyframes setupEasterEggGlowPulse {
+      0%, 100% {
+        border-color: #fde047;
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.9),
+          0 0 18px rgba(250, 204, 21, 0.85),
+          0 0 34px rgba(236, 72, 153, 0.72);
+      }
+      50% {
+        border-color: #f472b6;
+        box-shadow:
+          inset 0 2px 0 rgba(255, 255, 255, 0.95),
+          0 0 28px rgba(34, 211, 238, 0.92),
+          0 0 42px rgba(250, 204, 21, 0.9);
+      }
+    }
+    .setup-game-card-perspective.is-easter-egg-glow .setup-game-card-surface {
+      border-width: 2.5px;
+      animation: setupEasterEggGlowPulse 0.42s ease-in-out infinite;
+    }
+    .setup-game-card-perspective.is-easter-egg-glow .setup-card-parade-window {
+      border-color: #fde047;
+      background: linear-gradient(180deg, rgba(112, 26, 117, 0.84) 0%, rgba(180, 83, 9, 0.56) 76%, rgba(30, 41, 59, 0.92) 76%, rgba(2, 6, 23, 0.95) 100%);
+      box-shadow: inset 0 0 18px rgba(250, 204, 21, 0.52);
+    }
+    @keyframes setupEasterEggPop {
+      0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
+      20% { transform: translate(-50%, -12px) scale(1.12); opacity: 1; }
+      80% { transform: translate(-50%, -26px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -38px) scale(0.95); opacity: 0; }
+    }
+    .setup-easter-egg-pop {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      z-index: 30;
+      padding: 4px 10px;
+      border-radius: 0.65rem;
+      background: linear-gradient(135deg, #fef08a, #f59e0b);
+      color: #451a03;
+      border: 2px solid #ffffff;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.8), 0 0 18px rgba(250, 204, 21, 0.95);
+      pointer-events: none;
+      animation: setupEasterEggPop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes setupGuidePulseGlow {
       0%, 100% { box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.85), 0 0 18px rgba(34, 211, 238, 0.45); }
@@ -3362,8 +3507,15 @@
       .setup-guide-highlight,
       .setup-cta-pulse-text,
       .setup-guide-float-banner,
-      .setup-guide-down-arrow {
+      .setup-guide-down-arrow,
+      .setup-game-card-perspective.is-easter-egg-glow .setup-game-card-surface {
         animation: none !important;
+      }
+      .setup-easter-egg-runner {
+        animation: none !important;
+        left: 50%;
+        transform: translateX(-50%) !important;
+        opacity: 1 !important;
       }
       .setup-card-parade-walker {
         animation: none !important;
@@ -5606,15 +5758,15 @@
 
           <div class="setup-game-cards-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
             <!-- Card 1: Knockaboom! -->
-            <div id="game-mode-knockaroo-toggle" role="switch" aria-checked="false" aria-label="Knockaboom! game card — tap card to flip" tabindex="0" onclick="toggleSetupGameCardFlip('knockaroo')" onkeydown="handleSetupCardKeydown(event, 'knockaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div id="game-mode-knockaroo-toggle" role="switch" aria-checked="false" aria-label="Knockaboom! game card — Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('knockaroo')" onkeydown="handleSetupCardKeydown(event, 'knockaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
               <div class="setup-game-card-inner">
                 <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                   <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                     <span class="setup-card-3d-title">Knockaboom!</span>
                   </div>
-                  <div id="setup-card-parade-0" class="setup-card-parade-window w-full my-auto" aria-hidden="true"></div>
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-center text-cyan-200/80 leading-none">
-                    <i class="fa-solid fa-repeat mr-0.5"></i> Tap Card to Flip
+                  <div id="setup-card-parade-0" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                  <div class="setup-card-flip-cta">
+                    <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                   </div>
                   <button type="button" id="setup-card-activate-front-knockaroo" onclick="event.stopPropagation(); activateSetupGameCard('knockaroo');" class="setup-card-activate-btn">
                     Tap to Activate
@@ -5641,15 +5793,15 @@
             </div>
 
             <!-- Card 2: Langafun -->
-            <div id="game-mode-lingo-toggle" role="switch" aria-checked="false" aria-label="Langafun game card — tap card to flip" tabindex="0" onclick="toggleSetupGameCardFlip('lingo')" onkeydown="handleSetupCardKeydown(event, 'lingo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div id="game-mode-lingo-toggle" role="switch" aria-checked="false" aria-label="Langafun game card — Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('lingo')" onkeydown="handleSetupCardKeydown(event, 'lingo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
               <div class="setup-game-card-inner">
                 <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                   <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                     <span class="setup-card-3d-title">Langafun</span>
                   </div>
-                  <div id="setup-card-parade-1" class="setup-card-parade-window w-full my-auto" aria-hidden="true"></div>
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-center text-cyan-200/80 leading-none">
-                    <i class="fa-solid fa-repeat mr-0.5"></i> Tap Card to Flip
+                  <div id="setup-card-parade-1" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                  <div class="setup-card-flip-cta">
+                    <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                   </div>
                   <button type="button" id="setup-card-activate-front-lingo" onclick="event.stopPropagation(); activateSetupGameCard('lingo');" class="setup-card-activate-btn">
                     Tap to Activate
@@ -5681,15 +5833,15 @@
             </div>
 
             <!-- Card 3: Mazaroo! -->
-            <div id="game-mode-mazaroo-toggle" role="switch" aria-checked="false" aria-label="Mazaroo! game card — tap card to flip" tabindex="0" onclick="toggleSetupGameCardFlip('mazaroo')" onkeydown="handleSetupCardKeydown(event, 'mazaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div id="game-mode-mazaroo-toggle" role="switch" aria-checked="false" aria-label="Mazaroo! game card — Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('mazaroo')" onkeydown="handleSetupCardKeydown(event, 'mazaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
               <div class="setup-game-card-inner">
                 <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                   <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                     <span class="setup-card-3d-title">Mazaroo!</span>
                   </div>
-                  <div id="setup-card-parade-2" class="setup-card-parade-window w-full my-auto" aria-hidden="true"></div>
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-center text-cyan-200/80 leading-none">
-                    <i class="fa-solid fa-repeat mr-0.5"></i> Tap Card to Flip
+                  <div id="setup-card-parade-2" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                  <div class="setup-card-flip-cta">
+                    <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                   </div>
                   <button type="button" id="setup-card-activate-front-mazaroo" onclick="event.stopPropagation(); activateSetupGameCard('mazaroo');" class="setup-card-activate-btn">
                     Tap to Activate
@@ -5716,15 +5868,15 @@
             </div>
 
             <!-- Card 4: Puzzlaroo! -->
-            <div id="game-mode-puzzlaroo-toggle" role="switch" aria-checked="false" aria-label="Puzzlaroo! game card — tap card to flip" tabindex="0" onclick="toggleSetupGameCardFlip('puzzlaroo')" onkeydown="handleSetupCardKeydown(event, 'puzzlaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div id="game-mode-puzzlaroo-toggle" role="switch" aria-checked="false" aria-label="Puzzlaroo! game card — Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('puzzlaroo')" onkeydown="handleSetupCardKeydown(event, 'puzzlaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
               <div class="setup-game-card-inner">
                 <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                   <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                     <span class="setup-card-3d-title">Puzzlaroo!</span>
                   </div>
-                  <div id="setup-card-parade-3" class="setup-card-parade-window w-full my-auto" aria-hidden="true"></div>
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-center text-cyan-200/80 leading-none">
-                    <i class="fa-solid fa-repeat mr-0.5"></i> Tap Card to Flip
+                  <div id="setup-card-parade-3" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                  <div class="setup-card-flip-cta">
+                    <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                   </div>
                   <button type="button" id="setup-card-activate-front-puzzlaroo" onclick="event.stopPropagation(); activateSetupGameCard('puzzlaroo');" class="setup-card-activate-btn">
                     Tap to Activate
@@ -5751,15 +5903,15 @@
             </div>
 
             <!-- Card 5: Topicaroo -->
-            <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card — tap card to flip" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game col-span-2 sm:col-span-1 w-full text-left cursor-pointer select-none focus:outline-none">
+            <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card — Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game col-span-2 sm:col-span-1 w-full text-left cursor-pointer select-none focus:outline-none">
               <div class="setup-game-card-inner">
                 <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                   <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                     <span class="setup-card-3d-title">Topicaroo</span>
                   </div>
-                  <div id="setup-card-parade-4" class="setup-card-parade-window w-full my-auto" aria-hidden="true"></div>
-                  <div class="text-[9px] font-bold uppercase tracking-wider text-center text-cyan-200/80 leading-none">
-                    <i class="fa-solid fa-repeat mr-0.5"></i> Tap Card to Flip
+                  <div id="setup-card-parade-4" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                  <div class="setup-card-flip-cta">
+                    <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                   </div>
                   <button type="button" id="setup-card-activate-front-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
                     <i class="fa-solid fa-check"></i> Active
@@ -5785,6 +5937,8 @@
               </div>
             </div>
           </div>
+
+          <div id="setup-easter-egg-banner" class="hidden px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/25 via-fuchsia-500/20 to-amber-500/25 border-2 border-amber-300/80 text-white shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs"></div>
 
           <div id="setup-game-guide-banner" class="px-3 py-2 rounded-xl bg-slate-900/90 dark:bg-slate-950/90 border border-cyan-400/45 text-white flex flex-wrap items-center justify-between gap-2 text-[11px]">
             <div class="flex items-center gap-2 min-w-0">
@@ -9918,6 +10072,14 @@
     }
 
     var setupCardParadesRendered = false;
+    var SETUP_STACY_QUIPS = [
+      "Taking your points!",
+      "Mine now! $$$",
+      "Watch your points!",
+      "Save points for me!",
+      "Sneaky cash grab!"
+    ];
+
     function renderSetupCardParades(forceRebuild) {
       if (setupCardParadesRendered && !forceRebuild) {
         var existingCheck = document.getElementById("setup-card-parade-0");
@@ -9927,31 +10089,288 @@
       var cast = [
         { type: "nellie", name: "Nellie" },
         { type: "player", name: "Star", slot: 0 },
+        { type: "stacy", name: "Stacy" },
         { type: "player", name: "Bruno", slot: 10 },
         { type: "player", name: "Crown", slot: 2 },
         { type: "player", name: "Disco", slot: 6 },
         { type: "player", name: "Comet", slot: 11 }
       ];
+      var loopSec = 16;
       for (var c = 0; c < 5; c++) {
         var win = document.getElementById("setup-card-parade-" + c);
         if (!win) continue;
         var html = "";
         for (var k = 0; k < cast.length; k++) {
           var actor = cast[k];
-          var phaseStart = (c * 3 + k * 2.5) % 15;
-          var delaySec = -((15 - phaseStart) % 15);
+          var phaseStart = (c * 3.1 + k * (loopSec / cast.length)) % loopSec;
+          var delaySec = -((loopSec - phaseStart) % loopSec);
           var staticCls = (k === (c % cast.length)) ? " is-static-fallback" : "";
+          var roleCls = "";
           var charHtml = "";
           if (actor.type === "nellie") {
+            roleCls = " is-nellie-walker";
             charHtml = buildHostNellieSvg("flipchatplay_bus", "scpnh" + c + "k" + k, false);
+          } else if (actor.type === "stacy" && typeof buildHostStacySvg === "function") {
+            roleCls = " is-stacy-walker";
+            var quipText = SETUP_STACY_QUIPS[(c + k) % SETUP_STACY_QUIPS.length];
+            charHtml = '<span class="setup-stacy-quip">' + escapeHtml(quipText) + '</span>' + buildHostStacySvg("scpst" + c + "k" + k);
           } else {
-            charHtml = buildParadePlayerCharacterMarkup(actor.name, c * 6 + k, actor.slot, "flipchatplay_bus");
+            charHtml = buildParadePlayerCharacterMarkup(actor.name, c * cast.length + k, actor.slot, "flipchatplay_bus");
           }
-          html += '<div class="setup-card-parade-walker' + staticCls + '" style="animation-delay: ' + delaySec.toFixed(2) + 's;">' + charHtml + '</div>';
+          html += '<div class="setup-card-parade-walker' + roleCls + staticCls + '" style="animation-delay: ' + delaySec.toFixed(2) + 's;">' + charHtml + '</div>';
         }
         win.innerHTML = html;
       }
       setupCardParadesRendered = true;
+    }
+
+    var SETUP_EASTER_EGG_ORDER = ["knockaroo", "lingo", "mazaroo", "puzzlaroo", "topicaroo"];
+    var setupEasterEggState = {
+      loopActive: false,
+      active: false,
+      gameType: "",
+      cardIdx: -1,
+      variant: "mystery",
+      claimed: false,
+      runnerEl: null,
+      nextTimerId: null,
+      endTimerId: null
+    };
+
+    function playSetupEasterEggFanfare() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+        var now = ctx.currentTime;
+        for (var i = 0; i < notes.length; i++) {
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(notes[i], now + i * 0.055);
+          g.gain.setValueAtTime(0.001, now + i * 0.055);
+          g.gain.linearRampToValueAtTime(0.14, now + i * 0.055 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.22);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + i * 0.055);
+          osc.stop(now + i * 0.055 + 0.24);
+        }
+      } catch (e) {}
+    }
+
+    function clearActiveSetupEasterEggVisuals() {
+      if (setupEasterEggState.endTimerId) {
+        clearTimeout(setupEasterEggState.endTimerId);
+        setupEasterEggState.endTimerId = null;
+      }
+      for (var i = 0; i < SETUP_EASTER_EGG_ORDER.length; i++) {
+        var cId = SETUP_GAME_CARD_MAP[SETUP_EASTER_EGG_ORDER[i]];
+        var cEl = cId ? document.getElementById(cId) : null;
+        if (cEl) cEl.classList.remove("is-easter-egg-glow");
+      }
+      if (setupEasterEggState.runnerEl && setupEasterEggState.runnerEl.parentNode) {
+        setupEasterEggState.runnerEl.parentNode.removeChild(setupEasterEggState.runnerEl);
+      }
+      setupEasterEggState.runnerEl = null;
+      setupEasterEggState.active = false;
+      setupEasterEggState.gameType = "";
+      setupEasterEggState.cardIdx = -1;
+    }
+
+    function stopSetupEasterEggLoop() {
+      setupEasterEggState.loopActive = false;
+      if (setupEasterEggState.nextTimerId) {
+        clearTimeout(setupEasterEggState.nextTimerId);
+        setupEasterEggState.nextTimerId = null;
+      }
+      clearActiveSetupEasterEggVisuals();
+    }
+
+    function scheduleNextSetupEasterEgg(isInitial) {
+      if (!setupEasterEggState.loopActive) return;
+      if (setupEasterEggState.nextTimerId) {
+        clearTimeout(setupEasterEggState.nextTimerId);
+      }
+      var delayMs = isInitial
+        ? (9500 + Math.floor(Math.random() * 11500))
+        : (13500 + Math.floor(Math.random() * 16500));
+      setupEasterEggState.nextTimerId = setTimeout(function() {
+        setupEasterEggState.nextTimerId = null;
+        if (!setupEasterEggState.loopActive) return;
+        var scoresModalEl = document.getElementById("scores-modal");
+        if (!scoresModalEl || scoresModalEl.classList.contains("hidden")) {
+          stopSetupEasterEggLoop();
+          return;
+        }
+        // Occasionally skip a randomized cycle so it isn't predictable
+        if (!isInitial && Math.random() < 0.25) {
+          scheduleNextSetupEasterEgg(false);
+          return;
+        }
+        triggerSetupEasterEggDash();
+      }, delayMs);
+    }
+
+    function startSetupEasterEggLoop() {
+      stopSetupEasterEggLoop();
+      setupEasterEggState.loopActive = true;
+      setupEasterEggState.claimed = false;
+      scheduleNextSetupEasterEgg(true);
+    }
+
+    function triggerSetupEasterEggDash() {
+      if (!setupEasterEggState.loopActive) return;
+      var scoresModalEl = document.getElementById("scores-modal");
+      if (!scoresModalEl || scoresModalEl.classList.contains("hidden")) {
+        stopSetupEasterEggLoop();
+        return;
+      }
+      clearActiveSetupEasterEggVisuals();
+      var candidates = [];
+      for (var i = 0; i < SETUP_EASTER_EGG_ORDER.length; i++) {
+        var key = SETUP_EASTER_EGG_ORDER[i];
+        var el = document.getElementById(SETUP_GAME_CARD_MAP[key]);
+        if (el && !el.classList.contains("is-flipped")) {
+          candidates.push({ idx: i, key: key, el: el });
+        }
+      }
+      if (candidates.length === 0) {
+        scheduleNextSetupEasterEgg(false);
+        return;
+      }
+      var pick = candidates[Math.floor(Math.random() * candidates.length)];
+      var win = document.getElementById("setup-card-parade-" + pick.idx);
+      if (!win) {
+        scheduleNextSetupEasterEgg(false);
+        return;
+      }
+      var useStacy = (Math.random() < 0.34) && (typeof buildHostStacySvg === "function");
+      var variant = useStacy ? "stacy" : "mystery";
+      var runner = document.createElement("div");
+      runner.className = "setup-easter-egg-runner";
+      var uid = "egg" + Date.now();
+      if (useStacy) {
+        var stacyEggQuips = ["Taking +10,000!", "Catch me for 10K!", "Grabbing ur pts!"];
+        var sq = stacyEggQuips[Math.floor(Math.random() * stacyEggQuips.length)];
+        runner.innerHTML = '<span class="setup-stacy-quip">' + escapeHtml(sq) + '</span>' + buildHostStacySvg(uid);
+      } else if (typeof buildEasterEggMysterySvg === "function") {
+        runner.innerHTML = '<span class="setup-easter-egg-tag">SECRET +10K!</span>' + buildEasterEggMysterySvg(uid);
+      }
+      pick.el.classList.add("is-easter-egg-glow");
+      win.appendChild(runner);
+
+      setupEasterEggState.active = true;
+      setupEasterEggState.gameType = pick.key;
+      setupEasterEggState.cardIdx = pick.idx;
+      setupEasterEggState.variant = variant;
+      setupEasterEggState.claimed = false;
+      setupEasterEggState.runnerEl = runner;
+
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var windowMs = reducedMotion ? 2300 : 1720;
+      setupEasterEggState.endTimerId = setTimeout(function() {
+        setupEasterEggState.endTimerId = null;
+        clearActiveSetupEasterEggVisuals();
+        if (setupEasterEggState.loopActive) {
+          scheduleNextSetupEasterEgg(false);
+        }
+      }, windowMs);
+    }
+
+    function renderSetupEasterEggBanner(html, isSuccess) {
+      var banner = document.getElementById("setup-easter-egg-banner");
+      if (!banner) return;
+      if (!html) {
+        banner.classList.add("hidden");
+        banner.innerHTML = "";
+        return;
+      }
+      banner.className = isSuccess
+        ? "px-3 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500/25 via-amber-500/20 to-emerald-500/25 border-2 border-emerald-300/85 text-white shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs"
+        : "px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/25 via-fuchsia-500/20 to-amber-500/25 border-2 border-amber-300/80 text-white shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs";
+      banner.innerHTML = html;
+      banner.classList.remove("hidden");
+    }
+
+    function creditSetupEasterEggPlayer(playerIdx) {
+      var idx = parseInt(playerIdx, 10);
+      if (isNaN(idx) || idx < 0 || idx >= sessionScores.length) return;
+      var target = sessionScores[idx];
+      if (!target) return;
+      target.points = (parseInt(target.points, 10) || 0) + 10000;
+      sessionScores.sort(function(a, b) { return (parseInt(b.points, 10) || 0) - (parseInt(a.points, 10) || 0); });
+      try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+      if (typeof populateScoresTable === "function") populateScoresTable();
+      if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+      if (typeof updatePlayerCountBadge === "function") updatePlayerCountBadge();
+      playSetupEasterEggFanfare();
+      renderSetupEasterEggBanner(
+        '<span class="font-black text-emerald-200"><i class="fa-solid fa-star text-amber-300 mr-1.5"></i>+10,000 Bonus Points credited to ' + escapeHtml(target.name) + '!</span>' +
+        '<button type="button" onclick="renderSetupEasterEggBanner(null)" class="px-2 py-0.5 rounded-md bg-slate-900/75 border border-white/25 text-[10px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">Dismiss</button>',
+        true
+      );
+      showToast("🥚🎉 Easter Egg! +10,000 Bonus Points for " + target.name + "!", "success", 3200);
+    }
+
+    function claimSetupEasterEggBonus(gameType, cardEl) {
+      var wasStacy = (setupEasterEggState.variant === "stacy");
+      clearActiveSetupEasterEggVisuals();
+      setupEasterEggState.claimed = true;
+      playSetupEasterEggFanfare();
+
+      if (cardEl) {
+        var pop = document.createElement("div");
+        pop.className = "setup-easter-egg-pop";
+        pop.innerText = wasStacy ? "Caught Stacy! +10,000!" : "+10,000 BONUS!";
+        cardEl.appendChild(pop);
+        setTimeout(function() {
+          if (pop.parentNode) pop.parentNode.removeChild(pop);
+        }, 1500);
+      }
+
+      var playerModal = document.getElementById("player-setup-modal");
+      if (playerModal && !playerModal.classList.contains("hidden") && typeof syncPlayerRowsToSessionScores === "function") {
+        syncPlayerRowsToSessionScores();
+      }
+
+      if (!Array.isArray(sessionScores) || sessionScores.length === 0) {
+        sessionScores = [{ name: "Player 1", points: 10000, characterIdx: 0 }];
+        try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+        if (typeof populateScoresTable === "function") populateScoresTable();
+        if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+        if (typeof updatePlayerCountBadge === "function") updatePlayerCountBadge();
+        renderSetupEasterEggBanner(
+          '<span class="font-black text-amber-200"><i class="fa-solid fa-star text-amber-300 mr-1.5"></i>' + (wasStacy ? "Stacy Caught! " : "Secret Easter Egg! ") + '+10,000 Bonus Points awarded to Player 1!</span>' +
+          '<button type="button" onclick="renderSetupEasterEggBanner(null)" class="px-2 py-0.5 rounded-md bg-slate-900/75 border border-white/25 text-[10px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">Dismiss</button>',
+          true
+        );
+        showToast("🥚🎉 +10,000 Easter Egg Bonus added to Player 1!", "success", 3400);
+      } else if (sessionScores.length === 1) {
+        creditSetupEasterEggPlayer(0);
+      } else {
+        var btns = sessionScores.map(function(p, idx) {
+          return '<button type="button" onclick="creditSetupEasterEggPlayer(' + idx + ')" class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-amber-400 hover:text-slate-950 border border-amber-300/80 text-[11px] font-black text-amber-100 transition-colors cursor-pointer">' +
+            escapeHtml(p.name) + ' (+10,000)' +
+          '</button>';
+        }).join("");
+        renderSetupEasterEggBanner(
+          '<div class="flex flex-wrap items-center gap-2 w-full justify-between">' +
+            '<span class="font-black text-amber-200"><i class="fa-solid fa-star text-amber-300 mr-1"></i>' + (wasStacy ? "Caught Stacy! " : "Easter Egg Caught! ") + '+10,000 Bonus — Tap Player to Credit:</span>' +
+            '<div class="flex flex-wrap items-center gap-1.5">' + btns + '</div>' +
+          '</div>',
+          false
+        );
+        showToast("🥚🎉 Easter Egg Caught! Pick a player below for +10,000 Bonus Points!", "success", 3600);
+      }
+
+      if (setupEasterEggState.loopActive) {
+        if (setupEasterEggState.nextTimerId) clearTimeout(setupEasterEggState.nextTimerId);
+        setupEasterEggState.nextTimerId = setTimeout(function() {
+          setupEasterEggState.nextTimerId = null;
+          if (setupEasterEggState.loopActive) triggerSetupEasterEggDash();
+        }, 20000 + Math.floor(Math.random() * 18000));
+      }
     }
 
     var setupGuideBannerTimer = null;
@@ -10003,6 +10422,9 @@
       var elId = SETUP_GAME_CARD_MAP[key];
       if (!elId) return;
       var cardEl = document.getElementById(elId);
+      if (setupEasterEggState.active && setupEasterEggState.gameType === key && !setupEasterEggState.claimed) {
+        claimSetupEasterEggBonus(key, cardEl);
+      }
       if (cardEl) {
         cardEl.classList.toggle("is-flipped");
       }
@@ -10797,12 +11219,14 @@
       resetSetupCardFlips();
       updateSetupGameCardsUI();
       syncGameQprInputState(true);
+      renderSetupEasterEggBanner(null);
 
       populateScoresTable();
       updatePlayerCountBadge();
       updateScoresSaveButtonLabel();
       updateGameModeUI();
       modal.classList.remove("hidden");
+      startSetupEasterEggLoop();
       var scrollBox = document.getElementById("scores-modal-scroll");
       if (scrollBox) scrollBox.scrollTop = 0;
       modal.scrollTop = 0;
@@ -11793,6 +12217,8 @@
       pointerIsTouch: false,
       keyTilt: { left: false, right: false, up: false, down: false },
       sparks: [],
+      blastWaves: [],
+      blastBoostUntil: 0,
       pulsePhase: 0,
       lastClinkAt: 0,
       rafId: null,
@@ -12740,6 +13166,8 @@
         mazarooState.targetTiltY = 0;
         mazarooState.pointerActive = false;
         mazarooState.sparks = [];
+        mazarooState.blastWaves = [];
+        mazarooState.blastBoostUntil = 0;
         if (mazarooState.startCell) {
           mazarooState.ball.x = (mazarooState.startCell.x + 0.5) * MAZAROO_TILE;
           mazarooState.ball.y = (mazarooState.startCell.y + 0.5) * MAZAROO_TILE;
@@ -12781,6 +13209,8 @@
       mazarooState.targetTiltY = 0;
       mazarooState.pointerActive = false;
       mazarooState.sparks = [];
+      mazarooState.blastWaves = [];
+      mazarooState.blastBoostUntil = 0;
       mazarooState.ball = {
         x: (data.startCell.x + 0.5) * MAZAROO_TILE,
         y: (data.startCell.y + 0.5) * MAZAROO_TILE,
@@ -13358,7 +13788,7 @@
     function stepMazarooPhysics(dt) {
       mazarooState.pulsePhase = (mazarooState.pulsePhase + dt * 4.2) % (Math.PI * 2);
 
-      // Update sparks
+      // Update sparks & expanding blast rings
       for (var sp = mazarooState.sparks.length - 1; sp >= 0; sp--) {
         var pt = mazarooState.sparks[sp];
         pt.x += pt.vx * dt;
@@ -13367,6 +13797,12 @@
         pt.vy *= 0.94;
         pt.life -= dt * 1.45;
         if (pt.life <= 0) mazarooState.sparks.splice(sp, 1);
+      }
+      if (Array.isArray(mazarooState.blastWaves)) {
+        for (var bw = mazarooState.blastWaves.length - 1; bw >= 0; bw--) {
+          mazarooState.blastWaves[bw].life -= dt * 2.4;
+          if (mazarooState.blastWaves[bw].life <= 0) mazarooState.blastWaves.splice(bw, 1);
+        }
       }
 
       // Blend tilt input: Keyboard > Active Drag > Phone/Tablet Gyro > Neutral Decay
@@ -13418,24 +13854,35 @@
           playMazarooExplodeSound();
           var bxC = (eb.x + 0.5) * MAZAROO_TILE;
           var byC = (eb.y + 0.5) * MAZAROO_TILE;
-          for (var bsp = 0; bsp < 22; bsp++) {
-            var bang = (Math.PI * 2 * bsp) / 22;
-            var bspd = 65 + Math.random() * 140;
+          if (!Array.isArray(mazarooState.blastWaves)) mazarooState.blastWaves = [];
+          mazarooState.blastWaves.push({ x: bxC, y: byC, life: 1.0 });
+          for (var bsp = 0; bsp < 28; bsp++) {
+            var bang = (Math.PI * 2 * bsp) / 28;
+            var bspd = 85 + Math.random() * 175;
             mazarooState.sparks.push({
               x: bxC,
               y: byC,
               vx: Math.cos(bang) * bspd,
               vy: Math.sin(bang) * bspd,
-              life: 0.95,
+              life: 1.0,
               color: (bsp % 3 === 0) ? "#ef4444" : ((bsp % 2 === 0) ? "#fb923c" : "#fef08a")
             });
           }
           var distToBlast = Math.hypot(ball.x - bxC, ball.y - byC);
-          if (distToBlast < MAZAROO_TILE * 1.45) {
+          var blastRange = MAZAROO_TILE * 2.4;
+          if (distToBlast < blastRange) {
             var bnx = distToBlast > 1 ? (ball.x - bxC) / distToBlast : 0;
             var bny = distToBlast > 1 ? (ball.y - byC) / distToBlast : -1;
-            ball.vx += bnx * 175;
-            ball.vy += bny * 175;
+            var inwardDot = ball.vx * bnx + ball.vy * bny;
+            if (inwardDot < 0) {
+              ball.vx -= inwardDot * bnx;
+              ball.vy -= inwardDot * bny;
+            }
+            var prox = Math.max(0.48, 1 - (distToBlast / blastRange));
+            var knockSpd = 440 + prox * 210;
+            ball.vx += bnx * knockSpd;
+            ball.vy += bny * knockSpd;
+            mazarooState.blastBoostUntil = nowPerf + 380;
           }
         }
       }
@@ -13466,11 +13913,14 @@
         }
       }
 
+      var blastBoosting = nowPerf < (mazarooState.blastBoostUntil || 0);
       var gravity = 760 * (onSand ? 0.52 : 1);
       var ax = mazarooState.tiltX * gravity;
       var ay = mazarooState.tiltY * gravity;
-      var damping = onSand ? Math.pow(0.018, dt) : Math.pow(0.55, dt);
-      var maxSpeed = onSand ? 140 : 370;
+      var damping = blastBoosting
+        ? (onSand ? Math.pow(0.08, dt) : Math.pow(0.45, dt))
+        : (onSand ? Math.pow(0.018, dt) : Math.pow(0.55, dt));
+      var maxSpeed = blastBoosting ? (onSand ? 290 : 660) : (onSand ? 140 : 370);
 
       if (onSand && Math.hypot(ball.vx, ball.vy) > 28) {
         mazarooState.sandDustClock = (mazarooState.sandDustClock || 0) + dt;
@@ -14145,7 +14595,27 @@
       ctx.stroke();
       ctx.restore();
 
-      // 7. Victory / Ankh / Sand / Bomb Spark Particles
+      // 7. Blast Shockwave Rings & Victory / Ankh / Sand / Bomb Spark Particles
+      if (Array.isArray(mazarooState.blastWaves)) {
+        for (var bw = 0; bw < mazarooState.blastWaves.length; bw++) {
+          var wave = mazarooState.blastWaves[bw];
+          var prog = 1 - Math.max(0, wave.life);
+          var wr = MAZAROO_TILE * (0.4 + prog * 2.1);
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, wave.life * 0.85);
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 4.2 - prog * 2.6;
+          ctx.beginPath();
+          ctx.arc(wave.x, wave.y, wr, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "#f97316";
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          ctx.arc(wave.x, wave.y, wr * 0.72, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
       for (var sp = 0; sp < mazarooState.sparks.length; sp++) {
         var pk = mazarooState.sparks[sp];
         ctx.save();
@@ -16441,6 +16911,115 @@
           '<circle cx="72.4" cy="22.4" r="5.2" fill="url(#' + px + 'Mic)" stroke="#FFFBEB" stroke-width="1.1"/>' +
         '</g>' +
         shovelMarkup +
+      '</svg>';
+    }
+
+    function buildHostStacySvg(idPrefix) {
+      var px = idPrefix || "stcp";
+      return '<svg class="stacy-3d-rig overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+          '<radialGradient id="' + px + 'Skin" cx="40%" cy="32%" r="68%">' +
+            '<stop offset="0%" stop-color="#FFE4CC"/><stop offset="60%" stop-color="#F6BA8E"/><stop offset="100%" stop-color="#C97C4E"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="' + px + 'Hair" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'DeepHair" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#CA8A04"/><stop offset="100%" stop-color="#78350F"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'Moto" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#F472B6"/><stop offset="50%" stop-color="#DB2777"/><stop offset="100%" stop-color="#831843"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'Bag" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#E6C288"/><stop offset="55%" stop-color="#B88649"/><stop offset="100%" stop-color="#784B1D"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<g class="stacy-bag-bounce">' +
+          '<g class="stacy-bills-fan">' +
+            '<rect x="17.5" y="20" width="9" height="6" rx="1" transform="rotate(-22 22 23)" fill="#22C55E" stroke="#DCFCE7" stroke-width="0.7"/>' +
+            '<rect x="24.5" y="18" width="9" height="6" rx="1" transform="rotate(10 29 21)" fill="#16A34A" stroke="#DCFCE7" stroke-width="0.7"/>' +
+          '</g>' +
+          '<path d="M23 26 L30 26 L28.5 31 L24.5 31 Z" fill="url(#' + px + 'Bag)" stroke="#78350F" stroke-width="0.7"/>' +
+          '<path d="M16 34 C12 42, 13 55, 24 56 C35 56, 39 45, 34 34 L29 30 L24 30 Z" fill="url(#' + px + 'Bag)" stroke="#FEF3C7" stroke-width="0.8"/>' +
+          '<line x1="23.5" y1="30.5" x2="29.5" y2="30.5" stroke="#92400E" stroke-width="2" stroke-linecap="round"/>' +
+          '<text x="25" y="48" text-anchor="middle" fill="#15803D" font-size="13" font-weight="900" font-family="Arial, sans-serif">$</text>' +
+        '</g>' +
+        '<path d="M40 46 C34 45, 31 40, 29 33" stroke="url(#' + px + 'Skin)" stroke-width="3.8" stroke-linecap="round"/>' +
+        '<path d="M41 46 C37 45.5, 34.5 43.5, 33 40" stroke="#EC4899" stroke-width="5.2" stroke-linecap="round"/>' +
+        '<path d="M31.5 37 L29.2 33.8" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>' +
+        '<g class="stacy-leg-back">' +
+          '<path d="M43 64 L39 83" stroke="#0F172A" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path d="M36 80 H42.5 L42 84.5 H36 Z" fill="#DB2777" stroke="#FBCFE8" stroke-width="0.55"/>' +
+          '<path d="M36 84 L46 87.5 L36.5 89 Z" fill="#EC4899" stroke="#FEF08A" stroke-width="0.65"/>' +
+        '</g>' +
+        '<g class="stacy-leg-front">' +
+          '<path d="M53 64 L57 83" stroke="#1E293B" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path d="M53.5 80 H60 L60 84.5 H54 Z" fill="#EC4899" stroke="#FBCFE8" stroke-width="0.55"/>' +
+          '<path d="M54 84 L64.5 87.5 L55 89 Z" fill="#EC4899" stroke="#FEF08A" stroke-width="0.65"/>' +
+        '</g>' +
+        '<path d="M38.5 45 H57.5 L58.5 66 H37.5 Z" fill="url(#' + px + 'Moto)" stroke="#FBCFE8" stroke-width="0.8" stroke-linejoin="round"/>' +
+        '<path d="M45 45 H51 L50 64 H46 Z" fill="#FFFFFF"/>' +
+        '<polygon points="48.8,49 46.7,53.5 48.5,53.5 47.4,57.5 50.5,52.5 48.8,52.5" fill="#FACC15" stroke="#0F172A" stroke-width="0.45"/>' +
+        '<rect x="38" y="61" width="20" height="2.8" rx="1" fill="#0F172A" stroke="#FACC15" stroke-width="0.55"/>' +
+        '<g class="stacy-head-rock">' +
+          '<g class="stacy-hair-back">' +
+            '<path d="M40 16 C28 15, 19 20, 17 29 C21 28, 23 30, 19 34 C24 34, 27 36, 22 40 C28 40, 32 39, 36 43 C41 41, 44 38, 45 33 Z" fill="url(#' + px + 'DeepHair)" stroke="#78350F" stroke-width="0.7" stroke-linejoin="round"/>' +
+            '<path d="M36 24 C27 27, 23 31, 22 37" stroke="#EC4899" stroke-width="1.8" stroke-linecap="round" fill="none"/>' +
+          '</g>' +
+          '<g class="stacy-bandana-tails">' +
+            '<path d="M34 17 L20 12 L25 18 L18 22 L33 20 Z" fill="#EC4899" stroke="#FDE047" stroke-width="0.65" stroke-linejoin="round"/>' +
+          '</g>' +
+          '<rect x="44.5" y="38" width="7" height="8" fill="url(#' + px + 'Skin)"/>' +
+          '<circle cx="48" cy="27" r="11.8" fill="url(#' + px + 'Skin)"/>' +
+          '<g class="stacy-hair-crown">' +
+            '<path d="M33 26 C27 20, 26 11, 33 7 C35 3, 41 2, 46 5 C51 2, 57 4, 59 9 C64 11, 65 17, 61 21 C59 17, 54 15, 48 16 C42 15, 37 19, 36 27 Z" fill="url(#' + px + 'Hair)" stroke="#92400E" stroke-width="0.7" stroke-linejoin="round"/>' +
+            '<path d="M32 16 L24 12 L31 11 L26 6 L36 8 L39 3 L45 7 L51 3 L54 8 L62 7 L58 13 L65 14 L58 18" fill="url(#' + px + 'Hair)" stroke="#A16207" stroke-width="0.6" stroke-linejoin="round"/>' +
+          '</g>' +
+          '<path d="M34.2 19.5 Q47 13.5 59.5 18.5" stroke="#EC4899" stroke-width="3.1" stroke-linecap="round" fill="none"/>' +
+          '<path d="M39 21.5 L47.5 22.8 L46.8 27.8 C43.5 28.8, 39.8 27.8, 39.2 24.5 Z" fill="#0F172A" stroke="#F472B6" stroke-width="1.05"/>' +
+          '<path d="M49 22.8 L60 21.5 L59 24.8 C57.8 27.8, 53 28.8, 49.5 27.8 Z" fill="#0F172A" stroke="#F472B6" stroke-width="1.05"/>' +
+          '<line x1="47.3" y1="23.6" x2="49.5" y2="23.6" stroke="#FACC15" stroke-width="1.2"/>' +
+          '<path d="M45 33 Q49.5 36 54.5 32" stroke="#E11D48" stroke-width="1.7" stroke-linecap="round" fill="none"/>' +
+        '</g>' +
+        '<g class="stacy-arm-grab">' +
+          '<path d="M56 46 C62 47, 66 44, 69 40" stroke="#DB2777" stroke-width="5.2" stroke-linecap="round"/>' +
+          '<path d="M68 41 C71 39, 73 36.5, 74 34" stroke="url(#' + px + 'Skin)" stroke-width="3.8" stroke-linecap="round"/>' +
+          '<circle cx="74" cy="33.5" r="3.2" fill="#0F172A" stroke="#F472B6" stroke-width="0.65"/>' +
+          '<g class="stacy-cash-flutter">' +
+            '<rect x="73" y="25" width="9" height="5.5" rx="1" transform="rotate(-15 77 28)" fill="#22C55E" stroke="#DCFCE7" stroke-width="0.7"/>' +
+            '<rect x="75" y="27" width="9" height="5.5" rx="1" transform="rotate(12 79 30)" fill="#16A34A" stroke="#DCFCE7" stroke-width="0.7"/>' +
+          '</g>' +
+        '</g>' +
+      '</svg>';
+    }
+
+    function buildEasterEggMysterySvg(idPrefix) {
+      var px = idPrefix || "eem";
+      return '<svg class="w-[70px] h-[68px] overflow-visible" style="filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.9)) drop-shadow(0 5px 8px rgba(0, 0, 0, 0.7));" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        '<defs>' +
+          '<linearGradient id="' + px + 'Body" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#34D399"/><stop offset="50%" stop-color="#06B6D4"/><stop offset="100%" stop-color="#1D4ED8"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'Gold" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#FEF9C3"/><stop offset="50%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + px + 'Cape" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#F472B6"/><stop offset="100%" stop-color="#7E22CE"/>' +
+          '</linearGradient>' +
+        '</defs>' +
+        '<path d="M40 44 L15 58 L22 72 L44 62 Z" fill="url(#' + px + 'Cape)" stroke="#FEF08A" stroke-width="1"/>' +
+        '<g class="parade-player-leg-back"><path d="M42 66 L36 85" stroke="#0F172A" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="38" cy="87" rx="5.5" ry="2.8" fill="url(#' + px + 'Gold)"/></g>' +
+        '<g class="parade-player-leg-front"><path d="M55 66 L62 85" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/><ellipse cx="64" cy="87" rx="5.8" ry="2.8" fill="url(#' + px + 'Gold)"/></g>' +
+        '<rect x="37" y="42" width="24" height="26" rx="8" fill="url(#' + px + 'Body)" stroke="#FEF08A" stroke-width="1.3"/>' +
+        '<polygon points="49,47 52,54 59,54 53.5,58.5 55.5,65 49,61 42.5,65 44.5,58.5 39,54 46,54" fill="url(#' + px + 'Gold)" stroke="#FFFBEB" stroke-width="0.7"/>' +
+        '<line x1="49" y1="15" x2="49" y2="5" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<circle cx="49" cy="4" r="3.8" fill="#FDE047" stroke="#FFFFFF" stroke-width="1"/>' +
+        '<ellipse cx="49" cy="27" rx="14.5" ry="13.5" fill="url(#' + px + 'Body)" stroke="#67E8F9" stroke-width="1.4"/>' +
+        '<path d="M35 23 C42 18, 56 18, 63 23 L60 31 C53 33, 45 33, 38 31 Z" fill="#0F172A" stroke="url(#' + px + 'Gold)" stroke-width="1.3"/>' +
+        '<circle cx="44" cy="26" r="2.2" fill="#22D3EE"/><circle cx="55" cy="26" r="2.2" fill="#22D3EE"/>' +
+        '<path d="M44 35 Q50 38.5 56 34.5" stroke="#FEF08A" stroke-width="1.7" stroke-linecap="round" fill="none"/>' +
+        '<path d="M60 48 C68 47, 73 41, 76 35" stroke="#22D3EE" stroke-width="4.5" stroke-linecap="round"/>' +
+        '<polygon points="79,19 81.5,25 88,25 83,29 85,35 79,31.5 73,35 75,29 70,25 76.5,25" fill="url(#' + px + 'Gold)" stroke="#FFFFFF" stroke-width="0.9"/>' +
       '</svg>';
     }
 
@@ -23682,6 +24261,7 @@
       if (open) {
         openScoresModal(false);
       } else {
+        stopSetupEasterEggLoop();
         togglePlayerSetupModal(false);
         modal.classList.add("hidden");
       }
