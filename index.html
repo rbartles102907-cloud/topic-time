@@ -4526,7 +4526,22 @@
     .mazaroo-tilter-3d {
       transform-style: preserve-3d;
       will-change: transform;
-      transition: transform 90ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease;
+      transition: box-shadow 180ms ease;
+    }
+    .mazaroo-tilter-3d.is-phone-tilt-flat {
+      transform-style: flat;
+      transform: none !important;
+      will-change: auto;
+    }
+    .mazaroo-card-footer-bar,
+    .mazaroo-card-footer-bar button {
+      position: relative;
+      z-index: 30;
+      transform: translateZ(4px);
+    }
+    .mazaroo-tilter-3d.is-phone-tilt-flat .mazaroo-card-footer-bar,
+    .mazaroo-tilter-3d.is-phone-tilt-flat .mazaroo-card-footer-bar button {
+      transform: none;
     }
     .mazaroo-canvas-wrap {
       touch-action: none;
@@ -4833,6 +4848,10 @@
           <button type="button" id="mazaroo-start-btn" onclick="startMazarooMaze(0)" class="btn-3d-metallic-emerald px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
             <i class="fa-solid fa-play"></i>
             <span id="mazaroo-start-label">Start Maze</span>
+          </button>
+          <button type="button" id="mazaroo-bar-motion-btn" onclick="toggleMazarooMotionControls()" class="btn-3d-metallic-slate px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation" title="Switch between Card Tilt (Drag) and Phone Tilt (Sensor)">
+            <i id="mazaroo-bar-motion-icon" class="fa-solid fa-hand-pointer"></i>
+            <span id="mazaroo-bar-motion-label">Tilt: Off</span>
           </button>
           <button type="button" id="mazaroo-new-btn" onclick="dealNewMazarooMaze()" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
             <i class="fa-solid fa-shuffle"></i>
@@ -6037,6 +6056,34 @@
               <span id="setup-view-4-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
             </button>
           </div>
+        </div>
+
+        <div id="setup-mazaroo-tilt-section" class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-compass text-amber-500 dark:text-amber-400"></i>
+              <span>Mazaroo! Tilt Controls</span>
+              <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-700 dark:text-amber-300">One or the Other</span>
+            </span>
+            <span id="setup-mazaroo-tilt-badge" class="px-2 py-0.5 rounded-full bg-slate-900/75 border border-cyan-400/40 text-cyan-200 text-[10px] font-black uppercase tracking-wider">
+              Card Tilt
+            </span>
+          </div>
+          <div class="w-full grid grid-cols-2 gap-2.5 p-2 rounded-2xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80 shadow-inner">
+            <button type="button" id="setup-mazaroo-card-tilt-btn" onclick="setMazarooTiltMode('card', false)" aria-pressed="true" class="btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95">
+              <i class="fa-solid fa-hand-pointer"></i>
+              <span>Card Tilt</span>
+              <span id="setup-mazaroo-card-active-pill" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
+            </button>
+            <button type="button" id="setup-mazaroo-phone-tilt-btn" onclick="setMazarooTiltMode('phone', false)" aria-pressed="false" class="btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span>Phone Tilt</span>
+              <span id="setup-mazaroo-phone-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
+            </button>
+          </div>
+          <p id="setup-mazaroo-tilt-note" class="text-[10.5px] font-semibold text-slate-600 dark:text-slate-300 text-center leading-snug">
+            Card tilts in 3D when you drag with finger/mouse or press arrow keys (phone motion off).
+          </p>
         </div>
 
         <div id="setup-presets-cats-section" class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25 grid grid-cols-1 sm:grid-cols-2 gap-2.5 pb-1">
@@ -10045,7 +10092,7 @@
 
     var setupGuidePulseTimer = null;
     function highlightSetupSections(sectionIds) {
-      var allIds = ["setup-rounds-qpr-section", "setup-card-count-section", "setup-presets-cats-section"];
+      var allIds = ["setup-rounds-qpr-section", "setup-card-count-section", "setup-mazaroo-tilt-section", "setup-presets-cats-section"];
       for (var i = 0; i < allIds.length; i++) {
         var el = document.getElementById(allIds[i]);
         if (el) el.classList.remove("setup-guide-highlight");
@@ -10580,7 +10627,7 @@
           showToast("🏺 Mazaroo! is Active!", "info");
         }
         updateSetupGameCardsUI();
-        highlightSetupSections(["setup-rounds-qpr-section"]);
+        highlightSetupSections(["setup-rounds-qpr-section", "setup-mazaroo-tilt-section"]);
         showSetupActivateFloatingGuide();
         return;
       }
@@ -10667,9 +10714,9 @@
         if (info.won) {
           statusEl.innerText = "🏆 Maze #" + info.variantNum + " / " + info.totalVariants.toLocaleString() + " Escaped! • Solved " + info.solvedCount;
         } else if (info.gateOpen) {
-          statusEl.innerText = "🏺 #" + info.variantNum + " (" + info.themeLabel + ") • " + (info.gyroEnabled ? "Tilt phone/tablet, finger, or mouse!" : "Tilt card with finger or mouse!");
+          statusEl.innerText = "🏺 #" + info.variantNum + " (" + info.themeLabel + ") • " + (info.gyroEnabled ? "Phone Tilt Active (card stays flat)!" : "Card Tilt Active: drag finger/mouse!");
         } else {
-          statusEl.innerText = "🏺 #" + info.variantNum + " / " + info.totalVariants.toLocaleString() + " (" + info.themeLabel + ") • Hit Start to drop steel gate!";
+          statusEl.innerText = "🏺 #" + info.variantNum + " / " + info.totalVariants.toLocaleString() + " (" + info.themeLabel + ") • Hit Start (" + (info.gyroEnabled ? "Phone Tilt" : "Card Tilt") + ")!";
         }
       }
       if (startBtn) {
@@ -10903,6 +10950,7 @@
 
       var lingoNote = document.getElementById("gm-points-lingo-note");
       if (lingoNote) lingoNote.classList.toggle("hidden", !isLingoModeActive());
+      if (typeof updateMazarooTiltModeUI === "function") updateMazarooTiltModeUI();
       if (typeof updateMobileSingleCardTipUI === "function") updateMobileSingleCardTipUI();
     }
 
@@ -11214,6 +11262,7 @@
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateMazarooModeCheckboxUI();
+      if (typeof updateMazarooTiltModeUI === "function") updateMazarooTiltModeUI();
       updateLingoControlsUI();
       renderSetupCardParades(false);
       resetSetupCardFlips();
@@ -12227,19 +12276,48 @@
       pointerBoundCanvas: null
     };
 
+    function loadMazarooTiltMode() {
+      try {
+        var saved = localStorage.getItem("nellieb_mazaroo_tilt_mode");
+        if (saved === "phone" || saved === "card") return saved;
+      } catch (e) {}
+      return "card";
+    }
+
+    function saveMazarooTiltMode(mode) {
+      try {
+        localStorage.setItem("nellieb_mazaroo_tilt_mode", mode === "phone" ? "phone" : "card");
+      } catch (e) {}
+    }
+
     var mazarooGyro = {
-      supported: (typeof window !== "undefined" && "DeviceOrientationEvent" in window),
+      supported: (typeof window !== "undefined" && ("DeviceOrientationEvent" in window || "DeviceMotionEvent" in window)),
+      mode: loadMazarooTiltMode(),
       enabled: false,
-      userDisabled: false,
+      userDisabled: loadMazarooTiltMode() !== "phone",
       permission: "unknown",
       listenerBound: false,
+      motionListenerBound: false,
+      sampleWatchTimer: null,
       baseX: null,
       baseY: null,
       lastAngle: null,
       tiltX: 0,
       tiltY: 0,
-      hasSample: false
+      hasSample: false,
+      lastOrientationAt: 0
     };
+
+    function getMazarooTiltMode() {
+      return mazarooGyro.mode === "phone" ? "phone" : "card";
+    }
+
+    function wrapMazarooDegDiff(deg) {
+      var d = deg % 360;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      return d;
+    }
 
     function shadeMazarooHex(hex, factor) {
       var clean = String(hex || "").replace("#", "");
@@ -12267,8 +12345,8 @@
     }
 
     function handleMazarooDeviceOrientation(e) {
-      if (!mazarooGyro.enabled || !isMazarooActive()) return;
-      if (e.beta === null || typeof e.beta !== "number" || e.gamma === null || typeof e.gamma !== "number") return;
+      if (getMazarooTiltMode() !== "phone" || !mazarooGyro.enabled || !isMazarooActive()) return;
+      if (e.beta === null || typeof e.beta !== "number" || isNaN(e.beta) || e.gamma === null || typeof e.gamma !== "number" || isNaN(e.gamma)) return;
       var angle = getMazarooScreenAngle();
       if (mazarooGyro.lastAngle !== angle) {
         mazarooGyro.lastAngle = angle;
@@ -12291,10 +12369,10 @@
         mazarooGyro.baseX = rawX;
         mazarooGyro.baseY = rawY;
       }
-      var dx = rawX - mazarooGyro.baseX;
-      var dy = rawY - mazarooGyro.baseY;
-      var dead = 1.8;
-      var full = 18;
+      var dx = wrapMazarooDegDiff(rawX - mazarooGyro.baseX);
+      var dy = wrapMazarooDegDiff(rawY - mazarooGyro.baseY);
+      var dead = 2.0;
+      var full = 20;
       var mapAxis = function(val) {
         var absV = Math.abs(val);
         if (absV <= dead) return 0;
@@ -12304,50 +12382,221 @@
       mazarooGyro.tiltX = mapAxis(dx);
       mazarooGyro.tiltY = mapAxis(dy);
       mazarooGyro.hasSample = true;
+      mazarooGyro.lastOrientationAt = Date.now();
+    }
+
+    function handleMazarooDeviceMotion(e) {
+      if (getMazarooTiltMode() !== "phone" || !mazarooGyro.enabled || !isMazarooActive()) return;
+      // Only fall back to accelerometer gravity if DeviceOrientation hasn't provided numeric samples
+      if (mazarooGyro.lastOrientationAt && (Date.now() - mazarooGyro.lastOrientationAt) < 900) return;
+      var g = e && e.accelerationIncludingGravity;
+      if (!g || typeof g.x !== "number" || typeof g.y !== "number" || isNaN(g.x) || isNaN(g.y)) return;
+      var isAppleMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var sign = isAppleMobile ? 1 : -1;
+      var gx = g.x * sign;
+      var gy = -g.y * sign;
+      var angle = getMazarooScreenAngle();
+      var rawX = gx;
+      var rawY = gy;
+      if (angle === 90) {
+        rawX = gy;
+        rawY = -gx;
+      } else if (angle === 270) {
+        rawX = -gy;
+        rawY = gx;
+      } else if (angle === 180) {
+        rawX = -gx;
+        rawY = -gy;
+      }
+      var dead = 0.45;
+      var full = 4.2;
+      var mapG = function(val) {
+        var absV = Math.abs(val);
+        if (absV <= dead) return 0;
+        var norm = (absV - dead) / (full - dead);
+        return Math.max(-1, Math.min(1, norm)) * (val < 0 ? -1 : 1);
+      };
+      mazarooGyro.tiltX = mapG(rawX);
+      mazarooGyro.tiltY = mapG(rawY);
+      mazarooGyro.hasSample = true;
     }
 
     function attachMazarooGyroListener() {
-      if (mazarooGyro.listenerBound || typeof window === "undefined" || !("DeviceOrientationEvent" in window)) return;
-      mazarooGyro.listenerBound = true;
-      window.addEventListener("deviceorientation", handleMazarooDeviceOrientation, true);
+      if (typeof window === "undefined") return;
+      if (!mazarooGyro.listenerBound && "DeviceOrientationEvent" in window) {
+        mazarooGyro.listenerBound = true;
+        window.addEventListener("deviceorientation", handleMazarooDeviceOrientation, true);
+      }
+      if (!mazarooGyro.motionListenerBound && "DeviceMotionEvent" in window) {
+        mazarooGyro.motionListenerBound = true;
+        window.addEventListener("devicemotion", handleMazarooDeviceMotion, true);
+      }
+    }
+
+    function updateMazarooTiltModeUI() {
+      var mode = getMazarooTiltMode();
+      var isPhone = (mode === "phone");
+      var cardBtn = document.getElementById("setup-mazaroo-card-tilt-btn");
+      var phoneBtn = document.getElementById("setup-mazaroo-phone-tilt-btn");
+      var cardPill = document.getElementById("setup-mazaroo-card-active-pill");
+      var phonePill = document.getElementById("setup-mazaroo-phone-active-pill");
+      var badge = document.getElementById("setup-mazaroo-tilt-badge");
+      var note = document.getElementById("setup-mazaroo-tilt-note");
+
+      if (cardBtn) {
+        cardBtn.className = !isPhone
+          ? "btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95"
+          : "btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75";
+        cardBtn.setAttribute("aria-pressed", !isPhone ? "true" : "false");
+      }
+      if (cardPill) cardPill.classList.toggle("hidden", isPhone);
+
+      if (phoneBtn) {
+        phoneBtn.className = isPhone
+          ? "btn-3d-metallic-emerald w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/95"
+          : "btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75";
+        phoneBtn.setAttribute("aria-pressed", isPhone ? "true" : "false");
+      }
+      if (phonePill) phonePill.classList.toggle("hidden", !isPhone);
+
+      if (badge) {
+        if (isPhone) {
+          badge.innerText = "Phone Tilt";
+          badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-emerald-200 text-[10px] font-black uppercase tracking-wider";
+        } else if (mazarooGyro.permission === "denied") {
+          badge.innerText = "Card Tilt (Sensor Blocked)";
+          badge.className = "px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-300/60 text-amber-200 text-[10px] font-black uppercase tracking-wider";
+        } else {
+          badge.innerText = "Card Tilt";
+          badge.className = "px-2 py-0.5 rounded-full bg-slate-900/75 border border-cyan-400/40 text-cyan-200 text-[10px] font-black uppercase tracking-wider";
+        }
+      }
+      if (note) {
+        if (isPhone) {
+          note.innerText = "Phone Tilt is ON: tilt your phone or tablet to roll the ball — card stays flat with drag disabled.";
+        } else if (mazarooGyro.permission === "denied") {
+          note.innerText = "Motion sensor access was blocked in browser settings — using Card Tilt (drag or arrow keys).";
+        } else {
+          note.innerText = "Card Tilt is ON: card tilts in 3D when you drag with finger/mouse or press arrow keys (phone motion off).";
+        }
+      }
     }
 
     function updateMazarooMotionButtonUI() {
+      var mode = getMazarooTiltMode();
+      var isPhone = (mode === "phone" && mazarooGyro.enabled);
       var btn = document.getElementById("mazaroo-motion-btn");
       var lbl = document.getElementById("mazaroo-motion-label");
-      if (!btn) return;
-      if (!mazarooGyro.supported) {
-        btn.classList.add("hidden");
-        return;
+      var ico = document.getElementById("mazaroo-motion-icon");
+      if (btn) {
+        btn.classList.remove("hidden");
+        if (isPhone) {
+          btn.className = "btn-3d-metallic-emerald px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
+          if (lbl) lbl.innerText = "Tilt: On";
+          if (ico) ico.className = "fa-solid fa-mobile-screen-button";
+        } else {
+          btn.className = "btn-3d-metallic-slate px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
+          if (lbl) lbl.innerText = (mazarooGyro.permission === "denied") ? "Tilt Blocked" : "Tilt: Off";
+          if (ico) ico.className = "fa-solid fa-hand-pointer";
+        }
       }
-      btn.classList.remove("hidden");
-      if (mazarooGyro.enabled) {
-        btn.className = "btn-3d-metallic-emerald px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
-        if (lbl) lbl.innerText = "Tilt: On";
-      } else {
-        btn.className = "btn-3d-metallic-slate px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
-        if (lbl) lbl.innerText = (mazarooGyro.permission === "denied") ? "Tilt Blocked" : "Tilt: Off";
+
+      var barBtn = document.getElementById("mazaroo-bar-motion-btn");
+      var barLbl = document.getElementById("mazaroo-bar-motion-label");
+      var barIco = document.getElementById("mazaroo-bar-motion-icon");
+      if (barBtn) {
+        if (isPhone) {
+          barBtn.className = "btn-3d-metallic-emerald px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
+          if (barLbl) barLbl.innerText = "Tilt: On";
+          if (barIco) barIco.className = "fa-solid fa-mobile-screen-button";
+        } else {
+          barBtn.className = "btn-3d-metallic-slate px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
+          if (barLbl) barLbl.innerText = (mazarooGyro.permission === "denied") ? "Tilt Blocked" : "Tilt: Off";
+          if (barIco) barIco.className = "fa-solid fa-hand-pointer";
+        }
       }
+
+      var statusPill = document.getElementById("mazaroo-card-status-pill");
+      if (statusPill && mazarooState.gateOpen && !mazarooState.won) {
+        statusPill.innerText = isPhone ? "PHONE TILT ACTIVE!" : "TILT CARD TO ROLL!";
+      }
+
+      updateMazarooTiltModeUI();
     }
 
-    function requestMazarooMotionPermission(silent) {
-      if (typeof window === "undefined" || !("DeviceOrientationEvent" in window)) {
-        mazarooGyro.supported = false;
+    function scheduleMazarooSensorWatchdog() {
+      if (mazarooGyro.sampleWatchTimer) {
+        clearTimeout(mazarooGyro.sampleWatchTimer);
+        mazarooGyro.sampleWatchTimer = null;
+      }
+      mazarooGyro.sampleWatchTimer = setTimeout(function() {
+        mazarooGyro.sampleWatchTimer = null;
+        if (getMazarooTiltMode() !== "phone" || !mazarooGyro.enabled || mazarooGyro.hasSample) return;
+        if (window.isSecureContext === false) {
+          showToast("Phone tilt requires HTTPS — switch to Card Tilt to drag instead!", "info", 2800);
+        } else {
+          showToast("No phone tilt signal yet — tilt device or switch to Card Tilt if on desktop.", "info", 2600);
+        }
+      }, 1300);
+    }
+
+    function setMazarooTiltMode(nextMode, silent) {
+      var target = (nextMode === "phone") ? "phone" : "card";
+
+      // Clear previous motion state cleanly so modes never fight each other
+      if (mazarooGyro.sampleWatchTimer) {
+        clearTimeout(mazarooGyro.sampleWatchTimer);
+        mazarooGyro.sampleWatchTimer = null;
+      }
+      mazarooState.pointerActive = false;
+      mazarooState.targetTiltX = 0;
+      mazarooState.targetTiltY = 0;
+      mazarooState.tiltX = 0;
+      mazarooState.tiltY = 0;
+      mazarooGyro.tiltX = 0;
+      mazarooGyro.tiltY = 0;
+      mazarooGyro.hasSample = false;
+      mazarooGyro.baseX = null;
+      mazarooGyro.baseY = null;
+
+      if (target === "card") {
+        mazarooGyro.mode = "card";
         mazarooGyro.enabled = false;
+        mazarooGyro.userDisabled = true;
+        saveMazarooTiltMode("card");
+        applyMazarooTilterTransform();
         updateMazarooMotionButtonUI();
+        updateMazarooControlsUI();
+        if (!silent) {
+          unlockAudioOnGesture();
+          showToast("🃏 Card Tilt Active — card tilts in 3D when you drag or use arrow keys!", "info", 2200);
+        }
+        return;
+      }
+
+      // Switching to Phone Tilt ("phone"): request iOS permission FIRST before anything else in the gesture!
+      if (typeof window === "undefined" || !("DeviceOrientationEvent" in window || "DeviceMotionEvent" in window)) {
+        mazarooGyro.supported = false;
+        mazarooGyro.mode = "card";
+        mazarooGyro.enabled = false;
+        mazarooGyro.userDisabled = true;
+        saveMazarooTiltMode("card");
+        applyMazarooTilterTransform();
+        updateMazarooMotionButtonUI();
+        updateMazarooControlsUI();
+        if (!silent) {
+          showToast("Motion sensors not available on this device — using Card Tilt!", "info", 2400);
+        }
         return;
       }
       mazarooGyro.supported = true;
-      if (typeof DeviceOrientationEvent.requestPermission === "function") {
-        if (mazarooGyro.permission === "granted") {
-          if (!mazarooGyro.userDisabled) {
-            mazarooGyro.enabled = true;
-            attachMazarooGyroListener();
-          }
-          updateMazarooMotionButtonUI();
-          return;
-        }
+
+      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function" && mazarooGyro.permission !== "granted") {
         if (silent && mazarooGyro.permission === "denied") {
+          mazarooGyro.mode = "card";
+          mazarooGyro.enabled = false;
+          saveMazarooTiltMode("card");
+          applyMazarooTilterTransform();
           updateMazarooMotionButtonUI();
           return;
         }
@@ -12355,60 +12604,92 @@
           DeviceOrientationEvent.requestPermission().then(function(state) {
             mazarooGyro.permission = state;
             if (state === "granted") {
+              if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+                try { DeviceMotionEvent.requestPermission().catch(function() {}); } catch (me) {}
+              }
+              mazarooGyro.mode = "phone";
               mazarooGyro.userDisabled = false;
               mazarooGyro.enabled = true;
               mazarooGyro.baseX = null;
               mazarooGyro.baseY = null;
+              mazarooGyro.hasSample = false;
+              saveMazarooTiltMode("phone");
               attachMazarooGyroListener();
-              if (!silent) showToast("📱 Phone Tilt Sensor Active! Tilt device to roll steel ball!", "success", 2200);
+              applyMazarooTilterTransform();
+              updateMazarooMotionButtonUI();
+              updateMazarooControlsUI();
+              if (isMazarooActive()) drawMazarooCanvas();
+              scheduleMazarooSensorWatchdog();
+              if (!silent) {
+                unlockAudioOnGesture();
+                showToast("📱 Phone Tilt Active! Card stays flat — tilt device to roll ball!", "success", 2400);
+              }
             } else {
+              mazarooGyro.mode = "card";
               mazarooGyro.enabled = false;
-              if (!silent) showToast("Motion sensor not allowed — swipe or drag card to tilt!", "info", 2200);
+              mazarooGyro.userDisabled = true;
+              saveMazarooTiltMode("card");
+              applyMazarooTilterTransform();
+              updateMazarooMotionButtonUI();
+              updateMazarooControlsUI();
+              if (!silent) showToast("Motion sensor blocked in Safari — using Card Tilt instead!", "info", 2400);
             }
-            updateMazarooMotionButtonUI();
           }).catch(function() {
+            mazarooGyro.permission = "denied";
+            mazarooGyro.mode = "card";
+            mazarooGyro.enabled = false;
+            mazarooGyro.userDisabled = true;
+            saveMazarooTiltMode("card");
+            applyMazarooTilterTransform();
             updateMazarooMotionButtonUI();
+            updateMazarooControlsUI();
+            if (!silent) showToast("Could not enable motion sensor — tap allow in browser settings or use Card Tilt.", "info", 2600);
           });
         } catch (err) {
+          mazarooGyro.mode = "card";
+          mazarooGyro.enabled = false;
+          saveMazarooTiltMode("card");
+          applyMazarooTilterTransform();
           updateMazarooMotionButtonUI();
+          if (!silent) showToast("Could not enable motion sensor — using Card Tilt.", "info", 2400);
         }
-      } else {
-        mazarooGyro.permission = "granted";
-        if (!mazarooGyro.userDisabled) {
-          mazarooGyro.enabled = true;
-          attachMazarooGyroListener();
-        }
-        updateMazarooMotionButtonUI();
+        return;
+      }
+
+      // Non-iOS or iOS already granted
+      mazarooGyro.permission = "granted";
+      mazarooGyro.mode = "phone";
+      mazarooGyro.userDisabled = false;
+      mazarooGyro.enabled = true;
+      mazarooGyro.baseX = null;
+      mazarooGyro.baseY = null;
+      mazarooGyro.hasSample = false;
+      saveMazarooTiltMode("phone");
+      attachMazarooGyroListener();
+      applyMazarooTilterTransform();
+      updateMazarooMotionButtonUI();
+      updateMazarooControlsUI();
+      if (isMazarooActive()) drawMazarooCanvas();
+      if (!silent) {
+        unlockAudioOnGesture();
+        showToast("📱 Phone Tilt Active! Card stays flat — tilt device to roll ball!", "success", 2400);
+        scheduleMazarooSensorWatchdog();
       }
     }
 
-    function toggleMazarooMotionControls() {
-      unlockAudioOnGesture();
-      if (!mazarooGyro.supported) {
-        showToast("Tilt sensors not detected on this device — drag or use arrow keys!", "info");
+    function requestMazarooMotionPermission(silent) {
+      if (getMazarooTiltMode() !== "phone") {
+        mazarooGyro.enabled = false;
+        applyMazarooTilterTransform();
+        updateMazarooMotionButtonUI();
         return;
       }
-      if (mazarooGyro.enabled) {
-        mazarooGyro.enabled = false;
-        mazarooGyro.userDisabled = true;
-        mazarooGyro.tiltX = 0;
-        mazarooGyro.tiltY = 0;
-        updateMazarooMotionButtonUI();
-        updateMazarooControlsUI();
-        showToast("📱 Device Tilt Paused — swipe or drag card to roll.", "info", 1800);
-      } else {
-        mazarooGyro.userDisabled = false;
-        mazarooGyro.baseX = null;
-        mazarooGyro.baseY = null;
-        requestMazarooMotionPermission(false);
-        if (typeof DeviceOrientationEvent === "undefined" || typeof DeviceOrientationEvent.requestPermission !== "function") {
-          mazarooGyro.enabled = true;
-          attachMazarooGyroListener();
-          updateMazarooMotionButtonUI();
-          updateMazarooControlsUI();
-          showToast("📱 Phone Tilt Sensor Active! Hit Level to re-zero holding angle.", "success", 2200);
-        }
-      }
+      setMazarooTiltMode("phone", silent);
+    }
+
+    function toggleMazarooMotionControls() {
+      var nextMode = (getMazarooTiltMode() === "phone" && mazarooGyro.enabled) ? "card" : "phone";
+      setMazarooTiltMode(nextMode, false);
     }
 
     var mazarooTurnState = {
@@ -12636,8 +12917,10 @@
     }
 
     function confirmMazarooPassPlayStart() {
+      if (getMazarooTiltMode() === "phone") {
+        requestMazarooMotionPermission(true);
+      }
       unlockAudioOnGesture();
-      requestMazarooMotionPermission(true);
       closeMazarooPassPlayModal();
       if (!isMazarooActive()) return;
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
@@ -13364,8 +13647,12 @@
 
     function startMazarooMaze(cardIndex) {
       if (!isMazarooActive()) return;
+      if (getMazarooTiltMode() === "phone") {
+        requestMazarooMotionPermission(true);
+        mazarooGyro.baseX = null;
+        mazarooGyro.baseY = null;
+      }
       unlockAudioOnGesture();
-      requestMazarooMotionPermission(true);
       closeMazarooPassPlayModal();
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
 
@@ -13432,7 +13719,7 @@
         startBtnOnCard.className = "btn-3d-metallic-slate px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none";
       }
       if (statusPill) {
-        statusPill.innerText = "TILT CARD TO ROLL!";
+        statusPill.innerText = (getMazarooTiltMode() === "phone" && mazarooGyro.enabled) ? "PHONE TILT ACTIVE!" : "TILT CARD TO ROLL!";
         statusPill.className = "px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 animate-pulse";
       }
       startMazarooLoop();
@@ -13441,6 +13728,12 @@
     function applyMazarooTilterTransform() {
       var tilter = document.getElementById("mazaroo-tilter-0");
       if (!tilter) return;
+      if (getMazarooTiltMode() === "phone") {
+        tilter.classList.add("is-phone-tilt-flat");
+        tilter.style.transform = "none";
+        return;
+      }
+      tilter.classList.remove("is-phone-tilt-flat");
       var rx = (-mazarooState.tiltY * 14).toFixed(2);
       var ry = (mazarooState.tiltX * 15).toFixed(2);
       tilter.style.transform = "rotateX(" + rx + "deg) rotateY(" + ry + "deg)";
@@ -13805,27 +14098,38 @@
         }
       }
 
-      // Blend tilt input: Keyboard > Active Drag > Phone/Tablet Gyro > Neutral Decay
+      // Mutually exclusive tilt input: Phone Tilt (sensor only) OR Card Tilt (drag / keys only)
+      var tiltMode = getMazarooTiltMode();
       var kx = (mazarooState.keyTilt.right ? 1 : 0) - (mazarooState.keyTilt.left ? 1 : 0);
       var ky = (mazarooState.keyTilt.down ? 1 : 0) - (mazarooState.keyTilt.up ? 1 : 0);
       var wantX = 0;
       var wantY = 0;
-      if (kx !== 0 || ky !== 0) {
-        wantX = kx;
-        wantY = ky;
-      } else if (mazarooState.pointerActive) {
-        wantX = mazarooState.targetTiltX;
-        wantY = mazarooState.targetTiltY;
-      } else if (mazarooGyro.enabled && mazarooGyro.hasSample) {
-        wantX = mazarooGyro.tiltX;
-        wantY = mazarooGyro.tiltY;
+      if (tiltMode === "phone") {
+        if (mazarooGyro.enabled && mazarooGyro.hasSample) {
+          wantX = mazarooGyro.tiltX;
+          wantY = mazarooGyro.tiltY;
+        } else if (kx !== 0 || ky !== 0) {
+          wantX = kx;
+          wantY = ky;
+        } else {
+          wantX = 0;
+          wantY = 0;
+        }
         mazarooState.targetTiltX = wantX;
         mazarooState.targetTiltY = wantY;
       } else {
-        mazarooState.targetTiltX *= Math.pow(0.08, dt);
-        mazarooState.targetTiltY *= Math.pow(0.08, dt);
-        wantX = mazarooState.targetTiltX;
-        wantY = mazarooState.targetTiltY;
+        if (kx !== 0 || ky !== 0) {
+          wantX = kx;
+          wantY = ky;
+        } else if (mazarooState.pointerActive) {
+          wantX = mazarooState.targetTiltX;
+          wantY = mazarooState.targetTiltY;
+        } else {
+          mazarooState.targetTiltX *= Math.pow(0.08, dt);
+          mazarooState.targetTiltY *= Math.pow(0.08, dt);
+          wantX = mazarooState.targetTiltX;
+          wantY = mazarooState.targetTiltY;
+        }
       }
 
       var lerp = Math.min(1, dt * 14);
@@ -14651,6 +14955,7 @@
 
     function updateMazarooTiltFromClientXY(canvas, clientX, clientY, isTouch) {
       if (!canvas) return;
+      if (getMazarooTiltMode() === "phone") return;
       var rect = canvas.getBoundingClientRect();
       if (!rect || rect.width <= 0 || rect.height <= 0) return;
       var cx = rect.left + rect.width * 0.5;
@@ -14671,15 +14976,20 @@
     function bindMazarooCanvasEvents() {
       var canvas = document.getElementById("mazaroo-canvas-0");
       if (!canvas) return;
-      if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission !== "function" && !mazarooGyro.userDisabled) {
+      if (getMazarooTiltMode() === "phone" && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission !== "function") {
         requestMazarooMotionPermission(true);
       }
+      applyMazarooTilterTransform();
       updateMazarooMotionButtonUI();
       drawMazarooCanvas();
       if (mazarooState.pointerBoundCanvas === canvas) return;
       mazarooState.pointerBoundCanvas = canvas;
 
       canvas.addEventListener("pointerdown", function(e) {
+        if (getMazarooTiltMode() === "phone") {
+          unlockAudioOnGesture();
+          return;
+        }
         if (e.cancelable) e.preventDefault();
         try {
           if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
@@ -14689,6 +14999,7 @@
       });
 
       canvas.addEventListener("pointermove", function(e) {
+        if (getMazarooTiltMode() === "phone") return;
         var isTouch = (e.pointerType === "touch");
         if (isTouch && e.buttons === 0 && !mazarooState.pointerActive) return;
         if (e.cancelable && (isTouch || e.buttons > 0)) e.preventDefault();
@@ -14707,6 +15018,10 @@
       });
 
       canvas.addEventListener("touchstart", function(e) {
+        if (getMazarooTiltMode() === "phone") {
+          unlockAudioOnGesture();
+          return;
+        }
         if (e.cancelable) e.preventDefault();
         if (e.touches && e.touches[0]) {
           unlockAudioOnGesture();
@@ -14715,6 +15030,7 @@
       }, { passive: false });
 
       canvas.addEventListener("touchmove", function(e) {
+        if (getMazarooTiltMode() === "phone") return;
         if (e.cancelable) e.preventDefault();
         if (e.touches && e.touches[0]) {
           updateMazarooTiltFromClientXY(canvas, e.touches[0].clientX, e.touches[0].clientY, true);
@@ -14755,8 +15071,10 @@
           '</button>'
         : '';
 
+      var isPhoneTilt = (getMazarooTiltMode() === "phone" && mazarooGyro.enabled);
+
       return '<div class="card-container mazaroo-card-perspective w-full">' +
-        '<div id="mazaroo-tilter-' + index + '" class="mazaroo-tilter-3d mazaroo-egypt-frame rounded-3xl p-3 sm:p-4 border-2 border-amber-400/75 text-white flex flex-col gap-2.5 relative select-none">' +
+        '<div id="mazaroo-tilter-' + index + '" class="mazaroo-tilter-3d ' + (isPhoneTilt ? 'is-phone-tilt-flat ' : '') + 'mazaroo-egypt-frame rounded-3xl p-3 sm:p-4 border-2 border-amber-400/75 text-white flex flex-col gap-2.5 relative select-none">' +
           '<div class="flex flex-wrap items-center justify-between gap-2 text-xs">' +
             '<div class="flex flex-wrap items-center gap-1.5 min-w-0">' +
               '<span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-sm shrink-0">🏺 ' + escapeHtml(th.name) + '</span>' +
@@ -14766,7 +15084,7 @@
             '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
               ptsBadge +
               '<span id="mazaroo-card-status-pill" class="px-2 py-0.5 rounded-full ' + (gateOpen ? 'bg-emerald-500/25 border border-emerald-300/60 text-emerald-200 animate-pulse' : 'bg-amber-500/25 border border-amber-300/60 text-amber-200') + ' text-[10px] font-black uppercase tracking-wider">' +
-                (won ? '🏆 ESCAPED!' : (gateOpen ? 'TILT CARD TO ROLL!' : (multiOn ? ('👉 ' + escapeHtml(activePlayerName)) : 'GATE LOCKED'))) +
+                (won ? '🏆 ESCAPED!' : (gateOpen ? (isPhoneTilt ? 'PHONE TILT ACTIVE!' : 'TILT CARD TO ROLL!') : (multiOn ? ('👉 ' + escapeHtml(activePlayerName)) : 'GATE LOCKED'))) +
               '</span>' +
             '</div>' +
           '</div>' +
@@ -14786,9 +15104,9 @@
                 '<i class="fa-solid fa-crosshairs"></i>' +
                 '<span>Level</span>' +
               '</button>' +
-              '<button type="button" id="mazaroo-motion-btn" onclick="event.stopPropagation(); toggleMazarooMotionControls()" class="' + (mazarooGyro.enabled ? 'btn-3d-metallic-emerald' : 'btn-3d-metallic-slate') + (mazarooGyro.supported ? '' : ' hidden') + ' px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation" title="Toggle phone or tablet tilt motion">' +
-                '<i class="fa-solid fa-mobile-screen-button"></i>' +
-                '<span id="mazaroo-motion-label">' + (mazarooGyro.enabled ? 'Tilt: On' : 'Tilt: Off') + '</span>' +
+              '<button type="button" id="mazaroo-motion-btn" onclick="event.stopPropagation(); toggleMazarooMotionControls()" class="' + (isPhoneTilt ? 'btn-3d-metallic-emerald' : 'btn-3d-metallic-slate') + ' px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation" title="Switch between Card Tilt (Drag) and Phone Tilt (Sensor)">' +
+                '<i id="mazaroo-motion-icon" class="fa-solid ' + (isPhoneTilt ? 'fa-mobile-screen-button' : 'fa-hand-pointer') + '"></i>' +
+                '<span id="mazaroo-motion-label">' + (isPhoneTilt ? 'Tilt: On' : ((mazarooGyro.permission === 'denied') ? 'Tilt Blocked' : 'Tilt: Off')) + '</span>' +
               '</button>' +
               '<button type="button" onclick="event.stopPropagation(); dealNewMazarooMaze()" class="btn-3d-metallic-amber px-3 py-2 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none touch-manipulation">' +
                 '<i class="fa-solid fa-shuffle"></i>' +
