@@ -4578,7 +4578,23 @@
       margin-right: auto;
     }
     html.vp-mobile-landscape.menu-is-collapsed .mazaroo-canvas-el {
-      max-height: calc(100dvh - 82px) !important;
+      max-height: calc(100dvh - 94px) !important;
+    }
+    html.vp-mobile-compact.menu-is-collapsed.vp-mazaroo-active #mazaroo-turn-banner {
+      display: none !important;
+    }
+    html.vp-mobile-compact.menu-is-collapsed.vp-mazaroo-active #main-content-area {
+      padding-bottom: 14px !important;
+    }
+    @keyframes mazarooPhoneRotateHint {
+      0%, 20% { transform: rotate(0deg); }
+      50%, 75% { transform: rotate(-90deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .mazaroo-rotate-phone-icon {
+      display: inline-block;
+      transform-origin: center center;
+      animation: mazarooPhoneRotateHint 2.6s ease-in-out infinite;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-stage {
       gap: 0.45rem !important;
@@ -4616,7 +4632,8 @@
       .mazaroo-tilter-3d {
         transition: none !important;
       }
-      .mazaroo-celebrate-glow {
+      .mazaroo-celebrate-glow,
+      .mazaroo-rotate-phone-icon {
         animation: none !important;
       }
     }
@@ -4928,6 +4945,20 @@
     </div>
 
     <div class="w-full max-w-5xl mx-auto flex flex-col items-center justify-start pt-1 flex-grow min-h-[300px]">
+      <!-- Mazaroo Mobile Portrait Orientation Tip -->
+      <div id="mazaroo-portrait-tip" class="hidden w-full mb-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/20 via-amber-900/70 to-indigo-950/85 border border-amber-400/65 shadow-md flex items-center justify-between gap-2 text-xs text-amber-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-7 h-7 rounded-lg bg-amber-400 text-slate-950 flex items-center justify-center shrink-0 text-xs shadow-sm">
+            <i class="fa-solid fa-mobile-screen-button mazaroo-rotate-phone-icon"></i>
+          </span>
+          <span id="mazaroo-portrait-tip-text" class="text-[11px] font-extrabold text-amber-100 leading-tight">
+            Turn your phone sideways (Landscape) for the best Mazaroo! experience!
+          </span>
+        </div>
+        <button type="button" onclick="dismissMazarooPortraitTip()" title="Dismiss tip" aria-label="Dismiss turn phone suggestion" class="w-6 h-6 rounded-lg bg-slate-900/75 hover:bg-slate-800 border border-amber-300/35 text-amber-200 flex items-center justify-center text-xs font-bold cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
       <div id="single-card-stage" class="w-full flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3.5 py-0.5">
         <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 w-full py-1"></div>
 
@@ -10699,6 +10730,9 @@
       if (typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
       }
+      if (typeof updateMazarooPortraitTipUI === "function") {
+        updateMazarooPortraitTipUI();
+      }
       if (!bar) return;
       if (!mActive || isTopMenuCollapsed) {
         bar.classList.add("hidden");
@@ -11172,6 +11206,7 @@
       gameState.mazarooMode = !gameState.mazarooMode;
       var switchedNote = false;
       if (gameState.mazarooMode) {
+        if (typeof mazarooPortraitTipDismissed !== "undefined") mazarooPortraitTipDismissed = false;
         gameState.questionsPerRound = 1;
         gameState.currentQuestionInRound = 1;
         if (gameState.knockarooMode) {
@@ -12775,7 +12810,8 @@
     function renderMazarooTurnBanner() {
       var banner = document.getElementById("mazaroo-turn-banner");
       if (!banner) return;
-      if (!isMazarooMultiPlayer()) {
+      var hideForMobileCollapse = Boolean(isTopMenuCollapsed && typeof isMobileAppViewport === "function" && isMobileAppViewport());
+      if (!isMazarooMultiPlayer() || hideForMobileCollapse) {
         banner.classList.add("hidden");
         return;
       }
@@ -12925,6 +12961,7 @@
       if (!isMazarooActive()) return;
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       startMazarooMaze(0);
+      if (typeof scheduleMazarooBottomScroll === "function") scheduleMazarooBottomScroll();
     }
 
     function resetMazarooFullGame() {
@@ -13655,6 +13692,7 @@
       unlockAudioOnGesture();
       closeMazarooPassPlayModal();
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
+      if (typeof scheduleMazarooBottomScroll === "function") scheduleMazarooBottomScroll();
 
       if (mazarooState.won) {
         initMazarooMazeDeal(true);
@@ -23811,6 +23849,9 @@
         if (puzzlarooBar) puzzlarooBar.classList.add("hidden");
         if (mazarooBar) mazarooBar.classList.add("hidden");
         if (globalTicker) globalTicker.classList.add("hidden");
+        if (mazarooBanner && mActive && typeof isMobileAppViewport === "function" && isMobileAppViewport()) {
+          mazarooBanner.classList.add("hidden");
+        }
         if (mainArea) {
           mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         }
@@ -23827,6 +23868,9 @@
         if (lingoBar) lingoBar.classList.toggle("hidden", !isLingoModeActive() || kActive || mActive);
         if (puzzlarooBar) puzzlarooBar.classList.toggle("hidden", !isPuzzlarooActive());
         if (mazarooBar) mazarooBar.classList.toggle("hidden", !mActive);
+        if (mActive && typeof renderMazarooTurnBanner === "function") {
+          renderMazarooTurnBanner();
+        }
         if (globalTicker) {
           globalTicker.classList.toggle("hidden", !kActive && cardCountView === 1);
         }
@@ -23857,6 +23901,9 @@
         } catch (e) {}
       }
       applyTopMenuCollapsedUI();
+      if (nextCollapsed && typeof scheduleMazarooBottomScroll === "function") {
+        scheduleMazarooBottomScroll();
+      }
     }
 
     function updateToggleUI() {
@@ -25880,18 +25927,119 @@
       return true;
     }
 
+    var mazarooPortraitTipDismissed = false;
+    var lastMazarooLandscapeState = null;
+    var mazarooScrollTimerA = null;
+    var mazarooScrollTimerB = null;
+
+    function isAnyBlockingModalOpenForMazaroo() {
+      var modalIds = [
+        "scores-modal",
+        "player-setup-modal",
+        "mazaroo-pass-play-modal",
+        "round-winner-modal",
+        "winner-celebration-modal",
+        "welcome-tutorial-modal",
+        "tutorial-modal",
+        "presets-modal",
+        "categories-modal",
+        "lingo-setup-modal",
+        "pwa-install-modal",
+        "saved-load-confirm-modal",
+        "privacy-modal",
+        "info-help-modal"
+      ];
+      for (var i = 0; i < modalIds.length; i++) {
+        var el = document.getElementById(modalIds[i]);
+        if (el && !el.classList.contains("hidden")) return true;
+      }
+      return false;
+    }
+
+    function updateMazarooPortraitTipUI() {
+      var tipEl = document.getElementById("mazaroo-portrait-tip");
+      if (!tipEl) return;
+      var root = document.documentElement;
+      var w = window.innerWidth || (root && root.clientWidth) || 1024;
+      var h = window.innerHeight || (root && root.clientHeight) || 768;
+      var mActive = typeof isMazarooActive === "function" && isMazarooActive();
+      var isPortraitMobile = Boolean(w < h && (w <= 767 || isMobileSuggestedDevice()));
+      var shouldShow = Boolean(mActive && isPortraitMobile && !mazarooPortraitTipDismissed);
+      tipEl.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissMazarooPortraitTip() {
+      mazarooPortraitTipDismissed = true;
+      updateMazarooPortraitTipUI();
+    }
+
+    function scrollMazarooCardToBottomEdge() {
+      if (typeof isMazarooActive !== "function" || !isMazarooActive()) return;
+      if (!isMobileAppViewport() || !isTopMenuCollapsed) return;
+      if (isAnyBlockingModalOpenForMazaroo()) return;
+      var frame = document.getElementById("mazaroo-tilter-0");
+      if (!frame || typeof frame.getBoundingClientRect !== "function") return;
+
+      var rect = frame.getBoundingClientRect();
+      if (!rect || rect.height <= 0) return;
+
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (vh <= 0) return;
+
+      var bottomMarginPx = 8;
+      var curY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      var delta = rect.bottom - (vh - bottomMarginPx);
+      var targetY = Math.max(0, Math.round(curY + delta));
+
+      if (Math.abs(targetY - curY) > 2) {
+        try {
+          window.scrollTo({ top: targetY, behavior: "smooth" });
+        } catch (e) {
+          window.scrollTo(0, targetY);
+        }
+      }
+    }
+
+    function scheduleMazarooBottomScroll() {
+      if (mazarooScrollTimerA) {
+        clearTimeout(mazarooScrollTimerA);
+        mazarooScrollTimerA = null;
+      }
+      if (mazarooScrollTimerB) {
+        clearTimeout(mazarooScrollTimerB);
+        mazarooScrollTimerB = null;
+      }
+      if (typeof isMazarooActive !== "function" || !isMazarooActive()) return;
+      if (!isMobileAppViewport() || !isTopMenuCollapsed) return;
+      requestAnimationFrame(function() {
+        mazarooScrollTimerA = setTimeout(function() {
+          mazarooScrollTimerA = null;
+          scrollMazarooCardToBottomEdge();
+        }, 70);
+        mazarooScrollTimerB = setTimeout(function() {
+          mazarooScrollTimerB = null;
+          scrollMazarooCardToBottomEdge();
+        }, 280);
+      });
+    }
+
     function syncViewportOrientationUI() {
+      var orientChanged = false;
+      var mActive = false;
+      var isCompactMobile = false;
       try {
         var root = document.documentElement;
         if (root) {
           var w = window.innerWidth || root.clientWidth || 1024;
           var h = window.innerHeight || root.clientHeight || 768;
           var isLandscape = w > h;
+          orientChanged = (lastMazarooLandscapeState !== null && lastMazarooLandscapeState !== isLandscape);
+          lastMazarooLandscapeState = isLandscape;
           var isMobilePortrait = !isLandscape && w <= 767;
           var isMobileLandscape = isLandscape && h <= 560 && w <= 1024;
-          var isCompactMobile = isMobilePortrait || isMobileLandscape;
+          isCompactMobile = isMobilePortrait || isMobileLandscape;
           var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
-          var mActive = typeof isMazarooActive === "function" && isMazarooActive();
+          mActive = typeof isMazarooActive === "function" && isMazarooActive();
           var kWide = Boolean(isMobileLandscape && kActive && typeof knockarooState !== "undefined" && knockarooState.doors && knockarooState.doors.length >= 3);
 
           root.classList.toggle("vp-mobile-portrait", isMobilePortrait);
@@ -25903,12 +26051,17 @@
         }
       } catch (e) {}
       updateMobileSingleCardTipUI();
+      updateMazarooPortraitTipUI();
       if (typeof updatePwaInstallUI === "function") updatePwaInstallUI();
+      if (orientChanged && mActive && isMobileAppViewport() && isTopMenuCollapsed) {
+        scheduleMazarooBottomScroll();
+      }
     }
 
     window.addEventListener("resize", syncViewportOrientationUI);
     window.addEventListener("orientationchange", function() {
       setTimeout(syncViewportOrientationUI, 120);
+      setTimeout(scheduleMazarooBottomScroll, 220);
     });
     syncThemeColorMeta();
     syncViewportOrientationUI();
