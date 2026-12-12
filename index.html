@@ -5178,6 +5178,25 @@
       max-height: calc(100dvh - 1rem) !important;
       padding: 0.75rem 1rem !important;
     }
+    html.vp-mobile-landscape #welcome-trailer-video-wrap {
+      max-height: 46dvh !important;
+      max-width: 440px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    @keyframes welcomeTrailerSoundPulse {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+        transform: translateX(-50%) scale(1);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(34, 211, 238, 0.8);
+        transform: translateX(-50%) scale(1.04);
+      }
+    }
+    #welcome-trailer-unmute-overlay {
+      animation: welcomeTrailerSoundPulse 2s ease-in-out infinite;
+    }
     html.vp-mobile-landscape #mazaroo-pass-play-modal > div:last-child {
       max-height: calc(100dvh - 0.65rem) !important;
       padding: 0.6rem 0.85rem !important;
@@ -6309,6 +6328,55 @@
               Easy as 1-2-3
             </span>
           </div>
+        </div>
+      </div>
+
+      <!-- Responsive Intro Trailer Video (Plays inside Welcome Modal, Dismissible & Reopenable) -->
+      <div id="welcome-trailer-section" class="w-full">
+        <div id="welcome-trailer-card" class="rounded-2xl bg-slate-950/90 border border-cyan-400/55 shadow-[0_8px_28px_rgba(6,182,212,0.22)] overflow-hidden">
+          <div class="flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/90 border-b border-cyan-400/30">
+            <span id="welcome-trailer-badge" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-cyan-200 truncate">
+              <i class="fa-solid fa-film text-amber-300 shrink-0"></i>
+              <span>Intro Trailer</span>
+            </span>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="welcome-trailer-sound-btn" onclick="toggleWelcomeTrailerMute()" class="btn-3d-metallic-amber px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">
+                <i id="welcome-trailer-sound-icon" class="fa-solid fa-volume-xmark text-[10px]"></i>
+                <span id="welcome-trailer-sound-label">Tap for Sound</span>
+              </button>
+              <button type="button" id="welcome-trailer-dismiss-btn" onclick="dismissWelcomeTrailer()" class="btn-3d-metallic-blue px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-label="Dismiss Trailer">
+                <i class="fa-solid fa-xmark text-[10px]"></i>
+                <span id="welcome-trailer-dismiss-label">Dismiss</span>
+              </button>
+            </div>
+          </div>
+          <div id="welcome-trailer-video-wrap" class="relative w-full aspect-video max-h-[34vh] sm:max-h-[330px] bg-black flex items-center justify-center overflow-hidden">
+            <video id="welcome-trailer-video" class="w-full h-full object-contain bg-black" muted playsinline webkit-playsinline controls preload="metadata">
+              <source id="welcome-trailer-source" src="FlipChatPlayIntro.mp4" type="video/mp4">
+            </video>
+            <button type="button" id="welcome-trailer-unmute-overlay" onclick="unmuteAndPlayWelcomeTrailer()" class="absolute top-2.5 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1.5 rounded-full bg-slate-950/90 hover:bg-slate-900 border-2 border-amber-300 text-amber-200 text-[11px] sm:text-xs font-black tracking-wide inline-flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
+              <i class="fa-solid fa-volume-high text-amber-300"></i>
+              <span id="welcome-trailer-unmute-overlay-label">Tap for Sound</span>
+            </button>
+            <div id="welcome-trailer-ended-overlay" class="hidden absolute inset-0 z-20 bg-slate-950/80 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2.5 p-3">
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                <button type="button" id="welcome-trailer-replay-btn" onclick="replayWelcomeTrailer()" class="btn-3d-metallic-emerald px-3.5 py-2 rounded-xl text-xs font-black inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <i class="fa-solid fa-rotate-right"></i>
+                  <span id="welcome-trailer-replay-label">Replay Trailer</span>
+                </button>
+                <button type="button" id="welcome-trailer-ended-dismiss-btn" onclick="dismissWelcomeTrailer()" class="btn-3d-metallic-blue px-3.5 py-2 rounded-xl text-xs font-black inline-flex items-center gap-1.5 cursor-pointer select-none">
+                  <i class="fa-solid fa-xmark"></i>
+                  <span id="welcome-trailer-ended-dismiss-label">Dismiss</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="welcome-trailer-collapsed-bar" class="hidden flex items-center justify-center">
+          <button type="button" id="welcome-trailer-reopen-btn" onclick="reopenWelcomeTrailer()" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-black inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-circle-play text-cyan-200"></i>
+            <span id="welcome-trailer-reopen-label">Watch Intro Trailer</span>
+          </button>
         </div>
       </div>
 
@@ -9313,6 +9381,12 @@
         welcomeCharPendingName: "Picked {char}! Now type your name above and tap Assign Character.",
         welcomeCharAssigned: "{name} is all set with {char}!",
         welcomePrivacyStatement: "<strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox. No account, no invasive permissions, and no personal data collected or stored.",
+        welcomeTrailerBadge: "Intro Trailer",
+        welcomeTrailerTapSound: "Tap for Sound",
+        welcomeTrailerMute: "Mute",
+        welcomeTrailerDismiss: "Dismiss",
+        welcomeTrailerWatch: "Watch Intro Trailer",
+        welcomeTrailerReplay: "Replay Trailer",
         installApp: "Install App",
         installModalTitle: "Install FlipChatPlay App",
         installModalSubtitle: "Add FlipChatPlay to your Home Screen or Desktop for full-screen standalone play, faster flips, and smooth offline caching!",
@@ -9737,6 +9811,12 @@
         welcomeCharPendingName: "¡Elegiste a {char}! Ahora escribe tu nombre y toca Asignar.",
         welcomeCharAssigned: "¡{name} ya está listo con {char}!",
         welcomePrivacyStatement: "<strong>Tu privacidad y seguridad HTTPS:</strong> FlipChatPlay funciona bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas), de forma segura en el entorno aislado de tu navegador, sin permisos invasivos ni recopilación de datos personales.",
+        welcomeTrailerBadge: "Tráiler de Bienvenida",
+        welcomeTrailerTapSound: "Toca para Sonido",
+        welcomeTrailerMute: "Silenciar",
+        welcomeTrailerDismiss: "Ocultar",
+        welcomeTrailerWatch: "Ver Tráiler de Bienvenida",
+        welcomeTrailerReplay: "Repetir Tráiler",
         installApp: "Instalar App",
         installModalTitle: "Instalar FlipChatPlay",
         installModalSubtitle: "Agrega FlipChatPlay a tu pantalla de inicio o escritorio para jugar en pantalla completa, con volteos más rápidos y caché sin conexión.",
@@ -10250,6 +10330,12 @@
         welcomeCharPendingName: "{char} choisi ! Entre ton prénom ci-dessus puis touche Choisir Personnage.",
         welcomeCharAssigned: "{name} est prêt avec {char} !",
         welcomePrivacyStatement: "<strong>Confidentialité &amp; Sécurité HTTPS :</strong> FlipChatPlay fonctionne en HTTPS chiffré dans le bac à sable de ton navigateur. Aucun compte, aucune autorisation invasive et aucune donnée personnelle collectée.",
+        welcomeTrailerBadge: "Bande-annonce",
+        welcomeTrailerTapSound: "Activer le son",
+        welcomeTrailerMute: "Muet",
+        welcomeTrailerDismiss: "Fermer",
+        welcomeTrailerWatch: "Voir la bande-annonce",
+        welcomeTrailerReplay: "Revoir la bande-annonce",
         installApp: "Installer l'App",
         installModalTitle: "Installer l'App FlipChatPlay",
         installModalSubtitle: "Ajoute FlipChatPlay sur ton écran d'accueil ou ton bureau pour jouer en plein écran et hors ligne !",
@@ -10674,6 +10760,12 @@
         welcomeCharPendingName: "{char} gewählt! Gib oben deinen Namen ein und tippe auf Figur Zuweisen.",
         welcomeCharAssigned: "{name} spielt jetzt mit {char}!",
         welcomePrivacyStatement: "<strong>Datenschutz &amp; HTTPS-Sicherheit:</strong> FlipChatPlay läuft verschlüsselt über HTTPS in der Browser-Sandbox. Kein Konto, keine invasiven Rechte und keine Datensammlung.",
+        welcomeTrailerBadge: "Intro-Trailer",
+        welcomeTrailerTapSound: "Ton einschalten",
+        welcomeTrailerMute: "Stumm",
+        welcomeTrailerDismiss: "Ausblenden",
+        welcomeTrailerWatch: "Intro-Trailer ansehen",
+        welcomeTrailerReplay: "Trailer wiederholen",
         installApp: "App Installieren",
         installModalTitle: "FlipChatPlay App Installieren",
         installModalSubtitle: "Füge FlipChatPlay deinem Startbildschirm oder Desktop hinzu für Vollbild-Spielspaß und Offline-Caching!",
@@ -11098,6 +11190,12 @@
         welcomeCharPendingName: "{char} escolhido! Digite seu nome acima e toque em Escolher Personagem.",
         welcomeCharAssigned: "{name} está pronto com {char}!",
         welcomePrivacyStatement: "<strong>Privacidade &amp; Segurança HTTPS:</strong> FlipChatPlay roda em HTTPS criptografado no navegador. Sem conta, sem permissões invasivas e sem coletar dados pessoais.",
+        welcomeTrailerBadge: "Trailer de Abertura",
+        welcomeTrailerTapSound: "Toque para Som",
+        welcomeTrailerMute: "Mudo",
+        welcomeTrailerDismiss: "Fechar",
+        welcomeTrailerWatch: "Ver Trailer de Abertura",
+        welcomeTrailerReplay: "Repetir Trailer",
         installApp: "Instalar App",
         installModalTitle: "Instalar App FlipChatPlay",
         installModalSubtitle: "Adicione o FlipChatPlay à Tela Inicial ou Área de Trabalho para jogar em tela cheia e offline!",
@@ -11522,6 +11620,12 @@
         welcomeCharPendingName: "Hai scelto {char}! Scrivi il nome sopra e tocca Assegna Personaggio.",
         welcomeCharAssigned: "{name} è pronto con {char}!",
         welcomePrivacyStatement: "<strong>Privacy e Sicurezza HTTPS:</strong> FlipChatPlay funziona su HTTPS crittografato nel browser. Nessun account, nessun permesso invasivo e nessun dato personale salvato.",
+        welcomeTrailerBadge: "Trailer Introduttivo",
+        welcomeTrailerTapSound: "Tocca per Audio",
+        welcomeTrailerMute: "Muto",
+        welcomeTrailerDismiss: "Chiudi",
+        welcomeTrailerWatch: "Guarda il Trailer",
+        welcomeTrailerReplay: "Riguarda Trailer",
         installApp: "Installa App",
         installModalTitle: "Installa l'App FlipChatPlay",
         installModalSubtitle: "Aggiungi FlipChatPlay alla Schermata Home o Desktop per giocare a schermo intero e offline!",
@@ -11946,6 +12050,12 @@
         welcomeCharPendingName: "Valde {char}! Skriv ditt namn ovan och tryck Tilldela Karaktär.",
         welcomeCharAssigned: "{name} är redo med {char}!",
         welcomePrivacyStatement: "<strong>Integritet &amp; HTTPS-Säkerhet:</strong> FlipChatPlay körs över krypterad HTTPS i webbläsarens sandlåda. Inget konto, inga behörigheter och ingen datainsamling.",
+        welcomeTrailerBadge: "Introtrailer",
+        welcomeTrailerTapSound: "Tryck för ljud",
+        welcomeTrailerMute: "Tysta",
+        welcomeTrailerDismiss: "Stäng",
+        welcomeTrailerWatch: "Se introtrailern",
+        welcomeTrailerReplay: "Spela igen",
         installApp: "Installera App",
         installModalTitle: "Installera FlipChatPlay-Appen",
         installModalSubtitle: "Lägg till FlipChatPlay på hemskärmen eller skrivbordet för helskärmsspel och offline-stöd!",
@@ -12370,6 +12480,12 @@
         welcomeCharPendingName: "{char} gekozen! Vul je naam in en tik op Personage Kiezen.",
         welcomeCharAssigned: "{name} is helemaal klaar met {char}!",
         welcomePrivacyStatement: "<strong>Privacy &amp; HTTPS-Beveiliging:</strong> FlipChatPlay draait over versleutelde HTTPS in je browser. Geen account, geen opdringerige rechten en geen opgeslagen persoonsgegevens.",
+        welcomeTrailerBadge: "Introtrailer",
+        welcomeTrailerTapSound: "Tik voor geluid",
+        welcomeTrailerMute: "Dempen",
+        welcomeTrailerDismiss: "Sluiten",
+        welcomeTrailerWatch: "Introtrailer bekijken",
+        welcomeTrailerReplay: "Opnieuw afspelen",
         installApp: "Installeer App",
         installModalTitle: "FlipChatPlay App Installeren",
         installModalSubtitle: "Zet FlipChatPlay op je startscherm of bureaublad voor volledig scherm en soepel offline spelen!",
@@ -13308,6 +13424,13 @@
       setText("welcome-puzzle-preview-desc", t("welcomePuzzleDesc"));
       setText("welcome-maze-preview-title", t("welcomeMazeTitle"));
       setText("welcome-maze-preview-desc", t("welcomeMazeDesc"));
+      setHtml("welcome-trailer-badge", '<i class="fa-solid fa-film text-amber-300 shrink-0"></i><span>' + escapeHtml(t("welcomeTrailerBadge")) + '</span>');
+      setText("welcome-trailer-dismiss-label", t("welcomeTrailerDismiss"));
+      setText("welcome-trailer-ended-dismiss-label", t("welcomeTrailerDismiss"));
+      setText("welcome-trailer-reopen-label", t("welcomeTrailerWatch"));
+      setText("welcome-trailer-replay-label", t("welcomeTrailerReplay"));
+      setText("welcome-trailer-unmute-overlay-label", t("welcomeTrailerTapSound"));
+      if (typeof syncWelcomeTrailerUi === "function") syncWelcomeTrailerUi();
 
       var filterUseLingo = (typeof isFilterModalLingoContext === "function") ? isFilterModalLingoContext() : isLingoModeActive();
       setHtml("presets-modal-title", '<i class="fa-solid fa-sliders text-indigo-500"></i> ' + (filterUseLingo ? t("lingoPresetsTitle") : t("presetsTitle")));
@@ -25064,6 +25187,174 @@
       }, 2800);
     }
 
+    // Intro Trailer MP4 configuration:
+    // Place or replace FlipChatPlayIntro.mp4 in your repo root (or public/FlipChatPlayIntro.mp4 in a Vite repo).
+    var INTRO_TRAILER_VIDEO_URL = "FlipChatPlayIntro.mp4";
+    var welcomeTrailerDismissed = false;
+
+    function syncWelcomeTrailerUi() {
+      var video = document.getElementById("welcome-trailer-video");
+      var soundBtn = document.getElementById("welcome-trailer-sound-btn");
+      var soundIcon = document.getElementById("welcome-trailer-sound-icon");
+      var soundLabel = document.getElementById("welcome-trailer-sound-label");
+      var unmuteOverlay = document.getElementById("welcome-trailer-unmute-overlay");
+      var endedOverlay = document.getElementById("welcome-trailer-ended-overlay");
+      if (!video) return;
+      var isMuted = !!video.muted || video.volume === 0;
+      var isEnded = !!video.ended;
+      if (soundIcon) {
+        soundIcon.className = isMuted
+          ? "fa-solid fa-volume-xmark text-[10px]"
+          : "fa-solid fa-volume-high text-[10px]";
+      }
+      if (soundLabel) {
+        soundLabel.textContent = isMuted ? t("welcomeTrailerTapSound") : t("welcomeTrailerMute");
+      }
+      if (soundBtn) {
+        soundBtn.classList.toggle("btn-3d-metallic-amber", isMuted);
+        soundBtn.classList.toggle("btn-3d-metallic-emerald", !isMuted);
+      }
+      if (unmuteOverlay) {
+        unmuteOverlay.classList.toggle("hidden", !isMuted || isEnded);
+      }
+      if (endedOverlay && !isEnded) {
+        endedOverlay.classList.add("hidden");
+      }
+    }
+
+    function initWelcomeTrailerEvents() {
+      var video = document.getElementById("welcome-trailer-video");
+      if (!video || video.dataset.trailerBound === "1") return;
+      video.dataset.trailerBound = "1";
+      var sourceEl = document.getElementById("welcome-trailer-source");
+      if (sourceEl && sourceEl.getAttribute("src") !== INTRO_TRAILER_VIDEO_URL) {
+        sourceEl.setAttribute("src", INTRO_TRAILER_VIDEO_URL);
+        try { video.load(); } catch (e) {}
+      }
+      video.addEventListener("volumechange", syncWelcomeTrailerUi);
+      video.addEventListener("play", function() {
+        var endedOverlay = document.getElementById("welcome-trailer-ended-overlay");
+        if (endedOverlay) endedOverlay.classList.add("hidden");
+        syncWelcomeTrailerUi();
+      });
+      video.addEventListener("ended", function() {
+        var endedOverlay = document.getElementById("welcome-trailer-ended-overlay");
+        if (endedOverlay) endedOverlay.classList.remove("hidden");
+        syncWelcomeTrailerUi();
+      });
+      var handleTrailerError = function() {
+        var section = document.getElementById("welcome-trailer-section");
+        if (section) section.classList.add("hidden");
+      };
+      video.addEventListener("error", handleTrailerError);
+      if (sourceEl) sourceEl.addEventListener("error", handleTrailerError);
+      syncWelcomeTrailerUi();
+    }
+
+    function startWelcomeTrailer(withSound) {
+      initWelcomeTrailerEvents();
+      var section = document.getElementById("welcome-trailer-section");
+      var card = document.getElementById("welcome-trailer-card");
+      var collapsedBar = document.getElementById("welcome-trailer-collapsed-bar");
+      var endedOverlay = document.getElementById("welcome-trailer-ended-overlay");
+      var video = document.getElementById("welcome-trailer-video");
+      if (!section || !card || !video) return;
+      section.classList.remove("hidden");
+      if (welcomeTrailerDismissed) {
+        card.classList.add("hidden");
+        if (collapsedBar) collapsedBar.classList.remove("hidden");
+        return;
+      }
+      card.classList.remove("hidden");
+      if (collapsedBar) collapsedBar.classList.add("hidden");
+      if (endedOverlay) endedOverlay.classList.add("hidden");
+      video.playsInline = true;
+      video.muted = !withSound;
+      if (withSound) video.volume = 1;
+      if (video.ended) {
+        try { video.currentTime = 0; } catch (e) {}
+      }
+      syncWelcomeTrailerUi();
+      try {
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(function() {
+            if (!video.muted) {
+              video.muted = true;
+              syncWelcomeTrailerUi();
+              try {
+                var mutedPlay = video.play();
+                if (mutedPlay && typeof mutedPlay.catch === "function") mutedPlay.catch(function() {});
+              } catch (e2) {}
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function stopWelcomeTrailer() {
+      var video = document.getElementById("welcome-trailer-video");
+      if (!video) return;
+      try { video.pause(); } catch (e) {}
+    }
+
+    function unmuteAndPlayWelcomeTrailer() {
+      var video = document.getElementById("welcome-trailer-video");
+      if (!video) return;
+      var endedOverlay = document.getElementById("welcome-trailer-ended-overlay");
+      if (endedOverlay) endedOverlay.classList.add("hidden");
+      try {
+        if (video.ended || video.currentTime < 2.5) {
+          video.currentTime = 0;
+        }
+      } catch (e) {}
+      video.muted = false;
+      video.volume = 1;
+      syncWelcomeTrailerUi();
+      try {
+        var p = video.play();
+        if (p && typeof p.catch === "function") p.catch(function() {});
+      } catch (e) {}
+    }
+
+    function toggleWelcomeTrailerMute() {
+      var video = document.getElementById("welcome-trailer-video");
+      if (!video) return;
+      if (video.muted || video.volume === 0) {
+        unmuteAndPlayWelcomeTrailer();
+      } else {
+        video.muted = true;
+        syncWelcomeTrailerUi();
+      }
+    }
+
+    function replayWelcomeTrailer() {
+      welcomeTrailerDismissed = false;
+      var video = document.getElementById("welcome-trailer-video");
+      if (video) {
+        try { video.currentTime = 0; } catch (e) {}
+      }
+      startWelcomeTrailer(true);
+    }
+
+    function dismissWelcomeTrailer() {
+      welcomeTrailerDismissed = true;
+      stopWelcomeTrailer();
+      var card = document.getElementById("welcome-trailer-card");
+      var collapsedBar = document.getElementById("welcome-trailer-collapsed-bar");
+      if (card) card.classList.add("hidden");
+      if (collapsedBar) collapsedBar.classList.remove("hidden");
+    }
+
+    function reopenWelcomeTrailer() {
+      welcomeTrailerDismissed = false;
+      var video = document.getElementById("welcome-trailer-video");
+      if (video) {
+        try { video.currentTime = 0; } catch (e) {}
+      }
+      startWelcomeTrailer(true);
+    }
+
     function toggleWelcomeTutorialModal(open) {
       var modal = document.getElementById("welcome-tutorial-modal");
       if (!modal) return;
@@ -25100,7 +25391,9 @@
         });
         startWelcomeParadeChoreography();
         startWelcomeFloatingMessages();
+        startWelcomeTrailer(false);
       } else {
+        stopWelcomeTrailer();
         clearWelcomeAssignCelebrateCues();
         stopWelcomeFloatingMessages();
         stopWelcomeWordplayLoop();
