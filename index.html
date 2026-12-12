@@ -709,6 +709,21 @@
       pointer-events: none;
       animation: round-start-float-up 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    @keyframes rickaroo-rolled-float-up {
+      0% { opacity: 0; transform: translate(-50%, 24px) scale(0.8); }
+      14% { opacity: 1; transform: translate(-50%, 0px) scale(1.06); }
+      26% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+      78% { opacity: 1; transform: translate(-50%, -28px) scale(1.01); }
+      100% { opacity: 0; transform: translate(-50%, -78px) scale(0.92); }
+    }
+    .rickaroo-rolled-float-banner {
+      position: fixed;
+      top: 22%;
+      left: 50%;
+      z-index: 80;
+      pointer-events: none;
+      animation: rickaroo-rolled-float-up 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
 
     @keyframes setup-guide-float-down {
       0% { opacity: 0; transform: translate(-50%, -26px) scale(0.86); }
@@ -3741,6 +3756,160 @@
       }
     }
 
+    /* Rickaroo Trick Flip, Jiggle & Live Show Audience Animations */
+    @keyframes rickarooTeaseWobble {
+      0% { transform: rotateY(0deg) scale(1); }
+      22% { transform: rotateY(24deg) scale(1.03); }
+      46% { transform: rotateY(-12deg) scale(1.01); }
+      70% { transform: rotateY(10deg) scale(1.01); }
+      100% { transform: rotateY(0deg) scale(1); }
+    }
+    .setup-game-card-perspective.is-rickaroo-tease-wobble .setup-game-card-inner {
+      animation: rickarooTeaseWobble 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    @keyframes rickarooPlayJiggle {
+      0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+      15% { transform: translateX(-4px) rotate(-3deg) scale(1.08); }
+      32% { transform: translateX(4px) rotate(3deg) scale(1.1); }
+      48% { transform: translateX(-4px) rotate(-2.5deg) scale(1.08); }
+      66% { transform: translateX(3px) rotate(2deg) scale(1.05); }
+      82% { transform: translateX(-2px) rotate(-1deg) scale(1.03); }
+    }
+    .setup-card-activate-btn.is-rickaroo-btn-jiggle {
+      animation: rickarooPlayJiggle 0.68s ease-in-out 2;
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.92), 0 0 32px rgba(236, 72, 153, 0.78) !important;
+      border-color: #fde047 !important;
+    }
+    @keyframes rickarooDanceBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg) scaleY(1); }
+      25% { transform: translateY(-9px) rotate(2deg) scaleY(1.04); }
+      50% { transform: translateY(-1px) rotate(4deg) scaleY(0.97); }
+      75% { transform: translateY(-11px) rotate(-2deg) scaleY(1.05); }
+    }
+    @keyframes rickarooDanceSway {
+      0%, 100% { transform: translateX(-3px) rotate(-4deg); }
+      50% { transform: translateX(3px) rotate(4deg); }
+    }
+    @keyframes rickarooNoteRise {
+      0% { transform: translateY(4px) scale(0.8); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+    }
+    .rickaroo-audience-stage {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.28), transparent 48%),
+        radial-gradient(circle at 80% 25%, rgba(34, 211, 238, 0.28), transparent 48%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.96) 72%, rgba(2, 6, 23, 0.99) 100%);
+    }
+    .rickaroo-audience-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0.4rem 0.45rem;
+    }
+    .rickaroo-audience-unit {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 56px;
+      padding-top: 14px;
+      animation: rickarooDanceBob 0.72s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+    .rickaroo-audience-unit.is-pet {
+      width: 48px;
+    }
+    .rickaroo-audience-unit .parade-player-rig {
+      width: 48px;
+      height: 64px;
+    }
+    .rickaroo-audience-unit .host-3d-rig {
+      width: 68px;
+      height: 68px;
+    }
+    .rickaroo-audience-unit .stacy-3d-rig {
+      width: 52px;
+      height: 52px;
+    }
+    .rickaroo-audience-unit .parade-player-badge {
+      font-size: 7.5px;
+      padding: 1px 5px;
+      top: -2px;
+      max-width: 60px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rickaroo-audience-outfit-pill {
+      margin-top: -2px;
+      padding: 1px 5px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(103, 232, 249, 0.45);
+      color: #a5f3fc;
+      font-size: 7px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      max-width: 58px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rickaroo-note-float {
+      position: absolute;
+      font-size: 13px;
+      pointer-events: none;
+      animation: rickarooNoteRise 2.2s ease-out infinite;
+    }
+    @keyframes rickarooModalSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .rickaroo-vinyl-spin {
+      animation: rickarooModalSpin 3.4s linear infinite;
+    }
+    html.vp-rickaroo-active #app-top-header,
+    html.vp-rickaroo-active #collapsed-menu-restore-bar,
+    html.vp-rickaroo-active #global-ticker-container,
+    html.vp-rickaroo-active #top-controls-wrapper,
+    html.vp-rickaroo-active #single-card-bomb-timer,
+    html.vp-rickaroo-active #single-card-floating-ticker,
+    html.vp-rickaroo-active #bottom-ad-slot {
+      display: none !important;
+    }
+    html.vp-rickaroo-active #single-card-stage {
+      width: 100%;
+      justify-content: center;
+    }
+    .outfit-style-card {
+      position: relative;
+      border-radius: 1rem;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.9));
+      padding: 0.5rem 0.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .outfit-style-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.85);
+    }
+    .outfit-style-card.is-selected {
+      border-color: #fde047;
+      background: linear-gradient(160deg, rgba(49, 46, 129, 0.96), rgba(88, 28, 135, 0.92));
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
     /* Per-Game Setup Detail Modal Coach Bus Billboard Stage */
     .detail-parade-stage {
       position: relative;
@@ -6101,7 +6270,7 @@
   <footer class="relative z-30 w-full py-2 px-3 border-t border-slate-200/50 dark:border-slate-800/50 text-center text-[10px] leading-snug text-slate-400 dark:text-slate-500 shrink-0 space-y-1">
     <p>
       Copyright &copy; 2026 Richard Bartleson. All Rights Reserved. &bull;
-      Project: FlipChatPlay (Topicaroo, Langafun, Knockaboom!, Puzzlaroo!, Mazaroo!) &bull;
+      Project: FlipChatPlay (Topicaroo, Langafun, Knockaboom!, Puzzlaroo!, Mazaroo!, Rickaroo) &bull;
       <button id="footer-tutorial-btn" onclick="toggleTutorialModal(true)" class="underline hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">Tutorial</button> &bull;
       <button id="privacy-link-btn" onclick="togglePrivacyModal(true)" class="underline hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">Privacy Policy</button>
     </p>
@@ -6568,7 +6737,7 @@
   <!-- Main Setup Hub Modal: Choose Your Game Only -->
   <div id="scores-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
-    <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-5xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
+    <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-6xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
         <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0">
           <i class="fa-solid fa-trophy text-amber-500"></i> Choose Your Game
@@ -6599,7 +6768,7 @@
           </span>
         </div>
 
-        <div class="setup-game-cards-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
+        <div class="setup-game-cards-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
           <!-- Card 1: Knockaboom! -->
           <div id="game-mode-knockaroo-toggle" role="switch" aria-checked="false" aria-label="Knockaboom! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('knockaroo')" onkeydown="handleSetupCardKeydown(event, 'knockaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
@@ -6746,7 +6915,7 @@
           </div>
 
           <!-- Card 5: Topicaroo -->
-          <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game col-span-2 sm:col-span-1 w-full text-left cursor-pointer select-none focus:outline-none">
+          <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                 <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
@@ -6775,6 +6944,41 @@
                 </div>
                 <button type="button" id="setup-card-activate-back-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
                   <i class="fa-solid fa-check"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6: Rickaroo -->
+          <div id="game-mode-rickaroo-toggle" role="switch" aria-checked="false" aria-label="Rickaroo game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('rickaroo')" onkeydown="handleSetupCardKeydown(event, 'rickaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Rickaroo</span>
+                </div>
+                <div id="setup-card-parade-5" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-rickaroo" onclick="event.stopPropagation(); activateSetupGameCard('rickaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="rickaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Rickaroo</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-rickaroo" class="text-[10.5px] font-bold text-white leading-tight">
+                    Hit Play Game to unlock the VIP Show Stage with the full cast dancing live!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-rickaroo" onclick="event.stopPropagation(); activateSetupGameCard('rickaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
                 </button>
               </div>
             </div>
@@ -7181,7 +7385,7 @@
           <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 sticky top-0 z-10">
             <tr>
               <th id="scores-th-user" class="p-2.5 font-bold">Username</th>
-              <th id="scores-th-char" class="p-2.5 font-bold min-w-[116px]">Character</th>
+              <th id="scores-th-char" class="p-2.5 font-bold min-w-[172px]">Character/Outfit</th>
               <th id="scores-th-points" class="p-2.5 font-bold w-24">Session Points</th>
               <th id="scores-th-action" class="p-2.5 font-bold w-12 text-center">Action</th>
             </tr>
@@ -7215,6 +7419,57 @@
     <div id="score-char-hover-svg" class="w-28 h-32 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 p-1.5 flex items-center justify-center overflow-hidden"></div>
     <span id="score-char-hover-name" class="text-[11px] font-black text-slate-900 dark:text-white whitespace-nowrap">Character</span>
   </div>
+
+  <!-- Character Outfit Style Selector Modal (10 Styles with Live Character Preview) -->
+  <div id="character-outfit-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeCharacterOutfitModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm cursor-pointer"></div>
+    <div class="relative w-full max-w-3xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/65 rounded-3xl p-4 sm:p-5 shadow-2xl z-10 text-white space-y-3.5 max-h-[92vh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
+        <div class="min-w-0">
+          <h3 id="outfit-modal-title" class="font-black text-base sm:text-lg text-white flex items-center gap-2">
+            <i class="fa-solid fa-shirt text-amber-300 shrink-0"></i>
+            <span id="outfit-modal-title-label">Pick Character Outfit</span>
+          </h3>
+          <p id="outfit-modal-subtitle" class="text-[11px] font-bold text-cyan-200/90 mt-0.5 truncate">Choose 1 of 10 styles for gameplay</p>
+        </div>
+        <button type="button" onclick="closeCharacterOutfitModal()" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer select-none">
+          <span id="outfit-modal-close-label">Close Window</span>
+        </button>
+      </div>
+
+      <div class="rounded-2xl bg-slate-950/75 border border-cyan-400/35 p-3 sm:p-4 flex flex-col sm:flex-row items-center gap-3.5">
+        <div class="w-32 h-40 sm:w-36 sm:h-44 rounded-2xl bg-gradient-to-b from-indigo-900/75 to-slate-900/95 border-2 border-amber-300/65 p-2 flex items-center justify-center shrink-0 shadow-inner overflow-visible">
+          <div id="outfit-modal-main-preview" class="w-full h-full flex items-center justify-center"></div>
+        </div>
+        <div class="flex-1 min-w-0 w-full space-y-2 text-center sm:text-left">
+          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+            <span id="outfit-modal-player-chip" class="px-2.5 py-1 rounded-full bg-indigo-500/30 border border-indigo-300/60 text-xs font-black text-white">Player 1</span>
+            <span id="outfit-modal-char-chip" class="px-2.5 py-1 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-xs font-black text-emerald-200">Character</span>
+            <span id="outfit-modal-outfit-chip" class="px-2.5 py-1 rounded-full bg-amber-400/25 border border-amber-300/70 text-xs font-black text-amber-200">Casual</span>
+          </div>
+          <p id="outfit-modal-pick-hint" class="text-xs font-semibold text-slate-300 leading-snug">
+            Tap any character below or choose one of the 10 outfits. Your selected outfit stays throughout gameplay until you change it!
+          </p>
+          <div id="outfit-modal-char-strip" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scroll"></div>
+        </div>
+      </div>
+
+      <div id="outfit-modal-grid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+      <div class="pt-2 border-t border-white/15 flex items-center justify-end gap-2">
+        <button type="button" onclick="closeCharacterOutfitModal()" class="btn-3d-metallic-slate px-4 py-2 rounded-xl font-black text-xs cursor-pointer select-none">
+          <span id="outfit-modal-cancel-label">Cancel</span>
+        </button>
+        <button type="button" onclick="applyCharacterOutfitChoice()" class="btn-3d-metallic-emerald px-5 py-2 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center gap-1.5">
+          <i class="fa-solid fa-check"></i>
+          <span id="outfit-modal-save-label">Keep Look &amp; Save</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rickaroo Non-Blocking Floating Layer Placeholder (rendered via #round-start-float-layer) -->
+  <div id="rickaroo-rolled-modal" class="hidden" aria-hidden="true"></div>
 
   <!-- Round Winner Picker Modal -->
   <div id="round-winner-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
@@ -7919,7 +8174,7 @@
           </div>
           <p>
             <strong>Copyright &copy; 2026 Richard Bartleson. All Rights Reserved.</strong><br>
-            <strong>Project:</strong> FlipChatPlay: Topicaroo &bull; Langafun &bull; Knockaboom! &bull; Puzzlaroo! &bull; Mazaroo!<br>
+            <strong>Project:</strong> FlipChatPlay: Topicaroo &bull; Langafun &bull; Knockaboom! &bull; Puzzlaroo! &bull; Mazaroo! &bull; Rickaroo<br>
             <strong>PROPRIETARY AND CONFIDENTIAL.</strong> Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this source code, visual assets, or game mechanics, via any medium, is strictly prohibited without express written permission.
           </p>
         </div>
@@ -7968,7 +8223,7 @@
           </div>
           <p id="info-help-legal-body" class="text-[11px] leading-relaxed">
             <strong>Copyright &copy; 2026 Richard Bartleson. All Rights Reserved.</strong><br>
-            <strong>Project:</strong> FlipChatPlay: Topicaroo &bull; Langafun &bull; Knockaboom! &bull; Puzzlaroo! &bull; Mazaroo!<br>
+            <strong>Project:</strong> FlipChatPlay: Topicaroo &bull; Langafun &bull; Knockaboom! &bull; Puzzlaroo! &bull; Mazaroo! &bull; Rickaroo<br>
             <strong>PROPRIETARY AND CONFIDENTIAL.</strong> Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this source code, visual assets, or game mechanics, via any medium, is strictly prohibited without express written permission.
           </p>
         </div>
@@ -8447,6 +8702,7 @@
     gameState.knockarooMode = Boolean(gameState.knockarooMode);
     gameState.puzzlarooMode = Boolean(gameState.puzzlarooMode);
     gameState.mazarooMode = Boolean(gameState.mazarooMode);
+    gameState.rickarooMode = false;
     if (gameState.knockarooMode) {
       gameState.puzzlarooMode = false;
       gameState.mazarooMode = false;
@@ -8489,20 +8745,25 @@
       busyDoorIdx: -1
     };
 
+    function isRickarooActive() {
+      return Boolean(gameState.rickarooMode);
+    }
+
     function isKnockarooActive() {
-      return Boolean(gameState.enabled && gameState.knockarooMode);
+      return Boolean(!gameState.rickarooMode && gameState.enabled && gameState.knockarooMode);
     }
 
     function isPuzzlarooActive() {
-      return Boolean(gameState.puzzlarooMode && !gameState.knockarooMode && !gameState.mazarooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.puzzlarooMode && !gameState.knockarooMode && !gameState.mazarooMode && !isLingoModeActive());
     }
 
     function isMazarooActive() {
-      return Boolean(gameState.mazarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.mazarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
-      localStorage.setItem("nellieb_game_mode", JSON.stringify(gameState));
+      var persistCopy = Object.assign({}, gameState, { rickarooMode: false });
+      localStorage.setItem("nellieb_game_mode", JSON.stringify(persistCopy));
     }
 
     var CATEGORY_STYLES = {
@@ -9174,7 +9435,7 @@
         playersWord: "Players",
         playerSetup: "Player Setup",
         playersCountFmt: "{count} / {max} Players",
-        characterWord: "Character",
+        characterWord: "Character/Outfit",
         fill10Slots: "Fill 10 Slots",
         chooseYourGameTitle: "Choose Your Game",
         chooseYourGameHint: "Choose Your Game (Flip for Details • Tap Play Game for Game Options)",
@@ -9286,11 +9547,44 @@
         plaqueFreePlay: "FREE PLAY",
         plaqueGameModeUpper: "GAME MODE",
         plaqueChillModeUpper: "CHILL MODE",
+        plaqueGameRoundUpper: "GAME ROUND",
+        plaqueFinalRoundUpper: "FINAL ROUND!",
+        roundOfUpperFmt: "ROUND {cur} OF {tot}",
+        plaqueCountDoorsFmt: "{count} {word} IN PLAY",
+        plaqueOneCardInPlay: "1 CARD IN PLAY",
+        plaqueFourCardsInPlay: "4 CARDS IN PLAY",
+        plaqueRickarooStage: "🎵 RICKAROO • LIVE SHOW",
+        plaqueNowPlayingUpper: "NOW PLAYING",
+        plaqueOneVideoCard: "1 VIDEO CARD",
         fourCardLive: "LIVE",
         fourCardReady: "READY",
         fourCardFlipped: "Flipped",
         gameOnUpper: "GAME ON",
-        roundStartedUpper: "ROUND {cur} OF {tot} STARTED!"
+        roundStartedUpper: "ROUND {cur} OF {tot} STARTED!",
+        cancelBtn: "Cancel",
+        outfitModalTitle: "Pick Character/Outfit",
+        outfitModalSubFmt: "Choose 1 of 10 styles for {player}",
+        outfitPickHint: "Tap any character below or choose one of the 10 outfits. Your selected outfit stays throughout gameplay until you change it!",
+        outfitSaveBtn: "Keep Look & Save",
+        outfitBtnLabel: "Outfit",
+        outfit_casual: "Casual",
+        outfit_sporty: "Sporty",
+        outfit_rocker: "Rocker",
+        outfit_business: "Business",
+        outfit_classy: "Classy",
+        outfit_fashion: "Fashion Model",
+        outfit_beach: "Beach Swimwear",
+        outfit_disco: "Disco Retro",
+        outfit_skater: "Streetwear",
+        outfit_hero: "Super Hero",
+        cardSummaryRickaroo: "Hit Play Game to unlock the VIP Show Stage with the full cast dancing live!",
+        rickarooBadge: "VIP SHOW STAGE",
+        rickarooGoBackBtn: "Go Back to Games Setup",
+        rickarooAudienceTitle: "Full Cast Audience Dancing in All 10 Outfits",
+        rickarooRolledKicker: "Rickaroo VIP Surprise",
+        rickarooRolledTitle: "You've Been Rick-Rolled",
+        rickarooRolledSub: "The whole FlipChatPlay cast just hit the dance floor in all 10 outfits!",
+        rickarooKeepWatching: "Keep Watching & Dancing"
       },
       es: {
         tagline: "¡A CHARLAR SE HA DICHO!",
@@ -9467,7 +9761,7 @@
         playersWord: "Jugadores",
         playerSetup: "Configurar Jugadores",
         playersCountFmt: "{count} / {max} Jugadores",
-        characterWord: "Personaje",
+        characterWord: "Personaje/Atuendo",
         fill10Slots: "Llenar 10 Lugares",
         chooseYourGameTitle: "Elige Tu Juego",
         chooseYourGameHint: "Elige Tu Juego (Voltea para Ver Detalles • Toca Jugar para Opciones)",
@@ -9579,11 +9873,44 @@
         plaqueFreePlay: "JUEGO LIBRE",
         plaqueGameModeUpper: "MODO JUEGO",
         plaqueChillModeUpper: "MODO CHILL",
+        plaqueGameRoundUpper: "RONDA DE JUEGO",
+        plaqueFinalRoundUpper: "¡RONDA FINAL!",
+        roundOfUpperFmt: "RONDA {cur} DE {tot}",
+        plaqueCountDoorsFmt: "{count} {word} EN JUEGO",
+        plaqueOneCardInPlay: "1 CARTA EN JUEGO",
+        plaqueFourCardsInPlay: "4 CARTAS EN JUEGO",
+        plaqueRickarooStage: "🎵 RICKAROO • SHOW EN VIVO",
+        plaqueNowPlayingUpper: "EN ESCENA",
+        plaqueOneVideoCard: "1 CARTA VIDEO",
         fourCardLive: "EN VIVO",
         fourCardReady: "LISTO",
         fourCardFlipped: "Volteadas",
         gameOnUpper: "¡A JUGAR!",
-        roundStartedUpper: "¡RONDA {cur} DE {tot} INICIADA!"
+        roundStartedUpper: "¡RONDA {cur} DE {tot} INICIADA!",
+        cancelBtn: "Cancelar",
+        outfitModalTitle: "Elige Personaje/Atuendo",
+        outfitModalSubFmt: "Elige 1 de 10 estilos para {player}",
+        outfitPickHint: "Toca un personaje abajo o elige uno de los 10 atuendos. ¡Tu estilo elegido se mantiene durante toda la partida hasta que lo cambies!",
+        outfitSaveBtn: "Guardar Estilo",
+        outfitBtnLabel: "Atuendo",
+        outfit_casual: "Casual",
+        outfit_sporty: "Deportivo",
+        outfit_rocker: "Rockero",
+        outfit_business: "Ejecutivo",
+        outfit_classy: "Elegante",
+        outfit_fashion: "Supermodelo",
+        outfit_beach: "Playa / Traje de Baño",
+        outfit_disco: "Disco Retro",
+        outfit_skater: "Urbano",
+        outfit_hero: "Superhéroe",
+        cardSummaryRickaroo: "¡Pulsa Jugar para abrir el Escenario VIP con todo el elenco bailando en vivo!",
+        rickarooBadge: "ESCENARIO VIP",
+        rickarooGoBackBtn: "Volver a Configuración de Juegos",
+        rickarooAudienceTitle: "Todo el Elenco Bailando con los 10 Atuendos",
+        rickarooRolledKicker: "Sorpresa VIP Rickaroo",
+        rickarooRolledTitle: "You've Been Rick-Rolled",
+        rickarooRolledSub: "¡Todo el elenco de FlipChatPlay salió a bailar con los 10 atuendos!",
+        rickarooKeepWatching: "Seguir Viendo y Bailando"
       },
       fr: {
         tagline: "À NOUS LA DISCUSSION !",
@@ -11170,6 +11497,16 @@
       setText("favorites-drawer-title", t("savedTitle"));
       setText("favorites-drawer-sub", t("savedSub"));
       setHtml("favorites-clear-btn", '<i class="fa-solid fa-trash-can"></i> ' + t("clearSaved"));
+      setText("outfit-modal-title-label", t("outfitModalTitle"));
+      setText("outfit-modal-close-label", t("closeWindow"));
+      setText("outfit-modal-pick-hint", t("outfitPickHint"));
+      setText("outfit-modal-cancel-label", t("cancelBtn"));
+      setText("outfit-modal-save-label", t("outfitSaveBtn"));
+      setText("rickaroo-rolled-kicker", t("rickarooRolledKicker"));
+      setText("rickaroo-rolled-title", t("rickarooRolledTitle"));
+      setText("rickaroo-rolled-sub", t("rickarooRolledSub"));
+      setText("rickaroo-rolled-watch-btn", t("rickarooKeepWatching"));
+      setText("rickaroo-rolled-back-btn", t("rickarooGoBackBtn"));
 
       updateFilterButtonsUI();
       updateLingoControlsUI();
@@ -11186,6 +11523,17 @@
       updateSetupGameCardsUI();
       if (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof renderKnockarooDoors === "function") {
         renderKnockarooDoors();
+      }
+      if (typeof isRickarooActive === "function" && isRickarooActive() && typeof renderTopicCards === "function") {
+        renderTopicCards();
+      }
+      var playerSetupModalEl = document.getElementById("player-setup-modal");
+      if (playerSetupModalEl && !playerSetupModalEl.classList.contains("hidden") && typeof populateScoresTable === "function") {
+        populateScoresTable();
+      }
+      var outfitModalEl = document.getElementById("character-outfit-modal");
+      if (outfitModalEl && !outfitModalEl.classList.contains("hidden") && typeof renderCharacterOutfitModal === "function") {
+        renderCharacterOutfitModal();
       }
       if (typeof isGameDetailModalOpen === "function" && isGameDetailModalOpen() && typeof renderDetailModalUI === "function") {
         renderDetailModalUI();
@@ -11354,10 +11702,13 @@
       var wasKnockaroo = Boolean(gameState.knockarooMode);
       var wasPuzzlaroo = Boolean(gameState.puzzlarooMode);
       var wasMazaroo = Boolean(gameState.mazarooMode);
+      var wasRickaroo = Boolean(gameState.rickarooMode);
       gameState.enabled = false;
       gameState.knockarooMode = false;
       gameState.puzzlarooMode = false;
       gameState.mazarooMode = false;
+      gameState.rickarooMode = false;
+      if (typeof stopRickarooAudioAndCleanup === "function") stopRickarooAudioAndCleanup();
       gameState.currentRound = 1;
       gameState.currentQuestionInRound = 1;
       gameState.roundStarted = false;
@@ -11415,7 +11766,7 @@
       updateScoresSaveButtonLabel();
       updateToggleUI();
       updateGameModeUI();
-      if (wasKnockaroo || wasPuzzlaroo || wasMazaroo || !currentTopics || currentTopics.length < cardCountView || !currentTopics[0]) {
+      if (wasKnockaroo || wasPuzzlaroo || wasMazaroo || wasRickaroo || !currentTopics || currentTopics.length < cardCountView || !currentTopics[0]) {
         generateTopics();
       } else {
         renderTopicCards();
@@ -11482,6 +11833,7 @@
     }
 
     function getActiveSetupGameKey() {
+      if (typeof isRickarooActive === "function" && isRickarooActive()) return "rickaroo";
       if (isKnockarooActive()) return "knockaroo";
       if (isMazarooActive()) return "mazaroo";
       if (isPuzzlarooActive()) return "puzzlaroo";
@@ -11550,7 +11902,7 @@
         { type: "player", name: "Comet", slot: 11 }
       ];
       var loopSec = 16;
-      for (var c = 0; c < 5; c++) {
+      for (var c = 0; c < 6; c++) {
         var win = document.getElementById("setup-card-parade-" + c);
         if (!win) continue;
         var html = "";
@@ -11889,15 +12241,47 @@
       lingo: "game-mode-lingo-toggle",
       mazaroo: "game-mode-mazaroo-toggle",
       puzzlaroo: "game-mode-puzzlaroo-toggle",
-      topicaroo: "game-mode-topicaroo-toggle"
+      topicaroo: "game-mode-topicaroo-toggle",
+      rickaroo: "game-mode-rickaroo-toggle"
     };
+
+    var rickarooTeaseTimer = null;
+    var rickarooModalTimer = null;
+    var RICKAROO_EMBED_URL = "https://www.youtube.com/embed/QDia3e12czc?autoplay=1&mute=0&playsinline=1&enablejsapi=1&rel=0";
+
+    function playRickarooTeaseBounceSound() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var tones = [392.0, 523.25, 659.25];
+        for (var i = 0; i < tones.length; i++) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(tones[i], now + i * 0.06);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.06 + 0.14);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.06);
+          osc.stop(now + i * 0.06 + 0.16);
+        }
+      } catch (e) {}
+    }
 
     function resetSetupCardFlips() {
       var keys = Object.keys(SETUP_GAME_CARD_MAP);
       for (var i = 0; i < keys.length; i++) {
         var el = document.getElementById(SETUP_GAME_CARD_MAP[keys[i]]);
-        if (el) el.classList.remove("is-flipped");
+        if (el) {
+          el.classList.remove("is-flipped");
+          el.classList.remove("is-rickaroo-tease-wobble");
+        }
       }
+      var rickFrontBtn = document.getElementById("setup-card-activate-front-rickaroo");
+      if (rickFrontBtn) rickFrontBtn.classList.remove("is-rickaroo-btn-jiggle");
     }
 
     function toggleSetupGameCardFlip(gameType) {
@@ -11907,6 +12291,29 @@
       var cardEl = document.getElementById(elId);
       if (setupEasterEggState.active && setupEasterEggState.gameType === key && !setupEasterEggState.claimed) {
         claimSetupEasterEggBonus(key, cardEl);
+      }
+      if (key === "rickaroo") {
+        unlockAudioOnGesture();
+        playRickarooTeaseBounceSound();
+        if (cardEl) {
+          cardEl.classList.remove("is-flipped");
+          cardEl.classList.remove("is-rickaroo-tease-wobble");
+          void cardEl.offsetWidth;
+          cardEl.classList.add("is-rickaroo-tease-wobble");
+        }
+        var playBtn = document.getElementById("setup-card-activate-front-rickaroo");
+        if (playBtn) {
+          playBtn.classList.remove("is-rickaroo-btn-jiggle");
+          void playBtn.offsetWidth;
+          playBtn.classList.add("is-rickaroo-btn-jiggle");
+        }
+        if (rickarooTeaseTimer) clearTimeout(rickarooTeaseTimer);
+        rickarooTeaseTimer = setTimeout(function() {
+          if (cardEl) cardEl.classList.remove("is-rickaroo-tease-wobble");
+          if (playBtn) playBtn.classList.remove("is-rickaroo-btn-jiggle");
+          rickarooTeaseTimer = null;
+        }, 1450);
+        return;
       }
       if (cardEl) {
         cardEl.classList.toggle("is-flipped");
@@ -11921,6 +12328,11 @@
     }
 
     function activateSetupGameCard(gameType) {
+      var key = String(gameType || "topicaroo").toLowerCase();
+      if (key === "rickaroo") {
+        activateRickarooShow();
+        return;
+      }
       openGameDetailModal(gameType, false);
     }
 
@@ -11932,7 +12344,8 @@
         { key: "lingo", id: "game-mode-lingo-toggle", badgeId: "lingo-mode-status-badge", name: "Langafun", summaryKey: "cardSummaryLingo" },
         { key: "mazaroo", id: "game-mode-mazaroo-toggle", badgeId: "mazaroo-mode-status-badge", name: "Mazaroo!", summaryKey: "cardSummaryMazaroo" },
         { key: "puzzlaroo", id: "game-mode-puzzlaroo-toggle", badgeId: "puzzlaroo-mode-status-badge", name: "Puzzlaroo!", summaryKey: "cardSummaryPuzzlaroo" },
-        { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" }
+        { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" },
+        { key: "rickaroo", id: "game-mode-rickaroo-toggle", badgeId: "rickaroo-mode-status-badge", name: "Rickaroo", summaryKey: "cardSummaryRickaroo" }
       ];
       var activeCardMeta = cards[4];
       for (var i = 0; i < cards.length; i++) {
@@ -11990,6 +12403,195 @@
       var guideEl = document.getElementById("setup-game-guide-text");
       if (guideEl) guideEl.innerHTML = tFmt("setupGameGuideHtml", { game: escapeHtml(activeCardMeta.name) });
       renderSetupCardParades(false);
+    }
+
+    var rickarooBannerRemoveTimer = null;
+
+    function stopRickarooAudioAndCleanup() {
+      if (rickarooModalTimer) {
+        clearTimeout(rickarooModalTimer);
+        rickarooModalTimer = null;
+      }
+      if (rickarooBannerRemoveTimer) {
+        clearTimeout(rickarooBannerRemoveTimer);
+        rickarooBannerRemoveTimer = null;
+      }
+      var yt = document.getElementById("rickaroo-yt-iframe");
+      if (yt) {
+        try { yt.src = "about:blank"; } catch (e) {}
+      }
+      var floatLayer = document.getElementById("round-start-float-layer");
+      if (floatLayer) floatLayer.innerHTML = "";
+      var modal = document.getElementById("rickaroo-rolled-modal");
+      if (modal) modal.classList.add("hidden");
+      if (document.documentElement) {
+        document.documentElement.classList.remove("vp-rickaroo-active");
+      }
+    }
+
+    function openRickarooRolledModal() {
+      var layer = document.getElementById("round-start-float-layer");
+      if (!layer) return;
+      if (rickarooBannerRemoveTimer) {
+        clearTimeout(rickarooBannerRemoveTimer);
+        rickarooBannerRemoveTimer = null;
+      }
+      layer.innerHTML = "";
+      var banner = document.createElement("div");
+      banner.className = "rickaroo-rolled-float-banner px-6 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-pink-500 to-fuchsia-600 text-white border-2 border-amber-200 shadow-[0_0_45px_rgba(236,72,153,0.9),0_0_65px_rgba(56,189,248,0.65)] flex items-center gap-3.5 max-w-[94vw] sm:max-w-xl";
+      banner.innerHTML =
+        '<span class="w-11 h-11 rounded-full bg-slate-950 border-2 border-amber-300 flex items-center justify-center text-2xl shrink-0 rickaroo-vinyl-spin shadow-lg">🕺</span>' +
+        '<div class="flex flex-col leading-tight min-w-0">' +
+          '<span class="text-[10px] font-black uppercase tracking-widest text-amber-100 drop-shadow">' + escapeHtml(t("rickarooRolledKicker")) + '</span>' +
+          '<span class="text-xl sm:text-2xl font-black tracking-tight text-white drop-shadow">' + escapeHtml(t("rickarooRolledTitle")) + '</span>' +
+        '</div>' +
+        '<span class="text-2xl shrink-0 drop-shadow">🎶</span>';
+      layer.appendChild(banner);
+      rickarooBannerRemoveTimer = setTimeout(function() {
+        rickarooBannerRemoveTimer = null;
+        if (banner.parentNode) banner.parentNode.removeChild(banner);
+      }, 3700);
+    }
+
+    function closeRickarooRolledModal(goBackToSetup) {
+      var floatLayer = document.getElementById("round-start-float-layer");
+      if (floatLayer) floatLayer.innerHTML = "";
+      var modal = document.getElementById("rickaroo-rolled-modal");
+      if (modal) modal.classList.add("hidden");
+      if (goBackToSetup) {
+        exitRickarooMode(true);
+      }
+    }
+
+    function buildRickarooAudienceMarkup() {
+      var dancers = [];
+      if (typeof buildHostNellieSvg === "function") {
+        dancers.push(
+          '<div class="rickaroo-audience-unit" style="animation-delay: 0.00s;">' +
+            '<div class="parade-player-badge">Nellie</div>' +
+            buildHostNellieSvg("flipchatplay_bus", "ricknellie", false) +
+            '<span class="rickaroo-audience-outfit-pill">VIP Host</span>' +
+          '</div>'
+        );
+      }
+      if (typeof buildHostStacySvg === "function") {
+        dancers.push(
+          '<div class="rickaroo-audience-unit" style="animation-delay: 0.14s;">' +
+            '<div class="parade-player-badge">Stacy</div>' +
+            buildHostStacySvg("rickstacy") +
+            '<span class="rickaroo-audience-outfit-pill">' + escapeHtml(getOutfitLabel("rocker")) + '</span>' +
+          '</div>'
+        );
+      }
+      if (typeof PARADE_PLAYER_STYLES !== "undefined" && typeof buildParadePlayerCharacterMarkup === "function") {
+        var outfitCount = (typeof OUTFIT_STYLES !== "undefined" && OUTFIT_STYLES.length > 0) ? OUTFIT_STYLES.length : 1;
+        for (var i = 0; i < PARADE_PLAYER_STYLES.length; i++) {
+          var st = PARADE_PLAYER_STYLES[i];
+          var outfitObj = (typeof OUTFIT_STYLES !== "undefined" && OUTFIT_STYLES[i % outfitCount]) ? OUTFIT_STYLES[i % outfitCount] : { id: "casual", label: "Casual" };
+          var delay = (((i + 2) % 6) * 0.11).toFixed(2);
+          var isPet = Boolean(st && st.petKind);
+          dancers.push(
+            '<div class="rickaroo-audience-unit' + (isPet ? " is-pet" : "") + '" style="animation-delay: ' + delay + 's;">' +
+              buildParadePlayerCharacterMarkup(st ? st.name : ("Star " + (i + 1)), i, i, "flipchatplay_bus", outfitObj.id) +
+              '<span class="rickaroo-audience-outfit-pill">' + escapeHtml(getOutfitLabel(outfitObj.id)) + '</span>' +
+            '</div>'
+          );
+        }
+      }
+      return '<div class="rickaroo-audience-stage rounded-2xl border border-fuchsia-400/45 px-3 py-3 shadow-inner">' +
+        '<span class="rickaroo-note-float" style="left: 8%; bottom: 16%; animation-delay: 0.1s;">🎵</span>' +
+        '<span class="rickaroo-note-float" style="left: 26%; bottom: 22%; animation-delay: 0.7s;">🎶</span>' +
+        '<span class="rickaroo-note-float" style="left: 52%; bottom: 18%; animation-delay: 1.2s;">✨</span>' +
+        '<span class="rickaroo-note-float" style="left: 74%; bottom: 24%; animation-delay: 0.4s;">🎵</span>' +
+        '<span class="rickaroo-note-float" style="left: 90%; bottom: 14%; animation-delay: 1.5s;">🎶</span>' +
+        '<div class="rickaroo-audience-row">' + dancers.join("") + '</div>' +
+      '</div>';
+    }
+
+    function renderRickarooCardStage(grid) {
+      if (!grid) return;
+      grid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
+      grid.innerHTML =
+        '<div class="w-full glass-card rounded-3xl p-4 sm:p-5 border-2 border-fuchsia-400/70 shadow-[0_0_50px_rgba(217,70,239,0.35)] flex flex-col gap-3.5 text-white relative overflow-hidden">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2.5">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 via-pink-500 to-fuchsia-600 text-slate-950 font-black text-xs uppercase tracking-wider shadow">' +
+                '<span>🕺</span><span>Rickaroo</span>' +
+              '</span>' +
+              '<span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-300/45 text-cyan-200 font-extrabold text-[11px] uppercase tracking-wider">' +
+                escapeHtml(t("rickarooBadge")) +
+              '</span>' +
+            '</div>' +
+            '<button type="button" id="rickaroo-go-back-btn" onclick="exitRickarooMode(true)" class="btn-3d-metallic-blue px-4 py-2 rounded-xl font-black text-xs sm:text-sm tracking-wide cursor-pointer flex items-center gap-2 select-none touch-manipulation">' +
+              '<i class="fa-solid fa-arrow-left"></i>' +
+              '<span>' + escapeHtml(t("rickarooGoBackBtn")) + '</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black border-2 border-amber-300/60 shadow-[0_0_30px_rgba(56,189,248,0.35)]">' +
+            '<iframe id="rickaroo-yt-iframe" class="w-full h-full border-0" width="560" height="315" src="' + RICKAROO_EMBED_URL + '" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>' +
+          '</div>' +
+          buildRickarooAudienceMarkup() +
+        '</div>';
+    }
+
+    function activateRickarooShow() {
+      unlockAudioOnGesture();
+      resetBombTimer(false);
+      clearAllCardTypingTimers();
+      clearAllCardCameos();
+      if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
+      if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+      if (typeof stopWinnerStageChoreography === "function") stopWinnerStageChoreography();
+      if (typeof stopSetupEasterEggLoop === "function") stopSetupEasterEggLoop();
+
+      var modalIdsToHide = [
+        "scores-modal",
+        "game-detail-modal",
+        "player-setup-modal",
+        "character-outfit-modal",
+        "round-winner-modal",
+        "winner-celebration-modal",
+        "mazaroo-pass-play-modal",
+        "mazaroo-portrait-modal",
+        "puzzlaroo-landscape-modal"
+      ];
+      for (var i = 0; i < modalIdsToHide.length; i++) {
+        var mEl = document.getElementById(modalIdsToHide[i]);
+        if (mEl) mEl.classList.add("hidden");
+      }
+
+      gameState.rickarooMode = true;
+      if (document.documentElement) {
+        document.documentElement.classList.add("vp-rickaroo-active");
+      }
+
+      updateSetupGameCardsUI();
+      updateToggleUI();
+      updateGameModeUI();
+      renderTopicCards();
+
+      if (rickarooModalTimer) clearTimeout(rickarooModalTimer);
+      rickarooModalTimer = setTimeout(function() {
+        rickarooModalTimer = null;
+        if (isRickarooActive()) {
+          openRickarooRolledModal();
+        }
+      }, 220);
+    }
+
+    function exitRickarooMode(reopenSetupHub) {
+      var wasActive = Boolean(gameState.rickarooMode);
+      gameState.rickarooMode = false;
+      stopRickarooAudioAndCleanup();
+      if (wasActive) {
+        updateSetupGameCardsUI();
+        updateToggleUI();
+        updateGameModeUI();
+        renderTopicCards();
+      }
+      if (reopenSetupHub) {
+        openScoresModal(false);
+      }
     }
 
     var GAME_DETAIL_CONFIG = {
@@ -12237,10 +12839,13 @@
       var cIdx = (typeof getEffectivePlayerCharacterIdx === "function")
         ? getEffectivePlayerCharacterIdx(chosen, runSeq % roster.length)
         : 0;
+      var cOutfit = (typeof getEffectivePlayerOutfitId === "function")
+        ? getEffectivePlayerOutfitId(chosen)
+        : "casual";
       var runnerCharHtml = ((pLower === "nellie" || pLower === "nellie b") && typeof buildHostNellieSvg === "function")
         ? buildHostNellieSvg("flipchatplay_bus", "dbrunN" + runSeq, false)
         : ((typeof buildParadePlayerCharacterMarkup === "function")
-            ? buildParadePlayerCharacterMarkup(pName, runSeq % roster.length, cIdx, "flipchatplay_bus")
+            ? buildParadePlayerCharacterMarkup(pName, runSeq % roster.length, cIdx, "flipchatplay_bus", cOutfit)
             : '<span>🏃</span>');
 
       var runnerWrap = document.createElement("div");
@@ -12571,6 +13176,8 @@
       var prevActiveKey = getActiveSetupGameKey();
 
       gameState.enabled = targetEnabled;
+      gameState.rickarooMode = false;
+      if (typeof stopRickarooAudioAndCleanup === "function") stopRickarooAudioAndCleanup();
       gameState.knockarooMode = (key === "knockaroo");
       gameState.puzzlarooMode = (key === "puzzlaroo");
       gameState.mazarooMode = (key === "mazaroo");
@@ -13280,11 +13887,29 @@
       var countTextEl = document.getElementById("main-display-count-text");
       if (!modeTagEl || !roundTextEl) return;
 
+      var rickActive = typeof isRickarooActive === "function" && isRickarooActive();
       var kActive = isKnockarooActive();
       var lingoOn = isLingoModeActive();
       var pActive = isPuzzlarooActive();
       var mActive = isMazarooActive();
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
+
+      if (rickActive) {
+        modeTagEl.innerText = t("plaqueRickarooStage");
+        modeTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/60 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
+        if (ptsTagEl) {
+          ptsTagEl.innerText = t("rickarooBadge");
+          ptsTagEl.className = "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
+        }
+        roundTextEl.innerText = "RICKAROO LIVE!";
+        roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
+        if (countKickerEl) countKickerEl.innerText = t("plaqueNowPlayingUpper");
+        if (countTextEl) {
+          countTextEl.innerText = t("plaqueOneVideoCard");
+          countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl leading-none whitespace-nowrap";
+        }
+        return;
+      }
 
       if (kActive) {
         modeTagEl.innerText = "🚪 KNOCKABOOM • " + t("plaqueGameModeUpper");
@@ -13293,13 +13918,19 @@
           ptsTagEl.innerText = rangeLabel + " " + t("ptsSuffix");
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-cyan-500/25 border border-cyan-400/50 text-[10px] font-black uppercase tracking-wider text-cyan-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = "KNOCKABOOM • R" + gameState.currentRound + "/" + gameState.totalRounds;
-        roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
         var doorCount = (knockarooState && Array.isArray(knockarooState.doors) && knockarooState.doors.length > 0)
           ? knockarooState.doors.length
           : Math.max(2, (sessionScores && sessionScores.length) || 2);
-        if (countKickerEl) countKickerEl.innerText = t("plaqueDoorsInPlay");
-        if (countTextEl) countTextEl.innerText = doorCount + " " + (doorCount === 1 ? t("plaqueDoorSingular") : t("plaqueDoorPlural"));
+        var doorWord = (doorCount === 1 ? t("plaqueDoorSingular") : t("plaqueDoorPlural"));
+        roundTextEl.innerText = tFmt("plaqueCountDoorsFmt", { count: doorCount, word: doorWord });
+        roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
+        if (countKickerEl) {
+          countKickerEl.innerText = (gameState.currentRound >= gameState.totalRounds) ? t("plaqueFinalRoundUpper") : t("plaqueGameRoundUpper");
+        }
+        if (countTextEl) {
+          countTextEl.innerText = tFmt("roundOfUpperFmt", { cur: gameState.currentRound, tot: gameState.totalRounds });
+          countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
+        }
       } else if (gameState.enabled) {
         var deckPrefix = mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"));
         modeTagEl.innerText = deckPrefix + " • " + t("plaqueGameModeUpper");
@@ -13312,10 +13943,19 @@
             : (rangeLabel + " " + t("ptsSuffix"));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/50 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = (mActive ? "MAZAROO • R" : (pActive ? "PUZZLAROO • R" : (t("plaqueGameModeUpper") + " • R"))) + gameState.currentRound + "/" + gameState.totalRounds;
+        roundTextEl.innerText = mActive
+          ? t("plaqueMazes")
+          : (pActive
+              ? t("plaqueSixPieces")
+              : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay")));
         roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"));
-        if (countTextEl) countTextEl.innerText = mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"));
+        if (countKickerEl) {
+          countKickerEl.innerText = (gameState.currentRound >= gameState.totalRounds) ? t("plaqueFinalRoundUpper") : t("plaqueGameRoundUpper");
+        }
+        if (countTextEl) {
+          countTextEl.innerText = tFmt("roundOfUpperFmt", { cur: gameState.currentRound, tot: gameState.totalRounds });
+          countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
+        }
       } else {
         var partyDeckPrefix = mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"));
         modeTagEl.innerText = partyDeckPrefix + " • " + t("plaqueChillModeUpper");
@@ -13327,7 +13967,10 @@
         roundTextEl.innerText = mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper"));
         roundTextEl.className = "flashy-3d-gold-title text-2xl sm:text-[26px] leading-none truncate";
         if (countKickerEl) countKickerEl.innerText = mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"));
-        if (countTextEl) countTextEl.innerText = mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"));
+        if (countTextEl) {
+          countTextEl.innerText = mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"));
+          countTextEl.className = "flashy-3d-cyan-count text-xl sm:text-2xl leading-none whitespace-nowrap";
+        }
       }
     }
 
@@ -13538,6 +14181,9 @@
     }
 
     function openScoresModal(focusGameMode) {
+      if (typeof isRickarooActive === "function" && isRickarooActive()) {
+        exitRickarooMode(false);
+      }
       pauseBombTimerSilently();
       var detailModal = document.getElementById("game-detail-modal");
       if (detailModal) detailModal.classList.add("hidden");
@@ -15217,10 +15863,11 @@
       if (avatarEl) {
         var fallbackIdx = mazarooTurnState.currentTurnIdx % PARADE_PLAYER_STYLES.length;
         var charIdx = playerObj ? getEffectivePlayerCharacterIdx(playerObj, fallbackIdx) : fallbackIdx;
+        var outfitId = playerObj ? getEffectivePlayerOutfitId(playerObj) : "casual";
         var isNellie = playerName.toLowerCase() === "nellie";
         avatarEl.innerHTML = isNellie
           ? '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-contain">'
-          : buildParadeCharacterPreviewSvg(charIdx);
+          : buildParadeCharacterPreviewSvg(charIdx, outfitId, true);
       }
 
       if (nameEl) nameEl.innerText = playerName;
@@ -16169,6 +16816,7 @@
         return p.name === winnerPlayer.name;
       });
       var winnerCharIdx = getEffectivePlayerCharacterIdx(winnerPlayer, newRank >= 0 ? newRank : 0);
+      var winnerOutfitId = getEffectivePlayerOutfitId(winnerPlayer);
 
       mazarooState.variantIndex = (mazarooState.variantIndex + 1) % 1000;
       saveMazarooVariantIndex(mazarooState.variantIndex);
@@ -16187,6 +16835,7 @@
         isMazaroo: true,
         stacyHeist: stacyHeist,
         characterIdx: winnerCharIdx,
+        outfitId: winnerOutfitId,
         avatar: getFunWinnerAvatar(winnerPlayer.name, newRank >= 0 ? newRank : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
@@ -16242,6 +16891,7 @@
 
       var rankIdx = Array.isArray(sessionScores) ? sessionScores.findIndex(function(p) { return p.name === winnerPlayer.name; }) : 0;
       var winnerCharIdx = getEffectivePlayerCharacterIdx(winnerPlayer, rankIdx >= 0 ? rankIdx : 0);
+      var winnerOutfitId = getEffectivePlayerOutfitId(winnerPlayer);
 
       advanceRoundCounterAfterWinner();
 
@@ -16256,6 +16906,7 @@
         isMazaroo: true,
         stacyHeist: stacyHeist,
         characterIdx: winnerCharIdx,
+        outfitId: winnerOutfitId,
         avatar: getFunWinnerAvatar(winnerPlayer.name, rankIdx >= 0 ? rankIdx : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
@@ -18254,13 +18905,16 @@
       var charIdx = typeof getEffectivePlayerCharacterIdx === "function"
         ? getEffectivePlayerCharacterIdx(pObj, pSlot)
         : 0;
+      var outfitId = typeof getEffectivePlayerOutfitId === "function"
+        ? getEffectivePlayerOutfitId(pObj)
+        : "casual";
       var lowerName = String(playerName || "").trim().toLowerCase();
       var isNellie = (lowerName === "nellie" || lowerName === "nellie b");
       var charHtml = "";
       if (isNellie && typeof buildHostNellieSvg === "function") {
         charHtml = buildHostNellieSvg("flipchatplay_bus", "knk" + doorIdx, false);
       } else if (typeof buildParadePlayerCharacterMarkup === "function") {
-        charHtml = buildParadePlayerCharacterMarkup(playerName, pSlot, charIdx, "flipchatplay_bus");
+        charHtml = buildParadePlayerCharacterMarkup(playerName, pSlot, charIdx, "flipchatplay_bus", outfitId);
       } else {
         charHtml = '<span class="text-4xl">🏃</span>';
       }
@@ -18534,6 +19188,7 @@
       });
 
       var winnerCharIdx = getEffectivePlayerCharacterIdx(winnerPlayer, newRank >= 0 ? newRank : 0);
+      var winnerOutfitId = getEffectivePlayerOutfitId(winnerPlayer);
 
       advanceRoundCounterAfterWinner();
 
@@ -18547,13 +19202,14 @@
         isKnockaroo: true,
         stacyHeist: stacyHeist,
         characterIdx: winnerCharIdx,
+        outfitId: winnerOutfitId,
         avatar: getFunWinnerAvatar(winnerPlayer.name, newRank >= 0 ? newRank : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
     }
 
     function isRoundOrWinnerModalOpen() {
-      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "mazaroo-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
+      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]);
         if (el && !el.classList.contains("hidden")) return true;
@@ -18796,10 +19452,11 @@
         var ptsFormatted = Number(gameState.pointsPerRound).toLocaleString();
         listEl.innerHTML = sessionScores.map(function(player, idx) {
           var charIdx = getEffectivePlayerCharacterIdx(player, idx);
+          var outfitId = getEffectivePlayerOutfitId(player);
           var isNelliePlayer = String(player.name || "").trim().toLowerCase() === "nellie";
           var avatarHtml = isNelliePlayer
             ? '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-contain">'
-            : buildParadeCharacterPreviewSvg(charIdx);
+            : buildParadeCharacterPreviewSvg(charIdx, outfitId, true);
           var btnPad = isCompactSingle ? "p-2 sm:p-2.5" : "p-3";
           return '<button onclick="awardRoundPointsToPlayer(' + idx + ')" class="toggle-3d-metallic-card hover:ring-2 hover:ring-amber-300/85 w-full min-w-0 ' + btnPad + ' rounded-2xl text-left cursor-pointer flex items-center justify-between gap-2 group overflow-hidden select-none">' +
             '<div class="flex items-center gap-2 min-w-0 flex-1">' +
@@ -18902,6 +19559,7 @@
       });
 
       var winnerCharIdx = getEffectivePlayerCharacterIdx(player, newRank >= 0 ? newRank : 0);
+      var winnerOutfitId = getEffectivePlayerOutfitId(player);
 
       var modal = document.getElementById("round-winner-modal");
       if (modal) modal.classList.add("hidden");
@@ -18919,6 +19577,7 @@
         isKnockaroo: false,
         stacyHeist: stacyHeist,
         characterIdx: winnerCharIdx,
+        outfitId: winnerOutfitId,
         avatar: getFunWinnerAvatar(player.name, newRank >= 0 ? newRank : 0)
       };
       openWinnerCelebrationModal(pendingWinnerCelebrationData);
@@ -19057,7 +19716,7 @@
         if (isNellieWin) {
           avatarEl.innerHTML = '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-contain">';
         } else if (typeof data.characterIdx === "number" && data.characterIdx >= 0 && data.characterIdx < PARADE_PLAYER_STYLES.length) {
-          avatarEl.innerHTML = buildParadeCharacterPreviewSvg(data.characterIdx);
+          avatarEl.innerHTML = buildParadeCharacterPreviewSvg(data.characterIdx, data.outfitId || "casual", true);
         } else {
           avatarEl.innerText = data.avatar || "👑";
         }
@@ -19090,6 +19749,48 @@
       { id: "pet_scout", name: "Scout", icon: "🐕", petKind: "scout" }
     ];
     var HUMAN_STYLE_COUNT = 10;
+
+    var OUTFIT_STYLES = [
+      { id: "casual", icon: "👕", nameKey: "outfit_casual", fallbackName: "Casual", jacket: "#0284C7", trim: "#FDE047", camisole: "#FFFDF7", pants: "#1E3A8A", shoe: "#FFFFFF", beltColor: "#92400E", accent: "#38BDF8" },
+      { id: "sporty", icon: "🏃", nameKey: "outfit_sporty", fallbackName: "Sporty", jacket: "#EF4444", trim: "#FACC15", camisole: "#EF4444", pants: "#0F172A", shoe: "#FFFFFF", beltColor: "#FACC15", accent: "#22D3EE", sleeveless: true, chestBadge: "24" },
+      { id: "rocker", icon: "🎸", nameKey: "outfit_rocker", fallbackName: "Rocker", jacket: "#111827", trim: "#E2E8F0", camisole: "#BE123C", pants: "#020617", shoe: "#334155", beltColor: "#E2E8F0", accent: "#F43F5E", chestBadge: "⚡" },
+      { id: "business", icon: "💼", nameKey: "outfit_business", fallbackName: "Business", jacket: "#1E293B", trim: "#94A3B8", camisole: "#FFFFFF", pants: "#0F172A", shoe: "#1E1B4B", beltColor: "#78350F", accent: "#38BDF8", tieColor: "#DC2626" },
+      { id: "classy", icon: "🥂", nameKey: "outfit_classy", fallbackName: "Classy", jacket: "#581C87", trim: "#FDE047", camisole: "#FFFBEB", pants: "#1E1B4B", shoe: "#FACC15", beltColor: "#FDE047", accent: "#FACC15", bowtie: "#FACC15" },
+      { id: "fashion", icon: "👠", nameKey: "outfit_fashion", fallbackName: "Fashion Model", jacket: "#EC4899", trim: "#22D3EE", camisole: "#0F172A", pants: "#831843", shoe: "#F472B6", beltColor: "#22D3EE", accent: "#FDE047", fashionScarf: "#22D3EE" },
+      { id: "beach", icon: "🏖️", nameKey: "outfit_beach", fallbackName: "Beach Swimwear", jacket: "#06B6D4", trim: "#FEF08A", camisole: "#FB7185", pants: "#0EA5E9", shoe: "#FDE047", beltColor: "#F472B6", accent: "#FEF08A", sleeveless: true, isSwimwear: true },
+      { id: "disco", icon: "🪩", nameKey: "outfit_disco", fallbackName: "Disco Retro", jacket: "#C026D3", trim: "#FEF08A", camisole: "#FDE047", pants: "#701A75", shoe: "#FACC15", beltColor: "#22D3EE", accent: "#FDE047", chestBadge: "★" },
+      { id: "skater", icon: "🛹", nameKey: "outfit_skater", fallbackName: "Streetwear", jacket: "#059669", trim: "#FDE047", camisole: "#F8FAFC", pants: "#334155", shoe: "#FB923C", beltColor: "#FACC15", accent: "#34D399", chestBadge: "VIP" },
+      { id: "hero", icon: "🦸", nameKey: "outfit_hero", fallbackName: "Super Hero", jacket: "#2563EB", trim: "#FACC15", camisole: "#1D4ED8", pants: "#1E3A8A", shoe: "#DC2626", beltColor: "#FACC15", accent: "#EF4444", capeColor: "#DC2626", chestBadge: "★" }
+    ];
+
+    function normalizeOutfitId(outfitId) {
+      var id = String(outfitId || "").trim().toLowerCase();
+      for (var i = 0; i < OUTFIT_STYLES.length; i++) {
+        if (OUTFIT_STYLES[i].id === id) return id;
+      }
+      return "casual";
+    }
+
+    function getOutfitStyleDef(outfitId) {
+      var id = normalizeOutfitId(outfitId);
+      for (var i = 0; i < OUTFIT_STYLES.length; i++) {
+        if (OUTFIT_STYLES[i].id === id) return OUTFIT_STYLES[i];
+      }
+      return OUTFIT_STYLES[0];
+    }
+
+    function getOutfitLabel(outfitId) {
+      var def = getOutfitStyleDef(outfitId);
+      var translated = t(def.nameKey);
+      return (translated && translated !== def.nameKey) ? translated : def.fallbackName;
+    }
+
+    function getEffectivePlayerOutfitId(playerObj) {
+      if (playerObj && playerObj.outfitId) {
+        return normalizeOutfitId(playerObj.outfitId);
+      }
+      return "casual";
+    }
 
     function getEffectivePlayerCharacterIdx(playerObj, fallbackIdx) {
       if (playerObj && typeof playerObj.characterIdx === "number" && !isNaN(playerObj.characterIdx)) {
@@ -19234,10 +19935,91 @@
 
     var petSvgUidSeq = 0;
 
-    function buildParadePetSvg(petKind, svgClass, extraStyle, headPreviewOnly) {
+    function buildPetOutfitOverlayMarkup(petKind, outfitId, headPreviewOnly) {
+      if (!outfitId) return "";
+      var def = getOutfitStyleDef(outfitId);
+      var oid = def.id;
+      var isGp = (petKind === "gp");
+      var isDogLike = (petKind === "dog" || petKind === "scout");
+      var collarY = isGp ? 24 : (isDogLike ? 25 : 26);
+      var backX = isGp ? 24 : (isDogLike ? 24 : 25);
+      var backY = isGp ? 22 : (isDogLike ? 29 : 30);
+      var bodyMarkup = "";
+      var headMarkup = "";
+
+      if (oid === "casual") {
+        bodyMarkup =
+          '<path d="M13 ' + (backY - 6) + ' H34 V' + (backY + 5) + ' H13 Z" rx="4" fill="#0EA5E9" stroke="#F8FAFC" stroke-width="1.2"/>' +
+          '<path d="M29 ' + (collarY - 2) + ' L41 ' + (collarY - 2) + ' L35 ' + (collarY + 8) + ' Z" fill="#EF4444" stroke="#FFFBEB" stroke-width="0.9"/>';
+        headMarkup = '<path d="M33 13 C35 7.5, 45 7.5, 47 13 Z" fill="#0284C7" stroke="#FFFFFF" stroke-width="0.9"/>' +
+          '<path d="M44 12 L52 13.5 L44 14.5 Z" fill="#FDE047"/>';
+      } else if (oid === "sporty") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 7) + '" width="21" height="13" rx="4" fill="#EF4444" stroke="#FACC15" stroke-width="1.3"/>' +
+          '<line x1="' + (backX - 10) + '" y1="' + (backY - 4) + '" x2="' + (backX + 9) + '" y2="' + (backY - 4) + '" stroke="#FFFFFF" stroke-width="1.2"/>' +
+          '<text x="' + (backX - 0.5) + '" y="' + (backY + 3) + '" text-anchor="middle" fill="#FFFFFF" font-size="8" font-weight="900">24</text>';
+        headMarkup = '<path d="M32 13 Q40 9.5 48 13" stroke="#EF4444" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+          '<path d="M34 13 Q40 10.8 46 13" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" fill="none"/>';
+      } else if (oid === "rocker") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 7) + '" width="21" height="13" rx="3.5" fill="#0F172A" stroke="#F43F5E" stroke-width="1.3"/>' +
+          '<line x1="' + (backX - 7) + '" y1="' + (backY - 6) + '" x2="' + (backX + 6) + '" y2="' + (backY + 5) + '" stroke="#E2E8F0" stroke-width="1.5"/>' +
+          '<circle cx="' + (backX - 7) + '" cy="' + (backY - 2) + '" r="1.4" fill="#FDE047"/><circle cx="' + (backX + 5) + '" cy="' + (backY - 2) + '" r="1.4" fill="#FDE047"/>';
+        headMarkup = '<rect x="33.5" y="15" width="15" height="4.8" rx="1.8" fill="#0F172A" stroke="#F43F5E" stroke-width="1.1"/>' +
+          '<path d="M37 11 L40 5 L43 11" fill="#F43F5E" stroke="#FDE047" stroke-width="0.8"/>';
+      } else if (oid === "business") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 7) + '" width="21" height="13" rx="3" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.1"/>' +
+          '<path d="M31 ' + (collarY - 2) + ' H41 L36 ' + (collarY + 4) + ' Z" fill="#FFFFFF"/>' +
+          '<polygon points="36,' + (collarY + 1) + ' 33.5,' + (collarY + 10) + ' 36,' + (collarY + 13) + ' 38.5,' + (collarY + 10) + '" fill="#DC2626" stroke="#FFFBEB" stroke-width="0.7"/>';
+        headMarkup = '<rect x="34" y="15" width="14" height="4.2" rx="1.5" fill="none" stroke="#1E293B" stroke-width="1.3"/>';
+      } else if (oid === "classy") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 7) + '" width="21" height="13" rx="3.5" fill="#581C87" stroke="#FDE047" stroke-width="1.3"/>' +
+          '<polygon points="30,' + (collarY) + ' 36,' + (collarY + 3.5) + ' 30,' + (collarY + 7) + '" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<polygon points="42,' + (collarY) + ' 36,' + (collarY + 3.5) + ' 42,' + (collarY + 7) + '" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<circle cx="36" cy="' + (collarY + 3.5) + '" r="1.8" fill="#FFFFFF"/>';
+        headMarkup = '<rect x="35" y="4" width="10" height="7" rx="1.2" fill="#0F172A" stroke="#FDE047" stroke-width="0.9"/><ellipse cx="40" cy="11.2" rx="8.5" ry="1.8" fill="#0F172A" stroke="#FDE047" stroke-width="0.8"/>';
+      } else if (oid === "fashion") {
+        bodyMarkup =
+          '<path d="M' + (backX - 12) + ' ' + (backY - 6) + ' H' + (backX + 10) + ' L' + (backX + 12) + ' ' + (backY + 7) + ' Q' + backX + ' ' + (backY + 10) + ' ' + (backX - 13) + ' ' + (backY + 7) + ' Z" fill="#EC4899" stroke="#22D3EE" stroke-width="1.3"/>' +
+          '<path d="M29 ' + (collarY - 1) + ' Q36 ' + (collarY + 7) + ' 43 ' + (collarY - 1) + ' L45 ' + (collarY + 9) + ' L37 ' + (collarY + 5) + '" fill="#22D3EE" stroke="#FFFFFF" stroke-width="0.8"/>';
+        headMarkup = '<rect x="33.5" y="15" width="15" height="4.8" rx="2.4" fill="#EC4899" stroke="#FDE047" stroke-width="1"/>' +
+          '<circle cx="35.5" cy="10.5" r="3" fill="#EC4899" stroke="#FDE047" stroke-width="0.9"/>';
+      } else if (oid === "beach") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 6) + '" width="20" height="12" rx="4" fill="#06B6D4" stroke="#FEF08A" stroke-width="1.2"/>' +
+          '<circle cx="' + (backX - 5) + '" cy="' + backY + '" r="2.6" fill="#FB7185"/><circle cx="' + (backX + 3) + '" cy="' + (backY - 1) + '" r="2.6" fill="#FEF08A"/>' +
+          '<circle cx="32" cy="' + (collarY + 2) + '" r="2.4" fill="#FB7185"/><circle cx="36" cy="' + (collarY + 3.5) + '" r="2.4" fill="#FEF08A"/><circle cx="40" cy="' + (collarY + 2) + '" r="2.4" fill="#34D399"/>';
+        headMarkup = '<rect x="33.5" y="15" width="15" height="4.8" rx="2" fill="#06B6D4" stroke="#FEF08A" stroke-width="1.1"/>';
+      } else if (oid === "disco") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 7) + '" width="21" height="13" rx="4" fill="#C026D3" stroke="#FEF08A" stroke-width="1.3"/>' +
+          '<path d="M29 ' + collarY + ' Q36 ' + (collarY + 6) + ' 43 ' + collarY + '" stroke="#FACC15" stroke-width="2" fill="none"/>' +
+          '<polygon points="36,' + (collarY + 2.5) + ' 37.5,' + (collarY + 6) + ' 41,' + (collarY + 6) + ' 38.2,' + (collarY + 8.2) + ' 39.2,' + (collarY + 11.5) + ' 36,' + (collarY + 9.4) + ' 32.8,' + (collarY + 11.5) + ' 33.8,' + (collarY + 8.2) + ' 31,' + (collarY + 6) + ' 34.5,' + (collarY + 6) + '" fill="#FEF08A" stroke="#F59E0B" stroke-width="0.6"/>';
+        headMarkup = '<circle cx="37.5" cy="17.5" r="3.2" fill="#FACC15" opacity="0.85" stroke="#FFFBEB" stroke-width="0.9"/><circle cx="44" cy="17.5" r="3.2" fill="#FACC15" opacity="0.85" stroke="#FFFBEB" stroke-width="0.9"/>';
+      } else if (oid === "skater") {
+        bodyMarkup =
+          '<rect x="' + (backX - 11) + '" y="' + (backY - 7) + '" width="21" height="13" rx="4" fill="#059669" stroke="#FDE047" stroke-width="1.3"/>' +
+          '<rect x="' + (backX - 8) + '" y="' + (backY - 2) + '" width="15" height="4" rx="1.5" fill="#FDE047"/>';
+        headMarkup = '<path d="M32 13.5 C34 6.5, 46 6.5, 48 13.5 Z" fill="#059669" stroke="#FDE047" stroke-width="1.1"/>' +
+          '<rect x="33" y="12.5" width="14" height="2.4" rx="1" fill="#FDE047"/>';
+      } else if (oid === "hero") {
+        bodyMarkup =
+          '<path d="M32 ' + (collarY - 2) + ' L4 ' + (backY + 8) + ' L9 ' + (backY - 8) + ' L35 ' + (collarY - 3) + ' Z" fill="#DC2626" stroke="#FACC15" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<rect x="' + (backX - 9) + '" y="' + (backY - 6) + '" width="18" height="11" rx="3.5" fill="#2563EB" stroke="#FACC15" stroke-width="1.1"/>' +
+          '<polygon points="36,' + (collarY + 1) + ' 39.5,' + (collarY + 3.5) + ' 36,' + (collarY + 8.5) + ' 32.5,' + (collarY + 3.5) + '" fill="#FACC15" stroke="#DC2626" stroke-width="0.9"/>';
+        headMarkup = '<rect x="33.5" y="15.2" width="15" height="4.2" rx="2" fill="#DC2626" stroke="#FACC15" stroke-width="0.9"/>';
+      }
+
+      return headPreviewOnly ? (headMarkup || bodyMarkup) : (bodyMarkup + headMarkup);
+    }
+
+    function buildParadePetSvg(petKind, svgClass, extraStyle, headPreviewOnly, outfitId) {
       petSvgUidSeq += 1;
       var uid = "u" + petSvgUidSeq;
       var styleAttr = extraStyle ? (' style="' + extraStyle + '"') : '';
+      var petOverlay = outfitId ? buildPetOutfitOverlayMarkup(petKind, outfitId, headPreviewOnly) : '';
 
       if (petKind === "dog") {
         var gid = "schnauzerCoat3D-" + uid;
@@ -19262,6 +20044,7 @@
           '<circle cx="38.2" cy="17.8" r="1.4" fill="#0F172A"/>' +
           '<circle cx="44.8" cy="17.8" r="1.4" fill="#0F172A"/>' +
           '<ellipse cx="51.2" cy="20.6" rx="2" ry="1.5" fill="#0F172A"/>' +
+          petOverlay +
         '</svg>';
       }
 
@@ -19293,6 +20076,7 @@
           '<polygon points="41,22 43,22 42,23.6" fill="#E17E8E"/>' +
           '<line x1="34" y1="22.5" x2="29" y2="21.5" stroke="#F5EBD9" stroke-width="0.7" stroke-linecap="round"/>' +
           '<line x1="47.5" y1="22.5" x2="52" y2="21.5" stroke="#F5EBD9" stroke-width="0.7" stroke-linecap="round"/>' +
+          petOverlay +
         '</svg>';
       }
 
@@ -19322,6 +20106,7 @@
           '<line x1="34" y1="24" x2="29" y2="24.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
           '<line x1="47.5" y1="22.5" x2="52" y2="21.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
           '<line x1="47.5" y1="24" x2="52" y2="24.5" stroke="#E2E8F0" stroke-width="0.7" stroke-linecap="round"/>' +
+          petOverlay +
         '</svg>';
       }
 
@@ -19358,6 +20143,7 @@
           '<ellipse cx="42.2" cy="21" rx="2.1" ry="1.5" fill="#0F172A"/><ellipse cx="41.6" cy="20.5" rx="0.6" ry="0.35" fill="#94A3B8"/>' +
           '<path d="M39.5 23.2 Q41 24.4 42.2 22.8 Q43.4 24.4 45 23.2" stroke="#451A03" stroke-width="1.15" stroke-linecap="round" fill="none"/>' +
           '<path d="M41.3 23.8 C41.3 26.2, 43.3 26.2, 43.3 23.8 Z" fill="#FB7185"/>' +
+          petOverlay +
         '</svg>';
       }
 
@@ -19382,20 +20168,46 @@
         '<ellipse cx="49.2" cy="21.8" rx="1.8" ry="1.4" fill="#FB7185"/>' +
         '<line x1="46.5" y1="22.8" x2="53.5" y2="21.5" stroke="#94A3B8" stroke-width="0.7" stroke-linecap="round"/>' +
         '<line x1="46.5" y1="24" x2="53" y2="24.5" stroke="#94A3B8" stroke-width="0.7" stroke-linecap="round"/>' +
+        petOverlay +
       '</svg>';
     }
 
-    function buildParadeCharacterPreviewSvg(styleSlot) {
+    function buildParadeCharacterPreviewSvg(styleSlot, outfitId, showFullBody) {
+      if (showFullBody && typeof buildParadeFullBodyCardSvg === "function") {
+        return buildParadeFullBodyCardSvg(styleSlot, outfitId, "w-full h-full overflow-visible mx-auto");
+      }
       var palette = PARADE_PLAYER_STYLES[(Number(styleSlot) || 0) % PARADE_PLAYER_STYLES.length];
       if (palette && palette.petKind) {
-        return buildParadePetSvg(palette.petKind, "w-full h-full overflow-visible", "", true);
+        return buildParadePetSvg(palette.petKind, "w-full h-full overflow-visible", "", true, outfitId);
       }
       return '<svg class="w-full h-full overflow-visible" viewBox="10 0 44 43" fill="none" xmlns="http://www.w3.org/2000/svg">' +
         buildParadeHeadMarkup(palette) +
       '</svg>';
     }
 
-    function getSceneCharacterTheme(palette, sceneId) {
+    function getSceneCharacterTheme(palette, sceneId, outfitId) {
+      if (outfitId) {
+        var oDef = getOutfitStyleDef(outfitId);
+        return {
+          outfitId: oDef.id,
+          jacket: oDef.jacket,
+          trim: oDef.trim,
+          camisole: oDef.camisole,
+          pants: oDef.pants,
+          shoe: oDef.shoe,
+          gem: oDef.accent || palette.gem,
+          prop: palette.prop,
+          chestBadge: oDef.chestBadge || "",
+          sleeveless: Boolean(oDef.sleeveless),
+          stripeColor: oDef.accent || oDef.trim,
+          beltColor: oDef.beltColor || oDef.trim,
+          tieColor: oDef.tieColor || "",
+          bowtie: oDef.bowtie || "",
+          fashionScarf: oDef.fashionScarf || "",
+          isSwimwear: Boolean(oDef.isSwimwear),
+          capeColor: oDef.capeColor || ""
+        };
+      }
       var sid = sceneId || "flipchatplay_bus";
       var base = {
         jacket: palette.jacket,
@@ -19548,7 +20360,169 @@
       return base;
     }
 
-    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot, sceneId) {
+    function buildHumanOutfitBodyMarkup(palette, outfit) {
+      var oid = outfit.outfitId || "";
+      var capeBack = "";
+      var armStrokeL = outfit.sleeveless ? palette.skin : outfit.jacket;
+      var armStrokeR = outfit.sleeveless ? palette.skin : outfit.jacket;
+      var legLowerStroke = outfit.isSwimwear ? palette.skin : outfit.pants;
+      var legFrontExtra = "";
+      var legBackExtra = "";
+      var torsoMarkup = "";
+      var extraDetail = "";
+      var propOverride = "";
+      var hideBelt = Boolean(outfit.isSwimwear);
+
+      if (oid === "hero" || outfit.capeColor) {
+        var cCol = outfit.capeColor || "#DC2626";
+        capeBack =
+          '<path d="M19 36 L4 74 Q19 79 32 73 Q45 79 60 74 L45 36 Z" fill="' + cCol + '" stroke="#FACC15" stroke-width="1.4" stroke-linejoin="round"/>' +
+          '<path d="M12 69 Q32 74 52 69" stroke="#FEF08A" stroke-width="1.2" opacity="0.7" fill="none"/>';
+        torsoMarkup =
+          '<path d="M18.5 36 H45.5 L44 59 H20 Z" fill="#2563EB" stroke="#FACC15" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<path d="M19.5 54 H44.5 L42 64 H34 L32 59 L30 64 H22 Z" fill="#DC2626" stroke="#FACC15" stroke-width="1"/>' +
+          '<polygon points="32,39 39,43 36.5,51.5 32,54.5 27.5,51.5 25,43" fill="#FACC15" stroke="#DC2626" stroke-width="1.3"/>' +
+          '<polygon points="32,41.5 33.4,45.2 37.2,45.2 34.2,47.4 35.3,51 32,48.8 28.7,51 29.8,47.4 26.8,45.2 30.6,45.2" fill="#DC2626"/>';
+        legLowerStroke = "#1D4ED8";
+        legBackExtra = '<path d="M24 67 L21.5 76" stroke="#DC2626" stroke-width="6.8" stroke-linecap="round"/><line x1="20.5" y1="67" x2="27.5" y2="67" stroke="#FACC15" stroke-width="1.6"/>';
+        legFrontExtra = '<path d="M39 67 L41.5 76" stroke="#DC2626" stroke-width="6.8" stroke-linecap="round"/><line x1="35.5" y1="67" x2="42.5" y2="67" stroke="#FACC15" stroke-width="1.6"/>';
+        extraDetail = '<path d="M21 37 Q32 41 43 37" stroke="#DC2626" stroke-width="2.6" fill="none"/>';
+      } else if (oid === "beach" || outfit.isSwimwear) {
+        hideBelt = true;
+        armStrokeL = palette.skin;
+        armStrokeR = palette.skin;
+        legLowerStroke = palette.skin;
+        torsoMarkup =
+          '<path d="M21.5 36 H42.5 L41.5 56 H22.5 Z" fill="' + palette.skin + '"/>' +
+          '<path d="M21 40 H43 V48.5 Q32 51 21 48.5 Z" fill="#FB7185" stroke="#FEF08A" stroke-width="1.2"/>' +
+          '<circle cx="27" cy="44.2" r="2.3" fill="#FEF08A"/><circle cx="37" cy="44.2" r="2.3" fill="#FEF08A"/>' +
+          '<path d="M19.5 54 H44.5 L46 66 H34.5 L32 60 L29.5 66 H18 Z" fill="#06B6D4" stroke="#FEF08A" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<path d="M20 59.5 Q25 57.5 30 59.5 M34 59.5 Q39 57.5 44 59.5" stroke="#FEF08A" stroke-width="1.5" fill="none"/>';
+        extraDetail =
+          '<circle cx="24" cy="39" r="2.5" fill="#F472B6" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<circle cx="28" cy="41.2" r="2.5" fill="#FEF08A" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<circle cx="32" cy="42" r="2.5" fill="#22D3EE" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<circle cx="36" cy="41.2" r="2.5" fill="#34D399" stroke="#FFFBEB" stroke-width="0.6"/>' +
+          '<circle cx="40" cy="39" r="2.5" fill="#FB7185" stroke="#FFFBEB" stroke-width="0.6"/>';
+      } else if (oid === "fashion") {
+        hideBelt = false;
+        capeBack = '<path d="M22 36 Q12 48 11 66 Q16 69 22 61 Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="1"/>';
+        torsoMarkup =
+          '<path d="M20 36 H44 L41 53 H23 Z" fill="#EC4899" stroke="#FDE047" stroke-width="1.1"/>' +
+          '<path d="M26 36 L32 45 L38 36 Z" fill="#0F172A"/>' +
+          '<path d="M22.5 52 H41.5 L49.5 71 Q32 75 14.5 71 Z" fill="#EC4899" stroke="#22D3EE" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<path d="M25 56 L21 70 M32 56 V72 M39 56 L43 70" stroke="#FBCFE8" stroke-width="1" opacity="0.75"/>';
+        legLowerStroke = palette.skin;
+        extraDetail =
+          '<path d="M21 37 Q32 45 43 37 L47 58 L41 57 L36 44 Q32 46 28 44 L22 40 Z" fill="#22D3EE" stroke="#FFFFFF" stroke-width="0.9"/>';
+      } else if (oid === "rocker") {
+        torsoMarkup =
+          '<path d="M19.5 53 H44.5 L45 63 H19 Z" fill="#0F172A" stroke="#334155" stroke-width="0.8"/>' +
+          '<path d="M25.5 36 H38.5 V55 H25.5 Z" fill="#BE123C"/>' +
+          '<path d="M17.5 36 C16.5 44, 18.5 50, 19.5 59 H30.5 L31.5 47 L26 36 Z" fill="#111827" stroke="#E2E8F0" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<path d="M46.5 36 C47.5 44, 45.5 50, 44.5 59 H33.5 L32.5 47 L38 36 Z" fill="#111827" stroke="#E2E8F0" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<polygon points="25,36 21,42 29,46 27,36" fill="#E2E8F0"/><polygon points="39,36 43,42 35,46 37,36" fill="#E2E8F0"/>' +
+          '<line x1="28.5" y1="45" x2="23" y2="57" stroke="#F43F5E" stroke-width="1.6"/>' +
+          '<circle cx="20.5" cy="39" r="1.4" fill="#FDE047"/><circle cx="43.5" cy="39" r="1.4" fill="#FDE047"/>' +
+          '<polygon points="32.5,41 29.8,47 32.2,47 30.8,52.5 35.5,45.8 32.8,45.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.6"/>';
+        extraDetail = '<path d="M23 56 Q29 63 36 56" stroke="#CBD5E1" stroke-width="1.3" stroke-dasharray="2 1.5" fill="none"/>';
+        propOverride =
+          '<line x1="51" y1="38" x2="60" y2="17" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>' +
+          '<path d="M46 34 L55 31 L58 39 L48 44 Z" fill="#F43F5E" stroke="#FDE047" stroke-width="1" stroke-linejoin="round"/>';
+      } else if (oid === "business") {
+        torsoMarkup =
+          '<path d="M20 53 H44 L45 63 H19 Z" fill="#0F172A"/>' +
+          '<path d="M24.5 36 H39.5 V55 H24.5 Z" fill="#FFFFFF"/>' +
+          '<path d="M18 36 C17 44, 19 50, 19.5 60 H30.5 L31.5 48 L26.5 36 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="1.1" stroke-linejoin="round"/>' +
+          '<path d="M46 36 C47 44, 45 50, 44.5 60 H33.5 L32.5 48 L37.5 36 Z" fill="#1E293B" stroke="#94A3B8" stroke-width="1.1" stroke-linejoin="round"/>' +
+          '<polygon points="26.5,36 22.5,43 31,49 27.5,36" fill="#334155" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<polygon points="37.5,36 41.5,43 33,49 36.5,36" fill="#334155" stroke="#CBD5E1" stroke-width="0.7"/>' +
+          '<polygon points="32,37 29.2,50 32,54.5 34.8,50" fill="#DC2626" stroke="#FFFFFF" stroke-width="0.7"/>' +
+          '<polygon points="38.5,43 42.5,43 41,40.5" fill="#FACC15"/>';
+        propOverride =
+          '<rect x="49" y="34" width="13" height="9.5" rx="2" fill="#92400E" stroke="#FDE047" stroke-width="1"/>' +
+          '<path d="M53 34 V31.5 H58 V34" stroke="#FDE047" stroke-width="1.3" fill="none"/>' +
+          '<rect x="54.5" y="37.5" width="2.2" height="2" fill="#FDE047"/>';
+      } else if (oid === "classy") {
+        torsoMarkup =
+          '<path d="M20 53 H44 L45 63 H19 Z" fill="#1E1B4B" stroke="#FDE047" stroke-width="0.8"/>' +
+          '<path d="M25 36 H39 V55 H25 Z" fill="#FFFBEB"/>' +
+          '<path d="M18 36 C17 44, 19 52, 18.5 63 Q25 65 31 61 L31.5 48 L26 36 Z" fill="#581C87" stroke="#FDE047" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<path d="M46 36 C47 44, 45 52, 45.5 63 Q39 65 33 61 L32.5 48 L38 36 Z" fill="#581C87" stroke="#FDE047" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<polygon points="26,36 22,43 31,49 27.5,36" fill="#FACC15"/><polygon points="38,36 42,43 33,49 36.5,36" fill="#FACC15"/>' +
+          '<polygon points="26.5,37.5 32,40.5 26.5,43.5" fill="#FACC15" stroke="#FFFFFF" stroke-width="0.6"/>' +
+          '<polygon points="37.5,37.5 32,40.5 37.5,43.5" fill="#FACC15" stroke="#FFFFFF" stroke-width="0.6"/>' +
+          '<circle cx="32" cy="40.5" r="1.7" fill="#FFFFFF"/>';
+        extraDetail = '<rect x="21" y="51.5" width="22" height="4.2" rx="1.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
+      } else if (oid === "sporty") {
+        armStrokeL = palette.skin;
+        armStrokeR = palette.skin;
+        legLowerStroke = palette.skin;
+        torsoMarkup =
+          '<path d="M20 36 H44 L43 56 H21 Z" fill="#EF4444" stroke="#FACC15" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<path d="M21 36 V56 M43 36 V56" stroke="#FFFFFF" stroke-width="2"/>' +
+          '<path d="M19.5 54 H44.5 L46 66 H34.5 L32 60 L29.5 66 H18 Z" fill="#0F172A" stroke="#FACC15" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<line x1="20.5" y1="55" x2="19.5" y2="65" stroke="#EF4444" stroke-width="2.2"/>' +
+          '<line x1="43.5" y1="55" x2="44.5" y2="65" stroke="#EF4444" stroke-width="2.2"/>' +
+          '<text x="32" y="49.5" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900" font-family="sans-serif" stroke="#0F172A" stroke-width="0.5">24</text>';
+        legBackExtra = '<path d="M23.5 70 L22 76" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round"/>';
+        legFrontExtra = '<path d="M39.5 70 L41 76" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round"/>';
+        propOverride = '<circle cx="55.5" cy="29" r="5.5" fill="#F97316" stroke="#0F172A" stroke-width="1"/><path d="M50.5 29 H60.5 M55.5 23.5 V34.5" stroke="#0F172A" stroke-width="0.9"/>';
+      } else if (oid === "disco") {
+        torsoMarkup =
+          '<path d="M19 36 H45 L43.5 58 H20.5 Z" fill="#C026D3" stroke="#FEF08A" stroke-width="1.3"/>' +
+          '<polygon points="24,36 32,48 40,36" fill="#FDE047"/>' +
+          '<polygon points="25,36 16,44 26,45" fill="#FFFFFF" stroke="#FEF08A" stroke-width="0.9"/>' +
+          '<polygon points="39,36 48,44 38,45" fill="#FFFFFF" stroke="#FEF08A" stroke-width="0.9"/>' +
+          '<path d="M20 55 H44 L48 76 H35 L32 62 L29 76 H16 Z" fill="#701A75" stroke="#FEF08A" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<polygon points="32,44.5 33.4,48 37,48 34.1,50.2 35.2,53.6 32,51.4 28.8,53.6 29.9,50.2 27,48 30.6,48" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.7"/>';
+        legBackExtra = '<path d="M21 69 L17 77 H28 L26 69 Z" fill="#C026D3" stroke="#FEF08A" stroke-width="1"/>';
+        legFrontExtra = '<path d="M38 69 L36 77 H47 L43 69 Z" fill="#C026D3" stroke="#FEF08A" stroke-width="1"/>';
+      } else if (oid === "skater") {
+        torsoMarkup =
+          '<path d="M17.5 36 H46.5 L46 60 H18 Z" fill="#059669" stroke="#FDE047" stroke-width="1.3" stroke-linejoin="round"/>' +
+          '<rect x="18" y="42" width="28" height="7.5" fill="#0F172A"/>' +
+          '<text x="32" y="48.2" text-anchor="middle" fill="#FDE047" font-size="7.5" font-weight="900" font-family="sans-serif">VIP</text>' +
+          '<path d="M22 53 H42 L43 59 H21 Z" fill="#10B981" stroke="#FDE047" stroke-width="0.9"/>' +
+          '<path d="M26 37 Q32 45 38 37" stroke="#FACC15" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+        legLowerStroke = "#334155";
+        legBackExtra = '<rect x="20" y="65" width="6" height="4" rx="1" fill="#FDE047"/>';
+        legFrontExtra = '<rect x="37" y="65" width="6" height="4" rx="1" fill="#FDE047"/>';
+        propOverride = '<rect x="49" y="21" width="14" height="5.2" rx="2.6" transform="rotate(-26 55 24)" fill="#22D3EE" stroke="#FEF08A" stroke-width="1"/>';
+      } else if (oid === "casual") {
+        torsoMarkup =
+          '<path d="M20 53 H44 L45 63 H19 Z" fill="#1E3A8A" stroke="#60A5FA" stroke-width="0.8"/>' +
+          '<path d="M18.5 36 H45.5 L45 58 H19 Z" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.2" stroke-linejoin="round"/>' +
+          '<rect x="27" y="36" width="10" height="22" fill="#FFFFFF"/>' +
+          '<line x1="29.5" y1="37" x2="29.5" y2="46" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<line x1="34.5" y1="37" x2="34.5" y2="46" stroke="#FDE047" stroke-width="1.5" stroke-linecap="round"/>' +
+          '<rect x="22.5" y="49" width="19" height="7" rx="2.5" fill="#0369A1" stroke="#BAE6FD" stroke-width="0.9"/>';
+        legLowerStroke = "#1E3A8A";
+      } else {
+        torsoMarkup =
+          '<path d="M20 52 H44 L45 61 H19 Z" fill="' + outfit.pants + '"/>' +
+          '<path d="M25.5 36 Q32 39 38.5 36 L38 55 H26 Z" fill="' + outfit.camisole + '"/>' +
+          '<path d="M18.5 36 C17.5 43, 19.5 49, 20.5 55 C19.5 58, 19 60, 18.8 61.5 Q25 63 31 60.5 L32 49.5 L26.5 36 Z" fill="' + outfit.jacket + '" stroke="' + outfit.trim + '" stroke-width="1.1" stroke-linejoin="round"/>' +
+          '<path d="M45.5 36 C46.5 43, 44.5 49, 43.5 55 C44.5 58, 45 60, 45.2 61.5 Q39 63 33 60.5 L32 49.5 L37.5 36 Z" fill="' + outfit.jacket + '" stroke="' + outfit.trim + '" stroke-width="1.1" stroke-linejoin="round"/>' +
+          '<path d="M26.5 36.2 L23.5 41.5 L31 49.5 L27.5 36.4 Z" fill="' + outfit.trim + '"/>' +
+          '<path d="M37.5 36.2 L40.5 41.5 L33 49.5 L36.5 36.4 Z" fill="' + outfit.trim + '"/>';
+      }
+
+      return {
+        capeBack: capeBack,
+        armStrokeL: armStrokeL,
+        armStrokeR: armStrokeR,
+        legLowerStroke: legLowerStroke,
+        legBackExtra: legBackExtra,
+        legFrontExtra: legFrontExtra,
+        torsoMarkup: torsoMarkup,
+        extraDetail: extraDetail,
+        propOverride: propOverride,
+        hideBelt: hideBelt
+      };
+    }
+
+    function buildParadePlayerCharacterMarkup(playerName, idx, styleSlot, sceneId, outfitId) {
       var palette = PARADE_PLAYER_STYLES[(typeof styleSlot === "number" ? styleSlot : idx) % PARADE_PLAYER_STYLES.length];
       var animDelay = ((idx % 4) * 0.11).toFixed(2);
       if (palette && palette.petKind) {
@@ -19559,70 +20533,70 @@
               : "pet-3d-rig w-[48px] h-[42px] overflow-visible");
         return '<div class="pet-floor-shadow" style="width: 30px; animation-delay: ' + animDelay + 's;"></div>' +
           '<div class="parade-player-badge" title="' + escapeHtml(playerName) + '">' + escapeHtml(playerName) + '</div>' +
-          buildParadePetSvg(palette.petKind, petSizeClass, "animation-delay: " + animDelay + "s;", false);
+          buildParadePetSvg(palette.petKind, petSizeClass, "animation-delay: " + animDelay + "s;", false, outfitId);
       }
       var headMarkup = buildParadeHeadMarkup(palette);
-      var outfit = getSceneCharacterTheme(palette, sceneId);
+      var outfit = getSceneCharacterTheme(palette, sceneId, outfitId);
+      var bodyParts = buildHumanOutfitBodyMarkup(palette, outfit);
 
-      var propMarkup = "";
-      if (outfit.prop === "mic") {
-        propMarkup = '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
-          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>';
-      } else if (outfit.prop === "flag") {
-        propMarkup = '<line x1="53" y1="36" x2="56.5" y2="20" stroke="#E2E8F0" stroke-width="1.6" stroke-linecap="round"/>' +
-          '<path d="M56.5 20 L66 22.5 L56.5 27 Z" fill="#FACC15" stroke="#0F172A" stroke-width="0.7"/>';
-      } else if (outfit.prop === "mini_deck") {
-        propMarkup = '<rect x="50" y="22" width="11" height="4.2" rx="2.1" transform="rotate(-24 55 24)" fill="#22D3EE" stroke="#FEF08A" stroke-width="0.8"/>';
-      } else if (outfit.prop === "mini_bball") {
-        propMarkup = '<circle cx="56" cy="28" r="4.5" fill="#F97316" stroke="#0F172A" stroke-width="0.8"/>' +
-          '<path d="M52.5 28 H59.5 M56 24 V32" stroke="#0F172A" stroke-width="0.65"/>';
-      } else if (outfit.prop === "bolt") {
-        propMarkup = '<polygon points="56,19 52.5,27 56,27 54,34 60,25.5 56.5,25.5" fill="#34D399" stroke="#FFFBEB" stroke-width="0.7"/>';
-      } else if (outfit.prop === "torch") {
-        propMarkup = '<line x1="54" y1="35" x2="57" y2="25" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>' +
-          '<path d="M54 25 C54 19, 60 19, 58 25 Z" fill="#FACC15" stroke="#EF4444" stroke-width="0.8"/>';
-      } else {
-        propMarkup = '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
-          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
+      var propMarkup = bodyParts.propOverride || "";
+      if (!propMarkup) {
+        if (outfit.prop === "mic") {
+          propMarkup = '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
+            '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>';
+        } else if (outfit.prop === "flag") {
+          propMarkup = '<line x1="53" y1="36" x2="56.5" y2="20" stroke="#E2E8F0" stroke-width="1.6" stroke-linecap="round"/>' +
+            '<path d="M56.5 20 L66 22.5 L56.5 27 Z" fill="#FACC15" stroke="#0F172A" stroke-width="0.7"/>';
+        } else if (outfit.prop === "mini_deck") {
+          propMarkup = '<rect x="50" y="22" width="11" height="4.2" rx="2.1" transform="rotate(-24 55 24)" fill="#22D3EE" stroke="#FEF08A" stroke-width="0.8"/>';
+        } else if (outfit.prop === "mini_bball") {
+          propMarkup = '<circle cx="56" cy="28" r="4.5" fill="#F97316" stroke="#0F172A" stroke-width="0.8"/>' +
+            '<path d="M52.5 28 H59.5 M56 24 V32" stroke="#0F172A" stroke-width="0.65"/>';
+        } else if (outfit.prop === "bolt") {
+          propMarkup = '<polygon points="56,19 52.5,27 56,27 54,34 60,25.5 56.5,25.5" fill="#34D399" stroke="#FFFBEB" stroke-width="0.7"/>';
+        } else if (outfit.prop === "torch") {
+          propMarkup = '<line x1="54" y1="35" x2="57" y2="25" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"/>' +
+            '<path d="M54 25 C54 19, 60 19, 58 25 Z" fill="#FACC15" stroke="#EF4444" stroke-width="0.8"/>';
+        } else {
+          propMarkup = '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
+        }
       }
 
-      var armStrokeL = outfit.sleeveless ? palette.skin : outfit.jacket;
-      var armStrokeR = outfit.sleeveless ? palette.skin : outfit.jacket;
-      var harnessExtra = sceneId === "skydiving"
+      var harnessExtra = (!outfitId && sceneId === "skydiving")
         ? '<path d="M25.5 40 L28 53 M38.5 40 L36 53" stroke="#0F172A" stroke-width="2" stroke-linecap="round"/>'
-        : (outfit.chestBadge
+        : ((!outfit.outfitId && outfit.chestBadge)
             ? '<text x="32" y="48.5" text-anchor="middle" fill="' + outfit.stripeColor + '" font-size="6.4" font-weight="900" font-family="sans-serif">' + outfit.chestBadge + '</text>'
             : '');
 
       return '<div class="pet-floor-shadow" style="width: 34px; animation-delay: ' + animDelay + 's;"></div>' +
         '<div class="parade-player-badge" title="' + escapeHtml(playerName) + '">' + escapeHtml(playerName) + '</div>' +
         '<svg class="parade-player-rig overflow-visible" style="animation-delay: ' + animDelay + 's;" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+          bodyParts.capeBack +
           '<g class="parade-player-leg-back" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M26 57 L22 76" stroke="' + outfit.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
-            '<ellipse cx="23.5" cy="77.5" rx="5.2" ry="2.6" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
+            '<path d="M26 57 L22 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
+            bodyParts.legBackExtra +
+            '<ellipse cx="23.5" cy="77.8" rx="5.5" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
           '</g>' +
           '<g class="parade-player-leg-front" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M37 57 L41 76" stroke="' + outfit.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
-            '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
+            '<path d="M37 57 L41 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
+            bodyParts.legFrontExtra +
+            '<ellipse cx="43.5" cy="77.8" rx="5.6" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
           '</g>' +
-          '<path d="M22 51 H42 L43 59 H21 Z" fill="' + outfit.pants + '"/>' +
-          '<rect x="26.5" y="34" width="11" height="8" fill="' + palette.skin + '"/>' +
-          '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + outfit.camisole + '"/>' +
-          '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + outfit.jacket + '" stroke="' + outfit.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
-          '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + outfit.jacket + '" stroke="' + outfit.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
-          '<path d="M27 39.2 L24.5 43.2 L31.2 51.5 L27.8 39.4 Z" fill="' + outfit.trim + '"/>' +
-          '<path d="M37 39.2 L39.5 43.2 L32.8 51.5 L36.2 39.4 Z" fill="' + outfit.trim + '"/>' +
+          '<rect x="27" y="31" width="10" height="7" fill="' + palette.skin + '"/>' +
+          bodyParts.torsoMarkup +
+          bodyParts.extraDetail +
           harnessExtra +
-          '<rect x="23" y="50.5" width="18" height="2.8" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.6"/>' +
-          '<rect x="30" y="49.8" width="4" height="4.2" rx="1" fill="' + outfit.gem + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
-          '<path d="M22 42 C17 44, 15 41, 13.5 37.5" stroke="' + armStrokeL + '" stroke-width="4.8" stroke-linecap="round"/>' +
-          '<circle cx="13" cy="36.5" r="3" fill="' + palette.skin + '"/>' +
+          (bodyParts.hideBelt ? '' : '<rect x="20.5" y="52" width="23" height="3.2" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.7"/>') +
+          (bodyParts.hideBelt ? '' : '<rect x="29.5" y="51.2" width="5" height="4.8" rx="1" fill="' + outfit.gem + '" stroke="#FFFFFF" stroke-width="0.8"/>') +
+          '<path d="M20 40 C15.5 42.5, 13.5 39.5, 12 36" stroke="' + bodyParts.armStrokeL + '" stroke-width="5.4" stroke-linecap="round"/>' +
+          '<circle cx="11.5" cy="35" r="3.1" fill="' + palette.skin + '"/>' +
           '<g class="parade-player-arm" style="animation-delay: ' + animDelay + 's;">' +
-            '<path d="M42 42 C47 43, 51 40, 53 36" stroke="' + armStrokeR + '" stroke-width="4.8" stroke-linecap="round"/>' +
-            '<circle cx="53.5" cy="35.5" r="3.2" fill="' + palette.skin + '"/>' +
+            '<path d="M44 40 C48.5 41.5, 51.5 38.5, 53.5 34.5" stroke="' + bodyParts.armStrokeR + '" stroke-width="5.4" stroke-linecap="round"/>' +
+            '<circle cx="54" cy="34" r="3.2" fill="' + palette.skin + '"/>' +
             propMarkup +
           '</g>' +
-          '<g transform="translate(32, 37) scale(1.4) translate(-32, -37)">' +
+          '<g transform="translate(32, 23) scale(1.14) translate(-32, -26)">' +
             headMarkup +
           '</g>' +
         '</svg>';
@@ -20628,7 +21602,8 @@
         var chosenChar = (typeof p.characterIdx === "number" && !isNaN(p.characterIdx))
           ? Math.floor(p.characterIdx)
           : null;
-        paradePlayers.push({ name: pName, characterIdx: chosenChar });
+        var chosenOutfit = getEffectivePlayerOutfitId(p);
+        paradePlayers.push({ name: pName, characterIdx: chosenChar, outfitId: chosenOutfit });
       }
 
       if (nellieBadgeEl) {
@@ -20655,7 +21630,7 @@
           var isPetChoice = Boolean(chosenPalette && chosenPalette.petKind);
           followerEl.className = "parade-player-follower parade-jumper-unit" + (isPetChoice ? " parade-player-follower-pet" : "");
           followerEl.style.left = leftPos + "px";
-          followerEl.innerHTML = buildParadePlayerCharacterMarkup(pItem.name, k, uniqueStyleIdx, sid);
+          followerEl.innerHTML = buildParadePlayerCharacterMarkup(pItem.name, k, uniqueStyleIdx, sid, pItem.outfitId);
           playersContainer.appendChild(followerEl);
           units.push({
             el: followerEl,
@@ -20665,6 +21640,7 @@
             playerName: pItem.name,
             playerIdx: k,
             styleIdx: uniqueStyleIdx,
+            outfitId: pItem.outfitId,
             jumpedThisPass: false,
             stuntTriggered: false
           });
@@ -20715,7 +21691,7 @@
       for (var i = 0; i < units.length; i++) {
         var u = units[i];
         if (!u.isHost && !u.isPet && u.el && u.playerName !== undefined) {
-          u.el.innerHTML = buildParadePlayerCharacterMarkup(u.playerName, u.playerIdx, u.styleIdx, sceneId);
+          u.el.innerHTML = buildParadePlayerCharacterMarkup(u.playerName, u.playerIdx, u.styleIdx, sceneId, u.outfitId);
         }
       }
     }
@@ -21481,39 +22457,44 @@
       "Arf! 🦋"
     ];
 
-    function buildParadeFullBodyCardSvg(styleSlot) {
+    function buildParadeFullBodyCardSvg(styleSlot, outfitId, sizeClass) {
       if (typeof PARADE_PLAYER_STYLES === "undefined") return "";
       var palette = PARADE_PLAYER_STYLES[(Math.floor(Number(styleSlot) || 0) % PARADE_PLAYER_STYLES.length + PARADE_PLAYER_STYLES.length) % PARADE_PLAYER_STYLES.length];
       if (!palette) return "";
       if (palette.petKind) {
-        return buildParadePetSvg(palette.petKind, "w-11 h-11 sm:w-12 sm:h-12 overflow-visible mx-auto", "", false);
+        return buildParadePetSvg(palette.petKind, sizeClass || "w-11 h-11 sm:w-12 sm:h-12 overflow-visible mx-auto", "", false, outfitId);
       }
       var headMarkup = buildParadeHeadMarkup(palette);
-      var propMarkup = palette.prop === "mic"
+      var outfit = getSceneCharacterTheme(palette, "flipchatplay_bus", outfitId);
+      var bodyParts = buildHumanOutfitBodyMarkup(palette, outfit);
+      var propMarkup = bodyParts.propOverride || (palette.prop === "mic"
         ? '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
           '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>'
         : '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
-          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>';
-      return '<svg class="w-10 h-14 sm:w-11 sm:h-14 overflow-visible mx-auto" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-        '<path d="M26 57 L22 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
-        '<ellipse cx="23.5" cy="77.5" rx="5.2" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
-        '<path d="M37 57 L41 76" stroke="' + palette.pants + '" stroke-width="5.6" stroke-linecap="round"/>' +
-        '<ellipse cx="43.5" cy="77.5" rx="5.4" ry="2.6" fill="' + palette.shoe + '" stroke="#FFFBEB" stroke-width="0.7"/>' +
-        '<path d="M22 51 H42 L43 59 H21 Z" fill="' + palette.pants + '"/>' +
-        '<rect x="26.5" y="34" width="11" height="8" fill="' + palette.skin + '"/>' +
-        '<path d="M26 40 Q32 43 38 40 L37.5 54 H26.5 Z" fill="' + palette.camisole + '"/>' +
-        '<path d="M20.5 39 C19.5 45, 21.8 49, 23 53 C21.8 56.5, 21 58.8, 20.6 60.5 Q25.8 62 31.2 60 L32 51.5 L27.2 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
-        '<path d="M43.5 39 C44.5 45, 42.2 49, 41 53 C42.2 56.5, 43 58.8, 43.4 60.5 Q38.2 62 32.8 60 L32 51.5 L36.8 39 Z" fill="' + palette.jacket + '" stroke="' + palette.trim + '" stroke-width="0.95" stroke-linejoin="round"/>' +
-        '<path d="M27 39.2 L24.5 43.2 L31.2 51.5 L27.8 39.4 Z" fill="' + palette.trim + '"/>' +
-        '<path d="M37 39.2 L39.5 43.2 L32.8 51.5 L36.2 39.4 Z" fill="' + palette.trim + '"/>' +
-        '<rect x="23" y="50.5" width="18" height="2.8" rx="1.2" fill="' + palette.trim + '" stroke="#FFFBEB" stroke-width="0.6"/>' +
-        '<rect x="30" y="49.8" width="4" height="4.2" rx="1" fill="' + palette.gem + '" stroke="#FFFFFF" stroke-width="0.7"/>' +
-        '<path d="M22 42 C17 44, 15 41, 13.5 37.5" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
-        '<circle cx="13" cy="36.5" r="3" fill="' + palette.skin + '"/>' +
-        '<path d="M42 42 C47 43, 51 40, 53 36" stroke="' + palette.jacket + '" stroke-width="4.8" stroke-linecap="round"/>' +
-        '<circle cx="53.5" cy="35.5" r="3.2" fill="' + palette.skin + '"/>' +
+          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>');
+      var badgeSvg = (!outfit.outfitId && outfit.chestBadge)
+        ? '<text x="32" y="48.5" text-anchor="middle" fill="' + outfit.stripeColor + '" font-size="6.4" font-weight="900" font-family="sans-serif">' + outfit.chestBadge + '</text>'
+        : '';
+      return '<svg class="' + (sizeClass || "w-10 h-14 sm:w-11 sm:h-14 overflow-visible mx-auto") + '" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+        bodyParts.capeBack +
+        '<path d="M26 57 L22 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
+        bodyParts.legBackExtra +
+        '<ellipse cx="23.5" cy="77.8" rx="5.5" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
+        '<path d="M37 57 L41 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
+        bodyParts.legFrontExtra +
+        '<ellipse cx="43.5" cy="77.8" rx="5.6" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
+        '<rect x="27" y="31" width="10" height="7" fill="' + palette.skin + '"/>' +
+        bodyParts.torsoMarkup +
+        bodyParts.extraDetail +
+        badgeSvg +
+        (bodyParts.hideBelt ? '' : '<rect x="20.5" y="52" width="23" height="3.2" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.7"/>') +
+        (bodyParts.hideBelt ? '' : '<rect x="29.5" y="51.2" width="5" height="4.8" rx="1" fill="' + outfit.gem + '" stroke="#FFFFFF" stroke-width="0.8"/>') +
+        '<path d="M20 40 C15.5 42.5, 13.5 39.5, 12 36" stroke="' + bodyParts.armStrokeL + '" stroke-width="5.4" stroke-linecap="round"/>' +
+        '<circle cx="11.5" cy="35" r="3.1" fill="' + palette.skin + '"/>' +
+        '<path d="M44 40 C48.5 41.5, 51.5 38.5, 53.5 34.5" stroke="' + bodyParts.armStrokeR + '" stroke-width="5.4" stroke-linecap="round"/>' +
+        '<circle cx="54" cy="34" r="3.2" fill="' + palette.skin + '"/>' +
         propMarkup +
-        '<g transform="translate(32, 37) scale(1.4) translate(-32, -37)">' +
+        '<g transform="translate(32, 23) scale(1.14) translate(-32, -26)">' +
           headMarkup +
         '</g>' +
       '</svg>';
@@ -21568,7 +22549,9 @@
       if (playerSlot && typeof PARADE_PLAYER_STYLES !== "undefined") {
         var selectedIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(welcomeSelectedCharIdx) || 0));
         var pName = getWelcomePreviewPlayerName();
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pName, 0, selectedIdx, sid);
+        var wPlayer = (typeof findPlayerRecordByName === "function") ? findPlayerRecordByName(pName).player : null;
+        var wOutfit = (wPlayer && typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(wPlayer) : "casual";
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pName, 0, selectedIdx, sid, wOutfit);
       }
       if (gpEl && !gpEl.innerHTML) gpEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.08s;"></div>' + buildParadePetSvg("gp", "pet-3d-rig w-[46px] h-[34px] overflow-visible", "animation-delay: 0.08s;", false);
       if (tuxEl && !tuxEl.innerHTML) tuxEl.innerHTML = '<div class="pet-floor-shadow" style="width: 30px; animation-delay: 0.22s;"></div>' + buildParadePetSvg("tux", "pet-3d-rig w-[46px] h-[40px] overflow-visible", "animation-delay: 0.22s;", false);
@@ -21672,7 +22655,10 @@
         }
         if (playerSlot && typeof PARADE_PLAYER_STYLES !== "undefined") {
           var selectedIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(welcomeSelectedCharIdx) || 0));
-          playerSlot.innerHTML = buildParadePlayerCharacterMarkup(getWelcomePreviewPlayerName(), 0, selectedIdx, stunt.id);
+          var wNameSt = getWelcomePreviewPlayerName();
+          var wPlayerSt = (typeof findPlayerRecordByName === "function") ? findPlayerRecordByName(wNameSt).player : null;
+          var wOutfitSt = (wPlayerSt && typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(wPlayerSt) : "casual";
+          playerSlot.innerHTML = buildParadePlayerCharacterMarkup(wNameSt, 0, selectedIdx, stunt.id, wOutfitSt);
         }
         if (nellieWrap) {
           nellieWrap.innerHTML = buildWelcomeHostNellieSvg(stunt.id);
@@ -21864,7 +22850,10 @@
 
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       if (playerSlot) {
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(getWelcomePreviewPlayerName(), 0, idx, welcomeCurrentSceneId);
+        var pNameSel = getWelcomePreviewPlayerName();
+        var pObjSel = (typeof findPlayerRecordByName === "function") ? findPlayerRecordByName(pNameSel).player : null;
+        var pOutfitSel = (pObjSel && typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(pObjSel) : "casual";
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pNameSel, 0, idx, welcomeCurrentSceneId, pOutfitSel);
       }
 
       var inputEl = document.getElementById("welcome-player-name-input");
@@ -21921,14 +22910,19 @@
         }
       }
 
+      var savedOutfit = "casual";
       if (targetIdx !== -1) {
         sessionScores[targetIdx].name = cleanName;
         sessionScores[targetIdx].characterIdx = idx;
+        savedOutfit = getEffectivePlayerOutfitId(sessionScores[targetIdx]);
+        sessionScores[targetIdx].outfitId = savedOutfit;
       } else if (sessionScores.length === 1 && String(sessionScores[0].name || "").trim() === "Player 1") {
         sessionScores[0].name = cleanName;
         sessionScores[0].characterIdx = idx;
+        savedOutfit = getEffectivePlayerOutfitId(sessionScores[0]);
+        sessionScores[0].outfitId = savedOutfit;
       } else {
-        sessionScores.unshift({ name: cleanName, points: 0, characterIdx: idx });
+        sessionScores.unshift({ name: cleanName, points: 0, characterIdx: idx, outfitId: "casual" });
         if (sessionScores.length > MAX_GAME_PLAYERS) {
           sessionScores = sessionScores.slice(0, MAX_GAME_PLAYERS);
         }
@@ -21939,7 +22933,7 @@
 
       var playerSlot = document.getElementById("welcome-parade-player-slot");
       if (playerSlot) {
-        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(cleanName, 0, idx, welcomeCurrentSceneId);
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(cleanName, 0, idx, welcomeCurrentSceneId, savedOutfit);
       }
       renderLeaderboardTicker();
       updateWelcomeNamePromptAndNote(true);
@@ -26340,6 +27334,9 @@
     }
 
     function setLayoutView(count) {
+      if (typeof isRickarooActive === "function" && isRickarooActive()) {
+        exitRickarooMode(false);
+      }
       if (isKnockarooActive()) {
         gameState.knockarooMode = false;
         saveGameState();
@@ -26380,20 +27377,23 @@
     function updateExpandMenuContextPill() {
       var pill = document.getElementById("expand-menu-context-pill");
       if (!pill) return;
+      var rActive = typeof isRickarooActive === "function" && isRickarooActive();
       var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
       var mActive = typeof isMazarooActive === "function" && isMazarooActive();
       var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
       var lActive = typeof isLingoModeActive === "function" && isLingoModeActive();
-      var modeLabel = kActive
-        ? "Knockaboom"
-        : mActive
-          ? "Mazaroo"
-          : pActive
-            ? "Puzzlaroo"
-            : lActive
-              ? "Langafun"
-              : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
-      if (gameState && gameState.enabled) {
+      var modeLabel = rActive
+        ? "Rickaroo"
+        : kActive
+          ? "Knockaboom"
+          : mActive
+            ? "Mazaroo"
+            : pActive
+              ? "Puzzlaroo"
+              : lActive
+                ? "Langafun"
+                : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
+      if (gameState && gameState.enabled && !rActive) {
         pill.innerText = modeLabel + " • R" + gameState.currentRound + "/" + gameState.totalRounds;
       } else {
         pill.innerText = modeLabel;
@@ -26507,10 +27507,17 @@
       var floatingTicker = document.getElementById("single-card-floating-ticker");
       var bombTimerBox = document.getElementById("single-card-bomb-timer");
       var topicsGrid = document.getElementById("topics-grid");
+      var rActive = typeof isRickarooActive === "function" && isRickarooActive();
       var kActive = isKnockarooActive();
       var mActive = isMazarooActive();
 
-      if (kActive) {
+      if (rActive) {
+        if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-4 flex-grow w-full flex flex-col justify-center";
+        if (globalTicker) globalTicker.classList.add("hidden");
+        if (bombTimerBox) bombTimerBox.classList.add("hidden");
+        if (floatingTicker) floatingTicker.classList.add("hidden");
+        if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
+      } else if (kActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
@@ -26878,6 +27885,7 @@
     }
 
     function handleCardTap(e, index) {
+      if (typeof isRickarooActive === "function" && isRickarooActive()) return;
       if (isMazarooActive()) return;
       if ((_lastLingoSpeakTapAt && (Date.now() - _lastLingoSpeakTapAt) < 550) || (e && e.target && e.target.closest && (e.target.closest(".lingo-speak-wrap") || e.target.closest(".lingo-speak-btn") || e.target.closest("button") || e.target.closest("a")))) return;
       unlockAudioOnGesture();
@@ -27044,6 +28052,11 @@
     function renderTopicCards() {
       var grid = document.getElementById("topics-grid");
       if (!grid) return;
+
+      if (typeof isRickarooActive === "function" && isRickarooActive()) {
+        renderRickarooCardStage(grid);
+        return;
+      }
 
       if (isKnockarooActive()) {
         renderKnockarooDoors(grid);
@@ -27250,8 +28263,9 @@
         var name = nameInput ? nameInput.value.trim() : "";
         var pts = ptsInput ? parseInt(ptsInput.value) || 0 : 0;
         var charIdx = charSelect ? (parseInt(charSelect.value) || 0) : (idx % PARADE_PLAYER_STYLES.length);
+        var outfitId = normalizeOutfitId(row.dataset.outfitId || "casual");
         if (name) {
-          newScores.push({ name: name, points: pts, characterIdx: charIdx });
+          newScores.push({ name: name, points: pts, characterIdx: charIdx, outfitId: outfitId });
         }
       });
       newScores.sort(function(a, b) { return b.points - a.points; });
@@ -27280,6 +28294,7 @@
     }
 
     function closePlayerSetupModal() {
+      closeCharacterOutfitModal();
       syncPlayerRowsToSessionScores();
       togglePlayerSetupModal(false);
       var detailModal = document.getElementById("game-detail-modal");
@@ -27299,9 +28314,10 @@
       var row = previewEl.closest(".score-row");
       var sel = row ? row.querySelector(".score-char") : null;
       var charIdx = sel ? (parseInt(sel.value) || 0) : 0;
+      var outfitId = row ? normalizeOutfitId(row.dataset.outfitId || "casual") : "casual";
       var st = PARADE_PLAYER_STYLES[charIdx] || PARADE_PLAYER_STYLES[0];
-      svgSlot.innerHTML = buildParadeCharacterPreviewSvg(charIdx);
-      if (nameEl) nameEl.innerText = (st ? (st.icon + " " + st.name) : "Character");
+      svgSlot.innerHTML = buildParadeCharacterPreviewSvg(charIdx, outfitId, true);
+      if (nameEl) nameEl.innerText = (st ? (st.icon + " " + st.name) : "Character") + " • " + getOutfitLabel(outfitId);
       var rect = previewEl.getBoundingClientRect();
       var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
       var vh = window.innerHeight || document.documentElement.clientHeight || 768;
@@ -27320,18 +28336,139 @@
       if (zoomBox) zoomBox.classList.add("hidden");
     }
 
-    function buildScoreCharacterSelectHtml(selectedIdx) {
+    var activeOutfitEditState = {
+      rowEl: null,
+      playerName: "Player 1",
+      charIdx: 0,
+      outfitId: "casual"
+    };
+
+    function openCharacterOutfitModalForRow(targetEl) {
+      var row = (targetEl && targetEl.closest) ? targetEl.closest(".score-row") : null;
+      if (!row) return;
+      hideScoreCharHoverZoom();
+      var nameInput = row.querySelector(".score-name");
+      var sel = row.querySelector(".score-char");
+      activeOutfitEditState.rowEl = row;
+      activeOutfitEditState.playerName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : "Player";
+      activeOutfitEditState.charIdx = sel ? (parseInt(sel.value, 10) || 0) : 0;
+      activeOutfitEditState.outfitId = normalizeOutfitId(row.dataset.outfitId || "casual");
+      renderCharacterOutfitModal();
+      var modal = document.getElementById("character-outfit-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeCharacterOutfitModal() {
+      var modal = document.getElementById("character-outfit-modal");
+      if (modal) modal.classList.add("hidden");
+      activeOutfitEditState.rowEl = null;
+    }
+
+    function selectOutfitCharacterIdx(charIdx) {
+      activeOutfitEditState.charIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Math.floor(Number(charIdx) || 0)));
+      renderCharacterOutfitModal();
+    }
+
+    function selectOutfitStyleId(outfitId) {
+      activeOutfitEditState.outfitId = normalizeOutfitId(outfitId);
+      renderCharacterOutfitModal();
+    }
+
+    function renderCharacterOutfitModal() {
+      var charIdx = activeOutfitEditState.charIdx;
+      var outfitId = activeOutfitEditState.outfitId;
+      var st = PARADE_PLAYER_STYLES[charIdx] || PARADE_PLAYER_STYLES[0];
+      var oDef = getOutfitStyleDef(outfitId);
+
+      var subEl = document.getElementById("outfit-modal-subtitle");
+      var playerChip = document.getElementById("outfit-modal-player-chip");
+      var charChip = document.getElementById("outfit-modal-char-chip");
+      var outfitChip = document.getElementById("outfit-modal-outfit-chip");
+      var mainPreview = document.getElementById("outfit-modal-main-preview");
+      var charStrip = document.getElementById("outfit-modal-char-strip");
+      var gridEl = document.getElementById("outfit-modal-grid");
+
+      if (subEl) subEl.innerText = tFmt("outfitModalSubFmt", { player: activeOutfitEditState.playerName });
+      if (playerChip) playerChip.innerText = activeOutfitEditState.playerName;
+      if (charChip) charChip.innerText = st.icon + " " + st.name;
+      if (outfitChip) outfitChip.innerText = oDef.icon + " " + getOutfitLabel(outfitId);
+      if (mainPreview) {
+        mainPreview.innerHTML = buildParadeCharacterPreviewSvg(charIdx, outfitId, true);
+      }
+
+      if (charStrip) {
+        charStrip.innerHTML = PARADE_PLAYER_STYLES.map(function(item, idx) {
+          var isSel = (idx === charIdx);
+          return '<button type="button" onclick="selectOutfitCharacterIdx(' + idx + ')" title="' + escapeHtml(item.name) + '" class="shrink-0 w-10 h-11 rounded-xl p-1 flex flex-col items-center justify-center border-2 transition-all cursor-pointer ' +
+            (isSel
+              ? 'bg-indigo-700/80 border-amber-300 shadow-[0_0_12px_rgba(250,204,21,0.5)] scale-105'
+              : 'bg-slate-900/90 border-slate-700 hover:border-cyan-400/70 opacity-85 hover:opacity-100') +
+            '">' +
+            '<span class="w-7 h-7 flex items-center justify-center overflow-hidden">' + buildParadeCharacterPreviewSvg(idx, outfitId, false) + '</span>' +
+          '</button>';
+        }).join("");
+      }
+
+      if (gridEl) {
+        gridEl.innerHTML = OUTFIT_STYLES.map(function(oItem) {
+          var isSel = (oItem.id === outfitId);
+          var label = getOutfitLabel(oItem.id);
+          return '<button type="button" onclick="selectOutfitStyleId(\'' + oItem.id + '\')" class="outfit-style-card' + (isSel ? ' is-selected' : '') + '">' +
+            '<span class="text-[10.5px] font-black text-amber-200 flex items-center gap-1 leading-tight">' +
+              '<span>' + oItem.icon + '</span>' +
+              '<span class="truncate max-w-[112px]">' + escapeHtml(label) + '</span>' +
+            '</span>' +
+            '<div class="w-20 h-24 flex items-center justify-center overflow-visible my-0.5">' +
+              buildParadeFullBodyCardSvg(charIdx, oItem.id, "w-20 h-24 overflow-visible mx-auto") +
+            '</div>' +
+            '<span class="' + (isSel ? 'btn-3d-metallic-emerald' : 'btn-3d-metallic-blue') + ' w-full py-1 px-2 rounded-lg text-[9.5px] font-black uppercase tracking-wider text-center">' +
+              (isSel ? ('<i class="fa-solid fa-check mr-1"></i>' + escapeHtml(t("activeWord"))) : escapeHtml(t("outfitBtnLabel"))) +
+            '</span>' +
+          '</button>';
+        }).join("");
+      }
+    }
+
+    function applyCharacterOutfitChoice() {
+      var row = activeOutfitEditState.rowEl;
+      if (row) {
+        row.dataset.outfitId = activeOutfitEditState.outfitId;
+        var sel = row.querySelector(".score-char");
+        if (sel) sel.value = String(activeOutfitEditState.charIdx);
+        var preview = row.querySelector(".score-char-preview");
+        if (preview) {
+          preview.innerHTML = buildParadeCharacterPreviewSvg(activeOutfitEditState.charIdx, activeOutfitEditState.outfitId, true);
+        }
+        var outfitBtn = row.querySelector(".score-outfit-btn");
+        if (outfitBtn) {
+          var oDef = getOutfitStyleDef(activeOutfitEditState.outfitId);
+          outfitBtn.innerHTML = '<i class="fa-solid fa-shirt text-amber-200 shrink-0"></i><span>' + oDef.icon + '</span><span class="truncate">' + escapeHtml(getOutfitLabel(activeOutfitEditState.outfitId)) + '</span>';
+        }
+        syncPlayerRowsToSessionScores();
+      }
+      closeCharacterOutfitModal();
+      showToast("👕 " + activeOutfitEditState.playerName + ": " + getOutfitLabel(activeOutfitEditState.outfitId) + "!", "success", 2000);
+    }
+
+    function buildScoreCharacterSelectHtml(selectedIdx, selectedOutfitId) {
+      var outfitId = normalizeOutfitId(selectedOutfitId || "casual");
+      var oDef = getOutfitStyleDef(outfitId);
       var opts = PARADE_PLAYER_STYLES.map(function(st, idx) {
         var sel = (idx === selectedIdx) ? ' selected' : '';
         return '<option value="' + idx + '"' + sel + '>' + st.icon + ' ' + escapeHtml(st.name) + '</option>';
       }).join("");
-      return '<div class="flex items-center gap-1.5 min-w-[116px]">' +
-        '<span onmouseenter="showScoreCharHoverZoom(this)" onmouseleave="hideScoreCharHoverZoom()" title="Hover to see character bigger" class="score-char-preview w-8 h-8 rounded-lg bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-400 hover:scale-110 transition-transform p-0.5 flex items-center justify-center shrink-0 overflow-hidden cursor-zoom-in">' +
-          buildParadeCharacterPreviewSvg(selectedIdx) +
-        '</span>' +
-        '<select onchange="onScoreCharacterChange(this)" class="score-char flex-1 min-w-0 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-1.5 py-1 text-[11px] font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">' +
-          opts +
-        '</select>' +
+      return '<div class="flex items-center gap-2 min-w-[172px]">' +
+        '<button type="button" onclick="openCharacterOutfitModalForRow(this)" onmouseenter="showScoreCharHoverZoom(this)" onmouseleave="hideScoreCharHoverZoom()" title="Click to choose outfit style" class="score-char-preview w-11 h-14 rounded-xl bg-slate-200 dark:bg-slate-900 border-2 border-indigo-400/70 dark:border-cyan-400/70 hover:border-amber-400 hover:scale-105 transition-transform p-0.5 flex items-center justify-center shrink-0 overflow-visible cursor-pointer shadow-sm">' +
+          buildParadeCharacterPreviewSvg(selectedIdx, outfitId, true) +
+        '</button>' +
+        '<div class="flex flex-col gap-1.5 flex-1 min-w-0">' +
+          '<select onchange="onScoreCharacterChange(this)" class="score-char w-full min-w-0 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg px-2 py-1 text-[11px] font-bold text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">' +
+            opts +
+          '</select>' +
+          '<button type="button" onclick="openCharacterOutfitModalForRow(this)" class="score-outfit-btn btn-3d-metallic-purple w-full px-2.5 py-1.5 rounded-xl text-[10.5px] font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation truncate">' +
+            '<i class="fa-solid fa-shirt text-amber-200 shrink-0"></i><span>' + oDef.icon + '</span><span class="truncate">' + escapeHtml(getOutfitLabel(outfitId)) + '</span>' +
+          '</button>' +
+        '</div>' +
       '</div>';
     }
 
@@ -27339,10 +28476,13 @@
       if (!selectEl) return;
       var row = selectEl.closest(".score-row");
       if (!row) return;
+      var charIdx = parseInt(selectEl.value) || 0;
+      var outfitId = normalizeOutfitId(row.dataset.outfitId || "casual");
       var preview = row.querySelector(".score-char-preview");
       if (preview) {
-        preview.innerHTML = buildParadeCharacterPreviewSvg(parseInt(selectEl.value) || 0);
+        preview.innerHTML = buildParadeCharacterPreviewSvg(charIdx, outfitId, true);
       }
+      openCharacterOutfitModalForRow(selectEl);
     }
 
     function getNextUnusedCharacterIdx() {
@@ -27374,9 +28514,10 @@
 
       tbody.innerHTML = sortedScores.map(function(item, idx) {
         var charIdx = getEffectivePlayerCharacterIdx(item, idx);
-        return '<tr class="score-row">' +
+        var outfitId = getEffectivePlayerOutfitId(item);
+        return '<tr class="score-row" data-outfit-id="' + escapeQuotes(outfitId) + '">' +
           '<td class="p-2"><input type="text" value="' + escapeQuotes(item.name) + '" placeholder="' + escapeQuotes(t("thUser")) + '" class="score-name w-full min-w-[85px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
-          '<td class="p-2">' + buildScoreCharacterSelectHtml(charIdx) + '</td>' +
+          '<td class="p-2">' + buildScoreCharacterSelectHtml(charIdx, outfitId) + '</td>' +
           '<td class="p-2"><input type="number" value="' + item.points + '" placeholder="0" class="score-pts w-full min-w-[64px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
           '<td class="p-2 text-center"><button onclick="removeScoreRow(this)" class="btn-3d-metallic-red p-1.5 rounded-lg inline-flex items-center justify-center cursor-pointer select-none" title="' + escapeQuotes(t("thAction")) + '"><i class="fa-solid fa-trash-can text-xs"></i></button></td>' +
         '</tr>';
@@ -27384,7 +28525,7 @@
       updatePlayerCountBadge();
     }
 
-    function addScoreRow(name, points, characterIdx) {
+    function addScoreRow(name, points, characterIdx, outfitId) {
       var tbody = document.getElementById("scores-table-body");
       if (!tbody) return;
 
@@ -27401,11 +28542,13 @@
       var chosenChar = (typeof characterIdx === "number" && !isNaN(characterIdx))
         ? (Math.abs(Math.floor(characterIdx)) % PARADE_PLAYER_STYLES.length)
         : getNextUnusedCharacterIdx();
+      var chosenOutfit = normalizeOutfitId(outfitId || "casual");
 
       var tr = document.createElement("tr");
       tr.className = "score-row";
+      tr.dataset.outfitId = chosenOutfit;
       tr.innerHTML = '<td class="p-2"><input type="text" value="' + escapeQuotes(name || "") + '" placeholder="' + escapeQuotes(t("thUser")) + '" class="score-name w-full min-w-[85px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
-        '<td class="p-2">' + buildScoreCharacterSelectHtml(chosenChar) + '</td>' +
+        '<td class="p-2">' + buildScoreCharacterSelectHtml(chosenChar, chosenOutfit) + '</td>' +
         '<td class="p-2"><input type="number" value="' + (points || 0) + '" placeholder="0" class="score-pts w-full min-w-[64px] bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold focus:outline-none focus:border-indigo-500"></td>' +
         '<td class="p-2 text-center"><button onclick="removeScoreRow(this)" class="btn-3d-metallic-red p-1.5 rounded-lg inline-flex items-center justify-center cursor-pointer select-none" title="' + escapeQuotes(t("thAction")) + '"><i class="fa-solid fa-trash-can text-xs"></i></button></td>';
       tbody.appendChild(tr);
@@ -27454,8 +28597,9 @@
         var name = nameInput ? nameInput.value.trim() : "";
         var pts = ptsInput ? parseInt(ptsInput.value) || 0 : 0;
         var charIdx = charSelect ? (parseInt(charSelect.value) || 0) : (idx % PARADE_PLAYER_STYLES.length);
+        var outfitId = normalizeOutfitId(row.dataset.outfitId || "casual");
         if (name) {
-          newScores.push({ name: name, points: pts, characterIdx: charIdx });
+          newScores.push({ name: name, points: pts, characterIdx: charIdx, outfitId: outfitId });
         }
       });
 
@@ -28215,6 +29359,9 @@
     }
 
     function resetToInitial() {
+      if (typeof isRickarooActive === "function" && isRickarooActive()) {
+        exitRickarooMode(false);
+      }
       clearAllCardTypingTimers();
       if (isLingoModeActive()) {
         activeLingoPreset = "all";
@@ -28236,6 +29383,16 @@
     document.addEventListener("keydown", function(e) {
       var key = e.key || "";
       if (key === "Escape" || e.keyCode === 27) {
+        var rickModal = document.getElementById("rickaroo-rolled-modal");
+        if (rickModal && !rickModal.classList.contains("hidden")) {
+          closeRickarooRolledModal(false);
+          return;
+        }
+        var outfitModal = document.getElementById("character-outfit-modal");
+        if (outfitModal && !outfitModal.classList.contains("hidden")) {
+          closeCharacterOutfitModal();
+          return;
+        }
         var installModal = document.getElementById("pwa-install-modal");
         if (installModal && !installModal.classList.contains("hidden")) {
           togglePwaInstallModal(false);
@@ -28290,7 +29447,7 @@
       }
       var isSpace = (e.code === "Space" || e.key === " " || e.keyCode === 32);
       if (isSpace && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
-        if (isRoundOrWinnerModalOpen() || isKnockarooActive()) {
+        if (isRoundOrWinnerModalOpen() || isKnockarooActive() || (typeof isRickarooActive === "function" && isRickarooActive())) {
           if (e.preventDefault) e.preventDefault();
           return;
         }
@@ -28673,6 +29830,7 @@
           var isMobilePortrait = !isLandscape && w <= 767;
           var isMobileLandscape = isLandscape && h <= 560 && w <= 1024;
           isCompactMobile = isMobilePortrait || isMobileLandscape;
+          var rActive = typeof isRickarooActive === "function" && isRickarooActive();
           var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
           mActive = typeof isMazarooActive === "function" && isMazarooActive();
           pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
@@ -28684,6 +29842,7 @@
           root.classList.toggle("vp-knockaroo-wide", kWide);
           root.classList.toggle("vp-mazaroo-active", Boolean(mActive));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
+          root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
           root.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
         }
       } catch (e) {}
