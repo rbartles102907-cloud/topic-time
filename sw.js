@@ -1,5 +1,5 @@
 /* Nellie B - FlipChatPlay Service Worker */
-const CACHE_VERSION = "flipchatplay-v10";
+const CACHE_VERSION = "flipchatplay-v11";
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
@@ -83,6 +83,7 @@ self.addEventListener("message", function(event) {
 self.addEventListener("fetch", function(event) {
   const req = event.request;
   if (!req || req.method !== "GET") return;
+  if (req.headers && req.headers.get("range")) return;
 
   let urlObj;
   try {
@@ -93,6 +94,7 @@ self.addEventListener("fetch", function(event) {
 
   if (urlObj.protocol !== "http:" && urlObj.protocol !== "https:") return;
   if (IGNORED_HOSTS.indexOf(urlObj.hostname) !== -1) return;
+  if (/\.(mp4|webm|mov|m4v|ogv)$/i.test(urlObj.pathname)) return;
 
   const isSameOrigin = urlObj.origin === self.location.origin;
   if (isSameOrigin && (urlObj.pathname.startsWith("/@") || urlObj.pathname.startsWith("/__"))) return;
