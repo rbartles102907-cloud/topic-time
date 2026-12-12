@@ -1234,15 +1234,26 @@
       touch-action: manipulation;
     }
 
+    .knockaroo-door-frame > *,
+    .knockaroo-door-cavity * {
+      pointer-events: none;
+    }
+
     .knockaroo-door-frame:not(.knockaroo-door-opened):hover {
-      transform: translateY(-3px) scale(1.018);
-      filter: brightness(1.05);
+      filter: brightness(1.06);
       box-shadow: 0 6px 0 #020617, 0 16px 30px rgba(15, 23, 42, 0.68), 0 0 24px rgba(56, 189, 248, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.9);
     }
 
+    .knockaroo-door-frame:not(.knockaroo-door-opened):hover .knockaroo-door-cavity {
+      transform: translateY(-2px) scale(1.012);
+    }
+
     .knockaroo-door-frame:not(.knockaroo-door-opened):active {
-      transform: translateY(2px);
       box-shadow: 0 2px 0 #020617, 0 6px 12px rgba(15, 23, 42, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.65);
+    }
+
+    .knockaroo-door-frame:not(.knockaroo-door-opened):active .knockaroo-door-cavity {
+      transform: translateY(1.5px) scale(0.988);
     }
 
     .knockaroo-door-cavity {
@@ -1254,6 +1265,7 @@
       background: radial-gradient(circle at 50% 42%, #312e81 0%, #0f172a 72%, #020617 100%);
       overflow: hidden;
       transform-style: preserve-3d;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.85);
     }
 
@@ -1274,7 +1286,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 9px 8px 10px 8px;
+      padding: 8px 8px 10px 8px;
       border: 1.5px solid rgba(226, 232, 240, 0.52);
       border-top-color: rgba(255, 255, 255, 0.8);
       border-bottom-color: rgba(2, 6, 23, 0.78);
@@ -1289,13 +1301,190 @@
       box-shadow: inset 0 3px 8px rgba(2, 6, 23, 0.58), inset 0 -1px 2px rgba(255, 255, 255, 0.2), 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
-    .knockaroo-door-number-plaque {
-      background: linear-gradient(180deg, #94a3b8 0%, #475569 18%, #334155 54%, #1e293b 86%, #334155 100%);
-      border: 1px solid #cbd5e1;
-      border-top-color: #f8fafc;
-      border-bottom-color: #020617;
-      box-shadow: 0 3px 0 #020617, 0 5px 12px rgba(2, 6, 23, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.72), inset 0 -2px 3px rgba(2, 6, 23, 0.5);
-      text-shadow: 0 -1px 0 rgba(2, 6, 23, 0.8), 0 1px 2px rgba(0, 0, 0, 0.5);
+    .knockaroo-door-number-carved {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 6px;
+      margin-top: -1px;
+    }
+
+    .knockaroo-door-word-fancy {
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #fde68a;
+      text-shadow: 0 1px 0 #78350f, 0 2px 6px rgba(2, 6, 23, 0.85);
+      line-height: 1;
+    }
+
+    .knockaroo-door-num-fancy {
+      font-family: 'Plus Jakarta Sans', Georgia, serif;
+      font-weight: 900;
+      color: #ffffff;
+      background: linear-gradient(180deg, #ffffff 0%, #fef08a 52%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 0 rgba(120, 53, 15, 0.92)) drop-shadow(0 4px 8px rgba(2, 6, 23, 0.78));
+      line-height: 0.96;
+    }
+
+    /* Knockaboom! Lower-Door Character 3-Knock & Outcome Actor Stage */
+    .knockaroo-actor-layer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 36px;
+      height: 112px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 32;
+      overflow: visible;
+    }
+
+    .knockaroo-actor-rig {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+    }
+
+    .knockaroo-actor-rig .parade-player-badge,
+    .knockaroo-actor-rig .pet-floor-shadow,
+    .knockaroo-actor-rig .host-floor-shadow {
+      display: none !important;
+    }
+
+    .knockaroo-actor-rig .parade-player-rig {
+      width: 62px;
+      height: 82px;
+    }
+
+    .knockaroo-actor-rig .host-3d-rig {
+      width: 82px;
+      height: 82px;
+    }
+
+    .knockaroo-actor-badge {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(2, 6, 23, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      z-index: 6;
+    }
+
+    .knockaroo-loot-bag {
+      position: absolute;
+      right: -14px;
+      top: 4px;
+      font-size: 24px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.7));
+      animation: knockarooLootBounce 0.35s ease-in-out infinite alternate;
+      z-index: 7;
+    }
+
+    .knockaroo-flee-alert {
+      position: absolute;
+      left: -12px;
+      top: -8px;
+      font-size: 21px;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+      z-index: 7;
+    }
+
+    .knockaroo-knock-ring {
+      position: absolute;
+      left: 50%;
+      bottom: 44px;
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      border-radius: 9999px;
+      border: 3px solid #fde047;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9);
+      pointer-events: none;
+      z-index: 33;
+      animation: knockarooKnockRipple 0.36s ease-out forwards;
+    }
+
+    @keyframes knockarooKnockRipple {
+      0% { transform: scale(0.35); opacity: 1; }
+      100% { transform: scale(2.35); opacity: 0; }
+    }
+
+    @keyframes knockarooLootBounce {
+      0% { transform: translateY(0px) rotate(-8deg) scale(1); }
+      100% { transform: translateY(-6px) rotate(10deg) scale(1.16); }
+    }
+
+    @keyframes knockarooLeafKnockPulse {
+      0% { transform: scale(1) translateZ(0); }
+      40% { transform: scale(0.975) translate3d(0, 0, -4px); }
+      100% { transform: scale(1) translateZ(0); }
+    }
+
+    .knockaroo-door-knock-pulse .knockaroo-door-leaf {
+      animation: knockarooLeafKnockPulse 0.19s ease-out;
+    }
+
+    @keyframes knockarooStepAndKnock {
+      0% { opacity: 0; transform: translate3d(-48px, 18px, 0) scale(0.74); }
+      12% { opacity: 1; transform: translate3d(0px, 0px, 0) scale(1); }
+      18% { transform: translate3d(6px, -6px, 0) scale(1.06) rotate(4deg); }
+      28% { transform: translate3d(-2px, 0px, 0) scale(1) rotate(-2deg); }
+      45% { transform: translate3d(6px, -7px, 0) scale(1.07) rotate(5deg); }
+      57% { transform: translate3d(-2px, 0px, 0) scale(1) rotate(-2deg); }
+      74% { transform: translate3d(7px, -7px, 0) scale(1.08) rotate(5deg); }
+      88% { transform: translate3d(0px, 0px, 0) scale(1) rotate(0deg); }
+      100% { opacity: 1; transform: translate3d(0px, 0px, 0) scale(1); }
+    }
+
+    .knockaroo-actor-knocking {
+      animation: knockarooStepAndKnock 0.96s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes knockarooCelebrateLoot {
+      0% { opacity: 1; transform: translate3d(0px, 0px, 0) scale(1); }
+      16% { opacity: 1; transform: translate3d(0px, -18px, 0) scale(1.16) rotate(-5deg); }
+      32% { opacity: 1; transform: translate3d(8px, -4px, 0) scale(1.1) rotate(5deg); }
+      48% { opacity: 1; transform: translate3d(20px, -20px, 0) scale(1.14) rotate(-4deg); }
+      72% { opacity: 1; transform: translate3d(82px, -12px, 0) scale(1.02) rotate(6deg); }
+      100% { opacity: 0; transform: translate3d(175px, -16px, 0) scale(0.75) rotate(12deg); }
+    }
+
+    .knockaroo-actor-celebrate {
+      animation: knockarooCelebrateLoot 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes knockarooFleeBlast {
+      0% { opacity: 1; transform: translate3d(0px, 0px, 0) scale(1); }
+      14% { opacity: 1; transform: translate3d(-12px, -18px, 0) scale(1.14) rotate(-14deg); }
+      34% { opacity: 1; transform: translate3d(-52px, -8px, 0) scale(1.06) rotate(-18deg); }
+      68% { opacity: 0.95; transform: translate3d(-128px, -14px, 0) scale(0.92) rotate(-22deg); }
+      100% { opacity: 0; transform: translate3d(-210px, -18px, 0) scale(0.68) rotate(-26deg); }
+    }
+
+    .knockaroo-actor-flee {
+      animation: knockarooFleeBlast 0.98s cubic-bezier(0.18, 0.85, 0.3, 1) forwards;
     }
 
     @keyframes doorSwingOpen3D {
@@ -3552,10 +3741,10 @@
       }
     }
 
-    /* Per-Game Setup Detail Modal Parade Stage & Placard Signs */
+    /* Per-Game Setup Detail Modal Coach Bus Billboard Stage */
     .detail-parade-stage {
       position: relative;
-      height: 124px;
+      height: 152px;
       border-radius: 1rem;
       overflow: hidden;
       border: 1.5px solid rgba(56, 189, 248, 0.5);
@@ -3564,6 +3753,9 @@
         inset 0 -8px 16px rgba(2, 6, 23, 0.6),
         0 8px 20px rgba(2, 6, 23, 0.4);
       pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
     }
     .detail-parade-stage.detail-theme-topicaroo {
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(55, 48, 163, 0.9) 74%, rgba(15, 23, 42, 0.98) 100%);
@@ -3590,100 +3782,447 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 24px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(2, 6, 23, 0.88) 100%);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      height: 28px;
+      background: linear-gradient(180deg, #1e293b 0%, #020617 100%);
+      border-top: 2px solid rgba(56, 189, 248, 0.38);
       z-index: 2;
+      overflow: hidden;
     }
-    @keyframes detailParadeCrewScroll {
-      0% { transform: translate3d(-102%, 0, 0); }
-      100% { transform: translate3d(105%, 0, 0); }
+    @keyframes detailBusRoadScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: -96px 0; }
     }
-    .detail-parade-crew {
+    .detail-parade-floor::after {
+      content: "";
       position: absolute;
       left: 0;
-      bottom: 8px;
-      display: flex;
-      align-items: flex-end;
-      gap: 0.6rem;
-      white-space: nowrap;
-      z-index: 5;
-      animation: detailParadeCrewScroll 15s linear infinite;
-      will-change: transform;
+      right: 0;
+      top: 11px;
+      height: 3px;
+      background-image: repeating-linear-gradient(90deg, rgba(253, 224, 71, 0.85) 0 26px, transparent 26px 48px);
+      background-size: 96px 3px;
+      animation: detailBusRoadScroll 1.1s linear infinite;
     }
-    .detail-parade-crew .parade-player-badge,
-    .detail-parade-crew .pet-floor-shadow,
-    .detail-parade-crew .host-floor-shadow {
-      display: none !important;
+    .detail-bus-pothole-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
     }
-    .detail-parade-crew .host-3d-rig {
-      width: 78px;
-      height: 78px;
+    .detail-road-pothole {
+      position: absolute;
+      left: 0;
+      bottom: 7px;
+      width: 58px;
+      height: 17px;
+      border-radius: 9999px;
+      background: radial-gradient(ellipse at 50% 45%, #000000 0%, #020617 62%, #334155 100%);
+      border: 2px solid #94a3b8;
+      box-shadow: inset 0 4px 7px #000000, 0 0 12px rgba(251, 191, 36, 0.45);
+      will-change: transform, opacity;
     }
-    .detail-parade-crew .stacy-3d-rig {
-      width: 70px;
-      height: 70px;
+    .detail-road-pothole::before {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      top: 2px;
+      height: 3px;
+      border-radius: 9999px;
+      background: rgba(253, 224, 71, 0.35);
     }
-    .detail-parade-crew .parade-player-rig {
-      width: 52px;
-      height: 68px;
+    .detail-bus-runner-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
     }
-    .detail-parade-crew .pet-3d-rig {
-      width: 48px !important;
-      height: 40px !important;
-    }
-    .detail-parade-sign-unit {
+    .detail-bus-runner-unit {
+      position: absolute;
+      left: 0;
+      bottom: 13px;
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      flex-shrink: 0;
-      margin: 0 2px;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
     }
-    .detail-parade-sign-placard {
-      padding: 4px 10px;
-      border-radius: 0.55rem;
-      border: 2px solid #ffffff;
-      font-size: 11px;
+    .detail-bus-runner-unit .parade-player-badge,
+    .detail-bus-runner-unit .pet-floor-shadow,
+    .detail-bus-runner-unit .host-floor-shadow {
+      display: none !important;
+    }
+    .detail-bus-runner-unit .parade-player-rig {
+      width: 44px;
+      height: 58px;
+    }
+    .detail-bus-runner-unit .host-3d-rig {
+      width: 60px;
+      height: 60px;
+    }
+    .detail-bus-runner-unit .stacy-3d-rig {
+      width: 56px;
+      height: 56px;
+    }
+    @keyframes detailRunnerGait {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(5deg); }
+    }
+    .detail-runner-sprint {
+      animation: detailRunnerGait 0.24s ease-in-out infinite;
+    }
+    .detail-runner-callout {
+      margin-bottom: -4px;
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: rgba(2, 6, 23, 0.9);
+      border: 1px solid rgba(253, 224, 71, 0.78);
+      color: #fef08a;
+      font-size: 9px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.65);
+      z-index: 8;
+    }
+    .detail-parade-crew {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px 14px 10px 8px;
+      z-index: 5;
+    }
+    .detail-bus-rig {
+      position: relative;
+      width: clamp(216px, 60%, 326px);
+      height: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      animation: busIdleBob 0.55s ease-in-out infinite alternate;
+    }
+    .detail-bus-roof-sign {
+      position: relative;
+      z-index: 6;
+      padding: 2px 12px;
+      border-radius: 0.55rem 0.55rem 0 0;
+      background: #0f172a;
+      border: 2px solid #38bdf8;
+      border-bottom: none;
+      color: #fde047;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: 0 -2px 10px rgba(56, 189, 248, 0.35);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .detail-bus-body {
+      position: relative;
+      width: 100%;
+      height: 98px;
+      border-radius: 1.05rem 1.7rem 0.85rem 0.85rem;
+      background: linear-gradient(180deg, #4f46e5 0%, #4338ca 58%, #312e81 100%);
+      border: 2.5px solid #fde047;
+      box-shadow: 0 8px 18px rgba(2, 6, 23, 0.72), inset 0 2px 6px rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: stretch;
+      gap: 5px;
+      padding: 7px 7px 11px 16px;
+      z-index: 5;
+    }
+    .detail-bus-body::after {
+      content: "";
+      position: absolute;
+      left: 14px;
+      right: 36px;
+      bottom: 4px;
+      height: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #ec4899 0%, #22d3ee 55%, #fde047 100%);
+      opacity: 0.95;
+    }
+    .detail-bus-rear-door {
+      position: absolute;
+      left: 3px;
+      top: 12px;
+      bottom: 14px;
+      width: 11px;
+      border-radius: 0.35rem;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      border: 1.5px solid #38bdf8;
+      box-shadow: inset 0 0 6px rgba(56, 189, 248, 0.55);
+      transition: box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .detail-bus-rear-door.is-boarding {
+      background: linear-gradient(180deg, #065f46 0%, #0f172a 100%);
+      border-color: #fde047;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9), inset 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+    .detail-bus-ad-board {
+      flex: 1 1 0%;
+      min-width: 0;
+      border-radius: 0.7rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #090d1f 100%);
+      border: 2px solid #fde047;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.8), 0 3px 10px rgba(2, 6, 23, 0.65);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 4px 5px;
+      overflow: hidden;
+    }
+    .detail-bus-nellie-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fde047 0%, #f472b6 50%, #38bdf8 100%);
+      padding: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.65);
+    }
+    .detail-bus-nellie-badge img {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      object-fit: cover;
+      background: #0f172a;
+      display: block;
+    }
+    .detail-bus-marquee-viewport {
+      flex: 1 1 0%;
+      min-width: 0;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+    @keyframes detailBusAdScroll {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .detail-bus-ad-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      will-change: transform;
+      animation: detailBusAdScroll 10s linear infinite;
+    }
+    .detail-bus-ad-phrase {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding-right: 1.8rem;
+      font-size: clamp(0.9rem, 2.9vw, 1.24rem);
       font-weight: 900;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: #ffffff;
-      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-      line-height: 1.1;
+      text-shadow: 0 2px 0 #020617, 0 0 14px rgba(253, 224, 71, 0.6);
     }
-    .detail-parade-sign-pole {
-      width: 4px;
-      height: 22px;
-      background: linear-gradient(180deg, #fef08a 0%, #b45309 100%);
-      border-radius: 2px;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.55);
+    .detail-bus-ad-site {
+      color: #fde047;
+    }
+    .detail-bus-windshield {
+      width: 32px;
+      flex-shrink: 0;
+      border-radius: 0.5rem 1.15rem 0.5rem 0.5rem;
+      background: linear-gradient(160deg, #38bdf8 0%, #0284c7 62%, #0f172a 100%);
+      border: 2px solid #bae6fd;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .detail-bus-windshield::before {
+      content: "";
+      position: absolute;
+      top: 6px;
+      left: 5px;
+      width: 18px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(224, 242, 254, 0.75);
+      transform: rotate(-16deg);
+    }
+    .detail-bus-headlight {
+      position: absolute;
+      right: -5px;
+      bottom: 18px;
+      width: 9px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #fef08a;
+      border: 1.5px solid #ffffff;
+      box-shadow: 8px 0 20px rgba(254, 240, 138, 0.9);
+    }
+    .detail-bus-exhaust {
+      position: absolute;
+      left: -12px;
+      bottom: 14px;
+      width: 10px;
+      height: 5px;
+      border-radius: 3px;
+      background: #64748b;
+    }
+    @keyframes detailBusWheelSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .detail-bus-wheel {
+      position: absolute;
+      bottom: -2px;
+      width: 26px;
+      height: 26px;
+      border-radius: 9999px;
+      background: #0f172a;
+      border: 2.5px solid #94a3b8;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 8;
+      animation: detailBusWheelSpin 0.65s linear infinite;
+    }
+    .detail-bus-wheel::before {
+      content: "";
+      width: 13px;
+      height: 13px;
+      border-radius: 9999px;
+      background: #e2e8f0;
+      border: 2px solid #38bdf8;
+    }
+    .detail-bus-wheel-l {
+      left: 16%;
+    }
+    .detail-bus-wheel-r {
+      right: 14%;
     }
     .detail-parade-speech {
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      padding: 3px 11px;
-      border-radius: 9999px;
-      background: rgba(2, 6, 23, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #fef08a;
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      max-width: calc(100% - 16px);
+      display: none !important;
+    }
+
+    /* Langafun Raised 3D Metallic Language Dropdown Cards */
+    .lingo-lang-raised-card {
+      position: relative;
+      border-radius: 0.9rem;
+      padding: 0.65rem 0.7rem 0.72rem 0.7rem;
+      background: linear-gradient(180deg, #64748b 0%, #334155 12%, #1e293b 54%, #0f172a 88%, #1e293b 100%);
+      border: 1.5px solid #94a3b8;
+      border-top-color: #f1f5f9;
+      border-bottom-color: #020617;
+      box-shadow: 0 5px 0 #020617, 0 10px 20px rgba(15, 23, 42, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.52), inset 0 -2px 4px rgba(2, 6, 23, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+    .lingo-lang-raised-card:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 5px 0 #020617, 0 12px 24px rgba(56, 189, 248, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+    .lingo-lang-raised-card-learn {
+      background: linear-gradient(180deg, #6ee7b7 0%, #0d9488 12%, #047857 54%, #065f46 88%, #0f766e 100%);
+      border-color: #34d399;
+      border-top-color: #ecfdf5;
+      border-bottom-color: #022c22;
+      box-shadow: 0 5px 0 #022c22, 0 10px 20px rgba(16, 185, 129, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.72), inset 0 -2px 4px rgba(2, 44, 34, 0.5);
+    }
+    .lingo-lang-raised-card-learn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 5px 0 #022c22, 0 12px 24px rgba(52, 211, 153, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.85);
+    }
+    .lingo-select-shell {
+      position: relative;
+      width: 100%;
+      border-radius: 0.75rem;
       overflow: hidden;
-      text-overflow: ellipsis;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 2px 6px rgba(2, 6, 23, 0.68), 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .lingo-select-control {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      min-height: 46px;
+      padding: 0.5rem 48px 0.5rem 48px;
+      text-align: center;
+      text-align-last: center;
+      border-radius: 0.75rem;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.42);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 900;
+      letter-spacing: 0.015em;
+      cursor: pointer;
+      outline: none;
+    }
+    .lingo-select-control:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+    }
+    .lingo-select-control option {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: center;
+    }
+    .lingo-select-arrow-cap {
+      position: absolute;
+      top: 1.5px;
+      right: 1.5px;
+      bottom: 1.5px;
+      width: 44px;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 0.68rem 0.68rem 0;
+      background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 45%, #0369a1 100%);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      font-size: 0.95rem;
+      text-shadow: 0 1px 2px rgba(2, 6, 23, 0.75);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+    .lingo-lang-raised-card-learn .lingo-select-arrow-cap {
+      background: linear-gradient(180deg, #6ee7b7 0%, #059669 45%, #047857 100%);
+    }
+
+    @media (max-width: 520px) {
+      .detail-parade-stage {
+        height: 140px;
+      }
+      .detail-bus-rig {
+        width: clamp(202px, 66%, 248px);
+        height: 122px;
+      }
+      .detail-bus-body {
+        height: 90px;
+        padding-left: 14px;
+      }
+      .detail-bus-nellie-badge {
+        width: 40px;
+        height: 40px;
+      }
+      .detail-bus-windshield {
+        width: 24px;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
-      .detail-parade-crew {
+      .detail-parade-floor::after,
+      .detail-bus-rig,
+      .detail-bus-wheel,
+      .detail-bus-ad-track,
+      .detail-runner-sprint {
         animation: none !important;
-        left: 50% !important;
-        transform: translateX(-50%) !important;
       }
     }
 
@@ -4356,12 +4895,39 @@
       padding: 0.45rem 0.55rem !important;
     }
     html.vp-mobile-landscape .puzzlaroo-board-tray {
-      max-height: calc(100dvh - 150px);
-      width: auto !important;
-      max-width: 100%;
+      width: min(100%, calc((100dvh - 156px) * 360 / 230)) !important;
+      max-width: 100% !important;
+      max-height: none !important;
+      height: auto !important;
+      aspect-ratio: 360 / 230;
+    }
+    html.vp-mobile-landscape.menu-is-collapsed .puzzlaroo-board-tray {
+      width: min(100%, calc((100dvh - 118px) * 360 / 230)) !important;
     }
     html.vp-mobile-landscape #single-card-stage #topics-grid.grid .puzzlaroo-board-tray {
-      max-height: calc(50dvh - 95px);
+      width: 100% !important;
+      max-height: none !important;
+      height: auto !important;
+      aspect-ratio: 360 / 230;
+    }
+    html.vp-mobile-landscape.vp-puzzlaroo-active #single-card-bomb-timer {
+      width: clamp(176px, 29vw, 210px) !important;
+      min-width: 176px !important;
+      padding: 0.45rem 0.55rem !important;
+      gap: 0.3rem !important;
+    }
+    html.vp-mobile-landscape.vp-puzzlaroo-active #single-card-bomb-timer .bomb-dur-col {
+      width: 58px !important;
+    }
+    html.vp-mobile-landscape.vp-puzzlaroo-active #single-card-bomb-timer button {
+      min-height: 28px !important;
+      padding: 0.25rem 0.4rem !important;
+      font-size: 11px !important;
+    }
+    html.vp-mobile-landscape.vp-puzzlaroo-active #bomb-toggle-btn,
+    html.vp-mobile-landscape.vp-puzzlaroo-active #end-round-btn {
+      min-height: 36px !important;
+      font-size: 11.5px !important;
     }
     html.vp-mobile-landscape .tiktok-card-text {
       font-size: clamp(0.95rem, 2.5vw, 1.3rem) !important;
@@ -4756,6 +5322,16 @@
       transform-origin: center center;
       animation: mazarooPhoneRotateHint 2.6s ease-in-out infinite;
     }
+    @keyframes puzzlarooPhoneUprightHint {
+      0%, 20% { transform: rotate(-90deg); }
+      50%, 78% { transform: rotate(0deg); }
+      100% { transform: rotate(-90deg); }
+    }
+    .puzzlaroo-rotate-upright-icon {
+      display: inline-block;
+      transform-origin: center center;
+      animation: puzzlarooPhoneUprightHint 2.6s ease-in-out infinite;
+    }
     @keyframes mazarooStartBtnShake {
       0%, 56%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
       62% { transform: translate3d(-3px, -1px, 0) scale(1.04) rotate(-2deg); }
@@ -4791,25 +5367,34 @@
       height: 70px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer {
-      width: 132px !important;
-      min-width: 126px !important;
-      padding: 0.32rem 0.4rem !important;
-      gap: 0.2rem !important;
+      width: clamp(184px, 31vw, 224px) !important;
+      min-width: 184px !important;
+      padding: 0.45rem 0.55rem !important;
+      gap: 0.3rem !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .bomb-clock-row {
-      min-height: 68px !important;
+      min-height: 76px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .clock-3d-stage {
-      width: 62px !important;
-      height: 62px !important;
+      width: 72px !important;
+      height: 72px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .clock-3d-rig,
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .nellie-exploded-placeholder {
-      width: 56px !important;
-      height: 56px !important;
+      width: 64px !important;
+      height: 64px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .bomb-dur-col {
-      width: 40px !important;
+      width: 62px !important;
+    }
+    html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer button {
+      min-height: 28px !important;
+      padding: 0.28rem 0.4rem !important;
+      font-size: 11px !important;
+    }
+    html.vp-mobile-landscape.vp-mazaroo-active #bomb-toggle-btn {
+      min-height: 36px !important;
+      font-size: 12px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active .mazaroo-tilter-3d {
       transform-style: flat !important;
@@ -4854,6 +5439,7 @@
       }
       .mazaroo-celebrate-glow,
       .mazaroo-rotate-phone-icon,
+      .puzzlaroo-rotate-upright-icon,
       .mazaroo-start-shake {
         animation: none !important;
       }
@@ -5122,10 +5708,20 @@
               <span>🎤 Pick a Door!</span>
             </div>
           </div>
-          <button id="knockaroo-end-round-btn" type="button" onclick="completeCurrentRound()" class="btn-3d-metallic-red px-3.5 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1.5 shrink-0 select-none">
-            <i class="fa-solid fa-flag-checkered"></i>
-            <span id="knockaroo-end-round-label">End Round</span>
-          </button>
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+            <button id="knockaroo-banner-players-btn" type="button" onclick="openPlayerSetupModal()" class="btn-3d-metallic-emerald px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1 select-none touch-manipulation" title="Add or Edit Players">
+              <i class="fa-solid fa-user-plus"></i>
+              <span id="knockaroo-banner-players-label">+ Players</span>
+            </button>
+            <button id="knockaroo-banner-setup-btn" type="button" onclick="openKnockarooSetupFromBanner()" class="btn-3d-metallic-blue px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1 select-none touch-manipulation" title="Open Knockaboom! Setup">
+              <i class="fa-solid fa-sliders"></i>
+              <span id="knockaroo-banner-setup-label">Setup</span>
+            </button>
+            <button id="knockaroo-end-round-btn" type="button" onclick="completeCurrentRound()" class="btn-3d-metallic-red px-3 sm:px-3.5 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1.5 shrink-0 select-none touch-manipulation">
+              <i class="fa-solid fa-flag-checkered"></i>
+              <span id="knockaroo-end-round-label">End Round</span>
+            </button>
+          </div>
         </div>
         <div id="knockaroo-turn-order-pills" class="flex items-center gap-1.5 flex-wrap text-[11px]"></div>
       </div>
@@ -5821,7 +6417,7 @@
           <span>Langafun Language Setup</span>
         </h3>
         <button type="button" onclick="toggleLingoSetupModal(false)" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
-          <span>Close Window</span>
+          <span id="lingo-modal-close-label">Close Window</span>
         </button>
       </div>
 
@@ -5830,17 +6426,23 @@
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div class="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1.5">
-          <label for="lingo-modal-primary-select" id="lingo-modal-primary-label" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
-            My Primary Language (Flip Reveal)
+        <div class="lingo-lang-raised-card space-y-1.5">
+          <label for="lingo-modal-primary-select" id="lingo-modal-primary-label" class="block text-center text-[11px] font-black uppercase tracking-wider text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
+            I Know This Language
           </label>
-          <select id="lingo-modal-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="w-full min-h-[42px] bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 cursor-pointer shadow-sm"></select>
+          <div class="lingo-select-shell">
+            <select id="lingo-modal-primary-select" onchange="setLingoPrimaryLanguage(this.value)" class="lingo-select-control"></select>
+            <span class="lingo-select-arrow-cap" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
-        <div class="p-3 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-400/50 space-y-1.5">
-          <label for="lingo-modal-learn-select" id="lingo-modal-learn-label" class="block text-center text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-            Language to Learn (Coquí Side)
+        <div class="lingo-lang-raised-card lingo-lang-raised-card-learn space-y-1.5">
+          <label for="lingo-modal-learn-select" id="lingo-modal-learn-label" class="block text-center text-[11px] font-black uppercase tracking-wider text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
+            I Want to Learn
           </label>
-          <select id="lingo-modal-learn-select" onchange="setLingoLearnLanguage(this.value)" class="w-full min-h-[42px] bg-slate-200 dark:bg-slate-800 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl px-2.5 py-2 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400 cursor-pointer shadow-sm"></select>
+          <div class="lingo-select-shell">
+            <select id="lingo-modal-learn-select" onchange="setLingoLearnLanguage(this.value)" class="lingo-select-control"></select>
+            <span class="lingo-select-arrow-cap" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+          </div>
         </div>
       </div>
 
@@ -5851,10 +6453,10 @@
         </div>
         <div class="w-full grid grid-cols-2 gap-2.5">
           <button type="button" onclick="openFilterModalFromLingoSetup('presets')" class="btn-3d-metallic-blue w-full min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
-            <i class="fa-solid fa-sliders"></i> Presets
+            <i class="fa-solid fa-sliders"></i> <span id="lingo-modal-presets-label">Presets</span>
           </button>
           <button type="button" onclick="openFilterModalFromLingoSetup('categories')" class="btn-3d-metallic-pink w-full min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
-            <i class="fa-solid fa-layer-group"></i> Categories
+            <i class="fa-solid fa-layer-group"></i> <span id="lingo-modal-cats-label">Categories</span>
           </button>
         </div>
       </div>
@@ -5864,7 +6466,7 @@
           Topicaroo
         </button>
         <button type="button" id="lingo-start-btn" onclick="startLingoFromModal()" class="btn-3d-metallic-emerald w-full min-h-[44px] px-4 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation">
-          <span>Start Learning!</span> <i class="fa-solid fa-arrow-right"></i>
+          <span id="lingo-start-label">Start Learning!</span> <i class="fa-solid fa-arrow-right"></i>
         </button>
       </div>
     </div>
@@ -5907,7 +6509,7 @@
         </div>
 
         <button type="button" onclick="toggleTutorialModal(false)" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] tracking-wide cursor-pointer shrink-0 select-none" title="Close Tutorial">
-          Close Window
+          <span id="tut-header-close-label">Close Window</span>
         </button>
       </div>
 
@@ -5976,12 +6578,12 @@
             <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i>
             <span id="setup-welcome-btn-label" class="truncate">Welcome</span>
           </button>
-          <button type="button" id="setup-open-tutorial-btn" onclick="toggleScoresModal(false); toggleTutorialModal(true);" title="Open the Interactive Spotlight Tutorial for the active game mode" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+          <button type="button" id="setup-open-tutorial-btn" onclick="toggleScoresModal(false); toggleTutorialModal(true);" title="Open How to Play interactive tutorial" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-graduation-cap shrink-0"></i>
-            <span id="setup-tutorial-btn-label" class="truncate">Tutorial</span>
+            <span id="setup-tutorial-btn-label" class="truncate">How to Play</span>
           </button>
           <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
-            <span class="truncate">Close Window</span>
+            <span id="setup-close-window-label" class="truncate">Close Window</span>
           </button>
         </div>
       </div>
@@ -5990,7 +6592,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="text-[11px] font-black uppercase tracking-wider text-slate-800 dark:text-white flex items-center gap-1.5">
             <i class="fa-solid fa-cards-blank text-amber-500"></i>
-            <span>Choose Your Game (Flip for Details • Tap Play Game for Game Options)</span>
+            <span id="setup-cards-subtitle">Choose Your Game (Flip for Details • Tap Play Game for Game Options)</span>
           </span>
           <span id="setup-active-game-chip" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-wider shadow-sm">
             Topicaroo Active
@@ -6015,14 +6617,14 @@
               </div>
               <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
                 <div class="w-full flex items-center justify-between gap-1 shrink-0">
-                  <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
                   <span id="knockaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
                 </div>
                 <div class="w-full flex items-center justify-center shrink-0">
                   <span class="setup-card-3d-title">Knockaboom!</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p class="text-[10.5px] font-bold text-white leading-tight">
+                  <p id="setup-card-summary-knockaroo" class="text-[10.5px] font-bold text-white leading-tight">
                     Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose it all!
                   </p>
                 </div>
@@ -6050,19 +6652,19 @@
               </div>
               <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1 text-white shadow-xl">
                 <div class="w-full flex items-center justify-between gap-1 shrink-0">
-                  <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
                   <span id="lingo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
                 </div>
                 <div class="w-full flex items-center justify-center shrink-0">
                   <span class="setup-card-3d-title">Langafun</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p class="text-[10px] font-bold text-white leading-tight">
+                  <p id="setup-card-summary-lingo" class="text-[10px] font-bold text-white leading-tight">
                     Learn Multiple Languages with a Flip of a Card! Same words across languages to learn faster!
                   </p>
                 </div>
                 <div class="flex flex-col gap-1 shrink-0">
-                  <button type="button" onclick="event.stopPropagation(); activateSetupGameCard('lingo');" class="w-full min-h-[24px] inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-slate-950/70 border border-cyan-200/65 text-[9px] font-black text-cyan-200 hover:bg-slate-900 cursor-pointer">
+                  <button id="setup-card-lingo-langs-btn" type="button" onclick="event.stopPropagation(); activateSetupGameCard('lingo');" class="w-full min-h-[24px] inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-slate-950/70 border border-cyan-200/65 text-[9px] font-black text-cyan-200 hover:bg-slate-900 cursor-pointer">
                     Pick Languages &amp; Setup
                   </button>
                   <button type="button" id="setup-card-activate-back-lingo" onclick="event.stopPropagation(); activateSetupGameCard('lingo');" class="setup-card-activate-btn">
@@ -6090,14 +6692,14 @@
               </div>
               <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
                 <div class="w-full flex items-center justify-between gap-1 shrink-0">
-                  <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
                   <span id="mazaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
                 </div>
                 <div class="w-full flex items-center justify-center shrink-0">
                   <span class="setup-card-3d-title">Mazaroo!</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p class="text-[10px] font-bold text-white leading-tight">
+                  <p id="setup-card-summary-mazaroo" class="text-[10px] font-bold text-white leading-tight">
                     Tilt your phone or drag to roll the steel ball! Dodge quicksand and blast timed blocks to grab the Golden Ankh bonus!
                   </p>
                 </div>
@@ -6125,14 +6727,14 @@
               </div>
               <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
                 <div class="w-full flex items-center justify-between gap-1 shrink-0">
-                  <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
                   <span id="puzzlaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
                 </div>
                 <div class="w-full flex items-center justify-center shrink-0">
                   <span class="setup-card-3d-title">Puzzlaroo!</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p class="text-[10.5px] font-bold text-white leading-tight">
+                  <p id="setup-card-summary-puzzlaroo" class="text-[10.5px] font-bold text-white leading-tight">
                     Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!
                   </p>
                 </div>
@@ -6160,14 +6762,14 @@
               </div>
               <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
                 <div class="w-full flex items-center justify-between gap-1 shrink-0">
-                  <span class="text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
                   <span id="topicaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider">Active</span>
                 </div>
                 <div class="w-full flex items-center justify-center shrink-0">
                   <span class="setup-card-3d-title">Topicaroo</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p class="text-[10.5px] font-bold text-white leading-tight">
+                  <p id="setup-card-summary-topicaroo" class="text-[10.5px] font-bold text-white leading-tight">
                     Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!
                   </p>
                 </div>
@@ -6210,19 +6812,19 @@
         <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
           <button type="button" id="detail-back-btn" onclick="closeGameDetailModal(true)" title="Return to All Games" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-arrow-left shrink-0"></i>
-            <span class="truncate">Back to Games</span>
+            <span id="detail-back-label" class="truncate">Back to Games</span>
           </button>
-          <button type="button" id="detail-tutorial-btn" onclick="openDetailGameTutorial()" title="Watch Tutorial for this game" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+          <button type="button" id="detail-tutorial-btn" onclick="openDetailGameTutorial()" title="Open How to Play guide for this game" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-graduation-cap shrink-0"></i>
-            <span id="detail-tutorial-btn-label" class="truncate">Game Tutorial</span>
+            <span id="detail-tutorial-btn-label" class="truncate">How to Play</span>
           </button>
           <button type="button" id="detail-close-btn" onclick="closeGameDetailModal(false)" title="Close setup without changing active game" class="btn-3d-metallic-blue w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
-            <span class="truncate">Close Window</span>
+            <span id="detail-close-label" class="truncate">Close Window</span>
           </button>
         </div>
       </div>
 
-      <!-- Themed Parade Stage with Game Sign & FlipChatPlay.com Sign -->
+      <!-- Themed Coach Bus Billboard with Nellie Badge & Scrolling Game/Website Ad -->
       <div id="detail-parade-stage" class="detail-parade-stage detail-theme-topicaroo" aria-hidden="true">
         <div id="detail-parade-speech" class="detail-parade-speech">💬 Topicaroo &bull; FlipChatPlay.com!</div>
         <div class="detail-parade-floor"></div>
@@ -6263,32 +6865,32 @@
         <!-- Rounds / Questions per Round / Points per Card (Game Mode Only) -->
         <div id="setup-rounds-qpr-section" class="grid grid-cols-3 gap-2.5 items-end pt-2 border-t border-emerald-400/25 dark:border-emerald-500/25">
           <div>
-            <label for="game-rounds-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            <label id="detail-rounds-label" for="game-rounds-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               How Many Rounds
             </label>
             <input id="game-rounds-input" type="number" min="1" max="99" value="5" oninput="onDetailRoundsInputChange(this.value)" class="setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center">
           </div>
           <div id="detail-qpr-col">
             <label for="game-qpr-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center justify-center gap-1">
-              <span>Questions / Round</span>
+              <span id="detail-qpr-label">Questions / Round</span>
               <i id="game-qpr-lock-icon" class="hidden fa-solid fa-lock text-[9px] text-amber-500" title="Locked to 1 per round"></i>
             </label>
             <input id="game-qpr-input" type="number" min="1" max="25" value="1" oninput="onDetailQprInputChange(this.value)" class="setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center">
           </div>
           <div id="detail-custom-pts-col">
-            <span class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            <span id="detail-pts-card-label" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Points / Card
             </span>
             <button type="button" id="gm-points-range-box" onclick="togglePointsRangeEditor()" aria-expanded="false" title="Click to set rounded Points / Card range (100 - 10,000 in steps of 100)" class="btn-3d-metallic-amber w-full min-h-[42px] rounded-xl px-2.5 py-2 text-[11px] font-black flex items-center justify-between gap-1 cursor-pointer select-none touch-manipulation">
               <span id="gm-points-range-text" class="truncate"><i class="fa-solid fa-dice mr-1"></i>100 - 10,000</span>
               <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-slate-950/25 text-white shrink-0 flex items-center gap-0.5">
                 <i class="fa-solid fa-sliders"></i>
-                <span class="hidden sm:inline">Edit</span>
+                <span id="gm-points-edit-label" class="hidden sm:inline">Edit</span>
               </span>
             </button>
           </div>
           <div id="detail-lingo-pts-col" class="hidden">
-            <span class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+            <span id="detail-pts-word-label" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               Points / Word
             </span>
             <div class="w-full min-h-[42px] rounded-xl px-2.5 py-2 text-[11px] font-black flex items-center justify-center gap-1 bg-cyan-500/20 border border-cyan-400/55 text-cyan-800 dark:text-cyan-200 select-none">
@@ -6302,20 +6904,20 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
               <i class="fa-solid fa-sliders"></i>
-              <span>Points Range (100 - 10,000 in Hundreds)</span>
+              <span id="gm-points-range-title">Points Range (100 - 10,000 in Hundreds)</span>
             </span>
             <div class="flex flex-wrap items-center gap-1.5 pb-0.5">
               <button type="button" onclick="applyPointsRangePreset(100, 1000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">100-1k</button>
               <button type="button" onclick="applyPointsRangePreset(500, 5000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">500-5k</button>
               <button type="button" onclick="applyPointsRangePreset(100, 10000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">100-10k</button>
-              <button type="button" onclick="togglePointsRangeEditor(false)" class="btn-3d-metallic-blue px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">Done</button>
+              <button id="gm-points-done-btn" type="button" onclick="togglePointsRangeEditor(false)" class="btn-3d-metallic-blue px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">Done</button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <label for="gm-points-min-select" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Min Points</label>
+                <label id="gm-points-min-label" for="gm-points-min-select" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Min Points</label>
                 <select id="gm-points-min-select" onchange="onPointsRangeControlChange('min', this.value)" class="bg-white dark:bg-slate-900 border border-amber-400/60 rounded-lg px-2 py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer focus:outline-none focus:border-amber-400"></select>
               </div>
               <input id="gm-points-min-slider" type="range" min="100" max="10000" step="100" value="100" oninput="onPointsRangeControlChange('min', this.value)" class="w-full accent-amber-500 cursor-pointer">
@@ -6323,7 +6925,7 @@
 
             <div class="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/85 border border-slate-200 dark:border-slate-700 space-y-1.5">
               <div class="flex items-center justify-between gap-2">
-                <label for="gm-points-max-select" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Max Points</label>
+                <label id="gm-points-max-label" for="gm-points-max-select" class="text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">Max Points</label>
                 <select id="gm-points-max-select" onchange="onPointsRangeControlChange('max', this.value)" class="bg-white dark:bg-slate-900 border border-amber-400/60 rounded-lg px-2 py-1 text-xs font-black text-slate-900 dark:text-white cursor-pointer focus:outline-none focus:border-amber-400"></select>
               </div>
               <input id="gm-points-max-slider" type="range" min="100" max="10000" step="100" value="10000" oninput="onPointsRangeControlChange('max', this.value)" class="w-full accent-pink-500 cursor-pointer">
@@ -6365,25 +6967,31 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
               <span>🗣️</span>
-              <span>Langafun Languages</span>
+              <span id="detail-lingo-langs-heading">Langafun Languages</span>
             </span>
             <button type="button" onclick="swapDetailLingoLanguages()" class="btn-3d-metallic-slate px-2.5 py-1 rounded-lg text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
               <i class="fa-solid fa-right-left text-cyan-200"></i>
-              <span>Swap Languages</span>
+              <span id="detail-lingo-swap-label">Swap Languages</span>
             </button>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="p-2.5 rounded-xl bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 space-y-1">
-              <label for="detail-lingo-primary-select" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300">
-                I Know (Flip Reveal)
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-0.5">
+            <div class="lingo-lang-raised-card space-y-1.5">
+              <label id="detail-lingo-know-label" for="detail-lingo-primary-select" class="block text-center text-[11px] font-black uppercase tracking-wider text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
+                I Know This Language
               </label>
-              <select id="detail-lingo-primary-select" onchange="onDetailLingoPrimaryChange(this.value)" class="w-full min-h-[40px] bg-slate-200 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-cyan-500 cursor-pointer"></select>
+              <div class="lingo-select-shell">
+                <select id="detail-lingo-primary-select" onchange="onDetailLingoPrimaryChange(this.value)" class="lingo-select-control"></select>
+                <span class="lingo-select-arrow-cap" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+              </div>
             </div>
-            <div class="p-2.5 rounded-xl bg-emerald-500/10 dark:bg-emerald-950/40 border border-emerald-400/50 space-y-1">
-              <label for="detail-lingo-learn-select" class="block text-center text-[10px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-                Learn (Coquí Side)
+            <div class="lingo-lang-raised-card lingo-lang-raised-card-learn space-y-1.5">
+              <label id="detail-lingo-learn-label" for="detail-lingo-learn-select" class="block text-center text-[11px] font-black uppercase tracking-wider text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
+                I Want to Learn
               </label>
-              <select id="detail-lingo-learn-select" onchange="onDetailLingoLearnChange(this.value)" class="w-full min-h-[40px] bg-slate-200 dark:bg-slate-900 border border-emerald-500/70 dark:border-emerald-400/60 rounded-xl px-2.5 py-1.5 text-xs font-extrabold text-slate-900 dark:text-white focus:outline-none focus:border-emerald-400 cursor-pointer"></select>
+              <div class="lingo-select-shell">
+                <select id="detail-lingo-learn-select" onchange="onDetailLingoLearnChange(this.value)" class="lingo-select-control"></select>
+                <span class="lingo-select-arrow-cap" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+              </div>
             </div>
           </div>
         </div>
@@ -6393,8 +7001,8 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
               <i class="fa-solid fa-compass text-amber-500 dark:text-amber-400"></i>
-              <span>Mazaroo! Tilt Controls</span>
-              <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-700 dark:text-amber-300">One or the Other</span>
+              <span id="setup-mazaroo-tilt-title">Mazaroo! Tilt Controls</span>
+              <span id="setup-mazaroo-one-other" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-700 dark:text-amber-300">One or the Other</span>
             </span>
             <span id="setup-mazaroo-tilt-badge" class="px-2 py-0.5 rounded-full bg-slate-900/75 border border-cyan-400/40 text-cyan-200 text-[10px] font-black uppercase tracking-wider">
               Card Tilt
@@ -6403,12 +7011,12 @@
           <div class="w-full grid grid-cols-2 gap-2.5 p-2 rounded-2xl bg-slate-200/75 dark:bg-slate-800/80 border border-slate-300/80 dark:border-slate-700/80 shadow-inner">
             <button type="button" id="setup-mazaroo-card-tilt-btn" onclick="setDetailMazarooTiltMode('card')" aria-pressed="true" class="btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95">
               <i class="fa-solid fa-hand-pointer"></i>
-              <span>Card Tilt</span>
+              <span id="setup-mazaroo-card-label">Card Tilt</span>
               <span id="setup-mazaroo-card-active-pill" class="px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
             </button>
             <button type="button" id="setup-mazaroo-phone-tilt-btn" onclick="setDetailMazarooTiltMode('phone')" aria-pressed="false" class="btn-3d-metallic-slate w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation opacity-75">
               <i class="fa-solid fa-mobile-screen-button"></i>
-              <span>Phone Tilt</span>
+              <span id="setup-mazaroo-phone-label">Phone Tilt</span>
               <span id="setup-mazaroo-phone-active-pill" class="hidden px-1.5 py-0.5 rounded-full bg-white/25 text-[9px] font-black uppercase tracking-wider">Active</span>
             </button>
           </div>
@@ -6443,13 +7051,13 @@
             <div class="flex flex-col min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs sm:text-sm font-black text-white flex items-center gap-1.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.65)]">
-                  <span>💼</span> <span>Activate Stacy Mode</span>
+                  <span>💼</span> <span id="stacy-activate-title">Activate Stacy Mode</span>
                 </span>
                 <span id="stacy-mode-status-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner">
                   Off (0)
                 </span>
               </div>
-              <span class="text-[11px] font-semibold text-slate-200/90 leading-tight mt-0.5">
+              <span id="stacy-activate-desc" class="text-[11px] font-semibold text-slate-200/90 leading-tight mt-0.5">
                 Dare to flip it? Swipes last place's cash at final round
               </span>
             </div>
@@ -6519,6 +7127,34 @@
     </div>
   </div>
 
+  <!-- Puzzlaroo Mobile Landscape Orientation Suggestion Modal -->
+  <div id="puzzlaroo-landscape-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-4">
+    <div onclick="dismissPuzzlarooLandscapeTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-fuchsia-950 via-slate-900 to-indigo-950 border-2 border-pink-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(236,72,153,0.45)] z-10 text-center text-white space-y-3.5">
+      <button type="button" onclick="dismissPuzzlarooLandscapeTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-pink-300/40 text-pink-200 flex items-center justify-center text-sm font-bold cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-pink-400 via-fuchsia-500 to-indigo-500 text-white flex items-center justify-center text-3xl shadow-lg border-2 border-white">
+        <i class="fa-solid fa-mobile-screen-button puzzlaroo-rotate-upright-icon"></i>
+      </div>
+      <div class="space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-pink-400/20 border border-pink-300/60 text-pink-200 text-[10px] font-black uppercase tracking-widest">
+          🧩 Puzzlaroo! Pro Tip
+        </span>
+        <h3 class="text-lg font-black tracking-tight text-white leading-tight">
+          Turn Your Phone Upright!
+        </h3>
+      </div>
+      <p class="text-xs sm:text-sm font-semibold text-pink-100/95 leading-snug">
+        Puzzlaroo! gives you taller puzzle boards and easier piece dragging when you hold your phone in <strong>Portrait Mode</strong>!
+      </p>
+      <button type="button" onclick="dismissPuzzlarooLandscapeTip()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
+        <i class="fa-solid fa-check"></i>
+        <span>Got It, Play Anyway</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Dedicated Player Setup Modal -->
   <div id="player-setup-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4">
     <div onclick="closePlayerSetupModal()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"></div>
@@ -6527,12 +7163,12 @@
         <div class="flex items-center gap-2 min-w-0 flex-wrap">
           <h3 id="player-setup-modal-title" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
             <i class="fa-solid fa-users text-indigo-500 shrink-0"></i>
-            <span>Player Setup</span>
+            <span id="player-setup-modal-title-label">Player Setup</span>
           </h3>
           <span id="player-setup-count-badge" class="px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-400/40 text-indigo-600 dark:text-cyan-300 text-[10px] font-black uppercase tracking-wider shrink-0">3 / 10 Players</span>
         </div>
         <button type="button" onclick="closePlayerSetupModal()" class="btn-3d-metallic-blue px-3.5 py-1.5 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none">
-          <span>Close Window</span>
+          <span id="player-setup-close-label">Close Window</span>
         </button>
       </div>
 
@@ -6560,14 +7196,14 @@
             <i class="fa-solid fa-plus text-cyan-200"></i> Add User
           </button>
           <button id="scores-expand-10-btn" onclick="expandRowsToMaxPlayers()" class="btn-3d-metallic-blue w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation" title="Expand rows up to 10 players">
-            <i class="fa-solid fa-users-plus"></i> Fill 10 Slots
+            <i class="fa-solid fa-users-plus"></i> <span id="scores-expand-10-label">Fill 10 Slots</span>
           </button>
         </div>
         <div class="w-full grid grid-cols-2 gap-2.5">
           <button id="scores-clear-btn" onclick="clearAllScores()" class="btn-3d-metallic-slate w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation">Clear All</button>
           <button type="button" id="player-setup-done-btn" onclick="closePlayerSetupModal()" class="btn-3d-metallic-emerald w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm leading-tight flex items-center justify-center gap-1.5 text-center cursor-pointer select-none touch-manipulation">
             <i class="fa-solid fa-check"></i>
-            <span>Done</span>
+            <span id="player-setup-done-label">Done</span>
           </button>
         </div>
       </div>
@@ -7849,7 +8485,8 @@
       roundScores: {},
       roundCompleteTimer: null,
       nextTurnFloatTimer: null,
-      justOpenedDoorIdx: -1
+      justOpenedDoorIdx: -1,
+      busyDoorIdx: -1
     };
 
     function isKnockarooActive() {
@@ -8522,7 +9159,138 @@
         mobileSingleTip: "Mobile Tip: Switch to Single Card Mode for the best screen fit!",
         useOneCardBtn: "Use 1 Card",
         bestOnMobile: "Best on Mobile",
-        mobileSingleSwitchedToast: "Switched to Single Card Mode for mobile!"
+        mobileSingleSwitchedToast: "Switched to Single Card Mode for mobile!",
+        welcomeWord: "Welcome",
+        howToPlay: "How to Play",
+        closeWindow: "Close Window",
+        activeWord: "Active",
+        offWord: "Off",
+        playGame: "Play Game",
+        flipWord: "Flip",
+        flipForDetails: "Flip for Details",
+        backToGames: "Back to Games",
+        editWord: "Edit",
+        endGameBtn: "End Game",
+        playersWord: "Players",
+        playerSetup: "Player Setup",
+        playersCountFmt: "{count} / {max} Players",
+        characterWord: "Character",
+        fill10Slots: "Fill 10 Slots",
+        chooseYourGameTitle: "Choose Your Game",
+        chooseYourGameHint: "Choose Your Game (Flip for Details • Tap Play Game for Game Options)",
+        setupGameActiveChip: "{game} Active",
+        setupGameGuideHtml: "<strong>{game} Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!",
+        cardSummaryKnockaroo: "Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose it all!",
+        cardSummaryLingo: "Learn Multiple Languages with a Flip of a Card! Same words across languages to learn faster!",
+        cardSummaryMazaroo: "Tilt your phone or drag to roll the steel ball! Dodge quicksand and blast timed blocks to grab the Golden Ankh bonus!",
+        cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
+        cardSummaryTopicaroo: "Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!",
+        pickLangsSetup: "Pick Languages & Setup",
+        dismissWord: "Dismiss",
+        detailSetupTitleFmt: "{game} Setup",
+        detailActiveNow: "Active Now",
+        detailPreviewingSetup: "Previewing Setup",
+        detailStartGameFmt: "Start {game}!",
+        detailOverviewTopicaroo: "Flip Cards for Fun Conversations and Laughs! Play Chill Mode free-play or Game Mode with Rounds, Custom Points & Players.",
+        detailOverviewKnockaroo: "Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose your round loot.",
+        detailOverviewLingo: "1,000 words across 8 languages! Pick your primary language, the language to learn, 1 or 4 cards & vocabulary presets.",
+        detailOverviewPuzzlaroo: "Flip cards to shatter photos into 6 raised 3D pieces! Drag & spin pieces into place before time runs out.",
+        detailOverviewMazaroo: "Roll the steel ball through 1,000 Egyptian 3D mazes! Dodge quicksand, trigger bomb blocks & grab the Golden Ankh bonus.",
+        detailBusRoof: "FlipChatPlay Bus",
+        detailBusWait: "Wait for me!",
+        detailBusWhoops: "WHOOPS!!",
+        detailBusHopIn: "Hop in!",
+        detailKnockNote: "🚪 Knockaboom! always plays in Game Mode: Mystery Doors auto-scale to your player count!",
+        detailChillNote: "Chill Mode Active: Free Play with no rounds or scoreboards. Switch to Game Mode above for Rounds, Points, Stacy Mode & Players!",
+        howManyRounds: "How Many Rounds",
+        questionsPerRound: "Questions / Round",
+        pointsPerCard: "Points / Card",
+        pointsPerWord: "Points / Word",
+        pointsRangeHeader: "Points Range (100 - 10,000 in Hundreds)",
+        minPointsLabel: "Min Points",
+        maxPointsLabel: "Max Points",
+        lingoPtsNote: "Langafun uses 10 - 100 PTS cards.",
+        cardCountLabel: "Card Count",
+        cardNoteKnock: "(Knockaboom uses Doors)",
+        cardNotePuzzlaroo: "(Each card breaks into 6 3D pieces!)",
+        cardNoteMazaroo: "(Mazaroo uses Single Card 3D tilt mode!)",
+        singleCardLabel: "Single Card",
+        fourCardsLabel: "4 Cards",
+        lingoLangsHeading: "Langafun Languages",
+        swapLangsBtn: "Swap Languages",
+        lingoKnowThis: "I Know This Language",
+        lingoWantLearn: "I Want to Learn",
+        lingoSetupTitle: "Langafun Language Setup",
+        lingoSetupSubtitle: "The Coquí side shows the word in the language you want to learn - flip the card to check it in your primary language! Game Mode uses bite-sized 10 - 100 PTS cards.",
+        lingoStartLearning: "Start Learning!",
+        lingoBarKnow: "I Know:",
+        lingoBarLearn: "Learn:",
+        lingoSwapHint: "Swap/Hint",
+        lingoSetupOpenBtn: "Language Setup",
+        lingoWordsUnit: "Words",
+        lingoWordsLoaded: "{count} Words Ready (8 Languages)",
+        mazarooTiltTitle: "Mazaroo! Tilt Controls",
+        oneOrOther: "One or the Other",
+        cardTiltLabel: "Card Tilt",
+        phoneTiltLabel: "Phone Tilt",
+        phoneTiltLandscapeBadge: "Phone Tilt (Landscape Auto)",
+        cardTiltBlockedBadge: "Card Tilt (Sensor Blocked)",
+        mazarooTiltNoteLandscape: "Mobile Landscape automatically locks Phone Tilt ON and keeps the board flat (Card Tilt disabled).",
+        mazarooTiltNotePhone: "Phone Tilt is ON: tilt your phone or tablet to roll the ball (card stays flat with drag disabled).",
+        mazarooTiltNoteDenied: "Motion sensor access was blocked in browser settings. Using Card Tilt (drag or arrow keys).",
+        mazarooTiltNoteCard: "Card Tilt is ON: card tilts in 3D when you drag with finger/mouse or press arrow keys (phone motion off).",
+        mazarooTiltOnBtn: "Tilt: On",
+        mazarooTiltOffBtn: "Tilt: Off",
+        mazarooTiltBlockedBtn: "Tilt Blocked",
+        mazarooResetGate: "Reset Gate",
+        stacyActivateTitle: "Activate Stacy Mode",
+        stacyActivateDesc: "Dare to flip it? Swipes last place's cash at final round",
+        stacyActiveBadge: "Active (1)",
+        stacyOffBadge: "Off (0)",
+        tapToOpen: "Tap to Open",
+        knockDoorAria: "Door {num} - Tap to Open",
+        knockBannerRound: "🚪 Knockaboom • Round {cur} of {tot}",
+        knockAllOpened: "🎉 All Doors Opened! Wrapping Up Round {cur}...",
+        knockPlayerTurn: "{player}'s Turn",
+        knockPickDoorRange: "Pick a Door Number (1-{total})!",
+        knockBewareClock: "⏰ Beware Clockomizer (+0)",
+        knockPlayersBtn: "+ Players",
+        knockSetupBtn: "Setup",
+        knockBoomZero: "BOOM! ZERO ADDED",
+        knockRunAlert: "RUN!!",
+        knockPrizeJackpot: "💎 JACKPOT!",
+        knockPrizeMega: "🔥 MEGA HIT!",
+        knockPrizeBig: "⚡ BIG WIN!",
+        knockPrizeSweet: "🌟 SWEET!",
+        knockPrizeLucky: "✨ LUCKY!",
+        knockFloatNextKicker: "NEXT TURN • ROUND {cur} OF {tot}",
+        knockFloatStartKicker: "KNOCKABOOM • ROUND {cur} OF {tot}",
+        knockFloatNextHead: "{player}'s Turn! Pick a Door!",
+        knockFloatStartHead: "{player}, PICK A DOOR!",
+        knockFloatScoreKicker: "DOOR #{num} • SCORE BOOST",
+        knockFloatScoreHead: "Congrats {player} you added {pts} to your score!",
+        knockFloatClockKicker: "DOOR #{num} • CLOCKOMIZER (+0 {pts}) 💸",
+        roundOfFmt: "Round {cur} of {tot}",
+        roundShortFmt: "Round {cur}/{tot}",
+        plaqueDoorsInPlay: "DOORS IN PLAY",
+        plaqueDoorSingular: "DOOR",
+        plaqueDoorPlural: "DOORS",
+        plaqueCardsInPlay: "CARDS IN PLAY",
+        plaqueOneCard: "1 CARD",
+        plaqueFourCards: "4 CARDS",
+        plaqueMazes: "1,000 MAZES",
+        plaqueTiltCard: "3D TILT CARD",
+        plaqueSixPieces: "6 PIECES / CARD",
+        plaqueSteelBall: "3D STEEL BALL",
+        plaqueSixBoom: "6 PIECES • BOOM!",
+        plaqueFreePlay: "FREE PLAY",
+        plaqueGameModeUpper: "GAME MODE",
+        plaqueChillModeUpper: "CHILL MODE",
+        fourCardLive: "LIVE",
+        fourCardReady: "READY",
+        fourCardFlipped: "Flipped",
+        gameOnUpper: "GAME ON",
+        roundStartedUpper: "ROUND {cur} OF {tot} STARTED!"
       },
       es: {
         tagline: "¡A CHARLAR SE HA DICHO!",
@@ -8683,7 +9451,139 @@
         puzzlarooFlipAll: "Voltear Todas",
         puzzlarooExplodeNew: "Explotar y Nuevo",
         mazarooStartBtn: "Iniciar Laberinto",
-        mazarooNewMazeBtn: "Nuevo Laberinto"
+        mazarooNewMazeBtn: "Nuevo Laberinto",
+        deckMazaroo: "¡Mazaroo!",
+        welcomeWord: "Bienvenida",
+        howToPlay: "Cómo Jugar",
+        closeWindow: "Cerrar Ventana",
+        activeWord: "Activo",
+        offWord: "Apagado",
+        playGame: "Jugar",
+        flipWord: "Voltear",
+        flipForDetails: "Ver Detalles",
+        backToGames: "Volver a Juegos",
+        editWord: "Editar",
+        endGameBtn: "Terminar Juego",
+        playersWord: "Jugadores",
+        playerSetup: "Configurar Jugadores",
+        playersCountFmt: "{count} / {max} Jugadores",
+        characterWord: "Personaje",
+        fill10Slots: "Llenar 10 Lugares",
+        chooseYourGameTitle: "Elige Tu Juego",
+        chooseYourGameHint: "Elige Tu Juego (Voltea para Ver Detalles • Toca Jugar para Opciones)",
+        setupGameActiveChip: "{game} Activo",
+        setupGameGuideHtml: "<strong>{game} Activo:</strong> Toca cualquier carta para ver detalles o toca <strong>Jugar</strong> para abrir la pantalla de ajustes de ese juego.",
+        cardSummaryKnockaroo: "¡Elige una Puerta Misteriosa por grandes puntos! ¡Evita a Clockomizer escondido tras una puerta o pierde todo!",
+        cardSummaryLingo: "¡Aprende varios idiomas volteando una carta! ¡Las mismas palabras en distintos idiomas para aprender más rápido!",
+        cardSummaryMazaroo: "¡Inclina tu teléfono o arrastra para rodar la esfera! ¡Evita la arena movediza y explota bloques por el bono del Ankh Dorado!",
+        cardSummaryPuzzlaroo: "¡Rompe las cartas en 6 piezas 3D de foto! ¡Arrastra y gira cada pieza antes de que se acabe el tiempo!",
+        cardSummaryTopicaroo: "¡Voltea cartas para charlas divertidas y risas! ¡Vence el reloj o reparte cuatro cartas para crear grandes historias!",
+        pickLangsSetup: "Elegir Idiomas y Ajustes",
+        dismissWord: "Cerrar",
+        detailSetupTitleFmt: "Ajustes de {game}",
+        detailActiveNow: "Activo Ahora",
+        detailPreviewingSetup: "Vista Previa",
+        detailStartGameFmt: "¡Iniciar {game}!",
+        detailOverviewTopicaroo: "¡Voltea cartas para charlas divertidas y risas! Juega Modo Chill libre o Modo Juego con Rondas, Puntos y Jugadores.",
+        detailOverviewKnockaroo: "¡Elige una Puerta Misteriosa por grandes puntos! Esquiva a Clockomizer escondido tras una puerta o pierde el botín de la ronda.",
+        detailOverviewLingo: "¡1,000 palabras en 8 idiomas! Elige tu idioma principal, el que quieres aprender, 1 o 4 cartas y modos de vocabulario.",
+        detailOverviewPuzzlaroo: "¡Voltea cartas para romper fotos en 6 piezas 3D! Arrastra y gira las piezas antes de que acabe el tiempo.",
+        detailOverviewMazaroo: "¡Rueda la esfera de acero por 1,000 laberintos egipcios 3D! Esquiva arenas movedizas, activa bloques bomba y gana el bono del Ankh Dorado.",
+        detailBusRoof: "Bus FlipChatPlay",
+        detailBusWait: "¡Espérame!",
+        detailBusWhoops: "¡¡UPS!!",
+        detailBusHopIn: "¡Sube!",
+        detailKnockNote: "🚪 ¡Knockaboom! siempre se juega en Modo Juego: ¡las Puertas Misteriosas se ajustan automáticamente al número de jugadores!",
+        detailChillNote: "Modo Chill Activo: Juego libre sin rondas ni marcadores. ¡Cambia a Modo Juego arriba para Rondas, Puntos, Modo Stacy y Jugadores!",
+        howManyRounds: "Cuántas Rondas",
+        questionsPerRound: "Preguntas / Ronda",
+        pointsPerCard: "Puntos / Carta",
+        pointsPerWord: "Puntos / Palabra",
+        pointsRangeHeader: "Rango de Puntos (100 - 10,000 de 100 en 100)",
+        minPointsLabel: "Puntos Mín.",
+        maxPointsLabel: "Puntos Máx.",
+        lingoPtsNote: "Langafun usa cartas de 10 - 100 PTS.",
+        cardCountLabel: "Cantidad de Cartas",
+        cardNoteKnock: "(Knockaboom usa Puertas)",
+        cardNotePuzzlaroo: "(¡Cada carta se divide en 6 piezas 3D!)",
+        cardNoteMazaroo: "(¡Mazaroo usa modo de inclinación 3D de 1 carta!)",
+        singleCardLabel: "1 Carta",
+        fourCardsLabel: "4 Cartas",
+        lingoLangsHeading: "Idiomas de Langafun",
+        swapLangsBtn: "Cambiar Idiomas",
+        lingoKnowThis: "Conozco Este Idioma",
+        lingoWantLearn: "Quiero Aprender",
+        lingoSetupTitle: "Ajustes de Idioma Langafun",
+        lingoSetupSubtitle: "El lado del Coquí muestra la palabra en el idioma que quieres aprender; ¡voltea la carta para verla en tu idioma principal! Modo Juego usa cartas de 10 a 100 PTS.",
+        lingoStartLearning: "¡Empezar a Aprender!",
+        lingoBarKnow: "Conozco:",
+        lingoBarLearn: "Aprender:",
+        lingoSwapHint: "Cambiar/Pista",
+        lingoSetupOpenBtn: "Ajustes de Idioma",
+        lingoWordsUnit: "Palabras",
+        lingoWordsLoaded: "{count} Palabras Listas (8 Idiomas)",
+        mazarooTiltTitle: "Controles de Inclinación Mazaroo!",
+        oneOrOther: "Uno u Otro",
+        cardTiltLabel: "Inclinar Carta",
+        phoneTiltLabel: "Inclinar Teléfono",
+        phoneTiltLandscapeBadge: "Inclinar Teléfono (Horizontal Auto)",
+        cardTiltBlockedBadge: "Inclinar Carta (Sensor Bloqueado)",
+        mazarooTiltNoteLandscape: "En móvil horizontal se activa Inclinar Teléfono automáticamente y el tablero queda plano (Inclinar Carta desactivado).",
+        mazarooTiltNotePhone: "Inclinar Teléfono ACTIVADO: inclina tu teléfono o tableta para rodar la esfera (la carta queda fija).",
+        mazarooTiltNoteDenied: "El sensor de movimiento fue bloqueado en el navegador. Usando Inclinar Carta (arrastrar o flechas).",
+        mazarooTiltNoteCard: "Inclinar Carta ACTIVADO: la carta se inclina en 3D al arrastrar o usar flechas (sensor del teléfono apagado).",
+        mazarooTiltOnBtn: "Inclinar: Sí",
+        mazarooTiltOffBtn: "Inclinar: No",
+        mazarooTiltBlockedBtn: "Sin Sensor",
+        mazarooResetGate: "Reiniciar Puerta",
+        stacyActivateTitle: "Activar Modo Stacy",
+        stacyActivateDesc: "¿Te atreves? ¡Le roba los puntos al último lugar en la ronda final!",
+        stacyActiveBadge: "Activo (1)",
+        stacyOffBadge: "Apagado (0)",
+        tapToOpen: "Toca para Abrir",
+        knockDoorAria: "Puerta {num} - Toca para Abrir",
+        knockBannerRound: "🚪 Knockaboom • Ronda {cur} de {tot}",
+        knockAllOpened: "🎉 ¡Todas las Puertas Abiertas! Cerrando Ronda {cur}...",
+        knockPlayerTurn: "Turno de {player}",
+        knockPickDoorRange: "¡Elige una Puerta (1-{total})!",
+        knockBewareClock: "⏰ ¡Cuidado con Clockomizer (+0)!",
+        knockPlayersBtn: "+ Jugadores",
+        knockSetupBtn: "Ajustes",
+        knockBoomZero: "¡BOOM! CERO PUNTOS",
+        knockRunAlert: "¡¡CORRE!!",
+        knockPrizeJackpot: "💎 ¡PREMIO MAYOR!",
+        knockPrizeMega: "🔥 ¡MEGA GOLPE!",
+        knockPrizeBig: "⚡ ¡GRAN PREMIO!",
+        knockPrizeSweet: "🌟 ¡GENIAL!",
+        knockPrizeLucky: "✨ ¡SUERTE!",
+        knockFloatNextKicker: "SIGUIENTE TURNO • RONDA {cur} DE {tot}",
+        knockFloatStartKicker: "KNOCKABOOM • RONDA {cur} DE {tot}",
+        knockFloatNextHead: "¡Turno de {player}! ¡Elige una Puerta!",
+        knockFloatStartHead: "¡{player}, ELIGE UNA PUERTA!",
+        knockFloatScoreKicker: "PUERTA #{num} • PUNTOS EXTRA",
+        knockFloatScoreHead: "¡Felicidades {player}, sumaste {pts} a tu marcador!",
+        knockFloatClockKicker: "PUERTA #{num} • CLOCKOMIZER (+0 {pts}) 💸",
+        roundOfFmt: "Ronda {cur} de {tot}",
+        roundShortFmt: "Ronda {cur}/{tot}",
+        plaqueDoorsInPlay: "PUERTAS EN JUEGO",
+        plaqueDoorSingular: "PUERTA",
+        plaqueDoorPlural: "PUERTAS",
+        plaqueCardsInPlay: "CARTAS EN JUEGO",
+        plaqueOneCard: "1 CARTA",
+        plaqueFourCards: "4 CARTAS",
+        plaqueMazes: "1,000 LABERINTOS",
+        plaqueTiltCard: "CARTA 3D INCLINABLE",
+        plaqueSixPieces: "6 PIEZAS / CARTA",
+        plaqueSteelBall: "ESFERA DE ACERO 3D",
+        plaqueSixBoom: "6 PIEZAS • ¡BOOM!",
+        plaqueFreePlay: "JUEGO LIBRE",
+        plaqueGameModeUpper: "MODO JUEGO",
+        plaqueChillModeUpper: "MODO CHILL",
+        fourCardLive: "EN VIVO",
+        fourCardReady: "LISTO",
+        fourCardFlipped: "Volteadas",
+        gameOnUpper: "¡A JUGAR!",
+        roundStartedUpper: "¡RONDA {cur} DE {tot} INICIADA!"
       },
       fr: {
         tagline: "À NOUS LA DISCUSSION !",
@@ -9815,6 +10715,18 @@
       return UI_TRANSLATIONS.en[key] !== undefined ? UI_TRANSLATIONS.en[key] : key;
     }
 
+    function tFmt(key, vars) {
+      var s = String(t(key));
+      if (vars) {
+        for (var k in vars) {
+          if (Object.prototype.hasOwnProperty.call(vars, k)) {
+            s = s.split("{" + k + "}").join(String(vars[k]));
+          }
+        }
+      }
+      return s;
+    }
+
     function translateCategoryLabel(cat) {
       var lang = normalizeLangCode(currentLanguage);
       if (LINGO_CATEGORY_STYLES[cat]) {
@@ -10069,7 +10981,12 @@
 
       setText("footer-tutorial-btn", t("tutorial"));
       setText("info-open-tutorial-label", t("tutorial"));
-      setText("setup-tutorial-btn-label", t("tutorial"));
+      setText("setup-welcome-btn-label", t("welcomeWord"));
+      setText("setup-tutorial-btn-label", t("howToPlay"));
+      setText("setup-close-window-label", t("closeWindow"));
+      setText("setup-cards-subtitle", t("chooseYourGameHint"));
+      setText("tut-header-close-label", t("closeWindow"));
+      setText("tut-single-close-btn", t("closeWindow"));
       setText("main-setup-cta-title", t("setupCtaTitle"));
       var mainSetupBtn = document.getElementById("main-setup-cta-btn");
       if (mainSetupBtn) mainSetupBtn.title = t("setupCtaTitle");
@@ -10156,13 +11073,71 @@
       setText("step-1-gametype-label", t("step1GameType"));
       setText("deck-filter-chip-label", t("deckFilterChip"));
 
-      setHtml("scores-modal-title", '<i class="fa-solid fa-trophy text-amber-500"></i> Choose Your Game');
+      setHtml("scores-modal-title", '<i class="fa-solid fa-trophy text-amber-500"></i> ' + escapeHtml(t("chooseYourGameTitle")));
       setText("scores-modal-desc", t("scoresDesc"));
       setText("scores-th-user", t("thUser"));
+      setText("scores-th-char", t("characterWord"));
       setText("scores-th-points", t("thPoints"));
       setText("scores-th-action", t("thAction"));
       setHtml("scores-add-btn", '<i class="fa-solid fa-plus text-cyan-200"></i> ' + t("addUser"));
+      setText("scores-expand-10-label", t("fill10Slots"));
       setText("scores-clear-btn", t("clearAll"));
+      setText("player-setup-modal-title-label", t("playerSetup"));
+      setText("player-setup-close-label", t("closeWindow"));
+      setText("player-setup-done-label", t("doneBtn"));
+
+      setHtml("lingo-modal-title", '<span>🗣️</span> <span>' + escapeHtml(t("lingoSetupTitle")) + '</span>');
+      setText("lingo-modal-close-label", t("closeWindow"));
+      setText("lingo-modal-subtitle", t("lingoSetupSubtitle"));
+      setText("lingo-modal-primary-label", t("lingoKnowThis"));
+      setText("lingo-modal-learn-label", t("lingoWantLearn"));
+      setText("lingo-modal-presets-label", String(t("presetsPrefix")).replace(/:\s*$/, ""));
+      setText("lingo-modal-cats-label", t("categoriesBtn"));
+      setText("lingo-start-label", t("lingoStartLearning"));
+      setText("lingo-bar-know-label", t("lingoBarKnow"));
+      setText("lingo-bar-learn-label", t("lingoBarLearn"));
+      setText("lingo-swap-hint-label", t("lingoSwapHint"));
+      setText("lingo-setup-open-label", t("lingoSetupOpenBtn"));
+
+      setText("knockaroo-banner-players-label", t("knockPlayersBtn"));
+      setText("knockaroo-banner-setup-label", t("knockSetupBtn"));
+
+      setText("detail-back-label", t("backToGames"));
+      setText("detail-close-label", t("closeWindow"));
+      setText("detail-knock-gamemode-note", t("detailKnockNote"));
+      setText("detail-chill-note", t("detailChillNote"));
+      setText("detail-rounds-label", t("howManyRounds"));
+      setText("detail-qpr-label", t("questionsPerRound"));
+      setText("detail-pts-card-label", t("pointsPerCard"));
+      setText("gm-points-edit-label", t("editWord"));
+      setText("detail-pts-word-label", t("pointsPerWord"));
+      setText("gm-points-range-title", t("pointsRangeHeader"));
+      setText("gm-points-done-btn", t("doneBtn"));
+      setText("gm-points-min-label", t("minPointsLabel"));
+      setText("gm-points-max-label", t("maxPointsLabel"));
+      setText("gm-points-lingo-note", t("lingoPtsNote"));
+      setText("setup-card-view-label", t("cardCountLabel"));
+      setText("setup-card-view-knock-note", t("cardNoteKnock"));
+      setText("setup-card-view-puzzlaroo-note", t("cardNotePuzzlaroo"));
+      setText("setup-card-view-mazaroo-note", t("cardNoteMazaroo"));
+      setText("setup-view-1-label", t("singleCardLabel"));
+      setText("setup-view-4-label", t("fourCardsLabel"));
+      setText("setup-party-active-pill", t("activeWord"));
+      setText("setup-game-active-pill", t("activeWord"));
+      setText("setup-view-1-active-pill", t("activeWord"));
+      setText("setup-view-4-active-pill", t("activeWord"));
+      setText("detail-lingo-langs-heading", t("lingoLangsHeading"));
+      setText("detail-lingo-swap-label", t("swapLangsBtn"));
+      setText("detail-lingo-know-label", t("lingoKnowThis"));
+      setText("detail-lingo-learn-label", t("lingoWantLearn"));
+      setText("setup-mazaroo-tilt-title", t("mazarooTiltTitle"));
+      setText("setup-mazaroo-one-other", t("oneOrOther"));
+      setText("setup-mazaroo-card-label", t("cardTiltLabel"));
+      setText("setup-mazaroo-phone-label", t("phoneTiltLabel"));
+      setText("setup-mazaroo-card-active-pill", t("activeWord"));
+      setText("setup-mazaroo-phone-active-pill", t("activeWord"));
+      setText("stacy-activate-title", t("stacyActivateTitle"));
+      setText("stacy-activate-desc", t("stacyActivateDesc"));
       updateScoresSaveButtonLabel();
 
       setHtml("privacy-modal-title", '<i class="fa-solid fa-shield-halved text-indigo-500"></i> ' + t("privacyTitle"));
@@ -10205,8 +11180,18 @@
       renderCategoryPills();
       renderLeaderboardTicker();
       updateFavoritesUI();
+      updatePlayerCountBadge();
+      updateStacyModeCheckboxUI();
+      if (typeof renderSetupCardParades === "function") renderSetupCardParades(true);
+      updateSetupGameCardsUI();
+      if (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof renderKnockarooDoors === "function") {
+        renderKnockarooDoors();
+      }
       if (typeof isGameDetailModalOpen === "function" && isGameDetailModalOpen() && typeof renderDetailModalUI === "function") {
         renderDetailModalUI();
+        if (typeof renderDetailParadeStage === "function") {
+          renderDetailParadeStage(detailDraft.gameKey);
+        }
       }
       if (!document.getElementById("tutorial-modal").classList.contains("hidden")) {
         renderTutorialStep();
@@ -10244,15 +11229,15 @@
       var cfg = (typeof GAME_DETAIL_CONFIG === "object" && GAME_DETAIL_CONFIG[key]) ? GAME_DETAIL_CONFIG[key] : null;
       var gameLabel = cfg ? cfg.name : "Game";
       if (saveBtn) {
-        saveBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>Start ' + escapeHtml(gameLabel) + '!</span>';
+        saveBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>' + escapeHtml(tFmt("detailStartGameFmt", { game: gameLabel })) + '</span>';
         saveBtn.className = "btn-3d-metallic-emerald w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm leading-tight flex items-center justify-center gap-1.5 text-center cursor-pointer select-none touch-manipulation";
       }
       if (secBtn) {
         if (gameState && gameState.enabled) {
-          secBtn.innerHTML = '<i class="fa-solid fa-flag-checkered mr-1.5"></i> <span>End Game</span>';
+          secBtn.innerHTML = '<i class="fa-solid fa-flag-checkered mr-1.5"></i> <span>' + escapeHtml(t("endGameBtn")) + '</span>';
           secBtn.className = "btn-3d-metallic-red w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation";
         } else {
-          secBtn.innerText = "Close Window";
+          secBtn.innerText = t("closeWindow");
           secBtn.className = "btn-3d-metallic-slate w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation";
         }
       }
@@ -10278,8 +11263,8 @@
       banner.innerHTML =
         '<span class="w-9 h-9 rounded-xl bg-slate-950 text-amber-300 flex items-center justify-center text-lg shadow-inner"><i class="fa-solid fa-play"></i></span>' +
         '<div class="flex flex-col leading-tight">' +
-          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/80">GAME ON</span>' +
-          '<span class="text-base sm:text-xl font-black tracking-tight text-slate-950">ROUND ' + roundNum + ' OF ' + totalRounds + ' STARTED!</span>' +
+          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/80">' + escapeHtml(t("gameOnUpper")) + '</span>' +
+          '<span class="text-base sm:text-xl font-black tracking-tight text-slate-950">' + escapeHtml(tFmt("roundStartedUpper", { cur: roundNum, tot: totalRounds })) + '</span>' +
         '</div>' +
         '<span class="px-2.5 py-1 rounded-full bg-slate-950 text-amber-300 font-black text-xs">+' + Number(ptsPerRound).toLocaleString() + ' ' + escapeHtml(t("ptsSuffix")) + '</span>';
 
@@ -10404,6 +11389,7 @@
       knockarooState.roundComplete = false;
       knockarooState.roundScores = {};
       knockarooState.justOpenedDoorIdx = -1;
+      knockarooState.busyDoorIdx = -1;
 
       stopWinnerStageChoreography();
       var floatLayer = document.getElementById("round-start-float-layer");
@@ -10441,6 +11427,7 @@
         }
       }
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
+      if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
       showToast("Chill Mode active (No Rounds)", "info");
     }
 
@@ -10474,10 +11461,10 @@
       }
       if (badge) {
         if (isActive) {
-          badge.innerText = "Active (1)";
+          badge.innerText = t("stacyActiveBadge");
           badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-gradient-to-r from-pink-500 to-emerald-500 border border-white/60 text-white uppercase tracking-wider shadow-sm";
         } else {
-          badge.innerText = "Off (0)";
+          badge.innerText = t("stacyOffBadge");
           badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
         }
       }
@@ -10538,6 +11525,13 @@
       "Save points for me!",
       "Sneaky cash grab!"
     ];
+    var SETUP_STACY_QUIPS_ES = [
+      "¡Me llevo tus puntos!",
+      "¡Míos ahora! $$$",
+      "¡Cuida tus puntos!",
+      "¡Guárdame puntos!",
+      "¡Robo sigiloso!"
+    ];
 
     function renderSetupCardParades(forceRebuild) {
       if (setupCardParadesRendered && !forceRebuild) {
@@ -10545,6 +11539,7 @@
         if (existingCheck && existingCheck.childElementCount > 0) return;
       }
       if (typeof buildParadePlayerCharacterMarkup !== "function" || typeof buildHostNellieSvg !== "function") return;
+      var quipPool = (normalizeLangCode(currentLanguage) === "es") ? SETUP_STACY_QUIPS_ES : SETUP_STACY_QUIPS;
       var cast = [
         { type: "nellie", name: "Nellie" },
         { type: "player", name: "Star", slot: 0 },
@@ -10571,7 +11566,7 @@
             charHtml = buildHostNellieSvg("flipchatplay_bus", "scpnh" + c + "k" + k, false);
           } else if (actor.type === "stacy" && typeof buildHostStacySvg === "function") {
             roleCls = " is-stacy-walker";
-            var quipText = SETUP_STACY_QUIPS[(c + k) % SETUP_STACY_QUIPS.length];
+            var quipText = quipPool[(c + k) % quipPool.length];
             charHtml = '<span class="setup-stacy-quip">' + escapeHtml(quipText) + '</span>' + buildHostStacySvg("scpst" + c + "k" + k);
           } else {
             charHtml = buildParadePlayerCharacterMarkup(actor.name, c * cast.length + k, actor.slot, "flipchatplay_bus");
@@ -10710,11 +11705,14 @@
       runner.className = "setup-easter-egg-runner";
       var uid = "egg" + Date.now();
       if (useStacy) {
-        var stacyEggQuips = ["Taking +10,000!", "Catch me for 10K!", "Grabbing ur pts!"];
+        var stacyEggQuips = (normalizeLangCode(currentLanguage) === "es")
+          ? ["¡Llevo +10,000!", "¡Atrápame por 10K!", "¡Agarro tus pts!"]
+          : ["Taking +10,000!", "Catch me for 10K!", "Grabbing ur pts!"];
         var sq = stacyEggQuips[Math.floor(Math.random() * stacyEggQuips.length)];
         runner.innerHTML = '<span class="setup-stacy-quip">' + escapeHtml(sq) + '</span>' + buildHostStacySvg(uid);
       } else if (typeof buildEasterEggMysterySvg === "function") {
-        runner.innerHTML = '<span class="setup-easter-egg-tag">SECRET +10K!</span>' + buildEasterEggMysterySvg(uid);
+        var eggTag = (normalizeLangCode(currentLanguage) === "es") ? "¡SECRETO +10K!" : "SECRET +10K!";
+        runner.innerHTML = '<span class="setup-easter-egg-tag">' + eggTag + '</span>' + buildEasterEggMysterySvg(uid);
       }
       pick.el.classList.add("is-easter-egg-glow");
       win.appendChild(runner);
@@ -10764,16 +11762,26 @@
       if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
       if (typeof updatePlayerCountBadge === "function") updatePlayerCountBadge();
       playSetupEasterEggFanfare();
+      var isEsEgg = (normalizeLangCode(currentLanguage) === "es");
       renderSetupEasterEggBanner(
-        '<span class="font-black text-emerald-200"><i class="fa-solid fa-star text-amber-300 mr-1.5"></i>+10,000 Bonus Points credited to ' + escapeHtml(target.name) + '!</span>' +
-        '<button type="button" onclick="renderSetupEasterEggBanner(null)" class="px-2 py-0.5 rounded-md bg-slate-900/75 border border-white/25 text-[10px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">Dismiss</button>',
+        '<span class="font-black text-emerald-200"><i class="fa-solid fa-star text-amber-300 mr-1.5"></i>' +
+        (isEsEgg ? ('¡+10,000 Puntos Extra sumados a ' + escapeHtml(target.name) + '!') : ('+10,000 Bonus Points credited to ' + escapeHtml(target.name) + '!')) +
+        '</span>' +
+        '<button type="button" onclick="renderSetupEasterEggBanner(null)" class="px-2 py-0.5 rounded-md bg-slate-900/75 border border-white/25 text-[10px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">' + escapeHtml(t("dismissWord")) + '</button>',
         true
       );
-      showToast("🥚🎉 Easter Egg! +10,000 Bonus Points for " + target.name + "!", "success", 3200);
+      showToast(
+        isEsEgg
+          ? ("🥚🎉 ¡Sorpresa! +10,000 Puntos Extra para " + target.name + "!")
+          : ("🥚🎉 Easter Egg! +10,000 Bonus Points for " + target.name + "!"),
+        "success",
+        3200
+      );
     }
 
     function claimSetupEasterEggBonus(gameType, cardEl) {
       var wasStacy = (setupEasterEggState.variant === "stacy");
+      var isEsEgg = (normalizeLangCode(currentLanguage) === "es");
       clearActiveSetupEasterEggVisuals();
       setupEasterEggState.claimed = true;
       playSetupEasterEggFanfare();
@@ -10781,7 +11789,9 @@
       if (cardEl) {
         var pop = document.createElement("div");
         pop.className = "setup-easter-egg-pop";
-        pop.innerText = wasStacy ? "Caught Stacy! +10,000!" : "+10,000 BONUS!";
+        pop.innerText = isEsEgg
+          ? (wasStacy ? "¡Atrapaste a Stacy! +10,000!" : "¡+10,000 EXTRA!")
+          : (wasStacy ? "Caught Stacy! +10,000!" : "+10,000 BONUS!");
         cardEl.appendChild(pop);
         setTimeout(function() {
           if (pop.parentNode) pop.parentNode.removeChild(pop);
@@ -10800,11 +11810,15 @@
         if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
         if (typeof updatePlayerCountBadge === "function") updatePlayerCountBadge();
         renderSetupEasterEggBanner(
-          '<span class="font-black text-amber-200"><i class="fa-solid fa-star text-amber-300 mr-1.5"></i>' + (wasStacy ? "Stacy Caught! " : "Secret Easter Egg! ") + '+10,000 Bonus Points awarded to Player 1!</span>' +
-          '<button type="button" onclick="renderSetupEasterEggBanner(null)" class="px-2 py-0.5 rounded-md bg-slate-900/75 border border-white/25 text-[10px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">Dismiss</button>',
+          '<span class="font-black text-amber-200"><i class="fa-solid fa-star text-amber-300 mr-1.5"></i>' +
+          (isEsEgg
+            ? ((wasStacy ? "¡Atrapaste a Stacy! " : "¡Sorpresa Secreta! ") + '+10,000 Puntos Extra otorgados a Jugador 1!')
+            : ((wasStacy ? "Stacy Caught! " : "Secret Easter Egg! ") + '+10,000 Bonus Points awarded to Player 1!')) +
+          '</span>' +
+          '<button type="button" onclick="renderSetupEasterEggBanner(null)" class="px-2 py-0.5 rounded-md bg-slate-900/75 border border-white/25 text-[10px] font-bold text-slate-200 hover:bg-slate-800 cursor-pointer">' + escapeHtml(t("dismissWord")) + '</button>',
           true
         );
-        showToast("🥚🎉 +10,000 Easter Egg Bonus added to Player 1!", "success", 3400);
+        showToast(isEsEgg ? "🥚🎉 ¡+10,000 Puntos Extra para Jugador 1!" : "🥚🎉 +10,000 Easter Egg Bonus added to Player 1!", "success", 3400);
       } else if (sessionScores.length === 1) {
         creditSetupEasterEggPlayer(0);
       } else {
@@ -10815,12 +11829,22 @@
         }).join("");
         renderSetupEasterEggBanner(
           '<div class="flex flex-wrap items-center gap-2 w-full justify-between">' +
-            '<span class="font-black text-amber-200"><i class="fa-solid fa-star text-amber-300 mr-1"></i>' + (wasStacy ? "Caught Stacy! " : "Easter Egg Caught! ") + '+10,000 Bonus! Tap Player to Credit:</span>' +
+            '<span class="font-black text-amber-200"><i class="fa-solid fa-star text-amber-300 mr-1"></i>' +
+            (isEsEgg
+              ? ((wasStacy ? "¡Atrapaste a Stacy! " : "¡Sorpresa Atrapada! ") + '+10,000 Extra! Toca un Jugador:')
+              : ((wasStacy ? "Caught Stacy! " : "Easter Egg Caught! ") + '+10,000 Bonus! Tap Player to Credit:')) +
+            '</span>' +
             '<div class="flex flex-wrap items-center gap-1.5">' + btns + '</div>' +
           '</div>',
           false
         );
-        showToast("🥚🎉 Easter Egg Caught! Pick a player below for +10,000 Bonus Points!", "success", 3600);
+        showToast(
+          isEsEgg
+            ? "🥚🎉 ¡Sorpresa atrapada! ¡Elige un jugador abajo para sumar +10,000 puntos!"
+            : "🥚🎉 Easter Egg Caught! Pick a player below for +10,000 Bonus Points!",
+          "success",
+          3600
+        );
       }
 
       if (setupEasterEggState.loopActive) {
@@ -10902,12 +11926,13 @@
 
     function updateSetupGameCardsUI() {
       var activeKey = getActiveSetupGameKey();
+      var playText = t("playGame");
       var cards = [
-        { key: "knockaroo", id: "game-mode-knockaroo-toggle", badgeId: "knockaroo-mode-status-badge", chip: "Knockaboom! Active", guide: "<strong>Knockaboom! Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!" },
-        { key: "lingo", id: "game-mode-lingo-toggle", badgeId: "lingo-mode-status-badge", chip: "Langafun Active", guide: "<strong>Langafun Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!" },
-        { key: "mazaroo", id: "game-mode-mazaroo-toggle", badgeId: "mazaroo-mode-status-badge", chip: "Mazaroo! Active", guide: "<strong>Mazaroo! Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!" },
-        { key: "puzzlaroo", id: "game-mode-puzzlaroo-toggle", badgeId: "puzzlaroo-mode-status-badge", chip: "Puzzlaroo! Active", guide: "<strong>Puzzlaroo! Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!" },
-        { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", chip: "Topicaroo Active", guide: "<strong>Topicaroo Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!" }
+        { key: "knockaroo", id: "game-mode-knockaroo-toggle", badgeId: "knockaroo-mode-status-badge", name: "Knockaboom!", summaryKey: "cardSummaryKnockaroo" },
+        { key: "lingo", id: "game-mode-lingo-toggle", badgeId: "lingo-mode-status-badge", name: "Langafun", summaryKey: "cardSummaryLingo" },
+        { key: "mazaroo", id: "game-mode-mazaroo-toggle", badgeId: "mazaroo-mode-status-badge", name: "Mazaroo!", summaryKey: "cardSummaryMazaroo" },
+        { key: "puzzlaroo", id: "game-mode-puzzlaroo-toggle", badgeId: "puzzlaroo-mode-status-badge", name: "Puzzlaroo!", summaryKey: "cardSummaryPuzzlaroo" },
+        { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" }
       ];
       var activeCardMeta = cards[4];
       for (var i = 0; i < cards.length; i++) {
@@ -10918,17 +11943,22 @@
         if (cardEl) {
           cardEl.setAttribute("aria-checked", isOn ? "true" : "false");
           cardEl.classList.toggle("is-active-game", isOn);
+          cardEl.setAttribute("aria-label", c.name + ": " + t("flipForDetails"));
         }
         var badge = document.getElementById(c.badgeId);
         if (badge) {
-          badge.innerText = isOn ? "Active" : "Off";
+          badge.innerText = isOn ? t("activeWord") : t("offWord");
           badge.className = isOn
             ? "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm"
             : "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
         }
+        var summaryEl = document.getElementById("setup-card-summary-" + c.key);
+        if (summaryEl) {
+          summaryEl.innerText = t(c.summaryKey);
+        }
         var frontBtn = document.getElementById("setup-card-activate-front-" + c.key);
         var backBtn = document.getElementById("setup-card-activate-back-" + c.key);
-        var btnHtml = isOn ? '<i class="fa-solid fa-check"></i> Play Game' : '<i class="fa-solid fa-play"></i> Play Game';
+        var btnHtml = (isOn ? '<i class="fa-solid fa-check"></i> ' : '<i class="fa-solid fa-play"></i> ') + escapeHtml(playText);
         var btnCls = isOn ? "setup-card-activate-btn is-active" : "setup-card-activate-btn";
         if (frontBtn) {
           frontBtn.className = btnCls;
@@ -10941,10 +11971,24 @@
           backBtn.setAttribute("aria-pressed", isOn ? "true" : "false");
         }
       }
+      var flipDetailEls = document.querySelectorAll("#scores-modal .setup-card-flip-cta-label");
+      var flipDetailHtml = '<i class="fa-solid fa-repeat"></i> ' + escapeHtml(t("flipForDetails"));
+      for (var fi = 0; fi < flipDetailEls.length; fi++) {
+        flipDetailEls[fi].innerHTML = flipDetailHtml;
+      }
+      var backFlipEls = document.querySelectorAll("#scores-modal .setup-card-back-flip-label");
+      var backFlipHtml = '<i class="fa-solid fa-repeat mr-0.5"></i> ' + escapeHtml(t("flipWord"));
+      for (var bi = 0; bi < backFlipEls.length; bi++) {
+        backFlipEls[bi].innerHTML = backFlipHtml;
+      }
+      var pickLangsBtn = document.getElementById("setup-card-lingo-langs-btn");
+      if (pickLangsBtn) {
+        pickLangsBtn.innerText = t("pickLangsSetup");
+      }
       var chipEl = document.getElementById("setup-active-game-chip");
-      if (chipEl) chipEl.innerText = activeCardMeta.chip;
+      if (chipEl) chipEl.innerText = tFmt("setupGameActiveChip", { game: activeCardMeta.name });
       var guideEl = document.getElementById("setup-game-guide-text");
-      if (guideEl) guideEl.innerHTML = activeCardMeta.guide;
+      if (guideEl) guideEl.innerHTML = tFmt("setupGameGuideHtml", { game: escapeHtml(activeCardMeta.name) });
       renderSetupCardParades(false);
     }
 
@@ -10956,6 +12000,7 @@
         themeClass: "detail-theme-topicaroo",
         badgeGrad: "linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%)",
         bannerSpeech: "💬 Topicaroo \u2022 FlipChatPlay.com!",
+        overviewKey: "detailOverviewTopicaroo",
         overview: "Flip Cards for Fun Conversations and Laughs! Play Chill Mode free-play or Game Mode with Rounds, Custom Points & Players.",
         hasChillMode: true,
         hasQpr: true,
@@ -10974,6 +12019,7 @@
         themeClass: "detail-theme-knockaroo",
         badgeGrad: "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
         bannerSpeech: "🚪 Knockaboom! \u2022 FlipChatPlay.com!",
+        overviewKey: "detailOverviewKnockaroo",
         overview: "Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose your round loot.",
         hasChillMode: false,
         hasQpr: false,
@@ -10992,6 +12038,7 @@
         themeClass: "detail-theme-lingo",
         badgeGrad: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
         bannerSpeech: "🗣️ Langafun \u2022 FlipChatPlay.com!",
+        overviewKey: "detailOverviewLingo",
         overview: "1,000 words across 8 languages! Pick your primary language, the language to learn, 1 or 4 cards & vocabulary presets.",
         hasChillMode: true,
         hasQpr: false,
@@ -11010,6 +12057,7 @@
         themeClass: "detail-theme-puzzlaroo",
         badgeGrad: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)",
         bannerSpeech: "🧩 Puzzlaroo! \u2022 FlipChatPlay.com!",
+        overviewKey: "detailOverviewPuzzlaroo",
         overview: "Flip cards to shatter photos into 6 raised 3D pieces! Drag & spin pieces into place before time runs out.",
         hasChillMode: true,
         hasQpr: false,
@@ -11028,6 +12076,7 @@
         themeClass: "detail-theme-mazaroo",
         badgeGrad: "linear-gradient(135deg, #eab308 0%, #b45309 100%)",
         bannerSpeech: "🏺 Mazaroo! \u2022 FlipChatPlay.com!",
+        overviewKey: "detailOverviewMazaroo",
         overview: "Roll the steel ball through 1,000 Egyptian 3D mazes! Dodge quicksand, trigger bomb blocks & grab the Golden Ankh bonus.",
         hasChillMode: true,
         hasQpr: false,
@@ -11067,7 +12116,167 @@
       return isLingoModeActive();
     }
 
+    function getSavedLingoCardChoice() {
+      try {
+        var v = localStorage.getItem("nellieb_lingo_card_choice");
+        if (v === "1") return 1;
+        if (v === "4") return 4;
+      } catch (e) {}
+      return null;
+    }
+
+    var detailParadeRunnerTimer = null;
+    var detailParadeRunnerSubTimers = [];
+    var detailParadeRunCounter = 0;
+
+    function stopDetailParadeRunners() {
+      if (detailParadeRunnerTimer) {
+        clearTimeout(detailParadeRunnerTimer);
+        detailParadeRunnerTimer = null;
+      }
+      for (var i = 0; i < detailParadeRunnerSubTimers.length; i++) {
+        clearTimeout(detailParadeRunnerSubTimers[i]);
+      }
+      detailParadeRunnerSubTimers = [];
+      var rLayer = document.getElementById("detail-bus-runner-layer");
+      if (rLayer) rLayer.innerHTML = "";
+      var pLayer = document.getElementById("detail-bus-pothole-layer");
+      if (pLayer) pLayer.innerHTML = "";
+    }
+
+    function queueDetailParadeSubTimer(fn, ms) {
+      var id = setTimeout(function() {
+        detailParadeRunnerSubTimers = detailParadeRunnerSubTimers.filter(function(x) { return x !== id; });
+        fn();
+      }, ms);
+      detailParadeRunnerSubTimers.push(id);
+      return id;
+    }
+
+    function launchNextDetailBusRunner() {
+      if (typeof isGameDetailModalOpen === "function" && !isGameDetailModalOpen()) {
+        stopDetailParadeRunners();
+        return;
+      }
+      var stage = document.getElementById("detail-parade-stage");
+      var rLayer = document.getElementById("detail-bus-runner-layer");
+      var pLayer = document.getElementById("detail-bus-pothole-layer");
+      var busEl = document.getElementById("detail-bus-rig-box");
+      var rearDoorEl = document.getElementById("detail-bus-rear-door");
+      if (!stage || !rLayer || !pLayer || !busEl) return;
+
+      rLayer.innerHTML = "";
+      pLayer.innerHTML = "";
+
+      var stageW = stage.clientWidth || 520;
+      var busLeft = busEl.offsetLeft || Math.round(stageW * 0.36);
+      var rearX = Math.max(88, busLeft + 6);
+      var stacyTurn = (detailParadeRunCounter % 4 === 3);
+      var runSeq = detailParadeRunCounter;
+      detailParadeRunCounter += 1;
+
+      if (stacyTurn) {
+        var pitTargetX = Math.max(46, Math.min(rearX - 54, Math.round(rearX * 0.52)));
+        var pitStartX = Math.max(pitTargetX + 52, rearX + 12);
+
+        var pitEl = document.createElement("div");
+        pitEl.className = "detail-road-pothole";
+        pitEl.style.opacity = "0";
+        pitEl.style.transform = "translate3d(" + pitStartX + "px, 0px, 0)";
+        pitEl.style.transition = "transform 0.92s linear, opacity 0.2s ease";
+        pLayer.appendChild(pitEl);
+
+        var stacyWrap = document.createElement("div");
+        stacyWrap.className = "detail-bus-runner-unit";
+        stacyWrap.style.transform = "translate3d(-66px, 0px, 0)";
+        stacyWrap.style.transition = "transform 0.92s linear, opacity 0.28s ease";
+        var stacySvg = (typeof buildHostStacySvg === "function") ? buildHostStacySvg("dbrunSt" + runSeq) : "<span>🏃‍♀️</span>";
+        stacyWrap.innerHTML =
+          '<div class="detail-runner-callout">' + escapeHtml(t("detailBusWait")) + '</div>' +
+          '<div class="detail-runner-sprint">' + stacySvg + '</div>';
+        rLayer.appendChild(stacyWrap);
+
+        requestAnimationFrame(function() {
+          requestAnimationFrame(function() {
+            pitEl.style.opacity = "1";
+            pitEl.style.transform = "translate3d(" + pitTargetX + "px, 0px, 0)";
+            stacyWrap.style.transform = "translate3d(" + (pitTargetX - 2) + "px, 0px, 0)";
+          });
+        });
+
+        queueDetailParadeSubTimer(function() {
+          if (typeof isGameDetailModalOpen === "function" && !isGameDetailModalOpen()) return;
+          var bubble = stacyWrap.querySelector(".detail-runner-callout");
+          if (bubble) bubble.textContent = t("detailBusWhoops");
+          var sprint = stacyWrap.querySelector(".detail-runner-sprint");
+          if (sprint) sprint.classList.remove("detail-runner-sprint");
+          stacyWrap.style.transition = "transform 0.44s cubic-bezier(0.55, 0.05, 0.85, 0.45), opacity 0.36s ease 0.16s";
+          stacyWrap.style.transform = "translate3d(" + (pitTargetX + 4) + "px, 34px, 0) scale(0.5) rotate(28deg)";
+          stacyWrap.style.opacity = "0";
+        }, 930);
+
+        queueDetailParadeSubTimer(function() {
+          pitEl.style.opacity = "0";
+          rLayer.innerHTML = "";
+        }, 1680);
+
+        detailParadeRunnerTimer = setTimeout(launchNextDetailBusRunner, 2050);
+        return;
+      }
+
+      var roster = (Array.isArray(sessionScores) && sessionScores.length > 0)
+        ? sessionScores
+        : [
+            { name: "Player 1", characterIdx: 0 },
+            { name: "Player 2", characterIdx: 2 },
+            { name: "Player 3", characterIdx: 10 }
+          ];
+      var chosen = roster[runSeq % roster.length] || { name: "Player 1", characterIdx: 0 };
+      var pName = String(chosen.name || "Player 1");
+      var pLower = pName.trim().toLowerCase();
+      var cIdx = (typeof getEffectivePlayerCharacterIdx === "function")
+        ? getEffectivePlayerCharacterIdx(chosen, runSeq % roster.length)
+        : 0;
+      var runnerCharHtml = ((pLower === "nellie" || pLower === "nellie b") && typeof buildHostNellieSvg === "function")
+        ? buildHostNellieSvg("flipchatplay_bus", "dbrunN" + runSeq, false)
+        : ((typeof buildParadePlayerCharacterMarkup === "function")
+            ? buildParadePlayerCharacterMarkup(pName, runSeq % roster.length, cIdx, "flipchatplay_bus")
+            : '<span>🏃</span>');
+
+      var runnerWrap = document.createElement("div");
+      runnerWrap.className = "detail-bus-runner-unit";
+      runnerWrap.style.transform = "translate3d(-62px, 0px, 0)";
+      runnerWrap.style.transition = "transform 1.05s linear, opacity 0.25s ease";
+      runnerWrap.innerHTML =
+        '<div class="detail-runner-callout">' + escapeHtml(pName) + '</div>' +
+        '<div class="detail-runner-sprint">' + runnerCharHtml + '</div>';
+      rLayer.appendChild(runnerWrap);
+
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          runnerWrap.style.transform = "translate3d(" + (rearX - 18) + "px, 0px, 0)";
+        });
+      });
+
+      queueDetailParadeSubTimer(function() {
+        if (rearDoorEl) rearDoorEl.classList.add("is-boarding");
+        var bubble = runnerWrap.querySelector(".detail-runner-callout");
+        if (bubble) bubble.textContent = t("detailBusHopIn");
+        runnerWrap.style.transition = "transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.08s";
+        runnerWrap.style.transform = "translate3d(" + (rearX + 10) + "px, -18px, 0) scale(0.32)";
+        runnerWrap.style.opacity = "0";
+      }, 1060);
+
+      queueDetailParadeSubTimer(function() {
+        if (rearDoorEl) rearDoorEl.classList.remove("is-boarding");
+        rLayer.innerHTML = "";
+      }, 1450);
+
+      detailParadeRunnerTimer = setTimeout(launchNextDetailBusRunner, 1680);
+    }
+
     function renderDetailParadeStage(gameKey) {
+      stopDetailParadeRunners();
       var key = GAME_DETAIL_CONFIG[gameKey] ? gameKey : "topicaroo";
       var cfg = GAME_DETAIL_CONFIG[key];
       var stage = document.getElementById("detail-parade-stage");
@@ -11081,52 +12290,39 @@
       }
       if (!crew) return;
 
-      var players = (Array.isArray(sessionScores) && sessionScores.length > 0)
-        ? sessionScores.slice(0, 3)
-        : [
-            { name: "Player 1", characterIdx: 0 },
-            { name: "Player 2", characterIdx: 2 },
-            { name: "Player 3", characterIdx: 10 }
-          ];
-      var sceneId = "flipchatplay_bus";
-      var p1 = players[0] || { name: "Star", characterIdx: 0 };
-      var p2 = players[1] || { name: "Crown", characterIdx: 2 };
-      var p3 = players[2] || { name: "Bruno", characterIdx: 10 };
-      var c1Idx = typeof getEffectivePlayerCharacterIdx === "function" ? getEffectivePlayerCharacterIdx(p1, 0) : 0;
-      var c2Idx = typeof getEffectivePlayerCharacterIdx === "function" ? getEffectivePlayerCharacterIdx(p2, 1) : 2;
-      var c3Idx = typeof getEffectivePlayerCharacterIdx === "function" ? getEffectivePlayerCharacterIdx(p3, 2) : 10;
-
-      var nellieHtml = (typeof buildHostNellieSvg === "function")
-        ? ('<div class="inline-flex items-end shrink-0">' + buildHostNellieSvg(sceneId, "dpnh", false) + '</div>')
-        : '';
-      var stacyHtml = (typeof buildHostStacySvg === "function")
-        ? ('<div class="inline-flex items-end shrink-0">' + buildHostStacySvg("dpst") + '</div>')
-        : '';
-      var buildWalker = function(pl, ci, slotNum) {
-        if (typeof buildParadePlayerCharacterMarkup !== "function") return "";
-        return '<div class="relative inline-flex items-end shrink-0">' +
-          buildParadePlayerCharacterMarkup(pl.name || ("P" + slotNum), slotNum, ci, sceneId) +
-        '</div>';
-      };
-
-      var gameSignHtml = '<div class="detail-parade-sign-unit">' +
-        '<div class="detail-parade-sign-placard" style="background: ' + cfg.badgeGrad + ';">' + escapeHtml(cfg.icon + " " + cfg.name) + '</div>' +
-        '<div class="detail-parade-sign-pole"></div>' +
-      '</div>';
-
-      var siteSignHtml = '<div class="detail-parade-sign-unit">' +
-        '<div class="detail-parade-sign-placard" style="background: linear-gradient(135deg, #0ea5e9 0%, #ec4899 100%);">🌐 FlipChatPlay.com</div>' +
-        '<div class="detail-parade-sign-pole"></div>' +
-      '</div>';
+      var phraseHtml =
+        '<span class="detail-bus-ad-phrase">' +
+          '<span>' + escapeHtml(cfg.icon + " " + cfg.name) + '</span>' +
+          '<span>&bull;</span>' +
+          '<span class="detail-bus-ad-site">FlipChatPlay.com</span>' +
+        '</span>';
 
       crew.innerHTML =
-        nellieHtml +
-        gameSignHtml +
-        buildWalker(p1, c1Idx, 0) +
-        buildWalker(p2, c2Idx, 1) +
-        siteSignHtml +
-        stacyHtml +
-        buildWalker(p3, c3Idx, 2);
+        '<div id="detail-bus-pothole-layer" class="detail-bus-pothole-layer"></div>' +
+        '<div id="detail-bus-runner-layer" class="detail-bus-runner-layer"></div>' +
+        '<div id="detail-bus-rig-box" class="detail-bus-rig">' +
+          '<div class="detail-bus-roof-sign">' + escapeHtml(t("detailBusRoof")) + '</div>' +
+          '<div class="detail-bus-body">' +
+            '<div id="detail-bus-rear-door" class="detail-bus-rear-door"></div>' +
+            '<div class="detail-bus-exhaust"></div>' +
+            '<div class="detail-bus-ad-board">' +
+              '<div class="detail-bus-nellie-badge">' +
+                '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie">' +
+              '</div>' +
+              '<div class="detail-bus-marquee-viewport">' +
+                '<div class="detail-bus-ad-track">' +
+                  phraseHtml + phraseHtml + phraseHtml + phraseHtml +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="detail-bus-windshield"></div>' +
+            '<div class="detail-bus-headlight"></div>' +
+            '<div class="detail-bus-wheel detail-bus-wheel-l"></div>' +
+            '<div class="detail-bus-wheel detail-bus-wheel-r"></div>' +
+          '</div>' +
+        '</div>';
+
+      detailParadeRunnerTimer = setTimeout(launchNextDetailBusRunner, 320);
     }
 
     function renderDetailModalUI() {
@@ -11138,22 +12334,26 @@
 
       var titleEl = document.getElementById("detail-modal-title");
       if (titleEl) {
-        titleEl.innerHTML = '<span>' + cfg.icon + '</span> <span>' + escapeHtml(cfg.name) + ' Setup</span>';
+        titleEl.innerHTML = '<span>' + cfg.icon + '</span> <span>' + escapeHtml(tFmt("detailSetupTitleFmt", { game: cfg.name })) + '</span>';
       }
       var statusPill = document.getElementById("detail-status-pill");
       if (statusPill) {
         if (isCurrentlyActiveGame) {
-          statusPill.innerText = "Active Now";
+          statusPill.innerText = t("detailActiveNow");
           statusPill.className = "px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-black uppercase tracking-wider";
         } else {
-          statusPill.innerText = "Previewing Setup";
+          statusPill.innerText = t("detailPreviewingSetup");
           statusPill.className = "px-2.5 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-400/50 text-indigo-700 dark:text-indigo-200 text-[10px] font-black uppercase tracking-wider";
         }
       }
       var tutLbl = document.getElementById("detail-tutorial-btn-label");
-      if (tutLbl) tutLbl.innerText = cfg.name + " Tutorial";
+      if (tutLbl) tutLbl.innerText = t("howToPlay");
       var overviewEl = document.getElementById("detail-game-overview");
-      if (overviewEl) overviewEl.innerText = cfg.overview;
+      if (overviewEl) overviewEl.innerText = cfg.overviewKey ? t(cfg.overviewKey) : cfg.overview;
+      var knockNoteEl = document.getElementById("detail-knock-gamemode-note");
+      if (knockNoteEl) knockNoteEl.innerText = t("detailKnockNote");
+      var chillNoteEl = document.getElementById("detail-chill-note");
+      if (chillNoteEl) chillNoteEl.innerText = t("detailChillNote");
 
       var modeSwitchSec = document.getElementById("detail-mode-switch-section");
       var knockModeNote = document.getElementById("detail-knock-gamemode-note");
@@ -11247,7 +12447,9 @@
           qpr: Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound, 10) || 1)),
           pointsMin: normPts.min,
           pointsMax: normPts.max,
-          cardCount: (target === "mazaroo" || cardCountView === 1) ? 1 : 4,
+          cardCount: (target === "mazaroo")
+            ? 1
+            : (target === "lingo" ? (getSavedLingoCardChoice() || 1) : (cardCountView === 1 ? 1 : 4)),
           lingoPrimary: (typeof lingoState !== "undefined" && lingoState && lingoState.primaryLang) ? lingoState.primaryLang : "en",
           lingoLearn: (typeof lingoState !== "undefined" && lingoState && lingoState.learnLang) ? lingoState.learnLang : "es",
           mazarooTilt: (typeof getMazarooTiltMode === "function") ? getMazarooTiltMode() : "card",
@@ -11276,6 +12478,7 @@
     }
 
     function closeGameDetailModal(returnToHub) {
+      stopDetailParadeRunners();
       hideScoreCharHoverZoom();
       togglePlayerSetupModal(false);
       var ptsEditor = document.getElementById("gm-points-range-editor");
@@ -11284,8 +12487,9 @@
       if (detailModal) detailModal.classList.add("hidden");
       if (returnToHub) {
         openScoresModal(false);
-      } else if (typeof updateMazarooPortraitTipUI === "function") {
-        updateMazarooPortraitTipUI();
+      } else {
+        if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
+        if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
       }
     }
 
@@ -11426,6 +12630,7 @@
         knockarooState.roundComplete = false;
         knockarooState.roundScores = {};
         knockarooState.justOpenedDoorIdx = -1;
+        knockarooState.busyDoorIdx = -1;
       }
 
       if (key !== "mazaroo") {
@@ -11441,8 +12646,10 @@
         }
       }
 
-      if (key !== "puzzlaroo" && typeof resetPuzzlarooBoards === "function") {
-        resetPuzzlarooBoards();
+      if (key !== "puzzlaroo") {
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+      } else {
+        if (typeof puzzlarooLandscapeTipDismissed !== "undefined") puzzlarooLandscapeTipDismissed = false;
       }
 
       if (gameState.enabled && sessionScores.length === 0) {
@@ -11539,6 +12746,9 @@
       }
       if (typeof updateMazarooPortraitTipUI === "function") {
         updateMazarooPortraitTipUI();
+      }
+      if (typeof updatePuzzlarooLandscapeTipUI === "function") {
+        updatePuzzlarooLandscapeTipUI();
       }
 
       if (kActive && knockStartedFresh) {
@@ -11757,7 +12967,7 @@
         cardStartBtn.classList.toggle("mazaroo-start-shake", Boolean(mActive && !info.gateOpen && !info.won));
       }
       if (startLabelEl) {
-        startLabelEl.innerText = info.gateOpen ? "Reset Gate" : (t("mazarooStartBtn") || "Start Maze");
+        startLabelEl.innerText = info.gateOpen ? t("mazarooResetGate") : t("mazarooStartBtn");
       }
     }
 
@@ -12050,6 +13260,9 @@
     function setLayoutViewFromSetup(count) {
       if (typeof isGameDetailModalOpen === "function" && isGameDetailModalOpen()) {
         detailDraft.cardCount = (count === 4) ? 4 : 1;
+        if (detailDraft.gameKey === "lingo") {
+          try { localStorage.setItem("nellieb_lingo_card_choice", String(detailDraft.cardCount)); } catch (e) {}
+        }
         updateSetupModeAndViewButtons();
         updateScoresSaveButtonLabel();
         return;
@@ -12074,7 +13287,7 @@
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
 
       if (kActive) {
-        modeTagEl.innerText = "🚪 KNOCKABOOM • GAME MODE";
+        modeTagEl.innerText = "🚪 KNOCKABOOM • " + t("plaqueGameModeUpper");
         modeTagEl.className = "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
         if (ptsTagEl) {
           ptsTagEl.innerText = rangeLabel + " " + t("ptsSuffix");
@@ -12085,11 +13298,11 @@
         var doorCount = (knockarooState && Array.isArray(knockarooState.doors) && knockarooState.doors.length > 0)
           ? knockarooState.doors.length
           : Math.max(2, (sessionScores && sessionScores.length) || 2);
-        if (countKickerEl) countKickerEl.innerText = "DOORS IN PLAY";
-        if (countTextEl) countTextEl.innerText = doorCount + (doorCount === 1 ? " DOOR" : " DOORS");
+        if (countKickerEl) countKickerEl.innerText = t("plaqueDoorsInPlay");
+        if (countTextEl) countTextEl.innerText = doorCount + " " + (doorCount === 1 ? t("plaqueDoorSingular") : t("plaqueDoorPlural"));
       } else if (gameState.enabled) {
         var deckPrefix = mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"));
-        modeTagEl.innerText = deckPrefix + " • GAME MODE";
+        modeTagEl.innerText = deckPrefix + " • " + t("plaqueGameModeUpper");
         modeTagEl.className = (pActive || mActive)
           ? "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap"
           : "px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap";
@@ -12099,22 +13312,22 @@
             : (rangeLabel + " " + t("ptsSuffix"));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/50 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = (mActive ? "MAZAROO • R" : (pActive ? "PUZZLAROO • R" : "GAME MODE • R")) + gameState.currentRound + "/" + gameState.totalRounds;
+        roundTextEl.innerText = (mActive ? "MAZAROO • R" : (pActive ? "PUZZLAROO • R" : (t("plaqueGameModeUpper") + " • R"))) + gameState.currentRound + "/" + gameState.totalRounds;
         roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = mActive ? "1,000 MAZES" : (pActive ? "6 PIECES / CARD" : "CARDS IN PLAY");
-        if (countTextEl) countTextEl.innerText = mActive ? "3D TILT CARD" : (cardCountView === 1 ? "1 CARD" : "4 CARDS");
+        if (countKickerEl) countKickerEl.innerText = mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"));
+        if (countTextEl) countTextEl.innerText = mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"));
       } else {
         var partyDeckPrefix = mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"));
-        modeTagEl.innerText = partyDeckPrefix + " • CHILL MODE";
+        modeTagEl.innerText = partyDeckPrefix + " • " + t("plaqueChillModeUpper");
         modeTagEl.className = "px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = mActive ? "3D STEEL BALL" : (pActive ? "6 PIECES • BOOM!" : "FREE PLAY");
+          ptsTagEl.innerText = mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay"));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/40 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = mActive ? "MAZAROO CHILL" : (pActive ? "PUZZLAROO CHILL" : "CHILL MODE");
+        roundTextEl.innerText = mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper"));
         roundTextEl.className = "flashy-3d-gold-title text-2xl sm:text-[26px] leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = mActive ? "1,000 MAZES" : (pActive ? "6 PIECES / CARD" : "CARDS IN PLAY");
-        if (countTextEl) countTextEl.innerText = mActive ? "3D TILT CARD" : (cardCountView === 1 ? "1 CARD" : "4 CARDS");
+        if (countKickerEl) countKickerEl.innerText = mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"));
+        if (countTextEl) countTextEl.innerText = mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"));
       }
     }
 
@@ -12414,7 +13627,7 @@
 
     function updatePlayerCountBadge() {
       var count = document.querySelectorAll("#scores-table-body .score-row").length;
-      var label = Math.min(count, MAX_GAME_PLAYERS) + " / " + MAX_GAME_PLAYERS + " Players";
+      var label = tFmt("playersCountFmt", { count: Math.min(count, MAX_GAME_PLAYERS), max: MAX_GAME_PLAYERS });
       var badge = document.getElementById("game-mode-player-count-badge");
       if (badge) badge.innerText = label;
       var modalBadge = document.getElementById("player-setup-count-badge");
@@ -12487,11 +13700,11 @@
             ? ("🚪 R" + gameState.currentRound + "/" + gameState.totalRounds)
             : (mActive
                 ? ("🏺 R" + gameState.currentRound + "/" + gameState.totalRounds)
-                : ("Round " + gameState.currentRound + " of " + gameState.totalRounds + qTag));
+                : (tFmt("roundOfFmt", { cur: gameState.currentRound, tot: gameState.totalRounds }) + qTag));
         }
         if (roundBadge) {
           roundBadge.classList.remove("hidden");
-          roundBadge.innerText = "Round " + gameState.currentRound + "/" + gameState.totalRounds + " • +" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix");
+          roundBadge.innerText = tFmt("roundShortFmt", { cur: gameState.currentRound, tot: gameState.totalRounds }) + " • +" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix");
         }
         if (endRoundBtn) endRoundBtn.classList.remove("hidden");
         if (fourCardBar) {
@@ -12510,8 +13723,8 @@
           renderMazarooTurnBanner();
         }
         if (fourCardStatus) {
-          var phaseTag = gameState.roundStarted ? "LIVE" : "READY";
-          fourCardStatus.innerText = phaseTag + " • Round " + gameState.currentRound + "/" + gameState.totalRounds + " • Flipped " + flipped4 + "/4";
+          var phaseTag = gameState.roundStarted ? t("fourCardLive") : t("fourCardReady");
+          fourCardStatus.innerText = phaseTag + " • " + tFmt("roundShortFmt", { cur: gameState.currentRound, tot: gameState.totalRounds }) + " • " + t("fourCardFlipped") + " " + flipped4 + "/4";
         }
         if (fourCardBounty) {
           fourCardBounty.innerText = gameState.roundStarted
@@ -13560,28 +14773,28 @@
 
       if (badge) {
         if (landscapeLocked) {
-          badge.innerText = "Phone Tilt (Landscape Auto)";
+          badge.innerText = t("phoneTiltLandscapeBadge");
           badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-emerald-200 text-[10px] font-black uppercase tracking-wider";
         } else if (isPhone) {
-          badge.innerText = "Phone Tilt";
+          badge.innerText = t("phoneTiltLabel");
           badge.className = "px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-300/60 text-emerald-200 text-[10px] font-black uppercase tracking-wider";
         } else if (mazarooGyro.permission === "denied") {
-          badge.innerText = "Card Tilt (Sensor Blocked)";
+          badge.innerText = t("cardTiltBlockedBadge");
           badge.className = "px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-300/60 text-amber-200 text-[10px] font-black uppercase tracking-wider";
         } else {
-          badge.innerText = "Card Tilt";
+          badge.innerText = t("cardTiltLabel");
           badge.className = "px-2 py-0.5 rounded-full bg-slate-900/75 border border-cyan-400/40 text-cyan-200 text-[10px] font-black uppercase tracking-wider";
         }
       }
       if (note) {
         if (landscapeLocked) {
-          note.innerText = "Mobile Landscape automatically locks Phone Tilt ON and keeps the board flat (Card Tilt disabled).";
+          note.innerText = t("mazarooTiltNoteLandscape");
         } else if (isPhone) {
-          note.innerText = "Phone Tilt is ON: tilt your phone or tablet to roll the ball (card stays flat with drag disabled).";
+          note.innerText = t("mazarooTiltNotePhone");
         } else if (mazarooGyro.permission === "denied") {
-          note.innerText = "Motion sensor access was blocked in browser settings. Using Card Tilt (drag or arrow keys).";
+          note.innerText = t("mazarooTiltNoteDenied");
         } else {
-          note.innerText = "Card Tilt is ON: card tilts in 3D when you drag with finger/mouse or press arrow keys (phone motion off).";
+          note.innerText = t("mazarooTiltNoteCard");
         }
       }
     }
@@ -13597,11 +14810,11 @@
         btn.classList.remove("hidden");
         if (isPhone) {
           btn.className = "btn-3d-metallic-emerald px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
-          if (lbl) lbl.innerText = landscapeLocked ? "Phone Tilt" : "Tilt: On";
+          if (lbl) lbl.innerText = landscapeLocked ? t("phoneTiltLabel") : t("mazarooTiltOnBtn");
           if (ico) ico.className = "fa-solid fa-mobile-screen-button";
         } else {
           btn.className = "btn-3d-metallic-slate px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
-          if (lbl) lbl.innerText = (mazarooGyro.permission === "denied") ? "Tilt Blocked" : "Tilt: Off";
+          if (lbl) lbl.innerText = (mazarooGyro.permission === "denied") ? t("mazarooTiltBlockedBtn") : t("mazarooTiltOffBtn");
           if (ico) ico.className = "fa-solid fa-hand-pointer";
         }
       }
@@ -13612,11 +14825,11 @@
       if (barBtn) {
         if (isPhone) {
           barBtn.className = "btn-3d-metallic-emerald px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
-          if (barLbl) barLbl.innerText = landscapeLocked ? "Phone Tilt" : "Tilt: On";
+          if (barLbl) barLbl.innerText = landscapeLocked ? t("phoneTiltLabel") : t("mazarooTiltOnBtn");
           if (barIco) barIco.className = "fa-solid fa-mobile-screen-button";
         } else {
           barBtn.className = "btn-3d-metallic-slate px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation";
-          if (barLbl) barLbl.innerText = (mazarooGyro.permission === "denied") ? "Tilt Blocked" : "Tilt: Off";
+          if (barLbl) barLbl.innerText = (mazarooGyro.permission === "denied") ? t("mazarooTiltBlockedBtn") : t("mazarooTiltOffBtn");
           if (barIco) barIco.className = "fa-solid fa-hand-pointer";
         }
       }
@@ -16222,9 +17435,9 @@
                 '<i class="fa-solid ' + (gateOpen ? 'fa-rotate-left' : 'fa-play') + '"></i>' +
                 '<span id="mazaroo-card-start-label">' + escapeHtml(startBtnLabel) + '</span>' +
               '</button>' +
-              '<button type="button" onclick="event.stopPropagation(); recenterMazarooTilt()" class="btn-3d-metallic-blue px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation" title="Level card flat">' +
-                '<i class="fa-solid fa-crosshairs"></i>' +
-                '<span>Level</span>' +
+              '<button type="button" onclick="event.stopPropagation(); openMazarooSetupFromCard()" class="btn-3d-metallic-blue px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation" title="Open Mazaroo! Setup">' +
+                '<i class="fa-solid fa-sliders"></i>' +
+                '<span>Setup</span>' +
               '</button>' +
               '<button type="button" id="mazaroo-motion-btn" onclick="event.stopPropagation(); toggleMazarooMotionControls()" class="' + (isPhoneTilt ? 'btn-3d-metallic-emerald' : 'btn-3d-metallic-slate') + ' px-2.5 py-2 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none touch-manipulation" title="Switch between Card Tilt (Drag) and Phone Tilt (Sensor)">' +
                 '<i id="mazaroo-motion-icon" class="fa-solid ' + (isPhoneTilt ? 'fa-mobile-screen-button' : 'fa-hand-pointer') + '"></i>' +
@@ -16244,6 +17457,14 @@
       '</div>';
     }
 
+    function openMazarooSetupFromCard() {
+      pauseBombTimerSilently();
+      if (typeof stopMazarooLoop === "function") stopMazarooLoop(false);
+      if (typeof openGameDetailModal === "function") {
+        openGameDetailModal("mazaroo", false);
+      }
+    }
+
     var KNOCKAROO_DOOR_PALETTES = [
       { bg: "linear-gradient(155deg, #4338ca 0%, #312e81 65%, #1e1b4b 100%)", panel: "rgba(99, 102, 241, 0.38)", border: "#818cf8", badge: "#38bdf8" },
       { bg: "linear-gradient(155deg, #be185d 0%, #831843 65%, #500724 100%)", panel: "rgba(244, 114, 182, 0.34)", border: "#f472b6", badge: "#facc15" },
@@ -16258,13 +17479,13 @@
       if (!layer) return;
       layer.innerHTML = "";
 
-      var safePlayer = escapeHtml(playerName || "Player 1");
-      var kickerText = isNextTurn
-        ? ("NEXT TURN &bull; ROUND " + roundNum + " OF " + totalRounds)
-        : ("KNOCKABOOM &bull; ROUND " + roundNum + " OF " + totalRounds);
-      var headlineText = isNextTurn
-        ? (safePlayer + "'s Turn! Pick a Door!")
-        : (safePlayer + ", PICK A DOOR!");
+      var rawPlayer = String(playerName || "Player 1");
+      var kickerText = escapeHtml(isNextTurn
+        ? tFmt("knockFloatNextKicker", { cur: roundNum, tot: totalRounds })
+        : tFmt("knockFloatStartKicker", { cur: roundNum, tot: totalRounds }));
+      var headlineText = escapeHtml(isNextTurn
+        ? tFmt("knockFloatNextHead", { player: rawPlayer })
+        : tFmt("knockFloatStartHead", { player: rawPlayer }));
 
       var banner = document.createElement("div");
       banner.className = "round-start-float-banner px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-400 via-amber-300 to-pink-500 text-slate-950 border-2 border-white shadow-[0_0_35px_rgba(56,189,248,0.85),0_0_55px_rgba(250,204,21,0.75)] flex items-center gap-3 max-w-[94vw] sm:max-w-xl";
@@ -16286,7 +17507,7 @@
       if (!layer) return;
       layer.innerHTML = "";
 
-      var safePlayer = escapeHtml(playerName || "Player 1");
+      var rawPlayer = String(playerName || "Player 1");
       var formattedPts = Number(gainedPts || 0).toLocaleString();
 
       var banner = document.createElement("div");
@@ -16294,8 +17515,8 @@
       banner.innerHTML =
         '<span class="w-9 h-9 rounded-xl bg-slate-950 text-emerald-300 flex items-center justify-center text-lg shadow-inner shrink-0">🎉</span>' +
         '<div class="flex flex-col leading-tight min-w-0">' +
-          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/80">DOOR #' + doorNum + ' &bull; SCORE BOOST</span>' +
-          '<span class="text-sm sm:text-xl font-black tracking-tight text-slate-950 leading-snug">Congrats ' + safePlayer + ' you added ' + formattedPts + ' to your score!</span>' +
+          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/80">' + escapeHtml(tFmt("knockFloatScoreKicker", { num: doorNum })) + '</span>' +
+          '<span class="text-sm sm:text-xl font-black tracking-tight text-slate-950 leading-snug">' + escapeHtml(tFmt("knockFloatScoreHead", { player: rawPlayer, pts: formattedPts })) + '</span>' +
         '</div>';
 
       layer.appendChild(banner);
@@ -16411,12 +17632,19 @@
 
       var safePlayer = escapeHtml(playerName || "Player 1");
       var ptsLabel = escapeHtml(t("ptsSuffix"));
-      var quips = [
-        "Oh sorry " + safePlayer + ", I'm NOT giving you any money!",
-        "Sorry " + safePlayer + ", your money is in MY bag now!",
-        "Oops " + safePlayer + "! Oh sorry, I'm NOT giving you any money!",
-        "Nope " + safePlayer + "! I am NOT giving you any money today!"
-      ];
+      var quips = (normalizeLangCode(currentLanguage) === "es")
+        ? [
+            "¡Ay lo siento " + safePlayer + ", NO te daré nada de dinero!",
+            "¡Lo siento " + safePlayer + ", tu dinero está en MI bolsa!",
+            "¡Ups " + safePlayer + "! ¡Lo siento, NO hay puntos para ti!",
+            "¡Nop " + safePlayer + "! ¡Hoy NO te daré ni un punto!"
+          ]
+        : [
+            "Oh sorry " + safePlayer + ", I'm NOT giving you any money!",
+            "Sorry " + safePlayer + ", your money is in MY bag now!",
+            "Oops " + safePlayer + "! Oh sorry, I'm NOT giving you any money!",
+            "Nope " + safePlayer + "! I am NOT giving you any money today!"
+          ];
       var pickedQuip = quips[getCryptoRandomInt(quips.length)];
 
       var banner = document.createElement("div");
@@ -16426,7 +17654,7 @@
           buildClockomizerMoneyBagSvg() +
         '</span>' +
         '<div class="flex flex-col leading-tight min-w-0">' +
-          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/85">DOOR #' + doorNum + ' &bull; CLOCKOMIZER (+0 ' + ptsLabel + ') 💸</span>' +
+          '<span class="text-[10px] font-black uppercase tracking-widest text-slate-950/85">' + escapeHtml(tFmt("knockFloatClockKicker", { num: doorNum, pts: ptsLabel })) + '</span>' +
           '<span class="text-sm sm:text-xl font-black tracking-tight text-slate-950 leading-snug">' + pickedQuip + '</span>' +
         '</div>';
 
@@ -16525,6 +17753,7 @@
       knockarooState.roundComplete = false;
       knockarooState.roundScores = {};
       knockarooState.justOpenedDoorIdx = -1;
+      knockarooState.busyDoorIdx = -1;
       gameState.roundStarted = true;
       gameState.currentQuestionInRound = 1;
       saveGameState();
@@ -16679,6 +17908,12 @@
       };
     }
 
+    function openKnockarooSetupFromBanner() {
+      if (typeof openGameDetailModal === "function") {
+        openGameDetailModal("knockaroo", false);
+      }
+    }
+
     function renderKnockarooTurnBanner() {
       var roundPill = document.getElementById("knockaroo-banner-round-pill");
       var promptEl = document.getElementById("knockaroo-turn-prompt-text");
@@ -16686,18 +17921,18 @@
       var totalDoors = knockarooState.doors.length;
 
       if (roundPill) {
-        roundPill.innerText = "🚪 Knockaboom • Round " + gameState.currentRound + " of " + gameState.totalRounds;
+        roundPill.innerText = tFmt("knockBannerRound", { cur: gameState.currentRound, tot: gameState.totalRounds });
       }
       if (promptEl) {
         if (knockarooState.roundComplete || knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
-          promptEl.innerHTML = '<span class="text-amber-300 animate-pulse">🎉 All Doors Opened! Wrapping Up Round ' + gameState.currentRound + '...</span>';
+          promptEl.innerHTML = '<span class="text-amber-300 animate-pulse">' + escapeHtml(tFmt("knockAllOpened", { cur: gameState.currentRound })) + '</span>';
         } else {
           var curPlayer = knockarooState.turnOrder[knockarooState.currentTurnIdx] || "Player 1";
           promptEl.innerHTML =
             '<span class="inline-flex items-center gap-1.5 flex-wrap">' +
-              '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs tracking-wide shadow">' + escapeHtml(curPlayer) + '\'s Turn</span>' +
-              '<span class="text-white">Pick a Door Number (1-' + totalDoors + ')!</span>' +
-              '<span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[10px] font-black uppercase tracking-wider">⏰ Beware Clockomizer (+0)</span>' +
+              '<span class="px-2 py-0.5 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black uppercase text-xs tracking-wide shadow">' + escapeHtml(tFmt("knockPlayerTurn", { player: curPlayer })) + '</span>' +
+              '<span class="text-white">' + escapeHtml(tFmt("knockPickDoorRange", { total: totalDoors })) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[10px] font-black uppercase tracking-wider">' + escapeHtml(t("knockBewareClock")) + '</span>' +
             '</span>';
         }
       }
@@ -16736,11 +17971,11 @@
     function getKnockarooPrizeBanner(pts) {
       var range = normalizePointsRange(gameState.pointsMin, gameState.pointsMax);
       var span = Math.max(0, range.max - range.min);
-      if (pts >= range.min + span * 0.88) return { label: "💎 JACKPOT!", color: "text-cyan-300" };
-      if (pts >= range.min + span * 0.65) return { label: "🔥 MEGA HIT!", color: "text-amber-300" };
-      if (pts >= range.min + span * 0.40) return { label: "⚡ BIG WIN!", color: "text-pink-300" };
-      if (pts >= range.min + span * 0.20) return { label: "🌟 SWEET!", color: "text-emerald-300" };
-      return { label: "✨ LUCKY!", color: "text-sky-200" };
+      if (pts >= range.min + span * 0.88) return { label: t("knockPrizeJackpot"), color: "text-cyan-300" };
+      if (pts >= range.min + span * 0.65) return { label: t("knockPrizeMega"), color: "text-amber-300" };
+      if (pts >= range.min + span * 0.40) return { label: t("knockPrizeBig"), color: "text-pink-300" };
+      if (pts >= range.min + span * 0.20) return { label: t("knockPrizeSweet"), color: "text-emerald-300" };
+      return { label: t("knockPrizeLucky"), color: "text-sky-200" };
     }
 
     function buildClockomizerSvg(uniqueKey) {
@@ -16803,7 +18038,7 @@
             buildClockomizerSvg(door.number) +
             '<span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-600 via-orange-500 to-amber-400 text-slate-950 font-black text-[9px] sm:text-[10px] uppercase tracking-wider shadow border border-white/75">⏰ CLOCKOMIZER!</span>' +
             '<div class="text-lg sm:text-2xl font-black text-rose-300 leading-none drop-shadow-[0_2px_8px_rgba(244,63,94,0.85)] mt-0.5">💥 +0 ' + escapeHtml(t("ptsSuffix")) + '</div>' +
-            '<span class="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-amber-200/90">BOOM! ZERO ADDED</span>' +
+            '<span class="text-[8px] sm:text-[9px] font-black uppercase tracking-widest text-amber-200/90">' + escapeHtml(t("knockBoomZero")) + '</span>' +
             (door.openedBy
               ? '<span class="mt-0.5 px-2 py-0.5 rounded-full bg-slate-950/90 border border-rose-400/70 text-rose-200 font-extrabold text-[10px] max-w-full truncate shadow">' + escapeHtml(door.openedBy) + '</span>'
               : '') +
@@ -16883,33 +18118,32 @@
           '</svg>' +
         '</div>';
 
-      return '<div id="knockaroo-door-card-' + doorIdx + '" onclick="handleKnockarooDoorClick(' + doorIdx + ')" role="button" tabindex="0" aria-label="Door ' + door.number + ' - Tap to Open" class="' + frameClasses + '">' +
+      var doorAria = escapeQuotes(t("knockDoorAria").replace("{num}", String(door.number)));
+      var tapToOpenLabel = escapeHtml(t("tapToOpen"));
+      return '<div id="knockaroo-door-card-' + doorIdx + '" onclick="handleKnockarooDoorClick(' + doorIdx + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();handleKnockarooDoorClick(' + doorIdx + ');}" role="button" tabindex="0" aria-label="' + doorAria + '" class="' + frameClasses + '">' +
         '<div class="knockaroo-door-cavity flex items-center justify-center">' +
           '<div class="door-sunburst-rays absolute inset-0 opacity-25 pointer-events-none flex items-center justify-center">' +
             '<div class="w-36 h-36 rounded-full bg-gradient-to-tr from-amber-300 via-pink-500 to-cyan-400 blur-md"></div>' +
           '</div>' +
-          '<div id="knockaroo-door-reveal-' + doorIdx + '" class="relative z-10 w-full h-full flex items-center justify-center p-2">' +
+          '<div id="knockaroo-door-reveal-' + doorIdx + '" class="relative z-10 w-full h-full flex items-center justify-center p-2 pointer-events-none">' +
             (isOpened ? buildKnockarooRevealedInteriorMarkup(door) : '') +
           '</div>' +
-          '<div class="knockaroo-door-leaf" style="background: ' + pal.bg + ';">' +
+          '<div class="knockaroo-door-leaf pointer-events-none" style="background: ' + pal.bg + ';">' +
             '<div class="absolute left-0 top-[20%] w-1.5 h-4 rounded-r bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 border-y border-r border-amber-900/70 shadow-sm pointer-events-none"></div>' +
             '<div class="absolute left-0 bottom-[20%] w-1.5 h-4 rounded-r bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 border-y border-r border-amber-900/70 shadow-sm pointer-events-none"></div>' +
             handle3DMarkup +
-            '<div class="knockaroo-door-panel-recessed flex-1 w-full rounded-xl flex flex-col items-center justify-center gap-1.5 px-2 py-1.5 relative overflow-hidden">' +
-              '<div class="door-number-medallion knockaroo-door-number-plaque inline-flex items-baseline justify-center gap-1.5 ' + (isCompact ? "px-2.5 py-1 mr-5" : "px-3.5 py-1.5 mr-6 sm:mr-7") + ' rounded-xl">' +
-                '<span class="' + (isCompact ? "text-[10px]" : "text-[11px] sm:text-xs") + ' font-black uppercase tracking-[0.16em] text-slate-200 leading-none">Door</span>' +
-                '<span class="' + numTextSize + ' font-black text-white leading-none tabular-nums">' + door.number + '</span>' +
+            '<div class="knockaroo-door-panel-recessed flex-1 w-full rounded-xl flex flex-col items-center justify-start pt-1 px-2 pb-1.5 relative overflow-hidden pointer-events-none">' +
+              '<div class="knockaroo-door-number-carved ' + (isCompact ? "mr-4" : "mr-5 sm:mr-6") + '">' +
+                '<span class="knockaroo-door-num-fancy ' + numTextSize + ' tabular-nums">' + door.number + '</span>' +
               '</div>' +
-              '<span class="inline-flex items-center gap-1 text-[9px] font-black uppercase tracking-widest text-white/70 ' + (isCompact ? "mr-5" : "mr-6 sm:mr-7") + '">' +
-                '<i class="fa-solid fa-angles-down text-[9px] text-emerald-300/95 animate-bounce"></i>' +
-              '</span>' +
             '</div>' +
-            '<span class="btn-3d-metallic-emerald relative z-20 w-full ' + (isCompact ? "py-1.5 px-2 text-[10px]" : "py-2 px-2.5 text-[11px] sm:text-xs") + ' rounded-xl font-black uppercase tracking-wider flex items-center justify-center gap-1.5 cursor-pointer select-none shrink-0 ring-1 ring-white/45">' +
+            '<span class="btn-3d-metallic-emerald relative z-20 w-full ' + (isCompact ? "py-1.5 px-2 text-[10px]" : "py-2 px-2.5 text-[11px] sm:text-xs") + ' rounded-xl font-black uppercase tracking-wider flex items-center justify-center gap-1.5 pointer-events-none select-none shrink-0 ring-1 ring-white/45">' +
               '<i class="fa-solid fa-hand-pointer text-[10px] sm:text-[11px]"></i>' +
-              '<span class="truncate">Tap to Open</span>' +
+              '<span class="truncate">' + tapToOpenLabel + '</span>' +
             '</span>' +
           '</div>' +
         '</div>' +
+        '<div id="knockaroo-door-actor-' + doorIdx + '" class="knockaroo-actor-layer pointer-events-none"></div>' +
       '</div>';
     }
 
@@ -16997,8 +18231,82 @@
       }, 1350);
     }
 
+    function findPlayerRecordByName(playerName) {
+      var target = String(playerName || "").trim();
+      var lower = target.toLowerCase();
+      for (var i = 0; i < sessionScores.length; i++) {
+        if (String(sessionScores[i].name || "").trim() === target) {
+          return { player: sessionScores[i], index: i };
+        }
+      }
+      for (var j = 0; j < sessionScores.length; j++) {
+        if (String(sessionScores[j].name || "").trim().toLowerCase() === lower) {
+          return { player: sessionScores[j], index: j };
+        }
+      }
+      return { player: null, index: 0 };
+    }
+
+    function buildKnockarooActorMarkup(playerName, doorIdx) {
+      var found = findPlayerRecordByName(playerName);
+      var pObj = found.player || { name: playerName, characterIdx: 0 };
+      var pSlot = found.index || 0;
+      var charIdx = typeof getEffectivePlayerCharacterIdx === "function"
+        ? getEffectivePlayerCharacterIdx(pObj, pSlot)
+        : 0;
+      var lowerName = String(playerName || "").trim().toLowerCase();
+      var isNellie = (lowerName === "nellie" || lowerName === "nellie b");
+      var charHtml = "";
+      if (isNellie && typeof buildHostNellieSvg === "function") {
+        charHtml = buildHostNellieSvg("flipchatplay_bus", "knk" + doorIdx, false);
+      } else if (typeof buildParadePlayerCharacterMarkup === "function") {
+        charHtml = buildParadePlayerCharacterMarkup(playerName, pSlot, charIdx, "flipchatplay_bus");
+      } else {
+        charHtml = '<span class="text-4xl">🏃</span>';
+      }
+      var palette = (typeof PARADE_PLAYER_COLORS !== "undefined" && PARADE_PLAYER_COLORS.length)
+        ? PARADE_PLAYER_COLORS[pSlot % PARADE_PLAYER_COLORS.length]
+        : { badgeBg: "#0f172a", badgeText: "#ffffff" };
+      return '<div id="knockaroo-actor-rig-' + doorIdx + '" class="knockaroo-actor-rig knockaroo-actor-knocking">' +
+        '<div id="knockaroo-actor-badge-' + doorIdx + '" class="knockaroo-actor-badge" style="background:' + palette.badgeBg + '; color:' + palette.badgeText + ';">' +
+          escapeHtml(playerName) +
+        '</div>' +
+        '<span id="knockaroo-actor-prop-' + doorIdx + '" class="hidden"></span>' +
+        charHtml +
+      '</div>';
+    }
+
+    function playDoorKnockSound() {
+      try {
+        unlockAudioOnGesture();
+        runWithAudioReady(function(ctx) {
+          triggerSynthNote(ctx, 195, 0.0, 0.055, "triangle", 0.22, 105);
+          triggerSynthNote(ctx, 130, 0.005, 0.06, "sine", 0.16, 75);
+        });
+      } catch (e) {}
+    }
+
+    function triggerKnockarooDoorKnockPulse(doorIdx, actorLayerEl) {
+      var doorCardEl = document.getElementById("knockaroo-door-card-" + doorIdx);
+      if (doorCardEl) {
+        doorCardEl.classList.remove("knockaroo-door-knock-pulse");
+        void doorCardEl.offsetWidth;
+        doorCardEl.classList.add("knockaroo-door-knock-pulse");
+      }
+      if (actorLayerEl) {
+        var ring = document.createElement("div");
+        ring.className = "knockaroo-knock-ring";
+        actorLayerEl.appendChild(ring);
+        setTimeout(function() {
+          if (ring.parentNode) ring.parentNode.removeChild(ring);
+        }, 400);
+      }
+      playDoorKnockSound();
+    }
+
     function handleKnockarooDoorClick(doorIdx) {
       if (!isKnockarooActive() || knockarooState.roundComplete) return;
+      if (typeof knockarooState.busyDoorIdx === "number" && knockarooState.busyDoorIdx >= 0) return;
       var door = knockarooState.doors[doorIdx];
       if (!door || door.opened) return;
 
@@ -17012,95 +18320,144 @@
       var currentPlayer = knockarooState.turnOrder[knockarooState.currentTurnIdx];
       if (!currentPlayer) return;
 
-      door.opened = true;
-      door.openedBy = currentPlayer;
-      knockarooState.justOpenedDoorIdx = doorIdx;
+      knockarooState.busyDoorIdx = doorIdx;
 
-      var isTrap = Boolean(door.isClockomizer);
-      var gainedPts = isTrap ? 0 : (Number(door.points) || 0);
-      door.points = gainedPts;
-
-      // Add points to the player in sessionScores (0 added when Clockomizer explodes!)
-      var targetPlayer = null;
-      for (var i = 0; i < sessionScores.length; i++) {
-        if (String(sessionScores[i].name || "").trim() === currentPlayer) {
-          targetPlayer = sessionScores[i];
-          break;
-        }
+      var actorLayerEl = document.getElementById("knockaroo-door-actor-" + doorIdx);
+      if (actorLayerEl) {
+        actorLayerEl.innerHTML = buildKnockarooActorMarkup(currentPlayer, doorIdx);
       }
-      if (!targetPlayer) {
-        var lower = currentPlayer.toLowerCase();
-        for (var j = 0; j < sessionScores.length; j++) {
-          if (String(sessionScores[j].name || "").trim().toLowerCase() === lower) {
-            targetPlayer = sessionScores[j];
-            break;
+
+      // 3 distinct knocks before door swings open
+      setTimeout(function() {
+        if (!isKnockarooActive() || knockarooState.busyDoorIdx !== doorIdx) return;
+        triggerKnockarooDoorKnockPulse(doorIdx, actorLayerEl);
+      }, 150);
+
+      setTimeout(function() {
+        if (!isKnockarooActive() || knockarooState.busyDoorIdx !== doorIdx) return;
+        triggerKnockarooDoorKnockPulse(doorIdx, actorLayerEl);
+      }, 430);
+
+      setTimeout(function() {
+        if (!isKnockarooActive() || knockarooState.busyDoorIdx !== doorIdx) return;
+        triggerKnockarooDoorKnockPulse(doorIdx, actorLayerEl);
+      }, 710);
+
+      setTimeout(function() {
+        if (!isKnockarooActive()) {
+          knockarooState.busyDoorIdx = -1;
+          return;
+        }
+        var activeDoor = knockarooState.doors[doorIdx];
+        if (!activeDoor || activeDoor.opened) {
+          knockarooState.busyDoorIdx = -1;
+          return;
+        }
+
+        activeDoor.opened = true;
+        activeDoor.openedBy = currentPlayer;
+        knockarooState.justOpenedDoorIdx = doorIdx;
+
+        var isTrap = Boolean(activeDoor.isClockomizer);
+        var gainedPts = isTrap ? 0 : (Number(activeDoor.points) || 0);
+        activeDoor.points = gainedPts;
+
+        var foundTarget = findPlayerRecordByName(currentPlayer);
+        if (foundTarget.player) {
+          foundTarget.player.points = (parseInt(foundTarget.player.points) || 0) + gainedPts;
+        } else {
+          sessionScores.push({ name: currentPlayer, points: gainedPts });
+        }
+        sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+        localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
+        renderLeaderboardTicker();
+
+        knockarooState.roundScores[currentPlayer] = (knockarooState.roundScores[currentPlayer] || 0) + gainedPts;
+        if (isTrap) {
+          playClockomizerExplosionSound();
+        } else {
+          playDoorRevealSound(gainedPts);
+        }
+
+        // Open door reveal
+        var doorCardEl = document.getElementById("knockaroo-door-card-" + doorIdx);
+        var revealEl = document.getElementById("knockaroo-door-reveal-" + doorIdx);
+        if (revealEl) {
+          revealEl.innerHTML = buildKnockarooRevealedInteriorMarkup(activeDoor);
+        }
+        if (doorCardEl) {
+          doorCardEl.classList.remove("knockaroo-door-knock-pulse");
+          if (isTrap) doorCardEl.classList.add("knockaroo-door-clockomizer");
+          else doorCardEl.classList.remove("knockaroo-door-clockomizer");
+          doorCardEl.classList.add("knockaroo-door-opened");
+          doorCardEl.classList.remove("knockaroo-door-just-opened");
+          void doorCardEl.offsetWidth;
+          doorCardEl.classList.add("knockaroo-door-just-opened");
+          if (isTrap) {
+            spawnClockomizerExplosionFx(doorCardEl);
           }
         }
-      }
-      if (targetPlayer) {
-        targetPlayer.points = (parseInt(targetPlayer.points) || 0) + gainedPts;
-      } else {
-        sessionScores.push({ name: currentPlayer, points: gainedPts });
-      }
-      sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
-      localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores));
-      renderLeaderboardTicker();
 
-      knockarooState.roundScores[currentPlayer] = (knockarooState.roundScores[currentPlayer] || 0) + gainedPts;
-      if (isTrap) {
-        playClockomizerExplosionSound();
-      } else {
-        playDoorRevealSound(gainedPts);
-      }
+        // Character outcome reaction: celebrate with loot OR sprint away from blast!
+        var rigEl = document.getElementById("knockaroo-actor-rig-" + doorIdx);
+        var propEl = document.getElementById("knockaroo-actor-prop-" + doorIdx);
+        var badgeEl = document.getElementById("knockaroo-actor-badge-" + doorIdx);
+        if (rigEl) {
+          rigEl.classList.remove("knockaroo-actor-knocking");
+          void rigEl.offsetWidth;
+          if (isTrap) {
+            rigEl.classList.add("knockaroo-actor-flee");
+            if (propEl) {
+              propEl.className = "knockaroo-flee-alert";
+              propEl.textContent = "😱💨";
+            }
+            if (badgeEl) badgeEl.textContent = t("knockRunAlert");
+          } else {
+            rigEl.classList.add("knockaroo-actor-celebrate");
+            if (propEl) {
+              propEl.className = "knockaroo-loot-bag";
+              propEl.textContent = "💰";
+            }
+            if (badgeEl) badgeEl.textContent = "+" + gainedPts.toLocaleString() + "!";
+          }
+        }
 
-      // Animate this single door directly in DOM without resetting siblings
-      var doorCardEl = document.getElementById("knockaroo-door-card-" + doorIdx);
-      var revealEl = document.getElementById("knockaroo-door-reveal-" + doorIdx);
-      if (revealEl) {
-        revealEl.innerHTML = buildKnockarooRevealedInteriorMarkup(door);
-      }
-      if (doorCardEl) {
-        if (isTrap) doorCardEl.classList.add("knockaroo-door-clockomizer");
-        else doorCardEl.classList.remove("knockaroo-door-clockomizer");
-        doorCardEl.classList.add("knockaroo-door-opened");
-        doorCardEl.classList.remove("knockaroo-door-just-opened");
-        void doorCardEl.offsetWidth;
-        doorCardEl.classList.add("knockaroo-door-just-opened");
+        setTimeout(function() {
+          if (actorLayerEl) actorLayerEl.innerHTML = "";
+          if (knockarooState.busyDoorIdx === doorIdx) knockarooState.busyDoorIdx = -1;
+        }, isTrap ? 1050 : 1320);
+
         if (isTrap) {
-          spawnClockomizerExplosionFx(doorCardEl);
+          showProminentFloatingKnockarooClockomizer(currentPlayer, activeDoor.number);
+        } else {
+          showProminentFloatingKnockarooScore(currentPlayer, gainedPts, activeDoor.number);
         }
-      }
 
-      if (isTrap) {
-        showProminentFloatingKnockarooClockomizer(currentPlayer, door.number);
-      } else {
-        showProminentFloatingKnockarooScore(currentPlayer, gainedPts, door.number);
-      }
-
-      knockarooState.currentTurnIdx += 1;
-      if (knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
-        knockarooState.roundComplete = true;
-        renderKnockarooTurnBanner();
-        if (knockarooState.roundCompleteTimer) {
-          clearTimeout(knockarooState.roundCompleteTimer);
+        knockarooState.currentTurnIdx += 1;
+        if (knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
+          knockarooState.roundComplete = true;
+          renderKnockarooTurnBanner();
+          if (knockarooState.roundCompleteTimer) {
+            clearTimeout(knockarooState.roundCompleteTimer);
+          }
+          knockarooState.roundCompleteTimer = setTimeout(function() {
+            knockarooState.roundCompleteTimer = null;
+            finishKnockarooRound();
+          }, isTrap ? 3200 : 2100);
+        } else {
+          renderKnockarooTurnBanner();
+          var nextTurnIdx = knockarooState.currentTurnIdx;
+          var nextPlayerName = knockarooState.turnOrder[nextTurnIdx];
+          if (nextPlayerName) {
+            knockarooState.nextTurnFloatTimer = setTimeout(function() {
+              knockarooState.nextTurnFloatTimer = null;
+              if (!isKnockarooActive() || knockarooState.roundComplete) return;
+              if (knockarooState.currentTurnIdx !== nextTurnIdx) return;
+              showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, nextPlayerName, true);
+            }, isTrap ? 3050 : 1950);
+          }
         }
-        knockarooState.roundCompleteTimer = setTimeout(function() {
-          knockarooState.roundCompleteTimer = null;
-          finishKnockarooRound();
-        }, isTrap ? 3650 : 2100);
-      } else {
-        renderKnockarooTurnBanner();
-        var nextTurnIdx = knockarooState.currentTurnIdx;
-        var nextPlayerName = knockarooState.turnOrder[nextTurnIdx];
-        if (nextPlayerName) {
-          knockarooState.nextTurnFloatTimer = setTimeout(function() {
-            knockarooState.nextTurnFloatTimer = null;
-            if (!isKnockarooActive() || knockarooState.roundComplete) return;
-            if (knockarooState.currentTurnIdx !== nextTurnIdx) return;
-            showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, nextPlayerName, true);
-          }, isTrap ? 3500 : 1950);
-        }
-      }
+      }, 960);
     }
 
     function finishKnockarooRound() {
@@ -17196,7 +18553,7 @@
     }
 
     function isRoundOrWinnerModalOpen() {
-      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "mazaroo-pass-play-modal", "mazaroo-portrait-modal"];
+      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "mazaroo-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]);
         if (el && !el.classList.contains("hidden")) return true;
@@ -17497,6 +18854,7 @@
       if (modal) modal.classList.add("hidden");
       advanceRoundCounterAfterWinner();
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
+      if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
     }
 
     function awardRoundPointsToPlayer(playerIdx) {
@@ -19901,6 +21259,7 @@
         openMazarooPassPlayModal();
       }
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
+      if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
     }
 
     function handleWinnerModalPlayKnockaroo() {
@@ -20886,11 +22245,11 @@
 
       var wordBadge = document.getElementById("lingo-word-count-badge");
       if (wordBadge) {
-        wordBadge.innerText = LINGO_WORDS_BANK.length.toLocaleString() + " Words";
+        wordBadge.innerText = LINGO_WORDS_BANK.length.toLocaleString() + " " + t("lingoWordsUnit");
       }
       var bankStatus = document.getElementById("lingo-modal-bank-status");
       if (bankStatus) {
-        bankStatus.innerText = LINGO_WORDS_BANK.length.toLocaleString() + " Words Ready (8 Languages)";
+        bankStatus.innerText = tFmt("lingoWordsLoaded", { count: LINGO_WORDS_BANK.length.toLocaleString() });
       }
 
       var toggleBtn = document.getElementById("game-mode-lingo-toggle");
@@ -20901,10 +22260,10 @@
       }
       if (statusBadge) {
         if (lingoOn) {
-          statusBadge.innerText = "Active";
+          statusBadge.innerText = t("activeWord");
           statusBadge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm";
         } else {
-          statusBadge.innerText = "Off";
+          statusBadge.innerText = t("offWord");
           statusBadge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
         }
       }
@@ -20946,7 +22305,7 @@
       if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
       if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
       stopWinnerStageChoreography();
-      var modalIdsToHide = ["scores-modal", "game-detail-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal", "mazaroo-pass-play-modal", "mazaroo-portrait-modal"];
+      var modalIdsToHide = ["scores-modal", "game-detail-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal", "mazaroo-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       modalIdsToHide.forEach(function(mid) {
         var m = document.getElementById(mid);
         if (m) m.classList.add("hidden");
@@ -21082,6 +22441,11 @@
           gameState.questionsPerRound = 1;
           gameState.currentQuestionInRound = 1;
           saveGameState();
+        }
+        var savedLingoChoice = (typeof getSavedLingoCardChoice === "function") ? getSavedLingoCardChoice() : null;
+        if (!savedLingoChoice && cardCountView !== 1) {
+          cardCountView = 1;
+          try { localStorage.setItem("nellieb_card_view", "1"); } catch (e) {}
         }
       }
       if (next && selectedLingoCategories.size === 0) {
@@ -22797,8 +24161,9 @@
         tutorialSingleGameKey = null;
         if (retKey && typeof openGameDetailModal === "function") {
           openGameDetailModal(retKey, true);
-        } else if (typeof updateMazarooPortraitTipUI === "function") {
-          updateMazarooPortraitTipUI();
+        } else {
+          if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
+          if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
         }
       }
     }
@@ -24999,6 +26364,9 @@
       if (count !== 1) resetBombTimer(false);
       cardCountView = count;
       try { localStorage.setItem("nellieb_card_view", String(count)); } catch (e) {}
+      if (typeof isLingoModeActive === "function" && isLingoModeActive()) {
+        try { localStorage.setItem("nellieb_lingo_card_choice", String(count === 4 ? 4 : 1)); } catch (e) {}
+      }
       updateSetupModeAndViewButtons();
       updateToggleUI();
       generateTopics();
@@ -25898,12 +27266,7 @@
       if (!modal) return;
       hideScoreCharHoverZoom();
       if (open) {
-        var tbody = document.getElementById("scores-table-body");
-        if (tbody && tbody.querySelectorAll(".score-row").length === 0 && sessionScores.length > 0) {
-          populateScoresTable();
-        } else {
-          updatePlayerCountBadge();
-        }
+        populateScoresTable();
         modal.classList.remove("hidden");
         var scrollBox = document.getElementById("player-setup-modal-scroll");
         if (scrollBox) scrollBox.scrollTop = 0;
@@ -25919,6 +27282,13 @@
     function closePlayerSetupModal() {
       syncPlayerRowsToSessionScores();
       togglePlayerSetupModal(false);
+      var detailModal = document.getElementById("game-detail-modal");
+      var isDetailOpen = Boolean(detailModal && !detailModal.classList.contains("hidden"));
+      if (!isDetailOpen && typeof isKnockarooActive === "function" && isKnockarooActive()) {
+        if (typeof syncKnockarooRosterMidRound === "function") syncKnockarooRosterMidRound(sessionScores);
+        if (typeof renderKnockarooTurnBanner === "function") renderKnockarooTurnBanner();
+        if (typeof renderKnockarooDoors === "function") renderKnockarooDoors();
+      }
     }
 
     function showScoreCharHoverZoom(previewEl) {
@@ -27170,6 +28540,7 @@
     var lastMazarooLandscapeState = null;
     var mazarooScrollTimerA = null;
     var mazarooScrollTimerB = null;
+    var puzzlarooLandscapeTipDismissed = false;
 
     function isAnyBlockingModalOpenForMazaroo() {
       var modalIds = [
@@ -27187,9 +28558,12 @@
         "pwa-install-modal",
         "saved-load-confirm-modal",
         "privacy-modal",
-        "info-help-modal"
+        "info-help-modal",
+        "mazaroo-portrait-modal",
+        "puzzlaroo-landscape-modal"
       ];
       for (var i = 0; i < modalIds.length; i++) {
+        if (modalIds[i] === "mazaroo-portrait-modal" || modalIds[i] === "puzzlaroo-landscape-modal") continue;
         var el = document.getElementById(modalIds[i]);
         if (el && !el.classList.contains("hidden")) return true;
       }
@@ -27214,6 +28588,23 @@
       if (typeof isMazarooActive === "function" && isMazarooActive() && typeof getMazarooTiltMode === "function" && getMazarooTiltMode() === "phone") {
         requestMazarooMotionPermission(true);
       }
+    }
+
+    function updatePuzzlarooLandscapeTipUI() {
+      var modalEl = document.getElementById("puzzlaroo-landscape-modal");
+      if (!modalEl) return;
+      var root = document.documentElement;
+      var w = window.innerWidth || (root && root.clientWidth) || 1024;
+      var h = window.innerHeight || (root && root.clientHeight) || 768;
+      var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
+      var isMobileLandscape = Boolean(w > h && h <= 560 && w <= 1024);
+      var shouldShow = Boolean(pActive && isMobileLandscape && !puzzlarooLandscapeTipDismissed && !isAnyBlockingModalOpenForMazaroo());
+      modalEl.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissPuzzlarooLandscapeTip() {
+      puzzlarooLandscapeTipDismissed = true;
+      updatePuzzlarooLandscapeTipUI();
     }
 
     function scrollMazarooCardToBottomEdge() {
@@ -27269,6 +28660,7 @@
     function syncViewportOrientationUI() {
       var orientChanged = false;
       var mActive = false;
+      var pActive = false;
       var isCompactMobile = false;
       try {
         var root = document.documentElement;
@@ -27283,6 +28675,7 @@
           isCompactMobile = isMobilePortrait || isMobileLandscape;
           var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
           mActive = typeof isMazarooActive === "function" && isMazarooActive();
+          pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
           var kWide = Boolean(isMobileLandscape && kActive && typeof knockarooState !== "undefined" && knockarooState.doors && knockarooState.doors.length >= 3);
 
           root.classList.toggle("vp-mobile-portrait", isMobilePortrait);
@@ -27290,6 +28683,7 @@
           root.classList.toggle("vp-mobile-compact", isCompactMobile);
           root.classList.toggle("vp-knockaroo-wide", kWide);
           root.classList.toggle("vp-mazaroo-active", Boolean(mActive));
+          root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
         }
       } catch (e) {}
@@ -27298,6 +28692,7 @@
       }
       updateMobileSingleCardTipUI();
       updateMazarooPortraitTipUI();
+      updatePuzzlarooLandscapeTipUI();
       if (mActive && typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
       }
