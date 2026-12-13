@@ -2482,66 +2482,279 @@
       50% { opacity: 1; transform: scale(1.15) translate(-5px, -5px) rotate(20deg); }
     }
 
-    /* 3D Stylized Caricature Tension Clock (Single-Card Mode) */
+    /* 3D Interactive Fuse Clockomizer (Single-Card Mode) */
+    #single-card-bomb-timer.clockomizer-console-3d {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(56, 189, 248, 0.14), transparent 58%),
+        linear-gradient(165deg, rgba(15, 23, 42, 0.96) 0%, rgba(23, 30, 56, 0.97) 52%, rgba(9, 13, 28, 0.98) 100%);
+      border-color: rgba(56, 189, 248, 0.48);
+      box-shadow:
+        0 18px 36px -10px rgba(2, 6, 23, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -10px 24px rgba(2, 6, 23, 0.65);
+      color: #f8fafc;
+      --clock-rx: 0deg;
+      --clock-ry: 0deg;
+    }
+    html:not(.dark) #single-card-bomb-timer.clockomizer-console-3d {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(56, 189, 248, 0.18), transparent 56%),
+        linear-gradient(165deg, rgba(30, 41, 59, 0.96) 0%, rgba(30, 27, 75, 0.96) 54%, rgba(15, 23, 42, 0.98) 100%);
+      border-color: rgba(99, 102, 241, 0.65);
+    }
+
+    .clockomizer-speech-bubble {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      max-width: 100%;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #fef08a 0%, #fbbf24 55%, #f97316 100%);
+      color: #0f172a;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.015em;
+      line-height: 1.15;
+      box-shadow: 0 4px 12px rgba(2, 6, 23, 0.5), 0 0 12px rgba(251, 191, 36, 0.45);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .clockomizer-speech-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 8px;
+      height: 8px;
+      background: #fbbf24;
+      border-right: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.9);
+    }
+    .clockomizer-speech-bubble.quip-pop {
+      animation: clockQuipPop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .clockomizer-speech-bubble.quip-danger {
+      background: linear-gradient(135deg, #fb7185 0%, #ef4444 55%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.65), 0 0 16px rgba(251, 146, 60, 0.65);
+    }
+    .clockomizer-speech-bubble.quip-danger::after {
+      background: #ef4444;
+    }
+    @keyframes clockQuipPop {
+      0% { transform: scale(0.76) translateY(4px); }
+      65% { transform: scale(1.08) translateY(-2px); }
+      100% { transform: scale(1) translateY(0); }
+    }
+
     .clock-3d-stage {
       position: relative;
-      width: 136px;
-      height: 134px;
+      width: 168px;
+      height: 166px;
       display: flex;
       align-items: center;
       justify-content: center;
+      perspective: 680px;
+      -webkit-perspective: 680px;
     }
 
     .clock-floor-shadow {
       position: absolute;
-      bottom: 3px;
+      bottom: 4px;
       left: 50%;
-      width: 82px;
-      height: 12px;
+      width: 108px;
+      height: 15px;
       transform: translateX(-50%);
       border-radius: 9999px;
-      background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.7) 0%, rgba(56, 189, 248, 0.25) 58%, transparent 82%);
+      background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.85) 0%, rgba(56, 189, 248, 0.28) 58%, transparent 84%);
       transition: background 0.3s ease, transform 0.2s ease;
       pointer-events: none;
     }
 
     .clock-3d-rig {
-      width: 132px;
-      height: 132px;
+      width: 164px;
+      height: 164px;
       transform-style: preserve-3d;
-      filter: drop-shadow(0 9px 14px rgba(2, 6, 23, 0.55));
+      filter: drop-shadow(0 12px 18px rgba(2, 6, 23, 0.72));
       transition: filter 0.25s ease;
+      will-change: transform;
+    }
+
+    .clock-3d-tilt-wrap {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotateX(var(--clock-rx, 0deg)) rotateY(var(--clock-ry, 0deg));
+      transition: transform 0.14s ease-out;
+      transform-style: preserve-3d;
     }
 
     .clock-bell-left {
-      transform-origin: 45px 38px;
+      transform-origin: 64px 74px;
+      cursor: pointer;
     }
     .clock-bell-right {
-      transform-origin: 95px 38px;
+      transform-origin: 146px 74px;
+      cursor: pointer;
     }
     .clock-striker-hammer {
-      transform-origin: 70px 34px;
+      transform-origin: 105px 68px;
     }
     .clock-leg-left {
-      transform-origin: 49px 108px;
+      transform-origin: 76px 170px;
     }
     .clock-leg-right {
-      transform-origin: 91px 108px;
+      transform-origin: 134px 170px;
+    }
+
+    /* Interactive Poke & Bell Clang Animations */
+    .clock-poke-jiggle {
+      animation: clockPokeSquish 0.48s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    @keyframes clockPokeSquish {
+      0% { transform: scale(1, 1) rotateZ(0deg); }
+      22% { transform: scale(1.14, 0.84) translateY(5px) rotateZ(-5deg); }
+      48% { transform: scale(0.92, 1.12) translateY(-7px) rotateZ(5deg); }
+      74% { transform: scale(1.05, 0.96) translateY(2px) rotateZ(-2deg); }
+      100% { transform: scale(1, 1) rotateZ(0deg); }
+    }
+    .clock-dial-bounce {
+      animation: clockDialKick 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    @keyframes clockDialKick {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07, 0.94) translateY(2px); }
+      100% { transform: scale(1); }
+    }
+    .clock-bell-clang-l {
+      animation: clockBellClangLeft 0.42s ease-out !important;
+    }
+    .clock-bell-clang-r {
+      animation: clockBellClangRight 0.42s ease-out !important;
+    }
+    @keyframes clockBellClangLeft {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(-22deg) translate(-3px, -3px); }
+      45% { transform: rotate(12deg) translate(2px, -1px); }
+      70% { transform: rotate(-10deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes clockBellClangRight {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(22deg) translate(3px, -3px); }
+      45% { transform: rotate(-12deg) translate(-2px, -1px); }
+      70% { transform: rotate(10deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* Live Burning Braided Fuse Sparkler FX */
+    #clock-fuse-spark-rig {
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+    }
+    .clock-fuse-lit #clock-fuse-spark-rig {
+      opacity: 1;
+    }
+    .clock-fuse-flame-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: clockFuseHaloPulse 0.18s ease-in-out infinite alternate;
+    }
+    .clock-fuse-star {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: clockFuseStarSpin 0.42s linear infinite;
+    }
+    .clock-fuse-spark {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+    }
+    .clock-fuse-lit .clock-fuse-spark-1 { animation: clockSparkPop1 0.46s ease-out infinite; }
+    .clock-fuse-lit .clock-fuse-spark-2 { animation: clockSparkPop2 0.38s ease-out 0.1s infinite; }
+    .clock-fuse-lit .clock-fuse-spark-3 { animation: clockSparkPop3 0.52s ease-out 0.18s infinite; }
+    .clock-fuse-lit .clock-fuse-spark-4 { animation: clockSparkPop4 0.41s ease-out 0.24s infinite; }
+    .clock-fuse-lit .clock-fuse-spark-5 { animation: clockSparkPop5 0.48s ease-out 0.06s infinite; }
+    .clock-fuse-lit .clock-fuse-smoke {
+      animation: clockFuseSmokeRise 0.85s ease-out infinite;
+    }
+    .clock-state-critical .clock-fuse-star,
+    .clock-state-final .clock-fuse-star {
+      animation-duration: 0.18s;
+    }
+    .clock-state-critical .clock-fuse-flame-halo,
+    .clock-state-final .clock-fuse-flame-halo {
+      animation-duration: 0.09s;
+    }
+    @keyframes clockFuseHaloPulse {
+      0% { transform: scale(0.84); opacity: 0.78; }
+      100% { transform: scale(1.24); opacity: 1; }
+    }
+    @keyframes clockFuseStarSpin {
+      0% { transform: rotate(0deg) scale(0.92); }
+      50% { transform: rotate(180deg) scale(1.16); }
+      100% { transform: rotate(360deg) scale(0.92); }
+    }
+    @keyframes clockSparkPop1 {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-15px, -18px) scale(0.15); opacity: 0; }
+    }
+    @keyframes clockSparkPop2 {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(16px, -14px) scale(0.15); opacity: 0; }
+    }
+    @keyframes clockSparkPop3 {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(18px, 9px) scale(0.15); opacity: 0; }
+    }
+    @keyframes clockSparkPop4 {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-14px, 11px) scale(0.15); opacity: 0; }
+    }
+    @keyframes clockSparkPop5 {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(2px, -22px) scale(0.2); opacity: 0; }
+    }
+    @keyframes clockFuseSmokeRise {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0.55; }
+      100% { transform: translate(-6px, -20px) scale(1.6); opacity: 0; }
+    }
+
+    /* Heat Flush Core Glow on Critical/Final */
+    #clock-heat-flush {
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .clock-state-hurry #clock-heat-flush { opacity: 0.26; }
+    .clock-state-critical #clock-heat-flush { opacity: 0.62; animation: clockHeatPulse 0.45s ease-in-out infinite alternate; }
+    .clock-state-final #clock-heat-flush { opacity: 0.92; animation: clockHeatPulse 0.2s ease-in-out infinite alternate; }
+    @keyframes clockHeatPulse {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.95; }
     }
 
     /* Idle State: calm studio presence */
     .clock-state-idle .clock-3d-rig {
-      animation: clockIdleBreath 3.2s ease-in-out infinite;
+      animation: clockIdleBreath 3s ease-in-out infinite;
     }
     @keyframes clockIdleBreath {
-      0%, 100% { transform: perspective(500px) translateY(0px) rotateY(-4deg); }
-      50% { transform: perspective(500px) translateY(-3px) rotateY(4deg); }
+      0%, 100% { transform: perspective(560px) translateY(0px) rotateY(-4deg); }
+      50% { transform: perspective(560px) translateY(-3.5px) rotateY(4deg); }
     }
 
     /* Calm Active (> 50% time remaining) */
     .clock-state-calm .clock-3d-rig {
       animation: clockTickSway 1s ease-in-out infinite;
-      filter: drop-shadow(0 10px 14px rgba(2, 6, 23, 0.55)) drop-shadow(0 0 12px rgba(34, 211, 238, 0.35));
+      filter: drop-shadow(0 12px 18px rgba(2, 6, 23, 0.72)) drop-shadow(0 0 14px rgba(34, 211, 238, 0.42));
     }
     .clock-state-calm .clock-leg-left {
       animation: clockFootTap 1s ease-in-out infinite;
@@ -2550,108 +2763,171 @@
       animation: clockFootTap 1s ease-in-out 0.5s infinite;
     }
     @keyframes clockTickSway {
-      0%, 100% { transform: perspective(500px) translateY(0px) rotateY(-7deg) rotateZ(-1.6deg); }
-      50% { transform: perspective(500px) translateY(-2.5px) rotateY(7deg) rotateZ(1.6deg); }
+      0%, 100% { transform: perspective(540px) translateY(0px) rotateY(-7deg) rotateZ(-1.8deg); }
+      50% { transform: perspective(540px) translateY(-3px) rotateY(7deg) rotateZ(1.8deg); }
     }
     @keyframes clockFootTap {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-6deg) translateY(-1px); }
+      50% { transform: rotate(-7deg) translateY(-1.5px); }
     }
 
     /* Hurry State (<= 50% and > 10s) */
     .clock-state-hurry .clock-3d-rig {
-      animation: clockHurryBounce 0.52s ease-in-out infinite;
-      filter: drop-shadow(0 10px 16px rgba(2, 6, 23, 0.6)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.5));
+      animation: clockHurryBounce 0.5s ease-in-out infinite;
+      filter: drop-shadow(0 12px 18px rgba(2, 6, 23, 0.75)) drop-shadow(0 0 18px rgba(245, 158, 11, 0.58));
     }
     .clock-state-hurry .clock-floor-shadow {
-      background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.78) 0%, rgba(245, 158, 11, 0.4) 60%, transparent 84%);
-      animation: clockShadowBounce 0.52s ease-in-out infinite;
+      background: radial-gradient(ellipse at center, rgba(2, 6, 23, 0.85) 0%, rgba(245, 158, 11, 0.45) 60%, transparent 84%);
+      animation: clockShadowBounce 0.5s ease-in-out infinite;
     }
     .clock-state-hurry .clock-striker-hammer {
-      animation: clockHammerAnticipate 0.52s ease-in-out infinite;
+      animation: clockHammerAnticipate 0.48s ease-in-out infinite;
     }
     .clock-state-hurry .clock-leg-left {
-      animation: clockFootTapFast 0.42s ease-in-out infinite;
+      animation: clockFootTapFast 0.4s ease-in-out infinite;
     }
     .clock-state-hurry .clock-leg-right {
-      animation: clockFootTapFast 0.42s ease-in-out 0.21s infinite;
+      animation: clockFootTapFast 0.4s ease-in-out 0.2s infinite;
     }
     @keyframes clockHurryBounce {
-      0%, 100% { transform: perspective(480px) translateY(0px) rotateY(-10deg) rotateZ(-2.5deg) scale(1); }
-      50% { transform: perspective(480px) translateY(-4px) rotateY(10deg) rotateZ(2.5deg) scale(1.02); }
+      0%, 100% { transform: perspective(520px) translateY(0px) rotateY(-10deg) rotateZ(-2.8deg) scale(1); }
+      50% { transform: perspective(520px) translateY(-5px) rotateY(10deg) rotateZ(2.8deg) scale(1.03); }
     }
     @keyframes clockShadowBounce {
-      0%, 100% { transform: translateX(-50%) scaleX(1.04); opacity: 0.9; }
-      50% { transform: translateX(-50%) scaleX(0.86); opacity: 0.65; }
+      0%, 100% { transform: translateX(-50%) scaleX(1.06); opacity: 0.92; }
+      50% { transform: translateX(-50%) scaleX(0.84); opacity: 0.62; }
     }
     @keyframes clockHammerAnticipate {
-      0%, 100% { transform: rotate(-10deg); }
-      50% { transform: rotate(10deg); }
+      0%, 100% { transform: rotate(-12deg); }
+      50% { transform: rotate(12deg); }
     }
     @keyframes clockFootTapFast {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-11deg) translateY(-1.5px); }
+      50% { transform: rotate(-12deg) translateY(-2px); }
     }
 
-    /* Critical & Final States (<= 10s) */
+    /* Critical & Final States (<= 10s -> 3D Lean-In Lunge & Rumble!) */
     .clock-state-critical .clock-3d-rig {
-      animation: clockPanicShake 0.24s linear infinite;
-      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(244, 63, 94, 0.72));
+      animation: clockPanicShake 0.22s linear infinite;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 24px rgba(244, 63, 94, 0.82));
     }
     .clock-state-final .clock-3d-rig {
-      animation: clockFinalRumble 0.14s linear infinite;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 28px rgba(239, 68, 68, 0.92));
+      animation: clockFinalRumble 0.13s linear infinite;
+      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.88)) drop-shadow(0 0 32px rgba(239, 68, 68, 0.98));
     }
     .clock-state-critical .clock-floor-shadow,
     .clock-state-final .clock-floor-shadow {
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.82) 0%, rgba(244, 63, 94, 0.55) 60%, transparent 86%);
-      animation: clockShadowBounce 0.24s ease-in-out infinite;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.88) 0%, rgba(244, 63, 94, 0.65) 60%, transparent 86%);
+      animation: clockShadowBounce 0.22s ease-in-out infinite;
     }
     .clock-state-critical .clock-bell-left,
     .clock-state-final .clock-bell-left {
-      animation: clockBellRattleL 0.12s linear infinite;
+      animation: clockBellRattleL 0.11s linear infinite;
     }
     .clock-state-critical .clock-bell-right,
     .clock-state-final .clock-bell-right {
-      animation: clockBellRattleR 0.12s linear infinite;
+      animation: clockBellRattleR 0.11s linear infinite;
     }
     .clock-state-critical .clock-striker-hammer,
     .clock-state-final .clock-striker-hammer {
-      animation: clockHammerPanic 0.11s linear infinite;
+      animation: clockHammerPanic 0.1s linear infinite;
     }
     .clock-state-critical .clock-leg-left,
     .clock-state-final .clock-leg-left {
-      animation: clockFootTapFast 0.18s linear infinite;
+      animation: clockFootTapFast 0.16s linear infinite;
     }
     .clock-state-critical .clock-leg-right,
     .clock-state-final .clock-leg-right {
-      animation: clockFootTapFast 0.18s linear 0.09s infinite;
+      animation: clockFootTapFast 0.16s linear 0.08s infinite;
     }
 
     @keyframes clockPanicShake {
-      0%, 100% { transform: perspective(460px) translate(0, 0) rotateY(0deg) rotateZ(0deg) scale(1.02); }
-      20% { transform: perspective(460px) translate(-3px, -2px) rotateY(-12deg) rotateZ(-4.5deg) scale(1.05); }
-      40% { transform: perspective(460px) translate(3px, 1px) rotateY(12deg) rotateZ(4.5deg) scale(1.03); }
-      60% { transform: perspective(460px) translate(-3px, 1px) rotateY(-10deg) rotateZ(-3.5deg) scale(1.05); }
-      80% { transform: perspective(460px) translate(3px, -2px) rotateY(10deg) rotateZ(3.5deg) scale(1.04); }
+      0%, 100% { transform: perspective(480px) translate(0, 0) rotateY(0deg) rotateZ(0deg) scale(1.03); }
+      20% { transform: perspective(480px) translate(-3.5px, -2px) rotateY(-12deg) rotateZ(-4.5deg) scale(1.06); }
+      40% { transform: perspective(480px) translate(3.5px, 1.5px) rotateY(12deg) rotateZ(4.5deg) scale(1.04); }
+      60% { transform: perspective(480px) translate(-3px, 1.5px) rotateY(-10deg) rotateZ(-3.5deg) scale(1.06); }
+      80% { transform: perspective(480px) translate(3px, -2px) rotateY(10deg) rotateZ(3.5deg) scale(1.05); }
     }
     @keyframes clockFinalRumble {
-      0%, 100% { transform: perspective(450px) translate(0, 0) rotateZ(0deg) scale(1.05); }
-      25% { transform: perspective(450px) translate(-4px, -3px) rotateY(-14deg) rotateZ(-6deg) scale(1.09); }
-      50% { transform: perspective(450px) translate(4px, 2px) rotateY(14deg) rotateZ(6deg) scale(1.06); }
-      75% { transform: perspective(450px) translate(-3px, 2px) rotateY(-12deg) rotateZ(-5deg) scale(1.09); }
+      0%, 100% { transform: perspective(450px) translate(0, -2px) rotateX(6deg) rotateZ(0deg) scale(1.08); }
+      25% { transform: perspective(450px) translate(-4.5px, -4px) rotateX(8deg) rotateY(-14deg) rotateZ(-6.5deg) scale(1.12); }
+      50% { transform: perspective(450px) translate(4.5px, 1px) rotateX(5deg) rotateY(14deg) rotateZ(6.5deg) scale(1.09); }
+      75% { transform: perspective(450px) translate(-3.5px, 1px) rotateX(8deg) rotateY(-12deg) rotateZ(-5.5deg) scale(1.12); }
     }
     @keyframes clockBellRattleL {
       0%, 100% { transform: rotate(0deg) translate(0, 0); }
-      50% { transform: rotate(-9deg) translate(-1.5px, -1.5px); }
+      50% { transform: rotate(-10deg) translate(-1.8px, -1.8px); }
     }
     @keyframes clockBellRattleR {
       0%, 100% { transform: rotate(0deg) translate(0, 0); }
-      50% { transform: rotate(9deg) translate(1.5px, -1.5px); }
+      50% { transform: rotate(10deg) translate(1.8px, -1.8px); }
     }
     @keyframes clockHammerPanic {
-      0%, 100% { transform: rotate(-24deg); }
-      50% { transform: rotate(24deg); }
+      0%, 100% { transform: rotate(-26deg); }
+      50% { transform: rotate(26deg); }
+    }
+
+    /* Integrated Belly LED Display & Tactile Brass Dial Studs */
+    .clockomizer-led-bezel {
+      background: linear-gradient(180deg, #020617 0%, #0f172a 55%, #1e293b 100%);
+      border: 2px solid #94a3b8;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.92),
+        inset 0 0 12px rgba(34, 211, 238, 0.22),
+        0 2px 0 rgba(255, 255, 255, 0.22),
+        0 5px 12px rgba(2, 6, 23, 0.72);
+    }
+    .timer-panel-hurry .clockomizer-led-bezel {
+      border-color: #f59e0b;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.92),
+        inset 0 0 14px rgba(245, 158, 11, 0.35),
+        0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .timer-panel-critical .clockomizer-led-bezel {
+      border-color: #fb7185;
+      box-shadow:
+        inset 0 3px 8px rgba(0, 0, 0, 0.95),
+        inset 0 0 18px rgba(244, 63, 94, 0.55),
+        0 4px 16px rgba(244, 63, 94, 0.52);
+    }
+    .clockomizer-dial-belt {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.98) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.45);
+      box-shadow:
+        inset 0 2px 5px rgba(2, 6, 23, 0.8),
+        0 3px 8px rgba(2, 6, 23, 0.55);
+    }
+    .clockomizer-stud-btn {
+      position: relative;
+      border-radius: 0.65rem;
+      font-weight: 900;
+      font-size: 10.5px;
+      line-height: 1;
+      padding: 0.36rem 0.2rem;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.1s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+    .clockomizer-stud-btn:active {
+      transform: translateY(1.5px) scale(0.96);
+    }
+    .clockomizer-stud-inactive {
+      background: linear-gradient(180deg, #475569 0%, #334155 55%, #1e293b 100%);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 2.5px 0 #020617, inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+    .clockomizer-stud-inactive:hover {
+      filter: brightness(1.16);
+      color: #ffffff;
+    }
+    .clockomizer-stud-active {
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 55%, #b45309 100%);
+      color: #0f172a;
+      border: 1.5px solid #fef9c3;
+      box-shadow: 0 2.5px 0 #451a03, 0 0 12px rgba(250, 204, 21, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
     /* Caricature Expression Visibility by Tension State */
@@ -5056,24 +5332,24 @@
       padding: 0.95rem 1rem !important;
     }
     html.vp-mobile-portrait #single-card-bomb-timer {
-      padding: 0.6rem 0.75rem;
-      gap: 0.45rem;
+      padding: 0.55rem 0.7rem;
+      gap: 0.35rem;
     }
     html.vp-mobile-portrait #single-card-bomb-timer .clock-3d-stage {
-      width: 96px !important;
-      height: 96px !important;
+      width: 146px !important;
+      height: 138px !important;
     }
     html.vp-mobile-portrait #single-card-bomb-timer .clock-3d-rig,
     html.vp-mobile-portrait #single-card-bomb-timer .nellie-exploded-placeholder {
-      width: 86px !important;
-      height: 86px !important;
+      width: 142px !important;
+      height: 136px !important;
     }
     html.vp-mobile-portrait #single-card-bomb-timer .bomb-clock-row {
-      min-height: 100px !important;
-      max-width: 260px;
+      min-height: 138px !important;
+      max-width: 300px;
       margin-left: auto;
       margin-right: auto;
-      gap: 0.75rem;
+      gap: 0.25rem;
     }
     html.vp-mobile-portrait #single-card-floating-ticker {
       margin-top: 0.35rem;
@@ -5169,23 +5445,23 @@
       aspect-ratio: 360 / 230;
     }
     html.vp-mobile-landscape.vp-puzzlaroo-active #single-card-bomb-timer {
-      width: clamp(176px, 29vw, 210px) !important;
-      min-width: 176px !important;
-      padding: 0.45rem 0.55rem !important;
-      gap: 0.3rem !important;
+      width: clamp(180px, 29vw, 214px) !important;
+      min-width: 180px !important;
+      padding: 0.4rem 0.5rem !important;
+      gap: 0.25rem !important;
     }
     html.vp-mobile-landscape.vp-puzzlaroo-active #single-card-bomb-timer .bomb-dur-col {
-      width: 58px !important;
+      width: 100% !important;
     }
     html.vp-mobile-landscape.vp-puzzlaroo-active #single-card-bomb-timer button {
-      min-height: 28px !important;
-      padding: 0.25rem 0.4rem !important;
-      font-size: 11px !important;
+      min-height: 26px !important;
+      padding: 0.22rem 0.32rem !important;
+      font-size: 10.5px !important;
     }
     html.vp-mobile-landscape.vp-puzzlaroo-active #bomb-toggle-btn,
     html.vp-mobile-landscape.vp-puzzlaroo-active #end-round-btn {
-      min-height: 36px !important;
-      font-size: 11.5px !important;
+      min-height: 34px !important;
+      font-size: 11px !important;
     }
     html.vp-mobile-landscape .tiktok-card-text {
       font-size: clamp(0.95rem, 2.5vw, 1.3rem) !important;
@@ -5195,40 +5471,44 @@
       min-height: 110px !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer {
-      width: 148px !important;
-      min-width: 142px;
-      padding: 0.42rem 0.48rem !important;
-      gap: 0.25rem !important;
+      width: 174px !important;
+      min-width: 168px;
+      padding: 0.36rem 0.44rem !important;
+      gap: 0.2rem !important;
       justify-content: space-between !important;
     }
+    html.vp-mobile-landscape #single-card-bomb-timer .clockomizer-speech-bubble {
+      font-size: 9px !important;
+      padding: 0.14rem 0.45rem !important;
+    }
     html.vp-mobile-landscape #single-card-bomb-timer #bomb-timer-display {
-      font-size: 1.25rem !important;
-      line-height: 1.05 !important;
+      font-size: 1.15rem !important;
+      line-height: 1 !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer #bomb-tension-status {
-      font-size: 9.5px !important;
+      font-size: 9px !important;
       margin-top: 0 !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer .bomb-clock-row {
-      min-height: 76px !important;
-      gap: 0.25rem !important;
+      min-height: 98px !important;
+      gap: 0.15rem !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer .bomb-dur-col {
-      width: 44px !important;
+      width: 100% !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer .clock-3d-stage {
-      width: 72px !important;
-      height: 72px !important;
+      width: 104px !important;
+      height: 100px !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer .clock-3d-rig,
     html.vp-mobile-landscape #single-card-bomb-timer .nellie-exploded-placeholder {
-      width: 64px !important;
-      height: 64px !important;
+      width: 100px !important;
+      height: 98px !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer button {
-      padding-top: 0.22rem !important;
-      padding-bottom: 0.22rem !important;
-      font-size: 10px !important;
+      padding-top: 0.2rem !important;
+      padding-bottom: 0.2rem !important;
+      font-size: 9.5px !important;
     }
     html.vp-mobile-landscape #bomb-toggle-btn,
     html.vp-mobile-landscape #end-round-btn {
@@ -5643,43 +5923,43 @@
       display: none !important;
     }
     html.vp-mazaroo-active #single-card-bomb-timer {
-      padding: 0.45rem 0.55rem !important;
-      gap: 0.28rem !important;
+      padding: 0.42rem 0.52rem !important;
+      gap: 0.24rem !important;
     }
     html.vp-mazaroo-active #single-card-bomb-timer .bomb-clock-row {
-      min-height: 82px !important;
+      min-height: 102px !important;
       margin-top: 0 !important;
       margin-bottom: 0 !important;
     }
     html.vp-mazaroo-active #single-card-bomb-timer .clock-3d-stage {
-      width: 78px !important;
-      height: 78px !important;
+      width: 108px !important;
+      height: 104px !important;
     }
     html.vp-mazaroo-active #single-card-bomb-timer .clock-3d-rig,
     html.vp-mazaroo-active #single-card-bomb-timer .nellie-exploded-placeholder {
-      width: 70px !important;
-      height: 70px !important;
+      width: 104px !important;
+      height: 100px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer {
       width: clamp(184px, 31vw, 224px) !important;
       min-width: 184px !important;
-      padding: 0.45rem 0.55rem !important;
-      gap: 0.3rem !important;
+      padding: 0.4rem 0.5rem !important;
+      gap: 0.24rem !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .bomb-clock-row {
-      min-height: 76px !important;
+      min-height: 98px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .clock-3d-stage {
-      width: 72px !important;
-      height: 72px !important;
+      width: 104px !important;
+      height: 100px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .clock-3d-rig,
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .nellie-exploded-placeholder {
-      width: 64px !important;
-      height: 64px !important;
+      width: 100px !important;
+      height: 98px !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer .bomb-dur-col {
-      width: 62px !important;
+      width: 100% !important;
     }
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-bomb-timer button {
       min-height: 28px !important;
@@ -5727,6 +6007,119 @@
     html.vp-mobile-landscape.vp-mazaroo-active #single-card-floating-ticker {
       display: none !important;
     }
+    /* Mazaroo In-Block Pacing (<= 10s: stays inside his block and paces back & forth!) */
+    .clock-3d-stage.clock-mazaroo-pace .clock-3d-tilt-wrap {
+      animation: clockMazarooPaceX 1.25s ease-in-out infinite !important;
+    }
+    .clock-3d-stage.clock-mazaroo-pace.clock-state-final .clock-3d-tilt-wrap {
+      animation: clockMazarooPaceX 0.72s ease-in-out infinite !important;
+    }
+    .clock-3d-stage.clock-mazaroo-pace .clock-floor-shadow {
+      animation: clockMazarooPaceShadow 1.25s ease-in-out infinite !important;
+    }
+    .clock-3d-stage.clock-mazaroo-pace.clock-state-final .clock-floor-shadow {
+      animation: clockMazarooPaceShadow 0.72s ease-in-out infinite !important;
+    }
+    @keyframes clockMazarooPaceX {
+      0%, 100% { transform: translateX(-26px) rotateZ(-5deg) translateY(0px); }
+      25% { transform: translateX(0px) rotateZ(4deg) translateY(-5px); }
+      50% { transform: translateX(26px) rotateZ(5deg) translateY(0px); }
+      75% { transform: translateX(0px) rotateZ(-4deg) translateY(-5px); }
+    }
+    @keyframes clockMazarooPaceShadow {
+      0%, 100% { transform: translateX(calc(-50% - 26px)) scaleX(0.95); }
+      50% { transform: translateX(calc(-50% + 26px)) scaleX(0.95); }
+    }
+    html.vp-mobile-landscape .clock-3d-stage.clock-mazaroo-pace .clock-3d-tilt-wrap {
+      animation-name: clockMazarooPaceXCompact !important;
+    }
+    @keyframes clockMazarooPaceXCompact {
+      0%, 100% { transform: translateX(-18px) rotateZ(-5deg) translateY(0px); }
+      25% { transform: translateX(0px) rotateZ(4deg) translateY(-3px); }
+      50% { transform: translateX(18px) rotateZ(5deg) translateY(0px); }
+      75% { transform: translateX(0px) rotateZ(-4deg) translateY(-3px); }
+    }
+
+    /* Escaped Console Pad + Roaming 10s Clockomizer Actor (Top of Card Patrol!) */
+    .clockomizer-escaped-pad {
+      position: absolute;
+      inset: 14px;
+      border-radius: 1.25rem;
+      border: 2px dashed rgba(251, 191, 36, 0.7);
+      background: radial-gradient(circle at center, rgba(244, 63, 94, 0.22) 0%, rgba(15, 23, 42, 0.72) 72%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
+      padding: 0.35rem;
+      animation: clockEscapedPadPulse 0.85s ease-in-out infinite alternate;
+    }
+    @keyframes clockEscapedPadPulse {
+      0% { border-color: rgba(251, 191, 36, 0.45); box-shadow: inset 0 0 12px rgba(244, 63, 94, 0.2); }
+      100% { border-color: rgba(251, 113, 133, 0.95); box-shadow: inset 0 0 22px rgba(244, 63, 94, 0.48); }
+    }
+    .clockomizer-roamer-actor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      will-change: transform;
+      transform-origin: center bottom;
+      filter: drop-shadow(0 10px 18px rgba(2, 6, 23, 0.82));
+    }
+    .clockomizer-roamer-slot {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clockomizer-roamer-slot .clock-3d-rig {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .clockomizer-roamer-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 7px;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, #f43f5e 0%, #f97316 100%);
+      color: #ffffff;
+      border: 1.5px solid #fef08a;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(244, 63, 94, 0.72);
+      pointer-events: none;
+      z-index: 6;
+    }
+    .clockomizer-roam-boom-ring {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      margin-top: -55px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.95) 0%, rgba(249, 115, 22, 0.8) 42%, rgba(244, 63, 94, 0) 74%);
+      border: 3px solid #fde047;
+      pointer-events: none;
+      z-index: 46;
+      animation: clockRoamBoomPop 0.56s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    }
+    @keyframes clockRoamBoomPop {
+      0% { transform: scale(0.25); opacity: 1; }
+      55% { transform: scale(1.45); opacity: 0.95; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .mazaroo-tilter-3d {
         transition: none !important;
@@ -5744,6 +6137,12 @@
 
   <div id="toast-container" class="fixed top-16 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
   <div id="round-start-float-layer" class="pointer-events-none fixed inset-0 z-[80] overflow-hidden"></div>
+  <div id="clockomizer-roamer-layer" class="pointer-events-none fixed inset-0 z-[44] overflow-hidden">
+    <div id="clockomizer-roamer-actor" class="hidden clockomizer-roamer-actor pointer-events-auto">
+      <span id="clockomizer-roamer-badge" class="clockomizer-roamer-badge">🔥 10s!</span>
+      <div id="clockomizer-roamer-slot" class="clockomizer-roamer-slot clock-fuse-lit clock-state-critical"></div>
+    </div>
+  </div>
 
   <!-- Collapsed Top Menu Restore Bar (Visible Only When Menu Is Collapsed) -->
   <div id="collapsed-menu-restore-bar" class="hidden relative z-40 w-full flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1.5 pb-1 px-2 sm:px-3 shrink-0">
@@ -6047,217 +6446,302 @@
       <div id="single-card-stage" class="w-full flex flex-col md:flex-row items-center md:items-stretch justify-center gap-3.5 py-0.5">
         <div id="topics-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 w-full py-1"></div>
 
-        <aside id="single-card-bomb-timer" class="hidden w-full md:w-[222px] shrink-0 overflow-hidden bg-white/95 dark:bg-slate-900/95 border-2 border-slate-300 dark:border-cyan-500/40 rounded-2xl p-2.5 sm:p-3 shadow-xl backdrop-blur-md flex flex-col items-center justify-between gap-2 transition-all duration-300">
-          <div class="w-full flex flex-col items-center text-center shrink-0">
-            <div id="game-round-tracker-badge" class="hidden w-full mb-1 px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-600/20 via-purple-600/20 to-pink-600/20 border border-indigo-400/40 text-[10px] font-black uppercase tracking-wider text-indigo-700 dark:text-cyan-300">
+        <aside id="single-card-bomb-timer" class="clockomizer-console-3d hidden w-full md:w-[244px] shrink-0 overflow-hidden border-2 rounded-3xl p-2.5 sm:p-3 shadow-2xl backdrop-blur-md flex flex-col items-center justify-between gap-1.5 transition-all duration-300">
+          <!-- Top Status Header + Playful Clockomizer Speech Bubble -->
+          <div class="w-full flex flex-col items-center text-center shrink-0 gap-1">
+            <div id="game-round-tracker-badge" class="hidden w-full px-2 py-0.5 rounded-lg bg-gradient-to-r from-indigo-500/30 via-purple-500/30 to-pink-500/30 border border-cyan-400/45 text-[10px] font-black uppercase tracking-wider text-cyan-200">
               Round 1/5 &bull; Q 1/1
             </div>
-            <div class="flex items-center justify-center gap-2">
-              <span id="bomb-timer-display" class="font-mono tabular-nums font-black text-2xl sm:text-[26px] tracking-wider text-slate-900 dark:text-white inline-block transition-colors leading-none">00:30</span>
+            <div id="clockomizer-speech-bubble" class="clockomizer-speech-bubble" aria-live="polite">
+              <span>🔥</span><span id="clockomizer-speech-text">Light my fuse!</span>
             </div>
-            <div id="bomb-tension-status" class="text-[10px] font-bold tracking-wide text-slate-500 dark:text-cyan-300/90 mt-0.5 transition-colors leading-tight">Ready to Answer</div>
-            <span id="bomb-boom-banner" class="hidden mt-1 px-2 py-0.5 rounded-md bg-rose-600 text-white font-black text-[9px] tracking-wider uppercase animate-bounce">BOOM! TIME&#39;S UP</span>
-            <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div id="bomb-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%;"></div>
-            </div>
+            <span id="bomb-boom-banner" class="hidden px-2.5 py-0.5 rounded-md bg-rose-600 text-white font-black text-[9.5px] tracking-wider uppercase animate-bounce shadow-lg">BOOM! TIME&#39;S UP</span>
           </div>
 
-          <div class="bomb-clock-row relative w-full flex items-center justify-between gap-2 my-0.5 min-h-[108px] px-1 shrink-0 select-none">
-            <div class="flex-1 flex items-center justify-center min-w-0 overflow-visible">
-              <div id="twin-bell-clock-wrapper" class="clock-3d-stage clock-state-idle" style="width:104px;height:104px;">
-                <div class="clock-floor-shadow"></div>
-                <svg id="twin-bell-clock-svg" onclick="toggleBombTimer()" title="Click clock to Start / Pause" viewBox="0 0 140 142" class="clock-3d-rig overflow-visible cursor-pointer" style="width:94px;height:94px;" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="clockBellGold3D" cx="35%" cy="28%" r="72%">
-                    <stop offset="0%" stop-color="#FFFBEB"/>
-                    <stop offset="28%" stop-color="#FDE047"/>
-                    <stop offset="68%" stop-color="#D97706"/>
-                    <stop offset="100%" stop-color="#78350F"/>
-                  </radialGradient>
-                  <linearGradient id="clockChrome3D" x1="15%" y1="10%" x2="85%" y2="90%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="32%" stop-color="#E2E8F0"/>
-                    <stop offset="68%" stop-color="#64748B"/>
-                    <stop offset="100%" stop-color="#1E293B"/>
-                  </linearGradient>
-                  <radialGradient id="clockBodyCrimson3D" cx="32%" cy="26%" r="75%">
-                    <stop offset="0%" stop-color="#FB7185"/>
-                    <stop offset="42%" stop-color="#E11D48"/>
-                    <stop offset="80%" stop-color="#9F1239"/>
-                    <stop offset="100%" stop-color="#4C0519"/>
-                  </radialGradient>
-                  <radialGradient id="clockDial3D" cx="46%" cy="38%" r="65%">
-                    <stop offset="0%" stop-color="#1E293B"/>
-                    <stop offset="65%" stop-color="#0F172A"/>
-                    <stop offset="100%" stop-color="#020617"/>
-                  </radialGradient>
-                  <radialGradient id="clockEyeWhite3D" cx="36%" cy="32%" r="70%">
-                    <stop offset="0%" stop-color="#FFFFFF"/>
-                    <stop offset="72%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#94A3B8"/>
-                  </radialGradient>
-                  <linearGradient id="clockHandBrass3D" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FEF08A"/>
-                    <stop offset="50%" stop-color="#F59E0B"/>
-                    <stop offset="100%" stop-color="#B45309"/>
-                  </linearGradient>
-                  <linearGradient id="clockSecondHand3D" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#FF2A85"/>
-                    <stop offset="55%" stop-color="#F43F5E"/>
-                    <stop offset="100%" stop-color="#FACC15"/>
-                  </linearGradient>
-                  <linearGradient id="clockGlassSheen" x1="18%" y1="12%" x2="72%" y2="75%">
-                    <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
-                    <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.06"/>
-                    <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-                  </linearGradient>
-                  <radialGradient id="clockSweat3D" cx="35%" cy="30%" r="70%">
-                    <stop offset="0%" stop-color="#E0F2FE"/>
-                    <stop offset="50%" stop-color="#38BDF8"/>
-                    <stop offset="100%" stop-color="#0284C7"/>
-                  </radialGradient>
-                </defs>
+          <!-- Centerpiece: 3D Interactive Fuse-Style Clockomizer Character -->
+          <div class="bomb-clock-row relative w-full flex flex-col items-center justify-center shrink-0 select-none overflow-visible">
+            <div id="twin-bell-clock-wrapper" class="clock-3d-stage clock-state-idle" style="width:168px;height:164px;">
+              <div class="clock-floor-shadow"></div>
+              <div id="clockomizer-escaped-pad" class="hidden clockomizer-escaped-pad pointer-events-none">
+                <span class="text-lg leading-none">💨</span>
+                <span class="text-[9px] font-black uppercase tracking-wider text-amber-300 leading-tight text-center">ON THE LOOSE!</span>
+              </div>
+              <div class="clock-3d-tilt-wrap">
+                <svg id="twin-bell-clock-svg" onclick="handleClockomizerFaceTap(event)" title="Tap Clockomizer to Ignite / Poke!" viewBox="0 0 210 215" class="clock-3d-rig overflow-visible cursor-pointer" style="width:164px;height:164px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="clockBellGold3D" cx="32%" cy="24%" r="74%">
+                      <stop offset="0%" stop-color="#FFFBEB"/>
+                      <stop offset="26%" stop-color="#FDE047"/>
+                      <stop offset="66%" stop-color="#D97706"/>
+                      <stop offset="100%" stop-color="#78350F"/>
+                    </radialGradient>
+                    <linearGradient id="clockChrome3D" x1="12%" y1="8%" x2="88%" y2="92%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="30%" stop-color="#E2E8F0"/>
+                      <stop offset="68%" stop-color="#64748B"/>
+                      <stop offset="100%" stop-color="#0F172A"/>
+                    </linearGradient>
+                    <radialGradient id="clockBodyCrimson3D" cx="30%" cy="24%" r="76%">
+                      <stop offset="0%" stop-color="#FB7185"/>
+                      <stop offset="36%" stop-color="#E11D48"/>
+                      <stop offset="72%" stop-color="#881337"/>
+                      <stop offset="100%" stop-color="#2E0412"/>
+                    </radialGradient>
+                    <radialGradient id="clockIronRim3D" cx="35%" cy="25%" r="75%">
+                      <stop offset="0%" stop-color="#475569"/>
+                      <stop offset="45%" stop-color="#1E293B"/>
+                      <stop offset="100%" stop-color="#020617"/>
+                    </radialGradient>
+                    <radialGradient id="clockDial3D" cx="44%" cy="35%" r="68%">
+                      <stop offset="0%" stop-color="#1E293B"/>
+                      <stop offset="64%" stop-color="#0F172A"/>
+                      <stop offset="100%" stop-color="#020617"/>
+                    </radialGradient>
+                    <radialGradient id="clockHeatFlushGrad" cx="50%" cy="52%" r="55%">
+                      <stop offset="0%" stop-color="#FB923C" stop-opacity="0.95"/>
+                      <stop offset="52%" stop-color="#EF4444" stop-opacity="0.72"/>
+                      <stop offset="100%" stop-color="#991B1B" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="clockEyeWhite3D" cx="35%" cy="30%" r="72%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="70%" stop-color="#E2E8F0"/>
+                      <stop offset="100%" stop-color="#94A3B8"/>
+                    </radialGradient>
+                    <linearGradient id="clockHandBrass3D" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FEF08A"/>
+                      <stop offset="50%" stop-color="#F59E0B"/>
+                      <stop offset="100%" stop-color="#B45309"/>
+                    </linearGradient>
+                    <linearGradient id="clockSecondHand3D" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FF2A85"/>
+                      <stop offset="55%" stop-color="#F43F5E"/>
+                      <stop offset="100%" stop-color="#FACC15"/>
+                    </linearGradient>
+                    <linearGradient id="clockGlassSheen" x1="15%" y1="10%" x2="72%" y2="75%">
+                      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.32"/>
+                      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+                      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="clockSweat3D" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#E0F2FE"/>
+                      <stop offset="50%" stop-color="#38BDF8"/>
+                      <stop offset="100%" stop-color="#0284C7"/>
+                    </radialGradient>
+                    <radialGradient id="clockFuseHaloGrad" cx="50%" cy="50%" r="55%">
+                      <stop offset="0%" stop-color="#FFFFFF"/>
+                      <stop offset="32%" stop-color="#FEF08A"/>
+                      <stop offset="68%" stop-color="#F97316" stop-opacity="0.85"/>
+                      <stop offset="100%" stop-color="#EF4444" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="clockFuseRopeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#92400E"/>
+                      <stop offset="45%" stop-color="#D97706"/>
+                      <stop offset="100%" stop-color="#FDE68A"/>
+                    </linearGradient>
+                    <mask id="clockFuseBurnMask">
+                      <path id="clock-fuse-mask-path" d="M105 56 C105 33, 121 15, 145 17 C165 19, 178 33, 189 24" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" fill="none"/>
+                    </mask>
+                  </defs>
 
-                <!-- Ringing Sound Waves -->
-                <g id="clock-waves-left" class="opacity-30">
-                  <path d="M18 42C9 53 9 72 18 84" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M10 35C-2 51 -2 74 10 90" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round"/>
-                </g>
-                <g id="clock-waves-right" class="opacity-30">
-                  <path d="M122 42C131 53 131 72 122 84" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
-                  <path d="M130 35C142 51 142 74 130 90" stroke="#F43F5E" stroke-width="2.5" stroke-linecap="round"/>
-                </g>
-
-                <!-- Panic Steam Puffs -->
-                <g class="clock-steam-group">
-                  <g class="clock-steam-left">
-                    <circle cx="23" cy="54" r="5" fill="#F8FAFC" opacity="0.85"/>
-                    <circle cx="17" cy="49" r="3.8" fill="#E2E8F0" opacity="0.8"/>
+                  <!-- Ringing Sound Waves -->
+                  <g id="clock-waves-left" class="opacity-30 pointer-events-none">
+                    <path d="M24 88 C10 104 10 134 24 150" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M13 78 C-4 102 -4 138 13 160" stroke="#F43F5E" stroke-width="2.8" stroke-linecap="round"/>
                   </g>
-                  <g class="clock-steam-right">
-                    <circle cx="117" cy="54" r="5" fill="#F8FAFC" opacity="0.85"/>
-                    <circle cx="123" cy="49" r="3.8" fill="#E2E8F0" opacity="0.8"/>
-                  </g>
-                </g>
-
-                <!-- Grounded 3D Brass & Rubber Legs -->
-                <g class="clock-leg-left">
-                  <path d="M49 109 L38 124" stroke="url(#clockChrome3D)" stroke-width="6.5" stroke-linecap="round"/>
-                  <ellipse cx="36" cy="126" rx="7" ry="3.6" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                  <ellipse cx="35" cy="125" rx="3" ry="1.2" fill="#94A3B8" opacity="0.6"/>
-                </g>
-                <g class="clock-leg-right">
-                  <path d="M91 109 L102 124" stroke="url(#clockChrome3D)" stroke-width="6.5" stroke-linecap="round"/>
-                  <ellipse cx="104" cy="126" rx="7" ry="3.6" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.2"/>
-                  <ellipse cx="103" cy="125" rx="3" ry="1.2" fill="#94A3B8" opacity="0.6"/>
-                </g>
-
-                <!-- Top Carry Ring Handle & Post -->
-                <circle cx="70" cy="13.5" r="7.5" stroke="url(#clockBellGold3D)" stroke-width="3.6"/>
-                <rect x="67.2" y="19" width="5.6" height="14" rx="2.5" fill="url(#clockChrome3D)" stroke="#0F172A" stroke-width="0.6"/>
-
-                <!-- Left & Right 3D Metallic Twin Bells -->
-                <g class="clock-bell-left">
-                  <line x1="48" y1="36" x2="43" y2="44" stroke="url(#clockChrome3D)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M24 44 C21 30, 32 18, 46 21 C54 23, 58 29, 58 35 Z" transform="rotate(-18 41 32)" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1"/>
-                  <path d="M30 33 C33 26, 40 23, 47 25" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round" opacity="0.75" transform="rotate(-18 41 32)"/>
-                  <circle cx="34" cy="23" r="2.2" fill="url(#clockChrome3D)" stroke="#475569" stroke-width="0.6"/>
-                </g>
-                <g class="clock-bell-right">
-                  <line x1="92" y1="36" x2="97" y2="44" stroke="url(#clockChrome3D)" stroke-width="4" stroke-linecap="round"/>
-                  <path d="M82 35 C82 29, 86 23, 94 21 C108 18, 119 30, 116 44 Z" transform="rotate(18 99 32)" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1"/>
-                  <path d="M93 25 C100 23, 107 26, 110 33" stroke="#FFFBEB" stroke-width="2" stroke-linecap="round" opacity="0.75" transform="rotate(18 99 32)"/>
-                  <circle cx="106" cy="23" r="2.2" fill="url(#clockChrome3D)" stroke="#475569" stroke-width="0.6"/>
-                </g>
-
-                <!-- Center Spring-Loaded Striker Hammer -->
-                <g class="clock-striker-hammer">
-                  <line x1="70" y1="34" x2="70" y2="19" stroke="url(#clockChrome3D)" stroke-width="2.6" stroke-linecap="round"/>
-                  <ellipse cx="70" cy="18" rx="4.5" ry="3.2" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="0.8"/>
-                </g>
-
-                <!-- Side Winding Knobs / Bolts -->
-                <rect x="20" y="72" width="7" height="8" rx="2" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="0.8"/>
-                <rect x="113" y="72" width="7" height="8" rx="2" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="0.8"/>
-
-                <!-- 3D Extruded Clock Housing + Chrome Bezel -->
-                <circle cx="70" cy="79" r="44.5" fill="#1E1B4B" opacity="0.6"/>
-                <circle cx="70" cy="76" r="44" fill="url(#clockBodyCrimson3D)" stroke="#4C0519" stroke-width="1.2"/>
-                <circle cx="70" cy="76" r="40.5" fill="url(#clockChrome3D)" stroke="#334155" stroke-width="1"/>
-                <circle cx="70" cy="76" r="37.5" fill="url(#clockDial3D)" stroke="#020617" stroke-width="1.5"/>
-
-                <!-- Dynamic SVG Countdown Progress Ring -->
-                <circle cx="70" cy="76" r="39" stroke="rgba(15,23,42,0.45)" stroke-width="2.8"/>
-                <circle id="clock-countdown-arc" cx="70" cy="76" r="39" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" stroke-dasharray="245.04" stroke-dashoffset="0" transform="rotate(-90 70 76)"/>
-
-                <!-- Realistic Mechanical Dial Ticks (60 fine + 12 major markers) -->
-                <circle cx="70" cy="76" r="33.5" stroke="#94A3B8" stroke-width="2.2" stroke-dasharray="0.9 2.608" opacity="0.55"/>
-                <circle cx="70" cy="76" r="33" stroke="#F8FAFC" stroke-width="4.2" stroke-dasharray="1.6 15.678" opacity="0.9"/>
-
-                <!-- Expressive 3D Caricature Clock Face (Eyes, Brows, Mouth, Sweat) -->
-                <g>
-                  <!-- Left & Right 3D Eyes -->
-                  <ellipse cx="57" cy="63" rx="6.6" ry="7.4" fill="url(#clockEyeWhite3D)" stroke="#0F172A" stroke-width="1.1"/>
-                  <ellipse cx="83" cy="63" rx="6.6" ry="7.4" fill="url(#clockEyeWhite3D)" stroke="#0F172A" stroke-width="1.1"/>
-                  <g class="clock-pupils">
-                    <circle cx="58" cy="63.5" r="3.2" fill="#0F172A"/>
-                    <circle cx="84" cy="63.5" r="3.2" fill="#0F172A"/>
-                    <circle cx="56.8" cy="61.8" r="1.2" fill="#FFFFFF"/>
-                    <circle cx="82.8" cy="61.8" r="1.2" fill="#FFFFFF"/>
+                  <g id="clock-waves-right" class="opacity-30 pointer-events-none">
+                    <path d="M186 88 C200 104 200 134 186 150" stroke="#38BDF8" stroke-width="3.6" stroke-linecap="round"/>
+                    <path d="M197 78 C214 102 214 138 197 160" stroke="#F43F5E" stroke-width="2.8" stroke-linecap="round"/>
                   </g>
 
-                  <!-- Eyebrows (Calm / Hurry / Panic) -->
-                  <g class="clock-brows-calm">
-                    <path d="M50 53.5 Q57 49.5 64 53" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M76 53 Q83 49.5 90 53.5" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
-                  </g>
-                  <g class="clock-brows-hurry">
-                    <path d="M50 51.5 Q57 53 64 55.5" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/>
-                    <path d="M90 51.5 Q83 53 76 55.5" stroke="#FACC15" stroke-width="2.6" stroke-linecap="round"/>
-                  </g>
-                  <g class="clock-brows-panic">
-                    <path d="M49 50 L65 56.5" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>
-                    <path d="M91 50 L75 56.5" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>
-                  </g>
-
-                  <!-- Mouths (Calm Smirk / Nervous O / Panic Gritted Teeth) -->
-                  <g class="clock-mouth-calm">
-                    <path d="M59 91 Q70 98 81 91" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-                  </g>
-                  <g class="clock-mouth-nervous">
-                    <ellipse cx="70" cy="93.5" rx="5.5" ry="4.4" fill="#020617" stroke="#FBBF24" stroke-width="1.8"/>
-                  </g>
-                  <g class="clock-mouth-panic">
-                    <rect x="57.5" y="89" width="25" height="9.5" rx="4.2" fill="#FFFFFF" stroke="#FB7185" stroke-width="1.6"/>
-                    <line x1="63.5" y1="89.5" x2="63.5" y2="98" stroke="#334155" stroke-width="1"/>
-                    <line x1="70" y1="89.5" x2="70" y2="98" stroke="#334155" stroke-width="1"/>
-                    <line x1="76.5" y1="89.5" x2="76.5" y2="98" stroke="#334155" stroke-width="1"/>
-                    <line x1="58.5" y1="93.8" x2="81.5" y2="93.8" stroke="#334155" stroke-width="1"/>
+                  <!-- Pressurized Steam Jets from Brass Side Valves -->
+                  <g class="clock-steam-group pointer-events-none">
+                    <g class="clock-steam-left">
+                      <circle cx="29" cy="116" r="7" fill="#F8FAFC" opacity="0.88"/>
+                      <circle cx="19" cy="109" r="5" fill="#E2E8F0" opacity="0.82"/>
+                      <circle cx="12" cy="103" r="3.5" fill="#CBD5E1" opacity="0.72"/>
+                    </g>
+                    <g class="clock-steam-right">
+                      <circle cx="181" cy="116" r="7" fill="#F8FAFC" opacity="0.88"/>
+                      <circle cx="191" cy="109" r="5" fill="#E2E8F0" opacity="0.82"/>
+                      <circle cx="198" cy="103" r="3.5" fill="#CBD5E1" opacity="0.72"/>
+                    </g>
                   </g>
 
-                  <!-- Animated Sweat Drop -->
-                  <g class="clock-face-sweat">
-                    <path d="M97 54 C97 54, 101 60, 101 62.5 C101 64.8, 99.2 66.5, 97 66.5 C94.8 66.5, 93 64.8, 93 62.5 C93 60, 97 54, 97 54 Z" fill="url(#clockSweat3D)" stroke="#E0F2FE" stroke-width="0.7"/>
+                  <!-- LIVE BURNING BRAIDED ROPE FUSE (Mounted into Brass Crown Collar) -->
+                  <g id="clock-fuse-group" class="pointer-events-none">
+                    <!-- Subtle charred ghost path showing original fuse curve -->
+                    <path id="clock-fuse-char" d="M105 56 C105 33, 121 15, 145 17 C165 19, 178 33, 189 24" stroke="rgba(148,163,184,0.22)" stroke-width="5" stroke-linecap="round" stroke-dasharray="3 5" fill="none"/>
+                    <!-- Thick woven rope core + braid texture + highlight (burns down dynamically via mask!) -->
+                    <g mask="url(#clockFuseBurnMask)">
+                      <path id="clock-fuse-path" d="M105 56 C105 33, 121 15, 145 17 C165 19, 178 33, 189 24" stroke="url(#clockFuseRopeGrad)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+                      <path id="clock-fuse-braid" d="M105 56 C105 33, 121 15, 145 17 C165 19, 178 33, 189 24" stroke="#451A03" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2.5 5.5" opacity="0.65" fill="none"/>
+                      <path id="clock-fuse-hi" d="M105 56 C105 33, 121 15, 145 17 C165 19, 178 33, 189 24" stroke="#FEF9C3" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="3 7" opacity="0.7" fill="none"/>
+                    </g>
+
+                    <!-- Live Moving Sparkler Flame Tip (positioned via getPointAtLength!) -->
+                    <g id="clock-fuse-spark-rig" transform="translate(189 24)">
+                      <circle class="clock-fuse-smoke" cx="0" cy="-4" r="5" fill="#CBD5E1" opacity="0"/>
+                      <circle class="clock-fuse-flame-halo" cx="0" cy="0" r="18" fill="url(#clockFuseHaloGrad)"/>
+                      <g class="clock-fuse-star">
+                        <polygon points="0,-13 2.8,-3.2 12.5,-4.5 4.2,1.6 8.5,11 0,4.5 -8.5,11 -4.2,1.6 -12.5,-4.5 -2.8,-3.2" fill="#FDE047" stroke="#F97316" stroke-width="0.8"/>
+                      </g>
+                      <circle cx="0" cy="0" r="4.6" fill="#FFFFFF"/>
+                      <!-- Sputtering Spark Droplets -->
+                      <circle class="clock-fuse-spark clock-fuse-spark-1" cx="0" cy="0" r="2.6" fill="#FEF08A"/>
+                      <circle class="clock-fuse-spark clock-fuse-spark-2" cx="0" cy="0" r="2.2" fill="#FB923C"/>
+                      <circle class="clock-fuse-spark clock-fuse-spark-3" cx="0" cy="0" r="2.1" fill="#FDE047"/>
+                      <circle class="clock-fuse-spark clock-fuse-spark-4" cx="0" cy="0" r="2.4" fill="#F43F5E"/>
+                      <circle class="clock-fuse-spark clock-fuse-spark-5" cx="0" cy="0" r="2.5" fill="#FFFFFF"/>
+                    </g>
                   </g>
-                </g>
 
-                <!-- Chunky 3D Hour/Minute Hand + Sweeping Second Hand -->
-                <line x1="70" y1="76" x2="54" y2="66" stroke="url(#clockHandBrass3D)" stroke-width="3.6" stroke-linecap="round" opacity="0.88"/>
-                <g id="clock-second-hand" transform="rotate(0 70 76)">
-                  <line x1="70" y1="87" x2="70" y2="41" stroke="url(#clockSecondHand3D)" stroke-width="3.2" stroke-linecap="round"/>
-                  <polygon points="70,38 67.2,45 72.8,45" fill="#FACC15"/>
-                  <circle cx="70" cy="86" r="2.2" fill="#FACC15"/>
-                </g>
+                  <!-- Heavy Grounded 3D Metallic Legs & Rubber Boots -->
+                  <g class="clock-leg-left">
+                    <path d="M74 176 L58 197" stroke="url(#clockChrome3D)" stroke-width="9" stroke-linecap="round"/>
+                    <ellipse cx="55" cy="199" rx="11.5" ry="5.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <ellipse cx="53" cy="197.5" rx="4.5" ry="1.8" fill="#94A3B8" opacity="0.65"/>
+                  </g>
+                  <g class="clock-leg-right">
+                    <path d="M136 176 L152 197" stroke="url(#clockChrome3D)" stroke-width="9" stroke-linecap="round"/>
+                    <ellipse cx="155" cy="199" rx="11.5" ry="5.5" fill="#0F172A" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <ellipse cx="153" cy="197.5" rx="4.5" ry="1.8" fill="#94A3B8" opacity="0.65"/>
+                  </g>
 
-                <!-- Center 3D Brass Cap -->
-                <circle cx="70" cy="76" r="5" fill="url(#clockBellGold3D)" stroke="#FFFBEB" stroke-width="1"/>
+                  <!-- Brass Fuse Collar Crown (Screwed into Top of Bomb-Clock) -->
+                  <g>
+                    <rect x="93" y="54" width="24" height="14" rx="4" fill="url(#clockIronRim3D)" stroke="#94A3B8" stroke-width="1.2"/>
+                    <rect x="96" y="48" width="18" height="9" rx="3" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1"/>
+                    <circle cx="99.5" cy="61" r="1.4" fill="#CBD5E1"/>
+                    <circle cx="110.5" cy="61" r="1.4" fill="#CBD5E1"/>
+                  </g>
 
-                <!-- Curved Glass Crystal Reflection -->
-                <path d="M39 62 C44 43, 66 36, 86 41 C68 42, 49 52, 41 72 Z" fill="url(#clockGlassSheen)" pointer-events="none"/>
-              </svg>
+                  <!-- Clickable Left & Right 3D Metallic Twin Bells (Tap to CLANG!) -->
+                  <g id="clock-bell-left-btn" class="clock-bell-left" onclick="triggerClockomizerBellClang(event, 'left')">
+                    <line x1="72" y1="74" x2="64" y2="85" stroke="url(#clockChrome3D)" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M35 84 C31 64, 48 47, 68 52 C80 55, 86 63, 86 72 Z" transform="rotate(-18 61 68)" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1.4"/>
+                    <path d="M44 69 C49 59, 59 55, 70 58" stroke="#FFFBEB" stroke-width="2.8" stroke-linecap="round" opacity="0.82" transform="rotate(-18 61 68)"/>
+                    <circle cx="51" cy="54" r="3" fill="url(#clockChrome3D)" stroke="#475569" stroke-width="0.8"/>
+                  </g>
+                  <g id="clock-bell-right-btn" class="clock-bell-right" onclick="triggerClockomizerBellClang(event, 'right')">
+                    <line x1="138" y1="74" x2="146" y2="85" stroke="url(#clockChrome3D)" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M124 72 C124 63, 130 55, 142 52 C162 47, 179 64, 175 84 Z" transform="rotate(18 149 68)" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1.4"/>
+                    <path d="M140 58 C151 55, 161 59, 166 69" stroke="#FFFBEB" stroke-width="2.8" stroke-linecap="round" opacity="0.82" transform="rotate(18 149 68)"/>
+                    <circle cx="159" cy="54" r="3" fill="url(#clockChrome3D)" stroke="#475569" stroke-width="0.8"/>
+                  </g>
 
-              <div id="clock-nellie-placeholder" onclick="resetBombTimer(false)" title="Click broken clock to reset" class="hidden absolute inset-0 flex flex-col items-center justify-center cursor-pointer z-10 group">
-                <svg viewBox="0 0 140 132" class="w-32 h-32 overflow-visible nellie-exploded-placeholder group-hover:scale-105 transition-transform" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Center Spring-Loaded Striker Hammer -->
+                  <g class="clock-striker-hammer pointer-events-none">
+                    <line x1="105" y1="68" x2="105" y2="48" stroke="url(#clockChrome3D)" stroke-width="3.2" stroke-linecap="round"/>
+                    <ellipse cx="105" cy="46.5" rx="6" ry="4" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1"/>
+                  </g>
+
+                  <!-- Side Brass Pressure Valves (Steam shoots from here!) -->
+                  <g>
+                    <rect x="30" y="114" width="11" height="12" rx="3" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1"/>
+                    <rect x="25" y="116.5" width="6" height="7" rx="2" fill="url(#clockChrome3D)" stroke="#334155" stroke-width="0.8"/>
+                    <rect x="169" y="114" width="11" height="12" rx="3" fill="url(#clockBellGold3D)" stroke="#78350F" stroke-width="1"/>
+                    <rect x="179" y="116.5" width="6" height="7" rx="2" fill="url(#clockChrome3D)" stroke="#334155" stroke-width="0.8"/>
+                  </g>
+
+                  <!-- 3D Extruded Glossy Iron-Crimson Bomb-Clock Chassis + Riveted Bezel -->
+                  <circle cx="105" cy="131" r="65" fill="#020617" opacity="0.72"/>
+                  <circle cx="105" cy="126" r="64" fill="url(#clockBodyCrimson3D)" stroke="#4C0519" stroke-width="1.8"/>
+                  <!-- Glossy 3D outer metallic rim highlight -->
+                  <path d="M56 96 A58 58 0 0 1 154 96" stroke="#FDA4AF" stroke-width="2.5" stroke-linecap="round" opacity="0.45" fill="none"/>
+                  <!-- Rivet Studs around the crimson chassis -->
+                  <circle cx="52" cy="100" r="2.2" fill="#FDE047" stroke="#78350F" stroke-width="0.7"/>
+                  <circle cx="158" cy="100" r="2.2" fill="#FDE047" stroke="#78350F" stroke-width="0.7"/>
+                  <circle cx="52" cy="152" r="2.2" fill="#FDE047" stroke="#78350F" stroke-width="0.7"/>
+                  <circle cx="158" cy="152" r="2.2" fill="#FDE047" stroke="#78350F" stroke-width="0.7"/>
+
+                  <!-- Recessed Chrome Bezel + Deep Dial Face -->
+                  <circle cx="105" cy="126" r="57" fill="url(#clockChrome3D)" stroke="#334155" stroke-width="1.3"/>
+                  <circle cx="105" cy="126" r="52.5" fill="url(#clockDial3D)" stroke="#020617" stroke-width="2"/>
+
+                  <!-- Dynamic Internal Heat Flush (glows red-orange when fuse gets short!) -->
+                  <circle id="clock-heat-flush" cx="105" cy="126" r="52" fill="url(#clockHeatFlushGrad)" pointer-events="none"/>
+
+                  <!-- Dynamic SVG Countdown Progress Ring -->
+                  <circle cx="105" cy="126" r="54.5" stroke="rgba(15,23,42,0.55)" stroke-width="3.6"/>
+                  <circle id="clock-countdown-arc" cx="105" cy="126" r="54.5" stroke="#22D3EE" stroke-width="4" stroke-linecap="round" stroke-dasharray="342.43" stroke-dashoffset="0" transform="rotate(-90 105 126)"/>
+
+                  <!-- Realistic Mechanical Dial Ticks -->
+                  <circle cx="105" cy="126" r="46.5" stroke="#94A3B8" stroke-width="2.4" stroke-dasharray="1.1 3.76" opacity="0.52"/>
+                  <circle cx="105" cy="126" r="46" stroke="#F8FAFC" stroke-width="4.8" stroke-dasharray="2 22.08" opacity="0.92"/>
+
+                  <!-- Expressive 3D Pixar-Style Caricature Face -->
+                  <g>
+                    <!-- Big Glossy 3D Eyes -->
+                    <ellipse cx="85" cy="109" rx="10.2" ry="11.4" fill="url(#clockEyeWhite3D)" stroke="#0F172A" stroke-width="1.5"/>
+                    <ellipse cx="125" cy="109" rx="10.2" ry="11.4" fill="url(#clockEyeWhite3D)" stroke="#0F172A" stroke-width="1.5"/>
+                    <!-- Live Pointer-Tracking Pupils -->
+                    <g id="clock-pupils-track" class="clock-pupils">
+                      <circle cx="86.5" cy="110" r="5" fill="#0F172A"/>
+                      <circle cx="126.5" cy="110" r="5" fill="#0F172A"/>
+                      <circle cx="86.5" cy="110" r="2.2" fill="#38BDF8" opacity="0.38"/>
+                      <circle cx="126.5" cy="110" r="2.2" fill="#38BDF8" opacity="0.38"/>
+                      <circle cx="84.5" cy="107.6" r="1.9" fill="#FFFFFF"/>
+                      <circle cx="124.5" cy="107.6" r="1.9" fill="#FFFFFF"/>
+                      <circle cx="88.5" cy="112" r="0.9" fill="#FFFFFF" opacity="0.8"/>
+                      <circle cx="128.5" cy="112" r="0.9" fill="#FFFFFF" opacity="0.8"/>
+                    </g>
+
+                    <!-- Eyebrows (Calm / Hurry / Panic) -->
+                    <g class="clock-brows-calm">
+                      <path d="M74 95 Q85 89 96 94.5" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round"/>
+                      <path d="M114 94.5 Q125 89 136 95" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round"/>
+                    </g>
+                    <g class="clock-brows-hurry">
+                      <path d="M73 92 Q85 95 96 99" stroke="#FACC15" stroke-width="3.8" stroke-linecap="round"/>
+                      <path d="M137 92 Q125 95 114 99" stroke="#FACC15" stroke-width="3.8" stroke-linecap="round"/>
+                    </g>
+                    <g class="clock-brows-panic">
+                      <path d="M72 89 L97 100.5" stroke="#FB7185" stroke-width="4.4" stroke-linecap="round"/>
+                      <path d="M138 89 L113 100.5" stroke="#FB7185" stroke-width="4.4" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Mouths (Calm Cheeky Grin / Nervous O / Panic Chattering Teeth) -->
+                    <g class="clock-mouth-calm">
+                      <path d="M88 148 Q105 159 122 148" stroke="#38BDF8" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+                      <path d="M94 150.5 Q105 156 116 150.5" stroke="#BAE6FD" stroke-width="1.3" stroke-linecap="round" opacity="0.65" fill="none"/>
+                    </g>
+                    <g class="clock-mouth-nervous">
+                      <ellipse cx="105" cy="151" rx="8.5" ry="6.8" fill="#020617" stroke="#FBBF24" stroke-width="2.4"/>
+                      <ellipse cx="105" cy="154" rx="4.2" ry="2.2" fill="#F43F5E" opacity="0.8"/>
+                    </g>
+                    <g class="clock-mouth-panic">
+                      <rect x="85" y="144" width="40" height="14.5" rx="6.2" fill="#FFFFFF" stroke="#FB7185" stroke-width="2.2"/>
+                      <line x1="95" y1="145" x2="95" y2="157.5" stroke="#334155" stroke-width="1.4"/>
+                      <line x1="105" y1="145" x2="105" y2="157.5" stroke="#334155" stroke-width="1.4"/>
+                      <line x1="115" y1="145" x2="115" y2="157.5" stroke="#334155" stroke-width="1.4"/>
+                      <line x1="86.5" y1="151.2" x2="123.5" y2="151.2" stroke="#334155" stroke-width="1.4"/>
+                    </g>
+
+                    <!-- Animated Sweat Drops -->
+                    <g class="clock-face-sweat">
+                      <path d="M144 96 C144 96, 150 105, 150 108.8 C150 112, 147.3 114.5, 144 114.5 C140.7 114.5, 138 112, 138 108.8 C138 105, 144 96, 144 96 Z" fill="url(#clockSweat3D)" stroke="#E0F2FE" stroke-width="1"/>
+                    </g>
+                  </g>
+
+                  <!-- Chunky 3D Hour/Minute Hand + Sweeping Second Hand -->
+                  <line x1="105" y1="126" x2="82" y2="113" stroke="url(#clockHandBrass3D)" stroke-width="4.6" stroke-linecap="round" opacity="0.88"/>
+                  <g id="clock-second-hand" transform="rotate(0 105 126)">
+                    <line x1="105" y1="142" x2="105" y2="79" stroke="url(#clockSecondHand3D)" stroke-width="3.8" stroke-linecap="round"/>
+                    <polygon points="105,74 100.8,84 109.2,84" fill="#FACC15"/>
+                    <circle cx="105" cy="140" r="3" fill="#FACC15"/>
+                  </g>
+
+                  <!-- Center 3D Brass Nose/Cap -->
+                  <circle cx="105" cy="126" r="6.8" fill="url(#clockBellGold3D)" stroke="#FFFBEB" stroke-width="1.3"/>
+
+                  <!-- Curved 3D Crystal Glass Dome Reflection -->
+                  <path d="M60 106 C68 79, 99 69, 129 76 C103 78, 75 92, 64 121 Z" fill="url(#clockGlassSheen)" pointer-events="none"/>
+                </svg>
+              </div>
+
+              <!-- Shattered & Smoking Exploded Clockomizer (Tap to Rebuild!) -->
+              <div id="clock-nellie-placeholder" onclick="resetBombTimer(false)" title="Tap shattered Clockomizer to rebuild!" class="hidden absolute inset-0 flex flex-col items-center justify-center cursor-pointer z-10 group">
+                <svg viewBox="0 0 160 155" class="w-40 h-40 overflow-visible nellie-exploded-placeholder group-hover:scale-105 transition-transform" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
                     <radialGradient id="brokenGold3D" cx="35%" cy="30%" r="70%">
                       <stop offset="0%" stop-color="#FEF08A"/>
@@ -6276,91 +6760,98 @@
                     </linearGradient>
                   </defs>
 
-                  <!-- Scorch Mark Shadow -->
-                  <ellipse cx="70" cy="119" rx="46" ry="8" fill="#020617" opacity="0.68"/>
-                  <ellipse cx="70" cy="118" rx="34" ry="5" fill="#F43F5E" opacity="0.18"/>
+                  <ellipse cx="80" cy="140" rx="54" ry="9" fill="#020617" opacity="0.75"/>
+                  <ellipse cx="80" cy="139" rx="38" ry="6" fill="#F43F5E" opacity="0.24"/>
 
-                  <!-- Rising Cartoon Smoke Wisps -->
-                  <circle cx="46" cy="24" r="5" fill="#CBD5E1" opacity="0.45"/>
-                  <circle cx="96" cy="20" r="6" fill="#94A3B8" opacity="0.4"/>
-                  <circle cx="88" cy="11" r="4" fill="#E2E8F0" opacity="0.35"/>
+                  <!-- Rising Smoke Plumes from Burned Fuse Collar -->
+                  <circle cx="52" cy="28" r="6" fill="#CBD5E1" opacity="0.48"/>
+                  <circle cx="110" cy="24" r="7" fill="#94A3B8" opacity="0.44"/>
+                  <circle cx="96" cy="13" r="5" fill="#E2E8F0" opacity="0.38"/>
 
-                  <!-- Popped-out Coiled Metal Spring -->
-                  <path d="M68 54 C54 49, 86 43, 66 37 C52 32, 86 26, 68 20 C58 16, 80 12, 70 8" stroke="url(#brokenGold3D)" stroke-width="2.8" stroke-linecap="round" fill="none"/>
-                  <circle cx="70" cy="7.5" r="3.2" fill="url(#brokenGold3D)" stroke="#451A03" stroke-width="0.8"/>
+                  <!-- Popped-out Coiled Brass Spring + Scorched Fuse Stub -->
+                  <path d="M78 64 C62 58, 98 51, 75 44 C59 38, 98 31, 78 24 C67 19, 91 14, 80 10" stroke="url(#brokenGold3D)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                  <circle cx="80" cy="9" r="3.8" fill="url(#brokenGold3D)" stroke="#451A03" stroke-width="0.9"/>
 
-                  <!-- Shattered Tilted Main Clock Body -->
-                  <g transform="rotate(-14 70 82)">
-                    <circle cx="70" cy="83" r="34" fill="url(#brokenCrimson3D)" stroke="#4C0519" stroke-width="1.3"/>
-                    <circle cx="70" cy="83" r="30" fill="url(#brokenChrome3D)" stroke="#334155" stroke-width="1"/>
-                    <circle cx="70" cy="83" r="27" fill="#0F172A" stroke="#020617" stroke-width="1.2"/>
+                  <!-- Shattered Tilted Main Bomb-Clock Body -->
+                  <g transform="rotate(-14 80 96)">
+                    <circle cx="80" cy="97" r="40" fill="url(#brokenCrimson3D)" stroke="#4C0519" stroke-width="1.5"/>
+                    <circle cx="80" cy="97" r="35" fill="url(#brokenChrome3D)" stroke="#334155" stroke-width="1.2"/>
+                    <circle cx="80" cy="97" r="31.5" fill="#0F172A" stroke="#020617" stroke-width="1.4"/>
 
-                    <!-- Missing Broken Chip Bite at Top-Right -->
-                    <polygon points="86,52 104,64 94,76 82,66" fill="#0F172A" opacity="0.92"/>
-                    <polygon points="88,53 102,63 95,69 85,61" fill="#F43F5E" opacity="0.25"/>
+                    <polygon points="99,61 120,75 108,89 94,77" fill="#0F172A" opacity="0.94"/>
+                    <polygon points="101,62 117,74 109,81 98,71" fill="#F43F5E" opacity="0.32"/>
 
-                    <!-- Jagged Glass Fracture Lines -->
-                    <path d="M70 57 L64 73 L74 82 L61 98 L68 109" stroke="#38BDF8" stroke-width="1.4" stroke-linecap="round" opacity="0.78"/>
-                    <path d="M44 79 L64 73 L79 71 L95 79" stroke="#E2E8F0" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
-                    <path d="M74 82 L88 97" stroke="#94A3B8" stroke-width="1.1" stroke-linecap="round" opacity="0.65"/>
+                    <path d="M80 66 L73 85 L85 96 L70 115 L78 128" stroke="#38BDF8" stroke-width="1.6" stroke-linecap="round" opacity="0.82"/>
+                    <path d="M50 93 L73 85 L91 83 L109 93" stroke="#E2E8F0" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+                    <path d="M85 96 L101 113" stroke="#94A3B8" stroke-width="1.2" stroke-linecap="round" opacity="0.68"/>
 
                     <!-- Dizzy X Eyes & Wavy Mouth -->
-                    <path d="M55 71 L61 77 M61 71 L55 77" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M78 71 L84 77 M84 71 L78 77" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
-                    <path d="M60 95 Q65 91 70 95 T80 95" stroke="#FB7185" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                    <path d="M62 83 L70 91 M70 83 L62 91" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M89 83 L97 91 M97 83 L89 91" stroke="#F8FAFC" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M68 111 Q74 106 80 111 T92 111" stroke="#FB7185" stroke-width="2.6" stroke-linecap="round" fill="none"/>
 
-                    <!-- Bent & Snapped Second Hand -->
-                    <path d="M70 83 L86 79 L95 88" stroke="#FF2A85" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="70" cy="83" r="3.8" fill="url(#brokenGold3D)" stroke="#FFFBEB" stroke-width="0.8"/>
+                    <!-- Bent Second Hand -->
+                    <path d="M80 97 L99 92 L109 103" stroke="#FF2A85" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="80" cy="97" r="4.4" fill="url(#brokenGold3D)" stroke="#FFFBEB" stroke-width="0.9"/>
                   </g>
 
-                  <!-- Detached Dented Golden Twin Bell (Bottom-Left) -->
-                  <g transform="translate(-4 6) rotate(-32 32 106)">
-                    <path d="M18 112 C17 98, 28 91, 38 94 C45 96, 47 103, 46 112 Z" fill="url(#brokenGold3D)" stroke="#78350F" stroke-width="1.1"/>
-                    <path d="M23 102 C26 97, 32 95, 38 97" stroke="#FFFBEB" stroke-width="1.6" stroke-linecap="round" opacity="0.75"/>
-                    <circle cx="32" cy="92" r="2" fill="url(#brokenChrome3D)"/>
+                  <!-- Detached Dented Gold Bell -->
+                  <g transform="translate(-4 8) rotate(-32 36 124)">
+                    <path d="M20 130 C19 114, 32 106, 44 110 C52 112, 54 120, 53 130 Z" fill="url(#brokenGold3D)" stroke="#78350F" stroke-width="1.2"/>
+                    <circle cx="36" cy="108" r="2.4" fill="url(#brokenChrome3D)"/>
                   </g>
 
-                  <!-- Popped-Off Brass Gear Cogwheel (Bottom-Right) -->
-                  <g transform="translate(106 105) rotate(18)">
-                    <circle cx="0" cy="0" r="10.5" fill="url(#brokenGold3D)" stroke="#78350F" stroke-width="1"/>
-                    <circle cx="0" cy="0" r="9.5" stroke="#FACC15" stroke-width="3.6" stroke-dasharray="3.2 2.8"/>
-                    <circle cx="0" cy="0" r="4" fill="#0F172A" stroke="#FDE047" stroke-width="1"/>
+                  <!-- Popped-Off Brass Gear Cogwheel -->
+                  <g transform="translate(122 123) rotate(18)">
+                    <circle cx="0" cy="0" r="12" fill="url(#brokenGold3D)" stroke="#78350F" stroke-width="1.1"/>
+                    <circle cx="0" cy="0" r="11" stroke="#FACC15" stroke-width="4" stroke-dasharray="3.6 3.1"/>
+                    <circle cx="0" cy="0" r="4.5" fill="#0F172A" stroke="#FDE047" stroke-width="1.1"/>
                   </g>
 
-                  <!-- Detached Crooked Chrome Leg + Glass Shard -->
-                  <g transform="rotate(24 94 115)">
-                    <line x1="88" y1="114" x2="103" y2="119" stroke="url(#brokenChrome3D)" stroke-width="4.5" stroke-linecap="round"/>
-                    <ellipse cx="105" cy="119.5" rx="4.5" ry="2.6" fill="#0F172A" stroke="#CBD5E1" stroke-width="1"/>
-                  </g>
-                  <polygon points="48,113 54,110 52,118" fill="#BAE6FD" opacity="0.85"/>
+                  <polygon points="55,132 62,128 60,138" fill="#BAE6FD" opacity="0.88"/>
                 </svg>
               </div>
 
+              <!-- Kaboom Blast Shards -->
               <div id="clock-explosion-burst" class="hidden absolute inset-0 pointer-events-none flex items-center justify-center z-20">
-                <i class="fa-solid fa-burst text-5xl text-amber-400 blast-p5 drop-shadow-[0_0_14px_rgba(251,191,36,0.95)]"></i>
-                <span class="blast-shard blast-p1 absolute w-3 h-3 rounded-sm bg-rose-500"></span>
-                <span class="blast-shard blast-p2 absolute w-3 h-3 rounded-full bg-amber-300"></span>
-                <span class="blast-shard blast-p3 absolute w-3 h-2 rounded-sm bg-cyan-400"></span>
-                <span class="blast-shard blast-p4 absolute w-3 h-3 rounded-full bg-pink-500"></span>
-              </div>
+                <i class="fa-solid fa-burst text-6xl text-amber-400 blast-p5 drop-shadow-[0_0_16px_rgba(251,191,36,0.95)]"></i>
+                <span class="blast-shard blast-p1 absolute w-3.5 h-3.5 rounded-sm bg-rose-500"></span>
+                <span class="blast-shard blast-p2 absolute w-3.5 h-3.5 rounded-full bg-amber-300"></span>
+                <span class="blast-shard blast-p3 absolute w-3.5 h-2.5 rounded-sm bg-cyan-400"></span>
+                <span class="blast-shard blast-p4 absolute w-3.5 h-3.5 rounded-full bg-pink-500"></span>
               </div>
             </div>
 
-            <div class="bomb-dur-col w-[52px] shrink-0 flex flex-col gap-1 pb-0.5">
-              <button id="bomb-dur-15" onclick="setBombDuration(15)" class="btn-3d-metallic-slate w-full py-1 px-1 rounded-lg text-[10px] font-black leading-none cursor-pointer select-none">15s</button>
-              <button id="bomb-dur-30" onclick="setBombDuration(30)" class="btn-3d-metallic-blue w-full py-1 px-1 rounded-lg text-[10px] font-black leading-none cursor-pointer select-none">30s</button>
-              <button id="bomb-dur-60" onclick="setBombDuration(60)" class="btn-3d-metallic-slate w-full py-1 px-1 rounded-lg text-[10px] font-black leading-none cursor-pointer select-none">60s</button>
-              <button id="bomb-reset-btn" onclick="resetBombTimer(false)" class="btn-3d-metallic-slate w-full py-1 px-1 rounded-lg text-[9.5px] font-black leading-none cursor-pointer select-none flex items-center justify-center gap-0.5" title="Reset Timer">
-                <i class="fa-solid fa-rotate-left text-[8.5px]"></i>
-                <span id="bomb-reset-label">Reset</span>
-              </button>
+            <!-- Integrated Belly LED Countdown Readout Mounted Directly On Clockomizer -->
+            <div class="w-full -mt-1.5 px-1 flex flex-col items-center">
+              <div class="clockomizer-led-bezel w-full rounded-xl px-2.5 py-1 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span id="clockomizer-led-dot" class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.9)] shrink-0"></span>
+                  <div id="bomb-tension-status" class="text-[9.5px] font-extrabold tracking-wide text-cyan-200 truncate leading-tight">Ready to Answer</div>
+                </div>
+                <span id="bomb-timer-display" class="font-mono tabular-nums font-black text-xl sm:text-2xl tracking-wider text-cyan-300 inline-block transition-colors leading-none shrink-0 drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">00:30</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-950/90 border border-slate-700/70 rounded-full overflow-hidden mt-1">
+                <div id="bomb-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-amber-400 to-rose-500 transition-all duration-100" style="width: 100%;"></div>
+              </div>
             </div>
           </div>
 
-          <div id="bomb-action-row" class="w-full shrink-0 flex items-center gap-1.5 pt-0.5 pb-0.5">
+          <!-- Integrated Brass Timer Dial Studs Mounted On Clockomizer's Metallic Belt -->
+          <div class="bomb-dur-col clockomizer-dial-belt w-full rounded-xl p-1 grid grid-cols-4 gap-1 shrink-0">
+            <button id="bomb-dur-15" onclick="setBombDuration(15)" class="clockomizer-stud-btn clockomizer-stud-inactive" title="Set 15 second fuse">15s</button>
+            <button id="bomb-dur-30" onclick="setBombDuration(30)" class="clockomizer-stud-btn clockomizer-stud-active" title="Set 30 second fuse">30s</button>
+            <button id="bomb-dur-60" onclick="setBombDuration(60)" class="clockomizer-stud-btn clockomizer-stud-inactive" title="Set 60 second fuse">60s</button>
+            <button id="bomb-reset-btn" onclick="resetBombTimer(false)" class="clockomizer-stud-btn clockomizer-stud-inactive flex items-center justify-center gap-0.5" title="Reset Fuse">
+              <i class="fa-solid fa-rotate-left text-[9px]"></i>
+              <span id="bomb-reset-label" class="sr-only">Reset</span>
+            </button>
+          </div>
+
+          <!-- Integrated Footplate Ignition Plunger (Start/Pause) & End Round Switch -->
+          <div id="bomb-action-row" class="w-full shrink-0 flex items-center gap-1.5 pt-0.5">
             <button id="bomb-toggle-btn" onclick="toggleBombTimer()" class="btn-3d-metallic-emerald flex-1 min-w-0 py-1.5 px-2 rounded-xl text-[11px] font-black tracking-wide cursor-pointer flex items-center justify-center gap-1 select-none whitespace-nowrap">
-              <i id="bomb-toggle-icon" class="fa-solid fa-play"></i>
+              <i id="bomb-toggle-icon" class="fa-solid fa-fire-flame-curved"></i>
               <span id="bomb-toggle-label">Start</span>
             </button>
             <button id="end-round-btn" onclick="completeCurrentRound()" class="btn-3d-metallic-red flex-1 min-w-0 py-1.5 px-2 rounded-xl text-[11px] font-black tracking-wide cursor-pointer flex items-center justify-center gap-1 select-none whitespace-nowrap overflow-hidden">
@@ -28765,14 +29256,517 @@
       return padTwoDigits(mins) + ":" + padTwoDigits(rem);
     }
 
+    var clockomizerQuipTimer = null;
+    var clockomizerLastQuipStage = "";
+    var clockomizerQuipOverrideUntil = 0;
+
+    function playClockomizerDialClick() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1180, now);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.038);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.003);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.045);
+      } catch (e) {}
+    }
+
+    function playClockomizerFuseIgnite() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var bufSize = Math.floor(ctx.sampleRate * 0.24);
+        var buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < bufSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.45));
+        }
+        var noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        var filter = ctx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(2800, now);
+        filter.frequency.exponentialRampToValueAtTime(5200, now + 0.22);
+        filter.Q.setValueAtTime(1.4, now);
+        var gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.16, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.25);
+      } catch (e) {}
+    }
+
+    function playClockomizerBellClang() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var freqs = [1320, 1975, 2640];
+        for (var i = 0; i < freqs.length; i++) {
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.type = i === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(freqs[i], now);
+          osc.frequency.exponentialRampToValueAtTime(freqs[i] * 0.985, now + 0.34);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(i === 0 ? 0.13 : 0.055, now + 0.005);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34 - i * 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        }
+      } catch (e) {}
+    }
+
+    function playClockomizerPokeBoing() {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(340, now + 0.19);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.22);
+      } catch (e) {}
+    }
+
+    function showClockomizerQuip(text, isDanger, holdMs) {
+      var bubble = document.getElementById("clockomizer-speech-bubble");
+      var textEl = document.getElementById("clockomizer-speech-text");
+      if (!bubble || !textEl) return;
+      textEl.innerText = String(text || "Light my fuse!");
+      bubble.classList.toggle("quip-danger", Boolean(isDanger));
+      bubble.classList.remove("quip-pop");
+      void bubble.offsetWidth;
+      bubble.classList.add("quip-pop");
+      if (holdMs && holdMs > 0) {
+        clockomizerQuipOverrideUntil = Date.now() + holdMs;
+        if (clockomizerQuipTimer) clearTimeout(clockomizerQuipTimer);
+        clockomizerQuipTimer = setTimeout(function() {
+          clockomizerQuipTimer = null;
+          clockomizerQuipOverrideUntil = 0;
+          clockomizerLastQuipStage = "";
+          if (typeof updateBombUI === "function") updateBombUI();
+        }, holdMs + 40);
+      }
+    }
+
+    function bounceClockomizerBody(clsName) {
+      var svg = document.getElementById("twin-bell-clock-svg");
+      if (!svg) return;
+      svg.classList.remove("clock-poke-jiggle", "clock-dial-bounce");
+      void svg.offsetWidth;
+      svg.classList.add(clsName || "clock-poke-jiggle");
+      setTimeout(function() {
+        if (svg) svg.classList.remove(clsName || "clock-poke-jiggle");
+      }, 500);
+    }
+
+    function triggerClockomizerBellClang(e, side) {
+      if (e && e.stopPropagation) e.stopPropagation();
+      unlockAudioOnGesture();
+      playClockomizerBellClang();
+      var bellEl = document.getElementById(side === "right" ? "clock-bell-right-btn" : "clock-bell-left-btn");
+      var animCls = side === "right" ? "clock-bell-clang-r" : "clock-bell-clang-l";
+      if (bellEl) {
+        bellEl.classList.remove(animCls);
+        void bellEl.offsetWidth;
+        bellEl.classList.add(animCls);
+        setTimeout(function() {
+          if (bellEl) bellEl.classList.remove(animCls);
+        }, 460);
+      }
+      var quips = bombRunning
+        ? ["CLANG! Talk faster!!", "RING RING! Time's burning!", "HEY! Watch the bells!"]
+        : ["CLANG! Ready to roll!", "Ring-a-ding! Tap Start!", "Ooh shiny brass bells!"];
+      showClockomizerQuip(quips[Math.floor(Math.random() * quips.length)], bombRunning && bombRemaining <= 10, 1500);
+    }
+
+    function handleClockomizerFaceTap(e) {
+      if (e && e.target && e.target.closest && e.target.closest(".clock-bell-left, .clock-bell-right")) return;
+      unlockAudioOnGesture();
+      if (!bombRunning) {
+        toggleBombTimer();
+        return;
+      }
+      playClockomizerPokeBoing();
+      bounceClockomizerBody("clock-poke-jiggle");
+      var pokeQuips = bombRemaining <= 10
+        ? ["DON'T POKE ME! ANSWER!!", "AIIEE! MY FUSE IS TINY!!", "LESS POKING, MORE TALKING!"]
+        : ["Hey! Stop poking me!", "Tick tock! Focus!", "Hehe—hurry up!", "Don't distract yourself!"];
+      showClockomizerQuip(pokeQuips[Math.floor(Math.random() * pokeQuips.length)], bombRemaining <= 10, 1450);
+    }
+
+    function updateClockomizerFuseVisual(ratio, isRunning, isCritical, isFinal, isExploded) {
+      var fusePath = document.getElementById("clock-fuse-path");
+      var maskPath = document.getElementById("clock-fuse-mask-path");
+      var sparkRig = document.getElementById("clock-fuse-spark-rig");
+      var wrapper = document.getElementById("twin-bell-clock-wrapper");
+      if (wrapper) {
+        wrapper.classList.toggle("clock-fuse-lit", Boolean(isRunning && !isExploded));
+      }
+      if (!fusePath || !maskPath || !sparkRig || typeof fusePath.getTotalLength !== "function") return;
+      try {
+        var totalLen = fusePath.getTotalLength();
+        if (!totalLen || isNaN(totalLen)) return;
+        var clamped = Math.max(0, Math.min(1, Number(ratio) || 0));
+        var burnLen = isExploded ? 0 : Math.max(2, totalLen * clamped);
+        maskPath.setAttribute("stroke-dasharray", burnLen.toFixed(2) + " " + (totalLen + 20).toFixed(2));
+        maskPath.setAttribute("stroke-dashoffset", "0");
+        if (isExploded) {
+          sparkRig.setAttribute("opacity", "0");
+          return;
+        }
+        sparkRig.removeAttribute("opacity");
+        var pt = fusePath.getPointAtLength(burnLen);
+        var sparkScale = isFinal ? 1.38 : (isCritical ? 1.2 : (isRunning ? 1.02 : 0.62));
+        sparkRig.setAttribute("transform", "translate(" + pt.x.toFixed(1) + " " + pt.y.toFixed(1) + ") scale(" + sparkScale.toFixed(2) + ")");
+      } catch (e) {}
+    }
+
+    function initClockomizerPointerInteractions() {
+      if (window.__clockomizerPointerBound) return;
+      window.__clockomizerPointerBound = true;
+      var updateLook = function(clientX, clientY) {
+        var panel = document.getElementById("single-card-bomb-timer");
+        var pupils = document.getElementById("clock-pupils-track");
+        var svg = document.getElementById("twin-bell-clock-svg");
+        if (!panel || panel.classList.contains("hidden") || !svg) return;
+        var rect = svg.getBoundingClientRect();
+        if (!rect || rect.width <= 0 || rect.height <= 0) return;
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var dx = (clientX - cx) / Math.max(120, rect.width * 1.4);
+        var dy = (clientY - cy) / Math.max(120, rect.height * 1.4);
+        var nx = Math.max(-1, Math.min(1, dx));
+        var ny = Math.max(-1, Math.min(1, dy));
+        if (pupils) {
+          pupils.setAttribute("transform", "translate(" + (nx * 3.4).toFixed(2) + " " + (ny * 3.0).toFixed(2) + ")");
+        }
+        panel.style.setProperty("--clock-ry", (nx * 10).toFixed(2) + "deg");
+        panel.style.setProperty("--clock-rx", (-ny * 8).toFixed(2) + "deg");
+      };
+      var resetLook = function() {
+        var panel = document.getElementById("single-card-bomb-timer");
+        var pupils = document.getElementById("clock-pupils-track");
+        if (pupils) pupils.setAttribute("transform", "translate(0 0)");
+        if (panel) {
+          panel.style.setProperty("--clock-ry", "0deg");
+          panel.style.setProperty("--clock-rx", "0deg");
+        }
+      };
+      document.addEventListener("pointermove", function(e) {
+        if (!e || e.pointerType === "touch") return;
+        updateLook(e.clientX, e.clientY);
+      }, { passive: true });
+      document.addEventListener("pointerdown", function(e) {
+        if (!e) return;
+        updateLook(e.clientX, e.clientY);
+      }, { passive: true });
+      window.addEventListener("blur", resetLook);
+    }
+    initClockomizerPointerInteractions();
+
+    var clockomizerRoam = {
+      active: false,
+      rafId: null,
+      startedAt: 0,
+      lastTs: 0,
+      phase: "idle",
+      startX: 0,
+      startY: 0,
+      exitX: 0,
+      exitY: 0,
+      curX: 0,
+      curY: 0,
+      curSize: 88,
+      patrolPhase: 0,
+      patrolDir: 1
+    };
+
+    function getClockomizerRoamTargetMetrics() {
+      var vv = window.visualViewport;
+      var vw = (vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 1024;
+      var vh = (vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 768;
+      var root = document.documentElement;
+      var isLandscapeMob = Boolean(root && root.classList.contains("vp-mobile-landscape"));
+      var isPortraitMob = Boolean(root && root.classList.contains("vp-mobile-portrait"));
+      var cardEl = document.querySelector("#topics-grid .card-container") || document.getElementById("topics-grid");
+      var cardRect = (cardEl && typeof cardEl.getBoundingClientRect === "function") ? cardEl.getBoundingClientRect() : null;
+      if (!cardRect || cardRect.width <= 0 || cardRect.height <= 0) {
+        return null;
+      }
+
+      var size = isLandscapeMob ? 64 : (isPortraitMob ? 78 : 96);
+      // Anchor Clockomizer along the TOP RIM of the card so he never blocks Langafun words or card prompts!
+      var minSafeTop = 18; // Leaves room for the -12px countdown badge above his head
+      var targetY = cardRect.top - Math.round(size * 0.62);
+      if (targetY < minSafeTop) {
+        targetY = Math.max(minSafeTop, cardRect.top - 10);
+      }
+
+      // Word/content clearance guard: ensure Clockomizer stays strictly ABOVE the main word/text block!
+      var wordEl = document.getElementById("typed-question-0") ||
+        document.querySelector("#topics-grid .lingo-word-display") ||
+        document.querySelector("#topics-grid .puzzlaroo-board-tray");
+      if (wordEl && typeof wordEl.getBoundingClientRect === "function") {
+        var wRect = wordEl.getBoundingClientRect();
+        if (wRect && wRect.height > 0 && (targetY + size) > (wRect.top - 4)) {
+          var maxAllowedH = Math.floor(wRect.top - minSafeTop - 4);
+          if (maxAllowedH >= 48 && maxAllowedH < size) {
+            size = maxAllowedH;
+          }
+          targetY = Math.max(minSafeTop, Math.min(targetY, Math.floor(wRect.top - size - 4)));
+        }
+      }
+
+      targetY = Math.max(minSafeTop, Math.min(vh - size - 8, Math.round(targetY)));
+      var padX = Math.min(26, Math.round(cardRect.width * 0.06));
+      var minX = Math.max(6, Math.round(cardRect.left + padX));
+      var maxX = Math.min(vw - size - 6, Math.round(cardRect.right - size - padX));
+      if (maxX < minX) {
+        minX = Math.max(6, Math.round(cardRect.left + (cardRect.width - size) / 2));
+        maxX = minX;
+      }
+
+      return {
+        vw: vw,
+        vh: vh,
+        size: size,
+        minX: minX,
+        maxX: maxX,
+        targetY: targetY,
+        cardRect: cardRect
+      };
+    }
+
+    function spawnClockomizerRoamBoomAt(cx, cy) {
+      var layer = document.getElementById("clockomizer-roamer-layer");
+      if (!layer) return;
+      var ring = document.createElement("div");
+      ring.className = "clockomizer-roam-boom-ring";
+      ring.style.left = Math.round(cx) + "px";
+      ring.style.top = Math.round(cy) + "px";
+      layer.appendChild(ring);
+      setTimeout(function() {
+        if (ring.parentNode) ring.parentNode.removeChild(ring);
+      }, 600);
+    }
+
+    function dockClockomizerHome(spawnBlast) {
+      var wasActive = clockomizerRoam.active;
+      if (clockomizerRoam.rafId) {
+        cancelAnimationFrame(clockomizerRoam.rafId);
+        clockomizerRoam.rafId = null;
+      }
+      if (wasActive && spawnBlast) {
+        spawnClockomizerRoamBoomAt(
+          clockomizerRoam.curX + clockomizerRoam.curSize / 2,
+          clockomizerRoam.curY + clockomizerRoam.curSize / 2
+        );
+      }
+      clockomizerRoam.active = false;
+      clockomizerRoam.phase = "idle";
+
+      var svg = document.getElementById("twin-bell-clock-svg");
+      var homeTiltWrap = document.querySelector("#twin-bell-clock-wrapper .clock-3d-tilt-wrap");
+      var actor = document.getElementById("clockomizer-roamer-actor");
+      var escapedPad = document.getElementById("clockomizer-escaped-pad");
+
+      if (svg && homeTiltWrap && svg.parentNode !== homeTiltWrap) {
+        homeTiltWrap.appendChild(svg);
+      }
+      if (actor) actor.classList.add("hidden");
+      if (escapedPad) escapedPad.classList.add("hidden");
+    }
+
+    function stepClockomizerRoam(ts) {
+      if (!clockomizerRoam.active) return;
+      var actor = document.getElementById("clockomizer-roamer-actor");
+      var slot = document.getElementById("clockomizer-roamer-slot");
+      var badge = document.getElementById("clockomizer-roamer-badge");
+      if (!actor || !slot) {
+        dockClockomizerHome(false);
+        return;
+      }
+
+      var metrics = getClockomizerRoamTargetMetrics();
+      if (!metrics) {
+        dockClockomizerHome(false);
+        return;
+      }
+
+      if (!clockomizerRoam.startedAt) clockomizerRoam.startedAt = ts;
+      var dt = clockomizerRoam.lastTs ? Math.min(0.05, (ts - clockomizerRoam.lastTs) / 1000) : 0.016;
+      clockomizerRoam.lastTs = ts;
+      var elapsed = ts - clockomizerRoam.startedAt;
+
+      var size = metrics.size;
+      clockomizerRoam.curSize = size;
+      slot.style.width = size + "px";
+      slot.style.height = size + "px";
+
+      var wholeRem = Math.max(0, Math.ceil(typeof bombRemainingExact === "number" ? bombRemainingExact : bombRemaining));
+      var isFinal = wholeRem <= 3;
+      slot.classList.toggle("clock-state-final", isFinal);
+      slot.classList.toggle("clock-state-critical", !isFinal);
+      if (badge) {
+        badge.innerText = isFinal ? ("💥 " + wholeRem + "s!!") : ("🔥 " + wholeRem + "s!");
+      }
+
+      var x = clockomizerRoam.curX;
+      var y = clockomizerRoam.curY;
+      var tiltDeg = 0;
+
+      // Phase 1 (0..380ms): Step OUT of his timer console down/over to the edge of his area
+      if (elapsed < 380) {
+        clockomizerRoam.phase = "step_out";
+        var p1 = elapsed / 380;
+        var ease1 = 1 - Math.pow(1 - p1, 3);
+        x = clockomizerRoam.startX + (clockomizerRoam.exitX - clockomizerRoam.startX) * ease1;
+        y = clockomizerRoam.startY + (clockomizerRoam.exitY - clockomizerRoam.startY) * ease1 - Math.sin(p1 * Math.PI) * 16;
+        tiltDeg = Math.sin(p1 * Math.PI * 2) * 10;
+      }
+      // Phase 2 (380..1120ms): Scurry ACROSS the screen onto the top rim of the card
+      else if (elapsed < 1120) {
+        clockomizerRoam.phase = "scurry_to_card";
+        var p2 = (elapsed - 380) / 740;
+        var ease2 = p2 < 0.5 ? (2 * p2 * p2) : (1 - Math.pow(-2 * p2 + 2, 2) / 2);
+        var entryX = Math.max(metrics.minX, Math.min(metrics.maxX, metrics.maxX));
+        x = clockomizerRoam.exitX + (entryX - clockomizerRoam.exitX) * ease2;
+        y = clockomizerRoam.exitY + (metrics.targetY - clockomizerRoam.exitY) * ease2 - Math.abs(Math.sin(p2 * Math.PI * 4)) * 12;
+        tiltDeg = (entryX >= clockomizerRoam.exitX ? 1 : -1) * 9;
+        clockomizerRoam.patrolPhase = Math.PI / 2;
+      }
+      // Phase 3 (1120ms..0s): Pace frantically back and forth across the TOP RIM of the card!
+      else {
+        clockomizerRoam.phase = "patrol_card_top";
+        var speed = isFinal ? 4.9 : (wholeRem <= 5 ? 3.5 : 2.35);
+        clockomizerRoam.patrolPhase += dt * speed;
+        var wave = (Math.sin(clockomizerRoam.patrolPhase) + 1) * 0.5; // 0..1 smooth back-and-forth
+        var dir = Math.cos(clockomizerRoam.patrolPhase) >= 0 ? 1 : -1;
+        x = metrics.minX + (metrics.maxX - metrics.minX) * wave;
+        var runBounce = Math.abs(Math.sin(clockomizerRoam.patrolPhase * 3.5)) * (isFinal ? 7 : 4.5);
+        y = metrics.targetY - runBounce;
+        tiltDeg = dir * (isFinal ? 11 : 7);
+      }
+
+      clockomizerRoam.curX = x;
+      clockomizerRoam.curY = y;
+      actor.style.transform = "translate3d(" + x.toFixed(1) + "px, " + y.toFixed(1) + "px, 0) rotate(" + tiltDeg.toFixed(1) + "deg)";
+      clockomizerRoam.rafId = requestAnimationFrame(stepClockomizerRoam);
+    }
+
+    function startClockomizerRoam() {
+      if (clockomizerRoam.active) return;
+      var svg = document.getElementById("twin-bell-clock-svg");
+      var slot = document.getElementById("clockomizer-roamer-slot");
+      var actor = document.getElementById("clockomizer-roamer-actor");
+      var escapedPad = document.getElementById("clockomizer-escaped-pad");
+      var panel = document.getElementById("single-card-bomb-timer");
+      if (!svg || !slot || !actor || !panel) return;
+
+      var metrics = getClockomizerRoamTargetMetrics();
+      if (!metrics) return;
+
+      var svgRect = svg.getBoundingClientRect();
+      var panelRect = panel.getBoundingClientRect();
+      if (!svgRect || svgRect.width <= 0) return;
+
+      var startX = Math.round(svgRect.left + (svgRect.width - metrics.size) / 2);
+      var startY = Math.round(svgRect.top + (svgRect.height - metrics.size) / 2);
+      // Step down/over out of his timer console toward the bottom/edge of his area!
+      var timerIsBelowCard = panelRect.top > (metrics.cardRect.bottom - 20);
+      var exitX = timerIsBelowCard
+        ? Math.max(8, Math.round(panelRect.left - 4))
+        : Math.max(8, Math.round(panelRect.left - metrics.size * 0.45));
+      var exitY = timerIsBelowCard
+        ? Math.max(8, Math.min(metrics.vh - metrics.size - 8, Math.round(panelRect.bottom - metrics.size * 0.65)))
+        : Math.max(8, Math.min(metrics.vh - metrics.size - 8, Math.round(panelRect.bottom - metrics.size - 6)));
+
+      clockomizerRoam.active = true;
+      clockomizerRoam.startedAt = 0;
+      clockomizerRoam.lastTs = 0;
+      clockomizerRoam.phase = "step_out";
+      clockomizerRoam.startX = startX;
+      clockomizerRoam.startY = startY;
+      clockomizerRoam.exitX = exitX;
+      clockomizerRoam.exitY = exitY;
+      clockomizerRoam.curX = startX;
+      clockomizerRoam.curY = startY;
+      clockomizerRoam.curSize = metrics.size;
+
+      slot.appendChild(svg);
+      slot.style.width = metrics.size + "px";
+      slot.style.height = metrics.size + "px";
+      actor.style.transform = "translate3d(" + startX + "px, " + startY + "px, 0)";
+      actor.classList.remove("hidden");
+      if (escapedPad) escapedPad.classList.remove("hidden");
+
+      playClockomizerPokeBoing();
+      showClockomizerQuip("ON THE LOOSE!! 🔥", true, 1600);
+      clockomizerRoam.rafId = requestAnimationFrame(stepClockomizerRoam);
+    }
+
+    function syncClockomizerRoamAndPace(isRunning, isCritical, isExploded) {
+      var clockWrapper = document.getElementById("twin-bell-clock-wrapper");
+      var mActive = typeof isMazarooActive === "function" && isMazarooActive();
+      var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
+      var rActive = typeof isRickarooActive === "function" && isRickarooActive();
+      var modalBlocked = typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo();
+      var isSingleBoard = (typeof cardCountView === "number" && cardCountView === 1);
+
+      // In Mazaroo: stay inside his own block and pace frantically back & forth at <= 10s!
+      var shouldPaceInMazaroo = Boolean(mActive && isRunning && isCritical && !isExploded && !modalBlocked);
+      if (clockWrapper) {
+        clockWrapper.classList.toggle("clock-mazaroo-pace", shouldPaceInMazaroo);
+      }
+
+      // In Langafun / Topicaroo / Puzzlaroo (Single Card): step out at <= 10s and patrol top of card!
+      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && !mActive && !kActive && !rActive && !modalBlocked);
+      if (shouldRoam) {
+        if (!clockomizerRoam.active) {
+          startClockomizerRoam();
+        }
+      } else if (clockomizerRoam.active) {
+        dockClockomizerHome(Boolean(isExploded));
+      }
+    }
+
     function updateDurationButtonsHighlight() {
       [15, 30, 60].forEach(function(dur) {
         var btn = document.getElementById("bomb-dur-" + dur);
         if (!btn) return;
         if (bombDuration === dur) {
-          btn.className = "btn-3d-metallic-blue w-full py-1 px-1 rounded-lg text-[10px] font-black leading-none cursor-pointer select-none ring-2 ring-cyan-200/85";
+          btn.className = "clockomizer-stud-btn clockomizer-stud-active";
+          btn.setAttribute("aria-pressed", "true");
         } else {
-          btn.className = "btn-3d-metallic-slate w-full py-1 px-1 rounded-lg text-[10px] font-black leading-none cursor-pointer select-none opacity-85";
+          btn.className = "clockomizer-stud-btn clockomizer-stud-inactive";
+          btn.setAttribute("aria-pressed", "false");
         }
       });
     }
@@ -28818,7 +29812,7 @@
       if (secondHand) {
         var elapsed = Math.max(0, bombDuration - exactRem);
         var angle = (elapsed * (360 / Math.max(1, bombDuration))) % 360;
-        secondHand.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 70 76)");
+        secondHand.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 105 126)");
       }
 
       var isExploded = exactRem <= 0;
@@ -28827,14 +29821,49 @@
       var isHurry = bombRunning && !isExploded && !isCritical && ratio <= 0.5;
       var isCalmActive = bombRunning && !isExploded && !isCritical && !isHurry;
 
+      updateClockomizerFuseVisual(ratio, bombRunning, isCritical, isFinal, isExploded);
+
       if (countdownArc) {
-        var arcCirc = 245.04;
+        var arcCirc = 342.43;
         countdownArc.setAttribute("stroke-dashoffset", ((1 - ratio) * arcCirc).toFixed(2));
         countdownArc.setAttribute("stroke", isCritical || isExploded ? "#F43F5E" : (isHurry ? "#F59E0B" : "#22D3EE"));
       }
 
-      if (toggleIcon) toggleIcon.className = bombRunning ? "fa-solid fa-pause" : "fa-solid fa-play";
+      if (toggleIcon) toggleIcon.className = bombRunning ? "fa-solid fa-pause" : "fa-solid fa-fire-flame-curved";
       if (toggleLabel) toggleLabel.innerText = bombRunning ? t("pauseBtn") : t("startBtn");
+
+      var ledDot = document.getElementById("clockomizer-led-dot");
+      if (ledDot) {
+        if (isCritical || isExploded) {
+          ledDot.className = "w-2 h-2 rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.95)] animate-ping shrink-0";
+        } else if (isHurry) {
+          ledDot.className = "w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_9px_rgba(251,191,36,0.9)] shrink-0";
+        } else if (bombRunning) {
+          ledDot.className = "w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_9px_rgba(52,211,153,0.9)] shrink-0";
+        } else {
+          ledDot.className = "w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(34,211,238,0.85)] shrink-0";
+        }
+      }
+
+      if (!clockomizerQuipOverrideUntil || Date.now() >= clockomizerQuipOverrideUntil) {
+        var quipStage = isExploded ? "boom"
+          : (isFinal ? ("final-" + wholeRem)
+            : (isCritical ? (wholeRem <= 5 ? "crit-5" : "crit-10")
+              : (isHurry ? "hurry"
+                : (isCalmActive ? "calm" : "idle"))));
+        if (quipStage !== clockomizerLastQuipStage) {
+          clockomizerLastQuipStage = quipStage;
+          if (quipStage === "boom") showClockomizerQuip("KABOOM!! Time's up!", true);
+          else if (quipStage === "final-3") showClockomizerQuip("3... HURRY!! 🔥", true);
+          else if (quipStage === "final-2") showClockomizerQuip("2... OH NO!! 💥", true);
+          else if (quipStage === "final-1") showClockomizerQuip("1... DUCK!! 😱", true);
+          else if (quipStage === "crit-5") showClockomizerQuip("FUSE AT THE COLLAR!!", true);
+          else if (quipStage === "crit-10") showClockomizerQuip("10s!! Feeling sweaty?!", true);
+          else if (quipStage === "hurry") showClockomizerQuip("Halfway! Speed it up!", false);
+          else if (quipStage === "calm") showClockomizerQuip("Fuse lit! Go, go, go!", false);
+          else showClockomizerQuip("Tap me or hit Start!", false);
+        }
+      }
 
       if (clockWrapper) {
         clockWrapper.classList.remove("clock-state-idle", "clock-state-calm", "clock-state-hurry", "clock-state-critical", "clock-state-final");
@@ -28845,6 +29874,8 @@
         else clockWrapper.classList.add("clock-state-idle");
       }
 
+      syncClockomizerRoamAndPace(bombRunning, isCritical, isExploded);
+
       if (panelEl) {
         panelEl.classList.remove("timer-panel-hurry", "timer-panel-critical");
         if (isCritical || isExploded) panelEl.classList.add("timer-panel-critical");
@@ -28852,34 +29883,34 @@
       }
 
       if (displayEl) {
-        displayEl.classList.remove("timer-digits-critical", "text-rose-600", "dark:text-rose-400", "text-amber-600", "dark:text-amber-400", "text-slate-900", "dark:text-white");
+        displayEl.classList.remove("timer-digits-critical", "text-rose-400", "text-amber-300", "text-cyan-300", "text-rose-600", "dark:text-rose-400", "text-amber-600", "dark:text-amber-400", "text-slate-900", "dark:text-white");
         if (isCritical || isExploded) {
-          displayEl.classList.add("text-rose-600", "dark:text-rose-400");
+          displayEl.classList.add("text-rose-400");
           if (bombRunning) displayEl.classList.add("timer-digits-critical");
         } else if (isHurry) {
-          displayEl.classList.add("text-amber-600", "dark:text-amber-400");
+          displayEl.classList.add("text-amber-300");
         } else {
-          displayEl.classList.add("text-slate-900", "dark:text-white");
+          displayEl.classList.add("text-cyan-300");
         }
       }
 
       if (statusEl) {
-        statusEl.className = "text-[11px] font-bold tracking-wide mt-0.5 transition-colors";
+        statusEl.className = "text-[9.5px] font-extrabold tracking-wide truncate leading-tight transition-colors";
         if (isExploded) {
           statusEl.innerText = t("timerTimesUp");
-          statusEl.classList.add("text-rose-600", "dark:text-rose-400");
+          statusEl.classList.add("text-rose-400");
         } else if (isCritical) {
           statusEl.innerText = t("timerCritical");
-          statusEl.classList.add("text-rose-600", "dark:text-rose-400");
+          statusEl.classList.add("text-rose-400");
         } else if (isHurry) {
           statusEl.innerText = t("timerHurry");
-          statusEl.classList.add("text-amber-600", "dark:text-amber-400");
+          statusEl.classList.add("text-amber-300");
         } else if (isCalmActive) {
           statusEl.innerText = t("timerCalm");
-          statusEl.classList.add("text-cyan-700", "dark:text-cyan-300");
+          statusEl.classList.add("text-emerald-300");
         } else {
           statusEl.innerText = t("timerReady");
-          statusEl.classList.add("text-slate-500", "dark:text-cyan-300/90");
+          statusEl.classList.add("text-cyan-200");
         }
       }
 
@@ -29030,6 +30061,8 @@
 
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       bombRunning = true;
+      playClockomizerFuseIgnite();
+      bounceClockomizerBody("clock-dial-bounce");
       bombEndTimestamp = Date.now() + (bombRemainingExact * 1000);
       bombLastTickWhole = Math.ceil(bombRemainingExact);
       bombLastHalfStep = Math.floor(bombRemainingExact * 2);
@@ -29055,6 +30088,9 @@
           bombLastTickWhole = newWhole;
           bombRemaining = newWhole;
           playAnticipationTick(newWhole);
+          if (newWhole === 10 || newWhole === 3) {
+            playClockomizerBellClang();
+          }
         } else if (newWhole <= 5 && newHalf < bombLastHalfStep && (newHalf % 2) === 1) {
           playAnticipationSubTick(newWhole);
         }
@@ -29084,7 +30120,14 @@
     function setBombDuration(seconds) {
       bombDurationAutoForPuzzlaroo = false;
       bombDuration = seconds;
+      unlockAudioOnGesture();
+      playClockomizerDialClick();
+      bounceClockomizerBody("clock-dial-bounce");
       resetBombTimer(false);
+      var durMsg = seconds <= 15
+        ? "15s?! Speed demon! 🔥"
+        : (seconds >= 60 ? "60s — don't get comfy!" : "30s! Classic pressure!");
+      showClockomizerQuip(durMsg, seconds <= 15, 1600);
     }
 
     function syncTimerDefaultForActiveMode() {
@@ -32340,31 +33383,35 @@
     var mazarooScrollTimerB = null;
     var puzzlarooLandscapeTipDismissed = false;
 
-    var ALL_APP_MODAL_IDS = [
-      "scores-modal",
-      "game-detail-modal",
-      "player-setup-modal",
-      "character-outfit-modal",
-      "mazaroo-pass-play-modal",
-      "round-winner-modal",
-      "winner-celebration-modal",
-      "welcome-tutorial-modal",
-      "tutorial-modal",
-      "presets-modal",
-      "categories-modal",
-      "lingo-setup-modal",
-      "pwa-install-modal",
-      "saved-load-confirm-modal",
-      "privacy-modal",
-      "info-help-modal",
-      "mazaroo-portrait-modal",
-      "puzzlaroo-landscape-modal"
-    ];
+    function getAllAppModalIds() {
+      return [
+        "scores-modal",
+        "game-detail-modal",
+        "player-setup-modal",
+        "character-outfit-modal",
+        "mazaroo-pass-play-modal",
+        "round-winner-modal",
+        "winner-celebration-modal",
+        "welcome-tutorial-modal",
+        "tutorial-modal",
+        "presets-modal",
+        "categories-modal",
+        "lingo-setup-modal",
+        "pwa-install-modal",
+        "saved-load-confirm-modal",
+        "privacy-modal",
+        "info-help-modal",
+        "mazaroo-portrait-modal",
+        "puzzlaroo-landscape-modal"
+      ];
+    }
+    var ALL_APP_MODAL_IDS = getAllAppModalIds();
 
     function syncModalBodyScrollLock() {
+      var modalIds = getAllAppModalIds();
       var anyOpen = false;
-      for (var i = 0; i < ALL_APP_MODAL_IDS.length; i++) {
-        var el = document.getElementById(ALL_APP_MODAL_IDS[i]);
+      for (var i = 0; i < modalIds.length; i++) {
+        var el = document.getElementById(modalIds[i]);
         if (el && !el.classList.contains("hidden")) {
           anyOpen = true;
           break;
@@ -32387,6 +33434,9 @@
           }
         }
         activeKnockarooFloatBannerRef = null;
+        if (typeof dockClockomizerHome === "function" && typeof clockomizerRoam !== "undefined" && clockomizerRoam.active) {
+          dockClockomizerHome(false);
+        }
       }
     }
 
@@ -32416,9 +33466,10 @@
     }
 
     function isAnyBlockingModalOpenForMazaroo() {
-      for (var i = 0; i < ALL_APP_MODAL_IDS.length; i++) {
-        if (ALL_APP_MODAL_IDS[i] === "mazaroo-portrait-modal" || ALL_APP_MODAL_IDS[i] === "puzzlaroo-landscape-modal") continue;
-        var el = document.getElementById(ALL_APP_MODAL_IDS[i]);
+      var modalIds = getAllAppModalIds();
+      for (var i = 0; i < modalIds.length; i++) {
+        if (modalIds[i] === "mazaroo-portrait-modal" || modalIds[i] === "puzzlaroo-landscape-modal") continue;
+        var el = document.getElementById(modalIds[i]);
         if (el && !el.classList.contains("hidden")) return true;
       }
       var savedDrawer = document.getElementById("saved-drawer");
