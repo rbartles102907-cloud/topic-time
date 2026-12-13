@@ -71,11 +71,30 @@
     }
     .custom-scroll {
       overscroll-behavior: contain;
+      overflow-anchor: none;
+      -webkit-overflow-scrolling: touch;
       scrollbar-width: auto;
       scrollbar-color: rgba(56, 189, 248, 0.78) rgba(15, 23, 42, 0.14);
     }
     .dark .custom-scroll {
       scrollbar-color: rgba(56, 189, 248, 0.78) rgba(2, 6, 23, 0.55);
+    }
+    html.modal-scroll-locked,
+    body.modal-scroll-locked {
+      overflow: hidden !important;
+    }
+    #welcome-modal-scroll,
+    #scores-modal-scroll,
+    #game-detail-modal-scroll,
+    #player-setup-modal-scroll,
+    #presets-modal-scroll,
+    #categories-modal-scroll,
+    #lingo-setup-modal-scroll,
+    #character-outfit-modal-scroll {
+      max-height: min(92vh, calc(100dvh - 1.25rem));
+      overscroll-behavior: contain;
+      overflow-anchor: none;
+      -webkit-overflow-scrolling: touch;
     }
     .glass-panel { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.5); }
     .dark .glass-panel { background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, 0.08); }
@@ -758,6 +777,27 @@
       78% { opacity: 1; transform: translate(-50%, -44px) scale(1.01); }
       100% { opacity: 0; transform: translate(-50%, -86px) scale(0.94); }
     }
+    @keyframes clockomizer-float-below {
+      0% { opacity: 0; transform: translate(-50%, -8px) scale(0.86); }
+      14% { opacity: 1; transform: translate(-50%, 2px) scale(1.03); }
+      26% { opacity: 1; transform: translate(-50%, 4px) scale(1); }
+      78% { opacity: 1; transform: translate(-50%, 10px) scale(1.01); }
+      100% { opacity: 0; transform: translate(-50%, 18px) scale(0.95); }
+    }
+    @keyframes clockomizer-float-above {
+      0% { opacity: 0; transform: translate(-50%, 8px) scale(0.86); }
+      14% { opacity: 1; transform: translate(-50%, -2px) scale(1.03); }
+      26% { opacity: 1; transform: translate(-50%, -4px) scale(1); }
+      78% { opacity: 1; transform: translate(-50%, -10px) scale(1.01); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
+    }
+    @keyframes clockomizer-float-side {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.86); }
+      14% { opacity: 1; transform: translate(-50%, -2px) scale(1.03); }
+      26% { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+      78% { opacity: 1; transform: translate(-50%, -3px) scale(1.01); }
+      100% { opacity: 0; transform: translate(-50%, -8px) scale(0.95); }
+    }
     .clockomizer-float-banner {
       position: fixed;
       top: 24%;
@@ -765,6 +805,41 @@
       z-index: 60;
       pointer-events: none;
       animation: clockomizer-float-up 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .clockomizer-float-banner.clockomizer-pos-below {
+      animation: clockomizer-float-below 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .clockomizer-float-banner.clockomizer-pos-above {
+      animation: clockomizer-float-above 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .clockomizer-float-banner.clockomizer-pos-side {
+      animation: clockomizer-float-side 3.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .round-start-float-banner.clockomizer-pos-below {
+      animation: clockomizer-float-below 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .round-start-float-banner.clockomizer-pos-above {
+      animation: clockomizer-float-above 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .round-start-float-banner.clockomizer-pos-side {
+      animation: clockomizer-float-side 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    html.vp-mobile-portrait .clockomizer-float-banner {
+      padding: 0.5rem 0.75rem !important;
+      gap: 0.6rem !important;
+      max-width: calc(100vw - 1.25rem) !important;
+    }
+    html.vp-mobile-portrait .clockomizer-float-banner .clockomizer-float-rig {
+      width: 3.1rem !important;
+      height: 3.1rem !important;
+    }
+    html.vp-mobile-landscape .clockomizer-float-banner {
+      padding: 0.42rem 0.65rem !important;
+      gap: 0.5rem !important;
+    }
+    html.vp-mobile-landscape .clockomizer-float-banner .clockomizer-float-rig {
+      width: 2.75rem !important;
+      height: 2.75rem !important;
     }
     .clockomizer-float-rig {
       transform-style: preserve-3d;
@@ -3488,6 +3563,7 @@
       border: 1px solid rgba(125, 211, 252, 0.45);
       box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.72);
       overflow: hidden;
+      contain: layout paint;
     }
     .setup-card-flip-cta {
       flex: 1 1 auto;
@@ -3522,15 +3598,21 @@
       min-height: 70px;
       max-height: 104px;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       border-radius: 0.75rem;
       background: rgba(2, 6, 23, 0.68);
       border: 1px solid rgba(125, 211, 252, 0.45);
       box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.65);
       padding: 0.4rem 0.5rem;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       text-align: center;
+    }
+    .setup-card-summary-box > p {
+      margin: auto 0;
+      width: 100%;
     }
     .setup-card-activate-btn {
       width: 100%;
@@ -3916,6 +3998,7 @@
       height: 152px;
       border-radius: 1rem;
       overflow: hidden;
+      contain: layout paint;
       border: 1.5px solid rgba(56, 189, 248, 0.5);
       box-shadow:
         inset 0 8px 22px rgba(2, 6, 23, 0.65),
@@ -5054,6 +5137,12 @@
     html.vp-mobile-landscape.vp-knockaroo-wide #single-card-stage #topics-grid.grid {
       grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
     }
+    html.vp-mobile-landscape.vp-knockaroo-cols-3 #single-card-stage #topics-grid.grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+    html.vp-mobile-landscape.vp-knockaroo-cols-5 #single-card-stage #topics-grid.grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    }
     html.vp-mobile-landscape #single-card-stage .card-container {
       min-height: 142px !important;
     }
@@ -5173,10 +5262,27 @@
     html.vp-mobile-landscape #welcome-modal-scroll,
     html.vp-mobile-landscape #scores-modal-scroll,
     html.vp-mobile-landscape #game-detail-modal-scroll,
+    html.vp-mobile-landscape #player-setup-modal-scroll,
+    html.vp-mobile-landscape #presets-modal-scroll,
+    html.vp-mobile-landscape #categories-modal-scroll,
+    html.vp-mobile-landscape #lingo-setup-modal-scroll,
+    html.vp-mobile-landscape #character-outfit-modal-scroll,
+    html.vp-mobile-landscape #mazaroo-portrait-modal > div:last-child,
+    html.vp-mobile-landscape #puzzlaroo-landscape-modal > div:last-child,
     html.vp-mobile-landscape #round-winner-modal > div:last-child,
     html.vp-mobile-landscape #pwa-install-modal > div:last-child {
-      max-height: calc(100dvh - 1rem) !important;
-      padding: 0.75rem 1rem !important;
+      max-height: calc(100dvh - 0.85rem) !important;
+      padding: 0.7rem 0.9rem !important;
+    }
+    html.vp-mobile-landscape .detail-parade-stage {
+      height: 108px !important;
+    }
+    html.vp-mobile-landscape #player-setup-table-wrap {
+      max-height: none !important;
+      overflow-y: visible !important;
+    }
+    html.vp-mobile-landscape #category-pills {
+      max-height: 44dvh !important;
     }
     html.vp-mobile-landscape #welcome-trailer-video-wrap {
       max-height: 46dvh !important;
@@ -6597,9 +6703,9 @@
   </div>
 
   <!-- Presets Selection Modal -->
-  <div id="presets-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+  <div id="presets-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4">
     <div onclick="togglePresetsModal(false)" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm cursor-pointer"></div>
-    <div class="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/40 rounded-2xl p-5 shadow-2xl z-10 space-y-4">
+    <div id="presets-modal-scroll" class="relative w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-indigo-500/40 rounded-2xl p-4 sm:p-5 shadow-2xl z-10 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 id="presets-modal-title" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
           <i class="fa-solid fa-sliders text-indigo-500"></i> Choose a Preset Mix
@@ -6614,9 +6720,9 @@
   </div>
 
   <!-- Categories Selection Modal -->
-  <div id="categories-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+  <div id="categories-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4">
     <div onclick="toggleCategoriesModal(false)" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm cursor-pointer"></div>
-    <div class="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-pink-500/40 rounded-2xl p-5 shadow-2xl z-10 space-y-4">
+    <div id="categories-modal-scroll" class="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-pink-500/40 rounded-2xl p-4 sm:p-5 shadow-2xl z-10 space-y-3.5 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 id="categories-modal-title" class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
           <i class="fa-solid fa-layer-group text-pink-500"></i> Select Question Categories
@@ -6642,9 +6748,9 @@
   </div>
 
   <!-- Langafun Language Learn Setup Modal -->
-  <div id="lingo-setup-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+  <div id="lingo-setup-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4">
     <div onclick="toggleLingoSetupModal(false)" class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"></div>
-    <div class="relative w-full max-w-lg bg-white dark:bg-slate-900 border-2 border-cyan-400/60 rounded-2xl p-5 shadow-2xl z-10 space-y-4 text-slate-800 dark:text-slate-100 max-h-[90vh] overflow-y-auto custom-scroll">
+    <div id="lingo-setup-modal-scroll" class="relative w-full max-w-lg bg-white dark:bg-slate-900 border-2 border-cyan-400/60 rounded-2xl p-4 sm:p-5 shadow-2xl z-10 space-y-4 text-slate-800 dark:text-slate-100 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
         <h3 id="lingo-modal-title" class="font-black text-base text-slate-900 dark:text-white flex items-center gap-2 min-w-0">
           <span>🗣️</span>
@@ -7369,9 +7475,9 @@
   </div>
 
   <!-- Mazaroo Mobile Portrait Orientation Blocking Modal -->
-  <div id="mazaroo-portrait-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-4">
+  <div id="mazaroo-portrait-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-4">
     <div onclick="dismissMazarooPortraitTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
-    <div class="relative w-full max-w-sm bg-gradient-to-b from-amber-950 via-slate-900 to-indigo-950 border-2 border-amber-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(245,158,11,0.45)] z-10 text-center text-white space-y-3.5">
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-amber-950 via-slate-900 to-indigo-950 border-2 border-amber-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(245,158,11,0.45)] z-10 text-center text-white space-y-3.5 max-h-[90dvh] overflow-y-auto custom-scroll">
       <button type="button" onclick="dismissMazarooPortraitTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-amber-300/40 text-amber-200 flex items-center justify-center text-sm font-bold cursor-pointer">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -7397,9 +7503,9 @@
   </div>
 
   <!-- Puzzlaroo Mobile Landscape Orientation Suggestion Modal -->
-  <div id="puzzlaroo-landscape-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-4">
+  <div id="puzzlaroo-landscape-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-4">
     <div onclick="dismissPuzzlarooLandscapeTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
-    <div class="relative w-full max-w-sm bg-gradient-to-b from-fuchsia-950 via-slate-900 to-indigo-950 border-2 border-pink-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(236,72,153,0.45)] z-10 text-center text-white space-y-3.5">
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-fuchsia-950 via-slate-900 to-indigo-950 border-2 border-pink-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(236,72,153,0.45)] z-10 text-center text-white space-y-3.5 max-h-[90dvh] overflow-y-auto custom-scroll">
       <button type="button" onclick="dismissPuzzlarooLandscapeTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-pink-300/40 text-pink-200 flex items-center justify-center text-sm font-bold cursor-pointer">
         <i class="fa-solid fa-xmark"></i>
       </button>
@@ -7445,7 +7551,7 @@
         Up to 10 players. Live ranked ticker.
       </p>
 
-      <div onscroll="hideScoreCharHoverZoom()" class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-x-auto overflow-y-auto max-h-[46vh] custom-scroll">
+      <div id="player-setup-table-wrap" onscroll="hideScoreCharHoverZoom()" class="border border-slate-200 dark:border-slate-700 rounded-xl overflow-x-auto overflow-y-auto max-h-[52dvh] custom-scroll">
         <table class="w-full text-left text-xs border-collapse">
           <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 sticky top-0 z-10">
             <tr>
@@ -7488,7 +7594,7 @@
   <!-- Character Outfit Style Selector Modal (10 Styles with Live Character Preview) -->
   <div id="character-outfit-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeCharacterOutfitModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm cursor-pointer"></div>
-    <div class="relative w-full max-w-3xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/65 rounded-3xl p-4 sm:p-5 shadow-2xl z-10 text-white space-y-3.5 max-h-[92vh] overflow-y-auto custom-scroll">
+    <div id="character-outfit-modal-scroll" class="relative w-full max-w-3xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/65 rounded-3xl p-4 sm:p-5 shadow-2xl z-10 text-white space-y-3.5 max-h-[92vh] overflow-y-auto custom-scroll">
       <div class="flex items-center justify-between gap-2 border-b border-white/15 pb-3">
         <div class="min-w-0">
           <h3 id="outfit-modal-title" class="font-black text-base sm:text-lg text-white flex items-center gap-2">
@@ -13720,6 +13826,7 @@
     }
 
     function showProminentFloatingRoundStart(roundNum, totalRounds, ptsPerRound) {
+      if (typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo()) return;
       var layer = document.getElementById("round-start-float-layer");
       if (!layer) return;
       layer.innerHTML = "";
@@ -13884,7 +13991,7 @@
       updateScoresSaveButtonLabel();
       updateToggleUI();
       updateGameModeUI();
-      if (wasKnockaroo || wasPuzzlaroo || wasMazaroo || wasRickaroo || !currentTopics || currentTopics.length < cardCountView || !currentTopics[0]) {
+      if (wasKnockaroo || wasPuzzlaroo || wasMazaroo || wasRickaroo || !currentTopics || currentTopics.length !== cardCountView || !currentTopics[0]) {
         generateTopics();
       } else {
         renderTopicCards();
@@ -15096,19 +15203,18 @@
       var lingoSec = document.getElementById("detail-lingo-section");
       if (lingoSec) lingoSec.classList.toggle("hidden", !cfg.hasLingoLangs);
       if (cfg.hasLingoLangs) {
-        var optsHtml = LINGO_LANGUAGES.map(function(lang) {
-          return '<option value="' + lang.code + '">' + lang.flag + ' ' + escapeHtml(lang.label) + '</option>';
-        }).join("");
         var dPrimary = document.getElementById("detail-lingo-primary-select");
         var dLearn = document.getElementById("detail-lingo-learn-select");
-        if (dPrimary) {
-          dPrimary.innerHTML = optsHtml;
-          dPrimary.value = detailDraft.lingoPrimary || "en";
+        var needsOpts = Boolean((dPrimary && dPrimary.options.length !== LINGO_LANGUAGES.length) || (dLearn && dLearn.options.length !== LINGO_LANGUAGES.length));
+        if (needsOpts) {
+          var optsHtml = LINGO_LANGUAGES.map(function(lang) {
+            return '<option value="' + lang.code + '">' + lang.flag + ' ' + escapeHtml(lang.label) + '</option>';
+          }).join("");
+          if (dPrimary) dPrimary.innerHTML = optsHtml;
+          if (dLearn) dLearn.innerHTML = optsHtml;
         }
-        if (dLearn) {
-          dLearn.innerHTML = optsHtml;
-          dLearn.value = detailDraft.lingoLearn || "es";
-        }
+        if (dPrimary) dPrimary.value = detailDraft.lingoPrimary || "en";
+        if (dLearn) dLearn.value = detailDraft.lingoLearn || "es";
       }
 
       var mazarooTiltSec = document.getElementById("setup-mazaroo-tilt-section");
@@ -15375,6 +15481,7 @@
 
       syncTimerDefaultForActiveMode();
       clearAllCardTypingTimers();
+      clearAllCardFlipTimers();
       clearAllCardCameos();
       if (bombModalTimeout) {
         clearTimeout(bombModalTimeout);
@@ -15409,6 +15516,8 @@
         if (pActive && typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
         var shouldHideCards = lingoState.enabled || pActive || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled);
         var startCueIndices = [];
+        currentTopics = [];
+        trimCardStateArrays(cardCountView);
         for (var ci = 0; ci < cardCountView; ci++) {
           currentTopics[ci] = generateSequentialTopic();
           cardPointValues[ci] = pickRandomCardPoints();
@@ -15811,6 +15920,16 @@
       if (willOpen) {
         populatePointsRangeSelects();
         editor.classList.remove("hidden");
+        requestAnimationFrame(function() {
+          var scrollBox = document.getElementById("game-detail-modal-scroll");
+          if (scrollBox && editor) {
+            var boxRect = scrollBox.getBoundingClientRect();
+            var edRect = editor.getBoundingClientRect();
+            if (edRect.bottom > boxRect.bottom - 12) {
+              scrollBox.scrollTop += Math.round(edRect.bottom - boxRect.bottom + 20);
+            }
+          }
+        });
       } else {
         editor.classList.add("hidden");
       }
@@ -17323,6 +17442,7 @@
     var mazarooGyro = {
       supported: (typeof window !== "undefined" && ("DeviceOrientationEvent" in window || "DeviceMotionEvent" in window)),
       mode: loadMazarooTiltMode(),
+      userPreferredMode: loadMazarooTiltMode(),
       enabled: false,
       userDisabled: loadMazarooTiltMode() !== "phone",
       permission: "unknown",
@@ -17342,17 +17462,37 @@
       if (typeof isMazarooActive !== "function" || !isMazarooActive()) return false;
       var root = document.documentElement;
       if (root && root.classList.contains("vp-mobile-landscape")) return true;
+      if (root && root.classList.contains("vp-mobile-portrait")) return false;
       var w = window.innerWidth || (root && root.clientWidth) || 1024;
       var h = window.innerHeight || (root && root.clientHeight) || 768;
       return Boolean(w > h && h <= 560 && w <= 1024);
     }
 
     function enforceMobileLandscapeMazarooPhoneTilt() {
-      if (!isMazarooMobileLandscapeLocked()) return false;
-      var changed = mazarooGyro.mode !== "phone";
+      if (!isMazarooMobileLandscapeLocked()) {
+        if (mazarooGyro.landscapeForcedPhone) {
+          mazarooGyro.landscapeForcedPhone = false;
+          var preferred = mazarooGyro.userPreferredMode || loadMazarooTiltMode();
+          if (preferred === "card" && mazarooGyro.mode !== "card") {
+            mazarooGyro.mode = "card";
+            mazarooGyro.enabled = false;
+            mazarooGyro.userDisabled = true;
+            mazarooState.pointerActive = false;
+            mazarooState.targetTiltX = 0;
+            mazarooState.targetTiltY = 0;
+            mazarooState.tiltX = 0;
+            mazarooState.tiltY = 0;
+            applyMazarooTilterTransform();
+          }
+        }
+        return false;
+      }
+      if (!mazarooGyro.landscapeForcedPhone) {
+        mazarooGyro.userPreferredMode = mazarooGyro.mode || loadMazarooTiltMode();
+      }
+      mazarooGyro.landscapeForcedPhone = true;
       mazarooGyro.mode = "phone";
       mazarooGyro.userDisabled = false;
-      if (changed) saveMazarooTiltMode("phone");
       mazarooState.pointerActive = false;
       mazarooState.targetTiltX = 0;
       mazarooState.targetTiltY = 0;
@@ -17631,6 +17771,8 @@
 
       if (target === "card") {
         mazarooGyro.mode = "card";
+        mazarooGyro.userPreferredMode = "card";
+        mazarooGyro.landscapeForcedPhone = false;
         mazarooGyro.enabled = false;
         mazarooGyro.userDisabled = true;
         saveMazarooTiltMode("card");
@@ -17678,6 +17820,8 @@
                 try { DeviceMotionEvent.requestPermission().catch(function() {}); } catch (me) {}
               }
               mazarooGyro.mode = "phone";
+              mazarooGyro.userPreferredMode = "phone";
+              mazarooGyro.landscapeForcedPhone = false;
               mazarooGyro.userDisabled = false;
               mazarooGyro.enabled = true;
               mazarooGyro.baseX = null;
@@ -17729,6 +17873,8 @@
       // Non-iOS or iOS already granted
       mazarooGyro.permission = "granted";
       mazarooGyro.mode = "phone";
+      mazarooGyro.userPreferredMode = "phone";
+      mazarooGyro.landscapeForcedPhone = false;
       mazarooGyro.userDisabled = false;
       mazarooGyro.enabled = true;
       mazarooGyro.baseX = null;
@@ -20232,6 +20378,7 @@
     ];
 
     function showProminentFloatingKnockarooPrompt(roundNum, totalRounds, playerName, isNextTurn) {
+      if (typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo()) return;
       var layer = document.getElementById("round-start-float-layer");
       if (!layer) return;
       layer.innerHTML = "";
@@ -20259,16 +20406,118 @@
       }, 2200);
     }
 
-    function showProminentFloatingKnockarooScore(playerName, gainedPts, doorNum) {
+    var activeKnockarooFloatBannerRef = null;
+
+    function positionKnockarooBannerAvoidingDoor(banner, doorEl) {
+      if (!banner) return;
+      var targetDoor = doorEl;
+      if (!targetDoor && activeKnockarooFloatBannerRef && typeof activeKnockarooFloatBannerRef.doorIdx === "number") {
+        targetDoor = document.getElementById("knockaroo-door-card-" + activeKnockarooFloatBannerRef.doorIdx);
+      }
+      if (!targetDoor || typeof targetDoor.getBoundingClientRect !== "function") return;
+
+      var vv = window.visualViewport;
+      var vw = (vv && vv.width) || window.innerWidth || document.documentElement.clientWidth || 390;
+      var vh = (vv && vv.height) || window.innerHeight || document.documentElement.clientHeight || 700;
+      var margin = 10;
+      var gap = 12;
+      var doorRect = targetDoor.getBoundingClientRect();
+      if (!doorRect || (doorRect.width <= 0 && doorRect.height <= 0)) return;
+
+      banner.classList.remove("clockomizer-pos-below", "clockomizer-pos-above", "clockomizer-pos-side");
+      banner.style.maxWidth = "";
+      banner.style.left = "50%";
+      banner.style.top = "0px";
+
+      var bw = banner.offsetWidth || Math.min(vw - margin * 2, 340);
+      var bh = banner.offsetHeight || 88;
+      var spaceBelow = vh - doorRect.bottom - gap - margin;
+      var spaceAbove = doorRect.top - gap - margin;
+      var spaceRight = vw - doorRect.right - gap - margin;
+      var spaceLeft = doorRect.left - gap - margin;
+      var isShortLandscape = (vw > vh && vh <= 560);
+
+      var placed = false;
+
+      // Prefer placing below or above the exploding door when there is clear non-overlapping room.
+      if (spaceBelow >= bh && (!isShortLandscape || spaceBelow >= spaceAbove)) {
+        var belowTop = Math.min(vh - bh - margin, doorRect.bottom + gap);
+        if (belowTop >= doorRect.bottom + 4) {
+          banner.style.left = "50%";
+          banner.style.top = Math.round(belowTop) + "px";
+          banner.classList.add("clockomizer-pos-below");
+          placed = true;
+        }
+      }
+
+      if (!placed && spaceAbove >= bh) {
+        var aboveTop = Math.max(margin, doorRect.top - bh - gap);
+        if (aboveTop + bh <= doorRect.top - 4) {
+          banner.style.left = "50%";
+          banner.style.top = Math.round(aboveTop) + "px";
+          banner.classList.add("clockomizer-pos-above");
+          placed = true;
+        }
+      }
+
+      // If vertical room is tight (e.g. mobile landscape single-row doors), place cleanly on the opposite horizontal side.
+      if (!placed) {
+        var minSideW = Math.min(220, Math.round(vw * 0.4));
+        if (spaceRight >= minSideW || spaceLeft >= minSideW) {
+          var useRight = spaceRight >= spaceLeft;
+          var availW = Math.max(160, Math.floor(useRight ? spaceRight : spaceLeft));
+          banner.style.maxWidth = availW + "px";
+          var sideBw = Math.min(availW, banner.offsetWidth || availW);
+          var sideBh = banner.offsetHeight || bh;
+          var centerX = useRight
+            ? (doorRect.right + gap + availW / 2)
+            : (margin + availW / 2);
+          centerX = Math.max(margin + sideBw / 2, Math.min(vw - margin - sideBw / 2, centerX));
+          var sideTop = doorRect.top + (doorRect.height - sideBh) / 2;
+          sideTop = Math.max(margin, Math.min(vh - sideBh - margin, sideTop));
+          banner.style.left = Math.round(centerX) + "px";
+          banner.style.top = Math.round(sideTop) + "px";
+          banner.classList.add("clockomizer-pos-side");
+          placed = true;
+        }
+      }
+
+      // Final fallback: anchor to whichever vertical edge has more clearance from the door center.
+      if (!placed) {
+        if (spaceBelow >= spaceAbove) {
+          banner.style.left = "50%";
+          banner.style.top = Math.max(margin, Math.round(vh - bh - margin)) + "px";
+          banner.classList.add("clockomizer-pos-below");
+        } else {
+          banner.style.left = "50%";
+          banner.style.top = margin + "px";
+          banner.classList.add("clockomizer-pos-above");
+        }
+      }
+    }
+
+    function repositionActiveKnockarooFloatBanner() {
+      if (!activeKnockarooFloatBannerRef || !activeKnockarooFloatBannerRef.banner || !activeKnockarooFloatBannerRef.banner.parentNode) {
+        activeKnockarooFloatBannerRef = null;
+        return;
+      }
+      var doorEl = document.getElementById("knockaroo-door-card-" + activeKnockarooFloatBannerRef.doorIdx);
+      if (doorEl) {
+        positionKnockarooBannerAvoidingDoor(activeKnockarooFloatBannerRef.banner, doorEl);
+      }
+    }
+
+    function showProminentFloatingKnockarooScore(playerName, gainedPts, doorNum, doorIdx) {
       var layer = document.getElementById("round-start-float-layer");
       if (!layer) return;
       layer.innerHTML = "";
+      activeKnockarooFloatBannerRef = null;
 
       var rawPlayer = String(playerName || "Player 1");
       var formattedPts = Number(gainedPts || 0).toLocaleString();
 
       var banner = document.createElement("div");
-      banner.className = "round-start-float-banner px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 text-slate-950 border-2 border-white shadow-[0_0_35px_rgba(16,185,129,0.85),0_0_55px_rgba(250,204,21,0.75)] flex items-center gap-3 max-w-[94vw] sm:max-w-xl";
+      banner.className = "round-start-float-banner px-4 sm:px-5 py-2.5 sm:py-3 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300 text-slate-950 border-2 border-white shadow-[0_0_35px_rgba(16,185,129,0.85),0_0_55px_rgba(250,204,21,0.75)] flex items-center gap-3 max-w-[94vw] sm:max-w-xl";
       banner.innerHTML =
         '<span class="w-9 h-9 rounded-xl bg-slate-950 text-emerald-300 flex items-center justify-center text-lg shadow-inner shrink-0">🎉</span>' +
         '<div class="flex flex-col leading-tight min-w-0">' +
@@ -20277,7 +20526,16 @@
         '</div>';
 
       layer.appendChild(banner);
+      var resolvedIdx = (typeof doorIdx === "number") ? doorIdx : (Number(doorNum) - 1);
+      var targetDoorEl = document.getElementById("knockaroo-door-card-" + resolvedIdx);
+      if (targetDoorEl) {
+        activeKnockarooFloatBannerRef = { banner: banner, doorIdx: resolvedIdx };
+        positionKnockarooBannerAvoidingDoor(banner, targetDoorEl);
+      }
       setTimeout(function() {
+        if (activeKnockarooFloatBannerRef && activeKnockarooFloatBannerRef.banner === banner) {
+          activeKnockarooFloatBannerRef = null;
+        }
         if (banner.parentNode) banner.parentNode.removeChild(banner);
       }, 2200);
     }
@@ -20382,10 +20640,11 @@
       '</svg>';
     }
 
-    function showProminentFloatingKnockarooClockomizer(playerName, doorNum) {
+    function showProminentFloatingKnockarooClockomizer(playerName, doorNum, doorIdx) {
       var layer = document.getElementById("round-start-float-layer");
       if (!layer) return;
       layer.innerHTML = "";
+      activeKnockarooFloatBannerRef = null;
 
       var safePlayer = escapeHtml(playerName || "Player 1");
       var ptsLabel = escapeHtml(t("ptsSuffix"));
@@ -20454,7 +20713,16 @@
         '</div>';
 
       layer.appendChild(banner);
+      var resolvedIdx = (typeof doorIdx === "number") ? doorIdx : (Number(doorNum) - 1);
+      var targetDoorEl = document.getElementById("knockaroo-door-card-" + resolvedIdx);
+      if (targetDoorEl) {
+        activeKnockarooFloatBannerRef = { banner: banner, doorIdx: resolvedIdx };
+        positionKnockarooBannerAvoidingDoor(banner, targetDoorEl);
+      }
       setTimeout(function() {
+        if (activeKnockarooFloatBannerRef && activeKnockarooFloatBannerRef.banner === banner) {
+          activeKnockarooFloatBannerRef = null;
+        }
         if (banner.parentNode) banner.parentNode.removeChild(banner);
       }, 3700);
     }
@@ -21226,9 +21494,9 @@
         }, isTrap ? 1050 : 1320);
 
         if (isTrap) {
-          showProminentFloatingKnockarooClockomizer(currentPlayer, activeDoor.number);
+          showProminentFloatingKnockarooClockomizer(currentPlayer, activeDoor.number, doorIdx);
         } else {
-          showProminentFloatingKnockarooScore(currentPlayer, gainedPts, activeDoor.number);
+          showProminentFloatingKnockarooScore(currentPlayer, gainedPts, activeDoor.number, doorIdx);
         }
 
         knockarooState.currentTurnIdx += 1;
@@ -21432,9 +21700,11 @@
           }
         }
         if (cardCountView === 1) {
+          clearAllCardFlipTimers();
           clearCardTypingTimer(0);
           clearCardCameo(0);
-          currentTopics[0] = generateSequentialTopic();
+          currentTopics = [generateSequentialTopic()];
+          trimCardStateArrays(1);
           cardPointValues[0] = pickRandomCardPoints();
           gameState.pointsPerRound = cardPointValues[0];
           cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
@@ -24498,10 +24768,13 @@
       }
       if (isPuzzlarooActive()) {
         clearAllCardTypingTimers();
+        clearAllCardFlipTimers();
         clearAllCardCameos();
         if (typeof assignPuzzlarooItemsForDeal === "function") {
           assignPuzzlarooItemsForDeal(true);
         }
+        currentTopics = [];
+        trimCardStateArrays(cardCountView);
         for (var pi = 0; pi < cardCountView; pi++) {
           currentTopics[pi] = generateSequentialTopic();
           cardResolvedTexts[pi] = getCardInitialDisplayText(currentTopics[pi]);
@@ -24512,9 +24785,11 @@
         triggerCardRefreshCue(cardCountView === 4 ? [0, 1, 2, 3] : [0]);
         if (cardCountView === 1) resetBombTimer(false);
       } else if (cardCountView === 1) {
+        clearAllCardFlipTimers();
         clearCardTypingTimer(0);
         clearCardCameo(0);
-        currentTopics[0] = generateSequentialTopic();
+        currentTopics = [generateSequentialTopic()];
+        trimCardStateArrays(1);
         cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
         cardRevealedStates[0] = false;
         cardTypingProgress[0] = 0;
@@ -25435,6 +25710,8 @@
         }
         renderModePills();
         modal.classList.remove("hidden");
+        var pScroll = document.getElementById("presets-modal-scroll");
+        if (pScroll) pScroll.scrollTop = 0;
       } else {
         modal.classList.add("hidden");
         if (returnToLingoSetupOnFilterClose) {
@@ -25455,6 +25732,10 @@
         }
         renderCategoryPills();
         modal.classList.remove("hidden");
+        var cScroll = document.getElementById("categories-modal-scroll");
+        if (cScroll) cScroll.scrollTop = 0;
+        var cpEl = document.getElementById("category-pills");
+        if (cpEl) cpEl.scrollTop = 0;
       } else {
         modal.classList.add("hidden");
         if (returnToLingoSetupOnFilterClose) {
@@ -25593,6 +25874,8 @@
       if (open) {
         updateLingoControlsUI();
         modal.classList.remove("hidden");
+        var lScroll = document.getElementById("lingo-setup-modal-scroll");
+        if (lScroll) lScroll.scrollTop = 0;
       } else {
         modal.classList.add("hidden");
       }
@@ -28925,6 +29208,33 @@
       }
     }
 
+    function clearAllCardFlipTimers() {
+      var len = Math.max(4, cardFlipTimers.length, cardFlipInTimers.length);
+      for (var i = 0; i < len; i++) {
+        clearCardFlipTimersForIndex(i);
+      }
+    }
+
+    function trimCardStateArrays(targetCount) {
+      var count = (targetCount === 4) ? 4 : 1;
+      if (Array.isArray(currentTopics) && currentTopics.length > count) {
+        currentTopics.length = count;
+      }
+      if (Array.isArray(cardResolvedTexts) && cardResolvedTexts.length > count) {
+        cardResolvedTexts.length = count;
+      }
+      if (Array.isArray(cardTypingProgress) && cardTypingProgress.length > count) {
+        cardTypingProgress.length = count;
+      }
+      for (var ti = count; ti < 4; ti++) {
+        clearCardTypingTimer(ti);
+        clearCardFlipTimersForIndex(ti);
+        if (typeof clearCardCameo === "function") clearCardCameo(ti);
+        cardRevealedStates[ti] = false;
+        cardFlipScoredThisDeal[ti] = false;
+      }
+    }
+
     function startLiveTyping(index, fullText, playSound, langAtStartOverride) {
       clearCardTypingTimer(index);
       var langAtStart = normalizeLangCode(langAtStartOverride || currentLanguage || "en");
@@ -29671,10 +29981,12 @@
         updateScoresSaveButtonLabel();
       }
       clearAllCardTypingTimers();
+      clearAllCardFlipTimers();
       clearAllCardCameos();
       if (count !== 1) resetBombTimer(false);
-      cardCountView = count;
-      try { localStorage.setItem("nellieb_card_view", String(count)); } catch (e) {}
+      cardCountView = (count === 4) ? 4 : 1;
+      trimCardStateArrays(cardCountView);
+      try { localStorage.setItem("nellieb_card_view", String(cardCountView)); } catch (e) {}
       if (typeof isLingoModeActive === "function" && isLingoModeActive()) {
         try { localStorage.setItem("nellieb_lingo_card_choice", String(count === 4 ? 4 : 1)); } catch (e) {}
       }
@@ -30147,6 +30459,7 @@
         assignPuzzlarooItemsForDeal(true);
       }
 
+      clearAllCardFlipTimers();
       var indicesToFlip = [];
       for (var i = 0; i < cardCountView; i++) {
         indicesToFlip.push(i);
@@ -30158,6 +30471,7 @@
         var shouldHideInitially = lingoOn || puzzlarooOn || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         var nextTopics = [];
         var cueIndices = [];
+        trimCardStateArrays(cardCountView);
         for (var i = 0; i < cardCountView; i++) {
           nextTopics[i] = generateSequentialTopic();
           cardPointValues[i] = pickRandomCardPoints();
@@ -30216,6 +30530,7 @@
       if (!cardRevealedStates[index]) {
         clearCardCameo(index);
         triggerCardFlip([index], function() {
+          if (index >= cardCountView) return;
           cardRevealedStates[index] = true;
           onCardFlippedInGameMode(index);
           renderTopicCards();
@@ -30232,6 +30547,7 @@
         clearCardCameo(index);
         var prevCategory = currentTopics[index] ? currentTopics[index].category : null;
         triggerCardFlip([index], function() {
+          if (index >= cardCountView) return;
           cardRevealedStates[index] = false;
           cardFlipScoredThisDeal[index] = false;
           cardTypingProgress[index] = 0;
@@ -30250,11 +30566,12 @@
     }
 
     function flipLingoCardBack(index) {
-      if (index < 0 || index > 3) return;
+      if (index < 0 || index >= cardCountView) return;
       unlockAudioOnGesture();
       clearCardTypingTimer(index);
       clearCardCameo(index);
       triggerCardFlip([index], function() {
+        if (index >= cardCountView) return;
         cardRevealedStates[index] = false;
         cardTypingProgress[index] = 0;
         triggerCardRefreshCue([index]);
@@ -30263,6 +30580,7 @@
     }
 
     function refreshCardAtIndex(index) {
+      if (index < 0 || index >= cardCountView) return;
       var lingoOn = isLingoModeActive();
       var activeSet = lingoOn ? selectedLingoCategories : selectedCategories;
       if (activeSet.size === 0) {
@@ -30278,6 +30596,7 @@
       var playTypingAudio = true;
 
       triggerCardFlip([index], function() {
+        if (index >= cardCountView) return;
         var nextFaceDown = lingoOn;
         cardRevealedStates[index] = !nextFaceDown;
         cardFlipScoredThisDeal[index] = false;
@@ -30398,7 +30717,8 @@
       var rightCornerGroup = getNellieAndFlipChatPlayMarkup(cardCountView);
       var showLastFlipEndRound = isLastFlipOfRoundIn4CardView();
 
-      var cardsHtml = currentTopics.map(function(topic, index) {
+      var activeTopics = Array.isArray(currentTopics) ? currentTopics.slice(0, cardCountView) : [];
+      var cardsHtml = activeTopics.map(function(topic, index) {
         if (!topic) return "";
 
         var isFav = favoritedTopicIds.has(topic.id);
@@ -30670,6 +30990,8 @@
       renderCharacterOutfitModal();
       var modal = document.getElementById("character-outfit-modal");
       if (modal) modal.classList.remove("hidden");
+      var oScroll = document.getElementById("character-outfit-modal-scroll");
+      if (oScroll) oScroll.scrollTop = 0;
     }
 
     function closeCharacterOutfitModal() {
@@ -31058,8 +31380,11 @@
         if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
         if (pActive && typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
         clearAllCardTypingTimers();
+        clearAllCardFlipTimers();
         clearAllCardCameos();
         var startCueIndices = [];
+        currentTopics = [];
+        trimCardStateArrays(cardCountView);
         for (var ci = 0; ci < cardCountView; ci++) {
           currentTopics[ci] = generateSequentialTopic();
           cardPointValues[ci] = pickRandomCardPoints();
@@ -32009,35 +32334,95 @@
 
     var mazarooPortraitTipDismissed = false;
     var lastMazarooLandscapeState = null;
+    var lastStableViewportWidth = 0;
+    var lastStableViewportHeight = 0;
     var mazarooScrollTimerA = null;
     var mazarooScrollTimerB = null;
     var puzzlarooLandscapeTipDismissed = false;
 
+    var ALL_APP_MODAL_IDS = [
+      "scores-modal",
+      "game-detail-modal",
+      "player-setup-modal",
+      "character-outfit-modal",
+      "mazaroo-pass-play-modal",
+      "round-winner-modal",
+      "winner-celebration-modal",
+      "welcome-tutorial-modal",
+      "tutorial-modal",
+      "presets-modal",
+      "categories-modal",
+      "lingo-setup-modal",
+      "pwa-install-modal",
+      "saved-load-confirm-modal",
+      "privacy-modal",
+      "info-help-modal",
+      "mazaroo-portrait-modal",
+      "puzzlaroo-landscape-modal"
+    ];
+
+    function syncModalBodyScrollLock() {
+      var anyOpen = false;
+      for (var i = 0; i < ALL_APP_MODAL_IDS.length; i++) {
+        var el = document.getElementById(ALL_APP_MODAL_IDS[i]);
+        if (el && !el.classList.contains("hidden")) {
+          anyOpen = true;
+          break;
+        }
+      }
+      if (document.documentElement) {
+        document.documentElement.classList.toggle("modal-scroll-locked", anyOpen);
+      }
+      if (document.body) {
+        document.body.classList.toggle("modal-scroll-locked", anyOpen);
+      }
+      if (anyOpen) {
+        var floatLayer = document.getElementById("round-start-float-layer");
+        if (floatLayer) {
+          var staleGameplayFloats = floatLayer.querySelectorAll(".round-start-float-banner, .clockomizer-float-banner");
+          for (var fi = 0; fi < staleGameplayFloats.length; fi++) {
+            if (staleGameplayFloats[fi].parentNode) {
+              staleGameplayFloats[fi].parentNode.removeChild(staleGameplayFloats[fi]);
+            }
+          }
+        }
+        activeKnockarooFloatBannerRef = null;
+      }
+    }
+
+    function initModalScrollLockObserver() {
+      if (typeof MutationObserver !== "function") return;
+      var obs = new MutationObserver(function() {
+        syncModalBodyScrollLock();
+      });
+      for (var i = 0; i < ALL_APP_MODAL_IDS.length; i++) {
+        var el = document.getElementById(ALL_APP_MODAL_IDS[i]);
+        if (el) {
+          obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+        }
+      }
+      syncModalBodyScrollLock();
+    }
+
+    function isEditableInputFocused() {
+      try {
+        var ae = document.activeElement;
+        if (!ae || !ae.tagName) return false;
+        var tag = ae.tagName.toUpperCase();
+        return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || Boolean(ae.isContentEditable);
+      } catch (e) {
+        return false;
+      }
+    }
+
     function isAnyBlockingModalOpenForMazaroo() {
-      var modalIds = [
-        "scores-modal",
-        "game-detail-modal",
-        "player-setup-modal",
-        "mazaroo-pass-play-modal",
-        "round-winner-modal",
-        "winner-celebration-modal",
-        "welcome-tutorial-modal",
-        "tutorial-modal",
-        "presets-modal",
-        "categories-modal",
-        "lingo-setup-modal",
-        "pwa-install-modal",
-        "saved-load-confirm-modal",
-        "privacy-modal",
-        "info-help-modal",
-        "mazaroo-portrait-modal",
-        "puzzlaroo-landscape-modal"
-      ];
-      for (var i = 0; i < modalIds.length; i++) {
-        if (modalIds[i] === "mazaroo-portrait-modal" || modalIds[i] === "puzzlaroo-landscape-modal") continue;
-        var el = document.getElementById(modalIds[i]);
+      for (var i = 0; i < ALL_APP_MODAL_IDS.length; i++) {
+        if (ALL_APP_MODAL_IDS[i] === "mazaroo-portrait-modal" || ALL_APP_MODAL_IDS[i] === "puzzlaroo-landscape-modal") continue;
+        var el = document.getElementById(ALL_APP_MODAL_IDS[i]);
         if (el && !el.classList.contains("hidden")) return true;
       }
+      var savedDrawer = document.getElementById("saved-drawer");
+      if (savedDrawer && !savedDrawer.classList.contains("hidden")) return true;
       return false;
     }
 
@@ -32045,10 +32430,8 @@
       var modalEl = document.getElementById("mazaroo-portrait-modal");
       if (!modalEl) return;
       var root = document.documentElement;
-      var w = window.innerWidth || (root && root.clientWidth) || 1024;
-      var h = window.innerHeight || (root && root.clientHeight) || 768;
       var mActive = typeof isMazarooActive === "function" && isMazarooActive();
-      var isPortraitMobile = Boolean(w < h && (w <= 767 || isMobileSuggestedDevice()));
+      var isPortraitMobile = Boolean(root && root.classList.contains("vp-mobile-portrait"));
       var shouldShow = Boolean(mActive && isPortraitMobile && !mazarooPortraitTipDismissed && !isAnyBlockingModalOpenForMazaroo());
       modalEl.classList.toggle("hidden", !shouldShow);
     }
@@ -32065,10 +32448,8 @@
       var modalEl = document.getElementById("puzzlaroo-landscape-modal");
       if (!modalEl) return;
       var root = document.documentElement;
-      var w = window.innerWidth || (root && root.clientWidth) || 1024;
-      var h = window.innerHeight || (root && root.clientHeight) || 768;
       var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
-      var isMobileLandscape = Boolean(w > h && h <= 560 && w <= 1024);
+      var isMobileLandscape = Boolean(root && root.classList.contains("vp-mobile-landscape"));
       var shouldShow = Boolean(pActive && isMobileLandscape && !puzzlarooLandscapeTipDismissed && !isAnyBlockingModalOpenForMazaroo());
       modalEl.classList.toggle("hidden", !shouldShow);
     }
@@ -32138,7 +32519,20 @@
         if (root) {
           var w = window.innerWidth || root.clientWidth || 1024;
           var h = window.innerHeight || root.clientHeight || 768;
-          var isLandscape = w > h;
+          // Guard against mobile virtual keyboard shrinking height in portrait while width stays unchanged.
+          var isLikelySoftKeyboardInPortrait = Boolean(
+            lastMazarooLandscapeState === false &&
+            isEditableInputFocused() &&
+            w <= 767 &&
+            lastStableViewportWidth > 0 &&
+            Math.abs(w - lastStableViewportWidth) < 40 &&
+            h < lastStableViewportHeight - 80
+          );
+          var isLandscape = isLikelySoftKeyboardInPortrait ? false : (w > h);
+          if (!isLikelySoftKeyboardInPortrait) {
+            lastStableViewportWidth = w;
+            lastStableViewportHeight = h;
+          }
           orientChanged = (lastMazarooLandscapeState !== null && lastMazarooLandscapeState !== isLandscape);
           lastMazarooLandscapeState = isLandscape;
           var isMobilePortrait = !isLandscape && w <= 767;
@@ -32148,18 +32542,26 @@
           var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
           mActive = typeof isMazarooActive === "function" && isMazarooActive();
           pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
-          var kWide = Boolean(isMobileLandscape && kActive && typeof knockarooState !== "undefined" && knockarooState.doors && knockarooState.doors.length >= 3);
+          var kDoorCount = (kActive && typeof knockarooState !== "undefined" && knockarooState.doors) ? knockarooState.doors.length : 0;
+          var kCols3 = Boolean(isMobileLandscape && kActive && kDoorCount === 3);
+          var kCols5 = Boolean(isMobileLandscape && kActive && (kDoorCount === 5 || kDoorCount >= 9));
+          var kWide = Boolean(isMobileLandscape && kActive && kDoorCount >= 4 && !kCols5);
 
           root.classList.toggle("vp-mobile-portrait", isMobilePortrait);
           root.classList.toggle("vp-mobile-landscape", isMobileLandscape);
           root.classList.toggle("vp-mobile-compact", isCompactMobile);
           root.classList.toggle("vp-knockaroo-wide", kWide);
+          root.classList.toggle("vp-knockaroo-cols-3", kCols3);
+          root.classList.toggle("vp-knockaroo-cols-5", kCols5);
           root.classList.toggle("vp-mazaroo-active", Boolean(mActive));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
           root.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
         }
       } catch (e) {}
+      if (typeof hideScoreCharHoverZoom === "function") {
+        hideScoreCharHoverZoom();
+      }
       if (typeof enforceMobileLandscapeMazarooPhoneTilt === "function") {
         enforceMobileLandscapeMazarooPhoneTilt();
       }
@@ -32169,17 +32571,37 @@
       if (mActive && typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
       }
+      if (orientChanged && mActive && typeof applyMazarooTilterTransform === "function") {
+        applyMazarooTilterTransform();
+      }
+      if (typeof repositionActiveKnockarooFloatBanner === "function") {
+        repositionActiveKnockarooFloatBanner();
+      }
       if (typeof updatePwaInstallUI === "function") updatePwaInstallUI();
       if (orientChanged && mActive && isMobileAppViewport() && isTopMenuCollapsed) {
         scheduleMazarooBottomScroll();
       }
     }
 
-    window.addEventListener("resize", syncViewportOrientationUI);
+    var viewportSyncRaf = null;
+    function scheduleViewportSync() {
+      if (viewportSyncRaf) return;
+      viewportSyncRaf = requestAnimationFrame(function() {
+        viewportSyncRaf = null;
+        syncViewportOrientationUI();
+      });
+    }
+
+    window.addEventListener("resize", scheduleViewportSync);
+    if (window.visualViewport && typeof window.visualViewport.addEventListener === "function") {
+      window.visualViewport.addEventListener("resize", scheduleViewportSync);
+    }
     window.addEventListener("orientationchange", function() {
       setTimeout(syncViewportOrientationUI, 120);
+      setTimeout(syncViewportOrientationUI, 320);
       setTimeout(scheduleMazarooBottomScroll, 220);
     });
+    initModalScrollLockObserver();
     syncThemeColorMeta();
     syncViewportOrientationUI();
 
