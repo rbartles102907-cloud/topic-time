@@ -5590,7 +5590,8 @@
       animation: welcomeTrailerSoundPulse 2s ease-in-out infinite;
     }
     html.vp-mobile-landscape #mazaroo-pass-play-modal > div:last-child,
-    html.vp-mobile-landscape #bouncaroo-pass-play-modal > div:last-child {
+    html.vp-mobile-landscape #bouncaroo-pass-play-modal > div:last-child,
+    html.vp-mobile-landscape #share-app-modal > div:last-child {
       max-height: calc(100dvh - 0.65rem) !important;
       padding: 0.6rem 0.85rem !important;
     }
@@ -6031,34 +6032,53 @@
       will-change: transform;
     }
     .bouncaroo-cabinet-shake {
-      animation: bouncarooCabinetJolt 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      animation: bouncarooCabinetJolt 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
     }
     .bouncaroo-cabinet-shake-left {
-      animation: bouncarooCabinetJoltLeft 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      animation: bouncarooCabinetJoltLeft 0.38s cubic-bezier(0.18, 0.89, 0.32, 1.2) !important;
     }
     .bouncaroo-cabinet-shake-right {
-      animation: bouncarooCabinetJoltRight 0.26s cubic-bezier(0.22, 1, 0.36, 1) !important;
+      animation: bouncarooCabinetJoltRight 0.38s cubic-bezier(0.18, 0.89, 0.32, 1.2) !important;
     }
     @keyframes bouncarooCabinetJolt {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      20% { transform: translate3d(-7px, -4px, 0) rotate(-1.6deg); }
-      45% { transform: translate3d(7px, 3px, 0) rotate(1.5deg); }
-      72% { transform: translate3d(-4px, -2px, 0) rotate(-0.8deg); }
+      20% { transform: translate3d(-11px, -5px, 0) rotate(-2.8deg); }
+      48% { transform: translate3d(11px, 3px, 0) rotate(2.6deg); }
+      74% { transform: translate3d(-5px, -2px, 0) rotate(-1.1deg); }
       100% { transform: translate3d(0, 0, 0) rotate(0deg); }
     }
     @keyframes bouncarooCabinetJoltLeft {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      22% { transform: translate3d(-10px, -4px, 0) rotate(-2.1deg); }
-      52% { transform: translate3d(4px, 2px, 0) rotate(0.9deg); }
-      78% { transform: translate3d(-3px, -1px, 0) rotate(-0.5deg); }
+      20% { transform: translate3d(-20px, -6px, 0) rotate(-5.2deg); box-shadow: -16px 0 36px rgba(56, 189, 248, 0.88), inset 10px 0 24px rgba(56, 189, 248, 0.45), 0 18px 40px rgba(2, 6, 23, 0.72); }
+      48% { transform: translate3d(-12px, -3px, 0) rotate(-3.2deg); box-shadow: -10px 0 22px rgba(56, 189, 248, 0.55), 0 18px 40px rgba(2, 6, 23, 0.65); }
+      74% { transform: translate3d(6px, 2px, 0) rotate(1.4deg); }
       100% { transform: translate3d(0, 0, 0) rotate(0deg); }
     }
     @keyframes bouncarooCabinetJoltRight {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      22% { transform: translate3d(10px, -4px, 0) rotate(2.1deg); }
-      52% { transform: translate3d(-4px, 2px, 0) rotate(-0.9deg); }
-      78% { transform: translate3d(3px, -1px, 0) rotate(0.5deg); }
+      20% { transform: translate3d(20px, -6px, 0) rotate(5.2deg); box-shadow: 16px 0 36px rgba(236, 72, 153, 0.88), inset -10px 0 24px rgba(236, 72, 153, 0.45), 0 18px 40px rgba(2, 6, 23, 0.72); }
+      48% { transform: translate3d(12px, -3px, 0) rotate(3.2deg); box-shadow: 10px 0 22px rgba(236, 72, 153, 0.55), 0 18px 40px rgba(2, 6, 23, 0.65); }
+      74% { transform: translate3d(-6px, 2px, 0) rotate(-1.4deg); }
       100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    .stacy-mode-flash-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 96;
+      pointer-events: none;
+      animation: stacyFlashPop 2.45s cubic-bezier(0.18, 0.89, 0.32, 1.2) forwards;
+    }
+    @keyframes stacyFlashPop {
+      0% { opacity: 0; transform: translate(-50%, -26px) scale(0.75); }
+      14% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+      24% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
+    }
+    html.vp-bouncaroo-active #single-card-stage {
+      overflow-x: clip;
     }
     .bouncaroo-deck-btn {
       box-sizing: border-box !important;
@@ -6178,29 +6198,261 @@
     .bouncaroo-shake-btn:active {
       transform: translateY(2px) scale(0.97);
     }
+    /* Round 1 On-Board Visual Coach Pointer Callouts (Non-Blocking) */
+    .bouncaroo-r1-hint {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      z-index: 22;
+      white-space: nowrap;
+      filter: drop-shadow(0 4px 10px rgba(2, 6, 23, 0.9));
+      transition: opacity 0.22s ease;
+    }
+    .bouncaroo-r1-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.24rem 0.62rem;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+    }
+    .bouncaroo-r1-pill-drag {
+      background: linear-gradient(135deg, #67e8f9 0%, #38bdf8 100%);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.75);
+    }
+    .bouncaroo-r1-pill-drop {
+      background: linear-gradient(135deg, #6ee7b7 0%, #10b981 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.78);
+    }
+    .bouncaroo-r1-pill-shake {
+      background: linear-gradient(135deg, #f9a8d4 0%, #ec4899 100%);
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(236, 72, 153, 0.78);
+    }
+    .bouncaroo-r1-arrow-up {
+      font-size: 15px;
+      line-height: 0.95;
+      color: #67e8f9;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+      animation: bouncarooHintBounceUp 0.9s ease-in-out infinite;
+    }
+    .bouncaroo-r1-arrow-down {
+      font-size: 15px;
+      line-height: 0.95;
+      animation: bouncarooHintBounceDown 0.9s ease-in-out infinite;
+    }
+    .bouncaroo-r1-arrow-drop {
+      color: #6ee7b7;
+      text-shadow: 0 0 10px rgba(16, 185, 129, 0.95);
+    }
+    .bouncaroo-r1-arrow-shake {
+      color: #f9a8d4;
+      text-shadow: 0 0 10px rgba(236, 72, 153, 0.95);
+    }
+    @keyframes bouncarooHintBounceUp {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes bouncarooHintBounceDown {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-r1-pill,
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-r1-pill {
+      padding: 0.18rem 0.48rem;
+      font-size: 9.5px;
+      border-width: 1.5px;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-r1-arrow-up,
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-r1-arrow-down,
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-r1-arrow-up,
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-r1-arrow-down {
+      font-size: 13px;
+    }
     html.vp-bouncaroo-active #single-card-bomb-timer {
       padding: 0.45rem 0.55rem !important;
       gap: 0.25rem !important;
     }
+    /* Mobile Portrait Bouncaroo: ~66% viewport height for gameplay + sleek horizontal Clockomizer below */
+    html.vp-mobile-portrait.vp-bouncaroo-active #main-content-area {
+      padding-top: 0.12rem !important;
+      padding-bottom: 0.18rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #collapsed-menu-restore-bar {
+      flex-wrap: nowrap !important;
+      gap: 0.28rem !important;
+      padding: 0.22rem 0.45rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #collapsed-menu-restore-bar button {
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 0 0.55rem !important;
+      font-size: 10.5px !important;
+      gap: 0.25rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #collapsed-menu-restore-bar #expand-more-games-label {
+      font-size: 9.5px !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-stage {
+      gap: 0.35rem !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-stage #topics-grid {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-arcade-frame {
+      padding: 0.38rem 0.48rem !important;
+      gap: 0.3rem !important;
+      border-radius: 1.25rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-header-row {
+      gap: 0.25rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #bouncaroo-status-pill {
+      display: none !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-canvas-wrap {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      background: #070b22 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-canvas-el {
+      width: 100% !important;
+      height: auto !important;
+      max-height: calc(66dvh - 114px) !important;
+      aspect-ratio: 440 / 540;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-deck-panel {
+      padding: 0.28rem 0.42rem !important;
+      gap: 0.35rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-deck-actions {
+      flex-wrap: nowrap !important;
+      gap: 0.24rem !important;
+    }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-joystick-pad {
-      width: 64px;
-      height: 64px;
+      width: 54px;
+      height: 54px;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-joystick-knob {
-      width: 28px;
-      height: 28px;
-      margin-left: -14px;
-      margin-top: -14px;
+      width: 24px;
+      height: 24px;
+      margin-left: -12px;
+      margin-top: -12px;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-deck-btn {
       height: 40px !important;
       min-height: 40px !important;
       max-height: 40px !important;
+      padding-left: 0.42rem !important;
+      padding-right: 0.42rem !important;
+      font-size: 10.5px !important;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #bouncaroo-setup-btn {
+      flex: 0 0 38px !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer {
+      width: 100% !important;
+      min-width: 0 !important;
+      padding: 0.4rem 0.56rem !important;
+      gap: 0.24rem !important;
+      border-radius: 1.25rem !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer > div:first-child {
+      flex-direction: row !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 0.3rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer #game-round-tracker-badge {
+      width: auto !important;
+      padding: 0.1rem 0.48rem !important;
+      font-size: 9px !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .clockomizer-speech-bubble {
+      font-size: 9.5px !important;
+      padding: 0.12rem 0.48rem !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .bomb-clock-row {
+      flex-direction: row !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 0.5rem !important;
+      max-width: 100% !important;
+      min-height: 92px !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .clock-3d-stage {
+      width: 96px !important;
+      height: 92px !important;
+      flex-shrink: 0 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .clock-3d-rig,
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .nellie-exploded-placeholder {
+      width: 94px !important;
+      height: 90px !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .bomb-clock-row > div:last-child {
+      flex: 1 1 0% !important;
+      min-width: 0 !important;
+      margin-top: 0 !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer #bomb-timer-display {
+      font-size: 1.45rem !important;
+      line-height: 1 !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer .bomb-dur-col button {
+      min-height: 28px !important;
+      padding: 0.2rem 0.3rem !important;
       font-size: 11px !important;
+    }
+    html.vp-mobile-portrait.vp-bouncaroo-active #bomb-toggle-btn,
+    html.vp-mobile-portrait.vp-bouncaroo-active #end-round-btn {
+      min-height: 34px !important;
+      padding: 0.3rem 0.5rem !important;
+      font-size: 11.5px !important;
+    }
+    /* Mobile Landscape Bouncaroo: ~66% viewport height for playfield canvas + clean 1-row HUD + crisp Clockomizer beside it */
+    html.vp-mobile-landscape.vp-bouncaroo-active #main-content-area {
+      padding-top: 0.08rem !important;
+      padding-bottom: 0.08rem !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active #collapsed-menu-restore-bar {
+      flex-wrap: nowrap !important;
+      gap: 0.35rem !important;
+      padding: 0.16rem 0.5rem !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active #collapsed-menu-restore-bar button {
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 0 0.65rem !important;
+      font-size: 10.5px !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active #single-card-stage {
       gap: 0.45rem !important;
       align-items: center !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active #single-card-stage #topics-grid {
       flex: 1 1 0% !important;
@@ -6210,10 +6462,47 @@
       padding-bottom: 0 !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-arcade-frame {
-      padding: 0.28rem 0.45rem !important;
-      gap: 0.22rem !important;
+      padding: 0.24rem 0.42rem !important;
+      gap: 0.18rem !important;
       border-radius: 1rem !important;
-      max-height: calc(100dvh - 54px) !important;
+      max-height: calc(100dvh - 44px) !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-header-row {
+      flex-wrap: nowrap !important;
+      gap: 0.3rem !important;
+      overflow: hidden !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-header-left {
+      flex-wrap: nowrap !important;
+      gap: 0.28rem !important;
+      min-width: 0 !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-title-pill {
+      padding: 0.1rem 0.45rem !important;
+      font-size: 9px !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-score-hero {
+      padding: 0.1rem 0.45rem !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active #bouncaroo-score-val {
+      font-size: 13.5px !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-best-badge {
+      padding: 0.1rem 0.4rem !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active #bouncaroo-combo-pill {
+      padding: 0.08rem 0.38rem !important;
+      font-size: 9px !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-player-pill {
+      padding: 0.08rem 0.42rem !important;
+      font-size: 9.5px !important;
+      max-width: 112px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active #bouncaroo-status-pill {
+      display: none !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-canvas-wrap {
       display: flex !important;
@@ -6222,8 +6511,8 @@
       background: #070b22 !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-canvas-el {
-      height: calc(100dvh - 186px) !important;
-      max-height: 220px !important;
+      height: calc(100dvh - 156px) !important;
+      max-height: 238px !important;
       width: auto !important;
       max-width: 100% !important;
       aspect-ratio: 680 / 430;
@@ -6231,57 +6520,44 @@
       margin-right: auto;
     }
     html.vp-mobile-landscape.menu-is-collapsed.vp-bouncaroo-active .bouncaroo-canvas-el {
-      height: calc(100dvh - 160px) !important;
-      max-height: 230px !important;
+      height: calc(100dvh - 134px) !important;
+      max-height: 258px !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-deck-panel {
-      padding: 0.2rem 0.4rem !important;
-      gap: 0.35rem !important;
+      padding: 0.16rem 0.38rem !important;
+      gap: 0.3rem !important;
+    }
+    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-deck-actions {
+      flex-wrap: nowrap !important;
+      gap: 0.25rem !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-deck-panel button.bouncaroo-deck-btn {
-      height: 36px !important;
-      min-height: 36px !important;
-      max-height: 36px !important;
+      height: 34px !important;
+      min-height: 34px !important;
+      max-height: 34px !important;
       padding-top: 0 !important;
       padding-bottom: 0 !important;
-      font-size: 11px !important;
-    }
-    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-score-hero {
-      padding-top: 0.12rem !important;
-      padding-bottom: 0.12rem !important;
-    }
-    html.vp-mobile-landscape.vp-bouncaroo-active #bouncaroo-status-pill {
-      display: none !important;
-    }
-    html.vp-mobile-landscape.vp-bouncaroo-active #bouncaroo-score-val {
-      font-size: 14px !important;
-    }
-    html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-canvas-el {
-      height: calc(100dvh - 196px) !important;
-      max-height: 212px !important;
-    }
-    html.vp-mobile-landscape.menu-is-collapsed.vp-bouncaroo-active .bouncaroo-canvas-el {
-      height: calc(100dvh - 170px) !important;
-      max-height: 222px !important;
+      font-size: 10.5px !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-joystick-pad {
-      width: 48px;
-      height: 48px;
+      width: 42px;
+      height: 42px;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active .bouncaroo-joystick-knob {
-      width: 22px;
-      height: 22px;
-      margin-left: -11px;
-      margin-top: -11px;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      margin-top: -10px;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active #single-card-floating-ticker {
       display: none !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active #single-card-bomb-timer {
-      width: clamp(184px, 28vw, 214px) !important;
-      min-width: 180px !important;
-      padding: 0.35rem 0.45rem !important;
-      gap: 0.2rem !important;
+      width: clamp(190px, 26.5vw, 218px) !important;
+      min-width: 186px !important;
+      padding: 0.32rem 0.44rem !important;
+      gap: 0.18rem !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
     html.vp-mobile-landscape.vp-bouncaroo-active #single-card-bomb-timer .bomb-clock-row {
       min-height: 92px !important;
@@ -6302,7 +6578,7 @@
     }
     html.vp-mobile-landscape.vp-bouncaroo-active #bomb-toggle-btn,
     html.vp-mobile-landscape.vp-bouncaroo-active #end-round-btn {
-      min-height: 30px !important;
+      min-height: 32px !important;
       font-size: 11px !important;
     }
 
@@ -6455,6 +6731,10 @@
       <span class="text-cyan-200/80 text-xs font-black leading-none select-none" aria-hidden="true">&bull;</span>
       <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[11px] sm:text-xs leading-none">More Games</span>
     </button>
+    <button id="collapsed-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-pink-300/70 shadow-[0_6px_18px_rgba(168,85,247,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-300">
+      <i class="fa-solid fa-share-nodes text-pink-200 text-xs shrink-0"></i>
+      <span class="i18n-share-word">Share</span>
+    </button>
   </div>
 
   <!-- Header -->
@@ -6510,6 +6790,11 @@
         <button id="header-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="btn-3d-metallic-emerald h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
           <i class="fa-solid fa-mobile-screen-button text-xs text-white shrink-0"></i>
           <span id="header-install-label">Install App</span>
+        </button>
+
+        <button id="header-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
+          <i class="fa-solid fa-share-nodes text-xs text-pink-200 shrink-0"></i>
+          <span class="i18n-share-word">Share</span>
         </button>
 
         <button id="header-info-btn" onclick="toggleInfoHelpModal(true)" title="About, Tutorial, Privacy & Cache Help" aria-label="About, Tutorial, Privacy and Help" class="btn-3d-metallic-slate h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
@@ -6592,7 +6877,13 @@
             <span>🗣️</span>
             <span id="lingo-bar-brand-label">Langafun</span>
           </span>
-          <span id="lingo-word-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 border border-cyan-500/40 text-[10px] font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">1,000 Words</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="lingo-word-count-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 border border-cyan-500/40 text-[10px] font-black text-cyan-700 dark:text-cyan-300 whitespace-nowrap">1,000 Words</span>
+            <button type="button" onclick="shareFlipChatPlay('lingo')" class="btn-3d-metallic-purple px-2.5 py-1 rounded-lg font-black text-[10.5px] flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">
+              <i class="fa-solid fa-share-nodes text-pink-200"></i>
+              <span class="i18n-share-word">Share</span>
+            </button>
+          </div>
         </div>
         <div class="w-full grid grid-cols-2 md:grid-cols-4 gap-2 items-stretch">
           <div class="order-1 md:order-1 w-full min-h-[42px] flex items-center justify-between gap-1.5 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl px-2.5 py-1 shadow-sm min-w-0">
@@ -6634,6 +6925,10 @@
             <i class="fa-solid fa-burst"></i>
             <span id="puzzlaroo-explode-label">Boom &amp; Deal New</span>
           </button>
+          <button type="button" onclick="shareFlipChatPlay('puzzlaroo')" class="btn-3d-metallic-purple px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-share-nodes text-pink-200"></i>
+            <span class="i18n-share-word">Share</span>
+          </button>
         </div>
       </div>
 
@@ -6661,6 +6956,10 @@
             <i class="fa-solid fa-shuffle"></i>
             <span id="mazaroo-new-label">New Maze</span>
           </button>
+          <button type="button" onclick="shareFlipChatPlay('mazaroo')" class="btn-3d-metallic-purple px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-share-nodes text-pink-200"></i>
+            <span class="i18n-share-word">Share</span>
+          </button>
         </div>
       </div>
 
@@ -6679,6 +6978,10 @@
           <button type="button" onclick="resetBouncarooArena(false)" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
             <i class="fa-solid fa-rotate-left"></i>
             <span id="bouncaroo-reset-label">Reset Machine</span>
+          </button>
+          <button type="button" onclick="shareFlipChatPlay('bouncaroo')" class="btn-3d-metallic-purple px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-share-nodes text-pink-200"></i>
+            <span class="i18n-share-word">Share</span>
           </button>
         </div>
       </div>
@@ -6711,6 +7014,10 @@
             <i class="fa-solid fa-flag-checkered"></i>
             <span id="four-card-end-round-label">End Round</span>
           </button>
+          <button type="button" onclick="shareFlipChatPlay('topicaroo')" class="btn-3d-metallic-purple px-2.5 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1 select-none">
+            <i class="fa-solid fa-share-nodes text-pink-200"></i>
+            <span class="i18n-share-word">Share</span>
+          </button>
         </div>
       </div>
 
@@ -6737,6 +7044,10 @@
             <button id="knockaroo-end-round-btn" type="button" onclick="completeCurrentRound()" class="btn-3d-metallic-red px-3 sm:px-3.5 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1.5 shrink-0 select-none touch-manipulation">
               <i class="fa-solid fa-flag-checkered"></i>
               <span id="knockaroo-end-round-label">End Round</span>
+            </button>
+            <button type="button" onclick="shareFlipChatPlay('knockaroo')" class="btn-3d-metallic-purple px-2.5 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1 shrink-0 select-none touch-manipulation" title="Share Knockaboom!">
+              <i class="fa-solid fa-share-nodes text-pink-200"></i>
+              <span class="hidden sm:inline i18n-share-word">Share</span>
             </button>
           </div>
         </div>
@@ -8668,6 +8979,67 @@
     </div>
   </div>
 
+  <!-- Universal Cross-Device Share Modal (Fallback + Direct Channels) -->
+  <div id="share-app-modal" class="hidden fixed inset-0 z-[72] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeShareAppModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-md max-h-[92vh] overflow-y-auto custom-scroll bg-gradient-to-b from-indigo-950 via-slate-900 to-fuchsia-950 border-2 border-pink-400/75 rounded-3xl p-4 sm:p-5 shadow-[0_24px_60px_rgba(2,6,23,0.92),0_0_28px_rgba(236,72,153,0.28)] z-10 text-white space-y-3.5 box-border">
+      <div class="flex items-center justify-between gap-3 border-b border-pink-400/30 pb-2.5">
+        <div class="min-w-0 flex-1">
+          <span id="share-modal-game-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-400 to-cyan-300 text-slate-950 text-[10px] font-black uppercase tracking-wider">FlipChatPlay</span>
+          <h3 id="share-modal-title" class="font-black text-base sm:text-lg text-white mt-1 flex items-center gap-2">
+            <i class="fa-solid fa-share-nodes text-pink-300"></i>
+            <span id="share-modal-title-text">Share FlipChatPlay!</span>
+          </h3>
+        </div>
+        <button type="button" onclick="closeShareAppModal()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-xs shrink-0 cursor-pointer select-none touch-manipulation">
+          <span class="i18n-close-window-label">Close Window</span>
+        </button>
+      </div>
+
+      <p id="share-modal-sub" class="text-xs font-semibold text-cyan-100/90 leading-snug">
+        Send this game to friends via text, WhatsApp, email, or copy the link!
+      </p>
+
+      <div class="rounded-2xl bg-slate-950/80 border border-cyan-400/40 p-3 space-y-1.5">
+        <textarea id="share-modal-message-input" rows="3" readonly class="w-full bg-transparent text-xs sm:text-sm font-bold text-amber-100 resize-none focus:outline-none leading-snug"></textarea>
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+          <span class="text-[11px] font-black text-cyan-300 truncate">https://flipchatplay.com</span>
+          <button type="button" id="share-modal-native-btn" onclick="triggerNativeShareFromModal()" class="hidden btn-3d-metallic-amber px-2.5 py-1 rounded-lg font-black text-[11px] cursor-pointer select-none whitespace-nowrap">
+            <i class="fa-solid fa-arrow-up-from-bracket mr-1"></i><span id="share-modal-native-label">Device Share</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" id="share-modal-copy-btn" onclick="copyShareModalPayload()" class="btn-3d-metallic-emerald w-full min-h-[46px] py-2.5 px-4 rounded-2xl font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
+        <i class="fa-solid fa-copy"></i>
+        <span id="share-modal-copy-label">Copy Message &amp; Link</span>
+      </button>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <a id="share-channel-sms" href="#" class="btn-3d-metallic-blue min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 select-none touch-manipulation no-underline text-white">
+          <i class="fa-solid fa-comment-sms text-cyan-200"></i>
+          <span id="share-sms-label">Text / SMS</span>
+        </a>
+        <a id="share-channel-whatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d-metallic-emerald min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 select-none touch-manipulation no-underline text-white">
+          <i class="fa-brands fa-whatsapp text-emerald-100 text-sm"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a id="share-channel-email" href="#" class="btn-3d-metallic-amber min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 select-none touch-manipulation no-underline">
+          <i class="fa-solid fa-envelope"></i>
+          <span id="share-email-label">Email</span>
+        </a>
+        <a id="share-channel-x" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 select-none touch-manipulation no-underline text-white">
+          <i class="fa-brands fa-x-twitter"></i>
+          <span>X / Twitter</span>
+        </a>
+        <a id="share-channel-facebook" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d-metallic-blue min-h-[42px] px-3 py-2 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 select-none touch-manipulation no-underline text-white col-span-2 sm:col-span-2">
+          <i class="fa-brands fa-facebook text-cyan-100"></i>
+          <span>Facebook</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Winner Celebration Popup Modal (Standard & Wide Final-Round Fanfare + 3D Animated Game-Show Host) -->
   <div id="winner-celebration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeWinnerCelebrationModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
@@ -8721,6 +9093,11 @@
           <button id="celebration-knockaroo-btn" type="button" onclick="handleWinnerModalPlayKnockaroo()" class="btn-3d-metallic-amber w-full sm:w-auto py-2 px-3.5 rounded-xl font-black text-xs cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 select-none">
             <span>🚪</span>
             <span id="celebration-knockaroo-label">Play Knockaboom! (Level Up)</span>
+          </button>
+
+          <button id="celebration-share-btn" type="button" onclick="shareFlipChatPlay()" class="btn-3d-metallic-purple w-full sm:w-auto py-2 px-4 rounded-xl font-black text-xs cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 select-none">
+            <i class="fa-solid fa-share-nodes text-pink-200"></i>
+            <span id="celebration-share-label">Share Win!</span>
           </button>
 
           <div id="celebration-final-round-actions" class="hidden flex flex-wrap items-center justify-center md:justify-end gap-2.5 w-full md:w-auto max-w-full shrink-0 pb-0.5">
@@ -10589,6 +10966,9 @@
         bouncarooIntroStep2: "Release, then press DROP! to launch into the bomb-filled anime pinball arena.",
         bouncarooIntroStep3: "Steer with the Joystick & tap SHAKE Left/Right (or Spacebar) for wild bounces!",
         bouncarooIntroGotIt: "Got it! Let's Play!",
+        bouncarooHintDrag: "1. Drag Ball",
+        bouncarooHintDrop: "2. Press DROP!",
+        bouncarooHintShake: "3. Tap SHAKE!",
         bouncarooRunComplete: "ARCADE RUN COMPLETE!",
         bouncarooDropFirstToast: "Hit DROP first, then shake left/right or press Spacebar!",
         bouncarooBarHint: "Slide character over an opening, hit DROP, steer with Joystick & Shake Left/Right!",
@@ -10599,6 +10979,17 @@
         bouncarooPassPrevFmt: "🎉 {name} scored +{pts} {unit}!",
         bouncarooPassReadyFmt: "Ready, {player}! Let's Play!",
         bouncarooPassTurnWord: "Turn",
+        shareWord: "Share",
+        shareWinBtn: "Share Win!",
+        shareModalTitle: "Share FlipChatPlay!",
+        shareModalSub: "Send this game to friends via text, WhatsApp, email, or copy the link!",
+        shareCopyBtn: "Copy Message & Link",
+        shareCopiedToast: "Share message & link copied!",
+        shareNativeSuccessToast: "Thanks for sharing FlipChatPlay!",
+        shareSmsBtn: "Text / SMS",
+        shareEmailBtn: "Email",
+        shareDeviceBtn: "Device Share",
+        stacyModeActivatedFlash: "Stacy Mode Activated!",
         detailBusRoof: "FlipChatPlay Bus",
         detailBusWait: "Wait for me!",
         detailBusWhoops: "WHOOPS!!",
@@ -11053,6 +11444,9 @@
         bouncarooIntroStep2: "Suelta y pulsa ¡SOLTAR! para caer en la arena pinball llena de bombas anime.",
         bouncarooIntroStep3: "Guía con el Joystick y toca SACUDIR Izq/Der (o Espacio) para rebotar aún más.",
         bouncarooIntroGotIt: "¡Entendido! ¡A Jugar!",
+        bouncarooHintDrag: "1. Arrastra",
+        bouncarooHintDrop: "2. ¡SOLTAR!",
+        bouncarooHintShake: "3. ¡SACUDIR!",
         bouncarooRunComplete: "¡RONDA ARCADE COMPLETA!",
         bouncarooDropFirstToast: "¡Pulsa SOLTAR primero y luego sacude izq/der o Espacio!",
         bouncarooBarHint: "¡Desliza sobre una abertura, pulsa SOLTAR, usa el Joystick y Sacude Izq/Der!",
@@ -11063,6 +11457,17 @@
         bouncarooPassPrevFmt: "🎉 ¡{name} anotó +{pts} {unit}!",
         bouncarooPassReadyFmt: "¡Listo, {player}! ¡A Jugar!",
         bouncarooPassTurnWord: "Turno",
+        shareWord: "Compartir",
+        shareWinBtn: "¡Compartir Victoria!",
+        shareModalTitle: "¡Comparte FlipChatPlay!",
+        shareModalSub: "¡Envía este juego a tus amigos por mensaje, WhatsApp, correo o copia el enlace!",
+        shareCopyBtn: "Copiar Mensaje y Enlace",
+        shareCopiedToast: "¡Mensaje y enlace copiados!",
+        shareNativeSuccessToast: "¡Gracias por compartir FlipChatPlay!",
+        shareSmsBtn: "Texto / SMS",
+        shareEmailBtn: "Correo",
+        shareDeviceBtn: "Compartir",
+        stacyModeActivatedFlash: "¡Modo Stacy Activado!",
         detailBusRoof: "Bus FlipChatPlay",
         detailBusWait: "¡Espérame!",
         detailBusWhoops: "¡¡UPS!!",
@@ -11517,6 +11922,9 @@
         bouncarooIntroStep2: "Relâche puis appuie sur LÂCHER ! pour plonger dans l'arène flipper anime.",
         bouncarooIntroStep3: "Dirige avec le Joystick et touche SECOUER G/D (ou Espace) pour rebondir !",
         bouncarooIntroGotIt: "Compris ! C'est parti !",
+        bouncarooHintDrag: "1. Glisse",
+        bouncarooHintDrop: "2. LÂCHER !",
+        bouncarooHintShake: "3. SECOUER !",
         bouncarooRunComplete: "PARTIE ARCADE TERMINÉE !",
         bouncarooDropFirstToast: "Appuie sur LÂCHER d'abord, puis secoue gauche/droite ou Espace !",
         bouncarooBarHint: "Aligne sur une ouverture, appuie sur LÂCHER, utilise le Joystick & Secoue G/D !",
@@ -11527,6 +11935,17 @@
         bouncarooPassPrevFmt: "🎉 {name} a marqué +{pts} {unit} !",
         bouncarooPassReadyFmt: "Prêt, {player} ! C'est Parti !",
         bouncarooPassTurnWord: "Tour",
+        shareWord: "Partager",
+        shareWinBtn: "Partager la Victoire !",
+        shareModalTitle: "Partager FlipChatPlay !",
+        shareModalSub: "Envoie ce jeu à tes amis par SMS, WhatsApp, e-mail ou copie le lien !",
+        shareCopyBtn: "Copier Message & Lien",
+        shareCopiedToast: "Message et lien copiés !",
+        shareNativeSuccessToast: "Merci d'avoir partagé FlipChatPlay !",
+        shareSmsBtn: "SMS",
+        shareEmailBtn: "E-mail",
+        shareDeviceBtn: "Partager",
+        stacyModeActivatedFlash: "Mode Stacy Activé !",
         detailBusRoof: "Bus FlipChatPlay",
         detailBusWait: "Attendez-moi !",
         detailBusWhoops: "OUPS !!",
@@ -11981,6 +12400,9 @@
         bouncarooIntroStep2: "Lass los und drücke FALLEN!, um in die Bomben-Flipper-Arena zu starten.",
         bouncarooIntroStep3: "Steuere mit dem Joystick & tippe RÜTTELN Links/Rechts (oder Leertaste)!",
         bouncarooIntroGotIt: "Verstanden! Los geht's!",
+        bouncarooHintDrag: "1. Ziehen",
+        bouncarooHintDrop: "2. FALLEN!",
+        bouncarooHintShake: "3. RÜTTELN!",
         bouncarooRunComplete: "ARCADE-RUNDE BEENDET!",
         bouncarooDropFirstToast: "Erst FALLEN drücken, dann links/rechts rütteln oder Leertaste!",
         bouncarooBarHint: "Über Öffnung ziehen, FALLEN drücken, Joystick steuern & Links/Rechts rütteln!",
@@ -11991,6 +12413,17 @@
         bouncarooPassPrevFmt: "🎉 {name} holte +{pts} {unit}!",
         bouncarooPassReadyFmt: "Bereit, {player}! Los geht's!",
         bouncarooPassTurnWord: "Zug",
+        shareWord: "Teilen",
+        shareWinBtn: "Sieg Teilen!",
+        shareModalTitle: "FlipChatPlay Teilen!",
+        shareModalSub: "Sende dieses Spiel per SMS, WhatsApp, E-Mail oder kopiere den Link!",
+        shareCopyBtn: "Text & Link Kopieren",
+        shareCopiedToast: "Nachricht & Link kopiert!",
+        shareNativeSuccessToast: "Danke fürs Teilen von FlipChatPlay!",
+        shareSmsBtn: "SMS",
+        shareEmailBtn: "E-Mail",
+        shareDeviceBtn: "Gerät Teilen",
+        stacyModeActivatedFlash: "Stacy-Modus Aktiviert!",
         detailBusRoof: "FlipChatPlay Bus",
         detailBusWait: "Wartet auf mich!",
         detailBusWhoops: "HOPPLA!!",
@@ -12445,6 +12878,9 @@
         bouncarooIntroStep2: "Solte e aperte SOLTAR! para cair na arena pinball anime cheia de bombas.",
         bouncarooIntroStep3: "Use o Joystick e toque em SACUDIR Esq/Dir (ou Espaço) para quicar mais!",
         bouncarooIntroGotIt: "Entendi! Vamos Jogar!",
+        bouncarooHintDrag: "1. Arraste",
+        bouncarooHintDrop: "2. SOLTAR!",
+        bouncarooHintShake: "3. SACUDIR!",
         bouncarooRunComplete: "RODADA ARCADE CONCLUÍDA!",
         bouncarooDropFirstToast: "Aperte SOLTAR primeiro, depois sacuda esq/dir ou Espaço!",
         bouncarooBarHint: "Deslize sobre uma abertura, aperte SOLTAR, use o Joystick e Sacuda Esq/Dir!",
@@ -12455,6 +12891,17 @@
         bouncarooPassPrevFmt: "🎉 {name} marcou +{pts} {unit}!",
         bouncarooPassReadyFmt: "Pronto, {player}! Vamos Jogar!",
         bouncarooPassTurnWord: "Vez",
+        shareWord: "Compartilhar",
+        shareWinBtn: "Compartilhar Vitória!",
+        shareModalTitle: "Compartilhar FlipChatPlay!",
+        shareModalSub: "Envie este jogo aos amigos por SMS, WhatsApp, e-mail ou copie o link!",
+        shareCopyBtn: "Copiar Mensagem e Link",
+        shareCopiedToast: "Mensagem e link copiados!",
+        shareNativeSuccessToast: "Obrigado por compartilhar FlipChatPlay!",
+        shareSmsBtn: "Texto / SMS",
+        shareEmailBtn: "E-mail",
+        shareDeviceBtn: "Compartilhar",
+        stacyModeActivatedFlash: "Modo Stacy Ativado!",
         detailBusRoof: "Ônibus FlipChatPlay",
         detailBusWait: "Espera por mim!",
         detailBusWhoops: "OPA!!",
@@ -12909,6 +13356,9 @@
         bouncarooIntroStep2: "Rilascia e premi LASCIA! per cadere nell'arena flipper anime piena di bombe.",
         bouncarooIntroStep3: "Guida col Joystick e tocca SCUOTI Sx/Dx (o Spazio) per grandi rimbalzi!",
         bouncarooIntroGotIt: "Capito! Giochiamo!",
+        bouncarooHintDrag: "1. Trascina",
+        bouncarooHintDrop: "2. LASCIA!",
+        bouncarooHintShake: "3. SCUOTI!",
         bouncarooRunComplete: "PARTITA ARCADE COMPLETATA!",
         bouncarooDropFirstToast: "Premi prima LASCIA, poi scuoti sx/dx o barra spaziatrice!",
         bouncarooBarHint: "Scorri su un'apertura, premi LASCIA, usa il Joystick e Scuoti Sx/Dx!",
@@ -12919,6 +13369,17 @@
         bouncarooPassPrevFmt: "🎉 {name} ha totalizzato +{pts} {unit}!",
         bouncarooPassReadyFmt: "Pronto, {player}! Giochiamo!",
         bouncarooPassTurnWord: "Turno",
+        shareWord: "Condividi",
+        shareWinBtn: "Condividi Vittoria!",
+        shareModalTitle: "Condividi FlipChatPlay!",
+        shareModalSub: "Invia questo gioco agli amici via SMS, WhatsApp, email o copia il link!",
+        shareCopyBtn: "Copia Messaggio e Link",
+        shareCopiedToast: "Messaggio e link copiati!",
+        shareNativeSuccessToast: "Grazie per aver condiviso FlipChatPlay!",
+        shareSmsBtn: "SMS",
+        shareEmailBtn: "Email",
+        shareDeviceBtn: "Condividi",
+        stacyModeActivatedFlash: "Modalità Stacy Attivata!",
         detailBusRoof: "Bus FlipChatPlay",
         detailBusWait: "Aspettatemi!",
         detailBusWhoops: "OPS!!",
@@ -13373,6 +13834,9 @@
         bouncarooIntroStep2: "Släpp och tryck SLÄPP! för att falla ner i anime-flipperarenan.",
         bouncarooIntroStep3: "Styr med Joysticken & tryck SKAKA V/H (eller Mellanslag) för vilda studsar!",
         bouncarooIntroGotIt: "Fattat! Nu kör vi!",
+        bouncarooHintDrag: "1. Dra bollen",
+        bouncarooHintDrop: "2. SLÄPP!",
+        bouncarooHintShake: "3. SKAKA!",
         bouncarooRunComplete: "ARKADRUNDA KLAR!",
         bouncarooDropFirstToast: "Tryck SLÄPP först, skaka sedan vänster/höger eller Mellanslag!",
         bouncarooBarHint: "Glid över en öppning, tryck SLÄPP, styr med Joystick & Skaka V/H!",
@@ -13383,6 +13847,17 @@
         bouncarooPassPrevFmt: "🎉 {name} fick +{pts} {unit}!",
         bouncarooPassReadyFmt: "Redo, {player}! Nu Kör Vi!",
         bouncarooPassTurnWord: "Tur",
+        shareWord: "Dela",
+        shareWinBtn: "Dela Vinst!",
+        shareModalTitle: "Dela FlipChatPlay!",
+        shareModalSub: "Skicka spelet till vänner via SMS, WhatsApp, e-post eller kopiera länken!",
+        shareCopyBtn: "Kopiera Meddelande & Länk",
+        shareCopiedToast: "Meddelande och länk kopierade!",
+        shareNativeSuccessToast: "Tack för att du delar FlipChatPlay!",
+        shareSmsBtn: "SMS",
+        shareEmailBtn: "E-post",
+        shareDeviceBtn: "Dela",
+        stacyModeActivatedFlash: "Stacy-läge Aktiverat!",
         detailBusRoof: "FlipChatPlay-Bussen",
         detailBusWait: "Vänta på mig!",
         detailBusWhoops: "HOPPSAN!!",
@@ -13837,6 +14312,9 @@
         bouncarooIntroStep2: "Laat los en druk op DROP! om in de anime-bommen-flipperkast te vallen.",
         bouncarooIntroStep3: "Stuur met de Joystick & tik op SCHUD L/R (of Spatiebalk) voor extra stuiters!",
         bouncarooIntroGotIt: "Begrepen! Laten we spelen!",
+        bouncarooHintDrag: "1. Sleep bal",
+        bouncarooHintDrop: "2. DROP!",
+        bouncarooHintShake: "3. SCHUD!",
         bouncarooRunComplete: "ARCADERONDE VOLTOOID!",
         bouncarooDropFirstToast: "Druk eerst op DROP, schud dan links/rechts of Spatiebalk!",
         bouncarooBarHint: "Schuif boven een opening, druk op DROP, stuur met Joystick & Schud L/R!",
@@ -13847,6 +14325,17 @@
         bouncarooPassPrevFmt: "🎉 {name} scoorde +{pts} {unit}!",
         bouncarooPassReadyFmt: "Klaar, {player}! Laten We Spelen!",
         bouncarooPassTurnWord: "Beurt",
+        shareWord: "Delen",
+        shareWinBtn: "Deel Winst!",
+        shareModalTitle: "Deel FlipChatPlay!",
+        shareModalSub: "Stuur dit spel naar vrienden via SMS, WhatsApp, e-mail of kopieer de link!",
+        shareCopyBtn: "Kopieer Bericht & Link",
+        shareCopiedToast: "Bericht en link gekopieerd!",
+        shareNativeSuccessToast: "Bedankt voor het delen van FlipChatPlay!",
+        shareSmsBtn: "SMS",
+        shareEmailBtn: "E-mail",
+        shareDeviceBtn: "Delen",
+        stacyModeActivatedFlash: "Stacy-Modus Geactiveerd!",
         detailBusRoof: "FlipChatPlay Bus",
         detailBusWait: "Wacht op mij!",
         detailBusWhoops: "OEPS!!",
@@ -14805,6 +15294,12 @@
 
       setText("knockaroo-banner-players-label", t("knockPlayersBtn"));
       setText("knockaroo-banner-setup-label", t("knockSetupBtn"));
+      setText("celebration-share-label", t("shareWinBtn"));
+      var shareWordEls = document.querySelectorAll(".i18n-share-word");
+      var shareLbl = t("shareWord");
+      for (var swi = 0; swi < shareWordEls.length; swi++) {
+        shareWordEls[swi].innerText = shareLbl;
+      }
 
       setText("detail-back-label", t("backToGames"));
       setText("detail-close-label", t("closeWindow"));
@@ -15261,6 +15756,26 @@
           badge.className = "text-[10px] font-black px-2 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
         }
       }
+    }
+
+    var stacyFlashBannerTimer = null;
+    function showStacyModeActivatedFlash() {
+      if (!gameState || !gameState.enabled || Number(gameState.stacyMode) !== 1) return;
+      var oldBanner = document.getElementById("stacy-mode-activated-flash");
+      if (oldBanner && oldBanner.parentNode) oldBanner.parentNode.removeChild(oldBanner);
+      if (stacyFlashBannerTimer) {
+        clearTimeout(stacyFlashBannerTimer);
+        stacyFlashBannerTimer = null;
+      }
+      var el = document.createElement("div");
+      el.id = "stacy-mode-activated-flash";
+      el.className = "stacy-mode-flash-banner px-4 sm:px-5 py-2 rounded-full bg-gradient-to-r from-pink-600 via-fuchsia-600 to-amber-500 border-2 border-amber-200 text-white font-black text-xs sm:text-base uppercase tracking-wider shadow-[0_12px_36px_rgba(236,72,153,0.75),0_0_24px_rgba(251,191,36,0.65)] flex items-center gap-2 whitespace-nowrap";
+      el.innerHTML = '<span class="text-base sm:text-xl">💼</span><span>' + escapeHtml(t("stacyModeActivatedFlash")) + '</span><span class="text-base sm:text-xl">⚡</span>';
+      document.body.appendChild(el);
+      stacyFlashBannerTimer = setTimeout(function() {
+        if (el.parentNode) el.parentNode.removeChild(el);
+        stacyFlashBannerTimer = null;
+      }, 2500);
     }
 
     function toggleStacyMode() {
@@ -16831,6 +17346,9 @@
         updatePuzzlarooLandscapeTipUI();
       }
 
+      if (gameState.enabled && Number(gameState.stacyMode) === 1 && typeof showStacyModeActivatedFlash === "function") {
+        showStacyModeActivatedFlash();
+      }
       if (kActive && knockStartedFresh) {
         showToast("🚪 Knockaboom! Round " + gameState.currentRound + ": " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
       } else if (kActive && knockSyncResult) {
@@ -21677,6 +22195,8 @@
     /* =========================================================================
        BOUNCAROO! — Anime Arcade Bomb-Pinball Drop Machine
        ========================================================================= */
+    var BOUNCAROO_BASE_CW = 680;
+    var BOUNCAROO_BASE_CH = 430;
     var BOUNCAROO_CW = 680;
     var BOUNCAROO_CH = 430;
     var BOUNCAROO_RAIL_Y = 34;
@@ -21684,12 +22204,119 @@
     var BOUNCAROO_ROOF_BOT = 88;
     var BOUNCAROO_CHAR_R = 21;
 
-    var BOUNCAROO_OPENINGS = [
+    var BOUNCAROO_BASE_OPENINGS = [
       { id: 0, x: 108, w: 94, label: "⚡ BOOST", color: "#38bdf8", boostVx: 145 },
       { id: 1, x: 264, w: 94, label: "🎯 CENTER", color: "#34d399", boostVx: 0 },
       { id: 2, x: 416, w: 94, label: "💎 MEGA", color: "#f472b6", boostVx: 0 },
       { id: 3, x: 572, w: 94, label: "🔥 WILD", color: "#fbbf24", boostVx: -145 }
     ];
+    var BOUNCAROO_OPENINGS = BOUNCAROO_BASE_OPENINGS.map(function(op) {
+      return { id: op.id, x: op.x, w: op.w, label: op.label, color: op.color, boostVx: op.boostVx };
+    });
+
+    function getBouncarooTargetCanvasDims() {
+      try {
+        var root = document.documentElement;
+        var isPort = Boolean(root && root.classList.contains("vp-mobile-portrait"));
+        if (!isPort) {
+          var vw = window.innerWidth || (root ? root.clientWidth : 1024) || 1024;
+          var vh = window.innerHeight || (root ? root.clientHeight : 768) || 768;
+          if (vw <= 767 && vh >= vw) isPort = true;
+        }
+        if (isPort) return { w: 440, h: 540 };
+      } catch (e) {}
+      return { w: BOUNCAROO_BASE_CW, h: BOUNCAROO_BASE_CH };
+    }
+
+    function syncBouncarooOpenings() {
+      var sx = BOUNCAROO_CW / BOUNCAROO_BASE_CW;
+      var compactW = BOUNCAROO_CW < 520 ? 72 : null;
+      BOUNCAROO_OPENINGS = BOUNCAROO_BASE_OPENINGS.map(function(op) {
+        return {
+          id: op.id,
+          x: Math.round(op.x * sx),
+          w: compactW || Math.round(op.w * sx),
+          label: op.label,
+          color: op.color,
+          boostVx: op.boostVx
+        };
+      });
+    }
+
+    function mapBouncarooBaseX(bx) {
+      return Math.round((bx / BOUNCAROO_BASE_CW) * BOUNCAROO_CW);
+    }
+
+    function mapBouncarooBaseY(by) {
+      var basePlayH = BOUNCAROO_BASE_CH - BOUNCAROO_ROOF_BOT;
+      var curPlayH = BOUNCAROO_CH - BOUNCAROO_ROOF_BOT;
+      return Math.round(BOUNCAROO_ROOF_BOT + ((by - BOUNCAROO_ROOF_BOT) / basePlayH) * curPlayH);
+    }
+
+    function syncBouncarooCanvasDimensions(forceRedraw) {
+      var target = getBouncarooTargetCanvasDims();
+      var prevW = BOUNCAROO_CW;
+      var prevH = BOUNCAROO_CH;
+      var changed = (target.w !== prevW || target.h !== prevH);
+      if (changed) {
+        var prevPlayH = Math.max(1, prevH - BOUNCAROO_ROOF_BOT);
+        var nextPlayH = Math.max(1, target.h - BOUNCAROO_ROOF_BOT);
+        var scaleX = target.w / Math.max(1, prevW);
+        var scalePlayY = nextPlayH / prevPlayH;
+        var rScale = (target.w < 520 ? 0.88 : 1) / (prevW < 520 ? 0.88 : 1);
+
+        BOUNCAROO_CW = target.w;
+        BOUNCAROO_CH = target.h;
+        syncBouncarooOpenings();
+
+        if (typeof bouncarooState !== "undefined" && bouncarooState) {
+          bouncarooState.charX = Math.max(38, Math.min(BOUNCAROO_CW - 38, bouncarooState.charX * scaleX));
+          if (bouncarooState.phase === "rail") {
+            bouncarooState.charY = BOUNCAROO_RAIL_Y;
+            bouncarooState.alignedOpeningIdx = getBouncarooAlignedOpeningIndex(bouncarooState.charX);
+          } else if (bouncarooState.charY > BOUNCAROO_ROOF_BOT) {
+            bouncarooState.charY = BOUNCAROO_ROOF_BOT + (bouncarooState.charY - BOUNCAROO_ROOF_BOT) * scalePlayY;
+          }
+          if (bouncarooState.stacyBall) {
+            bouncarooState.stacyBall.x = Math.max(48, Math.min(BOUNCAROO_CW - 48, bouncarooState.stacyBall.x * scaleX));
+            bouncarooState.stacyBall.y = Math.max(BOUNCAROO_ROOF_BOT + 45, Math.min(BOUNCAROO_CH - 64, BOUNCAROO_ROOF_BOT + (bouncarooState.stacyBall.y - BOUNCAROO_ROOF_BOT) * scalePlayY));
+          }
+          if (Array.isArray(bouncarooState.bombs)) {
+            bouncarooState.bombs.forEach(function(b) {
+              b.x = Math.round(b.x * scaleX);
+              b.y = Math.round(BOUNCAROO_ROOF_BOT + (b.y - BOUNCAROO_ROOF_BOT) * scalePlayY);
+              b.r = Math.max(17, Math.round(b.r * rScale * 10) / 10);
+            });
+          }
+          if (Array.isArray(bouncarooState.orbs)) {
+            bouncarooState.orbs.forEach(function(o) {
+              o.x = Math.round(o.x * scaleX);
+              o.baseY = Math.round(BOUNCAROO_ROOF_BOT + (o.baseY - BOUNCAROO_ROOF_BOT) * scalePlayY);
+              o.y = Math.round(BOUNCAROO_ROOF_BOT + (o.y - BOUNCAROO_ROOF_BOT) * scalePlayY);
+            });
+          }
+          if (Array.isArray(bouncarooState.petals)) {
+            bouncarooState.petals.forEach(function(pt) {
+              pt.x = pt.x * scaleX;
+              pt.y = BOUNCAROO_ROOF_BOT + (pt.y - BOUNCAROO_ROOF_BOT) * scalePlayY;
+            });
+          }
+          if (Array.isArray(bouncarooState.trail)) bouncarooState.trail = [];
+        }
+      }
+      var canvas = document.getElementById("bouncaroo-canvas-0");
+      if (canvas && (canvas.width !== BOUNCAROO_CW || canvas.height !== BOUNCAROO_CH)) {
+        canvas.width = BOUNCAROO_CW;
+        canvas.height = BOUNCAROO_CH;
+        changed = true;
+      }
+      if ((changed || forceRedraw) && typeof drawBouncarooCanvas === "function" && canvas) {
+        drawBouncarooCanvas();
+      }
+      if (typeof positionBouncarooRoundOneHints === "function") {
+        positionBouncarooRoundOneHints();
+      }
+    }
 
     var bouncarooState = {
       phase: "rail", // "rail" | "dropping" | "playing" | "finished"
@@ -21719,6 +22346,25 @@
       lastShakeAt: 0,
       lastShakeDir: 1,
       shakeCount: 0,
+      leanAngle: 0,
+      leanFlashDir: 0,
+      leanFlashAlpha: 0,
+      faceExpr: "rail",
+      faceExprTimer: 0,
+      chillArenaIdx: 0,
+      arenaIdx: 0,
+      stacyBall: {
+        active: false,
+        x: 340,
+        y: 268,
+        vx: 135,
+        vy: 85,
+        r: 23,
+        holdTimer: 0,
+        cooldown: 0,
+        grabCount: 0,
+        pulse: 0
+      },
       lastSlideSoundAt: 0,
       slideSoundAccumX: 0,
       flashAlpha: 0,
@@ -21982,6 +22628,18 @@
           gt.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
           ot.connect(gt); gt.connect(ctx.destination);
           ot.start(now); ot.stop(now + 0.17);
+        } else if (kind === "stacy_grab") {
+          var osg = ctx.createOscillator();
+          var gsg = ctx.createGain();
+          osg.type = "sawtooth";
+          osg.frequency.setValueAtTime(220, now);
+          osg.frequency.exponentialRampToValueAtTime(660, now + 0.11);
+          osg.frequency.exponentialRampToValueAtTime(180, now + 0.24);
+          gsg.gain.setValueAtTime(0.001, now);
+          gsg.gain.linearRampToValueAtTime(0.14, now + 0.015);
+          gsg.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osg.connect(gsg); gsg.connect(ctx.destination);
+          osg.start(now); osg.stop(now + 0.27);
         } else if (kind === "slide") {
           var posRatio = Math.max(0, Math.min(1, Number(comboLvl) || 0.5));
           var slideFreq = 260 + posRatio * 340;
@@ -22023,43 +22681,201 @@
       } catch (e) {}
     }
 
+    var BOUNCAROO_ARENA_THEMES = [
+      {
+        id: "neon_tokyo",
+        badge: "⚡ NEON TOKYO",
+        bgStops: ["#0b0724", "#190c3f", "#16113a", "#09081c"],
+        sunCore: "rgba(236, 72, 153, 0.28)",
+        sunMid: "rgba(56, 189, 248, 0.13)",
+        gridColor: "rgba(56, 189, 248, 0.15)",
+        wallGlow: "#38bdf8",
+        accent: "#f472b6",
+        petalTints: ["#f472b6", "#38bdf8", "#fde047"],
+        bombs: [
+          { x: 184, y: 168, r: 24, mega: false, pulse: 0, pts: 150 },
+          { x: 496, y: 168, r: 24, mega: false, pulse: 1.4, pts: 150 },
+          { x: 102, y: 262, r: 23, mega: false, pulse: 2.2, pts: 150 },
+          { x: 340, y: 242, r: 30, mega: true, pulse: 0.7, pts: 300 },
+          { x: 578, y: 262, r: 23, mega: false, pulse: 3.1, pts: 150 },
+          { x: 218, y: 340, r: 24, mega: false, pulse: 1.9, pts: 200 },
+          { x: 462, y: 340, r: 24, mega: false, pulse: 2.7, pts: 200 }
+        ],
+        orbs: [
+          { x: 108, y: 124, kind: "star", pts: 100 }, { x: 264, y: 124, kind: "gem", pts: 250 },
+          { x: 416, y: 124, kind: "gem", pts: 250 }, { x: 572, y: 124, kind: "star", pts: 100 },
+          { x: 340, y: 154, kind: "sakura", pts: 500 }, { x: 82, y: 192, kind: "star", pts: 100 },
+          { x: 262, y: 206, kind: "star", pts: 100 }, { x: 418, y: 206, kind: "star", pts: 100 },
+          { x: 598, y: 192, kind: "star", pts: 100 }, { x: 196, y: 264, kind: "gem", pts: 250 },
+          { x: 484, y: 264, kind: "gem", pts: 250 }, { x: 340, y: 320, kind: "crown", pts: 1000 },
+          { x: 126, y: 346, kind: "sakura", pts: 500 }, { x: 554, y: 346, kind: "sakura", pts: 500 },
+          { x: 282, y: 382, kind: "star", pts: 100 }, { x: 398, y: 382, kind: "star", pts: 100 }
+        ]
+      },
+      {
+        id: "sakura_volcano",
+        badge: "🌋 SAKURA VOLCANO",
+        bgStops: ["#1f0714", "#450a20", "#2c0d1c", "#14060d"],
+        sunCore: "rgba(249, 115, 22, 0.34)",
+        sunMid: "rgba(244, 63, 94, 0.16)",
+        gridColor: "rgba(251, 146, 60, 0.16)",
+        wallGlow: "#fb923c",
+        accent: "#fb7185",
+        petalTints: ["#fb923c", "#f43f5e", "#fde047"],
+        bombs: [
+          { x: 230, y: 198, r: 28, mega: true, pulse: 0.4, pts: 300 },
+          { x: 450, y: 198, r: 28, mega: true, pulse: 1.9, pts: 300 },
+          { x: 96, y: 162, r: 22, mega: false, pulse: 0.9, pts: 150 },
+          { x: 584, y: 162, r: 22, mega: false, pulse: 2.3, pts: 150 },
+          { x: 340, y: 288, r: 24, mega: false, pulse: 1.2, pts: 200 },
+          { x: 146, y: 334, r: 24, mega: false, pulse: 2.7, pts: 200 },
+          { x: 534, y: 334, r: 24, mega: false, pulse: 0.2, pts: 200 }
+        ],
+        orbs: [
+          { x: 162, y: 124, kind: "gem", pts: 250 }, { x: 340, y: 124, kind: "crown", pts: 1000 },
+          { x: 518, y: 124, kind: "gem", pts: 250 }, { x: 340, y: 198, kind: "sakura", pts: 500 },
+          { x: 102, y: 246, kind: "star", pts: 100 }, { x: 578, y: 246, kind: "star", pts: 100 },
+          { x: 228, y: 280, kind: "gem", pts: 250 }, { x: 452, y: 280, kind: "gem", pts: 250 },
+          { x: 84, y: 348, kind: "sakura", pts: 500 }, { x: 596, y: 348, kind: "sakura", pts: 500 },
+          { x: 252, y: 356, kind: "star", pts: 100 }, { x: 428, y: 356, kind: "star", pts: 100 },
+          { x: 340, y: 374, kind: "sakura", pts: 500 }, { x: 164, y: 210, kind: "star", pts: 100 },
+          { x: 516, y: 210, kind: "star", pts: 100 }, { x: 340, y: 242, kind: "star", pts: 100 }
+        ]
+      },
+      {
+        id: "cyber_ocean",
+        badge: "🌊 CYBER OCEAN",
+        bgStops: ["#041827", "#07344a", "#06253b", "#03101d"],
+        sunCore: "rgba(34, 211, 238, 0.32)",
+        sunMid: "rgba(16, 185, 129, 0.16)",
+        gridColor: "rgba(34, 211, 238, 0.18)",
+        wallGlow: "#22d3ee",
+        accent: "#34d399",
+        petalTints: ["#22d3ee", "#34d399", "#a5f3fc"],
+        bombs: [
+          { x: 146, y: 158, r: 23, mega: false, pulse: 0.3, pts: 150 },
+          { x: 340, y: 170, r: 24, mega: false, pulse: 1.5, pts: 200 },
+          { x: 534, y: 158, r: 23, mega: false, pulse: 2.6, pts: 150 },
+          { x: 236, y: 252, r: 25, mega: false, pulse: 0.8, pts: 200 },
+          { x: 444, y: 252, r: 25, mega: false, pulse: 2.1, pts: 200 },
+          { x: 102, y: 332, r: 23, mega: false, pulse: 1.7, pts: 150 },
+          { x: 340, y: 332, r: 30, mega: true, pulse: 0.1, pts: 350 },
+          { x: 578, y: 332, r: 23, mega: false, pulse: 2.9, pts: 150 }
+        ],
+        orbs: [
+          { x: 84, y: 124, kind: "star", pts: 100 }, { x: 242, y: 124, kind: "gem", pts: 250 },
+          { x: 438, y: 124, kind: "gem", pts: 250 }, { x: 596, y: 124, kind: "star", pts: 100 },
+          { x: 146, y: 226, kind: "sakura", pts: 500 }, { x: 340, y: 242, kind: "crown", pts: 1000 },
+          { x: 534, y: 226, kind: "sakura", pts: 500 }, { x: 84, y: 268, kind: "star", pts: 100 },
+          { x: 596, y: 268, kind: "star", pts: 100 }, { x: 200, y: 332, kind: "gem", pts: 250 },
+          { x: 480, y: 332, kind: "gem", pts: 250 }, { x: 266, y: 186, kind: "star", pts: 100 },
+          { x: 414, y: 186, kind: "star", pts: 100 }, { x: 156, y: 380, kind: "star", pts: 100 },
+          { x: 524, y: 380, kind: "star", pts: 100 }, { x: 340, y: 122, kind: "sakura", pts: 500 }
+        ]
+      },
+      {
+        id: "golden_temple",
+        badge: "🏯 GOLDEN TEMPLE",
+        bgStops: ["#1c1205", "#3b2307", "#1e1a0c", "#120c04"],
+        sunCore: "rgba(250, 204, 21, 0.34)",
+        sunMid: "rgba(16, 185, 129, 0.14)",
+        gridColor: "rgba(250, 204, 21, 0.16)",
+        wallGlow: "#facc15",
+        accent: "#34d399",
+        petalTints: ["#fde047", "#fbbf24", "#34d399"],
+        bombs: [
+          { x: 340, y: 248, r: 34, mega: true, pulse: 0.5, pts: 400 },
+          { x: 212, y: 172, r: 22, mega: false, pulse: 1.1, pts: 150 },
+          { x: 468, y: 172, r: 22, mega: false, pulse: 2.0, pts: 150 },
+          { x: 186, y: 288, r: 22, mega: false, pulse: 2.8, pts: 200 },
+          { x: 494, y: 288, r: 22, mega: false, pulse: 0.3, pts: 200 },
+          { x: 262, y: 360, r: 22, mega: false, pulse: 1.6, pts: 200 },
+          { x: 418, y: 360, r: 22, mega: false, pulse: 2.4, pts: 200 }
+        ],
+        orbs: [
+          { x: 108, y: 132, kind: "sakura", pts: 500 }, { x: 274, y: 126, kind: "gem", pts: 250 },
+          { x: 406, y: 126, kind: "gem", pts: 250 }, { x: 572, y: 132, kind: "sakura", pts: 500 },
+          { x: 340, y: 156, kind: "crown", pts: 1000 }, { x: 112, y: 224, kind: "gem", pts: 250 },
+          { x: 568, y: 224, kind: "gem", pts: 250 }, { x: 258, y: 238, kind: "star", pts: 100 },
+          { x: 422, y: 238, kind: "star", pts: 100 }, { x: 108, y: 334, kind: "crown", pts: 1000 },
+          { x: 572, y: 334, kind: "crown", pts: 1000 }, { x: 340, y: 330, kind: "sakura", pts: 500 },
+          { x: 182, y: 372, kind: "star", pts: 100 }, { x: 498, y: 372, kind: "star", pts: 100 },
+          { x: 340, y: 382, kind: "star", pts: 100 }, { x: 154, y: 174, kind: "star", pts: 100 }
+        ]
+      },
+      {
+        id: "cosmic_nova",
+        badge: "🌌 COSMIC NOVA",
+        bgStops: ["#0d0420", "#270a4a", "#170730", "#070214"],
+        sunCore: "rgba(192, 132, 252, 0.36)",
+        sunMid: "rgba(236, 72, 153, 0.18)",
+        gridColor: "rgba(192, 132, 252, 0.17)",
+        wallGlow: "#c084fc",
+        accent: "#fde047",
+        petalTints: ["#c084fc", "#f472b6", "#fde047"],
+        bombs: [
+          { x: 340, y: 236, r: 30, mega: true, pulse: 0.2, pts: 400 },
+          { x: 150, y: 162, r: 23, mega: false, pulse: 1.0, pts: 200 },
+          { x: 530, y: 162, r: 23, mega: false, pulse: 1.8, pts: 200 },
+          { x: 96, y: 266, r: 22, mega: false, pulse: 2.5, pts: 200 },
+          { x: 584, y: 266, r: 22, mega: false, pulse: 3.2, pts: 200 },
+          { x: 206, y: 326, r: 26, mega: true, pulse: 1.4, pts: 300 },
+          { x: 474, y: 326, r: 26, mega: true, pulse: 2.9, pts: 300 },
+          { x: 340, y: 136, r: 20, mega: false, pulse: 0.7, pts: 200 }
+        ],
+        orbs: [
+          { x: 92, y: 124, kind: "gem", pts: 250 }, { x: 242, y: 124, kind: "sakura", pts: 500 },
+          { x: 438, y: 124, kind: "sakura", pts: 500 }, { x: 588, y: 124, kind: "gem", pts: 250 },
+          { x: 228, y: 204, kind: "crown", pts: 1000 }, { x: 452, y: 204, kind: "crown", pts: 1000 },
+          { x: 162, y: 252, kind: "star", pts: 100 }, { x: 518, y: 252, kind: "star", pts: 100 },
+          { x: 340, y: 318, kind: "crown", pts: 1000 }, { x: 118, y: 356, kind: "sakura", pts: 500 },
+          { x: 562, y: 356, kind: "sakura", pts: 500 }, { x: 280, y: 382, kind: "gem", pts: 250 },
+          { x: 400, y: 382, kind: "gem", pts: 250 }, { x: 84, y: 196, kind: "star", pts: 100 },
+          { x: 596, y: 196, kind: "star", pts: 100 }, { x: 340, y: 378, kind: "sakura", pts: 500 }
+        ]
+      }
+    ];
+
+    function getBouncarooActiveArenaIndex() {
+      if (gameState && gameState.enabled) {
+        var rNum = Math.max(1, parseInt(gameState.currentRound, 10) || 1);
+        return (rNum - 1) % BOUNCAROO_ARENA_THEMES.length;
+      }
+      return (Math.max(0, parseInt(bouncarooState.chillArenaIdx, 10) || 0)) % BOUNCAROO_ARENA_THEMES.length;
+    }
+
+    function getBouncarooActiveArena() {
+      var idx = getBouncarooActiveArenaIndex();
+      return BOUNCAROO_ARENA_THEMES[idx] || BOUNCAROO_ARENA_THEMES[0];
+    }
+
     function buildBouncarooBombs() {
-      return [
-        { x: 184, y: 168, r: 24, mega: false, pulse: 0, hitGlow: 0, pts: 150, tilt: -0.15 },
-        { x: 496, y: 168, r: 24, mega: false, pulse: 1.4, hitGlow: 0, pts: 150, tilt: 0.15 },
-        { x: 102, y: 262, r: 23, mega: false, pulse: 2.2, hitGlow: 0, pts: 150, tilt: 0.12 },
-        { x: 340, y: 242, r: 30, mega: true, pulse: 0.7, hitGlow: 0, pts: 300, tilt: 0 },
-        { x: 578, y: 262, r: 23, mega: false, pulse: 3.1, hitGlow: 0, pts: 150, tilt: -0.12 },
-        { x: 218, y: 340, r: 24, mega: false, pulse: 1.9, hitGlow: 0, pts: 200, tilt: -0.1 },
-        { x: 462, y: 340, r: 24, mega: false, pulse: 2.7, hitGlow: 0, pts: 200, tilt: 0.1 }
-      ];
+      var arena = getBouncarooActiveArena();
+      var rScale = BOUNCAROO_CW < 520 ? 0.88 : 1;
+      return arena.bombs.map(function(b) {
+        return {
+          x: mapBouncarooBaseX(b.x),
+          y: mapBouncarooBaseY(b.y),
+          r: Math.max(17, Math.round(b.r * rScale * 10) / 10),
+          mega: Boolean(b.mega),
+          pulse: b.pulse || 0,
+          hitGlow: 0,
+          pts: b.pts || 150,
+          tilt: 0
+        };
+      });
     }
 
     function spawnBouncarooOrbsWave(waveIndex) {
-      var slots = [
-        { x: 108, y: 124, kind: "star", pts: 100 },
-        { x: 264, y: 124, kind: "gem", pts: 250 },
-        { x: 416, y: 124, kind: "gem", pts: 250 },
-        { x: 572, y: 124, kind: "star", pts: 100 },
-        { x: 340, y: 154, kind: "sakura", pts: 500 },
-        { x: 82, y: 192, kind: "star", pts: 100 },
-        { x: 262, y: 206, kind: "star", pts: 100 },
-        { x: 418, y: 206, kind: "star", pts: 100 },
-        { x: 598, y: 192, kind: "star", pts: 100 },
-        { x: 196, y: 264, kind: "gem", pts: 250 },
-        { x: 484, y: 264, kind: "gem", pts: 250 },
-        { x: 340, y: 320, kind: "crown", pts: 1000 },
-        { x: 126, y: 346, kind: "sakura", pts: 500 },
-        { x: 554, y: 346, kind: "sakura", pts: 500 },
-        { x: 282, y: 382, kind: "star", pts: 100 },
-        { x: 398, y: 382, kind: "star", pts: 100 }
-      ];
+      var arena = getBouncarooActiveArena();
+      var slots = arena.orbs;
       var waveBonus = Math.max(0, (Number(waveIndex) || 1) - 1) * 50;
       return slots.map(function(s, idx) {
+        var my = mapBouncarooBaseY(s.y);
         return {
-          x: s.x,
-          y: s.y,
-          baseY: s.y,
+          x: mapBouncarooBaseX(s.x),
+          y: my,
+          baseY: my,
           r: s.kind === "crown" ? 17 : (s.kind === "sakura" ? 15 : (s.kind === "gem" ? 14 : 12.5)),
           kind: s.kind,
           pts: s.pts + waveBonus,
@@ -22070,6 +22886,8 @@
     }
 
     function initBouncarooPetals() {
+      var arena = getBouncarooActiveArena();
+      var tints = (arena && arena.petalTints) ? arena.petalTints : ["#f472b6", "#38bdf8", "#fde047"];
       var list = [];
       for (var i = 0; i < 18; i++) {
         list.push({
@@ -22080,7 +22898,7 @@
           size: 3.5 + Math.random() * 4.5,
           rot: Math.random() * Math.PI * 2,
           vrot: (Math.random() - 0.5) * 2.5,
-          tint: i % 3 === 0 ? "#f472b6" : (i % 3 === 1 ? "#38bdf8" : "#fde047")
+          tint: tints[i % tints.length]
         });
       }
       return list;
@@ -22110,9 +22928,14 @@
     }
 
     function resetBouncarooArena(keepTurnState) {
+      syncBouncarooCanvasDimensions(false);
       if (!keepTurnState && typeof initBouncarooRoundTurnState === "function") {
         initBouncarooRoundTurnState();
       }
+      if (!gameState.enabled && bouncarooState.phase === "finished") {
+        bouncarooState.chillArenaIdx = ((bouncarooState.chillArenaIdx || 0) + 1) % BOUNCAROO_ARENA_THEMES.length;
+      }
+      bouncarooState.arenaIdx = getBouncarooActiveArenaIndex();
       pauseBombTimerSilently();
       bouncarooState.phase = "rail";
       bouncarooState.charX = BOUNCAROO_OPENINGS[1].x;
@@ -22134,12 +22957,28 @@
       bouncarooState.particles = [];
       bouncarooState.popups = [];
       bouncarooState.trail = [];
-      if (!bouncarooState.petals || bouncarooState.petals.length === 0) {
-        bouncarooState.petals = initBouncarooPetals();
-      }
+      bouncarooState.petals = initBouncarooPetals();
       bouncarooState.shakeMag = 0;
       bouncarooState.shakeCount = 0;
+      bouncarooState.leanAngle = 0;
+      bouncarooState.leanFlashDir = 0;
+      bouncarooState.leanFlashAlpha = 0;
+      bouncarooState.faceExpr = "rail";
+      bouncarooState.faceExprTimer = 0;
       bouncarooState.slideSoundAccumX = 0;
+      var stacyOn = Boolean(gameState && gameState.enabled && Number(gameState.stacyMode) === 1);
+      bouncarooState.stacyBall = {
+        active: stacyOn,
+        x: Math.round(BOUNCAROO_CW * 0.5),
+        y: Math.round(BOUNCAROO_ROOF_BOT + (BOUNCAROO_CH - BOUNCAROO_ROOF_BOT) * 0.52),
+        vx: (Math.random() < 0.5 ? -1 : 1) * 140,
+        vy: 90,
+        r: 23,
+        holdTimer: 0,
+        cooldown: 0.75,
+        grabCount: 0,
+        pulse: 0
+      };
       bouncarooState.flashAlpha = 0;
       bouncarooState.speedLineAlpha = 0;
       bouncarooState.trampolineCompress = 0;
@@ -22211,9 +23050,85 @@
       }
     }
 
+    function shouldShowBouncarooRoundOneHints() {
+      if (!bouncarooState || !bouncarooState.showIntroGuide || bouncarooState.phase !== "rail") return false;
+      if (gameState && gameState.enabled) {
+        return (Number(gameState.currentRound) || 1) === 1;
+      }
+      return (Number(bouncarooState.chillArenaIdx) || 0) === 0;
+    }
+
+    function positionBouncarooRoundOneHints() {
+      var layer = document.getElementById("bouncaroo-r1-hints");
+      if (!layer) return;
+      var visible = shouldShowBouncarooRoundOneHints();
+      layer.classList.toggle("hidden", !visible);
+      if (!visible) return;
+
+      var frame = document.getElementById("bouncaroo-cabinet-frame");
+      var canvas = document.getElementById("bouncaroo-canvas-0");
+      var dropBtn = document.getElementById("bouncaroo-drop-btn");
+      var shakeLeftBtn = document.getElementById("bouncaroo-shake-left-btn");
+      var shakeRightBtn = document.getElementById("bouncaroo-shake-right-btn");
+      var hintDrag = document.getElementById("bouncaroo-hint-drag");
+      var hintDrop = document.getElementById("bouncaroo-hint-drop");
+      var hintShake = document.getElementById("bouncaroo-hint-shake");
+      if (!frame || !canvas) return;
+
+      var fr = frame.getBoundingClientRect();
+      var cr = canvas.getBoundingClientRect();
+      if (!fr || fr.width <= 0 || !cr || cr.width <= 0) return;
+
+      var clampX = function(centerX, elW) {
+        return Math.max(8, Math.min(fr.width - elW - 8, centerX - elW * 0.5));
+      };
+
+      // 1. Arrow pointing UP directly at the player ball on the top rail
+      if (hintDrag) {
+        var ballRelX = (cr.left - fr.left) + (bouncarooState.charX / Math.max(1, BOUNCAROO_CW)) * cr.width;
+        var railBotY = (cr.top - fr.top) + ((BOUNCAROO_RAIL_Y + BOUNCAROO_CHAR_R + 4) / Math.max(1, BOUNCAROO_CH)) * cr.height;
+        var dragW = hintDrag.offsetWidth || 108;
+        hintDrag.style.left = Math.round(clampX(ballRelX, dragW)) + "px";
+        hintDrag.style.top = Math.round(railBotY) + "px";
+      }
+
+      // 2. Arrow pointing DOWN directly at the DROP! button
+      var dropLeft = 0;
+      var dropRight = 0;
+      var dropBaseTop = 0;
+      if (hintDrop && dropBtn) {
+        var dr = dropBtn.getBoundingClientRect();
+        var dropW = hintDrop.offsetWidth || 110;
+        var dropH = hintDrop.offsetHeight || 38;
+        var dropCx = (dr.left - fr.left) + dr.width * 0.5;
+        dropLeft = Math.round(clampX(dropCx, dropW));
+        dropRight = dropLeft + dropW;
+        dropBaseTop = Math.round((dr.top - fr.top) - dropH - 6);
+        hintDrop.style.left = dropLeft + "px";
+        hintDrop.style.top = dropBaseTop + "px";
+      }
+
+      // 3. Arrow pointing DOWN directly at the SHAKE buttons
+      if (hintShake && (shakeLeftBtn || shakeRightBtn)) {
+        var sl = shakeLeftBtn ? shakeLeftBtn.getBoundingClientRect() : shakeRightBtn.getBoundingClientRect();
+        var sr = shakeRightBtn ? shakeRightBtn.getBoundingClientRect() : sl;
+        var shakeW = hintShake.offsetWidth || 112;
+        var shakeH = hintShake.offsetHeight || 38;
+        var shakeCx = (((sl.left + sr.right) * 0.5) - fr.left);
+        var shakeLeft = Math.round(clampX(shakeCx, shakeW));
+        var shakeTop = Math.round((sl.top - fr.top) - shakeH - 6);
+        // Prevent any horizontal badge overlap on ultra-narrow screens or long translations
+        if (hintDrop && dropRight > shakeLeft - 6 && dropLeft < shakeLeft + shakeW + 6) {
+          hintDrop.style.top = Math.max(8, dropBaseTop - Math.round(shakeH * 0.72)) + "px";
+        }
+        hintShake.style.left = shakeLeft + "px";
+        hintShake.style.top = shakeTop + "px";
+      }
+    }
+
     function dismissBouncarooIntroGuide() {
       bouncarooState.showIntroGuide = false;
-      var el = document.getElementById("bouncaroo-intro-overlay");
+      var el = document.getElementById("bouncaroo-r1-hints");
       if (el) el.classList.add("hidden");
     }
 
@@ -22235,6 +23150,8 @@
       var op = BOUNCAROO_OPENINGS[opIdx];
       bouncarooState.alignedOpeningIdx = opIdx;
       bouncarooState.phase = "playing";
+      bouncarooState.faceExpr = "drop";
+      bouncarooState.faceExprTimer = 0.55;
       bouncarooState.charY = BOUNCAROO_ROOF_TOP + 6;
       bouncarooState.vx = (op.boostVx || 0) + (Math.random() - 0.5) * 90;
       bouncarooState.vy = 290;
@@ -22275,9 +23192,14 @@
           frameRail.classList.remove("bouncaroo-cabinet-shake", "bouncaroo-cabinet-shake-left", "bouncaroo-cabinet-shake-right");
           void frameRail.offsetWidth;
           frameRail.classList.add(shakeCls);
+          setTimeout(function() {
+            if (frameRail) frameRail.classList.remove("bouncaroo-cabinet-shake", "bouncaroo-cabinet-shake-left", "bouncaroo-cabinet-shake-right");
+          }, 400);
         }
+        bouncarooState.leanAngle = dirKey === "left" ? -0.095 : (dirKey === "right" ? 0.095 : -0.05);
+        bouncarooState.leanFlashDir = dirKey === "left" ? -1 : (dirKey === "right" ? 1 : 0);
+        bouncarooState.leanFlashAlpha = 0.75;
         playBouncarooSound("shake");
-        showToast(t("bouncarooDropFirstToast"), "info", 1800);
         return;
       }
       if (bouncarooState.phase !== "playing") return;
@@ -22290,6 +23212,8 @@
       bouncarooState.speedLineAlpha = 0.85;
       bouncarooState.flashAlpha = 0.22;
       bouncarooState.flashColor = dirKey === "left" ? "#38bdf8" : "#ec4899";
+      bouncarooState.faceExpr = "shake";
+      bouncarooState.faceExprTimer = 0.65;
 
       var pushX;
       var popLabel = "⚡ SHAKE!!";
@@ -22297,17 +23221,29 @@
         pushX = -(240 + Math.random() * 80);
         popLabel = "◀⚡ " + t("bouncarooShakeWord") + "!";
         bouncarooState.lastShakeDir = -1;
+        bouncarooState.leanAngle = -0.105;
+        bouncarooState.leanFlashDir = -1;
+        bouncarooState.leanFlashAlpha = 0.9;
       } else if (dirKey === "right") {
         pushX = (240 + Math.random() * 80);
         popLabel = t("bouncarooShakeWord") + "! ⚡▶";
         bouncarooState.lastShakeDir = 1;
+        bouncarooState.leanAngle = 0.105;
+        bouncarooState.leanFlashDir = 1;
+        bouncarooState.leanFlashAlpha = 0.9;
       } else if (Math.abs(bouncarooState.joyX) > 0.15) {
         pushX = bouncarooState.joyX * 320;
         bouncarooState.lastShakeDir = pushX >= 0 ? 1 : -1;
+        bouncarooState.leanAngle = bouncarooState.lastShakeDir * 0.085;
+        bouncarooState.leanFlashDir = bouncarooState.lastShakeDir;
+        bouncarooState.leanFlashAlpha = 0.7;
         popLabel = "⚡ " + t("bouncarooShakeWord") + "!!";
       } else {
         bouncarooState.lastShakeDir = -(bouncarooState.lastShakeDir || 1);
         pushX = bouncarooState.lastShakeDir * (200 + Math.random() * 110);
+        bouncarooState.leanAngle = bouncarooState.lastShakeDir * 0.085;
+        bouncarooState.leanFlashDir = bouncarooState.lastShakeDir;
+        bouncarooState.leanFlashAlpha = 0.7;
         popLabel = "⚡ " + t("bouncarooShakeWord") + "!!";
       }
 
@@ -22317,7 +23253,6 @@
 
       playBouncarooSound("shake");
       spawnBouncarooBurst(bouncarooState.charX, bouncarooState.charY, dirKey === "left" ? "#38bdf8" : "#f472b6", 14, 240);
-      spawnBouncarooPopup(bouncarooState.charX, bouncarooState.charY - 26, popLabel, dirKey === "left" ? "#38bdf8" : "#f472b6", 1.18);
 
       var frameEl = document.getElementById("bouncaroo-cabinet-frame");
       if (frameEl) {
@@ -22326,7 +23261,7 @@
         frameEl.classList.add(shakeCls);
         setTimeout(function() {
           if (frameEl) frameEl.classList.remove("bouncaroo-cabinet-shake", "bouncaroo-cabinet-shake-left", "bouncaroo-cabinet-shake-right");
-        }, 280);
+        }, 400);
       }
     }
 
@@ -22357,7 +23292,6 @@
       var shakeRightBtn = document.getElementById("bouncaroo-shake-right-btn");
       var finishOverlay = document.getElementById("bouncaroo-finish-overlay");
       var finishScoreEl = document.getElementById("bouncaroo-finish-score");
-      var introOverlay = document.getElementById("bouncaroo-intro-overlay");
 
       if (bouncarooState.score > (bouncarooState.gameHighScore || 0)) {
         bouncarooState.gameHighScore = bouncarooState.score;
@@ -22404,8 +23338,8 @@
       }
       if (shakeLeftBtn) shakeLeftBtn.classList.toggle("animate-pulse", bouncarooState.phase === "playing");
       if (shakeRightBtn) shakeRightBtn.classList.toggle("animate-pulse", bouncarooState.phase === "playing");
-      if (introOverlay) {
-        introOverlay.classList.toggle("hidden", !(bouncarooState.showIntroGuide && bouncarooState.phase === "rail"));
+      if (typeof positionBouncarooRoundOneHints === "function") {
+        positionBouncarooRoundOneHints();
       }
       if (finishOverlay) {
         finishOverlay.classList.toggle("hidden", bouncarooState.phase !== "finished");
@@ -22538,6 +23472,16 @@
       bouncarooState.animTime += dt;
       if (bouncarooState.shakeMag > 0.1) bouncarooState.shakeMag *= Math.pow(0.015, dt);
       else bouncarooState.shakeMag = 0;
+      if (Math.abs(bouncarooState.leanAngle || 0) > 0.001) bouncarooState.leanAngle *= Math.pow(0.006, dt);
+      else bouncarooState.leanAngle = 0;
+      if (bouncarooState.leanFlashAlpha > 0.01) bouncarooState.leanFlashAlpha = Math.max(0, bouncarooState.leanFlashAlpha - dt * 2.4);
+      else bouncarooState.leanFlashAlpha = 0;
+      if (bouncarooState.faceExprTimer > 0) {
+        bouncarooState.faceExprTimer = Math.max(0, bouncarooState.faceExprTimer - dt);
+        if (bouncarooState.faceExprTimer <= 0) {
+          bouncarooState.faceExpr = bouncarooState.phase === "playing" ? "normal" : "rail";
+        }
+      }
       if (bouncarooState.flashAlpha > 0.005) bouncarooState.flashAlpha = Math.max(0, bouncarooState.flashAlpha - dt * 1.15);
       if (bouncarooState.speedLineAlpha > 0.01) bouncarooState.speedLineAlpha = Math.max(0, bouncarooState.speedLineAlpha - dt * 1.4);
       if (bouncarooState.trampolineCompress > 0.01) bouncarooState.trampolineCompress = Math.max(0, bouncarooState.trampolineCompress - dt * 4.5);
@@ -22595,7 +23539,8 @@
         } else if (Math.abs(steerX) > 0.08) {
           bouncarooState.charX += steerX * 360 * dt;
         }
-        bouncarooState.charX = Math.max(54, Math.min(BOUNCAROO_CW - 54, bouncarooState.charX));
+        var railLimitPad = BOUNCAROO_CW < 520 ? 36 : 54;
+        bouncarooState.charX = Math.max(railLimitPad, Math.min(BOUNCAROO_CW - railLimitPad, bouncarooState.charX));
         bouncarooState.charY = BOUNCAROO_RAIL_Y;
         var movedDist = Math.abs(bouncarooState.charX - prevCharX);
         if (movedDist > 0.4) {
@@ -22604,11 +23549,14 @@
           if (bouncarooState.slideSoundAccumX >= 14 && (nowSlide - (bouncarooState.lastSlideSoundAt || 0)) >= 55) {
             bouncarooState.lastSlideSoundAt = nowSlide;
             bouncarooState.slideSoundAccumX = 0;
-            var railRatio = (bouncarooState.charX - 54) / Math.max(1, BOUNCAROO_CW - 108);
+            var railRatio = (bouncarooState.charX - railLimitPad) / Math.max(1, BOUNCAROO_CW - railLimitPad * 2);
             playBouncarooSound("slide", railRatio);
           }
         }
         var nextAligned = getBouncarooAlignedOpeningIndex(bouncarooState.charX);
+        if (movedDist > 0.4 && shouldShowBouncarooRoundOneHints()) {
+          positionBouncarooRoundOneHints();
+        }
         if (nextAligned !== prevAligned) {
           updateBouncarooHudUI();
         }
@@ -22622,6 +23570,93 @@
         if (bouncarooState.comboTimer <= 0) {
           bouncarooState.combo = 0;
           updateBouncarooHudUI();
+        }
+      }
+
+      // Stacy Mode: Roaming 3D Stacy Ball that grabs & holds the player ball for 1.5 seconds!
+      var sb = bouncarooState.stacyBall;
+      var stacyEnabledNow = Boolean(gameState && gameState.enabled && Number(gameState.stacyMode) === 1);
+      if (sb) {
+        sb.active = stacyEnabledNow;
+        if (sb.active) {
+          sb.pulse += dt * 5.2;
+          if (sb.cooldown > 0) sb.cooldown = Math.max(0, sb.cooldown - dt);
+
+          if (sb.holdTimer > 0) {
+            // Holding the player ball tightly for 1.5 seconds!
+            sb.holdTimer = Math.max(0, sb.holdTimer - dt);
+            var wiggleX = Math.sin(bouncarooState.animTime * 42) * 3.5;
+            var wiggleY = Math.cos(bouncarooState.animTime * 36) * 3.0;
+            bouncarooState.charX = sb.x + wiggleX;
+            bouncarooState.charY = sb.y + 8 + wiggleY;
+            bouncarooState.vx = 0;
+            bouncarooState.vy = 0;
+            bouncarooState.spin += dt * 4.5;
+            bouncarooState.faceExpr = "boom";
+            bouncarooState.faceExprTimer = 0.25;
+
+            if (sb.holdTimer <= 0) {
+              // Release & fling the player ball back into action!
+              var flingDir = (Math.random() < 0.5 ? -1 : 1);
+              bouncarooState.vx = flingDir * (340 + Math.random() * 140);
+              bouncarooState.vy = -440;
+              bouncarooState.spinVel = flingDir * 11;
+              bouncarooState.faceExpr = "shake";
+              bouncarooState.faceExprTimer = 0.55;
+              sb.cooldown = 4.5;
+              playBouncarooSound("trampoline");
+              spawnBouncarooBurst(sb.x, sb.y, "#fde047", 18, 280);
+              spawnBouncarooPopup(sb.x, sb.y - 28, "Noooo!", "#fde047", 1.32);
+            }
+            return;
+          }
+
+          // Prowl playfully around the mid-arena (gently homing toward player when ready!)
+          if (sb.cooldown <= 0) {
+            var toPx = bouncarooState.charX - sb.x;
+            var toPy = bouncarooState.charY - sb.y;
+            var toDist = Math.sqrt(toPx * toPx + toPy * toPy) || 1;
+            sb.vx += (toPx / toDist) * 145 * dt;
+            sb.vy += (toPy / toDist) * 145 * dt;
+          }
+          var sbSpd = Math.sqrt(sb.vx * sb.vx + sb.vy * sb.vy) || 1;
+          var sbMax = sb.cooldown > 0 ? 130 : 195;
+          if (sbSpd > sbMax) {
+            sb.vx = (sb.vx / sbSpd) * sbMax;
+            sb.vy = (sb.vy / sbSpd) * sbMax;
+          }
+          sb.x += sb.vx * dt;
+          sb.y += sb.vy * dt;
+          var sbMinX = 28 + sb.r;
+          var sbMaxX = BOUNCAROO_CW - 28 - sb.r;
+          var sbMinY = BOUNCAROO_ROOF_BOT + 22 + sb.r;
+          var sbMaxY = BOUNCAROO_CH - 40 - sb.r;
+          if (sb.x < sbMinX) { sb.x = sbMinX; sb.vx = Math.abs(sb.vx); }
+          if (sb.x > sbMaxX) { sb.x = sbMaxX; sb.vx = -Math.abs(sb.vx); }
+          if (sb.y < sbMinY) { sb.y = sbMinY; sb.vy = Math.abs(sb.vy); }
+          if (sb.y > sbMaxY) { sb.y = sbMaxY; sb.vy = -Math.abs(sb.vy); }
+
+          // Check Grab collision!
+          if (sb.cooldown <= 0) {
+            var gdx = bouncarooState.charX - sb.x;
+            var gdy = bouncarooState.charY - sb.y;
+            var gDist = Math.sqrt(gdx * gdx + gdy * gdy);
+            if (gDist < BOUNCAROO_CHAR_R + sb.r + 3) {
+              sb.holdTimer = 1.5;
+              sb.grabCount = (sb.grabCount || 0) + 1;
+              bouncarooState.vx = 0;
+              bouncarooState.vy = 0;
+              bouncarooState.shakeMag = 10;
+              bouncarooState.flashAlpha = 0.26;
+              bouncarooState.flashColor = "#ec4899";
+              bouncarooState.faceExpr = "boom";
+              bouncarooState.faceExprTimer = 1.6;
+              playBouncarooSound("stacy_grab");
+              spawnBouncarooBurst(sb.x, sb.y, "#ec4899", 20, 260);
+              spawnBouncarooPopup(sb.x, sb.y - 32, "Got Ya!", "#f472b6", 1.38);
+              return;
+            }
+          }
         }
       }
 
@@ -22695,9 +23730,9 @@
         bouncarooState.trampolineCompress = 1;
         var launchVy = -(520 + Math.random() * 120);
         bouncarooState.vy = launchVy;
-        if (bouncarooState.charX < 130) {
+        if (bouncarooState.charX < BOUNCAROO_CW * 0.19) {
           bouncarooState.vx = Math.max(260, Math.abs(bouncarooState.vx) + 180);
-        } else if (bouncarooState.charX > BOUNCAROO_CW - 130) {
+        } else if (bouncarooState.charX > BOUNCAROO_CW * 0.81) {
           bouncarooState.vx = -Math.max(260, Math.abs(bouncarooState.vx) + 180);
         } else {
           bouncarooState.vx += (Math.random() - 0.5) * 140;
@@ -22734,6 +23769,8 @@
           bouncarooState.flashAlpha = b.mega ? 0.28 : 0.16;
           bouncarooState.flashColor = b.mega ? "#f43f5e" : "#fb923c";
           bouncarooState.speedLineAlpha = Math.max(bouncarooState.speedLineAlpha, b.mega ? 0.9 : 0.6);
+          bouncarooState.faceExpr = "boom";
+          bouncarooState.faceExprTimer = 0.6;
 
           playBouncarooSound("bomb");
           spawnBouncarooBurst(b.x, b.y, b.mega ? "#f43f5e" : "#fb923c", b.mega ? 22 : 14, b.mega ? 330 : 250);
@@ -22761,6 +23798,10 @@
           var gain = orb.pts * oMult;
           bouncarooState.score += gain;
           var orbCol = orb.kind === "crown" ? "#fde047" : (orb.kind === "sakura" ? "#f472b6" : (orb.kind === "gem" ? "#38bdf8" : "#facc15"));
+          if (bouncarooState.faceExprTimer <= 0.15 || orb.kind === "crown") {
+            bouncarooState.faceExpr = "happy";
+            bouncarooState.faceExprTimer = orb.kind === "crown" ? 0.65 : 0.35;
+          }
           playBouncarooSound("orb", bouncarooState.combo);
           spawnBouncarooBurst(orb.x, orb.y, orbCol, orb.kind === "crown" ? 20 : 11, orb.kind === "crown" ? 270 : 190);
           spawnBouncarooPopup(orb.x, orb.y - 10, (orb.kind === "crown" ? "👑 JACKPOT +" : "+") + gain + (oMult > 1 ? (" x" + oMult) : ""), orbCol, orb.kind === "crown" ? 1.32 : 1.0);
@@ -22778,7 +23819,7 @@
         bouncarooState.flashAlpha = 0.25;
         bouncarooState.flashColor = "#22d3ee";
         playBouncarooSound("wave");
-        spawnBouncarooPopup(BOUNCAROO_CW / 2, 185, "✨ WAVE " + bouncarooState.waveNum + "! +500 BONUS!", "#22d3ee", 1.38);
+        spawnBouncarooPopup(BOUNCAROO_CW / 2, Math.round(BOUNCAROO_ROOF_BOT + (BOUNCAROO_CH - BOUNCAROO_ROOF_BOT) * 0.34), "✨ WAVE " + bouncarooState.waveNum + "! +500 BONUS!", "#22d3ee", 1.38);
         updateBouncarooHudUI();
       }
     }
@@ -22792,34 +23833,41 @@
       var W = BOUNCAROO_CW;
       var H = BOUNCAROO_CH;
       var t = bouncarooState.animTime;
+      var arena = getBouncarooActiveArena();
 
       ctx.save();
+      if (Math.abs(bouncarooState.leanAngle || 0) > 0.001) {
+        ctx.translate(W * 0.5, H * 0.5);
+        ctx.rotate(bouncarooState.leanAngle);
+        ctx.translate(-W * 0.5, -H * 0.5);
+      }
       if (bouncarooState.shakeMag > 0.3) {
         var sx = (Math.random() - 0.5) * bouncarooState.shakeMag;
         var sy = (Math.random() - 0.5) * bouncarooState.shakeMag;
         ctx.translate(sx, sy);
       }
 
-      // 1. Anime Tokyo Neo-Arcade Backdrop
+      // 1. Round-Themed Anime Neo-Arcade Backdrop
       var bgGrad = ctx.createLinearGradient(0, 0, 0, H);
-      bgGrad.addColorStop(0, "#0b0724");
-      bgGrad.addColorStop(0.22, "#190c3f");
-      bgGrad.addColorStop(0.68, "#16113a");
-      bgGrad.addColorStop(1, "#09081c");
+      bgGrad.addColorStop(0, arena.bgStops[0]);
+      bgGrad.addColorStop(0.22, arena.bgStops[1]);
+      bgGrad.addColorStop(0.68, arena.bgStops[2]);
+      bgGrad.addColorStop(1, arena.bgStops[3]);
       ctx.fillStyle = bgGrad;
-      ctx.fillRect(0, 0, W, H);
+      ctx.fillRect(-24, -24, W + 48, H + 48);
 
       // Glowing anime moon/arcade sun halo in arena center
-      var sunGrad = ctx.createRadialGradient(W * 0.5, 235, 18, W * 0.5, 235, 230);
-      sunGrad.addColorStop(0, "rgba(236, 72, 153, 0.24)");
-      sunGrad.addColorStop(0.55, "rgba(56, 189, 248, 0.11)");
+      var sunCy = Math.round(BOUNCAROO_ROOF_BOT + (H - BOUNCAROO_ROOF_BOT) * 0.44);
+      var sunGrad = ctx.createRadialGradient(W * 0.5, sunCy, 18, W * 0.5, sunCy, Math.min(W, H) * 0.55);
+      sunGrad.addColorStop(0, arena.sunCore);
+      sunGrad.addColorStop(0.55, arena.sunMid);
       sunGrad.addColorStop(1, "rgba(15, 23, 42, 0)");
       ctx.fillStyle = sunGrad;
       ctx.fillRect(0, BOUNCAROO_ROOF_BOT, W, H - BOUNCAROO_ROOF_BOT);
 
       // Neon anime cyber-grid inside the arena
       ctx.save();
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.13)";
+      ctx.strokeStyle = arena.gridColor;
       ctx.lineWidth = 1;
       for (var gx = 40; gx < W; gx += 48) {
         ctx.beginPath();
@@ -22834,6 +23882,29 @@
         ctx.stroke();
       }
       ctx.restore();
+
+      // Subtle glowing Round Arena Watermark Pill at bottom-center above trampoline
+      ctx.save();
+      ctx.font = "900 10.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
+      var rBadgeTxt = (gameState && gameState.enabled ? ("R" + (gameState.currentRound || 1) + " • ") : "") + arena.badge;
+      ctx.fillText(rBadgeTxt, W * 0.5, H - 22);
+      ctx.restore();
+
+      // Directional Left/Right Shake Neon Sidewall Flash!
+      if ((bouncarooState.leanFlashAlpha || 0) > 0.02 && bouncarooState.leanFlashDir !== 0) {
+        ctx.save();
+        var isLeftFlash = bouncarooState.leanFlashDir < 0;
+        var flashGrad = isLeftFlash
+          ? ctx.createLinearGradient(0, 0, 95, 0)
+          : ctx.createLinearGradient(W, 0, W - 95, 0);
+        flashGrad.addColorStop(0, isLeftFlash ? ("rgba(56, 189, 248, " + (bouncarooState.leanFlashAlpha * 0.72).toFixed(2) + ")") : ("rgba(236, 72, 153, " + (bouncarooState.leanFlashAlpha * 0.72).toFixed(2) + ")"));
+        flashGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = flashGrad;
+        ctx.fillRect(isLeftFlash ? 0 : (W - 95), BOUNCAROO_ROOF_BOT, 95, H - BOUNCAROO_ROOF_BOT);
+        ctx.restore();
+      }
 
       // Anime manga speedlines during bomb blasts / shakes!
       if (bouncarooState.speedLineAlpha > 0.02) {
@@ -22873,28 +23944,29 @@
       ctx.fillRect(0, 0, W, BOUNCAROO_ROOF_TOP);
 
       // Glowing chrome horizontal gantry rail
+      var railDrawPad = W < 520 ? 30 : 46;
       ctx.strokeStyle = "rgba(56, 189, 248, 0.35)";
       ctx.lineWidth = 10;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(46, BOUNCAROO_RAIL_Y);
-      ctx.lineTo(W - 46, BOUNCAROO_RAIL_Y);
+      ctx.moveTo(railDrawPad, BOUNCAROO_RAIL_Y);
+      ctx.lineTo(W - railDrawPad, BOUNCAROO_RAIL_Y);
       ctx.stroke();
 
       ctx.strokeStyle = "#7dd3fc";
       ctx.lineWidth = 3.5;
       ctx.beginPath();
-      ctx.moveTo(48, BOUNCAROO_RAIL_Y);
-      ctx.lineTo(W - 48, BOUNCAROO_RAIL_Y);
+      ctx.moveTo(railDrawPad + 2, BOUNCAROO_RAIL_Y);
+      ctx.lineTo(W - railDrawPad - 2, BOUNCAROO_RAIL_Y);
       ctx.stroke();
 
       if (bouncarooState.phase === "rail") {
         ctx.fillStyle = "rgba(224, 242, 254, 0.78)";
-        ctx.font = "900 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.font = W < 520 ? "900 9.5px 'Plus Jakarta Sans', sans-serif" : "900 11px 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "left";
-        ctx.fillText(window.t("bouncarooRailDragHint"), 16, 15);
+        ctx.fillText(window.t("bouncarooRailDragHint"), 12, 14);
         ctx.textAlign = "right";
-        ctx.fillText(window.t("bouncarooRailDropHint"), W - 16, 15);
+        ctx.fillText(window.t("bouncarooRailDropHint"), W - 12, 14);
       }
 
       // 3. Armored Arcade Roof with 4 Glowing Neon Drop Openings!
@@ -22921,7 +23993,7 @@
         ctx.fillRect(rightEdge - 1, BOUNCAROO_ROOF_TOP, 4, BOUNCAROO_ROOF_BOT - BOUNCAROO_ROOF_TOP);
 
         ctx.fillStyle = isAligned ? "#fef08a" : "#e2e8f0";
-        ctx.font = "900 10.5px 'Plus Jakarta Sans', sans-serif";
+        ctx.font = W < 520 ? "900 8.5px 'Plus Jakarta Sans', sans-serif" : "900 10.5px 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "center";
         var bobArrow = isAligned ? Math.sin(t * 9) * 3 : Math.sin(t * 4 + oi) * 1.5;
         ctx.fillText(op.label, op.x, BOUNCAROO_ROOF_TOP + 13);
@@ -22941,13 +24013,13 @@
         roofGrad.addColorStop(1, "#0f172a");
         ctx.fillStyle = roofGrad;
         ctx.fillRect(seg[0], BOUNCAROO_ROOF_TOP, sw, BOUNCAROO_ROOF_BOT - BOUNCAROO_ROOF_TOP);
-        ctx.strokeStyle = "#f472b6";
+        ctx.strokeStyle = arena.accent || "#f472b6";
         ctx.lineWidth = 2;
         ctx.strokeRect(seg[0] + 1, BOUNCAROO_ROOF_TOP + 1, sw - 2, BOUNCAROO_ROOF_BOT - BOUNCAROO_ROOF_TOP - 2);
       }
 
       // 4. Neon Side Rails + Bottom Corner Slingshots + Spring Mega-Trampoline
-      ctx.strokeStyle = "#38bdf8";
+      ctx.strokeStyle = arena.wallGlow || "#38bdf8";
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(14, BOUNCAROO_ROOF_BOT);
@@ -22957,28 +24029,30 @@
       ctx.stroke();
 
       // Corner pinball slingshots
-      ctx.fillStyle = "rgba(236, 72, 153, 0.32)";
-      ctx.strokeStyle = "#f472b6";
+      var slingW = Math.round(W * 0.155);
+      ctx.fillStyle = "rgba(236, 72, 153, 0.28)";
+      ctx.strokeStyle = arena.accent || "#f472b6";
       ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(16, H - 56); ctx.lineTo(106, H - 14); ctx.lineTo(16, H - 14); ctx.closePath();
+      ctx.moveTo(16, H - 56); ctx.lineTo(16 + slingW, H - 14); ctx.lineTo(16, H - 14); ctx.closePath();
       ctx.fill(); ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(W - 16, H - 56); ctx.lineTo(W - 106, H - 14); ctx.lineTo(W - 16, H - 14); ctx.closePath();
+      ctx.moveTo(W - 16, H - 56); ctx.lineTo(W - 16 - slingW, H - 14); ctx.lineTo(W - 16, H - 14); ctx.closePath();
       ctx.fill(); ctx.stroke();
 
       // Glowing bottom Mega-Trampoline bumper pad
+      var trampPad = 20 + slingW;
       var trampY = H - 14 + bouncarooState.trampolineCompress * 5;
-      var trampGrad = ctx.createLinearGradient(108, 0, W - 108, 0);
-      trampGrad.addColorStop(0, "#38bdf8");
-      trampGrad.addColorStop(0.5, "#f472b6");
+      var trampGrad = ctx.createLinearGradient(trampPad - 2, 0, W - trampPad + 2, 0);
+      trampGrad.addColorStop(0, arena.wallGlow || "#38bdf8");
+      trampGrad.addColorStop(0.5, arena.accent || "#f472b6");
       trampGrad.addColorStop(1, "#fde047");
       ctx.strokeStyle = trampGrad;
       ctx.lineWidth = 7;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(110, trampY);
-      ctx.quadraticCurveTo(W * 0.5, trampY + bouncarooState.trampolineCompress * 10, W - 110, trampY);
+      ctx.moveTo(trampPad, trampY);
+      ctx.quadraticCurveTo(W * 0.5, trampY + bouncarooState.trampolineCompress * 10, W - trampPad, trampY);
       ctx.stroke();
 
       // 5. Collectible Point Orbs Scattered Around Inside
@@ -23115,11 +24189,16 @@
         ctx.fill();
       }
 
-      // 8. Player's Expressive Anime Character Pod!
+      // 8. Player's Actual Chosen Character HEAD as the Spinning Ball Making Expressive Faces!
       var activePlayer = getBouncarooCurrentPlayer();
       var pCharIdx = getEffectivePlayerCharacterIdx(activePlayer, 0);
-      var pStyle = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES[pCharIdx]) ? PARADE_PLAYER_STYLES[pCharIdx] : { icon: "⭐", color: "#38bdf8", name: "Player 1" };
-      var primaryCol = pStyle.accent || pStyle.color || "#38bdf8";
+      var pStyle = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES[pCharIdx]) ? PARADE_PLAYER_STYLES[pCharIdx] : { id: "star_shades", icon: "⭐", skin: "#F7B787", hair: "#5C2D0C", gag: "star_shades", gagColor: "#FACC15", gem: "#38bdf8" };
+      var isNellieHead = Boolean(activePlayer && String(activePlayer.name || "").trim().toLowerCase() === "nellie");
+      var faceExpr = bouncarooState.phase === "rail"
+        ? "rail"
+        : (bouncarooState.faceExprTimer > 0
+            ? bouncarooState.faceExpr
+            : (Math.abs(bouncarooState.spinVel || 0) > 6.2 ? "spin" : "normal"));
 
       ctx.save();
       ctx.translate(bouncarooState.charX, bouncarooState.charY);
@@ -23136,73 +24215,593 @@
       }
 
       // Outer anime aura halo
-      var auraG = ctx.createRadialGradient(0, 0, BOUNCAROO_CHAR_R * 0.6, 0, 0, BOUNCAROO_CHAR_R * 1.65);
-      auraG.addColorStop(0, "rgba(56, 189, 248, 0.55)");
+      var auraG = ctx.createRadialGradient(0, 0, BOUNCAROO_CHAR_R * 0.65, 0, 0, BOUNCAROO_CHAR_R * 1.7);
+      auraG.addColorStop(0, "rgba(253, 224, 71, 0.5)");
+      auraG.addColorStop(0.55, "rgba(56, 189, 248, 0.35)");
       auraG.addColorStop(1, "rgba(236, 72, 153, 0)");
       ctx.fillStyle = auraG;
       ctx.beginPath();
-      ctx.arc(0, 0, BOUNCAROO_CHAR_R * 1.65, 0, Math.PI * 2);
+      ctx.arc(0, 0, BOUNCAROO_CHAR_R * 1.7, 0, Math.PI * 2);
       ctx.fill();
 
-      ctx.rotate(bouncarooState.phase === "playing" ? bouncarooState.spin * 0.25 : 0);
+      // Full character head spin while bouncing around!
+      ctx.rotate(bouncarooState.phase === "playing" ? bouncarooState.spin : 0);
 
-      // Glossy 3D anime hero capsule
-      var podGrad = ctx.createRadialGradient(-7, -7, 2, 0, 0, BOUNCAROO_CHAR_R);
-      podGrad.addColorStop(0, "#ffffff");
-      podGrad.addColorStop(0.28, primaryCol);
-      podGrad.addColorStop(0.78, "#4f46e5");
-      podGrad.addColorStop(1, "#1e1b4b");
-      ctx.fillStyle = podGrad;
-      ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      ctx.arc(0, 0, BOUNCAROO_CHAR_R, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
+      var R = BOUNCAROO_CHAR_R;
+      var lookX = Math.max(-2.1, Math.min(2.1, bouncarooState.vx / 220 + bouncarooState.joyX * 1.6));
+      var lookY = bouncarooState.phase === "rail" ? 1.8 : Math.max(-2.1, Math.min(2.1, bouncarooState.vy / 220 + bouncarooState.joyY * 1.6));
 
-      // Cute anime eyes & expression on the pod!
-      ctx.fillStyle = "#ffffff";
+      // Draw Chosen Character Head Base in Sculpted Glossy 3D (Animals, Humans & Nellie — zero harsh pencil lines!)
+      if (!isNellieHead && pStyle.petKind) {
+        var pk = pStyle.petKind;
+        var furHi = pk === "dog" ? "#FDE68A" : (pk === "tabby" ? "#FDBA74" : (pk === "tux" ? "#64748B" : (pk === "gp" ? "#FED7AA" : "#FEF08A")));
+        var furMain = pk === "dog" ? "#D97706" : (pk === "tabby" ? "#F97316" : (pk === "tux" ? "#1E293B" : (pk === "gp" ? "#EA580C" : "#EAB308")));
+        var furDeep = pk === "dog" ? "#78350F" : (pk === "tabby" ? "#9A3412" : (pk === "tux" ? "#020617" : (pk === "gp" ? "#7C2D12" : "#854D0E")));
+        var earInner = pk === "tux" ? "#F472B6" : "#FDA4AF";
+
+        // Soft 3D sculpted pet ears behind head (radial gradients, no dark pencil strokes!)
+        if (pk === "tabby" || pk === "tux") {
+          [-1, 1].forEach(function(side) {
+            var eGrad = ctx.createRadialGradient(side * R * 0.52, -R * 0.92, 1.5, side * R * 0.56, -R * 0.72, R * 0.65);
+            eGrad.addColorStop(0, furHi);
+            eGrad.addColorStop(0.5, furMain);
+            eGrad.addColorStop(1, furDeep);
+            ctx.fillStyle = eGrad;
+            ctx.beginPath();
+            ctx.moveTo(side * R * 0.78, -R * 0.36);
+            ctx.quadraticCurveTo(side * R * 0.98, -R * 1.18, side * R * 0.68, -R * 1.24);
+            ctx.quadraticCurveTo(side * R * 0.32, -R * 1.16, side * R * 0.14, -R * 0.82);
+            ctx.closePath();
+            ctx.fill();
+            // Soft pink 3D inner ear hollow
+            var iGrad = ctx.createRadialGradient(side * R * 0.56, -R * 0.86, 1, side * R * 0.56, -R * 0.76, R * 0.36);
+            iGrad.addColorStop(0, "#FFE4E6");
+            iGrad.addColorStop(1, earInner);
+            ctx.fillStyle = iGrad;
+            ctx.beginPath();
+            ctx.moveTo(side * R * 0.68, -R * 0.52);
+            ctx.quadraticCurveTo(side * R * 0.8, -R * 1.04, side * R * 0.64, -R * 1.07);
+            ctx.quadraticCurveTo(side * R * 0.4, -R * 1.0, side * R * 0.28, -R * 0.76);
+            ctx.closePath();
+            ctx.fill();
+          });
+        } else if (pk === "gp") {
+          [-1, 1].forEach(function(side) {
+            var geGrad = ctx.createRadialGradient(side * R * 0.68, -R * 0.72, 1, side * R * 0.72, -R * 0.62, R * 0.38);
+            geGrad.addColorStop(0, "#FED7AA");
+            geGrad.addColorStop(0.55, furMain);
+            geGrad.addColorStop(1, furDeep);
+            ctx.fillStyle = geGrad;
+            ctx.beginPath();
+            ctx.arc(side * R * 0.74, -R * 0.6, R * 0.36, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = "rgba(253, 164, 175, 0.75)";
+            ctx.beginPath();
+            ctx.arc(side * R * 0.74, -R * 0.58, R * 0.19, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else {
+          // Plush 3D floppy dog ears (Bruno & Scout)
+          [-1, 1].forEach(function(side) {
+            var deGrad = ctx.createRadialGradient(side * R * 0.82, -4, 1.5, side * R * 0.9, 3, R * 0.72);
+            deGrad.addColorStop(0, furHi);
+            deGrad.addColorStop(0.45, furMain);
+            deGrad.addColorStop(1, furDeep);
+            ctx.fillStyle = deGrad;
+            ctx.beginPath();
+            ctx.ellipse(side * R * 0.92, 3, R * 0.35, R * 0.68, side * -0.22, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Main 3D spherical pet head with key-light + ambient occlusion + rim glow!
+        var petGrad = ctx.createRadialGradient(-R * 0.34, -R * 0.38, R * 0.08, 0, 0, R * 1.05);
+        petGrad.addColorStop(0, furHi);
+        petGrad.addColorStop(0.32, furMain);
+        petGrad.addColorStop(0.78, furDeep);
+        petGrad.addColorStop(1, "#1e1b4b");
+        ctx.fillStyle = petGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, R, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Soft sculpted fur markings (tabby forehead stripes / guinea-pig cream blaze / scout patch)
+        if (pk === "tabby") {
+          ctx.fillStyle = "rgba(124, 45, 18, 0.45)";
+          ctx.beginPath();
+          ctx.ellipse(0, -R * 0.68, 2.2, 5.2, 0, 0, Math.PI * 2);
+          ctx.ellipse(-5.5, -R * 0.62, 1.8, 4.4, -0.28, 0, Math.PI * 2);
+          ctx.ellipse(5.5, -R * 0.62, 1.8, 4.4, 0.28, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (pk === "scout") {
+          ctx.fillStyle = "rgba(133, 77, 14, 0.38)";
+          ctx.beginPath();
+          ctx.ellipse(-7, -3, 7.5, 6.5, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Sculpted 3D pillowy muzzle dome
+        var muzGrad = ctx.createRadialGradient(-2, 4, 1, 0, 7, R * 0.62);
+        muzGrad.addColorStop(0, "#FFFFFF");
+        muzGrad.addColorStop(0.6, pk === "tux" || pk === "gp" || pk === "scout" ? "#FFFBEB" : "#FEF3C7");
+        muzGrad.addColorStop(1, "rgba(217, 119, 6, 0.28)");
+        ctx.fillStyle = muzGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 6.5, R * 0.58, R * 0.4, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glossy 3D sculpted pet nose with white shine dot
+        var noseGrad = ctx.createRadialGradient(-1.4, 1.4, 0.4, 0, 2.5, 4.4);
+        if (pk === "tabby" || pk === "gp") {
+          noseGrad.addColorStop(0, "#FECDD3");
+          noseGrad.addColorStop(0.45, "#FB7185");
+          noseGrad.addColorStop(1, "#9F1239");
+        } else {
+          noseGrad.addColorStop(0, "#94A3B8");
+          noseGrad.addColorStop(0.38, "#1E293B");
+          noseGrad.addColorStop(1, "#020617");
+        }
+        ctx.fillStyle = noseGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 2.5, 4.2, 3.0, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.85)";
+        ctx.beginPath();
+        ctx.ellipse(-1.4, 1.6, 1.3, 0.8, -0.3, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Sculpted 3D Human Character or Nellie Head (smooth spherical shading, no flat pencil lines!)
+        var skinCol = isNellieHead ? "#FBD3B6" : (pStyle.skin || "#F7B787");
+        var hairCol = isNellieHead ? "#5C2D0C" : (pStyle.hair || "#451A03");
+        var gag = isNellieHead ? "nellie_bow" : (pStyle.gag || "star_shades");
+        var gagCol = isNellieHead ? "#EC4899" : (pStyle.gagColor || "#FACC15");
+
+        // 3D Disco Afro puffy sphere
+        if (gag === "disco_afro") {
+          var afroG = ctx.createRadialGradient(-6, -10, 3, 0, -3, R * 1.26);
+          afroG.addColorStop(0, "#92400E");
+          afroG.addColorStop(0.45, hairCol);
+          afroG.addColorStop(1, "#1C0A04");
+          ctx.fillStyle = afroG;
+          ctx.beginPath();
+          ctx.arc(0, -3, R * 1.24, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Nellie 3D side pigtails
+        if (isNellieHead) {
+          [-1, 1].forEach(function(side) {
+            var ptG = ctx.createRadialGradient(side * R * 0.88 - 2, -6, 1, side * R * 0.92, -3, R * 0.42);
+            ptG.addColorStop(0, "#9A5B2C");
+            ptG.addColorStop(0.55, hairCol);
+            ptG.addColorStop(1, "#271005");
+            ctx.fillStyle = ptG;
+            ctx.beginPath();
+            ctx.arc(side * R * 0.92, -3, R * 0.39, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+        // 3D DJ Headphones ear cups
+        if (gag === "dj_headphones") {
+          [-1, 1].forEach(function(side) {
+            var djG = ctx.createRadialGradient(side * R - 1, -3, 1, side * R, 0, 10);
+            djG.addColorStop(0, "#A5F3FC");
+            djG.addColorStop(0.55, gagCol);
+            djG.addColorStop(1, "#0E7490");
+            ctx.fillStyle = djG;
+            ctx.beginPath();
+            ctx.ellipse(side * (R + 2), 0, 4.5, 8.2, 0, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+
+        // Main 3D sculpted spherical head with warm specular key light & ambient underside shadow
+        var headGrad = ctx.createRadialGradient(-R * 0.34, -R * 0.36, R * 0.1, 0, 0, R * 1.04);
+        headGrad.addColorStop(0, "#FFF7ED");
+        headGrad.addColorStop(0.32, skinCol);
+        headGrad.addColorStop(0.84, skinCol);
+        headGrad.addColorStop(1, "rgba(120, 53, 15, 0.88)");
+        ctx.fillStyle = headGrad;
+        ctx.beginPath();
+        ctx.arc(0, 0, R, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 3D glossy hair volume with highlight sheen
+        if (gag !== "disco_afro") {
+          var hairGrad = ctx.createRadialGradient(-5, -R * 0.65, 2, 0, -4, R);
+          hairGrad.addColorStop(0, "rgba(255,255,255,0.32)");
+          hairGrad.addColorStop(0.28, hairCol);
+          hairGrad.addColorStop(1, "#0F172A");
+          ctx.fillStyle = hairCol;
+          ctx.beginPath();
+          ctx.arc(0, -2, R * 0.97, Math.PI * 1.06, Math.PI * 1.94);
+          ctx.quadraticCurveTo(6, -R * 0.28, 0, -R * 0.42);
+          ctx.quadraticCurveTo(-6, -R * 0.28, -R * 0.92, -R * 0.24);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = hairGrad;
+          ctx.globalAlpha = 0.55;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+        }
+
+        // Signature 3D Sculpted Character Headgear!
+        if (gag === "royal_crown") {
+          var crG = ctx.createLinearGradient(-12, -R - 12, 12, -R + 3);
+          crG.addColorStop(0, "#FEF9C3"); crG.addColorStop(0.45, "#FACC15"); crG.addColorStop(1, "#B45309");
+          ctx.fillStyle = crG;
+          ctx.beginPath();
+          ctx.moveTo(-12, -R + 3); ctx.lineTo(-14, -R - 10); ctx.lineTo(-5, -R - 3);
+          ctx.lineTo(0, -R - 13); ctx.lineTo(5, -R - 3); ctx.lineTo(14, -R - 10); ctx.lineTo(12, -R + 3);
+          ctx.closePath();
+          ctx.fill();
+        } else if (gag === "frog_hat") {
+          var fhG = ctx.createRadialGradient(-5, -R * 0.72, 2, 0, -4, R * 1.05);
+          fhG.addColorStop(0, "#86EFAC"); fhG.addColorStop(0.5, "#22C55E"); fhG.addColorStop(1, "#14532D");
+          ctx.fillStyle = fhG;
+          ctx.beginPath();
+          ctx.arc(0, -4, R * 1.02, Math.PI * 1.02, Math.PI * 1.98);
+          ctx.closePath();
+          ctx.fill();
+          [-9, 9].forEach(function(fx) {
+            var feG = ctx.createRadialGradient(fx - 1.5, -R - 3.5, 1, fx, -R - 2, 6);
+            feG.addColorStop(0, "#86EFAC"); feG.addColorStop(0.55, "#22C55E"); feG.addColorStop(1, "#14532D");
+            ctx.fillStyle = feG;
+            ctx.beginPath(); ctx.arc(fx, -R - 2, 5.6, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#FFFFFF";
+            ctx.beginPath(); ctx.arc(fx, -R - 2, 3.1, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = "#0F172A";
+            ctx.beginPath(); ctx.arc(fx, -R - 2, 1.5, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (gag === "skater_cap") {
+          var scG = ctx.createRadialGradient(-4, -R * 0.7, 2, 0, -5, R);
+          scG.addColorStop(0, "#F9A8D4"); scG.addColorStop(0.55, gagCol); scG.addColorStop(1, "#831843");
+          ctx.fillStyle = scG;
+          ctx.beginPath(); ctx.arc(0, -5, R * 0.99, Math.PI, 0); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#FEF08A";
+          ctx.beginPath(); ctx.ellipse(2, -7.5, R * 0.92, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+        } else if (gag === "cozy_wizard") {
+          var wzG = ctx.createLinearGradient(-12, -R - 14, 14, -R + 5);
+          wzG.addColorStop(0, "#A5B4FC"); wzG.addColorStop(0.5, gagCol); wzG.addColorStop(1, "#1E1B4B");
+          ctx.fillStyle = wzG;
+          ctx.beginPath();
+          ctx.moveTo(-16, -R + 5); ctx.lineTo(2, -R - 17); ctx.lineTo(16, -R + 5); ctx.closePath();
+          ctx.fill();
+        } else if (gag === "panda_beanie") {
+          [-11, 11].forEach(function(px) {
+            var peG = ctx.createRadialGradient(px - 1.5, -R - 1, 1, px, -R + 1, 6);
+            peG.addColorStop(0, "#475569"); peG.addColorStop(1, "#020617");
+            ctx.fillStyle = peG;
+            ctx.beginPath(); ctx.arc(px, -R + 1, 5.6, 0, Math.PI * 2); ctx.fill();
+          });
+          var pbG = ctx.createRadialGradient(-5, -R * 0.68, 2, 0, -5, R);
+          pbG.addColorStop(0, "#FFFFFF"); pbG.addColorStop(0.7, "#E2E8F0"); pbG.addColorStop(1, "#94A3B8");
+          ctx.fillStyle = pbG;
+          ctx.beginPath(); ctx.arc(0, -5, R * 0.97, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill();
+        } else if (gag === "dapper_tophat") {
+          var thG = ctx.createLinearGradient(-10, -R - 14, 10, -R);
+          thG.addColorStop(0, "#475569"); thG.addColorStop(0.5, "#0F172A"); thG.addColorStop(1, "#020617");
+          ctx.fillStyle = thG;
+          ctx.beginPath(); ctx.ellipse(0, -R + 1, 15.5, 3, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillRect(-10, -R - 14, 20, 14);
+          ctx.fillStyle = "#F43F5E";
+          ctx.fillRect(-10, -R - 4, 20, 3);
+        } else if (gag === "nellie_bow") {
+          var nbG = ctx.createRadialGradient(0, -R, 1, 0, -R + 1, 12);
+          nbG.addColorStop(0, "#F9A8D4"); nbG.addColorStop(0.55, "#EC4899"); nbG.addColorStop(1, "#9D174D");
+          ctx.fillStyle = nbG;
+          ctx.beginPath();
+          ctx.ellipse(-6, -R + 1, 6.2, 4, -0.3, 0, Math.PI * 2);
+          ctx.ellipse(6, -R + 1, 6.2, 4, 0.3, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (gag === "dj_headphones") {
+          ctx.strokeStyle = gagCol;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.arc(0, -2, R + 2, Math.PI * 1.08, Math.PI * 1.92);
+          ctx.stroke();
+        }
+      }
+
+      // Rosy anime cheeks
+      ctx.fillStyle = "rgba(244, 114, 182, 0.62)";
       ctx.beginPath();
-      ctx.ellipse(-6.5, -3, 4.8, 5.8, 0, 0, Math.PI * 2);
-      ctx.ellipse(6.5, -3, 4.8, 5.8, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#0f172a";
-      var lookX = Math.max(-1.8, Math.min(1.8, bouncarooState.vx / 220 + bouncarooState.joyX * 1.5));
-      var lookY = Math.max(-1.8, Math.min(1.8, bouncarooState.vy / 220 + bouncarooState.joyY * 1.5));
-      ctx.beginPath();
-      ctx.arc(-6.2 + lookX, -2.5 + lookY, 2.5, 0, Math.PI * 2);
-      ctx.arc(6.2 + lookX, -2.5 + lookY, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#ffffff";
-      ctx.beginPath();
-      ctx.arc(-7.1 + lookX, -3.7 + lookY, 1.0, 0, Math.PI * 2);
-      ctx.arc(5.3 + lookX, -3.7 + lookY, 1.0, 0, Math.PI * 2);
+      ctx.ellipse(-11.5, 4.5, 3.3, 1.9, 0, 0, Math.PI * 2);
+      ctx.ellipse(11.5, 4.5, 3.3, 1.9, 0, 0, Math.PI * 2);
       ctx.fill();
 
-      // Rosy anime cheeks & happy/excited mouth
-      ctx.fillStyle = "rgba(244, 114, 182, 0.72)";
-      ctx.beginPath();
-      ctx.ellipse(-11, 3.5, 3, 1.7, 0, 0, Math.PI * 2);
-      ctx.ellipse(11, 3.5, 3, 1.7, 0, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "#0f172a";
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      if (bouncarooState.phase === "playing") {
-        ctx.fillStyle = "#fb7185";
-        ctx.arc(0, 6.5, 4.2, 0, Math.PI * 2);
+      // Dynamic Hilarious Spinning Anime Faces!!
+      if (faceExpr === "boom") {
+        // Pinched > < anime impact eyes + jagged shout mouth + sweatdrop!
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-10, -5); ctx.lineTo(-4.5, -2); ctx.lineTo(-10, 1);
+        ctx.moveTo(10, -5); ctx.lineTo(4.5, -2); ctx.lineTo(10, 1);
+        ctx.stroke();
+        // Jagged shout mouth
+        ctx.fillStyle = "#FB7185";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(0, 8.5, 6.2, 4.8, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        // Little white teeth zig
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(-3.5, 4.5, 7, 2.2);
+        // Anime cyan sweatdrop
+        ctx.fillStyle = "#38BDF8";
+        ctx.beginPath();
+        ctx.arc(13.5, -8.5, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (faceExpr === "shake") {
+        // Googly mismatched crazy eyes + cheeky tongue sticking out!
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(-6.8, -2.5, 5.4, 0, Math.PI * 2);
+        ctx.arc(6.8, -3.5, 4.2, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        ctx.arc(-5.4, -4.2, 2.2, 0, Math.PI * 2);
+        ctx.arc(8.1, -1.8, 2.0, 0, Math.PI * 2);
+        ctx.fill();
+        // Wacky smile + pink tongue out!
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 5.2, 6, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+        ctx.fillStyle = "#F43F5E";
+        ctx.beginPath();
+        ctx.ellipse(2.5, 10.2, 3.6, 4.2, 0.25, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+      } else if (faceExpr === "spin") {
+        // Dizzy @_@ swirling spiral eyes + wavy silly grin!
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.8;
+        [-6.8, 6.8].forEach(function(ex) {
+          ctx.beginPath();
+          for (var a = 0; a < Math.PI * 3.6; a += 0.35) {
+            var sr = a * 0.46;
+            var px = ex + Math.cos(a + t * 14) * sr;
+            var py = -2.5 + Math.sin(a + t * 14) * sr;
+            if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        });
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-6, 7.5);
+        ctx.quadraticCurveTo(-2, 4.5, 0, 7.5);
+        ctx.quadraticCurveTo(2, 10.5, 6, 7.5);
+        ctx.stroke();
+      } else if (faceExpr === "happy") {
+        // Joyful ^ ^ anime happy eyes + big open grin!
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(-6.5, -1, 4.2, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(6.5, -1, 4.2, Math.PI * 1.15, Math.PI * 1.85);
+        ctx.stroke();
+        ctx.fillStyle = "#FB7185";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(0, 5.5, 6, 0, Math.PI);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+      } else if (faceExpr === "drop") {
+        // Shocked wide eyes + big "O" whoa mouth!
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.arc(-6.5, -2.5, 5.2, 0, Math.PI * 2);
+        ctx.arc(6.5, -2.5, 5.2, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        ctx.arc(-6.5, -1.5, 1.8, 0, Math.PI * 2);
+        ctx.arc(6.5, -1.5, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FB7185";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(0, 8.5, 4.5, 5.6, 0, 0, Math.PI * 2);
         ctx.fill(); ctx.stroke();
       } else {
-        ctx.arc(0, 4.5, 5, 0.15 * Math.PI, 0.85 * Math.PI);
+        // Bright anime eyes tracking velocity + excited grin (rail or normal play)
+        ctx.fillStyle = "#FFFFFF";
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(-6.5, -2.5, 4.6, 5.4, 0, 0, Math.PI * 2);
+        ctx.ellipse(6.5, -2.5, 4.6, 5.4, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#0F172A";
+        ctx.beginPath();
+        ctx.arc(-6.2 + lookX, -2.2 + lookY, 2.4, 0, Math.PI * 2);
+        ctx.arc(6.2 + lookX, -2.2 + lookY, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.arc(-7.1 + lookX, -3.4 + lookY, 1.0, 0, Math.PI * 2);
+        ctx.arc(5.3 + lookX, -3.4 + lookY, 1.0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = "#0F172A";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (bouncarooState.phase === "playing") {
+          ctx.fillStyle = "#FB7185";
+          ctx.arc(0, 5.8, 4.8, 0, Math.PI);
+          ctx.closePath();
+          ctx.fill(); ctx.stroke();
+        } else {
+          ctx.arc(0, 5.2, 5.2, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
+      }
+
+      // Star Shades stylish yellow shades perched on brow (pops up slightly during boom/shake so you see their funny eyes!)
+      if (!isNellieHead && !pStyle.petKind && pStyle.gag === "star_shades") {
+        var shadeOffsetY = (faceExpr === "boom" || faceExpr === "shake" || faceExpr === "spin") ? -9 : -2.5;
+        ctx.fillStyle = "rgba(250, 204, 21, 0.88)";
+        ctx.strokeStyle = "#92400E";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(-6.5, shadeOffsetY, 5.2, 3.6, 0, 0, Math.PI * 2);
+        ctx.ellipse(6.5, shadeOffsetY, 5.2, 3.6, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(-1.5, shadeOffsetY); ctx.lineTo(1.5, shadeOffsetY);
         ctx.stroke();
       }
 
-      // Character icon emblem badge on crown
-      ctx.font = "11px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(pStyle.icon || "⭐", 0, -BOUNCAROO_CHAR_R + 3);
+      // Space Bubble glossy glass helmet dome around head!
+      if (!isNellieHead && !pStyle.petKind && pStyle.gag === "space_bubble") {
+        ctx.strokeStyle = "rgba(125, 211, 252, 0.92)";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(0, 0, R + 3.5, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.45)";
+        ctx.beginPath();
+        ctx.ellipse(-8, -9, 5, 2.6, -0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3D Glossy Toy/Arcade Sphere Specular Lens Gleam & Soft Rim Light on every character ball!
+      ctx.save();
+      ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
+      ctx.beginPath();
+      ctx.ellipse(-R * 0.36, -R * 0.44, R * 0.34, R * 0.17, -0.58, 0, Math.PI * 2);
+      ctx.fill();
+      var rimG = ctx.createRadialGradient(0, 0, R * 0.68, 0, 0, R);
+      rimG.addColorStop(0, "rgba(255, 255, 255, 0)");
+      rimG.addColorStop(0.84, "rgba(253, 224, 71, 0.18)");
+      rimG.addColorStop(1, "rgba(56, 189, 248, 0.52)");
+      ctx.fillStyle = rimG;
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      ctx.restore();
+
+      // 8B. 3D Roaming Stacy Ball (Stacy Mode Active -> Grabs & Holds Player Ball for 1.5s!)
+      var sbDraw = bouncarooState.stacyBall;
+      if (sbDraw && sbDraw.active && Boolean(gameState && gameState.enabled && Number(gameState.stacyMode) === 1)) {
+        ctx.save();
+        ctx.translate(sbDraw.x, sbDraw.y);
+        var sbR = sbDraw.r || 23;
+        var isHolding = sbDraw.holdTimer > 0;
+        var isCool = sbDraw.cooldown > 0 && !isHolding;
+        if (isCool) ctx.globalAlpha = 0.58;
+
+        // Pulsing hot-pink/gold grab aura ring
+        var stAura = ctx.createRadialGradient(0, 0, sbR * 0.6, 0, 0, sbR * (isHolding ? 2.1 : 1.55));
+        stAura.addColorStop(0, isHolding ? "rgba(236, 72, 153, 0.72)" : "rgba(236, 72, 153, 0.42)");
+        stAura.addColorStop(0.65, "rgba(250, 204, 21, 0.25)");
+        stAura.addColorStop(1, "rgba(236, 72, 153, 0)");
+        ctx.fillStyle = stAura;
+        ctx.beginPath();
+        ctx.arc(0, 0, sbR * (isHolding ? 2.1 : 1.55), 0, Math.PI * 2);
+        ctx.fill();
+
+        // Animated 3D grabber ring + 1.5s countdown arc when holding player ball!
+        if (isHolding) {
+          var holdRatio = Math.max(0, Math.min(1, sbDraw.holdTimer / 1.5));
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(0, 4, sbR + 11, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * holdRatio);
+          ctx.stroke();
+        }
+
+        // Stacy's 3D sculpted blonde hair swoop behind head
+        var stHairBack = ctx.createRadialGradient(-4, -10, 2, 0, -4, sbR * 1.25);
+        stHairBack.addColorStop(0, "#FEF9C3");
+        stHairBack.addColorStop(0.55, "#FACC15");
+        stHairBack.addColorStop(1, "#B45309");
+        ctx.fillStyle = stHairBack;
+        ctx.beginPath();
+        ctx.arc(0, -3, sbR * 1.14, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stacy's 3D sculpted skin-shaded head sphere
+        var stHead = ctx.createRadialGradient(-6, -7, 2, 0, 0, sbR);
+        stHead.addColorStop(0, "#FFF7ED");
+        stHead.addColorStop(0.35, "#FBD3B6");
+        stHead.addColorStop(0.88, "#E5A27A");
+        stHead.addColorStop(1, "#9A3412");
+        ctx.fillStyle = stHead;
+        ctx.beginPath();
+        ctx.arc(0, 1, sbR * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Iconic swooping blonde Karen-style bangs
+        var stBangs = ctx.createLinearGradient(-sbR, -sbR, sbR, -2);
+        stBangs.addColorStop(0, "#FEF08A");
+        stBangs.addColorStop(0.6, "#FACC15");
+        stBangs.addColorStop(1, "#CA8A04");
+        ctx.fillStyle = stBangs;
+        ctx.beginPath();
+        ctx.arc(0, -2, sbR * 0.98, Math.PI * 1.04, Math.PI * 1.96);
+        ctx.quadraticCurveTo(8, -4, -sbR * 0.85, -7);
+        ctx.closePath();
+        ctx.fill();
+
+        // Sassy 3D pink/purple shades + cheeky lipstick grin
+        var shG = ctx.createLinearGradient(-12, -5, 12, 2);
+        shG.addColorStop(0, "#F472B6");
+        shG.addColorStop(0.5, "#9333EA");
+        shG.addColorStop(1, "#4C1D95");
+        ctx.fillStyle = shG;
+        ctx.beginPath();
+        ctx.ellipse(-6.5, -1.5, 5.8, 3.8, -0.1, 0, Math.PI * 2);
+        ctx.ellipse(6.5, -1.5, 5.8, 3.8, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        ctx.beginPath();
+        ctx.ellipse(-8, -2.6, 2.2, 1.0, -0.4, 0, Math.PI * 2);
+        ctx.ellipse(5, -2.6, 2.2, 1.0, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        // Cheeky hot-pink smirk
+        ctx.strokeStyle = "#DB2777";
+        ctx.lineWidth = 2.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(0, 5.5, 5.8, 0.12 * Math.PI, 0.88 * Math.PI);
+        ctx.stroke();
+
+        // Glossy 3D sphere highlight
+        ctx.fillStyle = "rgba(255, 255, 255, 0.34)";
+        ctx.beginPath();
+        ctx.ellipse(-sbR * 0.35, -sbR * 0.42, sbR * 0.32, sbR * 0.15, -0.55, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Floating Stacy label / 1.5s hold timer badge!
+        ctx.globalAlpha = 1;
+        ctx.font = "900 9.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#020617";
+        var stLbl = isHolding ? ("💼 Got Ya! " + sbDraw.holdTimer.toFixed(1) + "s") : "💼 STACY";
+        ctx.strokeText(stLbl, 0, -sbR - 8);
+        ctx.fillStyle = isHolding ? "#fde047" : "#f472b6";
+        ctx.fillText(stLbl, 0, -sbR - 8);
+        ctx.restore();
+      }
+      ctx.save();
       ctx.restore();
 
       // 9. Explosive Sparks & Anime Comic Popups
@@ -23272,7 +24871,6 @@
           if (e.cancelable) e.preventDefault();
           unlockAudioOnGesture();
           if (bouncarooState.phase === "rail") {
-            dismissBouncarooIntroGuide();
             bouncarooState.railDragging = true;
             bouncarooState.railHoldTargetX = mapClientX(e.clientX);
             if (canvas.setPointerCapture) {
@@ -23320,7 +24918,6 @@
           if (e.cancelable) e.preventDefault();
           e.stopPropagation();
           unlockAudioOnGesture();
-          dismissBouncarooIntroGuide();
           bouncarooState.joyActive = true;
           bouncarooState.joyPointerId = e.pointerId;
           updateJoyFromClient(e.clientX, e.clientY);
@@ -23363,13 +24960,13 @@
         ? (alignedIdx >= 0 ? tFmt("bouncarooStatusAlignedFmt", { slot: BOUNCAROO_OPENINGS[alignedIdx].label }) : t("bouncarooStatusSlide"))
         : (bouncarooState.phase === "playing" ? tFmt("bouncarooStatusWaveFmt", { wave: bouncarooState.waveNum }) : tFmt("bouncarooStatusTimesUpFmt", { pts: bouncarooState.score.toLocaleString() }));
       var bestNum = bouncarooState.gameHighScore || 0;
-      var showIntro = Boolean(bouncarooState.showIntroGuide && bouncarooState.phase === "rail");
+      var showIntro = shouldShowBouncarooRoundOneHints();
 
       return '<div class="card-container w-full">' +
         '<div id="bouncaroo-cabinet-frame" class="bouncaroo-arcade-frame rounded-3xl p-2.5 sm:p-3.5 border-2 border-cyan-400/75 text-white flex flex-col gap-2 relative select-none">' +
-          '<div class="flex flex-wrap items-center justify-between gap-1.5 text-xs">' +
-            '<div class="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">' +
-              '<span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-cyan-300 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-sm shrink-0">🕹️ BOUNCAROO!</span>' +
+          '<div class="bouncaroo-header-row flex flex-wrap items-center justify-between gap-1.5 text-xs">' +
+            '<div class="bouncaroo-header-left flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">' +
+              '<span class="bouncaroo-title-pill px-2.5 py-0.5 rounded-full bg-gradient-to-r from-pink-400 via-fuchsia-400 to-cyan-300 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-sm shrink-0">🕹️ BOUNCAROO!</span>' +
               '<div class="bouncaroo-score-hero px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-xl flex items-baseline gap-1.5 shrink-0">' +
                 '<span class="text-[9px] font-black uppercase tracking-wider text-amber-200/85">' + escapeHtml(t("bouncarooScoreLabel")) + '</span>' +
                 '<span id="bouncaroo-score-val" class="text-base sm:text-xl font-black text-amber-300 tabular-nums leading-none drop-shadow">' + bouncarooState.score.toLocaleString() + ' ' + escapeHtml(t("ptsSuffix")) + '</span>' +
@@ -23381,33 +24978,20 @@
               '<span id="bouncaroo-combo-pill" class="' + (bouncarooState.combo >= 2 ? '' : 'hidden ') + 'px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-300 to-rose-400 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow animate-pulse whitespace-nowrap">🔥 x2 COMBO</span>' +
             '</div>' +
             '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
-              (multiOn ? '<span class="px-2 py-0.5 rounded-full bg-pink-500/25 border border-pink-300/65 text-pink-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">👉 ' + escapeHtml(curP.name) + '</span>' : '') +
+              (multiOn ? '<span class="bouncaroo-player-pill px-2 py-0.5 rounded-full bg-pink-500/25 border border-pink-300/65 text-pink-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">👉 ' + escapeHtml(curP.name) + '</span>' : '') +
               '<span id="bouncaroo-status-pill" class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-300/60 text-cyan-200 text-[9.5px] font-black uppercase tracking-wider truncate max-w-[180px] sm:max-w-none">' + escapeHtml(statusText) + '</span>' +
             '</div>' +
           '</div>' +
 
           '<div class="bouncaroo-canvas-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
             '<canvas id="bouncaroo-canvas-0" width="' + BOUNCAROO_CW + '" height="' + BOUNCAROO_CH + '" class="bouncaroo-canvas-el w-full h-auto block rounded-xl cursor-ew-resize"></canvas>' +
-            '<div id="bouncaroo-intro-overlay" class="' + (showIntro ? '' : 'hidden ') + 'absolute inset-0 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] p-3 z-10">' +
-              '<div class="max-w-sm w-full rounded-2xl bg-gradient-to-br from-indigo-950/95 via-slate-900/95 to-fuchsia-950/95 border-2 border-cyan-300/80 shadow-2xl p-3 sm:p-4 text-left space-y-2">' +
-                '<div class="flex items-center justify-between gap-2">' +
-                  '<span class="text-xs sm:text-sm font-black uppercase tracking-wider text-amber-300">🕹️ ' + escapeHtml(t("bouncarooIntroTitle")) + '</span>' +
-                  '<button type="button" onclick="event.stopPropagation(); dismissBouncarooIntroGuide()" class="w-6 h-6 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-black flex items-center justify-center cursor-pointer" aria-label="Close">&times;</button>' +
-                '</div>' +
-                '<ol class="text-[11px] sm:text-xs text-cyan-100 space-y-1 font-semibold leading-snug list-decimal list-inside">' +
-                  '<li>' + escapeHtml(t("bouncarooIntroStep1")) + '</li>' +
-                  '<li>' + escapeHtml(t("bouncarooIntroStep2")) + '</li>' +
-                  '<li>' + escapeHtml(t("bouncarooIntroStep3")) + '</li>' +
-                '</ol>' +
-                '<div class="pt-1 flex justify-end">' +
-                  '<button type="button" id="bouncaroo-intro-dismiss-btn" onclick="event.stopPropagation(); dismissBouncarooIntroGuide()" class="btn-3d-metallic-emerald px-3.5 py-1.5 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none">' + escapeHtml(t("bouncarooIntroGotIt")) + '</button>' +
-                '</div>' +
-              '</div>' +
-            '</div>' +
             '<div id="bouncaroo-finish-overlay" class="' + (bouncarooState.phase === "finished" ? '' : 'hidden ') + 'absolute inset-0 flex flex-col items-center justify-center gap-2 bg-slate-950/70 backdrop-blur-[2px] p-3 text-center z-10">' +
               '<div class="px-4 py-2 rounded-2xl bg-gradient-to-r from-pink-400 via-amber-300 to-cyan-300 text-slate-950 font-black text-base sm:text-xl uppercase tracking-wider shadow-2xl border-2 border-white">💥 ' + escapeHtml(t("bouncarooRunComplete")) + '</div>' +
               '<div id="bouncaroo-finish-score" class="text-xs sm:text-sm font-black text-amber-200">+' + bouncarooState.score.toLocaleString() + ' ' + escapeHtml(t("ptsSuffix")) + ' • ' + escapeHtml(t("bouncarooBestLabel")) + ': ' + bestNum.toLocaleString() + '</div>' +
-              '<button type="button" onclick="event.stopPropagation(); resetBouncarooArena(true)" class="btn-3d-metallic-emerald px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none"><i class="fa-solid fa-rotate-right mr-1"></i> ' + escapeHtml(t("bouncarooPlayAgainBtn")) + '</button>' +
+              '<div class="flex flex-wrap items-center justify-center gap-2">' +
+                '<button type="button" onclick="event.stopPropagation(); resetBouncarooArena(true)" class="btn-3d-metallic-emerald px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none"><i class="fa-solid fa-rotate-right mr-1"></i> ' + escapeHtml(t("bouncarooPlayAgainBtn")) + '</button>' +
+                '<button type="button" onclick="event.stopPropagation(); shareFlipChatPlay(\'bouncaroo\')" class="btn-3d-metallic-purple px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none"><i class="fa-solid fa-share-nodes mr-1"></i> ' + escapeHtml(t("shareWord")) + '</button>' +
+              '</div>' +
             '</div>' +
           '</div>' +
 
@@ -23425,7 +25009,7 @@
               '</div>' +
             '</div>' +
 
-            '<div class="flex-1 flex flex-wrap items-center justify-end gap-1.5">' +
+            '<div class="bouncaroo-deck-actions flex-1 flex flex-wrap items-center justify-end gap-1.5">' +
               '<button type="button" id="bouncaroo-drop-btn" onclick="event.stopPropagation(); triggerBouncarooDrop()" class="bouncaroo-deck-btn btn-3d-metallic-emerald bouncaroo-drop-ready-pulse px-3 sm:px-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider gap-1 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
                 '<i class="fa-solid fa-arrow-down-long"></i>' +
                 '<span id="bouncaroo-drop-label">' + escapeHtml(t("bouncarooDropBtn")) + '</span>' +
@@ -23442,6 +25026,21 @@
                 '<i class="fa-solid fa-sliders"></i>' +
                 '<span class="hidden sm:inline">' + escapeHtml(t("knockSetupBtn")) + '</span>' +
               '</button>' +
+            '</div>' +
+          '</div>' +
+          '<!-- Round 1 Non-Blocking All-At-Once Visual Arrow Callouts (Drag Ball, DROP!, SHAKE!) -->' +
+          '<div id="bouncaroo-r1-hints" class="' + (showIntro ? '' : 'hidden ') + 'pointer-events-none absolute inset-0 z-20 overflow-visible" aria-hidden="true">' +
+            '<div id="bouncaroo-hint-drag" class="bouncaroo-r1-hint">' +
+              '<span class="bouncaroo-r1-arrow-up">▲</span>' +
+              '<span class="bouncaroo-r1-pill bouncaroo-r1-pill-drag"><i class="fa-solid fa-arrows-left-right"></i><span>' + escapeHtml(t("bouncarooHintDrag")) + '</span></span>' +
+            '</div>' +
+            '<div id="bouncaroo-hint-drop" class="bouncaroo-r1-hint">' +
+              '<span class="bouncaroo-r1-pill bouncaroo-r1-pill-drop"><span>' + escapeHtml(t("bouncarooHintDrop")) + '</span></span>' +
+              '<span class="bouncaroo-r1-arrow-down bouncaroo-r1-arrow-drop">▼</span>' +
+            '</div>' +
+            '<div id="bouncaroo-hint-shake" class="bouncaroo-r1-hint">' +
+              '<span class="bouncaroo-r1-pill bouncaroo-r1-pill-shake"><span>' + escapeHtml(t("bouncarooHintShake")) + '</span></span>' +
+              '<span class="bouncaroo-r1-arrow-down bouncaroo-r1-arrow-shake">▼</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -24733,7 +26332,7 @@
     }
 
     function isRoundOrWinnerModalOpen() {
-      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
+      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "share-app-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]);
         if (el && !el.classList.contains("hidden")) return true;
@@ -34675,12 +36274,16 @@
 
       if (isBouncarooActive()) {
         grid.className = "w-full max-w-2xl py-1 flex-grow flex items-center mx-auto";
+        syncBouncarooCanvasDimensions(false);
         if (!bouncarooState.bombs || bouncarooState.bombs.length === 0) resetBouncarooArena(false);
         grid.innerHTML = renderBouncarooCardSurface(0);
         bindBouncarooControls();
         updateBouncarooJoystickVisual();
         updateBouncarooHudUI();
         drawBouncarooCanvas();
+        if (typeof positionBouncarooRoundOneHints === "function") {
+          requestAnimationFrame(positionBouncarooRoundOneHints);
+        }
         startBouncarooLoop();
         updateBouncarooControlsUI();
         return;
@@ -35403,6 +37006,9 @@
       if (typeof toggleTopMenuCollapsed === "function") {
         toggleTopMenuCollapsed(true, { auto: true });
       }
+      if (gameState.enabled && Number(gameState.stacyMode) === 1 && typeof showStacyModeActivatedFlash === "function") {
+        showStacyModeActivatedFlash();
+      }
       if (kActive && knockStartedFresh) {
         showToast("🚪 Knockaboom! Round " + gameState.currentRound + " - " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
       } else if (kActive && knockSyncResult) {
@@ -35899,6 +37505,156 @@
       copyTopicText(textToCopy);
     }
 
+    var currentSharePayload = {
+      title: "Nellie B - FlipChatPlay",
+      text: "Come play free party games on FlipChatPlay!",
+      url: "https://flipchatplay.com",
+      gameLabel: "FlipChatPlay"
+    };
+
+    function buildFlipChatPlaySharePayload(gameOverride) {
+      var shareUrl = "https://flipchatplay.com";
+      var key = String(gameOverride || (typeof getActiveSetupGameKey === "function" ? getActiveSetupGameKey() : "topicaroo")).toLowerCase();
+      var winModal = document.getElementById("winner-celebration-modal");
+      var isCelebrating = Boolean(winModal && !winModal.classList.contains("hidden") && typeof pendingWinnerCelebrationData === "object" && pendingWinnerCelebrationData);
+
+      var gameMeta = {
+        bouncaroo: { label: "🕹️ Bouncaroo!", title: "Bouncaroo! on FlipChatPlay", msg: "🕹️ I'm bouncing through the anime bomb-pinball machine in Bouncaroo! on FlipChatPlay! Come try to beat my score!" },
+        mazaroo: { label: "🏺 Mazaroo!", title: "Mazaroo! on FlipChatPlay", msg: "🏺 I'm rolling through 3D Egyptian mazes in Mazaroo! on FlipChatPlay! Can you beat the clock and grab the Golden Ankh?" },
+        puzzlaroo: { label: "🧩 Puzzlaroo!", title: "Puzzlaroo! on FlipChatPlay", msg: "🧩 I'm solving 3D photo puzzles against Clockomizer in Puzzlaroo! on FlipChatPlay! Come play free!" },
+        knockaroo: { label: "🚪 Knockaboom!", title: "Knockaboom! on FlipChatPlay", msg: "🚪 I'm opening Mystery Doors and dodging Clockomizer in Knockaboom! on FlipChatPlay! Come play with us!" },
+        lingo: { label: "🗣️ Langafun", title: "Langafun on FlipChatPlay", msg: "🗣️ I'm learning new languages with interactive flashcards in Langafun on FlipChatPlay! Try it free!" },
+        rickaroo: { label: "🕺 Rickaroo", title: "FlipChatPlay VIP Stage", msg: "🕺 Come check out the games and VIP surprises on FlipChatPlay!" },
+        topicaroo: { label: "💬 Topicaroo", title: "Topicaroo on FlipChatPlay", msg: "💬 Playing Topicaroo on FlipChatPlay for fun conversations, laughs & party rounds! Come play free!" }
+      };
+      var meta = gameMeta[key] || gameMeta.topicaroo;
+      var msg = meta.msg;
+
+      if (isCelebrating && pendingWinnerCelebrationData.name) {
+        var winPts = Number(pendingWinnerCelebrationData.totalPoints || pendingWinnerCelebrationData.pointsEarned || 0).toLocaleString();
+        msg = "🏆 " + pendingWinnerCelebrationData.name + " just won in " + meta.label + " on FlipChatPlay with " + winPts + " PTS! Think you can beat us?";
+      } else if (key === "bouncaroo" && typeof bouncarooState === "object") {
+        var topSc = Math.max(Number(bouncarooState.score) || 0, Number(bouncarooState.gameHighScore) || 0);
+        if (topSc > 0) {
+          msg = "🕹️ I just hit " + topSc.toLocaleString() + " PTS in Bouncaroo! (Anime Bomb Pinball) on FlipChatPlay! Can you top it?";
+        }
+      }
+
+      return {
+        title: meta.title,
+        text: msg,
+        url: shareUrl,
+        gameLabel: meta.label
+      };
+    }
+
+    function openShareAppModal(payload) {
+      var data = payload || buildFlipChatPlaySharePayload();
+      currentSharePayload = data;
+      var modal = document.getElementById("share-app-modal");
+      if (!modal) return;
+
+      var fullMsg = data.text + " " + data.url;
+      var encFull = encodeURIComponent(fullMsg);
+      var encText = encodeURIComponent(data.text);
+      var encUrl = encodeURIComponent(data.url);
+      var encSubj = encodeURIComponent(data.title);
+
+      var badgeEl = document.getElementById("share-modal-game-badge");
+      var titleEl = document.getElementById("share-modal-title-text");
+      var subEl = document.getElementById("share-modal-sub");
+      var msgEl = document.getElementById("share-modal-message-input");
+      var copyLbl = document.getElementById("share-modal-copy-label");
+      var smsLbl = document.getElementById("share-sms-label");
+      var emailLbl = document.getElementById("share-email-label");
+      var nativeBtn = document.getElementById("share-modal-native-btn");
+      var nativeLbl = document.getElementById("share-modal-native-label");
+
+      if (badgeEl) badgeEl.innerText = data.gameLabel;
+      if (titleEl) titleEl.innerText = t("shareModalTitle");
+      if (subEl) subEl.innerText = t("shareModalSub");
+      if (msgEl) msgEl.value = data.text;
+      if (copyLbl) copyLbl.innerText = t("shareCopyBtn");
+      if (smsLbl) smsLbl.innerText = t("shareSmsBtn");
+      if (emailLbl) emailLbl.innerText = t("shareEmailBtn");
+      if (nativeLbl) nativeLbl.innerText = t("shareDeviceBtn");
+      if (nativeBtn) nativeBtn.classList.toggle("hidden", !(navigator && typeof navigator.share === "function"));
+
+      var smsEl = document.getElementById("share-channel-sms");
+      var waEl = document.getElementById("share-channel-whatsapp");
+      var mailEl = document.getElementById("share-channel-email");
+      var xEl = document.getElementById("share-channel-x");
+      var fbEl = document.getElementById("share-channel-facebook");
+
+      if (smsEl) smsEl.href = "sms:?&body=" + encFull;
+      if (waEl) waEl.href = "https://wa.me/?text=" + encFull;
+      if (mailEl) mailEl.href = "mailto:?subject=" + encSubj + "&body=" + encFull;
+      if (xEl) xEl.href = "https://twitter.com/intent/tweet?text=" + encText + "&url=" + encUrl;
+      if (fbEl) fbEl.href = "https://www.facebook.com/sharer/sharer.php?u=" + encUrl + "&quote=" + encText;
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeShareAppModal() {
+      var modal = document.getElementById("share-app-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function copyShareModalPayload() {
+      var fullText = (currentSharePayload.text || "") + " " + (currentSharePayload.url || "https://flipchatplay.com");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(fullText).then(function() {
+          showToast(t("shareCopiedToast"), "success");
+        }).catch(function() {
+          if (fallbackCopyTextToClipboard(fullText)) {
+            showToast(t("shareCopiedToast"), "success");
+          }
+        });
+      } else if (fallbackCopyTextToClipboard(fullText)) {
+        showToast(t("shareCopiedToast"), "success");
+      }
+    }
+
+    function triggerNativeShareFromModal() {
+      if (!(navigator && typeof navigator.share === "function")) return;
+      navigator.share({
+        title: currentSharePayload.title,
+        text: currentSharePayload.text,
+        url: currentSharePayload.url
+      }).then(function() {
+        closeShareAppModal();
+        showToast(t("shareNativeSuccessToast"), "success");
+      }).catch(function(err) {
+        if (err && err.name === "AbortError") return;
+      });
+    }
+
+    function shareFlipChatPlay(gameOverride) {
+      var payload = buildFlipChatPlaySharePayload(gameOverride);
+      currentSharePayload = payload;
+      if (navigator && typeof navigator.share === "function") {
+        try {
+          var p = navigator.share({
+            title: payload.title,
+            text: payload.text,
+            url: payload.url
+          });
+          if (p && typeof p.then === "function") {
+            p.then(function() {
+              showToast(t("shareNativeSuccessToast"), "success");
+            }).catch(function(err) {
+              if (err && err.name === "AbortError") return;
+              openShareAppModal(payload);
+            });
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      openShareAppModal(payload);
+    }
+
     function togglePrivacyModal(open) {
       var modal = document.getElementById("privacy-modal");
       if (!modal) return;
@@ -36049,6 +37805,11 @@
         var bouncarooPassModal = document.getElementById("bouncaroo-pass-play-modal");
         if (bouncarooPassModal && !bouncarooPassModal.classList.contains("hidden")) {
           closeBouncarooPassPlayModal();
+          return;
+        }
+        var shareModal = document.getElementById("share-app-modal");
+        if (shareModal && !shareModal.classList.contains("hidden")) {
+          closeShareAppModal();
           return;
         }
       }
@@ -36384,6 +38145,7 @@
         "character-outfit-modal",
         "mazaroo-pass-play-modal",
         "bouncaroo-pass-play-modal",
+        "share-app-modal",
         "round-winner-modal",
         "winner-celebration-modal",
         "welcome-tutorial-modal",
@@ -36620,6 +38382,15 @@
       }
       if (orientChanged && mActive && typeof applyMazarooTilterTransform === "function") {
         applyMazarooTilterTransform();
+      }
+      if (typeof syncBouncarooCanvasDimensions === "function") {
+        var bActiveNow = typeof isBouncarooActive === "function" && isBouncarooActive();
+        if (bActiveNow) {
+          syncBouncarooCanvasDimensions(orientChanged);
+          if (typeof positionBouncarooRoundOneHints === "function") {
+            requestAnimationFrame(positionBouncarooRoundOneHints);
+          }
+        }
       }
       if (typeof repositionActiveKnockarooFloatBanner === "function") {
         repositionActiveKnockarooFloatBanner();
