@@ -4094,7 +4094,8 @@
       .setup-cta-pulse-text,
       .setup-guide-float-banner,
       .setup-guide-down-arrow,
-      .setup-game-card-perspective.is-easter-egg-glow .setup-game-card-surface {
+      .setup-game-card-perspective.is-easter-egg-glow .setup-game-card-surface,
+      .setup-game-card-perspective.is-hub-card-spinning .setup-game-card-inner {
         animation: none !important;
       }
       .setup-easter-egg-runner {
@@ -4124,6 +4125,40 @@
     }
     .setup-game-card-perspective.is-rickaroo-tease-wobble .setup-game-card-inner {
       animation: rickarooTeaseWobble 0.56s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+    /* Setup Hub Game Cards: 1.5s Center-Axis Left-to-Right Pinch Flip Spin (Top & Bottom Middle Pivot) */
+    @keyframes setupHubCardCenterSpin {
+      0% {
+        transform: rotateY(0deg) scale(1);
+      }
+      12% {
+        transform: rotateY(42deg) scale(1.045) translateZ(14px);
+      }
+      50% {
+        transform: rotateY(180deg) scale(1.06) translateZ(18px);
+      }
+      88% {
+        transform: rotateY(336deg) scale(1.03) translateZ(8px);
+      }
+      100% {
+        transform: rotateY(360deg) scale(1);
+      }
+    }
+    .setup-game-card-perspective.is-hub-card-spinning {
+      z-index: 6;
+    }
+    .setup-game-card-perspective.is-hub-card-spinning .setup-game-card-inner {
+      transform-origin: 50% 50%;
+      animation: setupHubCardCenterSpin 1.5s cubic-bezier(0.25, 0.72, 0.25, 1) both;
+    }
+    .setup-game-card-perspective.is-hub-card-spinning .setup-game-card-surface {
+      border-color: rgba(253, 224, 71, 0.95);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -3px 0 rgba(2, 6, 23, 0.85),
+        0 0 22px rgba(56, 189, 248, 0.72),
+        0 0 36px rgba(250, 204, 21, 0.45),
+        0 12px 26px rgba(2, 6, 23, 0.72);
     }
     @keyframes rickarooPlayJiggle {
       0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
@@ -6336,37 +6371,39 @@
       margin-right: auto;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-deck-panel {
-      padding: 0.28rem 0.42rem !important;
-      gap: 0.35rem !important;
+      padding: 0.24rem 0.34rem !important;
+      gap: 0.24rem !important;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-deck-actions {
       flex-wrap: nowrap !important;
-      gap: 0.24rem !important;
+      gap: 0.2rem !important;
+      min-width: 0 !important;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-joystick-pad {
-      width: 54px;
-      height: 54px;
+      width: 48px;
+      height: 48px;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-joystick-knob {
-      width: 24px;
-      height: 24px;
-      margin-left: -12px;
-      margin-top: -12px;
+      width: 22px;
+      height: 22px;
+      margin-left: -11px;
+      margin-top: -11px;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active .bouncaroo-deck-btn {
       height: 40px !important;
       min-height: 40px !important;
       max-height: 40px !important;
-      padding-left: 0.42rem !important;
-      padding-right: 0.42rem !important;
-      font-size: 10.5px !important;
+      padding-left: 0.26rem !important;
+      padding-right: 0.26rem !important;
+      font-size: 9.5px !important;
+      gap: 0.16rem !important;
       flex: 1 1 auto;
       min-width: 0;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active #bouncaroo-setup-btn {
-      flex: 0 0 38px !important;
-      padding-left: 0 !important;
-      padding-right: 0 !important;
+      flex: 0 1 auto !important;
+      padding-left: 0.32rem !important;
+      padding-right: 0.32rem !important;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active #single-card-bomb-timer {
       width: 100% !important;
@@ -6975,6 +7012,10 @@
           </span>
         </div>
         <div class="flex flex-wrap items-center gap-1.5 ml-auto pb-0.5">
+          <button type="button" id="bouncaroo-bar-setup-btn" onclick="openBouncarooSetupFromCard()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-sliders"></i>
+            <span id="bouncaroo-bar-setup-label">Setup</span>
+          </button>
           <button type="button" onclick="resetBouncarooArena(false)" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
             <i class="fa-solid fa-rotate-left"></i>
             <span id="bouncaroo-reset-label">Reset Machine</span>
@@ -8069,14 +8110,49 @@
         </div>
 
         <div class="setup-game-cards-grid grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-2.5 sm:gap-3">
-          <!-- Card 1: Knockaboom! -->
+          <!-- Card 1: Bouncaroo! (Alphabetical) -->
+          <div id="game-mode-bouncaroo-toggle" role="switch" aria-checked="false" aria-label="Bouncaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('bouncaroo')" onkeydown="handleSetupCardKeydown(event, 'bouncaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Bouncaroo!</span>
+                </div>
+                <div id="setup-card-parade-0" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-bouncaroo" onclick="event.stopPropagation(); activateSetupGameCard('bouncaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="bouncaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Bouncaroo!</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-bouncaroo" class="text-[10px] font-bold text-white leading-tight">
+                    Slide your character over an opening, hit DROP into an anime bomb-pinball arena, steer with the Joystick, and tap or hit Space to SHAKE for mega points!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-bouncaroo" onclick="event.stopPropagation(); activateSetupGameCard('bouncaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Knockaboom! -->
           <div id="game-mode-knockaroo-toggle" role="switch" aria-checked="false" aria-label="Knockaboom! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('knockaroo')" onkeydown="handleSetupCardKeydown(event, 'knockaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                 <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                   <span class="setup-card-3d-title">Knockaboom!</span>
                 </div>
-                <div id="setup-card-parade-0" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div id="setup-card-parade-1" class="setup-card-parade-window w-full" aria-hidden="true"></div>
                 <div class="setup-card-flip-cta">
                   <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                 </div>
@@ -8104,14 +8180,14 @@
             </div>
           </div>
 
-          <!-- Card 2: Langafun -->
+          <!-- Card 3: Langafun -->
           <div id="game-mode-lingo-toggle" role="switch" aria-checked="false" aria-label="Langafun game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('lingo')" onkeydown="handleSetupCardKeydown(event, 'lingo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                 <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                   <span class="setup-card-3d-title">Langafun</span>
                 </div>
-                <div id="setup-card-parade-1" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div id="setup-card-parade-2" class="setup-card-parade-window w-full" aria-hidden="true"></div>
                 <div class="setup-card-flip-cta">
                   <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                 </div>
@@ -8144,14 +8220,14 @@
             </div>
           </div>
 
-          <!-- Card 3: Mazaroo! -->
+          <!-- Card 4: Mazaroo! -->
           <div id="game-mode-mazaroo-toggle" role="switch" aria-checked="false" aria-label="Mazaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('mazaroo')" onkeydown="handleSetupCardKeydown(event, 'mazaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                 <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                   <span class="setup-card-3d-title">Mazaroo!</span>
                 </div>
-                <div id="setup-card-parade-2" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div id="setup-card-parade-3" class="setup-card-parade-window w-full" aria-hidden="true"></div>
                 <div class="setup-card-flip-cta">
                   <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                 </div>
@@ -8179,14 +8255,14 @@
             </div>
           </div>
 
-          <!-- Card 4: Puzzlaroo! -->
+          <!-- Card 5: Puzzlaroo! -->
           <div id="game-mode-puzzlaroo-toggle" role="switch" aria-checked="false" aria-label="Puzzlaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('puzzlaroo')" onkeydown="handleSetupCardKeydown(event, 'puzzlaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                 <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
                   <span class="setup-card-3d-title">Puzzlaroo!</span>
                 </div>
-                <div id="setup-card-parade-3" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div id="setup-card-parade-4" class="setup-card-parade-window w-full" aria-hidden="true"></div>
                 <div class="setup-card-flip-cta">
                   <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                 </div>
@@ -8209,41 +8285,6 @@
                 </div>
                 <button type="button" id="setup-card-activate-back-puzzlaroo" onclick="event.stopPropagation(); activateSetupGameCard('puzzlaroo');" class="setup-card-activate-btn">
                   <i class="fa-solid fa-play"></i> Play Game
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 5: Topicaroo -->
-          <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game w-full text-left cursor-pointer select-none focus:outline-none">
-            <div class="setup-game-card-inner">
-              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
-                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
-                  <span class="setup-card-3d-title">Topicaroo</span>
-                </div>
-                <div id="setup-card-parade-4" class="setup-card-parade-window w-full" aria-hidden="true"></div>
-                <div class="setup-card-flip-cta">
-                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
-                </div>
-                <button type="button" id="setup-card-activate-front-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
-                  <i class="fa-solid fa-check"></i> Play Game
-                </button>
-              </div>
-              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
-                <div class="w-full flex items-center justify-between gap-1 shrink-0">
-                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
-                  <span id="topicaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider">Active</span>
-                </div>
-                <div class="w-full flex items-center justify-center shrink-0">
-                  <span class="setup-card-3d-title">Topicaroo</span>
-                </div>
-                <div class="setup-card-summary-box">
-                  <p id="setup-card-summary-topicaroo" class="text-[10.5px] font-bold text-white leading-tight">
-                    Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!
-                  </p>
-                </div>
-                <button type="button" id="setup-card-activate-back-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
-                  <i class="fa-solid fa-check"></i> Play Game
                 </button>
               </div>
             </div>
@@ -8284,36 +8325,36 @@
             </div>
           </div>
 
-          <!-- Card 7: Bouncaroo! -->
-          <div id="game-mode-bouncaroo-toggle" role="switch" aria-checked="false" aria-label="Bouncaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('bouncaroo')" onkeydown="handleSetupCardKeydown(event, 'bouncaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+          <!-- Card 7: Topicaroo -->
+          <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
                 <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
-                  <span class="setup-card-3d-title">Bouncaroo!</span>
+                  <span class="setup-card-3d-title">Topicaroo</span>
                 </div>
                 <div id="setup-card-parade-6" class="setup-card-parade-window w-full" aria-hidden="true"></div>
                 <div class="setup-card-flip-cta">
                   <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
                 </div>
-                <button type="button" id="setup-card-activate-front-bouncaroo" onclick="event.stopPropagation(); activateSetupGameCard('bouncaroo');" class="setup-card-activate-btn">
-                  <i class="fa-solid fa-play"></i> Play Game
+                <button type="button" id="setup-card-activate-front-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
+                  <i class="fa-solid fa-check"></i> Play Game
                 </button>
               </div>
               <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
                 <div class="w-full flex items-center justify-between gap-1 shrink-0">
                   <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
-                  <span id="bouncaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                  <span id="topicaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider">Active</span>
                 </div>
                 <div class="w-full flex items-center justify-center shrink-0">
-                  <span class="setup-card-3d-title">Bouncaroo!</span>
+                  <span class="setup-card-3d-title">Topicaroo</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p id="setup-card-summary-bouncaroo" class="text-[10px] font-bold text-white leading-tight">
-                    Slide your character over an opening, hit DROP into an anime bomb-pinball arena, steer with the Joystick, and tap or hit Space to SHAKE for mega points!
+                  <p id="setup-card-summary-topicaroo" class="text-[10.5px] font-bold text-white leading-tight">
+                    Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!
                   </p>
                 </div>
-                <button type="button" id="setup-card-activate-back-bouncaroo" onclick="event.stopPropagation(); activateSetupGameCard('bouncaroo');" class="setup-card-activate-btn">
-                  <i class="fa-solid fa-play"></i> Play Game
+                <button type="button" id="setup-card-activate-back-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
+                  <i class="fa-solid fa-check"></i> Play Game
                 </button>
               </div>
             </div>
@@ -10969,6 +11010,7 @@
         bouncarooHintDrag: "1. Drag Ball",
         bouncarooHintDrop: "2. Press DROP!",
         bouncarooHintShake: "3. Tap SHAKE!",
+        backToGameBtn: "Back to Game",
         bouncarooRunComplete: "ARCADE RUN COMPLETE!",
         bouncarooDropFirstToast: "Hit DROP first, then shake left/right or press Spacebar!",
         bouncarooBarHint: "Slide character over an opening, hit DROP, steer with Joystick & Shake Left/Right!",
@@ -11447,6 +11489,7 @@
         bouncarooHintDrag: "1. Arrastra",
         bouncarooHintDrop: "2. ¡SOLTAR!",
         bouncarooHintShake: "3. ¡SACUDIR!",
+        backToGameBtn: "Volver al Juego",
         bouncarooRunComplete: "¡RONDA ARCADE COMPLETA!",
         bouncarooDropFirstToast: "¡Pulsa SOLTAR primero y luego sacude izq/der o Espacio!",
         bouncarooBarHint: "¡Desliza sobre una abertura, pulsa SOLTAR, usa el Joystick y Sacude Izq/Der!",
@@ -11925,6 +11968,7 @@
         bouncarooHintDrag: "1. Glisse",
         bouncarooHintDrop: "2. LÂCHER !",
         bouncarooHintShake: "3. SECOUER !",
+        backToGameBtn: "Retour au Jeu",
         bouncarooRunComplete: "PARTIE ARCADE TERMINÉE !",
         bouncarooDropFirstToast: "Appuie sur LÂCHER d'abord, puis secoue gauche/droite ou Espace !",
         bouncarooBarHint: "Aligne sur une ouverture, appuie sur LÂCHER, utilise le Joystick & Secoue G/D !",
@@ -12403,6 +12447,7 @@
         bouncarooHintDrag: "1. Ziehen",
         bouncarooHintDrop: "2. FALLEN!",
         bouncarooHintShake: "3. RÜTTELN!",
+        backToGameBtn: "Zurück zum Spiel",
         bouncarooRunComplete: "ARCADE-RUNDE BEENDET!",
         bouncarooDropFirstToast: "Erst FALLEN drücken, dann links/rechts rütteln oder Leertaste!",
         bouncarooBarHint: "Über Öffnung ziehen, FALLEN drücken, Joystick steuern & Links/Rechts rütteln!",
@@ -12881,6 +12926,7 @@
         bouncarooHintDrag: "1. Arraste",
         bouncarooHintDrop: "2. SOLTAR!",
         bouncarooHintShake: "3. SACUDIR!",
+        backToGameBtn: "Voltar ao Jogo",
         bouncarooRunComplete: "RODADA ARCADE CONCLUÍDA!",
         bouncarooDropFirstToast: "Aperte SOLTAR primeiro, depois sacuda esq/dir ou Espaço!",
         bouncarooBarHint: "Deslize sobre uma abertura, aperte SOLTAR, use o Joystick e Sacuda Esq/Dir!",
@@ -13359,6 +13405,7 @@
         bouncarooHintDrag: "1. Trascina",
         bouncarooHintDrop: "2. LASCIA!",
         bouncarooHintShake: "3. SCUOTI!",
+        backToGameBtn: "Torna al Gioco",
         bouncarooRunComplete: "PARTITA ARCADE COMPLETATA!",
         bouncarooDropFirstToast: "Premi prima LASCIA, poi scuoti sx/dx o barra spaziatrice!",
         bouncarooBarHint: "Scorri su un'apertura, premi LASCIA, usa il Joystick e Scuoti Sx/Dx!",
@@ -13837,6 +13884,7 @@
         bouncarooHintDrag: "1. Dra bollen",
         bouncarooHintDrop: "2. SLÄPP!",
         bouncarooHintShake: "3. SKAKA!",
+        backToGameBtn: "Tillbaka till spelet",
         bouncarooRunComplete: "ARKADRUNDA KLAR!",
         bouncarooDropFirstToast: "Tryck SLÄPP först, skaka sedan vänster/höger eller Mellanslag!",
         bouncarooBarHint: "Glid över en öppning, tryck SLÄPP, styr med Joystick & Skaka V/H!",
@@ -14315,6 +14363,7 @@
         bouncarooHintDrag: "1. Sleep bal",
         bouncarooHintDrop: "2. DROP!",
         bouncarooHintShake: "3. SCHUD!",
+        backToGameBtn: "Terug naar spel",
         bouncarooRunComplete: "ARCADERONDE VOLTOOID!",
         bouncarooDropFirstToast: "Druk eerst op DROP, schud dan links/rechts of Spatiebalk!",
         bouncarooBarHint: "Schuif boven een opening, druk op DROP, stuur met Joystick & Schud L/R!",
@@ -15894,7 +15943,7 @@
       setupCardParadesRendered = true;
     }
 
-    var SETUP_EASTER_EGG_ORDER = ["knockaroo", "lingo", "mazaroo", "puzzlaroo", "topicaroo", "bouncaroo"];
+    var SETUP_EASTER_EGG_ORDER = ["bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "topicaroo"];
     var setupEasterEggState = {
       loopActive: false,
       active: false,
@@ -16010,7 +16059,7 @@
         return;
       }
       var pick = candidates[Math.floor(Math.random() * candidates.length)];
-      var win = document.getElementById("setup-card-parade-" + pick.idx);
+      var win = pick.el ? pick.el.querySelector(".setup-card-parade-window") : document.getElementById("setup-card-parade-" + pick.idx);
       if (!win) {
         scheduleNextSetupEasterEgg(false);
         return;
@@ -16179,14 +16228,138 @@
     }
 
     var SETUP_GAME_CARD_MAP = {
+      bouncaroo: "game-mode-bouncaroo-toggle",
       knockaroo: "game-mode-knockaroo-toggle",
       lingo: "game-mode-lingo-toggle",
       mazaroo: "game-mode-mazaroo-toggle",
       puzzlaroo: "game-mode-puzzlaroo-toggle",
-      topicaroo: "game-mode-topicaroo-toggle",
-      bouncaroo: "game-mode-bouncaroo-toggle",
-      rickaroo: "game-mode-rickaroo-toggle"
+      rickaroo: "game-mode-rickaroo-toggle",
+      topicaroo: "game-mode-topicaroo-toggle"
     };
+
+    var SETUP_CARD_SPIN_KEYS = ["bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "topicaroo"];
+    var setupCardSpinState = {
+      active: false,
+      bag: [],
+      lastKey: "",
+      currentKey: "",
+      nextTimerId: null,
+      endTimerId: null
+    };
+
+    function clearActiveSetupCardSpinVisuals() {
+      if (setupCardSpinState.endTimerId) {
+        clearTimeout(setupCardSpinState.endTimerId);
+        setupCardSpinState.endTimerId = null;
+      }
+      for (var i = 0; i < SETUP_CARD_SPIN_KEYS.length; i++) {
+        var cid = SETUP_GAME_CARD_MAP[SETUP_CARD_SPIN_KEYS[i]];
+        var cel = cid ? document.getElementById(cid) : null;
+        if (cel) cel.classList.remove("is-hub-card-spinning");
+      }
+      setupCardSpinState.currentKey = "";
+    }
+
+    function stopSetupCardSpinLoop() {
+      setupCardSpinState.active = false;
+      if (setupCardSpinState.nextTimerId) {
+        clearTimeout(setupCardSpinState.nextTimerId);
+        setupCardSpinState.nextTimerId = null;
+      }
+      clearActiveSetupCardSpinVisuals();
+    }
+
+    function refillSetupCardSpinBag() {
+      var arr = SETUP_CARD_SPIN_KEYS.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      if (arr.length > 1 && arr[0] === setupCardSpinState.lastKey) {
+        var swapIdx = 1 + Math.floor(Math.random() * (arr.length - 1));
+        var tKey = arr[0];
+        arr[0] = arr[swapIdx];
+        arr[swapIdx] = tKey;
+      }
+      setupCardSpinState.bag = arr;
+    }
+
+    function scheduleNextSetupCardSpin(isInitial) {
+      if (!setupCardSpinState.active) return;
+      if (setupCardSpinState.nextTimerId) {
+        clearTimeout(setupCardSpinState.nextTimerId);
+        setupCardSpinState.nextTimerId = null;
+      }
+      var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reducedMotion) return;
+      var delayMs = isInitial ? 420 : (480 + Math.floor(Math.random() * 420));
+      setupCardSpinState.nextTimerId = setTimeout(function() {
+        setupCardSpinState.nextTimerId = null;
+        if (!setupCardSpinState.active) return;
+        var modalEl = document.getElementById("scores-modal");
+        if (!modalEl || modalEl.classList.contains("hidden")) {
+          stopSetupCardSpinLoop();
+          return;
+        }
+        triggerNextSetupCardSpin();
+      }, delayMs);
+    }
+
+    function triggerNextSetupCardSpin() {
+      if (!setupCardSpinState.active) return;
+      var modalEl = document.getElementById("scores-modal");
+      if (!modalEl || modalEl.classList.contains("hidden")) {
+        stopSetupCardSpinLoop();
+        return;
+      }
+      clearActiveSetupCardSpinVisuals();
+      if (!setupCardSpinState.bag || setupCardSpinState.bag.length === 0) {
+        refillSetupCardSpinBag();
+      }
+      var pickedKey = "";
+      var pickedEl = null;
+      var attempts = setupCardSpinState.bag.length + SETUP_CARD_SPIN_KEYS.length;
+      while (attempts-- > 0) {
+        if (setupCardSpinState.bag.length === 0) refillSetupCardSpinBag();
+        var candKey = setupCardSpinState.bag.shift();
+        var candId = SETUP_GAME_CARD_MAP[candKey];
+        var candEl = candId ? document.getElementById(candId) : null;
+        if (!candEl) continue;
+        if (candEl.classList.contains("is-flipped") || candEl.classList.contains("is-rickaroo-tease-wobble")) continue;
+        var isHovered = false;
+        try { isHovered = candEl.matches(":hover"); } catch (e) {}
+        if (isHovered) continue;
+        pickedKey = candKey;
+        pickedEl = candEl;
+        break;
+      }
+      if (!pickedEl) {
+        scheduleNextSetupCardSpin(false);
+        return;
+      }
+      setupCardSpinState.lastKey = pickedKey;
+      setupCardSpinState.currentKey = pickedKey;
+      pickedEl.classList.remove("is-hub-card-spinning");
+      void pickedEl.offsetWidth;
+      pickedEl.classList.add("is-hub-card-spinning");
+      setupCardSpinState.endTimerId = setTimeout(function() {
+        setupCardSpinState.endTimerId = null;
+        if (pickedEl) pickedEl.classList.remove("is-hub-card-spinning");
+        if (setupCardSpinState.currentKey === pickedKey) setupCardSpinState.currentKey = "";
+        if (setupCardSpinState.active) {
+          scheduleNextSetupCardSpin(false);
+        }
+      }, 1500);
+    }
+
+    function startSetupCardSpinLoop() {
+      stopSetupCardSpinLoop();
+      setupCardSpinState.active = true;
+      setupCardSpinState.bag = [];
+      scheduleNextSetupCardSpin(true);
+    }
 
     var rickarooTeaseTimer = null;
     var rickarooModalTimer = null;
@@ -16221,6 +16394,7 @@
         if (el) {
           el.classList.remove("is-flipped");
           el.classList.remove("is-rickaroo-tease-wobble");
+          el.classList.remove("is-hub-card-spinning");
         }
       }
       var rickFrontBtn = document.getElementById("setup-card-activate-front-rickaroo");
@@ -16232,6 +16406,7 @@
       var elId = SETUP_GAME_CARD_MAP[key];
       if (!elId) return;
       var cardEl = document.getElementById(elId);
+      if (cardEl) cardEl.classList.remove("is-hub-card-spinning");
       if (setupEasterEggState.active && setupEasterEggState.gameType === key && !setupEasterEggState.claimed) {
         claimSetupEasterEggBonus(key, cardEl);
       }
@@ -16283,15 +16458,15 @@
       var activeKey = getActiveSetupGameKey();
       var playText = t("playGame");
       var cards = [
+        { key: "bouncaroo", id: "game-mode-bouncaroo-toggle", badgeId: "bouncaroo-mode-status-badge", name: "Bouncaroo!", summaryKey: "cardSummaryBouncaroo" },
         { key: "knockaroo", id: "game-mode-knockaroo-toggle", badgeId: "knockaroo-mode-status-badge", name: "Knockaboom!", summaryKey: "cardSummaryKnockaroo" },
         { key: "lingo", id: "game-mode-lingo-toggle", badgeId: "lingo-mode-status-badge", name: "Langafun", summaryKey: "cardSummaryLingo" },
         { key: "mazaroo", id: "game-mode-mazaroo-toggle", badgeId: "mazaroo-mode-status-badge", name: "Mazaroo!", summaryKey: "cardSummaryMazaroo" },
         { key: "puzzlaroo", id: "game-mode-puzzlaroo-toggle", badgeId: "puzzlaroo-mode-status-badge", name: "Puzzlaroo!", summaryKey: "cardSummaryPuzzlaroo" },
-        { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" },
-        { key: "bouncaroo", id: "game-mode-bouncaroo-toggle", badgeId: "bouncaroo-mode-status-badge", name: "Bouncaroo!", summaryKey: "cardSummaryBouncaroo" },
-        { key: "rickaroo", id: "game-mode-rickaroo-toggle", badgeId: "rickaroo-mode-status-badge", name: "Rickaroo", summaryKey: "cardSummaryRickaroo" }
+        { key: "rickaroo", id: "game-mode-rickaroo-toggle", badgeId: "rickaroo-mode-status-badge", name: "Rickaroo", summaryKey: "cardSummaryRickaroo" },
+        { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" }
       ];
-      var activeCardMeta = cards[4];
+      var activeCardMeta = cards[cards.length - 1];
       for (var i = 0; i < cards.length; i++) {
         var c = cards[i];
         var isOn = (c.key === activeKey);
@@ -16917,6 +17092,14 @@
       }
       var tutLbl = document.getElementById("detail-tutorial-btn-label");
       if (tutLbl) tutLbl.innerText = t("howToPlay");
+      var closeLbl = document.getElementById("detail-close-label");
+      var closeBtn = document.getElementById("detail-close-btn");
+      if (closeLbl) {
+        closeLbl.innerText = isCurrentlyActiveGame ? t("backToGameBtn") : t("closeWindow");
+      }
+      if (closeBtn) {
+        closeBtn.setAttribute("title", isCurrentlyActiveGame ? t("backToGameBtn") : t("closeWindow"));
+      }
       var overviewEl = document.getElementById("detail-game-overview");
       if (overviewEl) overviewEl.innerText = cfg.overviewKey ? t(cfg.overviewKey) : cfg.overview;
       var knockNoteEl = document.getElementById("detail-knock-gamemode-note");
@@ -17026,6 +17209,7 @@
       }
 
       stopSetupEasterEggLoop();
+      stopSetupCardSpinLoop();
       var hubModal = document.getElementById("scores-modal");
       if (hubModal) hubModal.classList.add("hidden");
       togglePlayerSetupModal(false);
@@ -17056,6 +17240,7 @@
       if (returnToHub) {
         openScoresModal(false);
       } else {
+        if (typeof resumeBouncarooAfterSetup === "function") resumeBouncarooAfterSetup();
         if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
         if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
       }
@@ -18220,6 +18405,12 @@
       if (typeof isRickarooActive === "function" && isRickarooActive()) {
         exitRickarooMode(false);
       }
+      if (typeof isBouncarooActive === "function" && isBouncarooActive()) {
+        if (typeof bouncarooState === "object" && bouncarooState && !bouncarooState.wasTimerRunningBeforeSetup) {
+          bouncarooState.wasTimerRunningBeforeSetup = Boolean(bombRunning);
+        }
+        if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
+      }
       pauseBombTimerSilently();
       var detailModal = document.getElementById("game-detail-modal");
       if (detailModal) detailModal.classList.add("hidden");
@@ -18241,7 +18432,12 @@
       updatePlayerCountBadge();
       updateGameModeUI();
       modal.classList.remove("hidden");
+      var setupCloseLbl = document.getElementById("setup-close-window-label");
+      if (setupCloseLbl) {
+        setupCloseLbl.innerText = t("backToGameBtn");
+      }
       startSetupEasterEggLoop();
+      startSetupCardSpinLoop();
       var scrollBox = document.getElementById("scores-modal-scroll");
       if (scrollBox) scrollBox.scrollTop = 0;
       modal.scrollTop = 0;
@@ -24945,10 +25141,28 @@
     }
 
     function openBouncarooSetupFromCard() {
+      if (typeof bouncarooState === "object" && bouncarooState) {
+        bouncarooState.wasTimerRunningBeforeSetup = Boolean(bombRunning);
+      }
       pauseBombTimerSilently();
       stopBouncarooLoop();
       if (typeof openGameDetailModal === "function") {
         openGameDetailModal("bouncaroo", false);
+      }
+    }
+
+    function resumeBouncarooAfterSetup() {
+      if (!isBouncarooActive()) return;
+      var wasRunning = Boolean(bouncarooState && bouncarooState.wasTimerRunningBeforeSetup);
+      if (bouncarooState) bouncarooState.wasTimerRunningBeforeSetup = false;
+      syncBouncarooCanvasDimensions(true);
+      updateBouncarooHudUI();
+      startBouncarooLoop();
+      if (typeof positionBouncarooRoundOneHints === "function") {
+        requestAnimationFrame(positionBouncarooRoundOneHints);
+      }
+      if (wasRunning && bouncarooState.phase === "playing" && bombRemaining > 0 && !bombRunning && typeof startBombTimer === "function") {
+        startBombTimer();
       }
     }
 
@@ -25024,7 +25238,7 @@
               '</button>' +
               '<button type="button" id="bouncaroo-setup-btn" onclick="event.stopPropagation(); openBouncarooSetupFromCard()" class="bouncaroo-deck-btn btn-3d-metallic-blue px-2.5 sm:px-3 rounded-xl font-black text-xs sm:text-sm gap-1 cursor-pointer select-none touch-manipulation whitespace-nowrap" title="' + escapeQuotes(t("knockSetupBtn")) + '">' +
                 '<i class="fa-solid fa-sliders"></i>' +
-                '<span class="hidden sm:inline">' + escapeHtml(t("knockSetupBtn")) + '</span>' +
+                '<span>' + escapeHtml(t("knockSetupBtn")) + '</span>' +
               '</button>' +
             '</div>' +
           '</div>' +
@@ -25076,6 +25290,8 @@
       if (barStatus) barStatus.innerText = t("bouncarooBarHint");
       var resetLbl = document.getElementById("bouncaroo-reset-label");
       if (resetLbl) resetLbl.innerText = t("bouncarooResetBtn");
+      var barSetupLbl = document.getElementById("bouncaroo-bar-setup-label");
+      if (barSetupLbl) barSetupLbl.innerText = t("knockSetupBtn");
       renderBouncarooTurnBanner();
     }
 
@@ -36463,8 +36679,10 @@
         openScoresModal(false);
       } else {
         stopSetupEasterEggLoop();
+        stopSetupCardSpinLoop();
         togglePlayerSetupModal(false);
         modal.classList.add("hidden");
+        if (typeof resumeBouncarooAfterSetup === "function") resumeBouncarooAfterSetup();
         if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
       }
     }
