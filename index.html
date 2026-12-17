@@ -1313,6 +1313,8 @@
       position: relative;
       display: flex;
       flex-direction: column;
+      width: 100%;
+      min-height: 162px;
       border-radius: 1.4rem 1.4rem 0.75rem 0.75rem;
       padding: 6px 6px 7px 6px;
       background: linear-gradient(180deg, #e2e8f0 0%, #64748b 14%, #334155 52%, #1e293b 86%, #475569 100%);
@@ -1350,6 +1352,7 @@
       position: relative;
       flex: 1 1 auto;
       width: 100%;
+      min-height: 148px;
       height: 100%;
       border-radius: 1.05rem 1.05rem 0.5rem 0.5rem;
       background: radial-gradient(circle at 50% 42%, #312e81 0%, #0f172a 72%, #020617 100%);
@@ -1357,6 +1360,23 @@
       transform-style: preserve-3d;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: inset 0 8px 22px rgba(0, 0, 0, 0.85);
+    }
+
+    @media (min-width: 768px) {
+      .knockaroo-door-frame {
+        min-height: 188px;
+      }
+      .knockaroo-door-cavity {
+        min-height: 174px;
+      }
+      html.vp-knockaroo-active #topics-grid {
+        grid-auto-rows: minmax(188px, 1fr);
+      }
+    }
+    html.vp-knockaroo-active #topics-grid {
+      flex: 1 1 auto !important;
+      width: 100% !important;
+      min-width: 0 !important;
     }
 
     .knockaroo-door-opened .knockaroo-door-cavity {
@@ -5428,6 +5448,7 @@
     html.vp-mobile-landscape #bouncaroo-control-bar,
     html.vp-mobile-landscape #bouncaroo-turn-banner,
     html.vp-mobile-landscape #truearoo-control-bar,
+    html.vp-mobile-landscape #baskaroo-control-bar,
     html.vp-mobile-landscape #lingo-control-bar,
     html.vp-mobile-landscape #puzzlaroo-control-bar {
       padding: 0.35rem 0.65rem !important;
@@ -5510,7 +5531,10 @@
       line-height: 1.25 !important;
     }
     html.vp-mobile-landscape .knockaroo-door-frame {
-      min-height: 110px !important;
+      min-height: 132px !important;
+    }
+    html.vp-mobile-landscape .knockaroo-door-cavity {
+      min-height: 118px !important;
     }
     html.vp-mobile-landscape #single-card-bomb-timer {
       width: 174px !important;
@@ -5591,6 +5615,7 @@
     html.vp-mobile-landscape #character-outfit-modal-scroll,
     html.vp-mobile-landscape #mazaroo-portrait-modal > div:last-child,
     html.vp-mobile-landscape #truearoo-portrait-modal > div:last-child,
+    html.vp-mobile-landscape #baskaroo-portrait-modal > div:last-child,
     html.vp-mobile-landscape #puzzlaroo-landscape-modal > div:last-child,
     html.vp-mobile-landscape #round-winner-modal > div:last-child,
     html.vp-mobile-landscape #pwa-install-modal > div:last-child {
@@ -6750,9 +6775,12 @@
       align-items: center !important;
       background: #070b22 !important;
     }
+    html.vp-mobile-compact.vp-truearoo-active #truearoo-mobile-q-banner {
+      display: flex !important;
+    }
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-canvas-el {
-      height: calc(100dvh - 150px) !important;
-      max-height: 256px !important;
+      height: calc(100dvh - 176px) !important;
+      max-height: 228px !important;
       width: auto !important;
       max-width: 100% !important;
       aspect-ratio: 860 / 455;
@@ -6760,8 +6788,8 @@
       margin-right: auto;
     }
     html.vp-mobile-landscape.menu-is-collapsed.vp-truearoo-active .truearoo-canvas-el {
-      height: calc(100dvh - 128px) !important;
-      max-height: 266px !important;
+      height: calc(100dvh - 154px) !important;
+      max-height: 238px !important;
     }
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-control-deck {
       padding: 0.18rem 0.38rem !important;
@@ -6772,6 +6800,144 @@
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-deck-btn {
       min-height: 34px !important;
       height: 34px !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      font-size: 11px !important;
+    }
+
+    /* Baskaroo! 3D Stadium Bank-Shot & Mini-Golf Basketball Arena */
+    .baskaroo-card-perspective {
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+    }
+    .baskaroo-card-frame {
+      background:
+        radial-gradient(circle at 15% 12%, rgba(249, 115, 22, 0.24), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.22), transparent 45%),
+        linear-gradient(160deg, rgba(15, 23, 42, 0.98) 0%, rgba(30, 27, 75, 0.98) 52%, rgba(9, 13, 28, 0.99) 100%);
+      border: 2.5px solid rgba(251, 146, 60, 0.85);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.28),
+        inset 0 -3px 0 rgba(2, 6, 23, 0.85),
+        0 0 28px rgba(249, 115, 22, 0.26),
+        0 18px 42px -12px rgba(2, 6, 23, 0.85);
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .baskaroo-card-frame.is-card-flipping {
+      animation: truearooCardFlipDeal 0.64s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .baskaroo-arena-wrap {
+      box-shadow:
+        inset 0 8px 24px rgba(2, 6, 23, 0.92),
+        inset 0 0 0 2px rgba(251, 146, 60, 0.38),
+        0 10px 24px rgba(2, 6, 23, 0.6);
+    }
+    .baskaroo-canvas-el {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .baskaroo-start-btn {
+      background: linear-gradient(180deg, #34d399 0%, #059669 58%, #065f46 100%);
+      border: 2px solid #a7f3d0;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #022c22, 0 0 18px rgba(16, 185, 129, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .baskaroo-start-btn:active { transform: translateY(2px) scale(0.98); }
+    .baskaroo-shoot-btn {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 58%, #9a3412 100%);
+      border: 2px solid #fed7aa;
+      color: #ffffff;
+      box-shadow: 0 4px 0 #431407, 0 0 18px rgba(249, 115, 22, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.08s ease, filter 0.12s ease;
+    }
+    .baskaroo-shoot-btn:active { transform: translateY(2px) scale(0.98); }
+    html.vp-baskaroo-active #single-card-stage {
+      overflow-x: clip;
+    }
+    html.vp-mobile-portrait.vp-baskaroo-active #collapsed-menu-restore-bar {
+      flex-wrap: nowrap !important;
+      gap: 0.28rem !important;
+      padding: 0.22rem 0.45rem !important;
+    }
+    html.vp-mobile-portrait.vp-baskaroo-active #collapsed-menu-restore-bar button {
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 0 0.55rem !important;
+      font-size: 10.5px !important;
+      gap: 0.25rem !important;
+    }
+    html.vp-mobile-portrait.vp-baskaroo-active .baskaroo-card-frame {
+      padding: 0.42rem 0.48rem !important;
+      gap: 0.35rem !important;
+      border-radius: 1.2rem !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active #main-content-area {
+      padding-top: 0.06rem !important;
+      padding-bottom: 0.06rem !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active #collapsed-menu-restore-bar {
+      flex-wrap: nowrap !important;
+      gap: 0.35rem !important;
+      padding: 0.14rem 0.5rem !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active #collapsed-menu-restore-bar button {
+      min-height: 28px !important;
+      height: 28px !important;
+      padding: 0 0.6rem !important;
+      font-size: 10px !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active #single-card-floating-ticker {
+      display: none !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active #single-card-stage {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active #topics-grid {
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      max-width: 100% !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-card-frame {
+      padding: 0.22rem 0.45rem !important;
+      gap: 0.18rem !important;
+      border-radius: 1rem !important;
+      max-height: calc(100dvh - 40px) !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-header-row {
+      flex-wrap: nowrap !important;
+      gap: 0.3rem !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-arena-wrap {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      background: #070b22 !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-canvas-el {
+      height: calc(100dvh - 156px) !important;
+      max-height: 244px !important;
+      width: auto !important;
+      max-width: 100% !important;
+      aspect-ratio: 860 / 455;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    html.vp-mobile-landscape.menu-is-collapsed.vp-baskaroo-active .baskaroo-canvas-el {
+      height: calc(100dvh - 134px) !important;
+      max-height: 254px !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-control-deck {
+      padding: 0.18rem 0.38rem !important;
+      gap: 0.3rem !important;
+    }
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-start-btn,
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-shoot-btn,
+    html.vp-mobile-landscape.vp-baskaroo-active .baskaroo-deck-btn {
+      min-height: 32px !important;
+      height: 32px !important;
       padding-top: 0 !important;
       padding-bottom: 0 !important;
       font-size: 11px !important;
@@ -7192,6 +7358,34 @@
           <span id="bouncaroo-turn-progress" class="text-[11px] font-bold text-cyan-100 truncate">Turn 1 of 2 • Highest Score Wins Round!</span>
         </div>
         <div id="bouncaroo-turn-order-pills" class="flex items-center gap-1.5 flex-wrap text-[11px]"></div>
+      </div>
+
+      <!-- Baskaroo! 3D Stadium Bank-Shot & Mini-Golf Basketball Control Bar -->
+      <div id="baskaroo-control-bar" class="hidden max-w-5xl mx-auto w-full mt-1 px-3 py-2 rounded-2xl bg-gradient-to-r from-orange-950/95 via-indigo-950/95 to-amber-950/95 border border-orange-400/60 shadow-md flex flex-wrap items-center justify-between gap-2 text-xs text-white">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-300 text-slate-950 font-black text-[11px] uppercase tracking-wider flex items-center gap-1 shrink-0 shadow-sm">
+            <span>🏀</span>
+            <span>Baskaroo!</span>
+          </span>
+          <span id="baskaroo-bar-course-pill" class="px-2 py-0.5 rounded-full bg-orange-400/20 border border-orange-300/65 text-orange-200 font-black text-[10px] uppercase tracking-wider shrink-0 whitespace-nowrap">🏟️ Court 1</span>
+          <span id="baskaroo-bar-status" class="text-[11px] font-bold text-orange-100 truncate">
+            Click Start for the Shot Clock, drag to aim a bank shot &amp; drain the basket for round points!
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 ml-auto pb-0.5">
+          <button type="button" id="baskaroo-bar-setup-btn" onclick="openBaskarooSetupFromCard()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-sliders"></i>
+            <span id="baskaroo-bar-setup-label">Setup</span>
+          </button>
+          <button type="button" onclick="resetBaskarooRound(true)" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-rotate-right"></i>
+            <span id="baskaroo-reset-court-label">New Shot</span>
+          </button>
+          <button type="button" onclick="shareFlipChatPlay('baskaroo')" class="btn-3d-metallic-purple px-2.5 py-1.5 rounded-xl font-black text-[11px] flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-share-nodes text-pink-200"></i>
+            <span class="i18n-share-word">Share</span>
+          </button>
+        </div>
       </div>
 
       <!-- Truearoo High-Wire Trapeze Arena Control Bar -->
@@ -8299,8 +8493,43 @@
           </span>
         </div>
 
-        <div class="setup-game-cards-grid grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-4 gap-2.5 sm:gap-3">
-          <!-- Card 1: Bouncaroo! (Alphabetical) -->
+        <div class="setup-game-cards-grid grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-3 gap-2.5 sm:gap-3">
+          <!-- Card 1: Baskaroo! (Alphabetical) -->
+          <div id="game-mode-baskaroo-toggle" role="switch" aria-checked="false" aria-label="Baskaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('baskaroo')" onkeydown="handleSetupCardKeydown(event, 'baskaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Baskaroo!</span>
+                </div>
+                <div id="setup-card-parade-8" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-baskaroo" onclick="event.stopPropagation(); activateSetupGameCard('baskaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="baskaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Baskaroo!</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-baskaroo" class="text-[10px] font-bold text-white leading-tight">
+                    3D Stadium Mini-Golf Basketball! Suit up in baggy name jerseys, start the shot clock &amp; bank shots off wild round obstacles to sink the 3D backboard points!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-baskaroo" onclick="event.stopPropagation(); activateSetupGameCard('baskaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Bouncaroo! (Alphabetical) -->
           <div id="game-mode-bouncaroo-toggle" role="switch" aria-checked="false" aria-label="Bouncaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('bouncaroo')" onkeydown="handleSetupCardKeydown(event, 'bouncaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
@@ -8711,6 +8940,23 @@
           </div>
         </div>
 
+        <!-- Baskaroo Shot Clock Presets (Shown for Baskaroo only) -->
+        <div id="detail-baskaroo-shotclock-section" class="hidden pt-2 border-t border-orange-400/25 dark:border-orange-500/25 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10.5px] font-black uppercase tracking-wider text-orange-700 dark:text-orange-300 flex items-center gap-1.5">
+              <span>🏀</span>
+              <span id="detail-baskaroo-clock-label">Shot Clock (When Player Clicks Start):</span>
+              <span id="detail-baskaroo-clock-val" class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-800 dark:text-orange-200 font-black">15s</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="setDetailBaskarooShotClock(10)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">10s</button>
+              <button type="button" onclick="setDetailBaskarooShotClock(15)" class="btn-3d-metallic-amber px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">15s</button>
+              <button type="button" onclick="setDetailBaskarooShotClock(20)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">20s</button>
+              <button type="button" onclick="setDetailBaskarooShotClock(30)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">30s</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Truearoo Quick Round Pot Presets (Shown for Truearoo only) -->
         <div id="detail-truearoo-pot-section" class="hidden pt-2 border-t border-emerald-400/25 dark:border-emerald-500/25 space-y-1.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -8979,6 +9225,34 @@
       <button type="button" onclick="dismissPuzzlarooLandscapeTip()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
         <i class="fa-solid fa-check"></i>
         <span id="puzzlaroo-landscape-dismiss-label">Got It, Play Anyway</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Baskaroo Mobile Portrait Orientation Suggestion Modal (Recommends Landscape Mode) -->
+  <div id="baskaroo-portrait-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="dismissBaskarooPortraitTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-orange-950 via-slate-900 to-indigo-950 border-2 border-orange-400/85 rounded-3xl p-5 shadow-[0_0_45px_rgba(249,115,22,0.45)] z-10 text-center text-white space-y-3.5 max-h-[90dvh] overflow-y-auto custom-scroll">
+      <button type="button" onclick="dismissBaskarooPortraitTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-orange-300/40 text-orange-200 flex items-center justify-center text-sm font-bold cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-orange-400 via-amber-400 to-cyan-400 text-slate-950 flex items-center justify-center text-3xl shadow-lg border-2 border-white">
+        <i class="fa-solid fa-mobile-screen-button mazaroo-rotate-phone-icon"></i>
+      </div>
+      <div class="space-y-1">
+        <span id="baskaroo-portrait-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-orange-400/20 border border-orange-300/60 text-orange-200 text-[10px] font-black uppercase tracking-widest">
+          🏀 Baskaroo! Pro Tip
+        </span>
+        <h3 id="baskaroo-portrait-heading" class="text-lg font-black tracking-tight text-white leading-tight">
+          Turn Your Phone Sideways!
+        </h3>
+      </div>
+      <p id="baskaroo-portrait-body" class="text-xs sm:text-sm font-semibold text-orange-100/95 leading-snug">
+        Baskaroo! gives you the full wide stadium, bank-shot mini-golf obstacles, and 3D backboard when you hold your phone in <strong>Landscape Mode</strong>!
+      </p>
+      <button type="button" onclick="dismissBaskarooPortraitTip()" class="btn-3d-metallic-amber w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
+        <i class="fa-solid fa-check"></i>
+        <span id="baskaroo-portrait-dismiss-label">Got It, Play Anyway</span>
       </button>
     </div>
   </div>
@@ -10490,39 +10764,50 @@
     gameState.mazarooMode = Boolean(gameState.mazarooMode);
     gameState.bouncarooMode = Boolean(gameState.bouncarooMode);
     gameState.truearooMode = Boolean(gameState.truearooMode);
+    gameState.baskarooMode = Boolean(gameState.baskarooMode);
     gameState.truearooRoundPot = Math.max(1000, Math.min(1000000, parseInt(gameState.truearooRoundPot, 10) || 20000));
+    gameState.baskarooShotClockSec = Math.max(10, Math.min(30, parseInt(gameState.baskarooShotClockSec, 10) || 15));
     gameState.rickarooMode = false;
     if (gameState.knockarooMode) {
       gameState.puzzlarooMode = false;
       gameState.mazarooMode = false;
       gameState.bouncarooMode = false;
       gameState.truearooMode = false;
+      gameState.baskarooMode = false;
     } else if (gameState.puzzlarooMode) {
       gameState.mazarooMode = false;
       gameState.bouncarooMode = false;
       gameState.truearooMode = false;
+      gameState.baskarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.puzzlarooMode = false;
       }
     } else if (gameState.mazarooMode) {
       gameState.bouncarooMode = false;
       gameState.truearooMode = false;
+      gameState.baskarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.mazarooMode = false;
       }
     } else if (gameState.bouncarooMode) {
       gameState.truearooMode = false;
+      gameState.baskarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.bouncarooMode = false;
       }
-    } else if (gameState.truearooMode && typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
-      gameState.truearooMode = false;
+    } else if (gameState.truearooMode) {
+      gameState.baskarooMode = false;
+      if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
+        gameState.truearooMode = false;
+      }
+    } else if (gameState.baskarooMode && typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
+      gameState.baskarooMode = false;
     }
-    if ((gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode) && typeof cardCountView === "number" && cardCountView !== 1) {
+    if ((gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode || gameState.baskarooMode) && typeof cardCountView === "number" && cardCountView !== 1) {
       cardCountView = 1;
     }
     gameState.totalRounds = Math.max(1, parseInt(gameState.totalRounds) || 5);
-    gameState.questionsPerRound = (gameState.knockarooMode || gameState.puzzlarooMode || gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode) ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
+    gameState.questionsPerRound = (gameState.knockarooMode || gameState.puzzlarooMode || gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode || gameState.baskarooMode) ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
     var initRange = normalizePointsRange(gameState.pointsMin, gameState.pointsMax);
     gameState.pointsMin = initRange.min;
     gameState.pointsMax = initRange.max;
@@ -10558,19 +10843,23 @@
     }
 
     function isPuzzlarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.puzzlarooMode && !gameState.knockarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.puzzlarooMode && !gameState.knockarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !gameState.baskarooMode && !isLingoModeActive());
     }
 
     function isMazarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.mazarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.mazarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !gameState.baskarooMode && !isLingoModeActive());
     }
 
     function isBouncarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.bouncarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.bouncarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.truearooMode && !gameState.baskarooMode && !isLingoModeActive());
     }
 
     function isTruearooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.truearooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.truearooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.baskarooMode && !isLingoModeActive());
+    }
+
+    function isBaskarooActive() {
+      return Boolean(!gameState.rickarooMode && gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
@@ -11314,6 +11603,29 @@
         truearooMusicMuted: "Muted",
         truearooMusicMuteTitle: "Mute dramatic music",
         truearooMusicUnmuteTitle: "Unmute dramatic music",
+        gameCardBaskarooSummary: "3D Stadium Mini-Golf Basketball! Suit up in baggy name jerseys, start the shot clock & bank shots off wild round obstacles to sink the 3D backboard points!",
+        detailOverviewBaskaroo: "Stadium bank-shot mini-golf basketball! Each player wears a baggy name jersey, hits Start to trigger the shot clock, and aims bank shots around round-changing obstacles to drain the 3D backboard points!",
+        baskarooBarHint: "Click Start for the Shot Clock, drag to aim a bank shot & drain the basket for round points!",
+        baskarooNewShotBtn: "New Shot",
+        baskarooStartClockBtn: "Start",
+        baskarooShootBtn: "Shoot!",
+        baskarooNextRoundBtn: "Next Round Court",
+        baskarooFinalWinnerBtn: "Finish & Crown Winner!",
+        baskarooReadyPromptFmt: "{name}, click Start to launch your {sec}s shot clock!",
+        baskarooAimPromptFmt: "{name}, aim & Shoot! {sec}s left on the Shot Clock!",
+        baskarooSwishFmt: "🔥 SWISH! {name} banked it home for +{pts} PTS!",
+        baskarooRimOutFmt: "😬 OOH, rim-out! So close, {name}!",
+        baskarooClangFmt: "🧱 CLANG! {name}'s ball went on a mini-golf tour!",
+        baskarooBuzzerFmt: "⏰ BUZZER! {name} ran out of time!",
+        baskarooNextUpFmt: "👉 Up next: {next} — step up to the line!",
+        baskarooRoundDoneSwishFmt: "🏆 Round complete! {winners} drained it (+{pts} PTS each)!",
+        baskarooRoundDoneZero: "😅 Nobody drained it this round! Flip to the next court!",
+        baskarooPortraitBadge: "🏀 Baskaroo! Pro Tip",
+        baskarooPortraitHeading: "Turn Your Phone Sideways!",
+        baskarooPortraitBody: "Baskaroo! gives you the full wide stadium, bank-shot mini-golf obstacles, and 3D backboard when you hold your phone in <strong>Landscape Mode</strong>!",
+        baskarooPortraitDismiss: "Got It, Play Anyway",
+        baskarooClockLabel: "Shot Clock (When Player Clicks Start):",
+        baskarooCourseFmt: "🏟️ Court {num}: {name}",
         truearooSwayBanner: "🥁 ALL LOCKED IN! HOLD ON TIGHT...",
         truearooAnswerTrue: "✅ ANSWER: TRUE!",
         truearooAnswerFalse: "❌ ANSWER: FALSE!",
@@ -11821,6 +12133,29 @@
         truearooMusicMuted: "Silencio",
         truearooMusicMuteTitle: "Silenciar música dramática",
         truearooMusicUnmuteTitle: "Activar música dramática",
+        gameCardBaskarooSummary: "¡Básquet Minigolf 3D en Estadio! Ponte tu camiseta holgada con tu nombre, activa el reloj de tiro y encesta con rebotes para ganar los puntos del tablero!",
+        detailOverviewBaskaroo: "¡Básquet minigolf con rebotes en estadio! Cada jugador usa su camiseta con nombre, pulsa Iniciar para el reloj de tiro y apunta entre obstáculos para encestar!",
+        baskarooBarHint: "¡Pulsa Iniciar para el reloj de tiro, arrastra para apuntar con rebote y encesta para ganar puntos!",
+        baskarooNewShotBtn: "Nuevo Tiro",
+        baskarooStartClockBtn: "Iniciar",
+        baskarooShootBtn: "¡Lanzar!",
+        baskarooNextRoundBtn: "Siguiente Cancha",
+        baskarooFinalWinnerBtn: "¡Ver Ganador Final!",
+        baskarooReadyPromptFmt: "¡{name}, pulsa Iniciar para tu reloj de {sec}s!",
+        baskarooAimPromptFmt: "¡{name}, apunta y lanza! Quedan {sec}s.",
+        baskarooSwishFmt: "🔥 ¡CANASTA! ¡{name} anotó +{pts} PTS!",
+        baskarooRimOutFmt: "😬 ¡UYY, dio en el aro! ¡Casi, {name}!",
+        baskarooClangFmt: "🧱 ¡REBOTE LOCO! ¡El tiro de {name} paseó por el minigolf!",
+        baskarooBuzzerFmt: "⏰ ¡CHICHARRA! ¡Se acabó el tiempo de {name}!",
+        baskarooNextUpFmt: "👉 Sigue {next} — ¡a la línea de tiro!",
+        baskarooRoundDoneSwishFmt: "🏆 ¡Ronda lista! {winners} encestaron (+{pts} PTS c/u).",
+        baskarooRoundDoneZero: "😅 ¡Nadie encestó esta ronda! ¡Vamos a la siguiente cancha!",
+        baskarooPortraitBadge: "🏀 Consejo Baskaroo!",
+        baskarooPortraitHeading: "¡Gira tu teléfono!",
+        baskarooPortraitBody: "¡Baskaroo! muestra todo el estadio ancho, obstáculos de minigolf y tablero 3D en <strong>Modo Horizontal</strong>!",
+        baskarooPortraitDismiss: "Entendido, jugar así",
+        baskarooClockLabel: "Reloj de Tiro (Al pulsar Iniciar):",
+        baskarooCourseFmt: "🏟️ Cancha {num}: {name}",
         truearooSwayBanner: "🥁 ¡TODOS LISTOS! ¡SUJÉTENSE FUERTE...",
         truearooAnswerTrue: "✅ RESPUESTA: ¡VERDADERO!",
         truearooAnswerFalse: "❌ RESPUESTA: ¡FALSO!",
@@ -12328,6 +12663,29 @@
         truearooMusicMuted: "Muet",
         truearooMusicMuteTitle: "Couper la musique dramatique",
         truearooMusicUnmuteTitle: "Activer la musique dramatique",
+        gameCardBaskarooSummary: "Basket Mini-Golf 3D en Stade ! Enfilez votre maillot ample à votre nom, lancez le chrono et réussissez des tirs avec rebond !",
+        detailOverviewBaskaroo: "Basket mini-golf en stade ! Chaque joueur porte un maillot ample avec son nom, clique Démarrer pour le chrono de tir et vise les rebonds !",
+        baskarooBarHint: "Cliquez Démarrer pour le chrono, glissez pour viser un rebond et marquez le panier !",
+        baskarooNewShotBtn: "Nouveau Tir",
+        baskarooStartClockBtn: "Démarrer",
+        baskarooShootBtn: "Tirer !",
+        baskarooNextRoundBtn: "Terrain Suivant",
+        baskarooFinalWinnerBtn: "Voir le Gagnant !",
+        baskarooReadyPromptFmt: "{name}, cliquez Démarrer pour le chrono de {sec}s !",
+        baskarooAimPromptFmt: "{name}, visez et tirez ! {sec}s restantes.",
+        baskarooSwishFmt: "🔥 SWISH ! {name} marque +{pts} PTS !",
+        baskarooRimOutFmt: "😬 OUH, sur le cercle ! Si près, {name} !",
+        baskarooClangFmt: "🧱 BONG ! Le tir de {name} a visité tout le mini-golf !",
+        baskarooBuzzerFmt: "⏰ BUZZER ! Temps écoulé pour {name} !",
+        baskarooNextUpFmt: "👉 Au tour de {next} — à toi de jouer !",
+        baskarooRoundDoneSwishFmt: "🏆 Manche terminée ! {winners} ont marqué (+{pts} PTS chacun) !",
+        baskarooRoundDoneZero: "😅 Personne n'a marqué cette manche ! Terrain suivant !",
+        baskarooPortraitBadge: "🏀 Astuce Baskaroo!",
+        baskarooPortraitHeading: "Tournez votre téléphone !",
+        baskarooPortraitBody: "Baskaroo! affiche tout le stade, les obstacles et le panneau 3D en <strong>Mode Paysage</strong> !",
+        baskarooPortraitDismiss: "Compris, jouer quand même",
+        baskarooClockLabel: "Chrono de tir (au clic Démarrer) :",
+        baskarooCourseFmt: "🏟️ Terrain {num} : {name}",
         truearooSwayBanner: "🥁 C'EST PARTI ! ACCROCHEZ-VOUS...",
         truearooAnswerTrue: "✅ RÉPONSE : VRAI !",
         truearooAnswerFalse: "❌ RÉPONSE : FAUX !",
@@ -12835,6 +13193,29 @@
         truearooMusicMuted: "Stumm",
         truearooMusicMuteTitle: "Dramatische Musik stummschalten",
         truearooMusicUnmuteTitle: "Dramatische Musik einschalten",
+        gameCardBaskarooSummary: "3D-Stadion-Minigolf-Basketball! Zieh dein weites Namens-Trikot an, starte die Wurfuhr & triff per Bandenwurf für die 3D-Punkte!",
+        detailOverviewBaskaroo: "Stadion-Minigolf-Basketball! Jeder trägt ein weites Tank-Trikot mit Namen, startet die Wurfuhr und zielt Bandenwürfe um Hindernisse!",
+        baskarooBarHint: "Start für die Wurfuhr klicken, ziehen zum Zielen & den Korb für Rundenpunkte treffen!",
+        baskarooNewShotBtn: "Neuer Wurf",
+        baskarooStartClockBtn: "Start",
+        baskarooShootBtn: "Werfen!",
+        baskarooNextRoundBtn: "Nächstes Feld",
+        baskarooFinalWinnerBtn: "Sieger Krönen!",
+        baskarooReadyPromptFmt: "{name}, klicke Start für deine {sec}s Wurfuhr!",
+        baskarooAimPromptFmt: "{name}, zielen & werfen! Noch {sec}s!",
+        baskarooSwishFmt: "🔥 TREFFER! {name} versenkt ihn für +{pts} PKT!",
+        baskarooRimOutFmt: "😬 KNAPP am Ring! Fast drin, {name}!",
+        baskarooClangFmt: "🧱 KLONK! {name}s Ball dreht eine Minigolf-Runde!",
+        baskarooBuzzerFmt: "⏰ BUZZER! Zeit abgelaufen für {name}!",
+        baskarooNextUpFmt: "👉 Als Nächstes: {next} — ab an die Linie!",
+        baskarooRoundDoneSwishFmt: "🏆 Runde beendet! {winners} haben getroffen (+{pts} PKT)!",
+        baskarooRoundDoneZero: "😅 Niemand hat getroffen! Auf zum nächsten Feld!",
+        baskarooPortraitBadge: "🏀 Baskaroo! Profi-Tipp",
+        baskarooPortraitHeading: "Handy quer drehen!",
+        baskarooPortraitBody: "Baskaroo! zeigt das ganze Stadion, Hindernisse & das 3D-Brett am besten im <strong>Querformat</strong>!",
+        baskarooPortraitDismiss: "Verstanden, trotzdem spielen",
+        baskarooClockLabel: "Wurfuhr (bei Klick auf Start):",
+        baskarooCourseFmt: "🏟️ Feld {num}: {name}",
         truearooSwayBanner: "🥁 ALLE FESTGELEGT! GUT FESTHALTEN...",
         truearooAnswerTrue: "✅ ANTWORT: WAHR!",
         truearooAnswerFalse: "❌ ANTWORT: FALSCH!",
@@ -13342,6 +13723,29 @@
         truearooMusicMuted: "Mudo",
         truearooMusicMuteTitle: "Silenciar música dramática",
         truearooMusicUnmuteTitle: "Ativar música dramática",
+        gameCardBaskarooSummary: "Basquete Minigolfe 3D no Estádio! Vista a regata larga com seu nome, ative o cronômetro e acerte cestas com tabela!",
+        detailOverviewBaskaroo: "Basquete minigolfe em estádio! Cada jogador usa regata larga com seu nome, clica Iniciar para o cronômetro e mira tabelas e obstáculos!",
+        baskarooBarHint: "Clique Iniciar para o cronômetro, arraste para mirar e acerte a cesta pelos pontos!",
+        baskarooNewShotBtn: "Novo Arremesso",
+        baskarooStartClockBtn: "Iniciar",
+        baskarooShootBtn: "Arremessar!",
+        baskarooNextRoundBtn: "Próxima Quadra",
+        baskarooFinalWinnerBtn: "Ver Campeão!",
+        baskarooReadyPromptFmt: "{name}, clique Iniciar para seu relógio de {sec}s!",
+        baskarooAimPromptFmt: "{name}, mire e arremesse! Faltam {sec}s!",
+        baskarooSwishFmt: "🔥 CESTA! {name} cravou +{pts} PTS!",
+        baskarooRimOutFmt: "😬 QUASE! Bateu no aro, {name}!",
+        baskarooClangFmt: "🧱 PÁ! A bola de {name} passeou pelo minigolfe!",
+        baskarooBuzzerFmt: "⏰ ESTOUROU O TEMPO de {name}!",
+        baskarooNextUpFmt: "👉 Próximo: {next} — sua vez na linha!",
+        baskarooRoundDoneSwishFmt: "🏆 Fim da rodada! {winners} acertaram (+{pts} PTS)!",
+        baskarooRoundDoneZero: "😅 Ninguém acertou! Vamos para a próxima quadra!",
+        baskarooPortraitBadge: "🏀 Dica Baskaroo!",
+        baskarooPortraitHeading: "Vire o celular de lado!",
+        baskarooPortraitBody: "Baskaroo! mostra o estádio completo e a tabela 3D muito melhor no <strong>Modo Paisagem</strong>!",
+        baskarooPortraitDismiss: "Entendi, jogar assim",
+        baskarooClockLabel: "Relógio de Arremesso (ao clicar Iniciar):",
+        baskarooCourseFmt: "🏟️ Quadra {num}: {name}",
         truearooSwayBanner: "🥁 TODOS NO LUGAR! SEGUREM FIRME...",
         truearooAnswerTrue: "✅ RESPOSTA: VERDADEIRO!",
         truearooAnswerFalse: "❌ RESPOSTA: FALSO!",
@@ -13849,6 +14253,29 @@
         truearooMusicMuted: "Muto",
         truearooMusicMuteTitle: "Disattiva musica drammatica",
         truearooMusicUnmuteTitle: "Attiva musica drammatica",
+        gameCardBaskarooSummary: "Basket Minigolf 3D nello Stadio! Indossa la canotta larga col tuo nome, avvia lo shot clock e segna di sponda!",
+        detailOverviewBaskaroo: "Basket minigolf nello stadio! Ogni giocatore indossa una canotta larga col suo nome, preme Avvia per lo shot clock e mira di sponda!",
+        baskarooBarHint: "Premi Avvia per lo shot clock, trascina per mirare di sponda e fai canestro!",
+        baskarooNewShotBtn: "Nuovo Tiro",
+        baskarooStartClockBtn: "Avvia",
+        baskarooShootBtn: "Tira!",
+        baskarooNextRoundBtn: "Prossimo Campo",
+        baskarooFinalWinnerBtn: "Incorona Vincitore!",
+        baskarooReadyPromptFmt: "{name}, premi Avvia per lo shot clock da {sec}s!",
+        baskarooAimPromptFmt: "{name}, mira e tira! {sec}s rimasti!",
+        baskarooSwishFmt: "🔥 CANESTRO! {name} segna +{pts} PT!",
+        baskarooRimOutFmt: "😬 OOH, sul ferro! Quasi, {name}!",
+        baskarooClangFmt: "🧱 SBANG! La palla di {name} ha fatto un giro al minigolf!",
+        baskarooBuzzerFmt: "⏰ SIRENA! Tempo scaduto per {name}!",
+        baskarooNextUpFmt: "👉 Tocca a {next} — vai in lunetta!",
+        baskarooRoundDoneSwishFmt: "🏆 Round finito! {winners} hanno segnato (+{pts} PT)!",
+        baskarooRoundDoneZero: "😅 Nessun canestro! Passiamo al prossimo campo!",
+        baskarooPortraitBadge: "🏀 Consiglio Baskaroo!",
+        baskarooPortraitHeading: "Ruota il telefono!",
+        baskarooPortraitBody: "Baskaroo! mostra l'intero stadio e il tabellone 3D al meglio in <strong>Modalità Orizzontale</strong>!",
+        baskarooPortraitDismiss: "Capito, gioca comunque",
+        baskarooClockLabel: "Shot Clock (al clic su Avvia):",
+        baskarooCourseFmt: "🏟️ Campo {num}: {name}",
         truearooSwayBanner: "🥁 TUTTI PRONTI! TENETEVI FORTE...",
         truearooAnswerTrue: "✅ RISPOSTA: VERO!",
         truearooAnswerFalse: "❌ RISPOSTA: FALSO!",
@@ -14356,6 +14783,29 @@
         truearooMusicMuted: "Tyst",
         truearooMusicMuteTitle: "Stäng av dramatisk musik",
         truearooMusicUnmuteTitle: "Slå på dramatisk musik",
+        gameCardBaskarooSummary: "3D-Stadion Minigolf-Basket! Ta på ditt stora namnträninglinne, starta skottklockan & sätt bankskott!",
+        detailOverviewBaskaroo: "Stadion minigolf-basket! Varje spelare bär ett stort linne med sitt namn, klickar Start för skottklockan och siktar förbi hinder!",
+        baskarooBarHint: "Klicka Start för skottklockan, dra för att sikta och sätt korgen för rundpoäng!",
+        baskarooNewShotBtn: "Nytt Skott",
+        baskarooStartClockBtn: "Start",
+        baskarooShootBtn: "Skjut!",
+        baskarooNextRoundBtn: "Nästa Bana",
+        baskarooFinalWinnerBtn: "Kora Vinnare!",
+        baskarooReadyPromptFmt: "{name}, klicka Start för din {sec}s skottklocka!",
+        baskarooAimPromptFmt: "{name}, sikta & skjut! {sec}s kvar!",
+        baskarooSwishFmt: "🔥 SWISH! {name} satte den för +{pts} PTS!",
+        baskarooRimOutFmt: "😬 ÅH, ring ut! Så nära, {name}!",
+        baskarooClangFmt: "🧱 KLONK! {name}s boll tog en minigolftur!",
+        baskarooBuzzerFmt: "⏰ TUTA! Tiden ute för {name}!",
+        baskarooNextUpFmt: "👉 Nästa upp: {next} — kliv fram!",
+        baskarooRoundDoneSwishFmt: "🏆 Runda klar! {winners} satte korgen (+{pts} PTS)!",
+        baskarooRoundDoneZero: "😅 Ingen satte den! Vidare till nästa bana!",
+        baskarooPortraitBadge: "🏀 Baskaroo! Proffstips",
+        baskarooPortraitHeading: "Vrid telefonen!",
+        baskarooPortraitBody: "Baskaroo! ger hela breda arenan & 3D-korgen bäst i <strong>Liggande läge</strong>!",
+        baskarooPortraitDismiss: "Okej, spela ändå",
+        baskarooClockLabel: "Skottklocka (vid Start):",
+        baskarooCourseFmt: "🏟️ Bana {num}: {name}",
         truearooSwayBanner: "🥁 ALLA LÅSTA! HÅLL I ER...",
         truearooAnswerTrue: "✅ SVAR: SANT!",
         truearooAnswerFalse: "❌ SVAR: FALSKT!",
@@ -14863,6 +15313,29 @@
         truearooMusicMuted: "Gedempt",
         truearooMusicMuteTitle: "Dramatische muziek dempen",
         truearooMusicUnmuteTitle: "Dramatische muziek aanzetten",
+        gameCardBaskarooSummary: "3D Stadion Minigolf-Basketbal! Trek je wijde naam-hemd aan, start de schotklok & scoor via bankshots!",
+        detailOverviewBaskaroo: "Stadion minigolf-basketbal! Elke speler draagt een wijd naam-hemd, klikt Start voor de schotklok en mikt langs obstakels!",
+        baskarooBarHint: "Klik Start voor de schotklok, sleep om te mikken & scoor voor rondepunten!",
+        baskarooNewShotBtn: "Nieuw Schot",
+        baskarooStartClockBtn: "Start",
+        baskarooShootBtn: "Schiet!",
+        baskarooNextRoundBtn: "Volgende Baan",
+        baskarooFinalWinnerBtn: "Kroon Winnaar!",
+        baskarooReadyPromptFmt: "{name}, klik Start voor je {sec}s schotklok!",
+        baskarooAimPromptFmt: "{name}, mik & schiet! Nog {sec}s!",
+        baskarooSwishFmt: "🔥 RAAK! {name} scoort +{pts} PTN!",
+        baskarooRimOutFmt: "😬 OEH, net op de ring! Bijna, {name}!",
+        baskarooClangFmt: "🧱 KLENG! {name}'s bal ging op minigolf-tour!",
+        baskarooBuzzerFmt: "⏰ ZOEMER! Tijd op voor {name}!",
+        baskarooNextUpFmt: "👉 Volgende: {next} — jouw beurt!",
+        baskarooRoundDoneSwishFmt: "🏆 Ronde klaar! {winners} scoorden (+{pts} PTN)!",
+        baskarooRoundDoneZero: "😅 Niemand raak! Op naar de volgende baan!",
+        baskarooPortraitBadge: "🏀 Baskaroo! Pro Tip",
+        baskarooPortraitHeading: "Draai je telefoon!",
+        baskarooPortraitBody: "Baskaroo! toont het hele stadion & 3D-bord het beste in <strong>Liggende stand</strong>!",
+        baskarooPortraitDismiss: "Begrepen, toch spelen",
+        baskarooClockLabel: "Schotklok (bij klik Start):",
+        baskarooCourseFmt: "🏟️ Baan {num}: {name}",
         truearooSwayBanner: "🥁 IEDEREEN STAAT KLAAR! HOUD JE VAST...",
         truearooAnswerTrue: "✅ ANTWOORD: WAAR!",
         truearooAnswerFalse: "❌ ANTWOORD: NIET WAAR!",
@@ -15997,12 +16470,21 @@
       if (typeof updatePuzzlarooModeCheckboxUI === "function") updatePuzzlarooModeCheckboxUI();
       if (typeof updateMazarooModeCheckboxUI === "function") updateMazarooModeCheckboxUI();
       if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
+      if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
+      if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
+      var baskarooSummaryEl = document.getElementById("setup-card-summary-baskaroo");
+      if (baskarooSummaryEl) baskarooSummaryEl.innerText = t("gameCardBaskarooSummary");
       if (typeof updateMazarooControlsUI === "function") updateMazarooControlsUI();
       if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
+      if (typeof updateBaskarooControlsUI === "function") updateBaskarooControlsUI();
       if (typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
         if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
+      }
+      if (typeof isBaskarooActive === "function" && isBaskarooActive()) {
+        if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
+        if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
       }
       if (typeof updatePuzzlarooControlsUI === "function") updatePuzzlarooControlsUI();
       if (typeof renderMazarooTurnBanner === "function") renderMazarooTurnBanner();
@@ -16363,6 +16845,7 @@
       if (isMazarooActive()) return "mazaroo";
       if (isBouncarooActive()) return "bouncaroo";
       if (isTruearooActive()) return "truearoo";
+      if (isBaskarooActive()) return "baskaroo";
       if (isPuzzlarooActive()) return "puzzlaroo";
       if (isLingoModeActive()) return "lingo";
       return "topicaroo";
@@ -16435,7 +16918,7 @@
         { type: "player", name: "Comet", slot: 11 }
       ];
       var loopSec = 16;
-      for (var c = 0; c < 8; c++) {
+      for (var c = 0; c < 9; c++) {
         var win = document.getElementById("setup-card-parade-" + c);
         if (!win) continue;
         var html = "";
@@ -16748,6 +17231,7 @@
     }
 
     var SETUP_GAME_CARD_MAP = {
+      baskaroo: "game-mode-baskaroo-toggle",
       bouncaroo: "game-mode-bouncaroo-toggle",
       knockaroo: "game-mode-knockaroo-toggle",
       lingo: "game-mode-lingo-toggle",
@@ -16758,7 +17242,7 @@
       truearoo: "game-mode-truearoo-toggle"
     };
 
-    var SETUP_CARD_SPIN_KEYS = ["bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "topicaroo", "truearoo"];
+    var SETUP_CARD_SPIN_KEYS = ["baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "topicaroo", "truearoo"];
     var setupCardSpinState = {
       active: false,
       bag: [],
@@ -17196,6 +17680,7 @@
         "bouncaroo-pass-play-modal",
         "mazaroo-portrait-modal",
         "truearoo-portrait-modal",
+        "baskaroo-portrait-modal",
         "puzzlaroo-landscape-modal"
       ];
       for (var i = 0; i < modalIdsToHide.length; i++) {
@@ -17371,6 +17856,26 @@
         fixedLingoPts: false,
         tutorialStepGame: 18,
         tutorialStepChill: 18
+      },
+      baskaroo: {
+        key: "baskaroo",
+        name: "Baskaroo!",
+        icon: "🏀",
+        themeClass: "detail-theme-bouncaroo",
+        badgeGrad: "linear-gradient(135deg, #f97316 0%, #06b6d4 100%)",
+        bannerSpeech: "🏀 Baskaroo! \u2022 FlipChatPlay.com Stadium!",
+        overviewKey: "detailOverviewBaskaroo",
+        overview: "Stadium bank-shot mini-golf basketball! Each player wears a baggy name jersey, hits Start to trigger the shot clock, and aims bank shots around round-changing obstacles to drain the 3D backboard points!",
+        hasChillMode: true,
+        hasQpr: false,
+        hasCardCount: false,
+        hasPresetsCats: false,
+        hasLingoLangs: false,
+        hasMazarooTilt: false,
+        hasBaskarooShotClock: true,
+        fixedLingoPts: false,
+        tutorialStepGame: 20,
+        tutorialStepChill: 20
       }
     };
 
@@ -17713,6 +18218,15 @@
       var mazarooTiltSec = document.getElementById("setup-mazaroo-tilt-section");
       if (mazarooTiltSec) mazarooTiltSec.classList.toggle("hidden", !cfg.hasMazarooTilt);
 
+      var baskarooClockSec = document.getElementById("detail-baskaroo-shotclock-section");
+      if (baskarooClockSec) baskarooClockSec.classList.toggle("hidden", !cfg.hasBaskarooShotClock);
+      if (cfg.hasBaskarooShotClock) {
+        var bClkLbl = document.getElementById("detail-baskaroo-clock-label");
+        if (bClkLbl) bClkLbl.innerText = t("baskarooClockLabel");
+        var bClkVal = document.getElementById("detail-baskaroo-clock-val");
+        if (bClkVal) bClkVal.innerText = (detailDraft.baskarooShotClock || gameState.baskarooShotClockSec || 15) + "s";
+      }
+
       var presetsCatsSec = document.getElementById("setup-presets-cats-section");
       if (presetsCatsSec) presetsCatsSec.classList.toggle("hidden", !cfg.hasPresetsCats);
 
@@ -17753,13 +18267,14 @@
           qpr: Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound, 10) || 1)),
           pointsMin: normPts.min,
           pointsMax: normPts.max,
-          cardCount: (target === "mazaroo" || target === "bouncaroo" || target === "truearoo")
+          cardCount: (target === "mazaroo" || target === "bouncaroo" || target === "truearoo" || target === "baskaroo")
             ? 1
             : (target === "lingo" ? (getSavedLingoCardChoice() || 1) : (cardCountView === 1 ? 1 : 4)),
           lingoPrimary: (typeof lingoState !== "undefined" && lingoState && lingoState.primaryLang) ? lingoState.primaryLang : "en",
           lingoLearn: (typeof lingoState !== "undefined" && lingoState && lingoState.learnLang) ? lingoState.learnLang : "es",
           mazarooTilt: (typeof getMazarooTiltMode === "function") ? getMazarooTiltMode() : "card",
           truearooPot: Math.max(1000, Math.min(1000000, parseInt(gameState.truearooRoundPot, 10) || 20000)),
+          baskarooShotClock: Math.max(10, Math.min(30, parseInt(gameState.baskarooShotClockSec, 10) || 15)),
           stacyMode: Number(gameState.stacyMode) === 1 ? 1 : 0
         };
       }
@@ -17901,11 +18416,13 @@
       gameState.mazarooMode = (key === "mazaroo");
       gameState.bouncarooMode = (key === "bouncaroo");
       gameState.truearooMode = (key === "truearoo");
+      gameState.baskarooMode = (key === "baskaroo");
       lingoState.enabled = (key === "lingo");
 
       var potInput = document.getElementById("detail-truearoo-pot-input");
       var potVal = potInput ? (parseInt(potInput.value, 10) || detailDraft.truearooPot || 20000) : (detailDraft.truearooPot || 20000);
       gameState.truearooRoundPot = Math.max(1000, Math.min(1000000, potVal));
+      gameState.baskarooShotClockSec = Math.max(10, Math.min(30, parseInt(detailDraft.baskarooShotClock, 10) || gameState.baskarooShotClockSec || 15));
 
       gameState.stacyMode = Number(detailDraft.stacyMode) === 1 ? 1 : 0;
 
@@ -17920,7 +18437,7 @@
       gameState.pointsMin = appliedRange.min;
       gameState.pointsMax = appliedRange.max;
 
-      if (key === "mazaroo" || key === "bouncaroo" || key === "truearoo") {
+      if (key === "mazaroo" || key === "bouncaroo" || key === "truearoo" || key === "baskaroo") {
         cardCountView = 1;
       } else if (cfg.hasCardCount) {
         cardCountView = (detailDraft.cardCount === 4) ? 4 : 1;
@@ -17992,6 +18509,11 @@
       } else {
         if (typeof truearooPortraitTipDismissed !== "undefined") truearooPortraitTipDismissed = false;
       }
+      if (key !== "baskaroo") {
+        if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
+      } else {
+        if (typeof baskarooPortraitTipDismissed !== "undefined") baskarooPortraitTipDismissed = false;
+      }
 
       if (gameState.enabled && sessionScores.length === 0) {
         sessionScores.push({ name: "Player 1", points: 0, characterIdx: 0 });
@@ -18018,6 +18540,7 @@
       var mActive = isMazarooActive();
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
+      var bkActive = isBaskarooActive();
       var pActive = isPuzzlarooActive();
       var knockSyncResult = null;
       var knockStartedFresh = false;
@@ -18057,6 +18580,13 @@
         pauseBombTimerSilently();
         cardRevealedStates[0] = true;
         if (typeof initTruearooRound === "function") initTruearooRound(true, false);
+      } else if (bkActive) {
+        cardCountView = 1;
+        pauseBombTimerSilently();
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        cardRevealedStates[0] = true;
+        if (typeof initBaskarooRound === "function") initBaskarooRound(false);
       } else {
         if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
         if (pActive && typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
@@ -18089,6 +18619,7 @@
       updateMazarooModeCheckboxUI();
       if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
       if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
+      if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateLingoControlsUI();
       updateFilterButtonsUI();
@@ -18102,13 +18633,18 @@
       updateMazarooControlsUI();
       if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
+      if (typeof updateBaskarooControlsUI === "function") updateBaskarooControlsUI();
       if (typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
         if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
       }
+      if (typeof isBaskarooActive === "function" && isBaskarooActive()) {
+        if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
+        if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
+      }
       updateBombUI();
       renderTopicCards();
-      if (cardCountView === 1 && !kActive && !pActive && !mActive && !bActive && !cardRevealedStates[0]) {
+      if (cardCountView === 1 && !kActive && !pActive && !mActive && !bActive && !tActive && !bkActive && !cardRevealedStates[0]) {
         scheduleCardCameoOnDeckBack(0, 380);
       }
 
@@ -18118,6 +18654,12 @@
       }
       if (typeof updateMazarooPortraitTipUI === "function") {
         updateMazarooPortraitTipUI();
+      }
+      if (typeof updateTruearooPortraitTipUI === "function") {
+        updateTruearooPortraitTipUI();
+      }
+      if (typeof updateBaskarooPortraitTipUI === "function") {
+        updateBaskarooPortraitTipUI();
       }
       if (typeof updatePuzzlarooLandscapeTipUI === "function") {
         updatePuzzlarooLandscapeTipUI();
@@ -18144,6 +18686,8 @@
         }
       } else if (tActive) {
         showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+      } else if (bkActive) {
+        showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
       } else if (pActive) {
         showToast("🧩 Puzzlaroo! Tap a card to flip into 6 3D pieces!", "success");
       } else if (lingoState.enabled) {
@@ -18166,7 +18710,9 @@
           gameState.mazarooMode = false;
           gameState.bouncarooMode = false;
           gameState.truearooMode = false;
+          gameState.baskarooMode = false;
           if (typeof stopTruearooLoop === "function") stopTruearooLoop();
+          if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
           if (lingoState.enabled) {
             lingoState.enabled = false;
             saveLingoState();
@@ -18594,6 +19140,7 @@
       var mActive = detailOpen ? (detailDraft.gameKey === "mazaroo") : isMazarooActive();
       var bActive = detailOpen ? (detailDraft.gameKey === "bouncaroo") : isBouncarooActive();
       var tActive = detailOpen ? (detailDraft.gameKey === "truearoo") : isTruearooActive();
+      var bkActive = detailOpen ? (detailDraft.gameKey === "baskaroo") : isBaskarooActive();
       var viewCount = detailOpen ? ((detailDraft.cardCount === 4) ? 4 : 1) : cardCountView;
 
       var v1Btn = document.getElementById("setup-view-1-btn");
@@ -18604,11 +19151,11 @@
       var pNote = document.getElementById("setup-card-view-puzzlaroo-note");
       var mNote = document.getElementById("setup-card-view-mazaroo-note");
       if (kNote) kNote.classList.toggle("hidden", !kActive);
-      if (pNote) pNote.classList.toggle("hidden", !pActive || kActive || mActive || bActive || tActive);
+      if (pNote) pNote.classList.toggle("hidden", !pActive || kActive || mActive || bActive || tActive || bkActive);
       if (mNote) mNote.classList.toggle("hidden", !mActive || kActive);
 
-      var active1 = !kActive && (mActive || bActive || tActive || viewCount === 1);
-      var active4 = !kActive && !mActive && !bActive && !tActive && viewCount === 4;
+      var active1 = !kActive && (mActive || bActive || tActive || bkActive || viewCount === 1);
+      var active4 = !kActive && !mActive && !bActive && !tActive && !bkActive && viewCount === 4;
       if (v1Btn) {
         v1Btn.className = active1
           ? "btn-3d-metallic-blue w-full min-h-[46px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 flex-wrap cursor-pointer select-none touch-manipulation ring-2 ring-cyan-200/95"
@@ -18692,6 +19239,7 @@
       var mActive = isMazarooActive();
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
+      var bkActive = isBaskarooActive();
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
 
       if (rickActive) {
@@ -18732,30 +19280,34 @@
           countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
         }
       } else if (gameState.enabled) {
-        var deckPrefix = tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"))));
+        var deckPrefix = bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO")))));
         modeTagEl.innerText = deckPrefix + " • " + t("plaqueGameModeUpper");
-        modeTagEl.className = (pActive || mActive || bActive || tActive)
+        modeTagEl.className = (pActive || mActive || bActive || tActive || bkActive)
           ? "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap"
           : "px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = tActive
-            ? ((Number(gameState.truearooRoundPot) || 20000).toLocaleString() + " " + t("ptsSuffix") + " POT")
-            : (bActive
-                ? "BOMB PINBALL"
-                : (gameState.roundStarted
-                    ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
-                    : (rangeLabel + " " + t("ptsSuffix"))));
+          ptsTagEl.innerText = bkActive
+            ? ("+" + Number(gameState.pointsPerRound || 5000).toLocaleString() + " " + t("ptsSuffix"))
+            : (tActive
+                ? ((Number(gameState.truearooRoundPot) || 20000).toLocaleString() + " " + t("ptsSuffix") + " POT")
+                : (bActive
+                    ? "BOMB PINBALL"
+                    : (gameState.roundStarted
+                        ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
+                        : (rangeLabel + " " + t("ptsSuffix")))));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/50 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = tActive
-          ? "TRAPEZE ARENA"
-          : (bActive
-              ? "ANIME ARCADE DROP"
-              : (mActive
-                  ? t("plaqueMazes")
-                  : (pActive
-                      ? t("plaqueSixPieces")
-                      : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay")))));
+        roundTextEl.innerText = bkActive
+          ? "STADIUM BANK-SHOT"
+          : (tActive
+              ? "TRAPEZE ARENA"
+              : (bActive
+                  ? "ANIME ARCADE DROP"
+                  : (mActive
+                      ? t("plaqueMazes")
+                      : (pActive
+                          ? t("plaqueSixPieces")
+                          : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay"))))));
         roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
         if (countKickerEl) {
           countKickerEl.innerText = (gameState.currentRound >= gameState.totalRounds) ? t("plaqueFinalRoundUpper") : t("plaqueGameRoundUpper");
@@ -18765,16 +19317,16 @@
           countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
         }
       } else {
-        var partyDeckPrefix = tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"))));
+        var partyDeckPrefix = bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO")))));
         modeTagEl.innerText = partyDeckPrefix + " • " + t("plaqueChillModeUpper");
         modeTagEl.className = "px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = tActive ? "TRUE OR FALSE" : (bActive ? "BOMB PINBALL" : (mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay"))));
+          ptsTagEl.innerText = bkActive ? "MINI-GOLF HOOPS" : (tActive ? "TRUE OR FALSE" : (bActive ? "BOMB PINBALL" : (mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay")))));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/40 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = tActive ? ("TRUEAROO " + t("partyMode").toUpperCase()) : (bActive ? ("BOUNCAROO " + t("partyMode").toUpperCase()) : (mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper"))));
+        roundTextEl.innerText = bkActive ? ("BASKAROO " + t("partyMode").toUpperCase()) : (tActive ? ("TRUEAROO " + t("partyMode").toUpperCase()) : (bActive ? ("BOUNCAROO " + t("partyMode").toUpperCase()) : (mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper")))));
         roundTextEl.className = "flashy-3d-gold-title text-2xl sm:text-[26px] leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = tActive ? "TRAPEZE ARENA" : (bActive ? "ANIME ARCADE" : (mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"))));
+        if (countKickerEl) countKickerEl.innerText = bkActive ? "STADIUM COURT" : (tActive ? "TRAPEZE ARENA" : (bActive ? "ANIME ARCADE" : (mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay")))));
         if (countTextEl) {
           countTextEl.innerText = bActive ? "JOYSTICK + SHAKE" : (mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards")));
           countTextEl.className = "flashy-3d-cyan-count text-xl sm:text-2xl leading-none whitespace-nowrap";
@@ -28113,16 +28665,16 @@
       }
 
       // 7. Giant Glowing Arena Jumbotron Screen (Question + Answer Reveal!)
-      var scrW = 470;
-      var scrH = 104;
+      var scrW = 670;
+      var scrH = 122;
       var scrX = (W - scrW) * 0.5;
-      var scrY = 10;
+      var scrY = 4;
       var scrGrad = ctx.createLinearGradient(scrX, scrY, scrX, scrY + scrH);
-      scrGrad.addColorStop(0, "rgba(15, 23, 42, 0.97)");
-      scrGrad.addColorStop(1, "rgba(30, 27, 75, 0.96)");
+      scrGrad.addColorStop(0, "rgba(15, 23, 42, 0.98)");
+      scrGrad.addColorStop(1, "rgba(30, 27, 75, 0.97)");
       ctx.fillStyle = scrGrad;
       ctx.strokeStyle = isRevealing ? (qObj.ans ? "#34d399" : "#fb7185") : "#38bdf8";
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.shadowColor = isRevealing ? (qObj.ans ? "rgba(16,185,129,0.75)" : "rgba(244,63,94,0.75)") : "rgba(56,189,248,0.55)";
       ctx.shadowBlur = 16;
       ctx.beginPath();
@@ -28135,33 +28687,33 @@
       ctx.textAlign = "center";
       if (truearooState.phase === "swaying") {
         ctx.fillStyle = "#fde047";
-        ctx.font = "900 12px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText(window.t("truearooSwayBanner"), W * 0.5, scrY + 21);
+        ctx.font = "900 13.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(window.t("truearooSwayBanner"), W * 0.5, scrY + 22);
       } else if (isRevealing) {
         ctx.fillStyle = qObj.ans ? "#34d399" : "#fb7185";
-        ctx.font = "900 13.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText(qObj.ans ? window.t("truearooAnswerTrue") : window.t("truearooAnswerFalse"), W * 0.5, scrY + 21);
+        ctx.font = "900 15px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText(qObj.ans ? window.t("truearooAnswerTrue") : window.t("truearooAnswerFalse"), W * 0.5, scrY + 22);
       } else {
         ctx.fillStyle = "#7dd3fc";
-        ctx.font = "900 10.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("📺 " + window.t("truearooArenaScreenHeader"), W * 0.5, scrY + 19);
+        ctx.font = "900 12.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.fillText("📺 " + window.t("truearooArenaScreenHeader"), W * 0.5, scrY + 20);
       }
 
-      // Main Question / Reveal Fact Text (adaptive sizing so all 1,000 questions/facts fit cleanly)
+      // Main Question / Reveal Fact Text (extra-large, crisp sizing for mobile & TV readability)
       var qText = getLocalizedTruearooField(qObj, "q");
       var fText = getLocalizedTruearooField(qObj, "fact");
       if (isRevealing && fText) {
         ctx.fillStyle = "#f8fafc";
-        var fFontPx = fText.length > 102 ? 13 : (fText.length > 82 ? 14 : 15);
-        var fLineH = fFontPx <= 13 ? 17.5 : (fFontPx <= 14 ? 19 : 20);
+        var fFontPx = fText.length > 105 ? 18 : (fText.length > 78 ? 20 : 22);
+        var fLineH = fFontPx <= 18 ? 22 : (fFontPx <= 20 ? 24 : 26);
         ctx.font = "800 " + fFontPx + "px 'Plus Jakarta Sans', sans-serif";
-        drawTruearooWrappedText(ctx, fText, W * 0.5, scrY + 62, scrW - 32, fLineH, 3);
+        drawTruearooWrappedText(ctx, fText, W * 0.5, scrY + 72, scrW - 36, fLineH, 3);
       } else {
         ctx.fillStyle = "#ffffff";
-        var qFontPx = qText.length > 105 ? 13.5 : (qText.length > 80 ? 15 : 16.5);
-        var qLineH = qFontPx <= 13.5 ? 18 : (qFontPx <= 15 ? 19.5 : 21);
+        var qFontPx = qText.length > 105 ? 18.5 : (qText.length > 78 ? 21 : 23.5);
+        var qLineH = qFontPx <= 18.5 ? 22.5 : (qFontPx <= 21 ? 25 : 27);
         ctx.font = "800 " + qFontPx + "px 'Plus Jakarta Sans', sans-serif";
-        drawTruearooWrappedText(ctx, qText, W * 0.5, scrY + 61, scrW - 32, qLineH, 3);
+        drawTruearooWrappedText(ctx, qText, W * 0.5, scrY + 71, scrW - 36, qLineH, 3);
       }
 
       // 8. Particles, Confetti & Floating Score Popups
@@ -28301,6 +28853,19 @@
         var isFinal = Boolean(gameState.enabled && gameState.currentRound >= gameState.totalRounds);
         nextLbl.innerText = isFinal ? t("truearooFinalWinnerBtn") : t("truearooNextRoundBtn");
       }
+      var mobQEl = document.getElementById("truearoo-mobile-q-text");
+      if (mobQEl) {
+        var qObjM = truearooState.questionObj || TRUEAROO_QUESTION_BANK[0];
+        var isRevM = (truearooState.phase === "falling" || truearooState.phase === "revealed");
+        var qStrM = getLocalizedTruearooField(qObjM, "q");
+        var fStrM = getLocalizedTruearooField(qObjM, "fact");
+        if (isRevM && fStrM) {
+          var ansPrefix = qObjM.ans ? "✅ " : "❌ ";
+          mobQEl.innerText = ansPrefix + fStrM;
+        } else {
+          mobQEl.innerText = qStrM;
+        }
+      }
       updateTruearooMusicButtonUI();
     }
 
@@ -28328,6 +28893,10 @@
                 '<span class="i18n-share-word">' + escapeHtml(t("shareWord")) + '</span>' +
               '</button>' +
             '</div>' +
+          '</div>' +
+
+          '<div id="truearoo-mobile-q-banner" class="hidden w-full px-3 py-1.5 rounded-xl bg-slate-950/95 border border-cyan-400/70 shadow-md items-center justify-center text-center">' +
+            '<span id="truearoo-mobile-q-text" class="text-[13.5px] sm:text-[15px] font-extrabold text-white leading-snug"></span>' +
           '</div>' +
 
           '<div class="truearoo-arena-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
@@ -28397,10 +28966,1752 @@
       var pHead = document.getElementById("truearoo-portrait-heading");
       if (pHead) pHead.innerText = t("truearooPortraitHeading");
       var pBody = document.getElementById("truearoo-portrait-body");
-      if (pBody) pBody.innerText = t("truearooPortraitBody");
+      if (pBody) pBody.innerHTML = t("truearooPortraitBody");
       var pBtn = document.getElementById("truearoo-portrait-dismiss-label");
       if (pBtn) pBtn.innerText = t("truearooPortraitDismiss");
       updateTruearooMusicButtonUI();
+    }
+
+    // ==================== BASKAROO! 3D STADIUM BANK-SHOT MINI-GOLF BASKETBALL ====================
+    var BASKAROO_CW = 860;
+    var BASKAROO_CH = 455;
+    var BASKAROO_FLOOR_Y = 398;
+    var BASKAROO_SHOOTER_X = 118;
+    var BASKAROO_BALL_R = 14;
+    var BASKAROO_JERSEY_COLORS = [
+      { main: "#f97316", trim: "#fde047", text: "#0f172a" },
+      { main: "#06b6d4", trim: "#ffffff", text: "#0f172a" },
+      { main: "#ec4899", trim: "#fef08a", text: "#ffffff" },
+      { main: "#10b981", trim: "#fef08a", text: "#0f172a" },
+      { main: "#8b5cf6", trim: "#fde047", text: "#ffffff" },
+      { main: "#ef4444", trim: "#ffffff", text: "#ffffff" },
+      { main: "#eab308", trim: "#0f172a", text: "#0f172a" },
+      { main: "#3b82f6", trim: "#fde047", text: "#ffffff" },
+      { main: "#14b8a6", trim: "#ffffff", text: "#0f172a" },
+      { main: "#d946ef", trim: "#fef08a", text: "#ffffff" }
+    ];
+
+    var baskarooState = {
+      phase: "ready", // "ready" | "aiming" | "flying" | "settled" | "round_done"
+      players: [],
+      currentTurnIdx: 0,
+      roundPoints: 5000,
+      shotClockLimit: 15,
+      shotClockLeft: 15,
+      aimAngleDeg: -48,
+      aimPower: 74,
+      isDraggingAim: false,
+      dragStartX: 0,
+      dragStartY: 0,
+      ball: { x: 145, y: 312, vx: 0, vy: 0, rot: 0, vrot: 0, scored: false, hitRim: false, bounceCount: 0, flightTime: 0 },
+      trail: [],
+      courseIdx: 0,
+      courseName: "Twin Bank Bumpers",
+      hoop: { x: 742, y: 204, baseY: 204, rimR: 26, boardX: 774, boardTop: 122, boardBottom: 222, moveAmp: 0, moveSpeed: 0, netSwing: 0 },
+      walls: [],
+      bumpers: [],
+      spinners: [],
+      pads: [],
+      spectators: [],
+      particles: [],
+      confetti: [],
+      popups: [],
+      commentaryText: "",
+      animTime: 0,
+      phaseTimer: 0,
+      showAimGuide: false,
+      lastTs: 0,
+      rafId: null
+    };
+
+    var baskarooPortraitTipDismissed = false;
+    var baskarooInputBound = false;
+
+    function setDetailBaskarooShotClock(sec) {
+      var val = Math.max(10, Math.min(30, parseInt(sec, 10) || 15));
+      if (typeof detailDraft === "object" && detailDraft) {
+        detailDraft.baskarooShotClock = val;
+      }
+      var lbl = document.getElementById("detail-baskaroo-clock-val");
+      if (lbl) lbl.innerText = val + "s";
+    }
+
+    function updateBaskarooModeCheckboxUI() {
+      var bToggle = document.getElementById("game-mode-baskaroo-toggle");
+      var badge = document.getElementById("baskaroo-mode-status-badge");
+      var isActive = Boolean(gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !lingoState.enabled);
+      if (bToggle) {
+        bToggle.setAttribute("aria-checked", isActive ? "true" : "false");
+        bToggle.classList.toggle("is-active-game", isActive);
+      }
+      if (badge) {
+        if (isActive) {
+          badge.innerText = t("activeWord");
+          badge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm";
+        } else {
+          badge.innerText = t("offWord");
+          badge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
+        }
+      }
+    }
+
+    function makeBaskarooTiltingWall(cx, cy, halfLen, baseAngleDeg, color, label, opts) {
+      var o = opts || {};
+      var baseRad = (baseAngleDeg * Math.PI) / 180;
+      return {
+        cx: cx,
+        cy: cy,
+        baseCx: cx,
+        baseCy: cy,
+        halfLen: halfLen,
+        baseAngle: baseRad,
+        angle: baseRad,
+        angVel: 0,
+        tiltAmp: (o.tiltAmpDeg || 12) * Math.PI / 180,
+        tiltSpeed: o.tiltSpeed || 1.6,
+        moveAmpX: o.moveAmpX || 0,
+        moveAmpY: o.moveAmpY || 0,
+        moveSpeed: o.moveSpeed || 1.4,
+        phase: o.phase || 0,
+        isSeeSaw: Boolean(o.isSeeSaw),
+        bounce: o.bounce || 0.94,
+        color: color || "#38bdf8",
+        label: label || "TILT BANK",
+        x1: cx - Math.cos(baseRad) * halfLen,
+        y1: cy - Math.sin(baseRad) * halfLen,
+        x2: cx + Math.cos(baseRad) * halfLen,
+        y2: cy + Math.sin(baseRad) * halfLen
+      };
+    }
+
+    function buildBaskarooCourse(roundNum) {
+      var rIdx = Math.max(0, (parseInt(roundNum, 10) || 1) - 1) % 6;
+      baskarooState.courseIdx = rIdx;
+      var hoopRimR = rIdx === 0 ? 31 : (rIdx === 1 ? 28 : 26);
+      var hoop = { x: 742, y: 204, baseY: 204, rimR: hoopRimR, boardX: 774, boardTop: 118, boardBottom: 226, moveAmp: 0, moveSpeed: 0, netSwing: 0 };
+      var walls = [];
+      var bumpers = [];
+      var spinners = [];
+      var pads = [];
+      var name = "Easy Bank Warmup";
+
+      if (rIdx === 0) {
+        name = "Easy Bank Warmup";
+        // Big forgiving overhead bank board + gentle lower ledge + 1 optional low bomb
+        walls.push(makeBaskarooTiltingWall(565, 148, 84, 17, "#38bdf8", "BANK", { tiltAmpDeg: 5, tiltSpeed: 1.1, isSeeSaw: true }));
+        walls.push(makeBaskarooTiltingWall(410, 334, 68, -10, "#22d3ee", "LEDGE", { tiltAmpDeg: 5, tiltSpeed: 1.2, moveAmpY: 6, isSeeSaw: true, phase: 1.0 }));
+        bumpers.push({ x: 435, y: 274, r: 21, color: "#f472b6", boost: 1.08 });
+      } else if (rIdx === 1) {
+        name = "Spin-Blocker Alley";
+        spinners.push({ x: 488, y: 225, len: 64, angle: 0, speed: 2.0, color: "#facc15" });
+        walls.push(makeBaskarooTiltingWall(635, 134, 68, 18, "#34d399", "TILT BANK", { tiltAmpDeg: 11, tiltSpeed: 1.7, moveAmpY: 12, isSeeSaw: true }));
+        bumpers.push({ x: 340, y: 245, r: 22, color: "#38bdf8", boost: 1.05 });
+      } else if (rIdx === 2) {
+        name = "Sky Trampoline";
+        pads.push({ x: 410, y: BASKAROO_FLOOR_Y - 10, w: 116, h: 16, boostY: -690, color: "#10b981" });
+        walls.push(makeBaskarooTiltingWall(542, 138, 68, 14, "#fb923c", "SKY TILT", { tiltAmpDeg: 14, tiltSpeed: 2.0, moveAmpX: 24, isSeeSaw: true }));
+        bumpers.push({ x: 595, y: 280, r: 26, color: "#f43f5e", boost: 1.12 });
+      } else if (rIdx === 3) {
+        name = "Double-Bank Zigzag";
+        walls.push(makeBaskarooTiltingWall(375, 150, 62, 16, "#22d3ee", "TILT 1", { tiltAmpDeg: 15, tiltSpeed: 1.9, isSeeSaw: true }));
+        walls.push(makeBaskarooTiltingWall(585, 258, 64, -14, "#f472b6", "TILT 2", { tiltAmpDeg: 16, tiltSpeed: 2.2, moveAmpY: 18, isSeeSaw: true, phase: 1.5 }));
+        spinners.push({ x: 470, y: 205, len: 54, angle: 0.7, speed: -2.5, color: "#fb923c" });
+      } else if (rIdx === 4) {
+        name = "Pinball Chute";
+        bumpers.push({ x: 345, y: 215, r: 23, color: "#facc15", boost: 1.12 });
+        bumpers.push({ x: 465, y: 295, r: 25, color: "#38bdf8", boost: 1.14 });
+        bumpers.push({ x: 585, y: 205, r: 24, color: "#ec4899", boost: 1.12 });
+        walls.push(makeBaskarooTiltingWall(515, 126, 78, 8, "#a78bfa", "TILT CHUTE", { tiltAmpDeg: 14, tiltSpeed: 2.3, moveAmpX: 24, isSeeSaw: true }));
+      } else {
+        name = "Chaos Championship";
+        hoop.moveAmp = 34;
+        hoop.moveSpeed = 1.9;
+        walls.push(makeBaskarooTiltingWall(455, 138, 62, 14, "#38bdf8", "CHAOS TILT", { tiltAmpDeg: 18, tiltSpeed: 2.5, moveAmpX: 26, isSeeSaw: true }));
+        spinners.push({ x: 505, y: 222, len: 60, angle: 0, speed: 2.9, color: "#f43f5e" });
+        pads.push({ x: 350, y: BASKAROO_FLOOR_Y - 10, w: 102, h: 16, boostY: -670, color: "#38bdf8" });
+        bumpers.push({ x: 615, y: 296, r: 25, color: "#facc15", boost: 1.14 });
+      }
+
+      baskarooState.courseName = name;
+      baskarooState.hoop = hoop;
+      baskarooState.walls = walls;
+      baskarooState.bumpers = bumpers;
+      baskarooState.spinners = spinners;
+      baskarooState.pads = pads;
+    }
+
+    function initBaskarooSpectators() {
+      var list = [];
+      var shirtCols = ["#fb923c", "#38bdf8", "#f472b6", "#facc15", "#34d399", "#a78bfa", "#fb7185", "#60a5fa"];
+      var skinCols = ["#fde68a", "#fed7aa", "#f5c29b", "#d99b6c", "#9a5f37", "#6b3e26"];
+      var hairCols = ["#0f172a", "#451a03", "#eab308", "#ec4899", "#38bdf8", "#dc2626", "#f8fafc"];
+      var idx = 0;
+      for (var row = 0; row < 2; row++) {
+        var rowY = 148 + row * 23;
+        var count = 26 + row * 2;
+        for (var i = 0; i < count; i++) {
+          var frac = (i + 0.5) / count;
+          var x = 26 + frac * (BASKAROO_CW - 52);
+          var arcLift = Math.sin(frac * Math.PI) * 10;
+          list.push({
+            x: x,
+            y: rowY - arcLift,
+            shirt: shirtCols[(idx * 5 + row * 3) % shirtCols.length],
+            skin: skinCols[(idx * 3 + row) % skinCols.length],
+            hair: hairCols[(idx * 7 + row) % hairCols.length],
+            hasCap: (idx % 3 === 0),
+            hasPom: (idx % 4 === 1),
+            expr: idx % 3, // 0: big grin, 1: cheering O mouth, 2: tongue/wink
+            phase: (idx * 0.69) % (Math.PI * 2),
+            scale: 0.92 + row * 0.14
+          });
+          idx++;
+        }
+      }
+      return list;
+    }
+
+    function buildBaskarooPlayersRoster() {
+      var roster = [];
+      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+        roster = sessionScores.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
+          var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : (idx % 15);
+          var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
+          return {
+            name: String(p.name || ("Player " + (idx + 1))),
+            characterIdx: cIdx,
+            outfitId: outfitId
+          };
+        });
+      } else {
+        roster = [
+          { name: "Player 1", characterIdx: 0, outfitId: "casual" },
+          { name: "Player 2", characterIdx: 1, outfitId: "hero" }
+        ];
+      }
+      return roster.map(function(p, idx) {
+        return {
+          idx: idx,
+          name: p.name,
+          characterIdx: p.characterIdx,
+          outfitId: p.outfitId,
+          jersey: BASKAROO_JERSEY_COLORS[idx % BASKAROO_JERSEY_COLORS.length],
+          jerseyNum: String(((idx * 7 + 3) % 90) + 1),
+          madeShot: false,
+          attemptDone: false
+        };
+      });
+    }
+
+    function playBaskarooSound(kind) {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        if (kind === "whistle") {
+          var o = ctx.createOscillator();
+          var g = ctx.createGain();
+          o.type = "sine";
+          o.frequency.setValueAtTime(2450, now);
+          o.frequency.linearRampToValueAtTime(2680, now + 0.08);
+          o.frequency.linearRampToValueAtTime(2400, now + 0.16);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.2);
+        } else if (kind === "shoot") {
+          var o2 = ctx.createOscillator();
+          var g2 = ctx.createGain();
+          o2.type = "triangle";
+          o2.frequency.setValueAtTime(190, now);
+          o2.frequency.exponentialRampToValueAtTime(420, now + 0.12);
+          g2.gain.setValueAtTime(0.001, now);
+          g2.gain.linearRampToValueAtTime(0.14, now + 0.02);
+          g2.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          o2.connect(g2); g2.connect(ctx.destination);
+          o2.start(now); o2.stop(now + 0.15);
+        } else if (kind === "bounce") {
+          var ob = ctx.createOscillator();
+          var gb = ctx.createGain();
+          ob.type = "sine";
+          ob.frequency.setValueAtTime(260, now);
+          ob.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+          gb.gain.setValueAtTime(0.001, now);
+          gb.gain.linearRampToValueAtTime(0.12, now + 0.01);
+          gb.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          ob.connect(gb); gb.connect(ctx.destination);
+          ob.start(now); ob.stop(now + 0.1);
+        } else if (kind === "bumper") {
+          var op = ctx.createOscillator();
+          var gp = ctx.createGain();
+          op.type = "triangle";
+          op.frequency.setValueAtTime(520, now);
+          op.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+          gp.gain.setValueAtTime(0.001, now);
+          gp.gain.linearRampToValueAtTime(0.13, now + 0.01);
+          gp.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          op.connect(gp); gp.connect(ctx.destination);
+          op.start(now); op.stop(now + 0.12);
+        } else if (kind === "swish") {
+          var notes = [523.25, 659.25, 783.99, 1046.5];
+          for (var i = 0; i < notes.length; i++) {
+            var ow = ctx.createOscillator();
+            var gw = ctx.createGain();
+            var t0 = now + i * 0.07;
+            ow.type = "triangle";
+            ow.frequency.setValueAtTime(notes[i], t0);
+            gw.gain.setValueAtTime(0.001, t0);
+            gw.gain.linearRampToValueAtTime(0.15, t0 + 0.02);
+            gw.gain.exponentialRampToValueAtTime(0.001, t0 + 0.28);
+            ow.connect(gw); gw.connect(ctx.destination);
+            ow.start(t0); ow.stop(t0 + 0.3);
+          }
+        } else if (kind === "buzzer") {
+          var oz = ctx.createOscillator();
+          var gz = ctx.createGain();
+          oz.type = "sawtooth";
+          oz.frequency.setValueAtTime(145, now);
+          gz.gain.setValueAtTime(0.001, now);
+          gz.gain.linearRampToValueAtTime(0.16, now + 0.02);
+          gz.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          oz.connect(gz); gz.connect(ctx.destination);
+          oz.start(now); oz.stop(now + 0.48);
+        } else if (kind === "tick") {
+          var ot = ctx.createOscillator();
+          var gt = ctx.createGain();
+          ot.type = "square";
+          ot.frequency.setValueAtTime(880, now);
+          gt.gain.setValueAtTime(0.001, now);
+          gt.gain.linearRampToValueAtTime(0.06, now + 0.006);
+          gt.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          ot.connect(gt); gt.connect(ctx.destination);
+          ot.start(now); ot.stop(now + 0.055);
+        }
+      } catch (e) {}
+    }
+
+    function resetBaskarooBallForTurn() {
+      for (var bi = 0; bi < baskarooState.bumpers.length; bi++) {
+        baskarooState.bumpers[bi].exploded = false;
+      }
+      baskarooState.ball = {
+        x: BASKAROO_SHOOTER_X + 28,
+        y: BASKAROO_FLOOR_Y - 64,
+        vx: 0,
+        vy: 0,
+        rot: 0,
+        vrot: 0,
+        scored: false,
+        hitRim: false,
+        bounceCount: 0,
+        flightTime: 0
+      };
+      baskarooState.trail = [];
+    }
+
+    function initBaskarooRound(triggerFlipAnim) {
+      pauseBombTimerSilently();
+      var pts = Number(cardPointValues[0] || gameState.pointsPerRound || pickRandomCardPoints() || 5000);
+      baskarooState.roundPoints = Math.max(100, pts);
+      baskarooState.shotClockLimit = Math.max(10, Math.min(30, parseInt(gameState.baskarooShotClockSec, 10) || 15));
+      baskarooState.shotClockLeft = baskarooState.shotClockLimit;
+      baskarooState.phase = "ready";
+      baskarooState.phaseTimer = 0;
+      baskarooState.currentTurnIdx = 0;
+      baskarooState.showAimGuide = (!gameState.enabled || (parseInt(gameState.currentRound, 10) || 1) === 1);
+      baskarooState.aimAngleDeg = -42;
+      baskarooState.aimPower = 72;
+      baskarooState.players = buildBaskarooPlayersRoster();
+      baskarooState.particles = [];
+      baskarooState.confetti = [];
+      baskarooState.popups = [];
+      var p0 = baskarooState.players[0];
+      baskarooState.commentaryText = "🏀 " + (p0 ? p0.name : "Player 1") + " (" + baskarooState.shotClockLimit + "s)";
+      buildBaskarooCourse(gameState.enabled ? gameState.currentRound : ((baskarooState.courseIdx + 1) || 1));
+      if (!baskarooState.spectators || baskarooState.spectators.length === 0) {
+        baskarooState.spectators = initBaskarooSpectators();
+      }
+      resetBaskarooBallForTurn();
+      if (triggerFlipAnim) {
+        playTruearooSound("flip");
+        var frameEl = document.getElementById("baskaroo-card-frame");
+        if (frameEl) {
+          frameEl.classList.remove("is-card-flipping");
+          void frameEl.offsetWidth;
+          frameEl.classList.add("is-card-flipping");
+        }
+      }
+      updateBaskarooHudUI();
+      updateBaskarooControlsUI();
+      startBaskarooLoop();
+    }
+
+    function resetBaskarooRound(advanceCourtInChill) {
+      if (!isBaskarooActive()) return;
+      if (advanceCourtInChill && !gameState.enabled) {
+        baskarooState.courseIdx = (baskarooState.courseIdx + 1) % 6;
+      }
+      cardPointValues[0] = pickRandomCardPoints();
+      gameState.pointsPerRound = cardPointValues[0];
+      initBaskarooRound(true);
+    }
+
+    function startBaskarooLoop() {
+      if (baskarooState.rafId) return;
+      baskarooState.lastTs = 0;
+      baskarooState.rafId = requestAnimationFrame(stepBaskarooLoop);
+    }
+
+    function stopBaskarooLoop() {
+      if (baskarooState.rafId) {
+        cancelAnimationFrame(baskarooState.rafId);
+        baskarooState.rafId = null;
+      }
+    }
+
+    function startBaskarooTurnClock() {
+      if (!isBaskarooActive() || baskarooState.phase !== "ready") return;
+      unlockAudioOnGesture();
+      playBaskarooSound("whistle");
+      baskarooState.shotClockLeft = baskarooState.shotClockLimit;
+      baskarooState.phase = "aiming";
+      baskarooState.phaseTimer = 0;
+      var curP = baskarooState.players[baskarooState.currentTurnIdx];
+      baskarooState.commentaryText = "🏀 " + (curP ? curP.name : "Player 1") + " • " + Math.ceil(baskarooState.shotClockLeft) + "s";
+      updateBaskarooHudUI();
+    }
+
+    function adjustBaskarooAim(dAngle, dPower) {
+      if (!isBaskarooActive()) return;
+      if (baskarooState.phase === "ready") startBaskarooTurnClock();
+      if (baskarooState.phase !== "aiming") return;
+      baskarooState.showAimGuide = false;
+      try { localStorage.setItem("nellieb_baskaroo_aim_seen", "1"); } catch (e) {}
+      baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, baskarooState.aimAngleDeg + dAngle));
+      baskarooState.aimPower = Math.max(30, Math.min(100, baskarooState.aimPower + dPower));
+      updateBaskarooHudUI();
+    }
+
+    function shootBaskarooBall() {
+      if (!isBaskarooActive()) return;
+      if (baskarooState.phase === "ready") startBaskarooTurnClock();
+      if (baskarooState.phase !== "aiming") return;
+      baskarooState.showAimGuide = false;
+      try { localStorage.setItem("nellieb_baskaroo_aim_seen", "1"); } catch (e) {}
+      unlockAudioOnGesture();
+      playBaskarooSound("shoot");
+      baskarooState.phase = "flying";
+      baskarooState.phaseTimer = 0;
+      var rad = (baskarooState.aimAngleDeg * Math.PI) / 180;
+      var speed = 420 + (baskarooState.aimPower / 100) * 560;
+      baskarooState.ball.x = BASKAROO_SHOOTER_X + 28;
+      baskarooState.ball.y = BASKAROO_FLOOR_Y - 64;
+      baskarooState.ball.vx = Math.cos(rad) * speed;
+      baskarooState.ball.vy = Math.sin(rad) * speed;
+      baskarooState.ball.vrot = 10;
+      baskarooState.ball.scored = false;
+      baskarooState.ball.hitRim = false;
+      baskarooState.ball.bounceCount = 0;
+      baskarooState.ball.flightTime = 0;
+      baskarooState.trail = [];
+      updateBaskarooHudUI();
+    }
+
+    function spawnBaskarooBurst(x, y, color, count) {
+      var n = Math.min(24, count || 12);
+      for (var i = 0; i < n; i++) {
+        var ang = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
+        var sp = 90 + Math.random() * 140;
+        baskarooState.particles.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp - 40,
+          r: 3 + Math.random() * 4.5,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8,
+          color: color || "#fb923c"
+        });
+      }
+    }
+
+    function spawnBaskarooConfetti(cx, cy) {
+      var cols = ["#fb923c", "#fde047", "#38bdf8", "#34d399", "#f472b6", "#ffffff"];
+      for (var i = 0; i < 36; i++) {
+        baskarooState.confetti.push({
+          x: cx + (Math.random() - 0.5) * 180,
+          y: cy,
+          vx: (Math.random() - 0.5) * 180,
+          vy: -130 - Math.random() * 160,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 10,
+          w: 6 + Math.random() * 4,
+          h: 4 + Math.random() * 3,
+          color: cols[i % cols.length],
+          life: 2.0 + Math.random() * 0.9
+        });
+      }
+    }
+
+    function finishBaskarooShotAttempt(outcomeKind) {
+      if (baskarooState.phase === "settled" || baskarooState.phase === "round_done") return;
+      baskarooState.phase = "settled";
+      baskarooState.phaseTimer = 0;
+      var curP = baskarooState.players[baskarooState.currentTurnIdx];
+      if (!curP) return;
+      curP.attemptDone = true;
+
+      var pts = baskarooState.roundPoints || 5000;
+      if (outcomeKind === "scored") {
+        curP.madeShot = true;
+        playBaskarooSound("swish");
+        spawnBaskarooConfetti(baskarooState.hoop.x, baskarooState.hoop.y);
+        baskarooState.popups.push({ x: baskarooState.hoop.x, y: baskarooState.hoop.y - 34, text: "+" + pts.toLocaleString() + " PTS!", color: "#34d399", life: 1.9 });
+        baskarooState.commentaryText = "🔥 " + curP.name + " +" + pts.toLocaleString() + " PTS!";
+        if (gameState.enabled) {
+          var rec = (typeof findPlayerRecordByName === "function") ? findPlayerRecordByName(curP.name) : null;
+          if (rec && rec.player) {
+            rec.player.points = (parseInt(rec.player.points, 10) || 0) + pts;
+          } else {
+            sessionScores.push({ name: curP.name, points: pts, characterIdx: curP.characterIdx, outfitId: curP.outfitId });
+          }
+          sessionScores.sort(function(a, b) { return (parseInt(b.points, 10) || 0) - (parseInt(a.points, 10) || 0); });
+          try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+          renderLeaderboardTicker();
+        }
+      } else if (outcomeKind === "buzzer") {
+        playBaskarooSound("buzzer");
+        baskarooState.popups.push({ x: BASKAROO_SHOOTER_X + 35, y: BASKAROO_FLOOR_Y - 95, text: "⏰ BUZZER!", color: "#fb7185", life: 1.6 });
+        baskarooState.commentaryText = "⏰ " + curP.name;
+      } else {
+        playBaskarooSound("bounce");
+        baskarooState.popups.push({ x: baskarooState.ball.x, y: Math.max(150, baskarooState.ball.y - 28), text: baskarooState.ball.hitRim ? "RIM OUT!" : "MISS!", color: "#fde047", life: 1.4 });
+        baskarooState.commentaryText = (baskarooState.ball.hitRim ? "😬 " : "🏀 ") + curP.name;
+      }
+      updateBaskarooHudUI();
+    }
+
+    function advanceBaskarooTurnOrFinish() {
+      if (baskarooState.currentTurnIdx + 1 < baskarooState.players.length) {
+        baskarooState.currentTurnIdx += 1;
+        baskarooState.shotClockLeft = baskarooState.shotClockLimit;
+        baskarooState.phase = "ready";
+        baskarooState.phaseTimer = 0;
+        var nextP = baskarooState.players[baskarooState.currentTurnIdx];
+        baskarooState.commentaryText = "🏀 " + (nextP ? nextP.name : "Player") + " (" + baskarooState.shotClockLimit + "s)";
+        resetBaskarooBallForTurn();
+        updateBaskarooHudUI();
+      } else {
+        baskarooState.phase = "round_done";
+        baskarooState.phaseTimer = 0;
+        var winners = baskarooState.players.filter(function(pl) { return pl.madeShot; });
+        var ptsDone = baskarooState.roundPoints || 5000;
+        baskarooState.commentaryText = winners.length > 0
+          ? ("🏆 " + winners.map(function(w) { return w.name; }).join(", ") + " +" + ptsDone.toLocaleString() + " PTS!")
+          : "🏀 " + t("baskarooNextRoundBtn");
+        updateBaskarooHudUI();
+      }
+    }
+
+    function nextBaskarooRoundOrCelebrate() {
+      if (!isBaskarooActive()) return;
+      unlockAudioOnGesture();
+      if (gameState.enabled && baskarooState.phase === "round_done") {
+        if (gameState.currentRound >= gameState.totalRounds) {
+          var sorted = (Array.isArray(sessionScores) ? sessionScores.slice() : []).sort(function(a, b) { return (parseInt(b.points, 10) || 0) - (parseInt(a.points, 10) || 0); });
+          var winnerPlayer = sorted[0] || { name: "Player 1", points: 0, characterIdx: 0 };
+          var completedRoundNum = gameState.currentRound;
+          var stacyHeist = null;
+          if (Number(gameState.stacyMode) === 1 && Array.isArray(sessionScores) && sessionScores.length >= 2) {
+            var victim = sessionScores[sessionScores.length - 1];
+            if (victim === winnerPlayer) victim = sessionScores[sessionScores.length - 2];
+            if (victim && victim !== winnerPlayer) {
+              var stolenAmt = Math.max(0, parseInt(victim.points, 10) || 0);
+              victim.points = 0;
+              winnerPlayer.points = (parseInt(winnerPlayer.points, 10) || 0) + stolenAmt;
+              sessionScores.sort(function(a, b) { return (parseInt(b.points, 10) || 0) - (parseInt(a.points, 10) || 0); });
+              stacyHeist = { victimName: victim.name, stolenAmount: stolenAmt, winnerName: winnerPlayer.name };
+              try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+              renderLeaderboardTicker();
+            }
+          }
+          var rankIdx = Array.isArray(sessionScores) ? sessionScores.findIndex(function(p) { return p && p.name === winnerPlayer.name; }) : 0;
+          var winnerCharIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(winnerPlayer, rankIdx >= 0 ? rankIdx : 0) : 0;
+          var winnerOutfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(winnerPlayer) : "casual";
+          advanceRoundCounterAfterWinner();
+          pendingWinnerCelebrationData = {
+            name: winnerPlayer.name,
+            pointsEarned: baskarooState.roundPoints || 5000,
+            totalPoints: parseInt(winnerPlayer.points, 10) || 0,
+            roundNumber: completedRoundNum,
+            totalRounds: gameState.totalRounds,
+            isFinalRound: true,
+            isKnockaroo: false,
+            isMazaroo: false,
+            stacyHeist: stacyHeist,
+            characterIdx: winnerCharIdx,
+            outfitId: winnerOutfitId,
+            avatar: (typeof getFunWinnerAvatar === "function") ? getFunWinnerAvatar(winnerPlayer.name, rankIdx >= 0 ? rankIdx : 0) : "🏀"
+          };
+          stopBaskarooLoop();
+          if (typeof openWinnerCelebrationModal === "function") {
+            openWinnerCelebrationModal(pendingWinnerCelebrationData);
+          }
+          return;
+        }
+        gameState.currentRound += 1;
+        saveGameState();
+        updateGameModeUI();
+      } else if (!gameState.enabled) {
+        baskarooState.courseIdx = (baskarooState.courseIdx + 1) % 6;
+      }
+      cardPointValues[0] = pickRandomCardPoints();
+      gameState.pointsPerRound = cardPointValues[0];
+      initBaskarooRound(true);
+    }
+
+    function collideBaskarooSegment(ball, x1, y1, x2, y2, thickness, bounceMult) {
+      var dx = x2 - x1;
+      var dy = y2 - y1;
+      var lenSq = dx * dx + dy * dy;
+      if (lenSq < 1) return false;
+      var t = Math.max(0, Math.min(1, ((ball.x - x1) * dx + (ball.y - y1) * dy) / lenSq));
+      var cx = x1 + t * dx;
+      var cy = y1 + t * dy;
+      var distX = ball.x - cx;
+      var distY = ball.y - cy;
+      var dist = Math.hypot(distX, distY);
+      var minDist = BASKAROO_BALL_R + thickness;
+      if (dist < minDist && dist > 0.001) {
+        var nx = distX / dist;
+        var ny = distY / dist;
+        ball.x = cx + nx * (minDist + 0.5);
+        ball.y = cy + ny * (minDist + 0.5);
+        var vn = ball.vx * nx + ball.vy * ny;
+        if (vn < 0) {
+          var rest = bounceMult || 0.88;
+          ball.vx -= (1 + rest) * vn * nx;
+          ball.vy -= (1 + rest) * vn * ny;
+          ball.vrot = (ball.vx * 0.03);
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function stepBaskarooPhysics(dt) {
+      baskarooState.animTime += dt;
+      var tNow = baskarooState.animTime;
+      var hoop = baskarooState.hoop;
+      if (hoop.moveAmp > 0) {
+        hoop.y = hoop.baseY + Math.sin(tNow * hoop.moveSpeed) * hoop.moveAmp;
+        hoop.boardTop = hoop.y - 86;
+        hoop.boardBottom = hoop.y + 22;
+      }
+      hoop.netSwing *= Math.pow(0.08, dt);
+
+      for (var si = 0; si < baskarooState.spinners.length; si++) {
+        baskarooState.spinners[si].angle += baskarooState.spinners[si].speed * dt;
+      }
+
+      // Animate moving & tilting bank-shot ledges (including ball-impact see-saw torque!)
+      for (var wi0 = 0; wi0 < baskarooState.walls.length; wi0++) {
+        var wl = baskarooState.walls[wi0];
+        if (wl.moveAmpX) wl.cx = wl.baseCx + Math.sin(tNow * wl.moveSpeed + wl.phase) * wl.moveAmpX;
+        if (wl.moveAmpY) wl.cy = wl.baseCy + Math.sin(tNow * wl.moveSpeed + wl.phase) * wl.moveAmpY;
+        var targetAng = wl.baseAngle + Math.sin(tNow * wl.tiltSpeed + wl.phase) * wl.tiltAmp;
+        wl.angVel += (targetAng - wl.angle) * 26 * dt;
+        wl.angVel *= Math.pow(0.12, dt);
+        wl.angle += wl.angVel * dt;
+        wl.x1 = wl.cx - Math.cos(wl.angle) * wl.halfLen;
+        wl.y1 = wl.cy - Math.sin(wl.angle) * wl.halfLen;
+        wl.x2 = wl.cx + Math.cos(wl.angle) * wl.halfLen;
+        wl.y2 = wl.cy + Math.sin(wl.angle) * wl.halfLen;
+      }
+
+      // Shot clock countdown during aiming
+      if (baskarooState.phase === "aiming") {
+        var prevSec = Math.ceil(baskarooState.shotClockLeft);
+        baskarooState.shotClockLeft = Math.max(0, baskarooState.shotClockLeft - dt);
+        var nextSec = Math.ceil(baskarooState.shotClockLeft);
+        if (nextSec !== prevSec && nextSec <= 5 && nextSec > 0) {
+          playBaskarooSound("tick");
+        }
+        if (nextSec !== prevSec) {
+          updateBaskarooHudUI();
+        }
+        if (baskarooState.shotClockLeft <= 0) {
+          finishBaskarooShotAttempt("buzzer");
+        }
+      } else if (baskarooState.phase === "flying") {
+        var ball = baskarooState.ball;
+        var prevY = ball.y;
+        ball.flightTime += dt;
+        ball.vy += 640 * dt;
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+        ball.rot += ball.vrot * dt;
+
+        baskarooState.trail.push({ x: ball.x, y: ball.y });
+        if (baskarooState.trail.length > 16) baskarooState.trail.shift();
+
+        // Arena boundaries
+        if (ball.x - BASKAROO_BALL_R < 16) {
+          ball.x = 16 + BASKAROO_BALL_R;
+          ball.vx = Math.abs(ball.vx) * 0.8;
+          playBaskarooSound("bounce");
+        } else if (ball.x + BASKAROO_BALL_R > BASKAROO_CW - 16) {
+          ball.x = BASKAROO_CW - 16 - BASKAROO_BALL_R;
+          ball.vx = -Math.abs(ball.vx) * 0.8;
+          playBaskarooSound("bounce");
+        }
+        if (ball.y - BASKAROO_BALL_R < 14) {
+          ball.y = 14 + BASKAROO_BALL_R;
+          ball.vy = Math.abs(ball.vy) * 0.82;
+          playBaskarooSound("bounce");
+        }
+        if (ball.y + BASKAROO_BALL_R > BASKAROO_FLOOR_Y) {
+          ball.y = BASKAROO_FLOOR_Y - BASKAROO_BALL_R;
+          if (Math.abs(ball.vy) > 95) {
+            ball.vy = -Math.abs(ball.vy) * 0.68;
+            ball.vx *= 0.88;
+            ball.bounceCount += 1;
+            playBaskarooSound("bounce");
+          } else {
+            ball.vy = 0;
+            ball.vx *= 0.82;
+          }
+        }
+
+        // Trampoline bounce pads
+        for (var pi = 0; pi < baskarooState.pads.length; pi++) {
+          var pad = baskarooState.pads[pi];
+          if (ball.x >= pad.x && ball.x <= pad.x + pad.w && ball.y + BASKAROO_BALL_R >= pad.y - 4 && ball.vy > 0) {
+            ball.y = pad.y - 4 - BASKAROO_BALL_R;
+            ball.vy = pad.boostY;
+            ball.vx *= 1.06;
+            playBaskarooSound("bumper");
+            spawnBaskarooBurst(ball.x, pad.y, pad.color, 10);
+          }
+        }
+
+        // Angled & tilting bank-shot ledges (impact tilts see-saw ledges dynamically!)
+        for (var wi = 0; wi < baskarooState.walls.length; wi++) {
+          var w = baskarooState.walls[wi];
+          if (collideBaskarooSegment(ball, w.x1, w.y1, w.x2, w.y2, 6, w.bounce)) {
+            if (w.isSeeSaw) {
+              var hitSide = (ball.x - w.cx) / Math.max(10, w.halfLen);
+              w.angVel += Math.max(-1.6, Math.min(1.6, hitSide * 2.2));
+            }
+            ball.bounceCount += 1;
+            playBaskarooSound("bumper");
+            spawnBaskarooBurst(ball.x, ball.y, w.color, 8);
+          }
+        }
+
+        // Rotating mini-golf spinners
+        for (var spi = 0; spi < baskarooState.spinners.length; spi++) {
+          var sp = baskarooState.spinners[spi];
+          var sx1 = sp.x - Math.cos(sp.angle) * sp.len;
+          var sy1 = sp.y - Math.sin(sp.angle) * sp.len;
+          var sx2 = sp.x + Math.cos(sp.angle) * sp.len;
+          var sy2 = sp.y + Math.sin(sp.angle) * sp.len;
+          if (collideBaskarooSegment(ball, sx1, sy1, sx2, sy2, 6, 0.96)) {
+            ball.bounceCount += 1;
+            playBaskarooSound("bumper");
+            spawnBaskarooBurst(ball.x, ball.y, sp.color, 10);
+          }
+        }
+
+        // 3D Exploding Bombs (hitting a bomb explodes it: ~50% Boosts toward hoop, ~50% Blasts off-course!)
+        for (var bi = 0; bi < baskarooState.bumpers.length; bi++) {
+          var b = baskarooState.bumpers[bi];
+          if (b.exploded) continue;
+          var bdx = ball.x - b.x;
+          var bdy = ball.y - b.y;
+          var bdist = Math.hypot(bdx, bdy);
+          var minD = BASKAROO_BALL_R + b.r;
+          if (bdist < minD && bdist > 0.001) {
+            b.exploded = true;
+            ball.bounceCount += 1;
+            var helpsPlayer = (Math.random() < 0.5);
+            playBaskarooSound(helpsPlayer ? "bumper" : "buzzer");
+            spawnBaskarooBurst(b.x, b.y, "#fb923c", 18);
+            spawnBaskarooBurst(b.x, b.y, "#fde047", 12);
+            if (helpsPlayer) {
+              // Helpful bomb blast propels ball upward & toward the hoop!
+              var toHoopX = (baskarooState.hoop.x - ball.x);
+              ball.vx = Math.max(220, Math.min(520, toHoopX * 1.15));
+              ball.vy = -Math.max(360, Math.min(560, Math.abs(ball.vy) * 1.1 + 320));
+              baskarooState.popups.push({ x: b.x, y: b.y - 24, text: "🚀 BOMB BOOST!", color: "#34d399", life: 1.4 });
+            } else {
+              // Mischievous bomb blast knocks the ball off-course!
+              ball.vx = -Math.max(210, Math.abs(ball.vx) * 0.9);
+              ball.vy = -210;
+              baskarooState.popups.push({ x: b.x, y: b.y - 24, text: "💥 DUD BLAST!", color: "#fb7185", life: 1.4 });
+            }
+          }
+        }
+
+        // 3D Backboard collision
+        if (collideBaskarooSegment(ball, hoop.boardX, hoop.boardTop, hoop.boardX, hoop.boardBottom, 6, 0.85)) {
+          playBaskarooSound("bounce");
+          spawnBaskarooBurst(hoop.boardX - 4, ball.y, "#38bdf8", 6);
+        }
+
+        // Rim edges collision (left & right rim posts)
+        var rimPosts = [hoop.x - hoop.rimR, hoop.x + hoop.rimR];
+        for (var ri = 0; ri < rimPosts.length; ri++) {
+          var rpx = rimPosts[ri];
+          var rpy = hoop.y;
+          var rdx = ball.x - rpx;
+          var rdy = ball.y - rpy;
+          var rdist = Math.hypot(rdx, rdy);
+          if (rdist < BASKAROO_BALL_R + 4.5 && rdist > 0.001) {
+            var rnx = rdx / rdist;
+            var rny = rdy / rdist;
+            ball.x = rpx + rnx * (BASKAROO_BALL_R + 5);
+            ball.y = rpy + rny * (BASKAROO_BALL_R + 5);
+            var rvn = ball.vx * rnx + ball.vy * rny;
+            if (rvn < 0) {
+              ball.vx -= 1.72 * rvn * rnx;
+              ball.vy -= 1.72 * rvn * rny;
+              ball.hitRim = true;
+              playBaskarooSound("bounce");
+            }
+          }
+        }
+
+        // Swish / Basket Score Detection!
+        if (!ball.scored && ball.vy > 0 && prevY <= hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < hoop.rimR - 4) {
+          ball.scored = true;
+          hoop.netSwing = 1.0;
+          finishBaskarooShotAttempt("scored");
+        }
+
+        // Settle detection when ball stops rolling or flies out of time
+        var speedMag = Math.hypot(ball.vx, ball.vy);
+        if (!ball.scored && (ball.flightTime > 5.2 || (ball.flightTime > 0.9 && ball.y >= BASKAROO_FLOOR_Y - BASKAROO_BALL_R - 2 && speedMag < 45))) {
+          finishBaskarooShotAttempt("miss");
+        }
+      } else if (baskarooState.phase === "settled") {
+        baskarooState.phaseTimer += dt;
+        var ballS = baskarooState.ball;
+        ballS.vy += 640 * dt;
+        ballS.x += ballS.vx * dt;
+        ballS.y += ballS.vy * dt;
+        if (ballS.y + BASKAROO_BALL_R > BASKAROO_FLOOR_Y) {
+          ballS.y = BASKAROO_FLOOR_Y - BASKAROO_BALL_R;
+          ballS.vy = -Math.abs(ballS.vy) * 0.45;
+          ballS.vx *= 0.85;
+        }
+        if (baskarooState.phaseTimer >= 1.95) {
+          advanceBaskarooTurnOrFinish();
+        }
+      }
+
+      // Particles, confetti & popups
+      for (var pti = baskarooState.particles.length - 1; pti >= 0; pti--) {
+        var pt = baskarooState.particles[pti];
+        pt.life -= dt;
+        pt.vy += 240 * dt;
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        if (pt.life <= 0) baskarooState.particles.splice(pti, 1);
+      }
+      for (var cfi = baskarooState.confetti.length - 1; cfi >= 0; cfi--) {
+        var cf = baskarooState.confetti[cfi];
+        cf.life -= dt;
+        cf.vy += 280 * dt;
+        cf.x += cf.vx * dt;
+        cf.y += cf.vy * dt;
+        cf.rot += cf.vrot * dt;
+        if (cf.life <= 0 || cf.y > BASKAROO_CH + 24) baskarooState.confetti.splice(cfi, 1);
+      }
+      for (var uii = baskarooState.popups.length - 1; uii >= 0; uii--) {
+        var pop = baskarooState.popups[uii];
+        pop.life -= dt;
+        pop.y -= 26 * dt;
+        if (pop.life <= 0) baskarooState.popups.splice(uii, 1);
+      }
+    }
+
+    function drawBaskarooPlayerWithBaggyJersey(ctx, p, x, y, tNow, isActiveShooter) {
+      var bob = isActiveShooter ? Math.abs(Math.sin(tNow * 4.2)) * 3.5 : 0;
+      ctx.save();
+      ctx.translate(x, y - bob);
+
+      // Court shadow
+      ctx.fillStyle = "rgba(2, 6, 23, 0.5)";
+      ctx.beginPath();
+      ctx.ellipse(0, bob + 2, 24, 6.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Draw the exact chosen FlipChatPlay character & outfit from Setup at crisp full size!
+      var topH = 88;
+      if (typeof getTruearooCharacterSprite === "function") {
+        var spr = getTruearooCharacterSprite(p.characterIdx, p.outfitId, p.name);
+        if (spr && spr.loaded && spr.img.naturalWidth > 0) {
+          var scale = spr.isPet ? (spr.petKind === "gp" ? 1.48 : 1.38) : 1.34;
+          var dw = spr.drawW * scale;
+          var dh = spr.drawH * scale;
+          topH = spr.topH * scale;
+          ctx.drawImage(
+            spr.img,
+            -dw * spr.anchorX,
+            -dh * spr.anchorY,
+            dw,
+            dh
+          );
+        } else {
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.roundRect(-14, -52, 28, 42, 10);
+          ctx.fill();
+          ctx.fillStyle = "#f5c29b";
+          ctx.beginPath();
+          ctx.arc(0, -68, 16, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Crisp Nameplate Pill cleanly above chosen character
+      ctx.font = "900 10px 'Plus Jakarta Sans', sans-serif";
+      ctx.textAlign = "center";
+      var labelTxt = String(p.name || "Player").slice(0, 11);
+      var pillW = Math.max(46, ctx.measureText(labelTxt).width + 14);
+      var pillY = -topH - 18;
+      ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.roundRect(-pillW * 0.5, pillY, pillW, 16, 8);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#fde047";
+      ctx.fillText(labelTxt, 0, pillY + 11.5);
+
+      ctx.restore();
+    }
+
+    function drawBaskarooCartoonHand(ctx, x, y, rotRad, label, subLabel) {
+      ctx.save();
+      ctx.translate(x, y);
+
+      // Bold comic callout pill beside the cartoon glove hand
+      if (label) {
+        ctx.font = "900 12px 'Plus Jakarta Sans', sans-serif";
+        var w1 = ctx.measureText(label).width;
+        var w2 = subLabel ? ctx.measureText(subLabel).width : 0;
+        var boxW = Math.max(150, Math.max(w1, w2) + 26);
+        var boxH = subLabel ? 44 : 28;
+        var bx = -boxW * 0.5;
+        var by = -boxH - 28;
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, boxW, boxH, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText(label, 0, by + 18);
+        if (subLabel) {
+          ctx.fillStyle = "#ea580c";
+          ctx.font = "900 11px 'Plus Jakarta Sans', sans-serif";
+          ctx.fillText(subLabel, 0, by + 35);
+        }
+      }
+
+      // Classic 4-finger + thumb cartoon white glove with bold black outline
+      ctx.rotate(rotRad || 0);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#020617";
+      ctx.lineWidth = 3.8;
+      // Palm & wrist cuff
+      ctx.beginPath();
+      ctx.roundRect(-14, -6, 26, 22, 9);
+      ctx.fill();
+      ctx.stroke();
+      // Pointing index finger
+      ctx.beginPath();
+      ctx.roundRect(-12, -28, 9.5, 25, 4.8);
+      ctx.fill();
+      ctx.stroke();
+      // Three curled fingers side-by-side
+      ctx.beginPath();
+      ctx.roundRect(-2, -16, 7.5, 13, 3.8);
+      ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.roundRect(5.5, -14, 7.5, 12, 3.8);
+      ctx.fill(); ctx.stroke();
+      // Plump thumb on left
+      ctx.beginPath();
+      ctx.ellipse(-16, 2, 7.5, 5, -0.45, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Classic glove wrist cuff band & 3 knuckle lines
+      ctx.fillStyle = "#fde047";
+      ctx.beginPath();
+      ctx.roundRect(-13, 12, 24, 6.5, 3);
+      ctx.fill(); ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-5, -1); ctx.lineTo(-5, 7);
+      ctx.moveTo(1, -1); ctx.lineTo(1, 7);
+      ctx.moveTo(7, -1); ctx.lineTo(7, 7);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBaskarooBackboardAndHoop(ctx, hoop, pts, tNow) {
+      var bx = hoop.boardX;
+      var bt = hoop.boardTop;
+      var bb = hoop.boardBottom;
+      var bh = bb - bt;
+
+      // Support Stanchion
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(bx + 8, bt + 32, 34, 14);
+      ctx.fillRect(bx + 34, bt + 32, 16, BASKAROO_FLOOR_Y - (bt + 32));
+
+      // Super 3D Tempered-Glass Backboard with Neon Frame & Depth Extrusion
+      ctx.save();
+      ctx.fillStyle = "#0f172a";
+      ctx.beginPath();
+      ctx.roundRect(bx + 4, bt + 4, 16, bh, 5);
+      ctx.fill();
+
+      var bgG = ctx.createLinearGradient(bx - 4, bt, bx + 12, bb);
+      bgG.addColorStop(0, "rgba(224, 242, 254, 0.92)");
+      bgG.addColorStop(0.5, "rgba(56, 189, 248, 0.45)");
+      bgG.addColorStop(1, "rgba(15, 23, 42, 0.9)");
+      ctx.fillStyle = bgG;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 3;
+      ctx.shadowColor = "rgba(56, 189, 248, 0.75)";
+      ctx.shadowBlur = 14;
+      ctx.beginPath();
+      ctx.roundRect(bx - 4, bt, 14, bh, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Super 3D Points Plaque Mounted Above/On Backboard!
+      var plaqueW = 132;
+      var plaqueH = 44;
+      var px = bx - plaqueW * 0.5 - 8;
+      var py = bt - 50;
+      ctx.fillStyle = "#020617";
+      ctx.beginPath();
+      ctx.roundRect(px + 4, py + 5, plaqueW, plaqueH, 10);
+      ctx.fill();
+      var pGrad = ctx.createLinearGradient(px, py, px, py + plaqueH);
+      pGrad.addColorStop(0, "#fef08a");
+      pGrad.addColorStop(0.45, "#f97316");
+      pGrad.addColorStop(1, "#9a3412");
+      ctx.fillStyle = pGrad;
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.roundRect(px, py, plaqueW, plaqueH, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "900 10px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText("BASKET VALUE", px + plaqueW * 0.5, py + 15);
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 3.5;
+      var ptsTxt = "+" + Number(pts || 5000).toLocaleString() + " PTS";
+      ctx.font = "900 16px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+      ctx.strokeText(ptsTxt, px + plaqueW * 0.5, py + 35);
+      ctx.fillText(ptsTxt, px + plaqueW * 0.5, py + 35);
+      ctx.restore();
+
+      // Animated Swishing Net
+      var sw = Math.sin(tNow * 14) * hoop.netSwing * 10;
+      ctx.save();
+      ctx.strokeStyle = "rgba(248, 250, 252, 0.88)";
+      ctx.lineWidth = 2;
+      for (var ni = -3; ni <= 3; ni++) {
+        var topX = hoop.x + (ni / 3) * (hoop.rimR - 3);
+        var botX = hoop.x + (ni / 3) * (hoop.rimR * 0.54) + sw;
+        ctx.beginPath();
+        ctx.moveTo(topX, hoop.y + 2);
+        ctx.lineTo(botX, hoop.y + 34);
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.moveTo(hoop.x - hoop.rimR * 0.72 + sw * 0.5, hoop.y + 18);
+      ctx.lineTo(hoop.x + hoop.rimR * 0.72 + sw * 0.5, hoop.y + 18);
+      ctx.stroke();
+
+      // 3D Orange Rim
+      ctx.strokeStyle = "#ea580c";
+      ctx.lineWidth = 6.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(hoop.x - hoop.rimR, hoop.y);
+      ctx.lineTo(hoop.x + hoop.rimR, hoop.y);
+      ctx.stroke();
+      ctx.strokeStyle = "#fed7aa";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(hoop.x - hoop.rimR + 3, hoop.y - 1.5);
+      ctx.lineTo(hoop.x + hoop.rimR - 3, hoop.y - 1.5);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawBaskarooCanvas() {
+      var canvas = document.getElementById("baskaroo-canvas-0");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      var W = BASKAROO_CW;
+      var H = BASKAROO_CH;
+      var tNow = baskarooState.animTime;
+
+      ctx.save();
+      // 1. Stadium Arena Backdrop & Spotlights
+      var sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, "#050819");
+      sky.addColorStop(0.55, "#17143a");
+      sky.addColorStop(1, "#0f172a");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      for (var bi = 0; bi < 4; bi++) {
+        var bx = 95 + bi * 220;
+        var sweep = Math.sin(tNow * 1.1 + bi * 1.4) * 70;
+        var bg = ctx.createLinearGradient(bx, 0, bx + sweep, BASKAROO_FLOOR_Y);
+        bg.addColorStop(0, bi % 2 === 0 ? "rgba(251,146,60,0.16)" : "rgba(56,189,248,0.14)");
+        bg.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.moveTo(bx - 16, 0); ctx.lineTo(bx + 16, 0);
+        ctx.lineTo(bx + sweep + 85, BASKAROO_FLOOR_Y);
+        ctx.lineTo(bx + sweep - 85, BASKAROO_FLOOR_Y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // 2. Curved Stadium Stands + Cheering Crowd
+      for (var tier = 0; tier < 2; tier++) {
+        var ty = 148 + tier * 24;
+        ctx.fillStyle = tier === 0 ? "rgba(30, 27, 75, 0.78)" : "rgba(15, 23, 42, 0.9)";
+        ctx.beginPath();
+        ctx.moveTo(0, ty + 10);
+        ctx.quadraticCurveTo(W * 0.5, ty - 12, W, ty + 10);
+        ctx.lineTo(W, ty + 34);
+        ctx.lineTo(0, ty + 34);
+        ctx.closePath();
+        ctx.fill();
+      }
+      var excite = (baskarooState.phase === "settled") ? 9.5 : ((baskarooState.phase === "flying") ? 5.5 : 3.2);
+      for (var si = 0; si < baskarooState.spectators.length; si++) {
+        var sp = baskarooState.spectators[si];
+        var bob = Math.abs(Math.sin(tNow * (baskarooState.phase === "settled" ? 9 : 4.2) + sp.phase)) * excite;
+        var waveArm = Math.sin(tNow * 8 + sp.phase) * 4;
+        var sc = sp.scale;
+        var sx = sp.x;
+        var sy = sp.y - bob;
+
+        // Waving cheering arms & colorful pom-poms!
+        ctx.strokeStyle = sp.skin;
+        ctx.lineWidth = 2.2 * sc;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(sx - 5 * sc, sy + 2 * sc); ctx.lineTo(sx - 9 * sc, sy - 6 * sc + waveArm * 0.5);
+        ctx.moveTo(sx + 5 * sc, sy + 2 * sc); ctx.lineTo(sx + 9 * sc, sy - 6 * sc - waveArm * 0.5);
+        ctx.stroke();
+        if (sp.hasPom) {
+          ctx.fillStyle = sp.shirt;
+          ctx.beginPath();
+          ctx.arc(sx + 9 * sc, sy - 7 * sc - waveArm * 0.5, 3 * sc, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Jersey torso
+        ctx.fillStyle = sp.shirt;
+        ctx.beginPath();
+        ctx.roundRect(sx - 5.5 * sc, sy, 11 * sc, 9 * sc, 3);
+        ctx.fill();
+
+        // Caricature Head + Hair/Cap + Goofy Eyes & Big Cheer Smile!
+        var hy = sy - 5.5 * sc;
+        ctx.fillStyle = sp.skin;
+        ctx.beginPath();
+        ctx.arc(sx, hy, 5.2 * sc, 0, Math.PI * 2);
+        ctx.fill();
+        if (sp.hasCap) {
+          ctx.fillStyle = sp.shirt;
+          ctx.beginPath();
+          ctx.arc(sx, hy - 1.8 * sc, 5.4 * sc, Math.PI, 0);
+          ctx.fill();
+          ctx.fillRect(sx - 6 * sc, hy - 2.6 * sc, 9 * sc, 1.8 * sc);
+        } else {
+          ctx.fillStyle = sp.hair || "#0f172a";
+          ctx.beginPath();
+          ctx.arc(sx, hy - 2.2 * sc, 4.8 * sc, Math.PI, 0);
+          ctx.fill();
+        }
+        // Tiny cartoon eyes
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(sx - 1.8 * sc, hy - 0.5 * sc, 0.9 * sc, 0, Math.PI * 2);
+        ctx.arc(sx + 1.8 * sc, hy - 0.5 * sc, 0.9 * sc, 0, Math.PI * 2);
+        ctx.fill();
+        // Big caricature smile or cheering "O" mouth
+        if (sp.expr === 1 || baskarooState.phase === "settled") {
+          ctx.fillStyle = "#9f1239";
+          ctx.beginPath();
+          ctx.ellipse(sx, hy + 2.2 * sc, 1.6 * sc, 1.9 * sc, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.strokeStyle = "#9f1239";
+          ctx.lineWidth = 1.2 * sc;
+          ctx.beginPath();
+          ctx.arc(sx, hy + 1.2 * sc, 2.2 * sc, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
+      }
+
+      // 3. Continuously Scrolling Courtside FlipChatPlay.com LED Marquee Ribbon!
+      ctx.save();
+      ctx.fillStyle = "#090d1f";
+      ctx.fillRect(0, 194, W, 24);
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0, 194, W, 24);
+      ctx.beginPath();
+      ctx.rect(0, 194, W, 24);
+      ctx.clip();
+      ctx.textAlign = "left";
+      ctx.font = "900 12.5px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillStyle = "#fde047";
+      var marqueeMsg = "🏀  FLIPCHATPLAY.COM  ★  BASKAROO STADIUM HOOPS  ★  DRAIN THE BANK SHOT!   ";
+      var msgW = ctx.measureText(marqueeMsg).width || 480;
+      var scrollOffset = (tNow * 68) % msgW;
+      for (var mx = -scrollOffset; mx < W + msgW; mx += msgW) {
+        ctx.fillText(marqueeMsg, mx, 210.5);
+      }
+      ctx.restore();
+
+      // 4. Hardwood Basketball Court Floor
+      var courtG = ctx.createLinearGradient(0, BASKAROO_FLOOR_Y, 0, H);
+      courtG.addColorStop(0, "#d97706");
+      courtG.addColorStop(0.35, "#b45309");
+      courtG.addColorStop(1, "#78350f");
+      ctx.fillStyle = courtG;
+      ctx.fillRect(0, BASKAROO_FLOOR_Y, W, H - BASKAROO_FLOOR_Y);
+      ctx.strokeStyle = "rgba(254, 243, 199, 0.7)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(0, BASKAROO_FLOOR_Y);
+      ctx.lineTo(W, BASKAROO_FLOOR_Y);
+      ctx.stroke();
+
+      // Stylish FlipChatPlay.com Court Center Emblem (centered cleanly inside badge!)
+      ctx.save();
+      var badgeW = 258;
+      var badgeH = 34;
+      var badgeX = W * 0.5 - badgeW * 0.5;
+      var badgeY = BASKAROO_FLOOR_Y + 11;
+      var embG = ctx.createLinearGradient(badgeX, badgeY, badgeX + badgeW, badgeY + badgeH);
+      embG.addColorStop(0, "#0f172a");
+      embG.addColorStop(0.5, "#1e1b4b");
+      embG.addColorStop(1, "#0f172a");
+      ctx.fillStyle = embG;
+      ctx.strokeStyle = "#fb923c";
+      ctx.lineWidth = 2.2;
+      ctx.shadowColor = "rgba(249, 115, 22, 0.45)";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.roundRect(badgeX, badgeY, badgeW, badgeH, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#fde047";
+      ctx.font = "900 13.5px 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.fillText("🏀  FLIPCHATPLAY.COM  🏀", W * 0.5, badgeY + 22);
+      ctx.restore();
+
+      // 5. Mini-Golf Obstacles (Trampoline Pads, Bank Walls, Spinners, Bumpers)
+      for (var pi = 0; pi < baskarooState.pads.length; pi++) {
+        var pad = baskarooState.pads[pi];
+        ctx.fillStyle = pad.color;
+        ctx.beginPath();
+        ctx.roundRect(pad.x, pad.y, pad.w, pad.h, 8);
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "900 9px sans-serif";
+        ctx.fillText("BOUNCE!", pad.x + pad.w * 0.5, pad.y + 11.5);
+      }
+
+      for (var wi = 0; wi < baskarooState.walls.length; wi++) {
+        var w = baskarooState.walls[wi];
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 14;
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1 + 2); ctx.lineTo(w.x2, w.y2 + 2); ctx.stroke();
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1 - 2); ctx.lineTo(w.x2, w.y2 - 2); ctx.stroke();
+        if (w.isSeeSaw) {
+          ctx.fillStyle = "#fde047";
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(w.cx, w.cy, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      for (var spi = 0; spi < baskarooState.spinners.length; spi++) {
+        var sp = baskarooState.spinners[spi];
+        var sx1 = sp.x - Math.cos(sp.angle) * sp.len;
+        var sy1 = sp.y - Math.sin(sp.angle) * sp.len;
+        var sx2 = sp.x + Math.cos(sp.angle) * sp.len;
+        var sy2 = sp.y + Math.sin(sp.angle) * sp.len;
+        ctx.strokeStyle = sp.color;
+        ctx.lineWidth = 11;
+        ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(sx1, sy1); ctx.lineTo(sx2, sy2); ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, 9, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // 5c. 3D Cartoon Bombs (Explode on Hit -> Sometimes Help, Sometimes Hurt!)
+      for (var bi2 = 0; bi2 < baskarooState.bumpers.length; bi2++) {
+        var b = baskarooState.bumpers[bi2];
+        if (b.exploded) continue;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        // Metal fuse cap
+        ctx.fillStyle = "#64748b";
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-6, -b.r - 4, 12, 7, 2);
+        ctx.fill(); ctx.stroke();
+        // Curved fuse & flickering spark
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(0, -b.r - 4);
+        ctx.quadraticCurveTo(8, -b.r - 12, 12, -b.r - 8);
+        ctx.stroke();
+        var spR = 3.5 + Math.abs(Math.sin(tNow * 18 + bi2)) * 3.5;
+        ctx.fillStyle = (Math.floor(tNow * 14 + bi2) % 2 === 0) ? "#fde047" : "#f97316";
+        ctx.beginPath(); ctx.arc(12, -b.r - 8, spR, 0, Math.PI * 2); ctx.fill();
+        // Glossy 3D spherical bomb body
+        var bg2 = ctx.createRadialGradient(-b.r * 0.35, -b.r * 0.35, 3, 0, 0, b.r);
+        bg2.addColorStop(0, "#64748b");
+        bg2.addColorStop(0.35, "#1e293b");
+        bg2.addColorStop(0.82, "#020617");
+        bg2.addColorStop(1, b.color || "#f43f5e");
+        ctx.fillStyle = bg2;
+        ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = b.color || "#fb7185";
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 13px 'Orbitron', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("💣", 0, 5);
+        ctx.restore();
+      }
+
+      // 6. Super 3D Backboard & Hoop with Points
+      drawBaskarooBackboardAndHoop(ctx, baskarooState.hoop, baskarooState.roundPoints, tNow);
+
+      // 7. Chosen Character (Full Upright Sprite in Chosen Outfit)
+      var curP = baskarooState.players[baskarooState.currentTurnIdx];
+      if (curP) {
+        drawBaskarooPlayerWithBaggyJersey(ctx, curP, BASKAROO_SHOOTER_X, BASKAROO_FLOOR_Y, tNow, true);
+      }
+
+      // 7b. Large Flashing 10-Second Countdown Over Player's Left Shoulder!
+      if (baskarooState.phase === "aiming") {
+        var remSec = Math.ceil(baskarooState.shotClockLeft);
+        if (remSec <= 10 && remSec >= 1) {
+          var flashAlpha = 0.65 + 0.35 * Math.abs(Math.sin(tNow * 10));
+          var pulseScale = 1 + 0.14 * Math.abs(Math.sin(tNow * 9));
+          ctx.save();
+          ctx.translate(BASKAROO_SHOOTER_X - 52, BASKAROO_FLOOR_Y - 122);
+          ctx.scale(pulseScale, pulseScale);
+          ctx.globalAlpha = flashAlpha;
+          ctx.textAlign = "center";
+          ctx.font = "900 44px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+          ctx.lineWidth = 6;
+          ctx.strokeStyle = "#020617";
+          ctx.strokeText(String(remSec), 0, 0);
+          ctx.fillStyle = remSec <= 5 ? "#fb7185" : "#fde047";
+          ctx.shadowColor = remSec <= 5 ? "rgba(244,63,94,0.85)" : "rgba(250,204,21,0.85)";
+          ctx.shadowBlur = 18;
+          ctx.fillText(String(remSec), 0, 0);
+          ctx.restore();
+        }
+      }
+
+      // 8. Aim Trajectory Arc Preview (when ready or aiming)
+      if (baskarooState.phase === "aiming" || baskarooState.phase === "ready") {
+        var rad = (baskarooState.aimAngleDeg * Math.PI) / 180;
+        var spd = 420 + (baskarooState.aimPower / 100) * 560;
+        var vx0 = Math.cos(rad) * spd;
+        var vy0 = Math.sin(rad) * spd;
+        var bx0 = BASKAROO_SHOOTER_X + 28;
+        var by0 = BASKAROO_FLOOR_Y - 64;
+        ctx.fillStyle = baskarooState.phase === "aiming" ? "rgba(253, 224, 71, 0.9)" : "rgba(148, 163, 184, 0.45)";
+        for (var ti = 1; ti <= 10; ti++) {
+          var tStep = ti * 0.055;
+          var px = bx0 + vx0 * tStep;
+          var py = by0 + vy0 * tStep + 0.5 * 640 * tStep * tStep;
+          if (py > BASKAROO_FLOOR_Y) break;
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(2, 5.2 - ti * 0.3), 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Round 1 Interactive Cartoon Gloved-Hand Tutorial (for first-round players!)
+      var isRoundOneTut = (baskarooState.courseIdx === 0 || (gameState.enabled && parseInt(gameState.currentRound, 10) === 1));
+      if (isRoundOneTut) {
+        if (baskarooState.phase === "ready") {
+          var pulseY = Math.sin(tNow * 6) * 5;
+          drawBaskarooCartoonHand(
+            ctx,
+            W - 145,
+            BASKAROO_FLOOR_Y - 26 + pulseY,
+            2.35,
+            "TAP START BELOW!",
+            "Starts your Shot Clock"
+          );
+        } else if (baskarooState.phase === "aiming" && baskarooState.showAimGuide) {
+          var dragProg = (tNow * 0.75) % 1;
+          var pullX = BASKAROO_SHOOTER_X + 20 - dragProg * 42;
+          var pullY = BASKAROO_FLOOR_Y - 56 + dragProg * 30;
+          ctx.save();
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 3;
+          ctx.setLineDash([6, 5]);
+          ctx.beginPath();
+          ctx.moveTo(BASKAROO_SHOOTER_X + 28, BASKAROO_FLOOR_Y - 64);
+          ctx.lineTo(pullX, pullY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+          drawBaskarooCartoonHand(
+            ctx,
+            pullX + 95,
+            pullY - 38,
+            -0.35,
+            "DRAG BACK, AIM &",
+            "RELEASE TO SHOOT!"
+          );
+        }
+      }
+
+      // 9. Basketball Trail + 3D Orange Basketball
+      for (var tri = 0; tri < baskarooState.trail.length; tri++) {
+        var tr = baskarooState.trail[tri];
+        ctx.fillStyle = "rgba(251, 146, 60, " + ((tri + 1) / baskarooState.trail.length * 0.32).toFixed(2) + ")";
+        ctx.beginPath();
+        ctx.arc(tr.x, tr.y, BASKAROO_BALL_R * 0.72, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      var ball = baskarooState.ball;
+      ctx.save();
+      ctx.translate(ball.x, ball.y);
+      ctx.rotate(ball.rot);
+      var ballG = ctx.createRadialGradient(-4, -5, 2, 0, 0, BASKAROO_BALL_R);
+      ballG.addColorStop(0, "#fed7aa");
+      ballG.addColorStop(0.35, "#f97316");
+      ballG.addColorStop(1, "#7c2d12");
+      ctx.fillStyle = ballG;
+      ctx.beginPath();
+      ctx.arc(0, 0, BASKAROO_BALL_R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#1e293b";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(-BASKAROO_BALL_R, 0); ctx.lineTo(BASKAROO_BALL_R, 0);
+      ctx.moveTo(0, -BASKAROO_BALL_R); ctx.lineTo(0, BASKAROO_BALL_R);
+      ctx.stroke();
+      ctx.restore();
+
+      // Live Shot Clock Box Top-Right
+      var clkSec = Math.ceil(baskarooState.shotClockLeft);
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#020617";
+      ctx.strokeStyle = (baskarooState.phase === "aiming" && clkSec <= 5) ? "#ef4444" : "#38bdf8";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(W - 94, 10, 80, 56, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "900 8.5px 'Orbitron', sans-serif";
+      ctx.fillText("SHOT CLOCK", W - 54, 24);
+      ctx.fillStyle = (baskarooState.phase === "aiming" && clkSec <= 5) ? "#f87171" : "#fde047";
+      ctx.font = "900 22px 'Orbitron', sans-serif";
+      ctx.fillText(clkSec + "s", W - 54, 52);
+      ctx.restore();
+
+      // Particles, Confetti, Popups
+      for (var k = 0; k < baskarooState.particles.length; k++) {
+        var par = baskarooState.particles[k];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, par.life / par.maxLife);
+        ctx.fillStyle = par.color;
+        ctx.beginPath(); ctx.arc(par.x, par.y, par.r, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      for (var c = 0; c < baskarooState.confetti.length; c++) {
+        var cf2 = baskarooState.confetti[c];
+        ctx.save();
+        ctx.translate(cf2.x, cf2.y);
+        ctx.rotate(cf2.rot);
+        ctx.fillStyle = cf2.color;
+        ctx.fillRect(-cf2.w * 0.5, -cf2.h * 0.5, cf2.w, cf2.h);
+        ctx.restore();
+      }
+      for (var u2 = 0; u2 < baskarooState.popups.length; u2++) {
+        var pp = baskarooState.popups[u2];
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pp.life / 0.5);
+        ctx.font = "900 17px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 4;
+        ctx.strokeText(pp.text, pp.x, pp.y);
+        ctx.fillStyle = pp.color;
+        ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.restore();
+      }
+
+      ctx.restore();
+    }
+
+    function stepBaskarooLoop(ts) {
+      if (!isBaskarooActive()) {
+        baskarooState.rafId = null;
+        return;
+      }
+      if (!baskarooState.lastTs) baskarooState.lastTs = ts;
+      var dt = Math.min(0.05, Math.max(0.001, (ts - baskarooState.lastTs) / 1000));
+      baskarooState.lastTs = ts;
+
+      stepBaskarooPhysics(dt);
+      drawBaskarooCanvas();
+      baskarooState.rafId = requestAnimationFrame(stepBaskarooLoop);
+    }
+
+    function bindBaskarooCanvasInput() {
+      var canvas = document.getElementById("baskaroo-canvas-0");
+      if (!canvas || canvas.dataset.baskarooBound === "1") return;
+      canvas.dataset.baskarooBound = "1";
+
+      function toCanvasCoords(ev) {
+        var rect = canvas.getBoundingClientRect();
+        var clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+        var clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        return {
+          x: ((clientX - rect.left) / Math.max(1, rect.width)) * BASKAROO_CW,
+          y: ((clientY - rect.top) / Math.max(1, rect.height)) * BASKAROO_CH
+        };
+      }
+
+      function onAimMove(ev) {
+        if (!baskarooState.isDraggingAim || baskarooState.phase !== "aiming") return;
+        var pt = toCanvasCoords(ev);
+        var bx = BASKAROO_SHOOTER_X + 28;
+        var by = BASKAROO_FLOOR_Y - 64;
+        var dx = pt.x - bx;
+        var dy = pt.y - by;
+        // Support slingshot pull-back (left/down of ball) AND direct forward aim
+        var aimX = dx < -6 ? -dx : dx;
+        var aimY = dx < -6 ? -dy : dy;
+        if (aimX > 8) {
+          baskarooState.hasDraggedAim = true;
+          var deg = (Math.atan2(aimY, aimX) * 180) / Math.PI;
+          baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, Math.round(deg)));
+          var dist = Math.hypot(aimX, aimY);
+          baskarooState.aimPower = Math.max(30, Math.min(100, Math.round((dist / 220) * 100)));
+          updateBaskarooHudUI();
+        }
+      }
+
+      canvas.addEventListener("pointerdown", function(ev) {
+        if (baskarooState.phase === "ready") startBaskarooTurnClock();
+        if (baskarooState.phase !== "aiming") return;
+        baskarooState.showAimGuide = false;
+        try { localStorage.setItem("nellieb_baskaroo_aim_seen", "1"); } catch (e) {}
+        baskarooState.isDraggingAim = true;
+        baskarooState.hasDraggedAim = false;
+        onAimMove(ev);
+      });
+      window.addEventListener("pointermove", onAimMove);
+      window.addEventListener("pointerup", function() {
+        var shouldShoot = Boolean(baskarooState.isDraggingAim && baskarooState.hasDraggedAim && baskarooState.phase === "aiming");
+        baskarooState.isDraggingAim = false;
+        baskarooState.hasDraggedAim = false;
+        if (shouldShoot) {
+          shootBaskarooBall();
+        }
+      });
+    }
+
+    function openBaskarooSetupFromCard() {
+      stopBaskarooLoop();
+      if (typeof openGameDetailModal === "function") {
+        openGameDetailModal("baskaroo", false);
+      }
+    }
+
+    function updateBaskarooHudUI() {
+      var roundPill = document.getElementById("baskaroo-round-pill");
+      var ptsPill = document.getElementById("baskaroo-pts-pill");
+      var clockPill = document.getElementById("baskaroo-clock-pill");
+      var upNextPill = document.getElementById("baskaroo-upnext-pill");
+      var promptEl = document.getElementById("baskaroo-prompt-banner");
+      var startBtn = document.getElementById("baskaroo-start-btn");
+      var aimGroup = document.getElementById("baskaroo-aim-controls");
+      var nextBtn = document.getElementById("baskaroo-next-round-btn");
+      var nextLbl = document.getElementById("baskaroo-next-round-label");
+
+      if (roundPill) {
+        roundPill.innerText = gameState.enabled
+          ? tFmt("roundOfUpperFmt", { cur: gameState.currentRound || 1, tot: gameState.totalRounds || 5 })
+          : t("plaqueChillModeUpper");
+      }
+      if (ptsPill) {
+        ptsPill.innerText = "+" + (baskarooState.roundPoints || 5000).toLocaleString() + " " + t("ptsSuffix");
+      }
+      if (clockPill) {
+        var sLeft = Math.ceil(baskarooState.shotClockLeft);
+        clockPill.innerText = "⏱️ " + sLeft + "s";
+      }
+      if (upNextPill) {
+        var curTurnP = baskarooState.players[baskarooState.currentTurnIdx];
+        var nextTurnP = baskarooState.players[baskarooState.currentTurnIdx + 1];
+        if (baskarooState.phase === "round_done") {
+          upNextPill.innerText = "🏆 " + (baskarooState.players.filter(function(pl) { return pl.madeShot; }).map(function(pl) { return pl.name; }).join(", ") || t("baskarooNextRoundBtn"));
+        } else if (nextTurnP) {
+          upNextPill.innerText = "👉 Up Next: " + nextTurnP.name;
+        } else if (curTurnP) {
+          upNextPill.innerText = "🏀 " + curTurnP.name + " (" + (baskarooState.currentTurnIdx + 1) + "/" + baskarooState.players.length + ")";
+        }
+      }
+      if (promptEl) {
+        var curP2 = baskarooState.players[baskarooState.currentTurnIdx];
+        promptEl.innerText = baskarooState.commentaryText || ("🏀 " + (curP2 ? curP2.name : "Player 1"));
+      }
+
+      var isReady = (baskarooState.phase === "ready");
+      var isAiming = (baskarooState.phase === "aiming");
+      var isDone = (baskarooState.phase === "round_done");
+      if (startBtn) startBtn.classList.toggle("hidden", !isReady);
+      if (aimGroup) aimGroup.classList.toggle("hidden", !isAiming);
+      if (nextBtn) nextBtn.classList.toggle("hidden", !isDone);
+      if (nextLbl) {
+        var isFinal = Boolean(gameState.enabled && gameState.currentRound >= gameState.totalRounds);
+        nextLbl.innerText = isFinal ? t("baskarooFinalWinnerBtn") : t("baskarooNextRoundBtn");
+      }
+      var angEl = document.getElementById("baskaroo-aim-readout");
+      if (angEl) {
+        angEl.innerText = Math.abs(Math.round(baskarooState.aimAngleDeg)) + "° • " + Math.round(baskarooState.aimPower) + "%";
+      }
+    }
+
+    function renderBaskarooCardSurface(index) {
+      var pts = baskarooState.roundPoints || 5000;
+      var roundText = gameState.enabled
+        ? tFmt("roundOfUpperFmt", { cur: gameState.currentRound || 1, tot: gameState.totalRounds || 5 })
+        : t("plaqueChillModeUpper");
+      return '<div class="card-container baskaroo-card-perspective w-full">' +
+        '<div id="baskaroo-card-frame" class="baskaroo-card-frame rounded-3xl p-2.5 sm:p-3.5 text-white flex flex-col gap-2 relative select-none">' +
+          '<div class="baskaroo-header-row flex flex-wrap items-center justify-between gap-1.5 text-xs">' +
+            '<div class="flex items-center gap-1.5 flex-wrap min-w-0">' +
+              '<span class="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-300 text-slate-950 font-black text-[10px] uppercase tracking-wider shadow-sm shrink-0">🏀 BASKAROO!</span>' +
+              '<span id="baskaroo-round-pill" class="px-2 py-0.5 rounded-full bg-indigo-500/30 border border-cyan-300/60 text-cyan-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">' + escapeHtml(roundText) + '</span>' +
+              '<span id="baskaroo-pts-pill" class="px-2.5 py-0.5 rounded-full bg-orange-400/20 border border-orange-300/75 text-orange-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">+' + pts.toLocaleString() + ' ' + escapeHtml(t("ptsSuffix")) + '</span>' +
+              '<span id="baskaroo-clock-pill" class="px-2 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/65 text-cyan-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">⏱️ ' + Math.ceil(baskarooState.shotClockLeft || 15) + 's</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
+              '<span id="baskaroo-upnext-pill" class="px-2.5 py-0.5 rounded-full bg-amber-400/25 border border-amber-300/80 text-amber-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">👉 Up Next: Player 2</span>' +
+              '<button type="button" onclick="event.stopPropagation(); shareFlipChatPlay(\'baskaroo\')" class="btn-3d-metallic-purple px-2 py-0.5 rounded-lg font-black text-[10px] inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">' +
+                '<i class="fa-solid fa-share-nodes text-pink-200"></i>' +
+                '<span class="i18n-share-word">' + escapeHtml(t("shareWord")) + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="baskaroo-arena-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
+            '<canvas id="baskaroo-canvas-0" width="' + BASKAROO_CW + '" height="' + BASKAROO_CH + '" class="baskaroo-canvas-el w-full h-auto block rounded-xl"></canvas>' +
+          '</div>' +
+
+          '<div class="baskaroo-control-deck rounded-2xl px-2.5 py-2 bg-slate-950/90 border border-orange-400/45 flex flex-wrap items-center justify-between gap-2">' +
+            '<div id="baskaroo-prompt-banner" class="text-xs sm:text-sm font-black text-amber-200 truncate flex-1 min-w-[150px] text-left"></div>' +
+            '<div class="flex items-center gap-1.5 shrink-0 ml-auto flex-wrap">' +
+              '<button type="button" id="baskaroo-start-btn" onclick="event.stopPropagation(); startBaskarooTurnClock()" class="baskaroo-start-btn min-h-[40px] px-4 sm:px-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
+                '<i class="fa-solid fa-play"></i>' +
+                '<span>' + escapeHtml(t("baskarooStartClockBtn")) + '</span>' +
+              '</button>' +
+              '<div id="baskaroo-aim-controls" class="hidden flex items-center gap-1">' +
+                '<span id="baskaroo-aim-readout" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-[11px] font-black text-cyan-200 tabular-nums">🎯 42° • 72%</span>' +
+              '</div>' +
+              '<button type="button" id="baskaroo-next-round-btn" onclick="event.stopPropagation(); nextBaskarooRoundOrCelebrate()" class="hidden baskaroo-deck-btn btn-3d-metallic-emerald min-h-[40px] px-4 sm:px-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
+                '<i class="fa-solid fa-forward"></i>' +
+                '<span id="baskaroo-next-round-label">' + escapeHtml(t("baskarooNextRoundBtn")) + '</span>' +
+              '</button>' +
+              '<button type="button" id="baskaroo-setup-btn" onclick="event.stopPropagation(); openBaskarooSetupFromCard()" class="baskaroo-deck-btn btn-3d-metallic-blue min-h-[40px] px-3 rounded-xl font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
+                '<i class="fa-solid fa-sliders"></i>' +
+                '<span>' + escapeHtml(t("knockSetupBtn")) + '</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function updateBaskarooControlsUI() {
+      var bar = document.getElementById("baskaroo-control-bar");
+      var bkActive = isBaskarooActive();
+      if (bar) {
+        bar.classList.toggle("hidden", !bkActive || isTopMenuCollapsed);
+      }
+      var barStatus = document.getElementById("baskaroo-bar-status");
+      if (barStatus) barStatus.innerText = t("baskarooBarHint");
+      var cPill = document.getElementById("baskaroo-bar-course-pill");
+      if (cPill) cPill.innerText = tFmt("baskarooCourseFmt", { num: (baskarooState.courseIdx || 0) + 1, name: baskarooState.courseName || "Twin Bank Bumpers" });
+      var rLbl = document.getElementById("baskaroo-reset-court-label");
+      if (rLbl) rLbl.innerText = t("baskarooNewShotBtn");
+      var sLbl = document.getElementById("baskaroo-bar-setup-label");
+      if (sLbl) sLbl.innerText = t("knockSetupBtn");
+      var pBadge = document.getElementById("baskaroo-portrait-badge");
+      if (pBadge) pBadge.innerText = t("baskarooPortraitBadge");
+      var pHead = document.getElementById("baskaroo-portrait-heading");
+      if (pHead) pHead.innerText = t("baskarooPortraitHeading");
+      var pBody = document.getElementById("baskaroo-portrait-body");
+      if (pBody) pBody.innerHTML = t("baskarooPortraitBody");
+      var pBtn = document.getElementById("baskaroo-portrait-dismiss-label");
+      if (pBtn) pBtn.innerText = t("baskarooPortraitDismiss");
     }
 
     var KNOCKAROO_DOOR_PALETTES = [
@@ -32716,6 +35027,10 @@
         gameState.truearooMode = false;
         if (typeof stopTruearooLoop === "function") stopTruearooLoop();
       }
+      if (gameState.baskarooMode) {
+        gameState.baskarooMode = false;
+        if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
+      }
       if (lingoState.enabled) {
         lingoState.enabled = false;
         saveLingoState();
@@ -32804,6 +35119,17 @@
         if (typeof initTruearooRound === "function") initTruearooRound(true, true);
         renderTopicCards();
         showToast("🎪 Truearoo! Round 1 started!", "success");
+        return;
+      }
+      if (isBaskarooActive()) {
+        cardCountView = 1;
+        updateGameModeUI();
+        closeWinnerCelebrationModal(true);
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        if (typeof initBaskarooRound === "function") initBaskarooRound(true);
+        renderTopicCards();
+        showToast("🏀 Baskaroo! Round 1 started!", "success");
         return;
       }
       updateGameModeUI();
@@ -34153,7 +36479,9 @@
           gameState.mazarooMode = false;
           gameState.bouncarooMode = false;
           gameState.truearooMode = false;
+          gameState.baskarooMode = false;
           if (typeof stopTruearooLoop === "function") stopTruearooLoop();
+          if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
           if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
           if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
           if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
@@ -34350,7 +36678,9 @@
       { mode: "bouncaroo", trackStep: 1, trackTotal: 2, targets: ["#bouncaroo-control-bar", "#main-setup-cta-btn", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "bouncaroo", trackStep: 2, trackTotal: 2, requireMode: "bouncaroo", targets: ["#topics-grid", "#bouncaroo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "truearoo", trackStep: 1, trackTotal: 2, targets: ["#truearoo-control-bar", "#main-setup-cta-btn", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
-      { mode: "truearoo", trackStep: 2, trackTotal: 2, requireMode: "truearoo", targets: ["#topics-grid", "#truearoo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] }
+      { mode: "truearoo", trackStep: 2, trackTotal: 2, requireMode: "truearoo", targets: ["#topics-grid", "#truearoo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "baskaroo", trackStep: 1, trackTotal: 2, targets: ["#baskaroo-control-bar", "#main-setup-cta-btn", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "baskaroo", trackStep: 2, trackTotal: 2, requireMode: "baskaroo", targets: ["#topics-grid", "#baskaroo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] }
     ];
 
     var TUTORIAL_SPOTLIGHT_DATA = {
@@ -34554,6 +36884,26 @@
             "The wrong side snaps and drops losers straight into the pit while winners split the <strong>20,000 PTS Round Pot</strong> equally (customizable in Setup)!",
             "Tap <strong>Flip Next Round</strong> to flip a fresh question card, with no timer needed, until the Final Winner celebrates!"
           ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Suit Up & Start Your Shot Clock!",
+          title: "1 - Baskaroo! Stadium Bank-Shot Basketball",
+          steps: [
+            "Your chosen characters wear <strong>baggy name jerseys</strong> inside the <strong>FlipChatPlay.com Stadium</strong>!",
+            "Tap <strong>Start</strong> to ignite your <strong>Shot Clock</strong>, then drag on the court (or use Angle & Power) to aim a mini-golf bank shot!",
+            "Every round swaps in a brand-new obstacle court with bumpers, spinners, or bounce pads!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Drain the 3D Backboard Points!",
+          title: "2 - Bank It Home & Beat the Prior Shot",
+          steps: [
+            "Sink the basketball into the hoop to win the <strong>3D Backboard Round Points</strong>!",
+            "After each shot, the Jumbotron reacts to the prior attempt and calls up the next player!",
+            "Anyone who drains it scores the round points—after all players shoot, celebrate the Round & Final Winner!"
+          ]
         }
       ],
       es: [
@@ -34755,6 +37105,26 @@
             "Cuando el último jugador elige, ambos trapecios se balancean dramáticamente frente al público.",
             "Los equivocados caen al foso y desaparecen, mientras los aciertos reparten el <strong>Pozo de 20,000 PTS</strong> por igual (ajustable en Opciones).",
             "Toca <strong>Voltear Siguiente Ronda</strong> para pasar a la nueva pregunta sin temporizador."
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "¡Ponte tu Camiseta y Empieza!",
+          title: "1 - Baskaroo! Básquet Minigolf en Estadio",
+          steps: [
+            "¡Tus personajes usan <strong>camisetas holgadas con su nombre</strong> en el estadio <strong>FlipChatPlay.com</strong>!",
+            "Pulsa <strong>Iniciar</strong> para activar el <strong>Reloj de Tiro</strong> y arrastra en la cancha para apuntar.",
+            "¡Cada ronda trae una nueva cancha con obstáculos de minigolf!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "¡Encesta los Puntos 3D!",
+          title: "2 - ¡Tiro con Rebote y Comentario!",
+          steps: [
+            "¡Encesta el balón para ganar los <strong>Puntos 3D del Tablero</strong>!",
+            "La pantalla comenta el tiro anterior y llama al siguiente jugador.",
+            "¡Todos los que encesten suman puntos antes de coronar al ganador!"
           ]
         }
       ],
@@ -34958,6 +37328,26 @@
             "Les perdants tombent dans la fosse tandis que les gagnants partagent les <strong>20 000 PTS</strong> (modifiable en Options).",
             "Touchez <strong>Manche Suivante</strong> pour retourner une nouvelle carte sans chrono !"
           ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Enfilez votre Maillot et Tirez !",
+          title: "1 - Baskaroo! Basket Mini-Golf en Stade",
+          steps: [
+            "Vos personnages portent des <strong>maillots amples à leur nom</strong> au stade <strong>FlipChatPlay.com</strong> !",
+            "Touchez <strong>Démarrer</strong> pour lancer le <strong>Chrono de Tir</strong>, puis glissez pour viser.",
+            "Chaque manche change de parcours avec de nouveaux obstacles !"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Marquez les Points 3D !",
+          title: "2 - Rebond, Panier & Commentaires !",
+          steps: [
+            "Marquez le panier pour gagner les <strong>Points 3D du Panneau</strong> !",
+            "L'écran réagit au tir précédent et appelle le joueur suivant.",
+            "Chaque joueur qui marque remporte les points de la manche !"
+          ]
         }
       ],
       de: [
@@ -35159,6 +37549,26 @@
             "Nach dem letzten Spieler schwingen beide Trapeze dramatisch hin und her!",
             "Nur die Verlierer stürzen in die Grube, während die Gewinner den <strong>20.000 PKT Pott</strong> teilen (in Optionen änderbar)!",
             "Tippe auf <strong>Nächste Runde</strong> für die nächste Karte ganz ohne Timer!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Trikot an & Wurfuhr starten!",
+          title: "1 - Baskaroo! Stadion-Minigolf-Basketball",
+          steps: [
+            "Deine Figuren tragen <strong>weite Namens-Trikots</strong> im <strong>FlipChatPlay.com Stadion</strong>!",
+            "Tippe auf <strong>Start</strong> für die <strong>Wurfuhr</strong> und ziehe zum Zielen.",
+            "Jede Runde bietet ein neues Hindernisfeld!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "3D-Brett-Punkte versenken!",
+          title: "2 - Bandenwurf & Kommentar",
+          steps: [
+            "Versenke den Ball im Korb für die <strong>3D-Brett-Punkte</strong>!",
+            "Der Bildschirm kommentiert den letzten Wurf und ruft den nächsten Spieler auf.",
+            "Jeder Treffer gewinnt Rundenpunkte!"
           ]
         }
       ],
@@ -35362,6 +37772,26 @@
             "Quem errou cai no fosso e some, enquanto os vencedores dividem os <strong>20.000 PTS</strong> igualmente (editável em Opções)!",
             "Toque em <strong>Virar Próxima Rodada</strong> para virar uma nova carta sem cronômetro!"
           ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Vista a Regata e Arremesse!",
+          title: "1 - Baskaroo! Basquete Minigolfe",
+          steps: [
+            "Seus personagens usam <strong>regatas largas com nome</strong> no estádio <strong>FlipChatPlay.com</strong>!",
+            "Toque <strong>Iniciar</strong> para o <strong>Relógio de Arremesso</strong> e arraste para mirar.",
+            "Cada rodada traz novos obstáculos!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Ganhe os Pontos 3D!",
+          title: "2 - Tabela, Cesta e Comentários!",
+          steps: [
+            "Acerte a cesta para ganhar os <strong>Pontos 3D da Tabela</strong>!",
+            "O telão comenta a tentativa anterior e chama o próximo jogador.",
+            "Quem acertar ganha os pontos da rodada!"
+          ]
         }
       ],
       it: [
@@ -35563,6 +37993,26 @@
             "Dopo l'ultimo giocatore entrambi i trapezi oscillano con grande suspense!",
             "Chi sbaglia precipita nel vuoto, mentre i vincitori dividono <strong>20.000 PT</strong> alla pari (modificabile nelle Opzioni)!",
             "Tocca <strong>Gira Prossimo Round</strong> per passare alla carta successiva senza timer!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Indossa la Canotta e Tira!",
+          title: "1 - Baskaroo! Basket Minigolf",
+          steps: [
+            "I tuoi personaggi indossano <strong>canotte larghe col nome</strong> nello stadio <strong>FlipChatPlay.com</strong>!",
+            "Tocca <strong>Avvia</strong> per lo <strong>Shot Clock</strong> e trascina per mirare.",
+            "Ogni round ha un nuovo percorso a ostacoli!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Conquista i Punti 3D!",
+          title: "2 - Tiro di Sponda & Telecronaca!",
+          steps: [
+            "Fai canestro per vincere i <strong>Punti 3D sul Tabellone</strong>!",
+            "Il maxischermo commenta il tiro precedente e chiama il prossimo giocatore.",
+            "Chi segna ottiene i punti del round!"
           ]
         }
       ],
@@ -35766,6 +38216,26 @@
             "Fel svar faller ner i gropen medan vinnarna delar <strong>20 000 PTS</strong> lika (ändras i Inställningar)!",
             "Tryck <strong>Vänd Nästa Runda</strong> för nästa frågekort helt utan timer!"
           ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "På med Linnet & Starta Klockan!",
+          title: "1 - Baskaroo! Minigolf-Basket",
+          steps: [
+            "Era figurer bär <strong>stora namnträninglinnen</strong> på <strong>FlipChatPlay.com</strong>-arenan!",
+            "Tryck <strong>Start</strong> för <strong>Skottklockan</strong> och dra för att sikta.",
+            "Varje runda har en ny hinderbana!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Sätt 3D-Korgpoängen!",
+          title: "2 - Bankskott & Kommentator!",
+          steps: [
+            "Sätt bollen i korgen för <strong>3D-tavla-poängen</strong>!",
+            "Skärmen kommenterar förra skottet och ropar upp nästa spelare.",
+            "Alla som sätter den vinner rundpoängen!"
+          ]
         }
       ],
       nl: [
@@ -35968,6 +38438,26 @@
             "Verliezers vallen in de put terwijl winnaars de <strong>20.000 PTN Rondepot</strong> gelijk delen (aanpasbaar in Setup)!",
             "Tik op <strong>Volgende Ronde</strong> om zonder timer de volgende kaart om te draaien!"
           ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Trek je Hemd aan & Start Klok!",
+          title: "1 - Baskaroo! Minigolf-Basketbal",
+          steps: [
+            "Jullie figuren dragen <strong>wijde naam-hemden</strong> in het <strong>FlipChatPlay.com Stadion</strong>!",
+            "Tik op <strong>Start</strong> voor de <strong>Schotklok</strong> en sleep om te mikken.",
+            "Elke ronde heeft nieuwe obstakels!"
+          ]
+        },
+        {
+          modeLabel: "Baskaroo!",
+          pointerLabel: "Scoor de 3D-Bordpunten!",
+          title: "2 - Bankshot & Commentaar!",
+          steps: [
+            "Scoor de basketbal voor de <strong>3D-Bord Rondepunten</strong>!",
+            "Het scorebord reageert op de vorige poging en roept de volgende speler op.",
+            "Iedereen die scoort wint de rondepunten!"
+          ]
         }
       ]
     };
@@ -36160,6 +38650,7 @@
       if (key === "mazaroo") return "maze";
       if (key === "bouncaroo") return "bouncaroo";
       if (key === "truearoo") return "truearoo";
+      if (key === "baskaroo") return "baskaroo";
       return enabled ? "game" : "party";
     }
 
@@ -39066,21 +41557,27 @@
       var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
       var mActive = typeof isMazarooActive === "function" && isMazarooActive();
       var bActive = typeof isBouncarooActive === "function" && isBouncarooActive();
+      var tActive = typeof isTruearooActive === "function" && isTruearooActive();
+      var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
       var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
       var lActive = typeof isLingoModeActive === "function" && isLingoModeActive();
       var modeLabel = rActive
         ? "Rickaroo"
         : kActive
           ? "Knockaboom"
-          : bActive
-            ? "Bouncaroo"
-            : mActive
-              ? "Mazaroo"
-              : pActive
-                ? "Puzzlaroo"
-                : lActive
-                  ? "Langafun"
-                  : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
+          : bkActive
+            ? "Baskaroo"
+            : tActive
+              ? "Truearoo"
+              : bActive
+                ? "Bouncaroo"
+                : mActive
+                  ? "Mazaroo"
+                  : pActive
+                    ? "Puzzlaroo"
+                    : lActive
+                      ? "Langafun"
+                      : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
       if (gameState && gameState.enabled && !rActive) {
         pill.innerText = modeLabel + " • R" + gameState.currentRound + "/" + gameState.totalRounds;
       } else {
@@ -39214,6 +41711,7 @@
       var mActive = isMazarooActive();
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
+      var bkActive = isBaskarooActive();
 
       if (rActive) {
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-4 flex-grow w-full flex flex-col justify-center";
@@ -39221,7 +41719,7 @@
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
-      } else if (tActive) {
+      } else if (tActive || bkActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
@@ -39840,6 +42338,20 @@
         drawTruearooCanvas();
         startTruearooLoop();
         updateTruearooControlsUI();
+        return;
+      }
+
+      if (isBaskarooActive()) {
+        grid.className = "w-full max-w-4xl py-1 flex-grow flex items-center justify-center mx-auto";
+        if (!baskarooState.players || baskarooState.players.length === 0) {
+          initBaskarooRound(false);
+        }
+        grid.innerHTML = renderBaskarooCardSurface(0);
+        bindBaskarooCanvasInput();
+        updateBaskarooHudUI();
+        drawBaskarooCanvas();
+        startBaskarooLoop();
+        updateBaskarooControlsUI();
         return;
       }
 
@@ -40478,6 +42990,7 @@
       var mActive = isMazarooActive();
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
+      var bkActive = isBaskarooActive();
       var pActive = isPuzzlarooActive();
       var knockSyncResult = null;
       var knockStartedFresh = false;
@@ -40968,7 +43481,7 @@
       var tp = resolveSavedTopicById(id);
       if (!tp) return;
 
-      if (gameState.enabled || isKnockarooActive() || isMazarooActive() || isBouncarooActive() || isTruearooActive()) {
+      if (gameState.enabled || isKnockarooActive() || isMazarooActive() || isBouncarooActive() || isTruearooActive() || isBaskarooActive()) {
         if (knockarooState.roundCompleteTimer) {
           clearTimeout(knockarooState.roundCompleteTimer);
           knockarooState.roundCompleteTimer = null;
@@ -40976,9 +43489,11 @@
         if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
         if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
         if (typeof stopTruearooLoop === "function") stopTruearooLoop();
+        if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
         pauseBombTimerSilently();
         gameState.enabled = false;
         gameState.truearooMode = false;
+        gameState.baskarooMode = false;
         gameState.knockarooMode = false;
         gameState.mazarooMode = false;
         gameState.bouncarooMode = false;
@@ -40990,13 +43505,12 @@
         updateKnockarooModeCheckboxUI();
         updateMazarooModeCheckboxUI();
         if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
+        if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
+        if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
         updateMazarooControlsUI();
         if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
-      if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
-      if (typeof isTruearooActive === "function" && isTruearooActive()) {
-        if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
-        if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
-      }
+        if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
+        if (typeof updateBaskarooControlsUI === "function") updateBaskarooControlsUI();
       }
 
       var targetLingo = Boolean(tp.isLingo);
@@ -41733,6 +44247,7 @@
         "info-help-modal",
         "mazaroo-portrait-modal",
         "truearoo-portrait-modal",
+        "baskaroo-portrait-modal",
         "puzzlaroo-landscape-modal"
       ];
     }
@@ -41856,6 +44371,21 @@
       updateTruearooPortraitTipUI();
     }
 
+    function updateBaskarooPortraitTipUI() {
+      var modalEl = document.getElementById("baskaroo-portrait-modal");
+      if (!modalEl) return;
+      var root = document.documentElement;
+      var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
+      var isPortraitMobile = Boolean(root && root.classList.contains("vp-mobile-portrait"));
+      var shouldShow = Boolean(bkActive && isPortraitMobile && !baskarooPortraitTipDismissed && !isAnyBlockingModalOpenForMazaroo());
+      modalEl.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissBaskarooPortraitTip() {
+      baskarooPortraitTipDismissed = true;
+      updateBaskarooPortraitTipUI();
+    }
+
     function scrollMazarooCardToBottomEdge() {
       if (typeof isMazarooActive !== "function" || !isMazarooActive()) return;
       if (!isMobileAppViewport() || !isTopMenuCollapsed) return;
@@ -41940,6 +44470,7 @@
           mActive = typeof isMazarooActive === "function" && isMazarooActive();
           var bActive = typeof isBouncarooActive === "function" && isBouncarooActive();
           var tActive = typeof isTruearooActive === "function" && isTruearooActive();
+          var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
           pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
           var kDoorCount = (kActive && typeof knockarooState !== "undefined" && knockarooState.doors) ? knockarooState.doors.length : 0;
           var kCols3 = Boolean(isMobileLandscape && kActive && kDoorCount === 3);
@@ -41955,6 +44486,7 @@
           root.classList.toggle("vp-mazaroo-active", Boolean(mActive));
           root.classList.toggle("vp-bouncaroo-active", Boolean(bActive));
           root.classList.toggle("vp-truearoo-active", Boolean(tActive));
+          root.classList.toggle("vp-baskaroo-active", Boolean(bkActive));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
           root.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
@@ -41969,6 +44501,7 @@
       updateMobileSingleCardTipUI();
       updateMazarooPortraitTipUI();
       updateTruearooPortraitTipUI();
+      updateBaskarooPortraitTipUI();
       updatePuzzlarooLandscapeTipUI();
       if (mActive && typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
