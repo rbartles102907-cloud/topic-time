@@ -5605,6 +5605,330 @@
       padding-bottom: max(0.15rem, env(safe-area-inset-bottom, 0px)) !important;
       font-size: 9px !important;
     }
+    /* Ziparoo! 3D Zipper Mascot & Fading Speed-Streak Tour Overlay */
+    #ziparoo-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ziparoo-streak-ghost {
+      position: fixed;
+      width: 44px;
+      height: 54px;
+      pointer-events: none;
+      transform-origin: center center;
+      will-change: transform, opacity;
+      animation: ziparooStreakFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes ziparooStreakFade {
+      0% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.92); filter: blur(0px) drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.42); filter: blur(3px) drop-shadow(0 0 18px rgba(250, 204, 21, 0)); }
+    }
+    #ziparoo-actor-wrap {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 96;
+      pointer-events: none;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    #ziparoo-rig {
+      width: 78px;
+      height: 92px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 16px rgba(2, 6, 23, 0.78)) drop-shadow(0 0 14px rgba(56, 189, 248, 0.75));
+      animation: ziparooIdleHop 1.25s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    #ziparoo-actor-wrap.is-zipping #ziparoo-rig {
+      transform: skewX(-16deg) scale(1.12, 0.9);
+    }
+    @keyframes ziparooIdleHop {
+      0%, 100% { transform: translateY(0px) rotate(-2.5deg) scale(1, 1); }
+      25% { transform: translateY(-6px) rotate(2.5deg) scale(0.97, 1.04); }
+      50% { transform: translateY(-2px) rotate(-2deg) scale(1.03, 0.97); }
+      75% { transform: translateY(-7px) rotate(3deg) scale(0.98, 1.03); }
+    }
+    #ziparoo-arm-l {
+      transform-origin: 27px 55px;
+      animation: ziparooFlopArmL 0.76s ease-in-out infinite;
+    }
+    #ziparoo-arm-r {
+      transform-origin: 83px 55px;
+      animation: ziparooFlopArmR 0.76s ease-in-out infinite;
+    }
+    #ziparoo-leg-l {
+      transform-origin: 42px 98px;
+      animation: ziparooFlopLegL 0.68s ease-in-out infinite;
+    }
+    #ziparoo-leg-r {
+      transform-origin: 68px 98px;
+      animation: ziparooFlopLegR 0.68s ease-in-out infinite;
+    }
+    #ziparoo-actor-wrap.is-zipping #ziparoo-arm-l,
+    #ziparoo-actor-wrap.is-zipping #ziparoo-arm-r {
+      animation-duration: 0.24s;
+    }
+    #ziparoo-actor-wrap.is-zipping #ziparoo-leg-l,
+    #ziparoo-actor-wrap.is-zipping #ziparoo-leg-r {
+      animation-duration: 0.22s;
+    }
+    @keyframes ziparooFlopArmL {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(24deg); }
+    }
+    @keyframes ziparooFlopArmR {
+      0%, 100% { transform: rotate(22deg); }
+      50% { transform: rotate(-20deg); }
+    }
+    @keyframes ziparooFlopLegL {
+      0%, 100% { transform: rotate(14deg) translateY(0px); }
+      50% { transform: rotate(-18deg) translateY(-2px); }
+    }
+    @keyframes ziparooFlopLegR {
+      0%, 100% { transform: rotate(-16deg) translateY(-2px); }
+      50% { transform: rotate(16deg) translateY(0px); }
+    }
+    .ziparoo-eye-blink {
+      transform-origin: center 29px;
+      animation: ziparooEyeBlink 3.6s ease-in-out infinite;
+    }
+    @keyframes ziparooEyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+    .ziparoo-glint {
+      animation: ziparooGlintPulse 1.1s ease-in-out infinite alternate;
+    }
+    @keyframes ziparooGlintPulse {
+      0% { opacity: 0.35; transform: scale(0.75); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+    /* 30 Random Attention-Getting Ziparoo Tricks */
+    #ziparoo-rig[data-trick="backflip"] { animation: zTrickBackflip 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    #ziparoo-rig[data-trick="frontflip"] { animation: zTrickFrontflip 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    #ziparoo-rig[data-trick="breakdance-spin"] { animation: zTrickHeadspin 1.35s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="breakdance-windmill"] { animation: zTrickWindmill 1.35s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="hurdle-jump"] { animation: zTrickHurdle 1.2s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="basketball-dunk"] { animation: zTrickDunk 1.35s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="soccer-kick"] { animation: zTrickSoccer 1.15s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="skateboard-ollie"] { animation: zTrickOllie 1.2s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="moonwalk"] { animation: zTrickMoonwalk 1.4s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="karate-chop"] { animation: zTrickKarate 1.05s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="juggling"] { animation: zTrickJuggle 1.4s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="guitar-shred"] { animation: zTrickGuitar 1.3s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="ballet-pirouette"] { animation: zTrickPirouette 1.15s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="jumping-jacks"] { animation: zTrickJacks 1.2s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="weightlift"] { animation: zTrickWeight 1.35s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="disco-fever"] { animation: zTrickDisco 1.3s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="superhero-fly"] { animation: zTrickFly 1.35s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="pogo-bounce"] { animation: zTrickPogo 1.2s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="hula-twist"] { animation: zTrickTwist 1.25s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="robot-dance"] { animation: zTrickRobot 1.3s steps(4, end) forwards; }
+    #ziparoo-rig[data-trick="handstand"] { animation: zTrickHandstand 1.35s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="splits"] { animation: zTrickSplits 1.15s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="golf-swing"] { animation: zTrickGolf 1.2s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="baseball-swing"] { animation: zTrickBaseball 1.2s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="boxing-jab"] { animation: zTrickBoxing 1.15s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="wave-hello"] { animation: zTrickWave 1.15s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="confetti-pop"] { animation: zTrickConfetti 1.25s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="tornado-spin"] { animation: zTrickTornado 1.15s linear forwards; }
+    #ziparoo-rig[data-trick="swim-stroke"] { animation: zTrickSwim 1.3s ease-in-out forwards; }
+    #ziparoo-rig[data-trick="dab-pose"] { animation: zTrickDab 1.1s ease-in-out forwards; }
+
+    #ziparoo-rig[data-trick="jumping-jacks"] #ziparoo-arm-l,
+    #ziparoo-rig[data-trick="wave-hello"] #ziparoo-arm-l,
+    #ziparoo-rig[data-trick="juggling"] #ziparoo-arm-l { animation: zArmHighL 0.35s ease-in-out infinite alternate; }
+    #ziparoo-rig[data-trick="jumping-jacks"] #ziparoo-arm-r,
+    #ziparoo-rig[data-trick="wave-hello"] #ziparoo-arm-r,
+    #ziparoo-rig[data-trick="juggling"] #ziparoo-arm-r { animation: zArmHighR 0.35s ease-in-out infinite alternate; }
+    #ziparoo-rig[data-trick="splits"] #ziparoo-leg-l,
+    #ziparoo-rig[data-trick="jumping-jacks"] #ziparoo-leg-l { animation: zLegSplitL 0.45s ease-in-out infinite alternate; }
+    #ziparoo-rig[data-trick="splits"] #ziparoo-leg-r,
+    #ziparoo-rig[data-trick="jumping-jacks"] #ziparoo-leg-r { animation: zLegSplitR 0.45s ease-in-out infinite alternate; }
+    #ziparoo-rig[data-trick="dab-pose"] #ziparoo-arm-l { transform: rotate(55deg); animation: none; }
+    #ziparoo-rig[data-trick="dab-pose"] #ziparoo-arm-r { transform: rotate(-125deg); animation: none; }
+    #ziparoo-rig[data-trick="disco-fever"] #ziparoo-arm-r { transform: rotate(-135deg); animation: none; }
+    #ziparoo-rig[data-trick="superhero-fly"] #ziparoo-arm-r { transform: rotate(-140deg); animation: none; }
+
+    @keyframes zArmHighL { 0% { transform: rotate(15deg); } 100% { transform: rotate(125deg); } }
+    @keyframes zArmHighR { 0% { transform: rotate(-15deg); } 100% { transform: rotate(-125deg); } }
+    @keyframes zLegSplitL { 0% { transform: rotate(8deg); } 100% { transform: rotate(48deg); } }
+    @keyframes zLegSplitR { 0% { transform: rotate(-8deg); } 100% { transform: rotate(-48deg); } }
+
+    @keyframes zTrickBackflip {
+      0% { transform: translateY(0) scale(1.06, 0.92); }
+      45% { transform: translateY(-44px) rotate(-180deg) scale(1); }
+      85% { transform: translateY(-6px) rotate(-360deg) scale(0.96, 1.06); }
+      100% { transform: translateY(0) rotate(-360deg) scale(1); }
+    }
+    @keyframes zTrickFrontflip {
+      0% { transform: translateY(0) scale(1.06, 0.92); }
+      45% { transform: translateY(-44px) rotate(180deg) scale(1); }
+      85% { transform: translateY(-6px) rotate(360deg) scale(0.96, 1.06); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
+    @keyframes zTrickHeadspin {
+      0% { transform: translateY(0) rotate(0deg); }
+      20% { transform: translateY(6px) rotate(180deg) scale(1.05, 0.94); }
+      80% { transform: translateY(4px) rotate(180deg) scaleX(-1); }
+      100% { transform: translateY(0) rotate(360deg); }
+    }
+    @keyframes zTrickWindmill {
+      0% { transform: translateY(4px) rotate(0deg); }
+      25% { transform: translateY(8px) rotate(90deg) scale(1.08, 0.92); }
+      50% { transform: translateY(4px) rotate(270deg); }
+      75% { transform: translateY(8px) rotate(450deg); }
+      100% { transform: translateY(0) rotate(720deg); }
+    }
+    @keyframes zTrickHurdle {
+      0% { transform: translateX(-16px) translateY(0); }
+      45% { transform: translateX(0px) translateY(-38px) rotate(14deg); }
+      75% { transform: translateX(16px) translateY(-10px) rotate(-10deg); }
+      100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    }
+    @keyframes zTrickDunk {
+      0% { transform: translateX(-12px) translateY(0); }
+      30% { transform: translateX(-4px) translateY(-6px) scale(1.06, 0.92); }
+      60% { transform: translateX(10px) translateY(-42px) rotate(14deg); }
+      100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    }
+    @keyframes zTrickSoccer {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-22px) rotate(-32deg); }
+      65% { transform: translateY(-8px) rotate(18deg); }
+    }
+    @keyframes zTrickOllie {
+      0% { transform: translateX(-14px) translateY(0); }
+      45% { transform: translateX(0) translateY(-32px) rotate(-22deg); }
+      75% { transform: translateX(12px) translateY(-12px) rotate(12deg); }
+      100% { transform: translateX(0) translateY(0) rotate(0deg); }
+    }
+    @keyframes zTrickMoonwalk {
+      0%, 100% { transform: translateX(0) skewX(0deg); }
+      25% { transform: translateX(-18px) skewX(12deg) translateY(-3px); }
+      75% { transform: translateX(16px) skewX(12deg) translateY(-3px); }
+    }
+    @keyframes zTrickKarate {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      35% { transform: translateY(-24px) rotate(-24deg) scale(1.08); }
+      65% { transform: translateY(-10px) rotate(18deg); }
+    }
+    @keyframes zTrickJuggle {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
+    }
+    @keyframes zTrickGuitar {
+      0%, 100% { transform: rotate(-6deg) translateY(0); }
+      25% { transform: rotate(10deg) translateY(-8px); }
+      50% { transform: rotate(-10deg) translateY(-2px); }
+      75% { transform: rotate(12deg) translateY(-9px); }
+    }
+    @keyframes zTrickPirouette {
+      0% { transform: translateY(0) scaleX(1); }
+      25% { transform: translateY(-14px) scaleX(0.25); }
+      50% { transform: translateY(-18px) scaleX(-1); }
+      75% { transform: translateY(-14px) scaleX(0.25); }
+      100% { transform: translateY(0) scaleX(1); }
+    }
+    @keyframes zTrickJacks {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-18px) scale(1.05, 0.96); }
+    }
+    @keyframes zTrickWeight {
+      0%, 100% { transform: translateY(0) scale(1); }
+      30% { transform: translateY(6px) scale(1.08, 0.88); }
+      65% { transform: translateY(-14px) scale(0.96, 1.06); }
+    }
+    @keyframes zTrickDisco {
+      0%, 100% { transform: translateY(0) rotate(-8deg); }
+      50% { transform: translateY(-10px) rotate(10deg) scale(1.05); }
+    }
+    @keyframes zTrickFly {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40%, 70% { transform: translateY(-30px) rotate(24deg) translateX(10px); }
+    }
+    @keyframes zTrickPogo {
+      0%, 100% { transform: translateY(0) scale(1.05, 0.92); }
+      25% { transform: translateY(-34px) scale(0.95, 1.06); }
+      50% { transform: translateY(0) scale(1.08, 0.9); }
+      75% { transform: translateY(-30px) scale(0.95, 1.06); }
+    }
+    @keyframes zTrickTwist {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      25% { transform: rotate(-12deg) skewX(-10deg) translateY(-4px); }
+      75% { transform: rotate(12deg) skewX(10deg) translateY(-4px); }
+    }
+    @keyframes zTrickRobot {
+      0% { transform: rotate(-10deg); }
+      33% { transform: rotate(10deg) translateX(6px); }
+      66% { transform: rotate(-8deg) translateY(-8px); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes zTrickHandstand {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30%, 70% { transform: translateY(-12px) rotate(180deg); }
+    }
+    @keyframes zTrickSplits {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-28px) scale(1.08, 0.92); }
+    }
+    @keyframes zTrickGolf {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-24deg); }
+      65% { transform: rotate(28deg) translateY(-8px); }
+    }
+    @keyframes zTrickBaseball {
+      0%, 100% { transform: rotate(0deg); }
+      35% { transform: rotate(-28deg); }
+      65% { transform: rotate(32deg) translateY(-10px); }
+    }
+    @keyframes zTrickBoxing {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(10px) rotate(8deg); }
+      50% { transform: translateX(-8px) rotate(-8deg); }
+      75% { transform: translateX(12px) rotate(10deg); }
+    }
+    @keyframes zTrickWave {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-16px) rotate(4deg); }
+    }
+    @keyframes zTrickConfetti {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-28px) scale(1.12); }
+    }
+    @keyframes zTrickTornado {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      50% { transform: translateY(-22px) rotate(540deg) scale(0.9, 1.12); }
+      100% { transform: translateY(0) rotate(1080deg) scale(1); }
+    }
+    @keyframes zTrickSwim {
+      0%, 100% { transform: rotate(72deg) translateY(-12px) translateX(-6px); }
+      50% { transform: rotate(78deg) translateY(-18px) translateX(10px); }
+    }
+    @keyframes zTrickDab {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      40%, 70% { transform: translateY(-14px) rotate(-14deg) scale(1.06); }
+    }
+    #ziparoo-bubble {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 97;
+      width: min(304px, calc(100vw - 20px));
+      pointer-events: auto;
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .ziparoo-target-glow {
+      position: relative;
+      z-index: 52 !important;
+      box-shadow: 0 0 0 3px #fde047, 0 0 22px rgba(56, 189, 248, 0.85) !important;
+    }
+
     html.vp-mobile-landscape #welcome-modal-scroll,
     html.vp-mobile-landscape #scores-modal-scroll,
     html.vp-mobile-landscape #game-detail-modal-scroll,
@@ -8459,14 +8783,165 @@
     </div>
   </div>
 
+  <!-- Ziparoo! 3D Zipper Mascot & Scroll-Aware Setup/Game Guide Overlay -->
+  <div id="ziparoo-overlay" class="hidden" aria-live="polite">
+    <div id="ziparoo-streak-layer"></div>
+    <div id="ziparoo-actor-wrap">
+      <svg id="ziparoo-rig" viewBox="0 0 110 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zipDenimMain" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#60A5FA"/>
+            <stop offset="35%" stop-color="#2563EB"/>
+            <stop offset="72%" stop-color="#1E40AF"/>
+            <stop offset="100%" stop-color="#172554"/>
+          </linearGradient>
+          <linearGradient id="zipDenimDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="55%" stop-color="#1D4ED8"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="zipSteelBody" x1="10%" y1="0%" x2="90%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="22%" stop-color="#E2E8F0"/>
+            <stop offset="48%" stop-color="#94A3B8"/>
+            <stop offset="68%" stop-color="#F8FAFC"/>
+            <stop offset="86%" stop-color="#64748B"/>
+            <stop offset="100%" stop-color="#1E293B"/>
+          </linearGradient>
+          <linearGradient id="zipSteelPull" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="30%" stop-color="#CBD5E1"/>
+            <stop offset="54%" stop-color="#F8FAFC"/>
+            <stop offset="80%" stop-color="#64748B"/>
+            <stop offset="100%" stop-color="#334155"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Attention Sparkles -->
+        <path class="ziparoo-glint" d="M12 14 L14.5 19 L19.5 21.5 L14.5 24 L12 29 L9.5 24 L4.5 21.5 L9.5 19 Z" fill="#FDE047" style="transform-origin:12px 21.5px;"/>
+        <path class="ziparoo-glint" d="M98 14 L100 18 L104 20 L100 22 L98 26 L96 22 L92 20 L96 18 Z" fill="#38BDF8" style="transform-origin:98px 20px; animation-delay:0.45s;"/>
+
+        <!-- Blue Denim Legs & Classic White Canvas Sneakers -->
+        <g id="ziparoo-leg-l">
+          <path d="M36 94 L33 113 L48 113 L50 95 Z" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="37" y1="96" x2="35" y2="111" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2.5 2"/>
+          <!-- White Sneaker -->
+          <path d="M25 113 C25 108, 34 106, 46 108 L49 113 L49 118 L24 118 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="24" y="116" width="25" height="4.5" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+          <line x1="31" y1="110" x2="36" y2="110" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="32" y1="113" x2="37" y2="113" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+
+        <g id="ziparoo-leg-r">
+          <path d="M60 95 L62 113 L77 113 L74 94 Z" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="73" y1="96" x2="75" y2="111" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2.5 2"/>
+          <!-- White Sneaker -->
+          <path d="M61 113 L64 108 C76 106, 85 108, 85 113 L86 118 L61 118 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+          <rect x="61" y="116" width="25" height="4.5" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
+          <line x1="73" y1="110" x2="78" y2="110" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="72" y1="113" x2="77" y2="113" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+        </g>
+
+        <!-- Blue Denim Arms with Sleeve Zipper Track & Denim Gloves -->
+        <g id="ziparoo-arm-l">
+          <path d="M29 52 C17 50, 12 42, 10 34 L19 31 C22 39, 25 43, 31 44 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M25 48 C18 45, 15 39, 14 34" stroke="url(#zipSteelBody)" stroke-width="2.6" stroke-dasharray="2.5 1.8" stroke-linecap="round"/>
+          <circle cx="12" cy="28" r="6.8" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.9"/>
+          <circle cx="17.5" cy="29.5" r="2.7" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.5"/>
+        </g>
+
+        <g id="ziparoo-arm-r">
+          <path d="M81 52 C92 54, 96 63, 97 72 L88 74 C86 66, 83 61, 79 59 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M83 54 C90 58, 92 64, 93 71" stroke="url(#zipSteelBody)" stroke-width="2.6" stroke-dasharray="2.5 1.8" stroke-linecap="round"/>
+          <circle cx="93" cy="77" r="6.8" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.9"/>
+          <circle cx="87.5" cy="75.5" r="2.7" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.5"/>
+        </g>
+
+        <!-- Blue Denim Head Peeking Out of Unzipped V-Collar + Top Pull-Tab -->
+        <ellipse cx="55" cy="34" rx="18.5" ry="22" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2"/>
+        <!-- Little Stainless-Steel Zipper Pull-Tab on Top of Head -->
+        <rect x="49" y="8" width="12" height="6" rx="2.5" fill="url(#zipSteelBody)" stroke="#0F172A" stroke-width="1.5"/>
+        <path d="M55 9 L70 6 C72 6 73 8 72 10 L69 13 L55 13 Z" fill="url(#zipSteelPull)" stroke="#0F172A" stroke-width="1.5"/>
+
+        <!-- Expressive 3D Cartoon Face -->
+        <path d="M44 20 Q47 18 50 20" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M60 20 Q63 18 66 20" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
+        <g class="ziparoo-eye-blink">
+          <ellipse cx="48" cy="28" rx="5.2" ry="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+          <ellipse cx="62" cy="28" rx="5.2" ry="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+          <circle cx="49" cy="28.5" r="2.6" fill="#0F172A"/>
+          <circle cx="63" cy="28.5" r="2.6" fill="#0F172A"/>
+          <circle cx="50" cy="27.2" r="1" fill="#FFFFFF"/>
+          <circle cx="64" cy="27.2" r="1" fill="#FFFFFF"/>
+        </g>
+        <!-- Big Cheerful Open Smile -->
+        <path d="M45 37 Q55 47 65 37 Z" fill="#7F1D1D" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M47 37 Q55 40 63 37" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+        <!-- Unzipped Blue Jeans Jacket / Torso with High Collar, Belt Loops & Orange Stitching -->
+        <!-- Left Collar & Torso Panel -->
+        <path d="M27 20 L38 18 L55 58 L55 96 C41 96, 30 90, 29 76 L26 24 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Right Collar & Torso Panel -->
+        <path d="M83 20 L72 18 L55 58 L55 96 C69 96, 80 90, 81 76 L84 24 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2.1" stroke-linejoin="round"/>
+        <!-- Belt Loops & Jeans Stitching -->
+        <rect x="29" y="21" width="5" height="12" rx="1.2" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="1.2"/>
+        <rect x="76" y="21" width="5" height="12" rx="1.2" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="1.2"/>
+        <line x1="28" y1="36" x2="43" y2="36" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+        <line x1="67" y1="36" x2="82" y2="36" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+        <!-- Copper Jeans Rivets -->
+        <circle cx="35" cy="44" r="2.3" fill="#D97706" stroke="#451A03" stroke-width="1"/>
+        <circle cx="75" cy="44" r="2.3" fill="#D97706" stroke="#451A03" stroke-width="1"/>
+
+        <!-- Shiny Stainless-Steel V-Zipper Teeth + Belly Slider & Pull-Tab -->
+        <path d="M38 19 L55 58" stroke="url(#zipSteelBody)" stroke-width="5.2" stroke-dasharray="3.2 2" stroke-linecap="round"/>
+        <path d="M72 19 L55 58" stroke="url(#zipSteelBody)" stroke-width="5.2" stroke-dasharray="3.2 2" stroke-linecap="round"/>
+        <path d="M55 60 L55 96" stroke="url(#zipSteelBody)" stroke-width="6" stroke-dasharray="3.2 1.8" stroke-linecap="round"/>
+
+        <!-- Big Shiny Stainless-Steel Zipper Slider & Pull-Tab on Belly -->
+        <rect x="47.5" y="51" width="15" height="14" rx="4.5" fill="url(#zipSteelBody)" stroke="#0F172A" stroke-width="1.8"/>
+        <rect x="52.5" y="53" width="5" height="8" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.2"/>
+        <path d="M48 63 L62 63 L65 86 C65 88 63 90 60 90 L50 90 C47 90 45 88 45 86 Z" fill="url(#zipSteelPull)" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/>
+        <path d="M49 66 L52 66 L50.5 87 L47.5 87 Z" fill="#FFFFFF" opacity="0.55"/>
+        <rect x="50.5" y="77" width="9" height="7" rx="2.5" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
+
+        <!-- Dynamic Mini Prop Layer for 30 Random Tricks -->
+        <g id="ziparoo-prop-layer"></g>
+      </svg>
+    </div>
+    <div id="ziparoo-bubble" class="rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 border-2 border-cyan-300 shadow-[0_12px_34px_rgba(2,6,23,0.9),0_0_22px_rgba(56,189,248,0.5)] p-3 text-white space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span id="ziparoo-title" class="text-[11px] font-black uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+          <span>⚡</span><span>Ziparoo Tutorial Guide</span>
+        </span>
+        <button type="button" onclick="dismissZiparooTour()" aria-label="Dismiss Ziparoo" class="w-6 h-6 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/20 text-slate-200 text-xs font-black flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <p id="ziparoo-text" class="text-xs font-semibold text-slate-100 leading-snug"></p>
+      <div class="flex items-center justify-between gap-1.5 pt-0.5">
+        <span id="ziparoo-step-count" class="text-[10px] font-black text-cyan-300 tabular-nums">1/4</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" id="ziparoo-prev-btn" onclick="stepZiparooTour(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-white/20 text-[10.5px] font-black text-white cursor-pointer">Prev</button>
+          <button type="button" id="ziparoo-next-btn" onclick="stepZiparooTour(1)" class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 text-[10.5px] font-black cursor-pointer">Next</button>
+          <button type="button" id="ziparoo-done-btn" onclick="dismissZiparooTour()" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[10.5px] font-black cursor-pointer">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Setup Hub Modal: Choose Your Game Only -->
   <div id="scores-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
-    <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-6xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
+    <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom(); handleZiparooModalScroll('hub');" class="relative w-full max-w-6xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
-        <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0">
-          <i class="fa-solid fa-trophy text-amber-500"></i> Choose Your Game
-        </h3>
+        <div class="flex items-center justify-center gap-2 flex-wrap">
+          <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0">
+            <i class="fa-solid fa-trophy text-amber-500"></i> Choose Your Game
+          </h3>
+          <button type="button" id="ziparoo-hub-summon-btn" onclick="startZiparooTour('hub', true)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/60 text-cyan-700 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none">
+            <span>⚡</span><span class="ziparoo-summon-label">Ziparoo Guide</span>
+          </button>
+        </div>
         <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
           <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i>
@@ -8832,7 +9307,7 @@
   <!-- Individual Per-Game Setup & Options Modal -->
   <div id="game-detail-modal" class="hidden fixed inset-0 z-[55] flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeGameDetailModal(false)" class="absolute inset-0 bg-slate-900/80 backdrop-blur-sm cursor-pointer"></div>
-    <div id="game-detail-modal-scroll" onscroll="hideScoreCharHoverZoom()" class="relative w-full max-w-4xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-3.5 max-h-[92vh] overflow-y-auto custom-scroll">
+    <div id="game-detail-modal-scroll" onscroll="hideScoreCharHoverZoom(); handleZiparooModalScroll('detail');" class="relative w-full max-w-4xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-3.5 max-h-[92vh] overflow-y-auto custom-scroll">
       <div class="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
         <div class="flex items-center justify-center gap-2 flex-wrap text-center">
           <h3 id="detail-modal-title" class="font-black text-base sm:text-xl text-slate-900 dark:text-white flex items-center justify-center gap-2 min-w-0">
@@ -8842,6 +9317,9 @@
           <span id="detail-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-black uppercase tracking-wider">
             Active Now
           </span>
+          <button type="button" id="ziparoo-detail-summon-btn" onclick="startZiparooTour('detail', true)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/60 text-cyan-700 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none">
+            <span>⚡</span><span class="ziparoo-summon-label">Ziparoo Guide</span>
+          </button>
         </div>
         <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
           <button type="button" id="detail-back-btn" onclick="closeGameDetailModal(true)" title="Return to All Games" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
@@ -11626,6 +12104,25 @@
         baskarooPortraitDismiss: "Got It, Play Anyway",
         baskarooClockLabel: "Shot Clock (When Player Clicks Start):",
         baskarooCourseFmt: "🏟️ Court {num}: {name}",
+        ziparooGuideBtn: "Ziparoo Tutorial Guide",
+        ziparooPrev: "Prev",
+        ziparooNext: "Next",
+        ziparooDone: "Got It",
+        ziparooHubWelcome: "Tap Welcome anytime to change your player name, character, and outfit!",
+        ziparooHubTut: "Tap How to Play for a step-by-step interactive walkthrough of any game!",
+        ziparooHubCards: "Flip any game card for details, or tap Play Game to customize rounds, points & players!",
+        ziparooHubClose: "Tap Back to Game anytime to jump right back to your active match!",
+        ziparooDetBack: "Tap Back to Games to switch between all 9 FlipChatPlay games!",
+        ziparooDetMode: "Switch between Chill Mode (free play) and Game Mode (rounds, points & winners)!",
+        ziparooDetRounds: "Set how many rounds to play, questions per round, and points per card!",
+        ziparooDetExtra: "Customize this game's special options like Shot Clock, Round Pot, Card Count, or Tilt!",
+        ziparooDetCats: "Filter question presets and categories so every round fits your group!",
+        ziparooDetStacy: "Flip Stacy Mode ON if you want Stacy to swipe last place's cash on the Final Round!",
+        ziparooDetPlayers: "Tap Player Setup to add up to 10 players and pick everyone's character & outfit!",
+        ziparooDetStart: "Tap Start Game! to lock in your setup and launch the match!",
+        ziparooGameSetup: "Tap Setup anytime to switch games, edit players, or change rounds & points!",
+        ziparooGameBoard: "Here is your active game! Follow the on-screen cues to play and score!",
+        ziparooGameMenu: "On mobile, the top bar auto-collapses for extra room! Tap Expand Menu anytime!",
         truearooSwayBanner: "🥁 ALL LOCKED IN! HOLD ON TIGHT...",
         truearooAnswerTrue: "✅ ANSWER: TRUE!",
         truearooAnswerFalse: "❌ ANSWER: FALSE!",
@@ -12156,6 +12653,25 @@
         baskarooPortraitDismiss: "Entendido, jugar así",
         baskarooClockLabel: "Reloj de Tiro (Al pulsar Iniciar):",
         baskarooCourseFmt: "🏟️ Cancha {num}: {name}",
+        ziparooGuideBtn: "Guía Tutorial Ziparoo",
+        ziparooPrev: "Atrás",
+        ziparooNext: "Sig.",
+        ziparooDone: "Listo",
+        ziparooHubWelcome: "¡Toca Bienvenida para cambiar tu nombre, personaje y atuendo!",
+        ziparooHubTut: "¡Toca Cómo Jugar para ver una guía interactiva paso a paso!",
+        ziparooHubCards: "¡Voltea cualquier tarjeta para ver detalles o toca Jugar para configurar!",
+        ziparooHubClose: "¡Toca Volver al Juego para regresar a tu partida al instante!",
+        ziparooDetBack: "¡Toca Volver a Juegos para cambiar entre los 9 juegos de FlipChatPlay!",
+        ziparooDetMode: "¡Elige entre Modo Libre (sin rondas) o Modo Juego (rondas, puntos y ganadores)!",
+        ziparooDetRounds: "¡Ajusta cuántas rondas jugar, preguntas por ronda y puntos por carta!",
+        ziparooDetExtra: "¡Personaliza opciones especiales como Reloj de Tiro, Pozo, Cartas o Inclinación!",
+        ziparooDetCats: "¡Filtra categorías y paquetes de preguntas para tu grupo!",
+        ziparooDetStacy: "¡Activa el Modo Stacy para que robe los puntos del último lugar en la ronda final!",
+        ziparooDetPlayers: "¡Toca Jugadores para añadir hasta 10 jugadores y elegir su personaje!",
+        ziparooDetStart: "¡Toca Iniciar Juego para guardar tus opciones y empezar!",
+        ziparooGameSetup: "¡Toca Opciones en cualquier momento para cambiar de juego o editar jugadores!",
+        ziparooGameBoard: "¡Aquí está tu juego activo! Sigue las pistas en pantalla para anotar puntos.",
+        ziparooGameMenu: "¡En móvil el menú se contrae solo; toca Expandir Menú cuando quieras!",
         truearooSwayBanner: "🥁 ¡TODOS LISTOS! ¡SUJÉTENSE FUERTE...",
         truearooAnswerTrue: "✅ RESPUESTA: ¡VERDADERO!",
         truearooAnswerFalse: "❌ RESPUESTA: ¡FALSO!",
@@ -12686,6 +13202,25 @@
         baskarooPortraitDismiss: "Compris, jouer quand même",
         baskarooClockLabel: "Chrono de tir (au clic Démarrer) :",
         baskarooCourseFmt: "🏟️ Terrain {num} : {name}",
+        ziparooGuideBtn: "Guide Tutoriel Ziparoo",
+        ziparooPrev: "Préc.",
+        ziparooNext: "Suiv.",
+        ziparooDone: "Compris",
+        ziparooHubWelcome: "Touchez Bienvenue pour changer votre nom, personnage et tenue !",
+        ziparooHubTut: "Touchez Comment Jouer pour un tutoriel interactif étape par étape !",
+        ziparooHubCards: "Retournez une carte pour les détails ou touchez Jouer pour personnaliser !",
+        ziparooHubClose: "Touchez Retour au Jeu pour revenir immédiatement à votre partie !",
+        ziparooDetBack: "Touchez Retour aux Jeux pour choisir parmi les 9 jeux FlipChatPlay !",
+        ziparooDetMode: "Alternez entre Mode Libre et Mode Jeu (manches, points et gagnants) !",
+        ziparooDetRounds: "Réglez le nombre de manches, questions par manche et points par carte !",
+        ziparooDetExtra: "Personnalisez les options spéciales : Chrono de tir, Cagnotte, Cartes ou Inclinaison !",
+        ziparooDetCats: "Filtrez les thèmes et catégories de questions selon votre groupe !",
+        ziparooDetStacy: "Activez le Mode Stacy pour qu'elle vole les points du dernier à la finale !",
+        ziparooDetPlayers: "Touchez Joueurs pour ajouter jusqu'à 10 joueurs et choisir leurs tenues !",
+        ziparooDetStart: "Touchez Lancer le Jeu ! pour valider et démarrer la partie !",
+        ziparooGameSetup: "Touchez Options à tout moment pour changer de jeu ou modifier les joueurs !",
+        ziparooGameBoard: "Voici votre jeu en cours ! Suivez les indices à l'écran pour marquer !",
+        ziparooGameMenu: "Sur mobile, le menu se réduit automatiquement ; touchez Déplier le Menu !",
         truearooSwayBanner: "🥁 C'EST PARTI ! ACCROCHEZ-VOUS...",
         truearooAnswerTrue: "✅ RÉPONSE : VRAI !",
         truearooAnswerFalse: "❌ RÉPONSE : FAUX !",
@@ -13216,6 +13751,25 @@
         baskarooPortraitDismiss: "Verstanden, trotzdem spielen",
         baskarooClockLabel: "Wurfuhr (bei Klick auf Start):",
         baskarooCourseFmt: "🏟️ Feld {num}: {name}",
+        ziparooGuideBtn: "Ziparoo Tutorial-Guide",
+        ziparooPrev: "Zurück",
+        ziparooNext: "Weiter",
+        ziparooDone: "Fertig",
+        ziparooHubWelcome: "Tippe auf Willkommen, um Name, Figur und Outfit zu ändern!",
+        ziparooHubTut: "Tippe auf Spielanleitung für eine interaktive Schritt-für-Schritt-Tour!",
+        ziparooHubCards: "Drehe eine Spielkarte um oder tippe auf Spielen zum Anpassen!",
+        ziparooHubClose: "Tippe jederzeit auf Zurück zum Spiel, um direkt weiterzuspielen!",
+        ziparooDetBack: "Tippe auf Zurück zu Spielen, um zwischen allen 9 Spielen zu wechseln!",
+        ziparooDetMode: "Wähle zwischen Party-Modus (frei) und Spielmodus (Runden & Punkte)!",
+        ziparooDetRounds: "Stelle Rundenanzahl, Fragen pro Runde und Punkte pro Karte ein!",
+        ziparooDetExtra: "Passe Spezialoptionen wie Wurfuhr, Rundenpott, Karten oder Neigung an!",
+        ziparooDetCats: "Filtere Themenpakete und Kategorien passend für deine Gruppe!",
+        ziparooDetStacy: "Aktiviere den Stacy-Modus für den Finalrunden-Punkteklau!",
+        ziparooDetPlayers: "Tippe auf Spieler-Setup für bis zu 10 Spieler mit Figuren & Outfits!",
+        ziparooDetStart: "Tippe auf Spiel starten!, um die Runde sofort zu beginnen!",
+        ziparooGameSetup: "Tippe jederzeit auf Setup, um Spiele, Spieler oder Runden zu ändern!",
+        ziparooGameBoard: "Hier ist dein Spielfeld! Folge den Hinweisen zum Punkten!",
+        ziparooGameMenu: "Auf Mobilgeräten klappt das Menü automatisch ein – tippe oben zum Öffnen!",
         truearooSwayBanner: "🥁 ALLE FESTGELEGT! GUT FESTHALTEN...",
         truearooAnswerTrue: "✅ ANTWORT: WAHR!",
         truearooAnswerFalse: "❌ ANTWORT: FALSCH!",
@@ -13746,6 +14300,25 @@
         baskarooPortraitDismiss: "Entendi, jogar assim",
         baskarooClockLabel: "Relógio de Arremesso (ao clicar Iniciar):",
         baskarooCourseFmt: "🏟️ Quadra {num}: {name}",
+        ziparooGuideBtn: "Guia Tutorial Ziparoo",
+        ziparooPrev: "Ant.",
+        ziparooNext: "Próx.",
+        ziparooDone: "Entendi",
+        ziparooHubWelcome: "Toque em Boas-vindas para mudar seu nome, personagem e roupa!",
+        ziparooHubTut: "Toque em Como Jogar para um tutorial interativo passo a passo!",
+        ziparooHubCards: "Vire qualquer carta para detalhes ou toque em Jogar para configurar!",
+        ziparooHubClose: "Toque em Voltar ao Jogo para retornar à sua partida!",
+        ziparooDetBack: "Toque em Voltar aos Jogos para alternar entre os 9 jogos!",
+        ziparooDetMode: "Alterne entre Modo Livre e Modo Jogo (rodadas, pontos e vencedores)!",
+        ziparooDetRounds: "Defina quantas rodadas jogar, perguntas e pontos por carta!",
+        ziparooDetExtra: "Personalize opções especiais como Cronômetro, Prêmio, Cartas ou Inclinação!",
+        ziparooDetCats: "Filtre pacotes e categorias de perguntas para o seu grupo!",
+        ziparooDetStacy: "Ative o Modo Stacy para ela roubar pontos do último lugar na final!",
+        ziparooDetPlayers: "Toque em Jogadores para adicionar até 10 jogadores e escolher visuais!",
+        ziparooDetStart: "Toque em Iniciar Jogo! para salvar e começar!",
+        ziparooGameSetup: "Toque em Opções a qualquer momento para trocar de jogo ou editar jogadores!",
+        ziparooGameBoard: "Aqui está o seu jogo! Siga as dicas na tela para pontuar!",
+        ziparooGameMenu: "No celular o menu recolhe sozinho; toque em Expandir Menu quando quiser!",
         truearooSwayBanner: "🥁 TODOS NO LUGAR! SEGUREM FIRME...",
         truearooAnswerTrue: "✅ RESPOSTA: VERDADEIRO!",
         truearooAnswerFalse: "❌ RESPOSTA: FALSO!",
@@ -14276,6 +14849,25 @@
         baskarooPortraitDismiss: "Capito, gioca comunque",
         baskarooClockLabel: "Shot Clock (al clic su Avvia):",
         baskarooCourseFmt: "🏟️ Campo {num}: {name}",
+        ziparooGuideBtn: "Guida Tutorial Ziparoo",
+        ziparooPrev: "Indietro",
+        ziparooNext: "Avanti",
+        ziparooDone: "Capito",
+        ziparooHubWelcome: "Tocca Benvenuto per cambiare nome, personaggio e outfit!",
+        ziparooHubTut: "Tocca Come Giocare per una guida interattiva passo dopo passo!",
+        ziparooHubCards: "Gira qualsiasi carta per i dettagli o tocca Gioca per configurare!",
+        ziparooHubClose: "Tocca Torna al Gioco per riprendere subito la partita!",
+        ziparooDetBack: "Tocca Torna ai Giochi per scegliere tra tutti i 9 giochi FlipChatPlay!",
+        ziparooDetMode: "Scegli tra Modalità Libera o Modalità Gioco (round, punti e vincitori)!",
+        ziparooDetRounds: "Imposta numero di round, domande per round e punti per carta!",
+        ziparooDetExtra: "Personalizza opzioni come Shot Clock, Montepremi, Carte o Inclinazione!",
+        ziparooDetCats: "Filtra preset e categorie di domande per il tuo gruppo!",
+        ziparooDetStacy: "Attiva la Modalità Stacy per il furto finale all'ultimo classificato!",
+        ziparooDetPlayers: "Tocca Giocatori per aggiungere fino a 10 giocatori e scegliere i look!",
+        ziparooDetStart: "Tocca Avvia Gioco! per confermare e iniziare subito!",
+        ziparooGameSetup: "Tocca Opzioni in qualsiasi momento per cambiare gioco o giocatori!",
+        ziparooGameBoard: "Ecco il gioco attivo! Segui i suggerimenti sullo schermo!",
+        ziparooGameMenu: "Su mobile il menu si riduce da solo; tocca Espandi Menu per riaprirlo!",
         truearooSwayBanner: "🥁 TUTTI PRONTI! TENETEVI FORTE...",
         truearooAnswerTrue: "✅ RISPOSTA: VERO!",
         truearooAnswerFalse: "❌ RISPOSTA: FALSO!",
@@ -14806,6 +15398,25 @@
         baskarooPortraitDismiss: "Okej, spela ändå",
         baskarooClockLabel: "Skottklocka (vid Start):",
         baskarooCourseFmt: "🏟️ Bana {num}: {name}",
+        ziparooGuideBtn: "Ziparoo Tutorial-guide",
+        ziparooPrev: "Föreg.",
+        ziparooNext: "Nästa",
+        ziparooDone: "Förstått",
+        ziparooHubWelcome: "Tryck Välkommen för att byta namn, figur och outfit!",
+        ziparooHubTut: "Tryck Hur man spelar för en interaktiv genomgång steg för steg!",
+        ziparooHubCards: "Vänd valfritt spelkort för detaljer eller tryck Spela för att anpassa!",
+        ziparooHubClose: "Tryck Tillbaka till spelet för att hoppa rakt in igen!",
+        ziparooDetBack: "Tryck Tillbaka till spel för att byta mellan alla 9 spel!",
+        ziparooDetMode: "Växla mellan Chill-läge och Spelläge (rundor, poäng & vinnare)!",
+        ziparooDetRounds: "Ställ in antal rundor, frågor per runda och poäng per kort!",
+        ziparooDetExtra: "Anpassa specialval som Skottklocka, Rundpott, Kortantal eller Lutning!",
+        ziparooDetCats: "Filtrera frågepaket och kategorier för ert sällskap!",
+        ziparooDetStacy: "Slå på Stacy-läge så snor hon sistaplatsens poäng i finalen!",
+        ziparooDetPlayers: "Tryck Spelarinställning för att lägga till upp till 10 spelare!",
+        ziparooDetStart: "Tryck Starta spel! för att börja matchen!",
+        ziparooGameSetup: "Tryck Inställningar när som helst för att byta spel eller spelare!",
+        ziparooGameBoard: "Här är ditt aktiva spel! Följ anvisningarna på skärmen!",
+        ziparooGameMenu: "På mobilen fälls menyn ihop automatiskt – tryck Visa meny vid behov!",
         truearooSwayBanner: "🥁 ALLA LÅSTA! HÅLL I ER...",
         truearooAnswerTrue: "✅ SVAR: SANT!",
         truearooAnswerFalse: "❌ SVAR: FALSKT!",
@@ -15336,6 +15947,25 @@
         baskarooPortraitDismiss: "Begrepen, toch spelen",
         baskarooClockLabel: "Schotklok (bij klik Start):",
         baskarooCourseFmt: "🏟️ Baan {num}: {name}",
+        ziparooGuideBtn: "Ziparoo Tutorial-gids",
+        ziparooPrev: "Vorige",
+        ziparooNext: "Volgende",
+        ziparooDone: "Begrepen",
+        ziparooHubWelcome: "Tik op Welkom om je naam, figuur en outfit te wijzigen!",
+        ziparooHubTut: "Tik op Speluitleg voor een interactieve rondleiding!",
+        ziparooHubCards: "Draai een spelkaart om of tik op Spelen om opties in te stellen!",
+        ziparooHubClose: "Tik op Terug naar spel om direct verder te spelen!",
+        ziparooDetBack: "Tik op Terug naar spellen om tussen alle 9 spellen te wisselen!",
+        ziparooDetMode: "Kies tussen Vrij Spelen en Spelmodus (rondes, punten & winnaars)!",
+        ziparooDetRounds: "Stel het aantal rondes, vragen per ronde en punten per kaart in!",
+        ziparooDetExtra: "Pas speciale opties aan zoals Schotklok, Rondepot, Kaarten of Kantelen!",
+        ziparooDetCats: "Filter onderwerpen en categorieën voor jouw groep!",
+        ziparooDetStacy: "Zet Stacy-modus aan zodat ze in de finale punten steelt!",
+        ziparooDetPlayers: "Tik op Spelers instellen voor maximaal 10 spelers en outfits!",
+        ziparooDetStart: "Tik op Start spel! om te beginnen!",
+        ziparooGameSetup: "Tik altijd op Setup om van spel te wisselen of spelers te wijzigen!",
+        ziparooGameBoard: "Hier is je actieve spel! Volg de aanwijzingen op het scherm!",
+        ziparooGameMenu: "Op mobiel klapt het menu automatisch in, tik bovenaan om te openen!",
         truearooSwayBanner: "🥁 IEDEREEN STAAT KLAAR! HOUD JE VAST...",
         truearooAnswerTrue: "✅ ANTWOORD: WAAR!",
         truearooAnswerFalse: "❌ ANTWOORD: NIET WAAR!",
@@ -18297,10 +18927,12 @@
       if (scrollBox) scrollBox.scrollTop = 0;
       requestAnimationFrame(function() {
         if (scrollBox) scrollBox.scrollTop = 0;
+        if (typeof maybeAutoStartZiparoo === "function") maybeAutoStartZiparoo("detail");
       });
     }
 
     function closeGameDetailModal(returnToHub) {
+      if (typeof dismissZiparooTour === "function") dismissZiparooTour(true);
       stopDetailParadeRunners();
       hideScoreCharHoverZoom();
       togglePlayerSetupModal(false);
@@ -18663,6 +19295,9 @@
       }
       if (typeof updatePuzzlarooLandscapeTipUI === "function") {
         updatePuzzlarooLandscapeTipUI();
+      }
+      if (typeof maybeAutoStartZiparoo === "function") {
+        setTimeout(function() { maybeAutoStartZiparoo("game"); }, 450);
       }
 
       if (gameState.enabled && Number(gameState.stacyMode) === 1 && typeof showStacyModeActivatedFlash === "function") {
@@ -19600,6 +20235,7 @@
       modal.scrollTop = 0;
       requestAnimationFrame(function() {
         if (scrollBox) scrollBox.scrollTop = 0;
+        if (typeof maybeAutoStartZiparoo === "function") maybeAutoStartZiparoo("hub");
       });
     }
 
@@ -29209,17 +29845,20 @@
         if (!ctx || ctx.state === "suspended") return;
         var now = ctx.currentTime;
         if (kind === "whistle") {
-          var o = ctx.createOscillator();
-          var g = ctx.createGain();
-          o.type = "sine";
-          o.frequency.setValueAtTime(2450, now);
-          o.frequency.linearRampToValueAtTime(2680, now + 0.08);
-          o.frequency.linearRampToValueAtTime(2400, now + 0.16);
-          g.gain.setValueAtTime(0.001, now);
-          g.gain.linearRampToValueAtTime(0.11, now + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          o.connect(g); g.connect(ctx.destination);
-          o.start(now); o.stop(now + 0.2);
+          // Crisp two-tone stadium shot-clock start chime (replaces shrill high whistle)
+          var notes = [523.25, 783.99];
+          for (var wi = 0; wi < notes.length; wi++) {
+            var ow = ctx.createOscillator();
+            var gw = ctx.createGain();
+            var t0 = now + wi * 0.085;
+            ow.type = "triangle";
+            ow.frequency.setValueAtTime(notes[wi], t0);
+            gw.gain.setValueAtTime(0.001, t0);
+            gw.gain.linearRampToValueAtTime(0.13, t0 + 0.015);
+            gw.gain.exponentialRampToValueAtTime(0.001, t0 + 0.14);
+            ow.connect(gw); gw.connect(ctx.destination);
+            ow.start(t0); ow.stop(t0 + 0.15);
+          }
         } else if (kind === "shoot") {
           var o2 = ctx.createOscillator();
           var g2 = ctx.createGain();
@@ -30713,6 +31352,351 @@
       var pBtn = document.getElementById("baskaroo-portrait-dismiss-label");
       if (pBtn) pBtn.innerText = t("baskarooPortraitDismiss");
     }
+
+    // ==================== ZIPAROO! SCROLL-AWARE 3D ZIPPER GUIDE ====================
+    var ziparooState = {
+      active: false,
+      context: "", // "hub" | "detail" | "game"
+      stepIdx: 0,
+      steps: [],
+      lastX: null,
+      lastY: null,
+      targetEl: null,
+      scrollTimer: null,
+      ignoreScrollUntil: 0
+    };
+
+    function getZiparooStepsForContext(ctx) {
+      if (ctx === "hub") {
+        return [
+          { sel: "#setup-open-welcome-btn", textKey: "ziparooHubWelcome" },
+          { sel: "#setup-open-tutorial-btn", textKey: "ziparooHubTut" },
+          { sel: "#setup-game-cards-section", textKey: "ziparooHubCards" },
+          { sel: "#setup-close-window-label", parentBtn: true, textKey: "ziparooHubClose" }
+        ];
+      }
+      if (ctx === "detail") {
+        return [
+          { sel: "#detail-back-btn", textKey: "ziparooDetBack" },
+          { sel: "#detail-mode-switch-section", textKey: "ziparooDetMode" },
+          { sel: "#setup-rounds-qpr-section", textKey: "ziparooDetRounds" },
+          { sel: "#detail-baskaroo-shotclock-section", textKey: "ziparooDetExtra" },
+          { sel: "#detail-truearoo-pot-section", textKey: "ziparooDetExtra" },
+          { sel: "#setup-card-count-section", textKey: "ziparooDetExtra" },
+          { sel: "#detail-lingo-section", textKey: "ziparooDetExtra" },
+          { sel: "#setup-mazaroo-tilt-section", textKey: "ziparooDetExtra" },
+          { sel: "#setup-presets-cats-section", textKey: "ziparooDetCats" },
+          { sel: "#game-mode-stacy-toggle", textKey: "ziparooDetStacy" },
+          { sel: "#setup-player-setup-btn", textKey: "ziparooDetPlayers" },
+          { sel: "#scores-save-btn", textKey: "ziparooDetStart" }
+        ];
+      }
+      return [
+        { sel: "#main-setup-cta-btn", textKey: "ziparooGameSetup" },
+        { sel: "#topics-grid", textKey: "ziparooGameBoard" },
+        { sel: "#collapsed-menu-restore-bar", textKey: "ziparooGameMenu" }
+      ];
+    }
+
+    function resolveVisibleZiparooSteps(ctx) {
+      var raw = getZiparooStepsForContext(ctx);
+      var out = [];
+      for (var i = 0; i < raw.length; i++) {
+        var el = document.querySelector(raw[i].sel);
+        if (el && raw[i].parentBtn && el.closest("button")) el = el.closest("button");
+        if (!el) continue;
+        var rect = el.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
+        out.push({ el: el, textKey: raw[i].textKey });
+      }
+      return out;
+    }
+
+    function clearZiparooTargetGlow() {
+      if (ziparooState.targetEl) {
+        ziparooState.targetEl.classList.remove("ziparoo-target-glow");
+        ziparooState.targetEl = null;
+      }
+    }
+
+    function spawnZiparooStreakTrail(x1, y1, x2, y2) {
+      var layer = document.getElementById("ziparoo-streak-layer");
+      if (!layer) return;
+      var dist = Math.hypot(x2 - x1, y2 - y1);
+      if (dist < 14) return;
+      var count = Math.min(8, Math.max(4, Math.floor(dist / 45)));
+      var rigEl = document.getElementById("ziparoo-rig");
+      var svgHtml = rigEl ? rigEl.outerHTML : "";
+      for (var i = 0; i < count; i++) {
+        var frac = i / count;
+        var gx = x1 + (x2 - x1) * frac + 28;
+        var gy = y1 + (y2 - y1) * frac + 34;
+        var ghost = document.createElement("div");
+        ghost.className = "ziparoo-streak-ghost";
+        ghost.style.left = Math.round(gx) + "px";
+        ghost.style.top = Math.round(gy) + "px";
+        ghost.style.animationDelay = (i * 22) + "ms";
+        ghost.innerHTML = svgHtml;
+        layer.appendChild(ghost);
+        (function(g) {
+          setTimeout(function() {
+            if (g.parentNode) g.parentNode.removeChild(g);
+          }, 480);
+        })(ghost);
+      }
+    }
+
+    function positionZiparooAtStep(idx, allowScrollIntoView) {
+      if (!ziparooState.active) return;
+      ziparooState.steps = resolveVisibleZiparooSteps(ziparooState.context);
+      if (ziparooState.steps.length === 0) {
+        dismissZiparooTour(true);
+        return;
+      }
+      var safeIdx = ((idx % ziparooState.steps.length) + ziparooState.steps.length) % ziparooState.steps.length;
+      ziparooState.stepIdx = safeIdx;
+      var item = ziparooState.steps[safeIdx];
+      var el = item.el;
+      if (!el) return;
+
+      if (allowScrollIntoView && typeof el.scrollIntoView === "function") {
+        ziparooState.ignoreScrollUntil = Date.now() + 650;
+        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        setTimeout(function() {
+          if (ziparooState.active && ziparooState.stepIdx === safeIdx) {
+            positionZiparooAtStep(safeIdx, false);
+          }
+        }, 340);
+      }
+
+      clearZiparooTargetGlow();
+      el.classList.add("ziparoo-target-glow");
+      ziparooState.targetEl = el;
+
+      var rect = el.getBoundingClientRect();
+      var vw = window.innerWidth || document.documentElement.clientWidth || 1024;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 768;
+
+      var actorWrap = document.getElementById("ziparoo-actor-wrap");
+      var bubble = document.getElementById("ziparoo-bubble");
+      var textEl = document.getElementById("ziparoo-text");
+      var countEl = document.getElementById("ziparoo-step-count");
+      var prevBtn = document.getElementById("ziparoo-prev-btn");
+      var nextBtn = document.getElementById("ziparoo-next-btn");
+      var doneBtn = document.getElementById("ziparoo-done-btn");
+      var summonLabels = document.querySelectorAll(".ziparoo-summon-label");
+      for (var sl = 0; sl < summonLabels.length; sl++) summonLabels[sl].innerText = t("ziparooGuideBtn");
+      var titleSpan = document.querySelector("#ziparoo-title span:last-child");
+      if (titleSpan) titleSpan.innerText = t("ziparooGuideBtn");
+      if (prevBtn) prevBtn.innerText = t("ziparooPrev");
+      if (nextBtn) nextBtn.innerText = t("ziparooNext");
+      if (doneBtn) doneBtn.innerText = t("ziparooDone");
+      if (textEl) textEl.innerText = t(item.textKey);
+      if (countEl) countEl.innerText = (safeIdx + 1) + "/" + ziparooState.steps.length;
+
+      var targetX = Math.max(8, Math.min(vw - 84, rect.left + 8));
+      var targetY = (rect.top > 106) ? (rect.top - 78) : Math.min(vh - 96, rect.bottom + 4);
+      targetY = Math.max(6, Math.min(vh - 96, targetY));
+
+      if (ziparooState.lastX !== null && ziparooState.lastY !== null) {
+        spawnZiparooStreakTrail(ziparooState.lastX, ziparooState.lastY, targetX, targetY);
+      }
+      ziparooState.lastX = targetX;
+      ziparooState.lastY = targetY;
+
+      if (actorWrap) {
+        actorWrap.classList.add("is-zipping");
+        actorWrap.style.transform = "translate3d(" + Math.round(targetX) + "px," + Math.round(targetY) + "px,0)";
+        setTimeout(function() { if (actorWrap) actorWrap.classList.remove("is-zipping"); }, 260);
+      }
+
+      if (bubble) {
+        var bw = Math.min(304, vw - 20);
+        var bh = bubble.offsetHeight || 118;
+        var bx = Math.max(10, Math.min(vw - bw - 10, targetX + 78));
+        if (bx + bw > vw - 10) bx = Math.max(10, targetX - bw - 8);
+        var by = (rect.bottom + bh + 16 <= vh) ? (rect.bottom + 10) : Math.max(10, rect.top - bh - 12);
+        by = Math.max(10, Math.min(vh - bh - 10, by));
+        bubble.style.transform = "translate3d(" + Math.round(bx) + "px," + Math.round(by) + "px,0)";
+      }
+    }
+
+    var ZIPAROO_TRICKS = [
+      { id: "backflip", dur: 1000, prop: "" },
+      { id: "frontflip", dur: 1000, prop: "" },
+      { id: "breakdance-spin", dur: 1400, prop: "" },
+      { id: "breakdance-windmill", dur: 1400, prop: "" },
+      { id: "hurdle-jump", dur: 1250, prop: "hurdle" },
+      { id: "basketball-dunk", dur: 1400, prop: "basketball" },
+      { id: "soccer-kick", dur: 1200, prop: "soccer" },
+      { id: "skateboard-ollie", dur: 1250, prop: "skateboard" },
+      { id: "moonwalk", dur: 1450, prop: "" },
+      { id: "karate-chop", dur: 1100, prop: "" },
+      { id: "juggling", dur: 1450, prop: "juggle" },
+      { id: "guitar-shred", dur: 1350, prop: "guitar" },
+      { id: "ballet-pirouette", dur: 1200, prop: "" },
+      { id: "jumping-jacks", dur: 1250, prop: "" },
+      { id: "weightlift", dur: 1400, prop: "barbell" },
+      { id: "disco-fever", dur: 1350, prop: "confetti" },
+      { id: "superhero-fly", dur: 1400, prop: "cape" },
+      { id: "pogo-bounce", dur: 1250, prop: "" },
+      { id: "hula-twist", dur: 1300, prop: "" },
+      { id: "robot-dance", dur: 1350, prop: "" },
+      { id: "handstand", dur: 1400, prop: "" },
+      { id: "splits", dur: 1200, prop: "" },
+      { id: "golf-swing", dur: 1250, prop: "golf" },
+      { id: "baseball-swing", dur: 1250, prop: "baseball" },
+      { id: "boxing-jab", dur: 1200, prop: "" },
+      { id: "wave-hello", dur: 1200, prop: "" },
+      { id: "confetti-pop", dur: 1300, prop: "confetti" },
+      { id: "tornado-spin", dur: 1200, prop: "" },
+      { id: "swim-stroke", dur: 1350, prop: "" },
+      { id: "dab-pose", dur: 1150, prop: "" }
+    ];
+
+    function renderZiparooProp(prop) {
+      var layer = document.getElementById("ziparoo-prop-layer");
+      if (!layer) return;
+      if (!prop) { layer.innerHTML = ""; return; }
+      var map = {
+        basketball: '<circle cx="96" cy="40" r="8" fill="#F97316" stroke="#0F172A" stroke-width="1.5"/><path d="M90 36 Q96 40 102 36 M96 32 L96 48" stroke="#0F172A" stroke-width="1"/><rect x="92" y="10" width="16" height="12" rx="2" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.5"/><line x1="94" y1="22" x2="106" y2="22" stroke="#F97316" stroke-width="2.2"/>',
+        hurdle: '<line x1="18" y1="118" x2="92" y2="118" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/><line x1="22" y1="118" x2="22" y2="127" stroke="#E2E8F0" stroke-width="2.5"/><line x1="88" y1="118" x2="88" y2="127" stroke="#E2E8F0" stroke-width="2.5"/>',
+        soccer: '<circle cx="92" cy="110" r="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.6"/><polygon points="92,106 96,109 94,114 90,114 88,109" fill="#0F172A"/>',
+        skateboard: '<rect x="18" y="119" width="74" height="6" rx="3" fill="#F59E0B" stroke="#0F172A" stroke-width="1.5"/><circle cx="30" cy="126" r="3.5" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/><circle cx="80" cy="126" r="3.5" fill="#38BDF8" stroke="#0F172A" stroke-width="1.2"/>',
+        juggle: '<circle cx="14" cy="12" r="5" fill="#EF4444" stroke="#0F172A" stroke-width="1.2"/><circle cx="55" cy="2" r="5" fill="#FACC15" stroke="#0F172A" stroke-width="1.2"/><circle cx="96" cy="12" r="5" fill="#22C55E" stroke="#0F172A" stroke-width="1.2"/>',
+        guitar: '<path d="M24 72 L86 46" stroke="#F43F5E" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="32" cy="70" rx="11" ry="8" fill="#E11D48" stroke="#0F172A" stroke-width="1.6" transform="rotate(-24 32 70)"/>',
+        barbell: '<line x1="6" y1="20" x2="104" y2="20" stroke="#CBD5E1" stroke-width="3.5" stroke-linecap="round"/><rect x="4" y="10" width="8" height="20" rx="2" fill="#334155" stroke="#0F172A" stroke-width="1.4"/><rect x="98" y="10" width="8" height="20" rx="2" fill="#334155" stroke="#0F172A" stroke-width="1.4"/>',
+        cape: '<path d="M28 24 L10 88 L34 84 Z" fill="#EF4444" stroke="#7F1D1D" stroke-width="1.5"/>',
+        golf: '<line x1="88" y1="74" x2="100" y2="116" stroke="#CBD5E1" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="103" cy="117" rx="5" ry="2.5" fill="#334155"/><circle cx="80" cy="117" r="3" fill="#FFFFFF" stroke="#0F172A" stroke-width="1"/>',
+        baseball: '<path d="M84 68 L104 38" stroke="#D97706" stroke-width="5" stroke-linecap="round"/><circle cx="18" cy="40" r="4.5" fill="#FFFFFF" stroke="#EF4444" stroke-width="1.3"/>',
+        confetti: '<circle cx="10" cy="10" r="3.5" fill="#FDE047"/><circle cx="96" cy="8" r="3.5" fill="#F43F5E"/><circle cx="102" cy="46" r="3" fill="#34D399"/><circle cx="8" cy="52" r="3" fill="#38BDF8"/>'
+      };
+      layer.innerHTML = map[prop] || "";
+    }
+
+    function triggerRandomZiparooTrick(forceId) {
+      if (!ziparooState.active) return;
+      var rig = document.getElementById("ziparoo-rig");
+      if (!rig) return;
+      var idx = Math.floor(Math.random() * ZIPAROO_TRICKS.length);
+      var trick = ZIPAROO_TRICKS[idx];
+      if (forceId) {
+        for (var i = 0; i < ZIPAROO_TRICKS.length; i++) {
+          if (ZIPAROO_TRICKS[i].id === forceId) { trick = ZIPAROO_TRICKS[i]; break; }
+        }
+      } else if (ziparooState.lastTrickId === trick.id) {
+        trick = ZIPAROO_TRICKS[(idx + 1) % ZIPAROO_TRICKS.length];
+      }
+      ziparooState.lastTrickId = trick.id;
+      rig.removeAttribute("data-trick");
+      void rig.offsetWidth;
+      rig.setAttribute("data-trick", trick.id);
+      renderZiparooProp(trick.prop);
+      if (ziparooState.trickClearTimer) clearTimeout(ziparooState.trickClearTimer);
+      ziparooState.trickClearTimer = setTimeout(function() {
+        var r = document.getElementById("ziparoo-rig");
+        if (r) r.removeAttribute("data-trick");
+        renderZiparooProp("");
+      }, trick.dur);
+    }
+
+    function stopZiparooTrickLoop() {
+      if (ziparooState.trickInterval) { clearInterval(ziparooState.trickInterval); ziparooState.trickInterval = null; }
+      if (ziparooState.trickClearTimer) { clearTimeout(ziparooState.trickClearTimer); ziparooState.trickClearTimer = null; }
+      var r = document.getElementById("ziparoo-rig");
+      if (r) r.removeAttribute("data-trick");
+      renderZiparooProp("");
+    }
+
+    function startZiparooTrickLoop() {
+      stopZiparooTrickLoop();
+      setTimeout(function() { if (ziparooState.active) triggerRandomZiparooTrick(); }, 550);
+      ziparooState.trickInterval = setInterval(function() {
+        if (ziparooState.active) triggerRandomZiparooTrick();
+      }, 3200);
+    }
+
+    function startZiparooTour(ctx, manualTrigger) {
+      var overlay = document.getElementById("ziparoo-overlay");
+      if (!overlay) return;
+      ziparooState.context = ctx || "hub";
+      ziparooState.steps = resolveVisibleZiparooSteps(ziparooState.context);
+      if (ziparooState.steps.length === 0) return;
+      ziparooState.active = true;
+      ziparooState.lastX = null;
+      ziparooState.lastY = null;
+      overlay.classList.remove("hidden");
+      positionZiparooAtStep(0, Boolean(manualTrigger));
+      startZiparooTrickLoop();
+    }
+
+    function maybeAutoStartZiparoo(ctx) {
+      var key = ctx === "hub" ? "nellieb_ziparoo_hub_seen" : (ctx === "detail" ? "nellieb_ziparoo_detail_seen" : "nellieb_ziparoo_game_seen");
+      try {
+        if (localStorage.getItem(key) === "1") return;
+      } catch (e) {}
+      startZiparooTour(ctx, false);
+    }
+
+    function stepZiparooTour(delta) {
+      if (!ziparooState.active) return;
+      positionZiparooAtStep(ziparooState.stepIdx + delta, true);
+    }
+
+    function dismissZiparooTour(silentNoPersist) {
+      if (!silentNoPersist && ziparooState.context) {
+        var key = ziparooState.context === "hub" ? "nellieb_ziparoo_hub_seen" : (ziparooState.context === "detail" ? "nellieb_ziparoo_detail_seen" : "nellieb_ziparoo_game_seen");
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+      }
+      ziparooState.active = false;
+      stopZiparooTrickLoop();
+      clearZiparooTargetGlow();
+      var overlay = document.getElementById("ziparoo-overlay");
+      if (overlay) overlay.classList.add("hidden");
+    }
+
+    function handleZiparooModalScroll(ctx) {
+      if (!ziparooState.active || ziparooState.context !== ctx) return;
+      if (Date.now() < (ziparooState.ignoreScrollUntil || 0)) return;
+      if (ziparooState.scrollTimer) clearTimeout(ziparooState.scrollTimer);
+      ziparooState.scrollTimer = setTimeout(function() {
+        ziparooState.scrollTimer = null;
+        if (!ziparooState.active || ziparooState.context !== ctx) return;
+        if (Date.now() < (ziparooState.ignoreScrollUntil || 0)) return;
+        var steps = resolveVisibleZiparooSteps(ctx);
+        if (steps.length === 0) return;
+        var scrollEl = document.getElementById(ctx === "hub" ? "scores-modal-scroll" : "game-detail-modal-scroll");
+        if (!scrollEl) return;
+        var bestIdx = 0;
+        if (scrollEl.scrollTop <= 16) {
+          bestIdx = 0;
+        } else if (scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 28) {
+          bestIdx = steps.length - 1;
+        } else {
+          var sRect = scrollEl.getBoundingClientRect();
+          var maxScroll = Math.max(1, scrollEl.scrollHeight - scrollEl.clientHeight);
+          var scrollFrac = Math.max(0, Math.min(1, scrollEl.scrollTop / maxScroll));
+          var focusY = sRect.top + sRect.height * (0.2 + scrollFrac * 0.65);
+          var bestDist = Infinity;
+          for (var i = 0; i < steps.length; i++) {
+            var r = steps[i].el.getBoundingClientRect();
+            if (r.bottom < sRect.top || r.top > sRect.bottom) continue;
+            var dist = Math.abs((r.top + r.height * 0.5) - focusY);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = i;
+            }
+          }
+        }
+        positionZiparooAtStep(bestIdx, false);
+      }, 95);
+    }
+
+    window.addEventListener("resize", function() {
+      if (ziparooState.active) {
+        positionZiparooAtStep(ziparooState.stepIdx, false);
+      }
+    });
 
     var KNOCKAROO_DOOR_PALETTES = [
       { bg: "linear-gradient(155deg, #4338ca 0%, #312e81 65%, #1e1b4b 100%)", panel: "rgba(99, 102, 241, 0.38)", border: "#818cf8", badge: "#38bdf8" },
@@ -36133,6 +37117,7 @@
       assignWelcomePlayerCharacter(true);
       localStorage.setItem("nellieb_tutorial_seen", "1");
       toggleWelcomeTutorialModal(false);
+      if (typeof toggleScoresModal === "function") toggleScoresModal(true);
     }
 
     var returnToLingoSetupOnFilterClose = false;
@@ -42528,6 +43513,7 @@
       if (open) {
         openScoresModal(false);
       } else {
+        if (typeof dismissZiparooTour === "function") dismissZiparooTour(true);
         stopSetupEasterEggLoop();
         stopSetupCardSpinLoop();
         togglePlayerSetupModal(false);
