@@ -7575,11 +7575,13 @@
       <i class="fa-solid fa-download text-white text-xs shrink-0"></i>
       <span id="collapsed-install-label">Install App</span>
     </button>
-    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu and more games" aria-label="Expand Menu and More Games" class="btn-3d-metallic-blue min-h-[42px] px-3 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide flex items-center justify-center gap-1.5 sm:gap-2 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-cyan-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
+    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu" aria-label="Expand Menu" class="btn-3d-metallic-blue min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-cyan-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
       <i class="fa-solid fa-angles-down text-cyan-200 text-xs shrink-0"></i>
       <span id="expand-menu-label">Expand Menu</span>
-      <span class="text-cyan-200/80 text-xs font-black leading-none select-none" aria-hidden="true">&bull;</span>
-      <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[11px] sm:text-xs leading-none">More Games</span>
+    </button>
+    <button id="collapsed-games-btn" onclick="toggleScoresModal(true)" type="button" title="Choose a Game" aria-label="Games" class="btn-3d-metallic-blue min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-amber-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+      <i class="fa-solid fa-gamepad text-amber-200 text-xs shrink-0"></i>
+      <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[11px] sm:text-xs leading-none">Games</span>
     </button>
     <button id="collapsed-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-pink-300/70 shadow-[0_6px_18px_rgba(168,85,247,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-300">
       <i class="fa-solid fa-share-nodes text-pink-200 text-xs shrink-0"></i>
@@ -12096,6 +12098,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Collapse",
         expandMenu: "Expand Menu",
+        gamesWord: "Games",
         podiumFull: "ALL PLAYERS",
         podiumShort: "PLAYERS",
         oneCard: "1 Card",
@@ -12332,7 +12335,7 @@
         baskarooNewShotBtn: "New Shot",
         baskarooStartClockBtn: "Start",
         baskarooShootBtn: "Shoot!",
-        baskarooNextRoundBtn: "Next Round Court",
+        baskarooNextRoundBtn: "Next Round",
         baskarooFinalWinnerBtn: "Finish & Crown Winner!",
         baskarooReadyPromptFmt: "{name}, click Start to launch your {sec}s shot clock!",
         baskarooAimPromptFmt: "{name}, aim & Shoot! {sec}s left on the Shot Clock!",
@@ -12368,6 +12371,16 @@
         ziparooGameSetup: "Tap Setup anytime to switch games, edit players, or change rounds & points!",
         ziparooGameBoard: "Here is your active game! Follow the on-screen cues to play and score!",
         ziparooGameMenu: "On mobile, the top bar auto-collapses for extra room! Tap Expand Menu anytime!",
+        ziparooGameBouncarooDrag: "Drag your character left and right across the top bar to line up over an opening!",
+        ziparooGameBouncarooDrop: "Tap DROP to release your ball into the pinball arena and collect points!",
+        ziparooGameBouncarooShake: "Tap Shake Left or Shake Right to tilt the machine and bounce for extra points!",
+        ziparooGameBaskarooAim: "Pull back from your player, aim the dotted arc, and release to shoot a bank shot!",
+        ziparooGameBaskarooStart: "Or tap START to begin your Shot Clock, and use the trampoline and tilt shelves!",
+        ziparooGameTruearooQ: "Read the question on the Arena Big Screen and choose TRUE (left) or FALSE (right)!",
+        ziparooGameTruearooPick: "Correct players split the Round Pot; wrong answers drop into the pit!",
+        ziparooGameKnock: "Pick a Mystery Door to knock 3 times! Dodge Clockomizer and grab cash!",
+        ziparooGameMazaroo: "Flip matching pairs before Clockomizer explodes!",
+        ziparooGamePuzzlaroo: "Slide the tiles into order before Clockomizer's fuse runs out!",
         truearooSwayBanner: "🥁 ALL LOCKED IN! HOLD ON TIGHT...",
         truearooAnswerTrue: "✅ ANSWER: TRUE!",
         truearooAnswerFalse: "❌ ANSWER: FALSE!",
@@ -12645,6 +12658,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Ocultar",
         expandMenu: "Expandir Menú",
+        gamesWord: "Juegos",
         podiumFull: "TODOS LOS JUGADORES",
         podiumShort: "JUGADORES",
         oneCard: "1 Carta",
@@ -12881,7 +12895,7 @@
         baskarooNewShotBtn: "Nuevo Tiro",
         baskarooStartClockBtn: "Iniciar",
         baskarooShootBtn: "¡Lanzar!",
-        baskarooNextRoundBtn: "Siguiente Cancha",
+        baskarooNextRoundBtn: "Siguiente Ronda",
         baskarooFinalWinnerBtn: "¡Ver Ganador Final!",
         baskarooReadyPromptFmt: "¡{name}, pulsa Iniciar para tu reloj de {sec}s!",
         baskarooAimPromptFmt: "¡{name}, apunta y lanza! Quedan {sec}s.",
@@ -12917,6 +12931,16 @@
         ziparooGameSetup: "¡Toca Opciones en cualquier momento para cambiar de juego o editar jugadores!",
         ziparooGameBoard: "¡Aquí está tu juego activo! Sigue las pistas en pantalla para anotar puntos.",
         ziparooGameMenu: "¡En móvil el menú se contrae solo; toca Expandir Menú cuando quieras!",
+        ziparooGameBouncarooDrag: "¡Arrastra tu personaje a izquierda o derecha arriba para alinearlo sobre una abertura!",
+        ziparooGameBouncarooDrop: "¡Toca SOLTAR para lanzar tu bola al tablero pinball y sumar puntos!",
+        ziparooGameBouncarooShake: "¡Toca Sacudir Izq/Der para inclinar la máquina y rebotar por más puntos!",
+        ziparooGameBaskarooAim: "¡Jala hacia atrás desde tu jugador, apunta el arco y suelta para encestar!",
+        ziparooGameBaskarooStart: "¡O toca START para iniciar el reloj y usa el trampolín y las repisas!",
+        ziparooGameTruearooQ: "¡Lee la pregunta en la pantalla gigante y elige VERDADERO (izq.) o FALSO (der.)!",
+        ziparooGameTruearooPick: "¡Quienes acierten dividen el pozo; los errores caen al abismo!",
+        ziparooGameKnock: "¡Elige una puerta misteriosa para tocar 3 veces! ¡Esquiva a Clockomizer y gana!",
+        ziparooGameMazaroo: "¡Voltea pares iguales antes de que explote Clockomizer!",
+        ziparooGamePuzzlaroo: "¡Desliza las piezas en orden antes de que se acabe la mecha!",
         truearooSwayBanner: "🥁 ¡TODOS LISTOS! ¡SUJÉTENSE FUERTE...",
         truearooAnswerTrue: "✅ RESPUESTA: ¡VERDADERO!",
         truearooAnswerFalse: "❌ RESPUESTA: ¡FALSO!",
@@ -13194,6 +13218,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Réduire",
         expandMenu: "Déplier Menu",
+        gamesWord: "Jeux",
         podiumFull: "TOUS LES JOUEURS",
         podiumShort: "JOUEURS",
         oneCard: "1 Carte",
@@ -13430,7 +13455,7 @@
         baskarooNewShotBtn: "Nouveau Tir",
         baskarooStartClockBtn: "Démarrer",
         baskarooShootBtn: "Tirer !",
-        baskarooNextRoundBtn: "Terrain Suivant",
+        baskarooNextRoundBtn: "Tour Suivant",
         baskarooFinalWinnerBtn: "Voir le Gagnant !",
         baskarooReadyPromptFmt: "{name}, cliquez Démarrer pour le chrono de {sec}s !",
         baskarooAimPromptFmt: "{name}, visez et tirez ! {sec}s restantes.",
@@ -13466,6 +13491,16 @@
         ziparooGameSetup: "Touchez Options à tout moment pour changer de jeu ou modifier les joueurs !",
         ziparooGameBoard: "Voici votre jeu en cours ! Suivez les indices à l'écran pour marquer !",
         ziparooGameMenu: "Sur mobile, le menu se réduit automatiquement ; touchez Déplier le Menu !",
+        ziparooGameBouncarooDrag: "Faites glisser votre personnage à gauche ou à droite en haut au-dessus d'une ouverture !",
+        ziparooGameBouncarooDrop: "Touchez LÂCHER pour faire tomber la balle dans l'arène et gagner des points !",
+        ziparooGameBouncarooShake: "Touchez Secouer Gauche/Droite pour incliner la machine et rebondir !",
+        ziparooGameBaskarooAim: "Tirez en arrière depuis votre joueur, visez et relâchez pour tirer !",
+        ziparooGameBaskarooStart: "Ou touchez START pour lancer le chrono et utilisez le trampoline !",
+        ziparooGameTruearooQ: "Lisez la question sur le grand écran et choisissez VRAI (gauche) ou FAUX (droite) !",
+        ziparooGameTruearooPick: "Les bonnes réponses partagent la cagnotte ; les erreurs tombent dans le vide !",
+        ziparooGameKnock: "Choisissez une porte mystère pour frapper 3 fois ! Évitez Clockomizer !",
+        ziparooGameMazaroo: "Retournez les paires identiques avant l'explosion de Clockomizer !",
+        ziparooGamePuzzlaroo: "Faites glisser les tuiles dans l'ordre avant la fin de la mèche !",
         truearooSwayBanner: "🥁 C'EST PARTI ! ACCROCHEZ-VOUS...",
         truearooAnswerTrue: "✅ RÉPONSE : VRAI !",
         truearooAnswerFalse: "❌ RÉPONSE : FAUX !",
@@ -13743,6 +13778,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Einklappen",
         expandMenu: "Menü Erweitern",
+        gamesWord: "Spiele",
         podiumFull: "ALLE SPIELER",
         podiumShort: "SPIELER",
         oneCard: "1 Karte",
@@ -13979,7 +14015,7 @@
         baskarooNewShotBtn: "Neuer Wurf",
         baskarooStartClockBtn: "Start",
         baskarooShootBtn: "Werfen!",
-        baskarooNextRoundBtn: "Nächstes Feld",
+        baskarooNextRoundBtn: "Nächste Runde",
         baskarooFinalWinnerBtn: "Sieger Krönen!",
         baskarooReadyPromptFmt: "{name}, klicke Start für deine {sec}s Wurfuhr!",
         baskarooAimPromptFmt: "{name}, zielen & werfen! Noch {sec}s!",
@@ -14015,6 +14051,16 @@
         ziparooGameSetup: "Tippe jederzeit auf Setup, um Spiele, Spieler oder Runden zu ändern!",
         ziparooGameBoard: "Hier ist dein Spielfeld! Folge den Hinweisen zum Punkten!",
         ziparooGameMenu: "Auf Mobilgeräten klappt das Menü automatisch ein – tippe oben zum Öffnen!",
+        ziparooGameBouncarooDrag: "Ziehe deine Figur oben links oder rechts über eine Öffnung!",
+        ziparooGameBouncarooDrop: "Tippe auf FALLEN LASSEN, um den Ball ins Feld zu werfen!",
+        ziparooGameBouncarooShake: "Tippe Links/Rechts Schütteln, um den Flipper für Extrapunkte zu neigen!",
+        ziparooGameBaskarooAim: "Ziehe vom Spieler zurück, ziele und lass los für den Wurf!",
+        ziparooGameBaskarooStart: "Oder tippe START für die Uhr und nutze Trampolin und Wippen!",
+        ziparooGameTruearooQ: "Lies die Frage auf dem großen Screen und wähle WAHR oder FALSCH!",
+        ziparooGameTruearooPick: "Richtige teilen den Pot; falsche Antworten fallen in die Grube!",
+        ziparooGameKnock: "Wähle eine Geheimtür und klopfe 3-mal! Weiche Clockomizer aus!",
+        ziparooGameMazaroo: "Finde passende Paare, bevor Clockomizer explodiert!",
+        ziparooGamePuzzlaroo: "Schiebe die Teile in die richtige Reihenfolge, bevor die Zeit abläuft!",
         truearooSwayBanner: "🥁 ALLE FESTGELEGT! GUT FESTHALTEN...",
         truearooAnswerTrue: "✅ ANTWORT: WAHR!",
         truearooAnswerFalse: "❌ ANTWORT: FALSCH!",
@@ -14292,6 +14338,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Recolher",
         expandMenu: "Expandir Menu",
+        gamesWord: "Jogos",
         podiumFull: "TODOS OS JOGADORES",
         podiumShort: "JOGADORES",
         oneCard: "1 Carta",
@@ -14528,7 +14575,7 @@
         baskarooNewShotBtn: "Novo Arremesso",
         baskarooStartClockBtn: "Iniciar",
         baskarooShootBtn: "Arremessar!",
-        baskarooNextRoundBtn: "Próxima Quadra",
+        baskarooNextRoundBtn: "Próxima Rodada",
         baskarooFinalWinnerBtn: "Ver Campeão!",
         baskarooReadyPromptFmt: "{name}, clique Iniciar para seu relógio de {sec}s!",
         baskarooAimPromptFmt: "{name}, mire e arremesse! Faltam {sec}s!",
@@ -14564,6 +14611,16 @@
         ziparooGameSetup: "Toque em Opções a qualquer momento para trocar de jogo ou editar jogadores!",
         ziparooGameBoard: "Aqui está o seu jogo! Siga as dicas na tela para pontuar!",
         ziparooGameMenu: "No celular o menu recolhe sozinho; toque em Expandir Menu quando quiser!",
+        ziparooGameBouncarooDrag: "Arraste seu personagem para a esquerda ou direita no topo sobre uma abertura!",
+        ziparooGameBouncarooDrop: "Toque em SOLTAR para lançar a bola na arena e somar pontos!",
+        ziparooGameBouncarooShake: "Toque em Sacudir Esq/Dir para inclinar a máquina e quicar mais!",
+        ziparooGameBaskarooAim: "Puxe para trás no jogador, mire o arco e solte para arremessar!",
+        ziparooGameBaskarooStart: "Ou toque em START para iniciar o relógio e use o trampolim!",
+        ziparooGameTruearooQ: "Leia a pergunta no telão e escolha VERDADEIRO ou FALSO!",
+        ziparooGameTruearooPick: "Quem acertar divide o prêmio; quem errar cai no poço!",
+        ziparooGameKnock: "Escolha uma porta misteriosa para bater 3 vezes! Fuja do Clockomizer!",
+        ziparooGameMazaroo: "Vire pares iguais antes que o Clockomizer exploda!",
+        ziparooGamePuzzlaroo: "Deslize as peças na ordem certa antes que o pavio acabe!",
         truearooSwayBanner: "🥁 TODOS NO LUGAR! SEGUREM FIRME...",
         truearooAnswerTrue: "✅ RESPOSTA: VERDADEIRO!",
         truearooAnswerFalse: "❌ RESPOSTA: FALSO!",
@@ -14841,6 +14898,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Comprimi",
         expandMenu: "Espandi Menu",
+        gamesWord: "Giochi",
         podiumFull: "TUTTI I GIOCATORI",
         podiumShort: "GIOCATORI",
         oneCard: "1 Carta",
@@ -15077,7 +15135,7 @@
         baskarooNewShotBtn: "Nuovo Tiro",
         baskarooStartClockBtn: "Avvia",
         baskarooShootBtn: "Tira!",
-        baskarooNextRoundBtn: "Prossimo Campo",
+        baskarooNextRoundBtn: "Prossimo Turno",
         baskarooFinalWinnerBtn: "Incorona Vincitore!",
         baskarooReadyPromptFmt: "{name}, premi Avvia per lo shot clock da {sec}s!",
         baskarooAimPromptFmt: "{name}, mira e tira! {sec}s rimasti!",
@@ -15113,6 +15171,16 @@
         ziparooGameSetup: "Tocca Opzioni in qualsiasi momento per cambiare gioco o giocatori!",
         ziparooGameBoard: "Ecco il gioco attivo! Segui i suggerimenti sullo schermo!",
         ziparooGameMenu: "Su mobile il menu si riduce da solo; tocca Espandi Menu per riaprirlo!",
+        ziparooGameBouncarooDrag: "Trascina il personaggio a destra o sinistra in alto sopra un'apertura!",
+        ziparooGameBouncarooDrop: "Tocca LASCIA per far cadere la palla nell'arena e fare punti!",
+        ziparooGameBouncarooShake: "Tocca Scuoti Sx/Dx per inclinare il tavolo e rimbalzare di più!",
+        ziparooGameBaskarooAim: "Trascina indietro dal giocatore, mira e rilascia per tirare!",
+        ziparooGameBaskarooStart: "Oppure tocca START per il cronometro e usa il trampolino!",
+        ziparooGameTruearooQ: "Leggi la domanda sul maxischermo e scegli VERO o FALSO!",
+        ziparooGameTruearooPick: "Chi indovina divide il montepremi; chi sbaglia cade nella fossa!",
+        ziparooGameKnock: "Scegli una porta misteriosa e bussa 3 volte! Evita Clockomizer!",
+        ziparooGameMazaroo: "Trova le coppie uguali prima che Clockomizer esploda!",
+        ziparooGamePuzzlaroo: "Fai scorrere i tasselli in ordine prima che finisca la miccia!",
         truearooSwayBanner: "🥁 TUTTI PRONTI! TENETEVI FORTE...",
         truearooAnswerTrue: "✅ RISPOSTA: VERO!",
         truearooAnswerFalse: "❌ RISPOSTA: FALSO!",
@@ -15390,6 +15458,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Dölj",
         expandMenu: "Expandera Meny",
+        gamesWord: "Spel",
         podiumFull: "ALLA SPELARE",
         podiumShort: "SPELARE",
         oneCard: "1 Kort",
@@ -15626,7 +15695,7 @@
         baskarooNewShotBtn: "Nytt Skott",
         baskarooStartClockBtn: "Start",
         baskarooShootBtn: "Skjut!",
-        baskarooNextRoundBtn: "Nästa Bana",
+        baskarooNextRoundBtn: "Nästa Runda",
         baskarooFinalWinnerBtn: "Kora Vinnare!",
         baskarooReadyPromptFmt: "{name}, klicka Start för din {sec}s skottklocka!",
         baskarooAimPromptFmt: "{name}, sikta & skjut! {sec}s kvar!",
@@ -15662,6 +15731,16 @@
         ziparooGameSetup: "Tryck Inställningar när som helst för att byta spel eller spelare!",
         ziparooGameBoard: "Här är ditt aktiva spel! Följ anvisningarna på skärmen!",
         ziparooGameMenu: "På mobilen fälls menyn ihop automatiskt – tryck Visa meny vid behov!",
+        ziparooGameBouncarooDrag: "Dra din figur åt vänster eller höger längst upp ovanför en öppning!",
+        ziparooGameBouncarooDrop: "Tryck SLÄPP för att släppa ner bollen i arenan och samla poäng!",
+        ziparooGameBouncarooShake: "Tryck Skaka Vänster/Höger för att luta spelet och studsa extra!",
+        ziparooGameBaskarooAim: "Dra bakåt från spelaren, sikta och släpp för att skjuta!",
+        ziparooGameBaskarooStart: "Eller tryck START för skottklockan och använd studsmattan!",
+        ziparooGameTruearooQ: "Läs frågan på storbildsskärmen och välj SANT eller FALSKT!",
+        ziparooGameTruearooPick: "Rätt svar delar på potten; fel svar faller ner i gropen!",
+        ziparooGameKnock: "Välj en mysteriedörr och knacka 3 gånger! Undvik Clockomizer!",
+        ziparooGameMazaroo: "Hitta matchande par innan Clockomizer exploderar!",
+        ziparooGamePuzzlaroo: "Skjut brickorna i rätt ordning innan stubinen brinner ut!",
         truearooSwayBanner: "🥁 ALLA LÅSTA! HÅLL I ER...",
         truearooAnswerTrue: "✅ SVAR: SANT!",
         truearooAnswerFalse: "❌ SVAR: FALSKT!",
@@ -15939,6 +16018,7 @@
         tiktokMobile: "TikTok",
         collapseMenu: "Inklappen",
         expandMenu: "Menu Uitklappen",
+        gamesWord: "Spellen",
         podiumFull: "ALLE SPELERS",
         podiumShort: "SPELERS",
         oneCard: "1 Kaart",
@@ -16175,7 +16255,7 @@
         baskarooNewShotBtn: "Nieuw Schot",
         baskarooStartClockBtn: "Start",
         baskarooShootBtn: "Schiet!",
-        baskarooNextRoundBtn: "Volgende Baan",
+        baskarooNextRoundBtn: "Volgende Ronde",
         baskarooFinalWinnerBtn: "Kroon Winnaar!",
         baskarooReadyPromptFmt: "{name}, klik Start voor je {sec}s schotklok!",
         baskarooAimPromptFmt: "{name}, mik & schiet! Nog {sec}s!",
@@ -16211,6 +16291,16 @@
         ziparooGameSetup: "Tik altijd op Setup om van spel te wisselen of spelers te wijzigen!",
         ziparooGameBoard: "Hier is je actieve spel! Volg de aanwijzingen op het scherm!",
         ziparooGameMenu: "Op mobiel klapt het menu automatisch in, tik bovenaan om te openen!",
+        ziparooGameBouncarooDrag: "Sleep je personage bovenaan naar links of rechts boven een opening!",
+        ziparooGameBouncarooDrop: "Tik op LAAT VALLEN om de bal in de arena te gooien en punten te pakken!",
+        ziparooGameBouncarooShake: "Tik Links/Rechts Schudden om de kast te kantelen voor extra stuiter!",
+        ziparooGameBaskarooAim: "Trek naar achteren vanaf je speler, richt en laat los om te schieten!",
+        ziparooGameBaskarooStart: "Of tik op START voor de schotklok en gebruik de trampoline!",
+        ziparooGameTruearooQ: "Lees de vraag op het grote scherm en kies WAAR of ONWAAR!",
+        ziparooGameTruearooPick: "Goede antwoorden verdelen de pot; foute vallen in de kuil!",
+        ziparooGameKnock: "Kies een mysteriedeur en klop 3 keer! Ontwijk Clockomizer!",
+        ziparooGameMazaroo: "Vind gelijke paren voordat Clockomizer ontploft!",
+        ziparooGamePuzzlaroo: "Schuif de tegels op volgorde voordat het lontje opbrandt!",
         truearooSwayBanner: "🥁 IEDEREEN STAAT KLAAR! HOUD JE VAST...",
         truearooAnswerTrue: "✅ ANTWOORD: WAAR!",
         truearooAnswerFalse: "❌ ANTWOORD: NIET WAAR!",
@@ -17095,6 +17185,7 @@
       setText("header-tiktok-desktop", t("tiktokDesktop"));
       setText("collapse-menu-label", t("collapseMenu"));
       setText("expand-menu-label", t("expandMenu"));
+      setText("expand-more-games-label", t("gamesWord"));
       if (typeof updateExpandMenuContextPill === "function") updateExpandMenuContextPill();
       setText("floating-podium-label", t("podiumShort"));
       setText("view-label-1", t("oneCard"));
@@ -30052,6 +30143,7 @@
       bonusMult: 1,
       trampolineHit: false,
       trickPrompt: "",
+      ballSkin: (function() { try { return localStorage.getItem("nellieb_baskaroo_skin") || "classic"; } catch (e) { return "classic"; } })(),
       commentaryText: "",
       animTime: 0,
       phaseTimer: 0,
@@ -30062,6 +30154,54 @@
 
     var baskarooPortraitTipDismissed = false;
     var baskarooInputBound = false;
+
+    var BASKAROO_BALL_SKINS = [
+      { id: "classic", label: "🏀 Classic" },
+      { id: "fire", label: "🔥 Fireball" },
+      { id: "ice", label: "❄️ Ice Slide" },
+      { id: "electric", label: "⚡ Electrified" },
+      { id: "tiny", label: "🔹 Tiny Speed" },
+      { id: "xlarge", label: "🟠 Mega XL" },
+      { id: "watermelon", label: "🍉 Watermelon" },
+      { id: "bomb", label: "💣 Fuse Bomb" },
+      { id: "smiley", label: "😄 Happy Face" },
+      { id: "goofy", label: "🤪 Goofy Face" },
+      { id: "cool", label: "😎 Cool Shades" },
+      { id: "angry", label: "😠 Grump Face" },
+      { id: "gold", label: "🥇 Solid Gold" },
+      { id: "disco", label: "🪩 Disco Ball" },
+      { id: "rainbow", label: "🌈 Rainbow" },
+      { id: "cosmic", label: "🌌 Galaxy" },
+      { id: "slime", label: "🟢 Slime Bounce" },
+      { id: "steel", label: "⚙️ Chrome Steel" },
+      { id: "donut", label: "🍩 Donut" },
+      { id: "ghost", label: "👻 Phantom" }
+    ];
+
+    function getBaskarooBallRadius() {
+      var sk = baskarooState.ballSkin || "classic";
+      if (sk === "tiny") return 12;
+      if (sk === "xlarge") return 22;
+      return BASKAROO_BALL_R;
+    }
+
+    function setBaskarooBallSkin(skinId) {
+      baskarooState.ballSkin = String(skinId || "classic");
+      try { localStorage.setItem("nellieb_baskaroo_skin", baskarooState.ballSkin); } catch (e) {}
+      var sel = document.getElementById("baskaroo-skin-select");
+      if (sel && sel.value !== baskarooState.ballSkin) sel.value = baskarooState.ballSkin;
+      if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
+    }
+
+    function getBaskarooSkinOptionsHtml() {
+      var out = "";
+      for (var i = 0; i < BASKAROO_BALL_SKINS.length; i++) {
+        var sk = BASKAROO_BALL_SKINS[i];
+        var selAttr = (sk.id === (baskarooState.ballSkin || "classic")) ? " selected" : "";
+        out += '<option value="' + sk.id + '"' + selAttr + '>' + escapeHtml(sk.label) + '</option>';
+      }
+      return out;
+    }
 
     function setDetailBaskarooShotClock(sec) {
       var val = Math.max(10, Math.min(30, parseInt(sec, 10) || 15));
@@ -30681,7 +30821,7 @@
       var distX = ball.x - cx;
       var distY = ball.y - cy;
       var dist = Math.hypot(distX, distY);
-      var minDist = BASKAROO_BALL_R + thickness;
+      var minDist = getBaskarooBallRadius() + thickness;
       if (dist < minDist && dist > 0.001) {
         var nx = distX / dist;
         var ny = distY / dist;
@@ -30703,11 +30843,13 @@
       baskarooState.animTime += dt;
       var tNow = baskarooState.animTime;
       var hoop = baskarooState.hoop;
+      var prevHoopY = hoop.y;
       if (hoop.moveAmp > 0) {
         hoop.y = hoop.baseY + Math.sin(tNow * hoop.moveSpeed) * hoop.moveAmp;
         hoop.boardTop = hoop.y - 86;
         hoop.boardBottom = hoop.y + 22;
       }
+      hoop.velY = (hoop.y - prevHoopY) / Math.max(0.001, dt);
       hoop.netSwing *= Math.pow(0.08, dt);
 
       for (var si = 0; si < baskarooState.spinners.length; si++) {
@@ -30755,31 +30897,49 @@
         baskarooState.trail.push({ x: ball.x, y: ball.y });
         if (baskarooState.trail.length > 16) baskarooState.trail.shift();
 
+        var curSkin = baskarooState.ballSkin || "classic";
+        var curBallR = getBaskarooBallRadius();
+        if (Math.random() < 0.45 && (curSkin === "fire" || curSkin === "electric" || curSkin === "bomb" || curSkin === "gold" || curSkin === "rainbow")) {
+          var pCol = curSkin === "fire" ? "#f97316" : (curSkin === "electric" ? "#38bdf8" : (curSkin === "gold" ? "#fde047" : (curSkin === "rainbow" ? "hsl(" + Math.round((tNow * 240) % 360) + ",95%,60%)" : "#fb923c")));
+          baskarooState.particles.push({
+            x: ball.x + (Math.random() - 0.5) * 10,
+            y: ball.y + (Math.random() - 0.5) * 10,
+            vx: -ball.vx * 0.12 + (Math.random() - 0.5) * 50,
+            vy: -ball.vy * 0.12 + (Math.random() - 0.5) * 50,
+            r: 2.5 + Math.random() * 3,
+            life: 0.35,
+            maxLife: 0.35,
+            color: pCol
+          });
+        }
+
         // Arena boundaries
-        if (ball.x - BASKAROO_BALL_R < 16) {
-          ball.x = 16 + BASKAROO_BALL_R;
+        if (ball.x - curBallR < 16) {
+          ball.x = 16 + curBallR;
           ball.vx = Math.abs(ball.vx) * 0.8;
           playBaskarooSound("bounce");
-        } else if (ball.x + BASKAROO_BALL_R > BASKAROO_CW - 16) {
-          ball.x = BASKAROO_CW - 16 - BASKAROO_BALL_R;
+        } else if (ball.x + curBallR > BASKAROO_CW - 16) {
+          ball.x = BASKAROO_CW - 16 - curBallR;
           ball.vx = -Math.abs(ball.vx) * 0.8;
           playBaskarooSound("bounce");
         }
-        if (ball.y - BASKAROO_BALL_R < 14) {
-          ball.y = 14 + BASKAROO_BALL_R;
+        if (ball.y - curBallR < 14) {
+          ball.y = 14 + curBallR;
           ball.vy = Math.abs(ball.vy) * 0.82;
           playBaskarooSound("bounce");
         }
-        if (ball.y + BASKAROO_BALL_R > BASKAROO_FLOOR_Y) {
-          ball.y = BASKAROO_FLOOR_Y - BASKAROO_BALL_R;
+        if (ball.y + curBallR > BASKAROO_FLOOR_Y) {
+          ball.y = BASKAROO_FLOOR_Y - curBallR;
+          var floorRest = (curSkin === "slime") ? 0.86 : 0.68;
+          var floorFric = (curSkin === "ice") ? 0.992 : 0.88;
           if (Math.abs(ball.vy) > 95) {
-            ball.vy = -Math.abs(ball.vy) * 0.68;
-            ball.vx *= 0.88;
+            ball.vy = -Math.abs(ball.vy) * floorRest;
+            ball.vx *= floorFric;
             ball.bounceCount += 1;
             playBaskarooSound("bounce");
           } else {
             ball.vy = 0;
-            ball.vx *= 0.82;
+            ball.vx *= (curSkin === "ice" ? 0.988 : 0.82);
           }
         }
 
@@ -31210,22 +31370,27 @@
       ctx.fillText(ptsTxt, px + plaqueW * 0.5, py + 35);
       ctx.restore();
 
-      // Animated Swishing Net
-      var sw = Math.sin(tNow * 14) * hoop.netSwing * 10;
+      // Animated Gravity-Flowy Swishing Net
+      var velDrag = Math.max(-12, Math.min(12, -(hoop.velY || 0) * 0.08));
+      var sw = Math.sin(tNow * 14) * hoop.netSwing * 14;
+      var netDrop = 36 + velDrag;
       ctx.save();
-      ctx.strokeStyle = "rgba(248, 250, 252, 0.88)";
+      ctx.strokeStyle = "rgba(248, 250, 252, 0.9)";
       ctx.lineWidth = 2;
       for (var ni = -3; ni <= 3; ni++) {
         var topX = hoop.x + (ni / 3) * (hoop.rimR - 3);
-        var botX = hoop.x + (ni / 3) * (hoop.rimR * 0.54) + sw;
+        var midX = hoop.x + (ni / 3) * (hoop.rimR * 0.7) + sw * 0.65;
+        var botX = hoop.x + (ni / 3) * (hoop.rimR * 0.5) + sw;
         ctx.beginPath();
         ctx.moveTo(topX, hoop.y + 2);
-        ctx.lineTo(botX, hoop.y + 34);
+        ctx.quadraticCurveTo(midX, hoop.y + netDrop * 0.52, botX, hoop.y + netDrop);
         ctx.stroke();
       }
       ctx.beginPath();
-      ctx.moveTo(hoop.x - hoop.rimR * 0.72 + sw * 0.5, hoop.y + 18);
-      ctx.lineTo(hoop.x + hoop.rimR * 0.72 + sw * 0.5, hoop.y + 18);
+      ctx.moveTo(hoop.x - hoop.rimR * 0.76 + sw * 0.45, hoop.y + netDrop * 0.45);
+      ctx.quadraticCurveTo(hoop.x + sw * 0.55, hoop.y + netDrop * 0.54, hoop.x + hoop.rimR * 0.76 + sw * 0.45, hoop.y + netDrop * 0.45);
+      ctx.moveTo(hoop.x - hoop.rimR * 0.58 + sw * 0.8, hoop.y + netDrop * 0.78);
+      ctx.quadraticCurveTo(hoop.x + sw * 0.9, hoop.y + netDrop * 0.86, hoop.x + hoop.rimR * 0.58 + sw * 0.8, hoop.y + netDrop * 0.78);
       ctx.stroke();
 
       // 3D Orange Rim
@@ -31291,11 +31456,21 @@
         ctx.fill();
       }
       var mood = baskarooState.crowdMood || "idle";
+      var waveMod = tNow % 7;
       var excite = mood === "cheer" ? 13 : (mood === "sad" ? 0.8 : ((baskarooState.phase === "flying") ? 5.5 : 3.2));
       for (var si = 0; si < baskarooState.spectators.length; si++) {
         var sp = baskarooState.spectators[si];
-        var bob = mood === "sad" ? -3.5 : Math.abs(Math.sin(tNow * (mood === "cheer" ? 10 : 4.2) + sp.phase)) * excite;
-        var waveArm = mood === "sad" ? 10 : Math.sin(tNow * 8 + sp.phase) * 4;
+        var waveLift = 0;
+        var isWavePeak = false;
+        if (mood !== "sad" && waveMod < 2.2) {
+          var waveDist = Math.abs((sp.x / W) - (waveMod / 1.8));
+          if (waveDist < 0.14) {
+            waveLift = (1 - waveDist / 0.14) * 18;
+            isWavePeak = true;
+          }
+        }
+        var bob = (mood === "sad" ? -3.5 : Math.abs(Math.sin(tNow * (mood === "cheer" ? 10 : 4.2) + sp.phase)) * excite) + waveLift;
+        var waveArm = mood === "sad" ? 10 : (isWavePeak ? -8 : Math.sin(tNow * 8 + sp.phase) * 4);
         var sc = sp.scale;
         var sx = sp.x;
         var sy = sp.y - bob;
@@ -31680,32 +31855,186 @@
         );
       }
 
-      // 9. Basketball Trail + 3D Orange Basketball
+      // 9. Basketball Trail + 20 Literal Custom Ball Skins!
+      var skId = baskarooState.ballSkin || "classic";
+      var br = getBaskarooBallRadius();
       for (var tri = 0; tri < baskarooState.trail.length; tri++) {
         var tr = baskarooState.trail[tri];
-        ctx.fillStyle = "rgba(251, 146, 60, " + ((tri + 1) / baskarooState.trail.length * 0.32).toFixed(2) + ")";
+        var trCol = skId === "ice" ? "125, 211, 252" : (skId === "electric" ? "96, 165, 250" : (skId === "slime" ? "74, 222, 128" : (skId === "fire" ? "239, 68, 68" : "251, 146, 60")));
+        ctx.fillStyle = "rgba(" + trCol + ", " + ((tri + 1) / baskarooState.trail.length * 0.34).toFixed(2) + ")";
         ctx.beginPath();
-        ctx.arc(tr.x, tr.y, BASKAROO_BALL_R * 0.72, 0, Math.PI * 2);
+        ctx.arc(tr.x, tr.y, br * 0.72, 0, Math.PI * 2);
         ctx.fill();
       }
       var ball = baskarooState.ball;
       ctx.save();
       ctx.translate(ball.x, ball.y);
+
+      if (skId === "electric") {
+        for (var ei = 0; ei < 7; ei++) {
+          var ea = tNow * 10 + ei * 0.9;
+          ctx.strokeStyle = ei % 2 === 0 ? "#38bdf8" : "#ffffff";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(ea) * br * 0.85, Math.sin(ea) * br * 0.85);
+          ctx.lineTo(Math.cos(ea + 0.25) * (br + 7), Math.sin(ea + 0.25) * (br + 7));
+          ctx.lineTo(Math.cos(ea - 0.18) * (br + 14), Math.sin(ea - 0.18) * (br + 14));
+          ctx.stroke();
+        }
+      } else if (skId === "fire") {
+        for (var fi = 0; fi < 6; fi++) {
+          var fa = -Math.PI * 0.8 + fi * 0.32 + Math.sin(tNow * 18 + fi) * 0.15;
+          ctx.fillStyle = fi % 2 === 0 ? "rgba(249, 115, 22, 0.75)" : "rgba(253, 224, 71, 0.8)";
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(fa - 0.22) * br * 0.8, Math.sin(fa - 0.22) * br * 0.8);
+          ctx.lineTo(Math.cos(fa) * (br + 11 + Math.sin(tNow * 24 + fi) * 3), Math.sin(fa) * (br + 11));
+          ctx.lineTo(Math.cos(fa + 0.22) * br * 0.8, Math.sin(fa + 0.22) * br * 0.8);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else if (skId === "cosmic") {
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.85)";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, br + 9, br * 0.42, -0.35, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       ctx.rotate(ball.rot);
-      var ballG = ctx.createRadialGradient(-4, -5, 2, 0, 0, BASKAROO_BALL_R);
-      ballG.addColorStop(0, "#fed7aa");
-      ballG.addColorStop(0.35, "#f97316");
-      ballG.addColorStop(1, "#7c2d12");
-      ctx.fillStyle = ballG;
-      ctx.beginPath();
-      ctx.arc(0, 0, BASKAROO_BALL_R, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = "#1e293b";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(-BASKAROO_BALL_R, 0); ctx.lineTo(BASKAROO_BALL_R, 0);
-      ctx.moveTo(0, -BASKAROO_BALL_R); ctx.lineTo(0, BASKAROO_BALL_R);
-      ctx.stroke();
+      if (skId === "ghost") ctx.globalAlpha = 0.78;
+
+      if (skId === "ice") {
+        // Literal watery-blue frozen ice sphere with frost facets, cracks & icicle glints
+        var iceG = ctx.createRadialGradient(-5, -5, 2, 0, 0, br);
+        iceG.addColorStop(0, "rgba(240, 249, 255, 0.96)");
+        iceG.addColorStop(0.42, "rgba(125, 211, 252, 0.88)");
+        iceG.addColorStop(0.8, "rgba(14, 165, 233, 0.9)");
+        iceG.addColorStop(1, "rgba(3, 105, 161, 0.98)");
+        ctx.fillStyle = iceG;
+        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 1.8; ctx.stroke();
+        // Frozen ice cracks & crystal facets
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(-br * 0.55, -br * 0.35); ctx.lineTo(-br * 0.1, -br * 0.05); ctx.lineTo(br * 0.45, -br * 0.45);
+        ctx.moveTo(-br * 0.1, -br * 0.05); ctx.lineTo(br * 0.25, br * 0.55);
+        ctx.moveTo(-br * 0.45, br * 0.35); ctx.lineTo(-br * 0.05, br * 0.15);
+        ctx.stroke();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.beginPath(); ctx.ellipse(-br * 0.38, -br * 0.38, br * 0.28, br * 0.14, -0.6, 0, Math.PI * 2); ctx.fill();
+      } else if (skId === "watermelon") {
+        // Literal green striped watermelon with juicy pink seed slice
+        ctx.fillStyle = "#16a34a";
+        ctx.beginPath(); ctx.ellipse(0, 0, br * 1.15, br * 0.9, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#14532d"; ctx.lineWidth = 2.6;
+        for (var wi = -2; wi <= 2; wi++) {
+          ctx.beginPath(); ctx.moveTo(wi * 6, -br * 0.84); ctx.quadraticCurveTo(wi * 7 + 3, 0, wi * 6, br * 0.84); ctx.stroke();
+        }
+        ctx.fillStyle = "#fb7185";
+        ctx.beginPath(); ctx.arc(0, 2, br * 0.52, 0, Math.PI); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(-4, 6, 1.3, 0, Math.PI * 2); ctx.arc(3, 7, 1.3, 0, Math.PI * 2); ctx.arc(0, 9, 1.3, 0, Math.PI * 2); ctx.fill();
+      } else if (skId === "donut") {
+        // Literal golden-brown donut with pink glaze, sprinkles & center hole
+        ctx.fillStyle = "#d97706";
+        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#f472b6";
+        ctx.beginPath(); ctx.arc(0, 0, br * 0.88, 0, Math.PI * 2); ctx.fill();
+        var spCols = ["#fde047", "#38bdf8", "#ffffff", "#34d399"];
+        for (var di = 0; di < 8; di++) {
+          var da = di * 0.78;
+          ctx.fillStyle = spCols[di % spCols.length];
+          ctx.fillRect(Math.cos(da) * br * 0.58 - 2, Math.sin(da) * br * 0.58 - 1, 4, 2);
+        }
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath(); ctx.arc(0, 0, br * 0.34, 0, Math.PI * 2); ctx.fill();
+      } else if (skId === "rainbow") {
+        var rCols = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7"];
+        ctx.save();
+        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.clip();
+        for (var ri = 0; ri < rCols.length; ri++) {
+          ctx.fillStyle = rCols[ri];
+          ctx.fillRect(-br, -br + (ri * 2 * br) / rCols.length, br * 2, (2 * br) / rCols.length + 1);
+        }
+        ctx.restore();
+      } else if (skId === "disco") {
+        ctx.fillStyle = "#cbd5e1";
+        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
+        for (var gi = -2; gi <= 2; gi++) {
+          ctx.beginPath(); ctx.moveTo(-br, gi * 6); ctx.lineTo(br, gi * 6); ctx.moveTo(gi * 6, -br); ctx.lineTo(gi * 6, br); ctx.stroke();
+        }
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(-6, -6, 5, 5); ctx.fillRect(3, 1, 5, 5);
+        ctx.fillStyle = "#38bdf8"; ctx.fillRect(1, -9, 5, 5);
+      } else {
+        var c0 = "#fed7aa", c1 = "#f97316", c2 = "#7c2d12";
+        if (skId === "fire") { c0 = "#fef08a"; c1 = "#ef4444"; c2 = "#7f1d1d"; }
+        else if (skId === "electric") { c0 = "#ffffff"; c1 = "#2563eb"; c2 = "#1e1b4b"; }
+        else if (skId === "bomb") { c0 = "#64748b"; c1 = "#1e293b"; c2 = "#020617"; }
+        else if (skId === "smiley" || skId === "goofy" || skId === "cool") { c0 = "#fef9c3"; c1 = "#facc15"; c2 = "#b45309"; }
+        else if (skId === "angry") { c0 = "#fecaca"; c1 = "#dc2626"; c2 = "#7f1d1d"; }
+        else if (skId === "gold") { c0 = "#fef9c3"; c1 = "#eab308"; c2 = "#854d0e"; }
+        else if (skId === "cosmic") { c0 = "#e9d5ff"; c1 = "#7e22ce"; c2 = "#0f172a"; }
+        else if (skId === "slime") { c0 = "#bbf7d0"; c1 = "#22c55e"; c2 = "#14532d"; }
+        else if (skId === "steel") { c0 = "#ffffff"; c1 = "#94a3b8"; c2 = "#1e293b"; }
+        else if (skId === "ghost") { c0 = "#ecfeff"; c1 = "#67e8f9"; c2 = "#0e7490"; }
+
+        var ballG = ctx.createRadialGradient(-4, -5, 2, 0, 0, br);
+        ballG.addColorStop(0, c0);
+        ballG.addColorStop(0.4, c1);
+        ballG.addColorStop(1, c2);
+        ctx.fillStyle = ballG;
+        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
+
+        if (skId === "bomb") {
+          ctx.fillStyle = "#64748b";
+          ctx.fillRect(-5, -br - 4, 10, 6);
+          ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(0, -br - 4); ctx.quadraticCurveTo(10, -br - 15, 18, -br - 8); ctx.stroke();
+          ctx.fillStyle = (Math.floor(tNow * 16) % 2 === 0) ? "#fde047" : "#f97316";
+          ctx.beginPath(); ctx.arc(18, -br - 8, 4.5, 0, Math.PI * 2); ctx.fill();
+        } else if (skId === "slime") {
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath(); ctx.arc(-6, br - 2, 4, 0, Math.PI * 2); ctx.arc(7, br - 3, 3.2, 0, Math.PI * 2); ctx.fill();
+        } else if (skId === "steel") {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.beginPath(); ctx.arc(-8, -8, 2, 0, Math.PI * 2); ctx.arc(8, -8, 2, 0, Math.PI * 2); ctx.arc(-8, 8, 2, 0, Math.PI * 2); ctx.arc(8, 8, 2, 0, Math.PI * 2); ctx.fill();
+        } else if (skId === "ghost") {
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.ellipse(-5, -3, 2.5, 3.5, 0, 0, Math.PI * 2); ctx.ellipse(5, -3, 2.5, 3.5, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(0, 5, 3, 0, Math.PI * 2); ctx.fill();
+        } else if (skId === "smiley" || skId === "goofy" || skId === "cool" || skId === "angry") {
+          ctx.fillStyle = "#0f172a";
+          if (skId === "cool") {
+            ctx.fillRect(-11, -6, 9, 6); ctx.fillRect(2, -6, 9, 6);
+            ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
+            ctx.beginPath(); ctx.moveTo(-2, -3); ctx.lineTo(2, -3); ctx.stroke();
+          } else {
+            ctx.beginPath(); ctx.arc(-5, -4, 2.5, 0, Math.PI * 2); ctx.arc(5, -4, 2.5, 0, Math.PI * 2); ctx.fill();
+          }
+          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+          ctx.beginPath();
+          if (skId === "angry") {
+            ctx.moveTo(-9, -9); ctx.lineTo(-2, -6); ctx.moveTo(9, -9); ctx.lineTo(2, -6); ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 8, 6, 1.1 * Math.PI, 1.9 * Math.PI); ctx.stroke();
+          } else {
+            ctx.arc(0, 2, 6.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+            if (skId === "goofy") {
+              ctx.fillStyle = "#fb7185";
+              ctx.beginPath(); ctx.ellipse(3, 8, 3.5, 5, 0, 0, Math.PI); ctx.fill();
+            }
+          }
+        } else {
+          ctx.strokeStyle = "#1e293b";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-br, 0); ctx.lineTo(br, 0);
+          ctx.moveTo(0, -br); ctx.lineTo(0, br);
+          ctx.stroke();
+        }
+      }
       ctx.restore();
 
       // Live Shot Clock Box Top-Right
@@ -31885,7 +32214,7 @@
       if (nextBtn) nextBtn.classList.toggle("hidden", !isDone);
       if (nextLbl) {
         var isFinal = Boolean(gameState.enabled && gameState.currentRound >= gameState.totalRounds);
-        nextLbl.innerText = isFinal ? t("baskarooFinalWinnerBtn") : t("baskarooNextRoundBtn");
+        nextLbl.innerText = isFinal ? "🏆" : "Next";
       }
       var angEl = document.getElementById("baskaroo-aim-readout");
       if (angEl) {
@@ -31918,11 +32247,23 @@
 
           '<div class="baskaroo-arena-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
             '<canvas id="baskaroo-canvas-0" width="' + BASKAROO_CW + '" height="' + BASKAROO_CH + '" class="baskaroo-canvas-el w-full h-auto block rounded-xl"></canvas>' +
+            '<button type="button" id="baskaroo-next-round-btn" onclick="event.stopPropagation(); nextBaskarooRoundOrCelebrate()" aria-label="Next Round" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:25;width:92px;height:92px;border-radius:9999px;background:radial-gradient(circle at 32% 28%, #fed7aa 0%, #f97316 42%, #9a3412 100%);border:3px solid #fde047;box-shadow:0 12px 30px rgba(0,0,0,0.85), inset 0 2px 6px rgba(255,255,255,0.6);" class="hidden flex items-center justify-center text-white font-black text-2xl tracking-tight cursor-pointer select-none touch-manipulation">' +
+              '<span id="baskaroo-next-round-label" style="text-shadow:0 2px 6px #000;">Next</span>' +
+            '</button>' +
           '</div>' +
 
           '<div class="baskaroo-control-deck rounded-2xl px-2.5 py-2 bg-slate-950/90 border border-orange-400/45 flex flex-wrap items-center justify-between gap-2">' +
-            '<div id="baskaroo-prompt-banner" class="text-xs sm:text-sm font-black text-amber-200 truncate flex-1 min-w-[150px] text-left"></div>' +
+            '<div id="baskaroo-prompt-banner" class="text-xs sm:text-sm font-black text-amber-200 truncate flex-1 min-w-[120px] text-left"></div>' +
             '<div class="flex items-center gap-1.5 shrink-0 ml-auto flex-wrap">' +
+              '<div class="min-h-[40px] flex items-center gap-1.5 bg-slate-200 dark:bg-slate-800 border border-orange-400/70 rounded-xl px-2.5 py-1 shadow-sm min-w-0">' +
+                '<span class="text-[10px] font-black uppercase tracking-wider text-orange-700 dark:text-amber-300 shrink-0 flex items-center gap-1 whitespace-nowrap">' +
+                  '<span>Choose Skin</span>' +
+                  '<i class="fa-solid fa-arrow-right text-[10px]"></i>' +
+                '</span>' +
+                '<select id="baskaroo-skin-select" onchange="event.stopPropagation(); setBaskarooBallSkin(this.value)" aria-label="Choose Skin" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1 py-1 rounded-lg focus:outline-none cursor-pointer">' +
+                  getBaskarooSkinOptionsHtml() +
+                '</select>' +
+              '</div>' +
               '<button type="button" id="baskaroo-start-btn" onclick="event.stopPropagation(); startBaskarooTurnClock()" class="baskaroo-start-btn min-h-[40px] px-4 sm:px-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
                 '<i class="fa-solid fa-play"></i>' +
                 '<span>' + escapeHtml(t("baskarooStartClockBtn")) + '</span>' +
@@ -31930,10 +32271,6 @@
               '<div id="baskaroo-aim-controls" class="hidden flex items-center gap-1">' +
                 '<span id="baskaroo-aim-readout" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-400/50 text-[11px] font-black text-cyan-200 tabular-nums">🎯 42° • 72%</span>' +
               '</div>' +
-              '<button type="button" id="baskaroo-next-round-btn" onclick="event.stopPropagation(); nextBaskarooRoundOrCelebrate()" class="hidden baskaroo-deck-btn btn-3d-metallic-emerald min-h-[40px] px-4 sm:px-5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider inline-flex items-center justify-center gap-1.5 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
-                '<i class="fa-solid fa-forward"></i>' +
-                '<span id="baskaroo-next-round-label">' + escapeHtml(t("baskarooNextRoundBtn")) + '</span>' +
-              '</button>' +
               '<button type="button" id="baskaroo-setup-btn" onclick="event.stopPropagation(); openBaskarooSetupFromCard()" class="baskaroo-deck-btn btn-3d-metallic-blue min-h-[40px] px-3 rounded-xl font-black text-xs sm:text-sm inline-flex items-center justify-center gap-1 cursor-pointer select-none touch-manipulation whitespace-nowrap">' +
                 '<i class="fa-solid fa-sliders"></i>' +
                 '<span>' + escapeHtml(t("knockSetupBtn")) + '</span>' +
@@ -32006,6 +32343,44 @@
           { sel: "#scores-save-btn", textKey: "ziparooDetStart" }
         ];
       }
+      var gk = getActiveZiparooGameKey();
+      if (gk === "bouncaroo") {
+        return [
+          { sel: "#bouncaroo-canvas-0", textKey: "ziparooGameBouncarooDrag" },
+          { sel: "#bouncaroo-drop-btn", textKey: "ziparooGameBouncarooDrop" },
+          { sel: "#bouncaroo-shake-left-btn", textKey: "ziparooGameBouncarooShake" }
+        ];
+      }
+      if (gk === "baskaroo") {
+        return [
+          { sel: "#baskaroo-canvas-0", textKey: "ziparooGameBaskarooAim" },
+          { sel: "#baskaroo-start-btn", textKey: "ziparooGameBaskarooStart" }
+        ];
+      }
+      if (gk === "truearoo") {
+        return [
+          { sel: "#truearoo-canvas-0", textKey: "ziparooGameTruearooQ" },
+          { sel: "#truearoo-btn-true", textKey: "ziparooGameTruearooPick" }
+        ];
+      }
+      if (gk === "knockaroo") {
+        return [
+          { sel: "#topics-grid", textKey: "ziparooGameKnock" },
+          { sel: "#collapsed-menu-restore-bar", textKey: "ziparooGameMenu" }
+        ];
+      }
+      if (gk === "mazaroo") {
+        return [
+          { sel: "#topics-grid", textKey: "ziparooGameMazaroo" },
+          { sel: "#collapsed-menu-restore-bar", textKey: "ziparooGameMenu" }
+        ];
+      }
+      if (gk === "puzzlaroo") {
+        return [
+          { sel: "#topics-grid", textKey: "ziparooGamePuzzlaroo" },
+          { sel: "#collapsed-menu-restore-bar", textKey: "ziparooGameMenu" }
+        ];
+      }
       return [
         { sel: "#main-setup-cta-btn", textKey: "ziparooGameSetup" },
         { sel: "#topics-grid", textKey: "ziparooGameBoard" },
@@ -32074,9 +32449,12 @@
       var el = item.el;
       if (!el) return;
 
-      if (allowScrollIntoView && typeof el.scrollIntoView === "function") {
+      var preRect = el.getBoundingClientRect();
+      var preVh = window.innerHeight || document.documentElement.clientHeight || 768;
+      var needsMobileGameScroll = (ziparooState.context === "game" && (preRect.top < 8 || preRect.bottom > preVh - 8));
+      if ((allowScrollIntoView || needsMobileGameScroll) && typeof el.scrollIntoView === "function") {
         ziparooState.ignoreScrollUntil = Date.now() + 650;
-        el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        el.scrollIntoView({ behavior: "smooth", block: needsMobileGameScroll ? "center" : "nearest" });
         setTimeout(function() {
           if (ziparooState.active && ziparooState.stepIdx === safeIdx) {
             positionZiparooAtStep(safeIdx, false);
