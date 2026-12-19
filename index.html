@@ -4180,6 +4180,80 @@
         0 0 36px rgba(250, 204, 21, 0.45),
         0 12px 26px rgba(2, 6, 23, 0.72);
     }
+    /* Mini Animated Game Preview Back on Choose Your Game Cards */
+    .setup-card-mini-preview {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      pointer-events: none;
+    }
+    .setup-game-card-perspective.is-preview-mode .setup-game-card-back {
+      background: #0f172a !important;
+      background-image: none !important;
+    }
+    .setup-game-card-perspective.is-preview-mode .setup-game-card-back > :not(.setup-card-mini-preview) {
+      display: none !important;
+    }
+    .setup-game-card-perspective.is-preview-mode .setup-game-card-back .setup-card-mini-preview {
+      display: flex !important;
+    }
+    .mini-prev-stage {
+      position: relative;
+      width: 100%;
+      flex: 1 1 auto;
+      min-height: 68px;
+      border-radius: 0.7rem;
+      background: radial-gradient(circle at 50% 25%, rgba(30, 41, 59, 0.95), rgba(2, 6, 23, 0.98));
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @keyframes miniBallArc {
+      0%, 100% { transform: translate(-28px, 14px) scale(0.95); }
+      45% { transform: translate(0px, -18px) scale(1.08); }
+      85% { transform: translate(26px, 2px) scale(0.9); }
+    }
+    @keyframes miniBounceBall {
+      0% { transform: translate(-26px, -14px); }
+      30% { transform: translate(0px, 16px); }
+      60% { transform: translate(24px, -12px); }
+      85% { transform: translate(-6px, 12px); }
+      100% { transform: translate(-26px, -14px); }
+    }
+    @keyframes miniDoorSwing {
+      0%, 30%, 100% { transform: perspective(160px) rotateY(0deg); }
+      55%, 80% { transform: perspective(160px) rotateY(-68deg); }
+    }
+    @keyframes miniTilePulse {
+      0%, 100% { opacity: 0.35; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); background-color: #fde047; }
+    }
+    @keyframes miniTrapezeSway {
+      0%, 100% { transform: rotate(-16deg); }
+      50% { transform: rotate(16deg); }
+    }
+    @keyframes miniPuzzleSlide {
+      0%, 100% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+    }
+    @keyframes miniCardFlip {
+      0%, 100% { transform: rotateY(0deg); }
+      50% { transform: rotateY(180deg); }
+    }
+    .mini-anim-ball-arc { animation: miniBallArc 1.3s ease-in-out infinite; }
+    .mini-anim-bounce { animation: miniBounceBall 1.5s linear infinite; }
+    .mini-anim-door { transform-origin: left center; animation: miniDoorSwing 1.6s ease-in-out infinite; }
+    .mini-anim-tile { animation: miniTilePulse 1.1s ease-in-out infinite; }
+    .mini-anim-trapeze { transform-origin: top center; animation: miniTrapezeSway 1.2s ease-in-out infinite; }
+    .mini-anim-slide { animation: miniPuzzleSlide 1.1s ease-in-out infinite; }
+    .mini-anim-flip { animation: miniCardFlip 1.4s ease-in-out infinite; }
+
     @keyframes rickarooPlayJiggle {
       0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
       15% { transform: translateX(-4px) rotate(-3deg) scale(1.08); }
@@ -5531,10 +5605,13 @@
       line-height: 1.25 !important;
     }
     html.vp-mobile-landscape .knockaroo-door-frame {
-      min-height: 132px !important;
+      min-height: 218px !important;
     }
     html.vp-mobile-landscape .knockaroo-door-cavity {
-      min-height: 118px !important;
+      min-height: 204px !important;
+    }
+    html.vp-mobile-landscape.vp-knockaroo-active #topics-grid {
+      grid-auto-rows: minmax(218px, 1fr);
     }
     html.vp-mobile-landscape #single-card-bomb-timer {
       width: 174px !important;
@@ -5605,6 +5682,97 @@
       padding-bottom: max(0.15rem, env(safe-area-inset-bottom, 0px)) !important;
       font-size: 9px !important;
     }
+    /* =========================================================
+       FLIPCHATPLAY ZIPPER MAN MASCOT STYLES (Spotlight Tour)
+       ========================================================= */
+    .fcp-zipper-stage {
+      position: relative;
+      width: 58px;
+      height: 68px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+    .fcp-zipper-shadow {
+      position: absolute;
+      bottom: 2px;
+      width: 32px;
+      height: 6px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 50%;
+      filter: blur(2.5px);
+      animation: fcp-shadow-idle 2.2s ease-in-out infinite;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .fcp-zipper-body {
+      width: 56px;
+      height: 66px;
+      position: relative;
+      z-index: 2;
+      overflow: visible;
+      transform-origin: center 65%;
+      animation: fcp-idle-bounce 2.2s ease-in-out infinite;
+    }
+    .fcp-arm-wave {
+      transform-origin: 48px 92px;
+      animation: fcp-wave 1.8s ease-in-out infinite;
+    }
+    .fcp-head-pull {
+      transform-origin: 100px 33px;
+      animation: fcp-pull-wiggle 2.2s ease-in-out infinite;
+    }
+    .fcp-zipper-stage.is-flipping .fcp-zipper-body {
+      animation: fcp-backflip 0.85s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+    .fcp-zipper-stage.is-flipping .fcp-zipper-shadow {
+      animation: fcp-shadow-flip 0.85s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+    }
+    .fcp-zipper-stage.is-jumping .fcp-zipper-body {
+      animation: fcp-happy-jump 0.65s ease-in-out forwards;
+    }
+    @keyframes fcp-idle-bounce {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50%      { transform: translateY(-4px) scaleY(1.02); }
+    }
+    @keyframes fcp-shadow-idle {
+      0%, 100% { transform: scale(1); opacity: 0.45; }
+      50%      { transform: scale(0.86); opacity: 0.3; }
+    }
+    @keyframes fcp-wave {
+      0%, 100% { transform: rotate(0deg); }
+      25%      { transform: rotate(-16deg); }
+      50%      { transform: rotate(6deg); }
+      75%      { transform: rotate(-12deg); }
+    }
+    @keyframes fcp-pull-wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      50%      { transform: rotate(10deg); }
+    }
+    @keyframes fcp-backflip {
+      0%   { transform: translateY(0) scale(1.06, 0.92) rotate(0deg); }
+      18%  { transform: translateY(-20px) scale(0.95, 1.06) rotate(-45deg); }
+      52%  { transform: translateY(-38px) scale(1, 1) rotate(-220deg); }
+      82%  { transform: translateY(-6px) scale(0.96, 1.04) rotate(-350deg); }
+      92%  { transform: translateY(0) scale(1.08, 0.9) rotate(-360deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(-360deg); }
+    }
+    @keyframes fcp-shadow-flip {
+      0%   { transform: scale(1.08); opacity: 0.5; }
+      52%  { transform: scale(0.45); opacity: 0.15; }
+      92%  { transform: scale(1.12); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 0.45; }
+    }
+    @keyframes fcp-happy-jump {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      35%      { transform: translateY(-20px) scale(0.96, 1.05); }
+      70%      { transform: translateY(0) scale(1.08, 0.92); }
+    }
+
     /* Ziparoo! 3D Zipper Mascot & Fading Speed-Streak Tour Overlay */
     #ziparoo-overlay {
       position: fixed;
@@ -5615,22 +5783,22 @@
     }
     .ziparoo-streak-ghost {
       position: fixed;
-      width: 44px;
-      height: 54px;
+      width: 54px;
+      height: 66px;
       pointer-events: none;
       transform-origin: center center;
       will-change: transform, opacity;
-      animation: ziparooStreakFade 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: ziparooStreakFade 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes ziparooStreakFade {
-      0% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.92); filter: blur(0px) drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.42); filter: blur(3px) drop-shadow(0 0 18px rgba(250, 204, 21, 0)); }
+      0% { opacity: 0.78; transform: translate(-50%, -50%) scale(0.95); filter: blur(0px) drop-shadow(0 0 12px rgba(56, 189, 248, 0.9)); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(0.45); filter: blur(4px) drop-shadow(0 0 22px rgba(250, 204, 21, 0)); }
     }
     #ziparoo-actor-wrap {
       position: fixed;
       left: 0;
       top: 0;
-      z-index: 96;
+      z-index: 98;
       pointer-events: none;
       transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: transform;
@@ -7099,12 +7267,9 @@
       align-items: center !important;
       background: #070b22 !important;
     }
-    html.vp-mobile-compact.vp-truearoo-active #truearoo-mobile-q-banner {
-      display: flex !important;
-    }
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-canvas-el {
-      height: calc(100dvh - 176px) !important;
-      max-height: 228px !important;
+      height: calc(100dvh - 114px) !important;
+      max-height: 270px !important;
       width: auto !important;
       max-width: 100% !important;
       aspect-ratio: 860 / 455;
@@ -7112,8 +7277,8 @@
       margin-right: auto;
     }
     html.vp-mobile-landscape.menu-is-collapsed.vp-truearoo-active .truearoo-canvas-el {
-      height: calc(100dvh - 154px) !important;
-      max-height: 238px !important;
+      height: calc(100dvh - 88px) !important;
+      max-height: 286px !important;
     }
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-control-deck {
       padding: 0.18rem 0.38rem !important;
@@ -8565,7 +8730,7 @@
       <div id="welcome-privacy-footer" class="pt-2 border-t border-slate-700/75 text-[10px] sm:text-[11px] text-slate-300 leading-snug flex flex-col items-center gap-1.5">
         <p id="welcome-privacy-statement" class="max-w-xl">
           <i class="fa-solid fa-shield-halved text-cyan-300 mr-1"></i>
-          <strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox. No account, no invasive permissions, and no personal data collected or stored.
+          <strong>Your Privacy, HTTPS Security &amp; Worldwide Disclaimer:</strong> FlipChatPlay runs over encrypted HTTPS safely inside your device's browser sandbox with no account or personal data collected. By accessing this site from any country or jurisdiction worldwide, you do so voluntarily at your own choice and risk; the site is provided &ldquo;AS IS&rdquo; without warranties, and the owner/creator is not liable for any damages, interruptions, or malicious activity by third parties or bad actors.
         </p>
         <div class="flex flex-wrap items-center justify-center gap-3">
           <button type="button" id="welcome-install-app-btn" onclick="handlePwaInstallClick()" class="btn-3d-metallic-blue px-3 py-1 rounded-lg text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer select-none">
@@ -8711,10 +8876,102 @@
       <!-- Top Header -->
       <div class="bg-gradient-to-r from-indigo-950 via-purple-950 to-slate-950 px-4 py-3 border-b border-indigo-500/30 flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow shrink-0">
-            <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center overflow-hidden">
-              <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie Host" class="w-full h-full object-cover">
-            </div>
+          <div class="fcp-zipper-stage" id="fcpZipperMascot" title="Tap me to flip!" onclick="triggerZipperAction('flip')">
+            <div class="fcp-zipper-shadow"></div>
+            <svg class="fcp-zipper-body" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FlipChatPlay Zipper Man Mascot">
+              <defs>
+                <linearGradient id="denimMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#5d84b0" />
+                  <stop offset="50%" stop-color="#3e628c" />
+                  <stop offset="100%" stop-color="#294366" />
+                </linearGradient>
+                <linearGradient id="denimDark" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#325277" />
+                  <stop offset="100%" stop-color="#1e344e" />
+                </linearGradient>
+                <linearGradient id="brassGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f2d68d" />
+                  <stop offset="45%" stop-color="#c9a252" />
+                  <stop offset="100%" stop-color="#7c5c21" />
+                </linearGradient>
+                <linearGradient id="shoeWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" />
+                  <stop offset="100%" stop-color="#dce2ea" />
+                </linearGradient>
+              </defs>
+              <g class="fcp-head-pull">
+                <rect x="93" y="22" width="14" height="12" rx="4" fill="url(#brassGold)" stroke="#5c4215" stroke-width="1.5"/>
+                <path d="M98 25 L122 15 C126 13, 129 18, 124 21 L101 31 Z" fill="url(#brassGold)" stroke="#5c4215" stroke-width="1.5"/>
+                <circle cx="118" cy="19" r="2.2" fill="#325277"/>
+              </g>
+              <g>
+                <path d="M148 92 C164 102, 174 126, 172 146" fill="none" stroke="url(#denimMain)" stroke-width="16" stroke-linecap="round"/>
+                <path d="M150 96 C163 106, 172 126, 171 142" fill="none" stroke="url(#brassGold)" stroke-width="4" stroke-dasharray="3 3"/>
+                <circle cx="171" cy="152" r="10" fill="url(#denimMain)" stroke="#233a57" stroke-width="1.5"/>
+                <path d="M164 150 C159 156, 161 163, 166 164" fill="none" stroke="url(#denimMain)" stroke-width="5" stroke-linecap="round"/>
+                <path d="M174 156 L176 165" stroke="url(#denimMain)" stroke-width="5" stroke-linecap="round"/>
+              </g>
+              <g class="fcp-arm-wave">
+                <path d="M52 92 C36 86, 26 68, 28 52" fill="none" stroke="url(#denimMain)" stroke-width="16" stroke-linecap="round"/>
+                <path d="M50 88 C38 82, 29 67, 30 55" fill="none" stroke="url(#brassGold)" stroke-width="4" stroke-dasharray="3 3"/>
+                <circle cx="28" cy="48" r="10.5" fill="url(#denimMain)" stroke="#233a57" stroke-width="1.5"/>
+                <path d="M20 45 L13 38" stroke="url(#denimMain)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M24 39 L20 29" stroke="url(#denimMain)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M30 38 L30 27" stroke="url(#denimMain)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M35 41 L39 32" stroke="url(#denimMain)" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M37 49 L43 45" stroke="url(#denimMain)" stroke-width="4.5" stroke-linecap="round"/>
+              </g>
+              <rect x="66" y="156" width="26" height="44" rx="10" fill="url(#denimMain)" stroke="#233a57" stroke-width="1.8"/>
+              <rect x="108" y="156" width="26" height="44" rx="10" fill="url(#denimMain)" stroke="#233a57" stroke-width="1.8"/>
+              <line x1="69" y1="192" x2="89" y2="192" stroke="#d8a25e" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <line x1="111" y1="192" x2="131" y2="192" stroke="#d8a25e" stroke-width="1.4" stroke-dasharray="3 2"/>
+              <g>
+                <path d="M52 212 C52 198, 66 194, 80 194 C90 194, 96 200, 96 212 Z" fill="url(#shoeWhite)" stroke="#94a3b8" stroke-width="1.6"/>
+                <rect x="49" y="210" width="49" height="9" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="65" y1="201" x2="77" y2="203" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="62" y1="205" x2="74" y2="207" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="88" cy="215" r="1.4" fill="#64748b"/>
+              </g>
+              <g>
+                <path d="M104 212 C104 200, 110 194, 120 194 C134 194, 148 198, 148 212 Z" fill="url(#shoeWhite)" stroke="#94a3b8" stroke-width="1.6"/>
+                <rect x="102" y="210" width="49" height="9" rx="4.5" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <line x1="123" y1="203" x2="135" y2="201" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+                <line x1="126" y1="207" x2="138" y2="205" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="112" cy="215" r="1.4" fill="#64748b"/>
+              </g>
+              <rect x="52" y="54" width="96" height="118" rx="42" fill="url(#denimMain)" stroke="#223854" stroke-width="2.2"/>
+              <rect x="70" y="32" width="60" height="72" rx="30" fill="url(#denimDark)" stroke="#1d324c" stroke-width="1.5"/>
+              <path d="M52 94 L42 50 L68 42 L84 102 Z" fill="url(#denimMain)" stroke="#223854" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="49" y="55" width="7" height="16" rx="2" fill="#4f75a0" stroke="#223854" stroke-width="1"/>
+              <line x1="58" y1="47" x2="77" y2="99" stroke="#d8a25e" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <path d="M148 94 L158 50 L132 42 L116 102 Z" fill="url(#denimMain)" stroke="#223854" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="144" y="55" width="7" height="16" rx="2" fill="#4f75a0" stroke="#223854" stroke-width="1"/>
+              <line x1="142" y1="47" x2="123" y2="99" stroke="#d8a25e" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="58" cy="100" r="3.5" fill="url(#brassGold)" stroke="#5c4215" stroke-width="1"/>
+              <circle cx="142" cy="100" r="3.5" fill="url(#brassGold)" stroke="#5c4215" stroke-width="1"/>
+              <path d="M54 114 C68 118, 72 132, 66 146" fill="none" stroke="#d8a25e" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <path d="M146 114 C132 118, 128 132, 134 146" fill="none" stroke="#d8a25e" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="88" cy="60" r="8" fill="#ffffff"/>
+              <circle cx="112" cy="60" r="8" fill="#ffffff"/>
+              <circle cx="89" cy="60" r="4.2" fill="#1e293b"/>
+              <circle cx="111" cy="60" r="4.2" fill="#1e293b"/>
+              <circle cx="90.5" cy="58.2" r="1.5" fill="#ffffff"/>
+              <circle cx="112.5" cy="58.2" r="1.5" fill="#ffffff"/>
+              <path d="M81 49 Q88 45 94 49" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M106 49 Q112 45 119 49" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M84 74 Q100 94 116 74 Q100 78 84 74 Z" fill="#1e293b"/>
+              <path d="M86 75 Q100 79 114 75 Q100 81 86 75 Z" fill="#ffffff"/>
+              <path d="M92 84 Q100 88 108 84" fill="none" stroke="#f87171" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="68" y1="45" x2="96" y2="104" stroke="url(#brassGold)" stroke-width="8" stroke-dasharray="4 4"/>
+              <line x1="132" y1="45" x2="104" y2="104" stroke="url(#brassGold)" stroke-width="8" stroke-dasharray="4 4"/>
+              <line x1="96" y1="108" x2="96" y2="170" stroke="url(#brassGold)" stroke-width="6" stroke-dasharray="4 3.5"/>
+              <line x1="104" y1="108" x2="104" y2="170" stroke="url(#brassGold)" stroke-width="6" stroke-dasharray="4 3.5"/>
+              <g>
+                <rect x="90" y="96" width="20" height="20" rx="5" fill="url(#brassGold)" stroke="#5c4215" stroke-width="1.8"/>
+                <path d="M91 114 L109 114 L112 142 C112 146, 88 146, 88 142 Z" fill="url(#brassGold)" stroke="#5c4215" stroke-width="1.8"/>
+                <rect x="95" y="128" width="10" height="9" rx="2.5" fill="#325277" stroke="#5c4215" stroke-width="1.2"/>
+              </g>
+            </svg>
           </div>
           <div class="min-w-0">
             <div id="tut-hero-badge" class="text-[10px] font-black uppercase tracking-widest text-cyan-300 truncate">
@@ -8787,124 +9044,112 @@
   <div id="ziparoo-overlay" class="hidden" aria-live="polite">
     <div id="ziparoo-streak-layer"></div>
     <div id="ziparoo-actor-wrap">
-      <svg id="ziparoo-rig" viewBox="0 0 110 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg id="ziparoo-rig" viewBox="0 0 200 256" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="zipDenimMain" x1="15%" y1="0%" x2="85%" y2="100%">
-            <stop offset="0%" stop-color="#60A5FA"/>
-            <stop offset="35%" stop-color="#2563EB"/>
-            <stop offset="72%" stop-color="#1E40AF"/>
-            <stop offset="100%" stop-color="#172554"/>
+          <linearGradient id="zTourDenimMain" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#84b4e8"/>
+            <stop offset="50%" stop-color="#588ec9"/>
+            <stop offset="100%" stop-color="#38689c"/>
           </linearGradient>
-          <linearGradient id="zipDenimDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3B82F6"/>
-            <stop offset="55%" stop-color="#1D4ED8"/>
-            <stop offset="100%" stop-color="#0F172A"/>
+          <linearGradient id="zTourDenimLapel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#9dc7f5"/>
+            <stop offset="100%" stop-color="#4e80b8"/>
           </linearGradient>
-          <linearGradient id="zipSteelBody" x1="10%" y1="0%" x2="90%" y2="100%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="22%" stop-color="#E2E8F0"/>
-            <stop offset="48%" stop-color="#94A3B8"/>
-            <stop offset="68%" stop-color="#F8FAFC"/>
-            <stop offset="86%" stop-color="#64748B"/>
-            <stop offset="100%" stop-color="#1E293B"/>
+          <linearGradient id="zTourFaceTone" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e0f2fe"/>
+            <stop offset="100%" stop-color="#93c5fd"/>
           </linearGradient>
-          <linearGradient id="zipSteelPull" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="30%" stop-color="#CBD5E1"/>
-            <stop offset="54%" stop-color="#F8FAFC"/>
-            <stop offset="80%" stop-color="#64748B"/>
-            <stop offset="100%" stop-color="#334155"/>
+          <linearGradient id="zTourBrassGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="45%" stop-color="#eab308"/>
+            <stop offset="100%" stop-color="#a16207"/>
+          </linearGradient>
+          <linearGradient id="zTourShoeWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#e2e8f0"/>
           </linearGradient>
         </defs>
-
-        <!-- Attention Sparkles -->
-        <path class="ziparoo-glint" d="M12 14 L14.5 19 L19.5 21.5 L14.5 24 L12 29 L9.5 24 L4.5 21.5 L9.5 19 Z" fill="#FDE047" style="transform-origin:12px 21.5px;"/>
-        <path class="ziparoo-glint" d="M98 14 L100 18 L104 20 L100 22 L98 26 L96 22 L92 20 L96 18 Z" fill="#38BDF8" style="transform-origin:98px 20px; animation-delay:0.45s;"/>
-
-        <!-- Blue Denim Legs & Classic White Canvas Sneakers -->
-        <g id="ziparoo-leg-l">
-          <path d="M36 94 L33 113 L48 113 L50 95 Z" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
-          <line x1="37" y1="96" x2="35" y2="111" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2.5 2"/>
-          <!-- White Sneaker -->
-          <path d="M25 113 C25 108, 34 106, 46 108 L49 113 L49 118 L24 118 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="24" y="116" width="25" height="4.5" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
-          <line x1="31" y1="110" x2="36" y2="110" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
-          <line x1="32" y1="113" x2="37" y2="113" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+        <g class="fcp-head-pull">
+          <rect x="91" y="18" width="18" height="12" rx="4" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="1.8"/>
+          <path d="M96 20 L124 8 C129 6, 133 12, 128 16 L101 28 Z" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="1.8"/>
+          <circle cx="122" cy="14" r="2.8" fill="#1e3a8a" stroke="#713f12" stroke-width="1"/>
         </g>
-
-        <g id="ziparoo-leg-r">
-          <path d="M60 95 L62 113 L77 113 L74 94 Z" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
-          <line x1="73" y1="96" x2="75" y2="111" stroke="#F59E0B" stroke-width="1" stroke-dasharray="2.5 2"/>
-          <!-- White Sneaker -->
-          <path d="M61 113 L64 108 C76 106, 85 108, 85 113 L86 118 L61 118 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
-          <rect x="61" y="116" width="25" height="4.5" rx="2" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.6"/>
-          <line x1="73" y1="110" x2="78" y2="110" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
-          <line x1="72" y1="113" x2="77" y2="113" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+        <g id="ziparoo-arm-r" style="transform-origin:148px 106px;">
+          <path d="M148 106 C164 116, 174 140, 172 160" fill="none" stroke="url(#zTourDenimMain)" stroke-width="16" stroke-linecap="round"/>
+          <path d="M150 110 C163 120, 172 140, 171 156" fill="none" stroke="url(#zTourBrassGold)" stroke-width="4" stroke-dasharray="3 3"/>
+          <circle cx="171" cy="167" r="10.5" fill="url(#zTourDenimMain)" stroke="#1e3a5f" stroke-width="1.6"/>
+          <path d="M163 165 L157 171" stroke="url(#zTourDenimMain)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M166 173 L163 183" stroke="url(#zTourDenimMain)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M171 174 L171 185" stroke="url(#zTourDenimMain)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M176 173 L179 183" stroke="url(#zTourDenimMain)" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M179 168 L185 175" stroke="url(#zTourDenimMain)" stroke-width="4.2" stroke-linecap="round"/>
         </g>
-
-        <!-- Blue Denim Arms with Sleeve Zipper Track & Denim Gloves -->
-        <g id="ziparoo-arm-l">
-          <path d="M29 52 C17 50, 12 42, 10 34 L19 31 C22 39, 25 43, 31 44 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M25 48 C18 45, 15 39, 14 34" stroke="url(#zipSteelBody)" stroke-width="2.6" stroke-dasharray="2.5 1.8" stroke-linecap="round"/>
-          <circle cx="12" cy="28" r="6.8" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.9"/>
-          <circle cx="17.5" cy="29.5" r="2.7" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.5"/>
+        <g id="ziparoo-arm-l" style="transform-origin:52px 106px;">
+          <path d="M52 106 C36 100, 26 82, 28 66" fill="none" stroke="url(#zTourDenimMain)" stroke-width="16" stroke-linecap="round"/>
+          <path d="M50 102 C38 96, 29 81, 30 69" fill="none" stroke="url(#zTourBrassGold)" stroke-width="4" stroke-dasharray="3 3"/>
+          <circle cx="28" cy="62" r="10.5" fill="url(#zTourDenimMain)" stroke="#1e3a5f" stroke-width="1.6"/>
+          <path d="M36 61 L44 55" stroke="url(#zTourDenimMain)" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M34 54 L38 43" stroke="url(#zTourDenimMain)" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M29 52 L29 40" stroke="url(#zTourDenimMain)" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M23 54 L19 43" stroke="url(#zTourDenimMain)" stroke-width="4.4" stroke-linecap="round"/>
+          <path d="M19 59 L11 53" stroke="url(#zTourDenimMain)" stroke-width="4.2" stroke-linecap="round"/>
         </g>
-
-        <g id="ziparoo-arm-r">
-          <path d="M81 52 C92 54, 96 63, 97 72 L88 74 C86 66, 83 61, 79 59 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
-          <path d="M83 54 C90 58, 92 64, 93 71" stroke="url(#zipSteelBody)" stroke-width="2.6" stroke-dasharray="2.5 1.8" stroke-linecap="round"/>
-          <circle cx="93" cy="77" r="6.8" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.9"/>
-          <circle cx="87.5" cy="75.5" r="2.7" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="1.5"/>
+        <g id="ziparoo-leg-l" style="transform-origin:79px 170px;">
+          <rect x="66" y="170" width="26" height="44" rx="10" fill="url(#zTourDenimMain)" stroke="#1e3a5f" stroke-width="1.8"/>
+          <line x1="69" y1="205" x2="89" y2="205" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M52 226 C52 212, 66 208, 80 208 C90 208, 96 214, 96 226 Z" fill="url(#zTourShoeWhite)" stroke="#64748b" stroke-width="1.6"/>
+          <rect x="49" y="224" width="49" height="9" rx="4.5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="65" y1="215" x2="77" y2="217" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="62" y1="219" x2="74" y2="221" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="88" cy="229" r="1.4" fill="#475569"/>
         </g>
-
-        <!-- Blue Denim Head Peeking Out of Unzipped V-Collar + Top Pull-Tab -->
-        <ellipse cx="55" cy="34" rx="18.5" ry="22" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2"/>
-        <!-- Little Stainless-Steel Zipper Pull-Tab on Top of Head -->
-        <rect x="49" y="8" width="12" height="6" rx="2.5" fill="url(#zipSteelBody)" stroke="#0F172A" stroke-width="1.5"/>
-        <path d="M55 9 L70 6 C72 6 73 8 72 10 L69 13 L55 13 Z" fill="url(#zipSteelPull)" stroke="#0F172A" stroke-width="1.5"/>
-
-        <!-- Expressive 3D Cartoon Face -->
-        <path d="M44 20 Q47 18 50 20" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M60 20 Q63 18 66 20" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-        <g class="ziparoo-eye-blink">
-          <ellipse cx="48" cy="28" rx="5.2" ry="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-          <ellipse cx="62" cy="28" rx="5.2" ry="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-          <circle cx="49" cy="28.5" r="2.6" fill="#0F172A"/>
-          <circle cx="63" cy="28.5" r="2.6" fill="#0F172A"/>
-          <circle cx="50" cy="27.2" r="1" fill="#FFFFFF"/>
-          <circle cx="64" cy="27.2" r="1" fill="#FFFFFF"/>
+        <g id="ziparoo-leg-r" style="transform-origin:121px 170px;">
+          <rect x="108" y="170" width="26" height="44" rx="10" fill="url(#zTourDenimMain)" stroke="#1e3a5f" stroke-width="1.8"/>
+          <line x1="111" y1="205" x2="131" y2="205" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <path d="M104 226 C104 214, 110 208, 120 208 C134 208, 148 212, 148 226 Z" fill="url(#zTourShoeWhite)" stroke="#64748b" stroke-width="1.6"/>
+          <rect x="102" y="224" width="49" height="9" rx="4.5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+          <line x1="123" y1="217" x2="135" y2="215" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="126" y1="221" x2="138" y2="219" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="112" cy="229" r="1.4" fill="#475569"/>
         </g>
-        <!-- Big Cheerful Open Smile -->
-        <path d="M45 37 Q55 47 65 37 Z" fill="#7F1D1D" stroke="#0F172A" stroke-width="1.6" stroke-linejoin="round"/>
-        <path d="M47 37 Q55 40 63 37" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-
-        <!-- Unzipped Blue Jeans Jacket / Torso with High Collar, Belt Loops & Orange Stitching -->
-        <!-- Left Collar & Torso Panel -->
-        <path d="M27 20 L38 18 L55 58 L55 96 C41 96, 30 90, 29 76 L26 24 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2.1" stroke-linejoin="round"/>
-        <!-- Right Collar & Torso Panel -->
-        <path d="M83 20 L72 18 L55 58 L55 96 C69 96, 80 90, 81 76 L84 24 Z" fill="url(#zipDenimMain)" stroke="#0F172A" stroke-width="2.1" stroke-linejoin="round"/>
-        <!-- Belt Loops & Jeans Stitching -->
-        <rect x="29" y="21" width="5" height="12" rx="1.2" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="1.2"/>
-        <rect x="76" y="21" width="5" height="12" rx="1.2" fill="url(#zipDenimDark)" stroke="#0F172A" stroke-width="1.2"/>
-        <line x1="28" y1="36" x2="43" y2="36" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-        <line x1="67" y1="36" x2="82" y2="36" stroke="#F59E0B" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-        <!-- Copper Jeans Rivets -->
-        <circle cx="35" cy="44" r="2.3" fill="#D97706" stroke="#451A03" stroke-width="1"/>
-        <circle cx="75" cy="44" r="2.3" fill="#D97706" stroke="#451A03" stroke-width="1"/>
-
-        <!-- Shiny Stainless-Steel V-Zipper Teeth + Belly Slider & Pull-Tab -->
-        <path d="M38 19 L55 58" stroke="url(#zipSteelBody)" stroke-width="5.2" stroke-dasharray="3.2 2" stroke-linecap="round"/>
-        <path d="M72 19 L55 58" stroke="url(#zipSteelBody)" stroke-width="5.2" stroke-dasharray="3.2 2" stroke-linecap="round"/>
-        <path d="M55 60 L55 96" stroke="url(#zipSteelBody)" stroke-width="6" stroke-dasharray="3.2 1.8" stroke-linecap="round"/>
-
-        <!-- Big Shiny Stainless-Steel Zipper Slider & Pull-Tab on Belly -->
-        <rect x="47.5" y="51" width="15" height="14" rx="4.5" fill="url(#zipSteelBody)" stroke="#0F172A" stroke-width="1.8"/>
-        <rect x="52.5" y="53" width="5" height="8" rx="2" fill="#94A3B8" stroke="#0F172A" stroke-width="1.2"/>
-        <path d="M48 63 L62 63 L65 86 C65 88 63 90 60 90 L50 90 C47 90 45 88 45 86 Z" fill="url(#zipSteelPull)" stroke="#0F172A" stroke-width="1.9" stroke-linejoin="round"/>
-        <path d="M49 66 L52 66 L50.5 87 L47.5 87 Z" fill="#FFFFFF" opacity="0.55"/>
-        <rect x="50.5" y="77" width="9" height="7" rx="2.5" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
-
-        <!-- Dynamic Mini Prop Layer for 30 Random Tricks -->
+        <rect x="52" y="96" width="96" height="88" rx="34" fill="url(#zTourDenimMain)" stroke="#1e3a5f" stroke-width="2.2"/>
+        <rect x="64" y="24" width="72" height="84" rx="14" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="2.4"/>
+        <line x1="65" y1="36" x2="65" y2="96" stroke="#a16207" stroke-width="4" stroke-dasharray="4 4"/>
+        <line x1="135" y1="36" x2="135" y2="96" stroke="#a16207" stroke-width="4" stroke-dasharray="4 4"/>
+        <rect x="70" y="30" width="60" height="72" rx="10" fill="url(#zTourFaceTone)" stroke="#1e3a5f" stroke-width="2"/>
+        <line x1="76" y1="27" x2="124" y2="27" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+        <path d="M52 114 L44 76 L64 72 L82 118 Z" fill="url(#zTourDenimLapel)" stroke="#1e3a5f" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="49" y="80" width="7" height="14" rx="2" fill="#6aa0d8" stroke="#1e3a5f" stroke-width="1"/>
+        <line x1="56" y1="75" x2="74" y2="115" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M148 114 L156 76 L136 72 L118 118 Z" fill="url(#zTourDenimLapel)" stroke="#1e3a5f" stroke-width="1.8" stroke-linejoin="round"/>
+        <rect x="144" y="80" width="7" height="14" rx="2" fill="#6aa0d8" stroke="#1e3a5f" stroke-width="1"/>
+        <line x1="144" y1="75" x2="126" y2="115" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="58" cy="118" r="3.5" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="1"/>
+        <circle cx="142" cy="118" r="3.5" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="1"/>
+        <path d="M54 132 C68 136, 72 148, 66 160" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <path d="M146 132 C132 136, 128 148, 134 160" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>
+        <g class="ziparoo-eye-blink" style="transform-origin:100px 58px;">
+          <circle cx="87" cy="58" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="113" cy="58" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
+          <circle cx="88" cy="58" r="4.6" fill="#0f172a"/>
+          <circle cx="112" cy="58" r="4.6" fill="#0f172a"/>
+          <circle cx="90" cy="56" r="1.8" fill="#ffffff"/>
+          <circle cx="114" cy="56" r="1.8" fill="#ffffff"/>
+        </g>
+        <path d="M79 44 Q87 38 95 44" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M105 44 Q113 38 121 44" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="78" cy="69" rx="5" ry="2.8" fill="#fb7185" opacity="0.6"/>
+        <ellipse cx="122" cy="69" rx="5" ry="2.8" fill="#fb7185" opacity="0.6"/>
+        <path d="M82 75 Q100 98 118 75 Q100 80 82 75 Z" fill="#0f172a"/>
+        <path d="M85 76 Q100 81 115 76 Q100 83 85 76 Z" fill="#ffffff"/>
+        <path d="M92 86 Q100 90 108 86" fill="none" stroke="#fb7185" stroke-width="3.8" stroke-linecap="round"/>
+        <line x1="96" y1="108" x2="96" y2="182" stroke="url(#zTourBrassGold)" stroke-width="6" stroke-dasharray="4 3.5"/>
+        <line x1="104" y1="108" x2="104" y2="182" stroke="url(#zTourBrassGold)" stroke-width="6" stroke-dasharray="4 3.5"/>
+        <g>
+          <rect x="90" y="110" width="20" height="20" rx="5" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="1.8"/>
+          <path d="M91 128 L109 128 L112 156 C112 160, 88 160, 88 156 Z" fill="url(#zTourBrassGold)" stroke="#713f12" stroke-width="1.8"/>
+          <rect x="95" y="142" width="10" height="9" rx="2.5" fill="#1e3a8a" stroke="#713f12" stroke-width="1.2"/>
+        </g>
         <g id="ziparoo-prop-layer"></g>
       </svg>
     </div>
@@ -9380,7 +9625,7 @@
             <label id="detail-rounds-label" for="game-rounds-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
               How Many Rounds
             </label>
-            <input id="game-rounds-input" type="number" min="1" max="99" value="5" oninput="onDetailRoundsInputChange(this.value)" class="setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center">
+            <input id="game-rounds-input" type="number" min="1" max="100" value="5" oninput="onDetailRoundsInputChange(this.value)" class="setup-recessed-input w-full min-h-[42px] rounded-xl px-2.5 py-2 text-base font-black text-center">
           </div>
           <div id="detail-qpr-col">
             <label for="game-qpr-input" class="block text-center text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5 flex items-center justify-center gap-1">
@@ -9427,10 +9672,10 @@
               <span id="detail-baskaroo-clock-val" class="px-2 py-0.5 rounded-full bg-orange-500/20 text-orange-800 dark:text-orange-200 font-black">15s</span>
             </span>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="setDetailBaskarooShotClock(10)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">10s</button>
-              <button type="button" onclick="setDetailBaskarooShotClock(15)" class="btn-3d-metallic-amber px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">15s</button>
-              <button type="button" onclick="setDetailBaskarooShotClock(20)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">20s</button>
-              <button type="button" onclick="setDetailBaskarooShotClock(30)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">30s</button>
+              <button type="button" id="detail-baskaroo-clock-10" onclick="setDetailBaskarooShotClock(10)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">10s</button>
+              <button type="button" id="detail-baskaroo-clock-15" onclick="setDetailBaskarooShotClock(15)" class="btn-3d-metallic-amber px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">15s</button>
+              <button type="button" id="detail-baskaroo-clock-20" onclick="setDetailBaskarooShotClock(20)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">20s</button>
+              <button type="button" id="detail-baskaroo-clock-30" onclick="setDetailBaskarooShotClock(30)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">30s</button>
             </div>
           </div>
         </div>
@@ -9443,11 +9688,11 @@
               <span id="detail-truearoo-pot-hint">Winners split the Round Pot equally! (Default: 20,000 PTS)</span>
             </span>
             <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" onclick="setDetailTruearooPotPreset(5000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">5k</button>
-              <button type="button" onclick="setDetailTruearooPotPreset(10000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">10k</button>
-              <button type="button" onclick="setDetailTruearooPotPreset(20000)" class="btn-3d-metallic-amber px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">20k</button>
-              <button type="button" onclick="setDetailTruearooPotPreset(50000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">50k</button>
-              <button type="button" onclick="setDetailTruearooPotPreset(100000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">100k</button>
+              <button type="button" id="detail-truearoo-pot-5000" onclick="setDetailTruearooPotPreset(5000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">5k</button>
+              <button type="button" id="detail-truearoo-pot-10000" onclick="setDetailTruearooPotPreset(10000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">10k</button>
+              <button type="button" id="detail-truearoo-pot-20000" onclick="setDetailTruearooPotPreset(20000)" class="btn-3d-metallic-amber px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">20k</button>
+              <button type="button" id="detail-truearoo-pot-50000" onclick="setDetailTruearooPotPreset(50000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">50k</button>
+              <button type="button" id="detail-truearoo-pot-100000" onclick="setDetailTruearooPotPreset(100000)" class="btn-3d-metallic-slate px-2 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">100k</button>
             </div>
           </div>
         </div>
@@ -10704,7 +10949,7 @@
         </button>
       </div>
       <div class="text-xs space-y-2 max-h-[60vh] overflow-y-auto custom-scroll pr-1">
-        <p id="privacy-modal-body"><strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox without invasive app permissions. We do not require account registration, nor do we collect, store, or request personal identifying information.</p>
+        <p id="privacy-modal-body"><strong>Your Privacy, HTTPS Security &amp; Worldwide Liability Disclaimer:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps) safely inside your device's browser sandbox without invasive app permissions, account registration, or personal data collection. Accessing or using this website from any country, territory, or jurisdiction worldwide is solely your voluntary choice and at your own risk. To the fullest extent permitted by applicable law anywhere in the world, this website is provided &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; without warranties of any kind, and the owner/creator shall not be liable for any direct, indirect, incidental, consequential, or other damages, losses, service interruptions, or any malicious activity, unauthorized tampering, or interference by third parties or bad actors.</p>
         <div class="p-2.5 rounded-xl bg-slate-100/90 dark:bg-slate-800/70 border border-slate-300/70 dark:border-slate-700 space-y-1 text-[11px] leading-relaxed">
           <div class="font-black text-slate-800 dark:text-amber-300 uppercase tracking-wider text-[10px]">
             Legal Rights &amp; Proprietary Notice
@@ -11894,7 +12139,7 @@
         welcomeNoStoreNote: "Don't worry, we don't store your info!",
         welcomeCharPendingName: "Picked {char}! Now type your name above and tap Assign Character.",
         welcomeCharAssigned: "{name} is all set with {char}!",
-        welcomePrivacyStatement: "<strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox. No account, no invasive permissions, and no personal data collected or stored.",
+        welcomePrivacyStatement: "<strong>Your Privacy, HTTPS &amp; Worldwide Disclaimer:</strong> FlipChatPlay runs over encrypted HTTPS inside your browser sandbox with no account or personal data collected. Accessing this site from any country or jurisdiction worldwide is your voluntary choice at your own risk; the site is provided \"AS IS\" without warranties, and the owner is not liable for any damages or malicious activity by third parties or bad actors.",
         welcomeTrailerBadge: "Intro Trailer",
         welcomeTrailerTapSound: "Tap for Sound",
         welcomeTrailerMute: "Mute",
@@ -11949,7 +12194,7 @@
         saveStartGame: "Start Game",
         brokenClockResetHint: "Click broken clock to reset",
         privacyTitle: "Privacy Policy",
-        privacyBody: "<strong>Your Privacy &amp; HTTPS Security:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps), safely inside your device's browser sandbox without invasive app permissions. We do not require account registration, nor do we collect, store, or request personal identifying information.",
+        privacyBody: "<strong>Your Privacy, HTTPS Security &amp; Worldwide Liability Disclaimer:</strong> FlipChatPlay runs over encrypted HTTPS (required for Progressive Web Apps) inside your device's browser sandbox without invasive permissions, accounts, or personal data collection. Accessing or using this website from any country or jurisdiction worldwide is strictly your voluntary choice and at your own risk. To the fullest extent permitted by law worldwide, this site is provided \"AS IS\" without warranties of any kind, and the owner/creator is not liable for any damages, losses, or malicious activity, tampering, or interference by third parties or bad actors.",
         closeBtn: "Close",
         savedTitle: "Saved Topics",
         savedSub: "Click any prompt to load it",
@@ -12443,7 +12688,7 @@
         welcomeNoStoreNote: "¡No te preocupes, no guardamos tu información!",
         welcomeCharPendingName: "¡Elegiste a {char}! Ahora escribe tu nombre y toca Asignar.",
         welcomeCharAssigned: "¡{name} ya está listo con {char}!",
-        welcomePrivacyStatement: "<strong>Tu privacidad y seguridad HTTPS:</strong> FlipChatPlay funciona bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas), de forma segura en el entorno aislado de tu navegador, sin permisos invasivos ni recopilación de datos personales.",
+        welcomePrivacyStatement: "<strong>Privacidad, HTTPS y Aviso Legal Mundial:</strong> FlipChatPlay funciona bajo HTTPS cifrado sin cuenta ni recopilación de datos personales. Acceder desde cualquier país del mundo es tu elección voluntaria bajo tu propio riesgo; el sitio se ofrece \"TAL CUAL\" sin garantías y el propietario no es responsable de daños ni actividades maliciosas de terceros.",
         welcomeTrailerBadge: "Tráiler de Bienvenida",
         welcomeTrailerTapSound: "Toca para Sonido",
         welcomeTrailerMute: "Silenciar",
@@ -12498,7 +12743,7 @@
         saveStartGame: "Iniciar Juego",
         brokenClockResetHint: "Toca el reloj roto para reiniciar",
         privacyTitle: "Política de Privacidad",
-        privacyBody: "<strong>Tu privacidad y seguridad HTTPS:</strong> FlipChatPlay funciona bajo HTTPS cifrado (requisito para Aplicaciones Web Progresivas), dentro del entorno seguro de tu navegador y sin permisos invasivos. No requiere registro ni solicita datos personales.",
+        privacyBody: "<strong>Privacidad, Seguridad HTTPS y Exención Mundial de Responsabilidad:</strong> FlipChatPlay funciona bajo HTTPS cifrado sin permisos invasivos, registro ni recopilación de datos personales. Acceder o usar este sitio desde cualquier país o jurisdicción del mundo es tu elección voluntaria bajo tu propio riesgo. En la máxima medida permitida por la ley aplicable en todo el mundo, este sitio se ofrece \"TAL CUAL\" sin garantías, y el propietario no será responsable de daños, pérdidas ni actividades maliciosas o interferencias de terceros.",
         closeBtn: "Cerrar",
         savedTitle: "Temas Guardados",
         savedSub: "Toca una pregunta para cargarla",
@@ -13019,7 +13264,7 @@
         saveStartGame: "Lancer la Partie",
         brokenClockResetHint: "Touchez l'horloge cassée pour réinitialiser",
         privacyTitle: "Politique de Confidentialité",
-        privacyBody: "<strong>Votre vie privée compte :</strong> Cet outil interactif ne demande ni inscription ni données personnelles.",
+        privacyBody: "<strong>Confidentialité, Sécurité HTTPS et Clause Mondiale de Non-Responsabilité :</strong> FlipChatPlay fonctionne en HTTPS chiffré sans inscription ni collecte de données personnelles. L'accès depuis tout pays ou juridiction dans le monde relève de votre choix volontaire à vos propres risques. Dans toute la mesure permise par la loi applicable dans le monde entier, ce site est fourni « EN L'ÉTAT » sans garantie, et le propriétaire décline toute responsabilité en cas de dommages ou d'activités malveillantes de tiers.",
         closeBtn: "Fermer",
         savedTitle: "Sujets Enregistrés",
         savedSub: "Cliquez pour charger un sujet",
@@ -13081,7 +13326,7 @@
         welcomeNoStoreNote: "Rassure-toi, nous ne stockons aucune info personnelle !",
         welcomeCharPendingName: "{char} choisi ! Entre ton prénom ci-dessus puis touche Choisir Personnage.",
         welcomeCharAssigned: "{name} est prêt avec {char} !",
-        welcomePrivacyStatement: "<strong>Confidentialité &amp; Sécurité HTTPS :</strong> FlipChatPlay fonctionne en HTTPS chiffré dans le bac à sable de ton navigateur. Aucun compte, aucune autorisation invasive et aucune donnée personnelle collectée.",
+        welcomePrivacyStatement: "<strong>Confidentialité, HTTPS &amp; Clause Mondiale :</strong> FlipChatPlay fonctionne en HTTPS chiffré sans compte ni données personnelles collectées. L'accès depuis tout pays du monde est votre choix volontaire à vos propres risques ; le site est fourni « EN L'ÉTAT » sans garantie et sans responsabilité pour tout acte malveillant de tiers.",
         welcomeTrailerBadge: "Bande-annonce",
         welcomeTrailerTapSound: "Activer le son",
         welcomeTrailerMute: "Muet",
@@ -13568,7 +13813,7 @@
         saveStartGame: "Spiel Starten",
         brokenClockResetHint: "Kaputte Uhr zum Zurücksetzen antippen",
         privacyTitle: "Datenschutzerklärung",
-        privacyBody: "<strong>Datenschutz:</strong> Dieses Tool erfordert keine Anmeldung und sammelt keine persönlichen Daten.",
+        privacyBody: "<strong>Datenschutz, HTTPS-Sicherheit &amp; Weltweiter Haftungsausschluss:</strong> FlipChatPlay läuft über verschlüsseltes HTTPS ohne Anmeldung oder Erfassung personenbezogener Daten. Der Besuch dieser Website aus jedem Land oder Rechtsraum weltweit erfolgt freiwillig auf eigene Gefahr. Soweit weltweit gesetzlich zulässig, wird die Website „WIE BESEHEN“ ohne Gewährleistung bereitgestellt, und der Betreiber haftet nicht für Schäden oder böswillige Handlungen Dritter.",
         closeBtn: "Schließen",
         savedTitle: "Gespeicherte Themen",
         savedSub: "Zum Laden anklicken",
@@ -13630,7 +13875,7 @@
         welcomeNoStoreNote: "Keine Sorge, wir speichern keine persönlichen Daten!",
         welcomeCharPendingName: "{char} gewählt! Gib oben deinen Namen ein und tippe auf Figur Zuweisen.",
         welcomeCharAssigned: "{name} spielt jetzt mit {char}!",
-        welcomePrivacyStatement: "<strong>Datenschutz &amp; HTTPS-Sicherheit:</strong> FlipChatPlay läuft verschlüsselt über HTTPS in der Browser-Sandbox. Kein Konto, keine invasiven Rechte und keine Datensammlung.",
+        welcomePrivacyStatement: "<strong>Datenschutz, HTTPS &amp; Weltweiter Haftungsausschluss:</strong> FlipChatPlay läuft über HTTPS ohne Konto oder Datensammlung. Die Nutzung aus jedem Land weltweit erfolgt freiwillig auf eigenes Risiko; keine Haftung für Schäden oder böswillige Handlungen Dritter.",
         welcomeTrailerBadge: "Intro-Trailer",
         welcomeTrailerTapSound: "Ton einschalten",
         welcomeTrailerMute: "Stumm",
@@ -14117,7 +14362,7 @@
         saveStartGame: "Iniciar Jogo",
         brokenClockResetHint: "Toque no relógio quebrado para reiniciar",
         privacyTitle: "Política de Privacidade",
-        privacyBody: "<strong>Sua privacidade importa:</strong> Esta ferramenta não exige cadastro nem coleta dados pessoais.",
+        privacyBody: "<strong>Privacidade, Segurança HTTPS e Isenção Mundial de Responsabilidade:</strong> O FlipChatPlay roda em HTTPS criptografado sem cadastro ou coleta de dados pessoais. Acessar este site de qualquer país ou jurisdição do mundo é escolha voluntária sua por sua conta e risco. Na máxima extensão permitida por lei mundialmente, este site é fornecido \"COMO ESTÁ\" sem garantias, e o proprietário não se responsabiliza por danos ou atividades maliciosas de terceiros.",
         closeBtn: "Fechar",
         savedTitle: "Temas Salvos",
         savedSub: "Clique para carregar",
@@ -14179,7 +14424,7 @@
         welcomeNoStoreNote: "Não se preocupe, não guardamos seus dados!",
         welcomeCharPendingName: "{char} escolhido! Digite seu nome acima e toque em Escolher Personagem.",
         welcomeCharAssigned: "{name} está pronto com {char}!",
-        welcomePrivacyStatement: "<strong>Privacidade &amp; Segurança HTTPS:</strong> FlipChatPlay roda em HTTPS criptografado no navegador. Sem conta, sem permissões invasivas e sem coletar dados pessoais.",
+        welcomePrivacyStatement: "<strong>Privacidade, HTTPS e Aviso Mundial:</strong> O FlipChatPlay roda em HTTPS criptografado sem conta ou coleta de dados. Acessar de qualquer país é escolha sua por sua conta e risco; sem garantias nem responsabilidade por ações maliciosas de terceiros.",
         welcomeTrailerBadge: "Trailer de Abertura",
         welcomeTrailerTapSound: "Toque para Som",
         welcomeTrailerMute: "Mudo",
@@ -14666,7 +14911,7 @@
         saveStartGame: "Inizia Partita",
         brokenClockResetHint: "Tocca l'orologio rotto per resettare",
         privacyTitle: "Privacy Policy",
-        privacyBody: "<strong>La tua privacy conta:</strong> Questo strumento non richiede registrazione né raccoglie dati personali.",
+        privacyBody: "<strong>Privacy, Sicurezza HTTPS ed Esclusione Mondiale di Responsabilità:</strong> FlipChatPlay funziona su HTTPS crittografato senza registrazione né raccolta di dati personali. L'accesso da qualsiasi paese o giurisdizione nel mondo è una tua scelta volontaria a tuo rischio. Nella misura massima consentita dalla legge applicabile nel mondo, il sito è fornito \"COSÌ COM'È\" senza garanzie e il proprietario non è responsabile per danni o attività dannose di terzi.",
         closeBtn: "Chiudi",
         savedTitle: "Argomenti Salvati",
         savedSub: "Clicca per caricare",
@@ -14728,7 +14973,7 @@
         welcomeNoStoreNote: "Tranquillo, non salviamo alcun dato personale!",
         welcomeCharPendingName: "Hai scelto {char}! Scrivi il nome sopra e tocca Assegna Personaggio.",
         welcomeCharAssigned: "{name} è pronto con {char}!",
-        welcomePrivacyStatement: "<strong>Privacy e Sicurezza HTTPS:</strong> FlipChatPlay funziona su HTTPS crittografato nel browser. Nessun account, nessun permesso invasivo e nessun dato personale salvato.",
+        welcomePrivacyStatement: "<strong>Privacy, HTTPS e Avviso Mondiale:</strong> FlipChatPlay funziona su HTTPS crittografato senza account né dati raccolti. L'accesso da qualsiasi paese è una scelta volontaria a tuo rischio; nessuna garanzia o responsabilità per atti malevoli di terzi.",
         welcomeTrailerBadge: "Trailer Introduttivo",
         welcomeTrailerTapSound: "Tocca per Audio",
         welcomeTrailerMute: "Muto",
@@ -15217,7 +15462,7 @@
         saveStartGame: "Starta Spel",
         brokenClockResetHint: "Klicka på den trasiga klockan för att återställa",
         privacyTitle: "Integritetspolicy",
-        privacyBody: "<strong>Din integritet är viktig:</strong> Denna webbplats kräver ingen registrering och samlar inte in personuppgifter.",
+        privacyBody: "<strong>Integritet, HTTPS-Säkerhet &amp; Global Ansvarsfriskrivning:</strong> FlipChatPlay körs över krypterad HTTPS utan registrering eller insamling av personuppgifter. Besök från valfritt land i världen sker helt frivilligt på egen risk. I den utsträckning som lagen tillåter världen över tillhandahålls webbplatsen \"I BEFINTLIGT SKICK\" utan garantier, och ägaren ansvarar inte för skador eller skadlig aktivitet från tredje part.",
         closeBtn: "Stäng",
         savedTitle: "Sparade Ämnen",
         savedSub: "Klicka för att ladda",
@@ -15277,7 +15522,7 @@
         welcomeNoStoreNote: "Oroa dig inte, vi sparar ingen personlig info!",
         welcomeCharPendingName: "Valde {char}! Skriv ditt namn ovan och tryck Tilldela Karaktär.",
         welcomeCharAssigned: "{name} är redo med {char}!",
-        welcomePrivacyStatement: "<strong>Integritet &amp; HTTPS-Säkerhet:</strong> FlipChatPlay körs över krypterad HTTPS i webbläsarens sandlåda. Inget konto, inga behörigheter och ingen datainsamling.",
+        welcomePrivacyStatement: "<strong>Integritet, HTTPS &amp; Global Friskrivning:</strong> FlipChatPlay körs över HTTPS utan konto eller datainsamling. Användning från alla länder sker frivilligt på egen risk; inget ansvar tas för skador eller skadlig aktivitet från tredje part.",
         welcomeTrailerBadge: "Introtrailer",
         welcomeTrailerTapSound: "Tryck för ljud",
         welcomeTrailerMute: "Tysta",
@@ -15766,7 +16011,7 @@
         saveStartGame: "Start Spel",
         brokenClockResetHint: "Klik op de kapotte klok om te resetten",
         privacyTitle: "Privacybeleid",
-        privacyBody: "<strong>Jouw privacy telt:</strong> Deze site vereist geen account en verzamelt geen persoonlijke gegevens.",
+        privacyBody: "<strong>Privacy, HTTPS-Beveiliging &amp; Wereldwijde Disclaimer:</strong> FlipChatPlay draait over versleutelde HTTPS zonder registratie of verzameling van persoonsgegevens. Toegang vanuit welk land of rechtsgebied ter wereld dan ook is geheel vrijwillig en op eigen risico. Voor zover wereldwijd wettelijk toegestaan wordt deze site geleverd \"ZOALS HET IS\" zonder garanties, en is de eigenaar niet aansprakelijk voor schade of kwaadwillige handelingen van derden.",
         closeBtn: "Sluiten",
         savedTitle: "Opgeslagen Onderwerpen",
         savedSub: "Klik om te laden",
@@ -15826,7 +16071,7 @@
         welcomeNoStoreNote: "Geen zorgen, we slaan geen persoonlijke gegevens op!",
         welcomeCharPendingName: "{char} gekozen! Vul je naam in en tik op Personage Kiezen.",
         welcomeCharAssigned: "{name} is helemaal klaar met {char}!",
-        welcomePrivacyStatement: "<strong>Privacy &amp; HTTPS-Beveiliging:</strong> FlipChatPlay draait over versleutelde HTTPS in je browser. Geen account, geen opdringerige rechten en geen opgeslagen persoonsgegevens.",
+        welcomePrivacyStatement: "<strong>Privacy, HTTPS &amp; Wereldwijde Disclaimer:</strong> FlipChatPlay draait over HTTPS zonder account of gegevensverzameling. Bezoek vanuit elk land ter wereld is vrijwillig en op eigen risico; geen aansprakelijkheid voor schade of kwaadwillige acties van derden.",
         welcomeTrailerBadge: "Introtrailer",
         welcomeTrailerTapSound: "Tik voor geluid",
         welcomeTrailerMute: "Dempen",
@@ -17879,18 +18124,115 @@
       lastKey: "",
       currentKey: "",
       nextTimerId: null,
-      endTimerId: null
+      endTimerId: null,
+      seqTimers: []
     };
+
+    function clearSetupCardSeqTimers() {
+      if (Array.isArray(setupCardSpinState.seqTimers)) {
+        for (var i = 0; i < setupCardSpinState.seqTimers.length; i++) {
+          clearTimeout(setupCardSpinState.seqTimers[i]);
+        }
+      }
+      setupCardSpinState.seqTimers = [];
+    }
+
+    function getMiniPreviewStageHtml(key) {
+      var callouts = {
+        baskaroo: "Drain That Bank Shot!",
+        bouncaroo: "Bounce, Tilt & Score!",
+        knockaroo: "Knock... Boom or Cash!",
+        lingo: "Learn Multiple Languages Easily!",
+        mazaroo: "Match & Tilt to Win!",
+        puzzlaroo: "Slide & Beat the Clock!",
+        rickaroo: "Rick Doesn't Give Up!",
+        topicaroo: "Topic Time!",
+        truearoo: "True or ....Falls!"
+      };
+      var msg = callouts[key] || "Let's Play!";
+      var gId = "_" + String(key || "card");
+      var zipSvg =
+        '<svg class="fcp-zipper-body" style="width:68px;height:80px;" viewBox="0 0 200 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ziparoo">' +
+          '<defs>' +
+            '<linearGradient id="zCardDenimMain' + gId + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#84b4e8"/><stop offset="50%" stop-color="#588ec9"/><stop offset="100%" stop-color="#38689c"/></linearGradient>' +
+            '<linearGradient id="zCardDenimLapel' + gId + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9dc7f5"/><stop offset="100%" stop-color="#4e80b8"/></linearGradient>' +
+            '<linearGradient id="zCardFaceTone' + gId + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#93c5fd"/></linearGradient>' +
+            '<linearGradient id="zCardBrassGold' + gId + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef08a"/><stop offset="45%" stop-color="#eab308"/><stop offset="100%" stop-color="#a16207"/></linearGradient>' +
+            '<linearGradient id="zCardShoeWhite' + gId + '" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient>' +
+          '</defs>' +
+          '<g class="fcp-head-pull"><rect x="91" y="18" width="18" height="12" rx="4" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1.8"/><path d="M96 20 L124 8 C129 6, 133 12, 128 16 L101 28 Z" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1.8"/><circle cx="122" cy="14" r="2.8" fill="#1e3a8a" stroke="#713f12" stroke-width="1"/></g>' +
+          '<g><path d="M148 106 C164 116, 174 140, 172 160" fill="none" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="16" stroke-linecap="round"/><path d="M150 110 C163 120, 172 140, 171 156" fill="none" stroke="url(#zCardBrassGold' + gId + ')" stroke-width="4" stroke-dasharray="3 3"/><circle cx="171" cy="167" r="10.5" fill="url(#zCardDenimMain' + gId + ')" stroke="#1e3a5f" stroke-width="1.6"/><path d="M163 165 L157 171" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.5" stroke-linecap="round"/><path d="M166 173 L163 183" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.5" stroke-linecap="round"/><path d="M171 174 L171 185" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.5" stroke-linecap="round"/><path d="M176 173 L179 183" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.5" stroke-linecap="round"/><path d="M179 168 L185 175" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.2" stroke-linecap="round"/></g>' +
+          '<g class="fcp-arm-wave"><path d="M52 106 C36 100, 26 82, 28 66" fill="none" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="16" stroke-linecap="round"/><path d="M50 102 C38 96, 29 81, 30 69" fill="none" stroke="url(#zCardBrassGold' + gId + ')" stroke-width="4" stroke-dasharray="3 3"/><circle cx="28" cy="62" r="10.5" fill="url(#zCardDenimMain' + gId + ')" stroke="#1e3a5f" stroke-width="1.6"/><path d="M36 61 L44 55" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.4" stroke-linecap="round"/><path d="M34 54 L38 43" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.4" stroke-linecap="round"/><path d="M29 52 L29 40" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.4" stroke-linecap="round"/><path d="M23 54 L19 43" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.4" stroke-linecap="round"/><path d="M19 59 L11 53" stroke="url(#zCardDenimMain' + gId + ')" stroke-width="4.2" stroke-linecap="round"/></g>' +
+          '<g><rect x="66" y="170" width="26" height="44" rx="10" fill="url(#zCardDenimMain' + gId + ')" stroke="#1e3a5f" stroke-width="1.8"/><line x1="69" y1="205" x2="89" y2="205" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M52 226 C52 212, 66 208, 80 208 C90 208, 96 214, 96 226 Z" fill="url(#zCardShoeWhite' + gId + ')" stroke="#64748b" stroke-width="1.6"/><rect x="49" y="224" width="49" height="9" rx="4.5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/><line x1="65" y1="215" x2="77" y2="217" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><line x1="62" y1="219" x2="74" y2="221" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><circle cx="88" cy="229" r="1.4" fill="#475569"/></g>' +
+          '<g><rect x="108" y="170" width="26" height="44" rx="10" fill="url(#zCardDenimMain' + gId + ')" stroke="#1e3a5f" stroke-width="1.8"/><line x1="111" y1="205" x2="131" y2="205" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/><path d="M104 226 C104 214, 110 208, 120 208 C134 208, 148 212, 148 226 Z" fill="url(#zCardShoeWhite' + gId + ')" stroke="#64748b" stroke-width="1.6"/><rect x="102" y="224" width="49" height="9" rx="4.5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/><line x1="123" y1="217" x2="135" y2="215" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><line x1="126" y1="221" x2="138" y2="219" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round"/><circle cx="112" cy="229" r="1.4" fill="#475569"/></g>' +
+          '<rect x="52" y="96" width="96" height="88" rx="34" fill="url(#zCardDenimMain' + gId + ')" stroke="#1e3a5f" stroke-width="2.2"/>' +
+          '<rect x="64" y="24" width="72" height="84" rx="14" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="2.4"/>' +
+          '<line x1="65" y1="36" x2="65" y2="96" stroke="#a16207" stroke-width="4" stroke-dasharray="4 4"/>' +
+          '<line x1="135" y1="36" x2="135" y2="96" stroke="#a16207" stroke-width="4" stroke-dasharray="4 4"/>' +
+          '<rect x="70" y="30" width="60" height="72" rx="10" fill="url(#zCardFaceTone' + gId + ')" stroke="#1e3a5f" stroke-width="2"/>' +
+          '<line x1="76" y1="27" x2="124" y2="27" stroke="#fef9c3" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>' +
+          '<path d="M52 114 L44 76 L64 72 L82 118 Z" fill="url(#zCardDenimLapel' + gId + ')" stroke="#1e3a5f" stroke-width="1.8" stroke-linejoin="round"/><rect x="49" y="80" width="7" height="14" rx="2" fill="#6aa0d8" stroke="#1e3a5f" stroke-width="1"/><line x1="56" y1="75" x2="74" y2="115" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+          '<path d="M148 114 L156 76 L136 72 L118 118 Z" fill="url(#zCardDenimLapel' + gId + ')" stroke="#1e3a5f" stroke-width="1.8" stroke-linejoin="round"/><rect x="144" y="80" width="7" height="14" rx="2" fill="#6aa0d8" stroke="#1e3a5f" stroke-width="1"/><line x1="144" y1="75" x2="126" y2="115" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="3 2"/>' +
+          '<circle cx="58" cy="118" r="3.5" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1"/><circle cx="142" cy="118" r="3.5" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1"/>' +
+          '<path d="M54 132 C68 136, 72 148, 66 160" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/><path d="M146 132 C132 136, 128 148, 134 160" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3 2"/>' +
+          '<g><circle cx="87" cy="58" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><circle cx="113" cy="58" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/><circle cx="88" cy="58" r="4.6" fill="#0f172a"/><circle cx="112" cy="58" r="4.6" fill="#0f172a"/><circle cx="90" cy="56" r="1.8" fill="#ffffff"/><circle cx="114" cy="56" r="1.8" fill="#ffffff"/></g>' +
+          '<path d="M79 44 Q87 38 95 44" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/><path d="M105 44 Q113 38 121 44" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>' +
+          '<ellipse cx="78" cy="69" rx="5" ry="2.8" fill="#fb7185" opacity="0.6"/><ellipse cx="122" cy="69" rx="5" ry="2.8" fill="#fb7185" opacity="0.6"/>' +
+          '<path d="M82 75 Q100 98 118 75 Q100 80 82 75 Z" fill="#0f172a"/><path d="M85 76 Q100 81 115 76 Q100 83 85 76 Z" fill="#ffffff"/><path d="M92 86 Q100 90 108 86" fill="none" stroke="#fb7185" stroke-width="3.8" stroke-linecap="round"/>' +
+          '<line x1="96" y1="108" x2="96" y2="182" stroke="url(#zCardBrassGold' + gId + ')" stroke-width="6" stroke-dasharray="4 3.5"/><line x1="104" y1="108" x2="104" y2="182" stroke="url(#zCardBrassGold' + gId + ')" stroke-width="6" stroke-dasharray="4 3.5"/>' +
+          '<g><rect x="90" y="110" width="20" height="20" rx="5" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1.8"/><path d="M91 128 L109 128 L112 156 C112 160, 88 160, 88 156 Z" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1.8"/><rect x="95" y="142" width="10" height="9" rx="2.5" fill="#1e3a8a" stroke="#713f12" stroke-width="1.2"/></g>' +
+        '</svg>';
+      return (
+        '<div class="mini-prev-stage" style="flex-direction:column;justify-content:center;align-items:center;padding:6px 8px 2px;gap:6px;background:#131c31;border:1.5px solid #38bdf8;">' +
+          '<div style="position:relative;max-width:96%;background:#ffffff;color:#0f172a;border:2px solid #fde047;border-radius:12px;padding:5px 10px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.45);">' +
+            '<div style="font-size:clamp(18px, 2.3vw, 25px);line-height:1.12;font-weight:900;word-break:break-word;">' + escapeHtml(msg) + '</div>' +
+            '<div style="position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:#ffffff;border-right:2px solid #fde047;border-bottom:2px solid #fde047;"></div>' +
+          '</div>' +
+          zipSvg +
+        '</div>'
+      );
+    }
+
+    function ensureSetupCardMiniPreviews() {
+      var keys = Object.keys(SETUP_GAME_CARD_MAP);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var card = document.getElementById(SETUP_GAME_CARD_MAP[k]);
+        if (!card) continue;
+        var back = card.querySelector(".setup-game-card-back");
+        if (!back || back.querySelector(".setup-card-mini-preview")) continue;
+        var titleEl = card.querySelector(".setup-card-3d-title");
+        var titleTxt = titleEl ? titleEl.innerText : k.toUpperCase();
+        var wrap = document.createElement("div");
+        wrap.className = "setup-card-mini-preview";
+        wrap.innerHTML =
+          '<div class="flex items-center justify-between w-full gap-1">' +
+            '<span class="text-[11px] font-black text-amber-300 truncate">' + escapeHtml(titleTxt) + '</span>' +
+            '<span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200">ZIPAROO!</span>' +
+          '</div>' +
+          getMiniPreviewStageHtml(k) +
+          '<div class="text-[9.5px] font-black text-emerald-300 uppercase tracking-wider">Tap to Play!</div>';
+        back.appendChild(wrap);
+      }
+    }
 
     function clearActiveSetupCardSpinVisuals() {
       if (setupCardSpinState.endTimerId) {
         clearTimeout(setupCardSpinState.endTimerId);
         setupCardSpinState.endTimerId = null;
       }
+      clearSetupCardSeqTimers();
       for (var i = 0; i < SETUP_CARD_SPIN_KEYS.length; i++) {
         var cid = SETUP_GAME_CARD_MAP[SETUP_CARD_SPIN_KEYS[i]];
         var cel = cid ? document.getElementById(cid) : null;
-        if (cel) cel.classList.remove("is-hub-card-spinning");
+        if (cel) {
+          cel.classList.remove("is-hub-card-spinning");
+          if (cel.dataset.autoPreviewFlip === "1") {
+            cel.classList.remove("is-flipped");
+            cel.classList.remove("is-preview-mode");
+            delete cel.dataset.autoPreviewFlip;
+          }
+        }
       }
       setupCardSpinState.currentKey = "";
     }
@@ -17976,21 +18318,50 @@
       }
       setupCardSpinState.lastKey = pickedKey;
       setupCardSpinState.currentKey = pickedKey;
-      pickedEl.classList.remove("is-hub-card-spinning");
-      void pickedEl.offsetWidth;
-      pickedEl.classList.add("is-hub-card-spinning");
+      ensureSetupCardMiniPreviews();
+      clearSetupCardSeqTimers();
+      pickedEl.dataset.autoPreviewFlip = "1";
+
+      // 3 Continuous Flips: Front -> Animated Preview -> Front -> Description -> Front -> Animated Preview -> Front
+      pickedEl.classList.add("is-preview-mode");
+      pickedEl.classList.add("is-flipped");
+
+      setupCardSpinState.seqTimers.push(setTimeout(function() {
+        if (!setupCardSpinState.active || !pickedEl) return;
+        pickedEl.classList.remove("is-flipped");
+      }, 1900));
+      setupCardSpinState.seqTimers.push(setTimeout(function() {
+        if (!setupCardSpinState.active || !pickedEl) return;
+        pickedEl.classList.remove("is-preview-mode");
+        pickedEl.classList.add("is-flipped");
+      }, 2600));
+      setupCardSpinState.seqTimers.push(setTimeout(function() {
+        if (!setupCardSpinState.active || !pickedEl) return;
+        pickedEl.classList.remove("is-flipped");
+      }, 4500));
+      setupCardSpinState.seqTimers.push(setTimeout(function() {
+        if (!setupCardSpinState.active || !pickedEl) return;
+        pickedEl.classList.add("is-preview-mode");
+        pickedEl.classList.add("is-flipped");
+      }, 5200));
+
       setupCardSpinState.endTimerId = setTimeout(function() {
         setupCardSpinState.endTimerId = null;
-        if (pickedEl) pickedEl.classList.remove("is-hub-card-spinning");
+        if (pickedEl) {
+          pickedEl.classList.remove("is-flipped");
+          pickedEl.classList.remove("is-preview-mode");
+          delete pickedEl.dataset.autoPreviewFlip;
+        }
         if (setupCardSpinState.currentKey === pickedKey) setupCardSpinState.currentKey = "";
         if (setupCardSpinState.active) {
           scheduleNextSetupCardSpin(false);
         }
-      }, 1500);
+      }, 7100);
     }
 
     function startSetupCardSpinLoop() {
       stopSetupCardSpinLoop();
+      ensureSetupCardMiniPreviews();
       setupCardSpinState.active = true;
       setupCardSpinState.bag = [];
       scheduleNextSetupCardSpin(true);
@@ -18028,8 +18399,10 @@
         var el = document.getElementById(SETUP_GAME_CARD_MAP[keys[i]]);
         if (el) {
           el.classList.remove("is-flipped");
+          el.classList.remove("is-preview-mode");
           el.classList.remove("is-rickaroo-tease-wobble");
           el.classList.remove("is-hub-card-spinning");
+          delete el.dataset.autoPreviewFlip;
         }
       }
       var rickFrontBtn = document.getElementById("setup-card-activate-front-rickaroo");
@@ -18041,7 +18414,15 @@
       var elId = SETUP_GAME_CARD_MAP[key];
       if (!elId) return;
       var cardEl = document.getElementById(elId);
-      if (cardEl) cardEl.classList.remove("is-hub-card-spinning");
+      if (cardEl) {
+        cardEl.classList.remove("is-hub-card-spinning");
+        if (cardEl.dataset.autoPreviewFlip === "1") {
+          clearSetupCardSeqTimers();
+          cardEl.classList.remove("is-preview-mode");
+          cardEl.classList.remove("is-flipped");
+          delete cardEl.dataset.autoPreviewFlip;
+        }
+      }
       if (setupEasterEggState.active && setupEasterEggState.gameType === key && !setupEasterEggState.claimed) {
         claimSetupEasterEggBonus(key, cardEl);
       }
@@ -18951,9 +19332,21 @@
       }
     }
 
+    function syncDetailTruearooPotButtonsUI(val) {
+      var opts = [5000, 10000, 20000, 50000, 100000];
+      for (var i = 0; i < opts.length; i++) {
+        var btn = document.getElementById("detail-truearoo-pot-" + opts[i]);
+        if (!btn) continue;
+        var isSel = (opts[i] === val);
+        btn.classList.toggle("btn-3d-metallic-amber", isSel);
+        btn.classList.toggle("btn-3d-metallic-slate", !isSel);
+      }
+    }
+
     function onDetailTruearooPotChange(val) {
       var n = Math.max(1000, Math.min(1000000, parseInt(val, 10) || 20000));
       detailDraft.truearooPot = n;
+      syncDetailTruearooPotButtonsUI(n);
     }
 
     function setDetailTruearooPotPreset(val) {
@@ -18961,10 +19354,11 @@
       detailDraft.truearooPot = n;
       var inp = document.getElementById("detail-truearoo-pot-input");
       if (inp) inp.value = n;
+      syncDetailTruearooPotButtonsUI(n);
     }
 
     function onDetailRoundsInputChange(val) {
-      var n = Math.max(1, Math.min(99, parseInt(val, 10) || 1));
+      var n = Math.max(1, Math.min(100, parseInt(val, 10) || 1));
       detailDraft.rounds = n;
     }
 
@@ -29301,10 +29695,10 @@
       }
 
       // 7. Giant Glowing Arena Jumbotron Screen (Question + Answer Reveal!)
-      var scrW = 670;
-      var scrH = 122;
+      var scrW = 810;
+      var scrH = 158;
       var scrX = (W - scrW) * 0.5;
-      var scrY = 4;
+      var scrY = 6;
       var scrGrad = ctx.createLinearGradient(scrX, scrY, scrX, scrY + scrH);
       scrGrad.addColorStop(0, "rgba(15, 23, 42, 0.98)");
       scrGrad.addColorStop(1, "rgba(30, 27, 75, 0.97)");
@@ -29340,16 +29734,16 @@
       var fText = getLocalizedTruearooField(qObj, "fact");
       if (isRevealing && fText) {
         ctx.fillStyle = "#f8fafc";
-        var fFontPx = fText.length > 105 ? 18 : (fText.length > 78 ? 20 : 22);
-        var fLineH = fFontPx <= 18 ? 22 : (fFontPx <= 20 ? 24 : 26);
+        var fFontPx = fText.length > 105 ? 32 : (fText.length > 78 ? 36 : 40);
+        var fLineH = fFontPx <= 32 ? 36 : (fFontPx <= 36 ? 40 : 44);
         ctx.font = "800 " + fFontPx + "px 'Plus Jakarta Sans', sans-serif";
-        drawTruearooWrappedText(ctx, fText, W * 0.5, scrY + 72, scrW - 36, fLineH, 3);
+        drawTruearooWrappedText(ctx, fText, W * 0.5, scrY + 90, scrW - 32, fLineH, 3);
       } else {
         ctx.fillStyle = "#ffffff";
-        var qFontPx = qText.length > 105 ? 18.5 : (qText.length > 78 ? 21 : 23.5);
-        var qLineH = qFontPx <= 18.5 ? 22.5 : (qFontPx <= 21 ? 25 : 27);
+        var qFontPx = qText.length > 105 ? 34 : (qText.length > 78 ? 38 : 44);
+        var qLineH = qFontPx <= 34 ? 38 : (qFontPx <= 38 ? 42 : 48);
         ctx.font = "800 " + qFontPx + "px 'Plus Jakarta Sans', sans-serif";
-        drawTruearooWrappedText(ctx, qText, W * 0.5, scrY + 71, scrW - 36, qLineH, 3);
+        drawTruearooWrappedText(ctx, qText, W * 0.5, scrY + 90, scrW - 32, qLineH, 3);
       }
 
       // 8. Particles, Confetti & Floating Score Popups
@@ -29532,7 +29926,7 @@
           '</div>' +
 
           '<div id="truearoo-mobile-q-banner" class="hidden w-full px-3 py-1.5 rounded-xl bg-slate-950/95 border border-cyan-400/70 shadow-md items-center justify-center text-center">' +
-            '<span id="truearoo-mobile-q-text" class="text-[13.5px] sm:text-[15px] font-extrabold text-white leading-snug"></span>' +
+            '<span id="truearoo-mobile-q-text" class="text-[26px] sm:text-[30px] font-extrabold text-white leading-tight"></span>' +
           '</div>' +
 
           '<div class="truearoo-arena-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
@@ -29613,7 +30007,7 @@
     var BASKAROO_CH = 455;
     var BASKAROO_FLOOR_Y = 398;
     var BASKAROO_SHOOTER_X = 118;
-    var BASKAROO_BALL_R = 14;
+    var BASKAROO_BALL_R = 18;
     var BASKAROO_JERSEY_COLORS = [
       { main: "#f97316", trim: "#fde047", text: "#0f172a" },
       { main: "#06b6d4", trim: "#ffffff", text: "#0f172a" },
@@ -29648,10 +30042,16 @@
       bumpers: [],
       spinners: [],
       pads: [],
+      hazards: [],
+      flipCards: [],
       spectators: [],
       particles: [],
       confetti: [],
       popups: [],
+      crowdMood: "idle", // "idle" | "cheer" | "sad"
+      bonusMult: 1,
+      trampolineHit: false,
+      trickPrompt: "",
       commentaryText: "",
       animTime: 0,
       phaseTimer: 0,
@@ -29670,6 +30070,14 @@
       }
       var lbl = document.getElementById("detail-baskaroo-clock-val");
       if (lbl) lbl.innerText = val + "s";
+      var opts = [10, 15, 20, 30];
+      for (var i = 0; i < opts.length; i++) {
+        var btn = document.getElementById("detail-baskaroo-clock-" + opts[i]);
+        if (!btn) continue;
+        var isSel = (opts[i] === val);
+        btn.classList.toggle("btn-3d-metallic-amber", isSel);
+        btn.classList.toggle("btn-3d-metallic-slate", !isSel);
+      }
     }
 
     function updateBaskarooModeCheckboxUI() {
@@ -29721,59 +30129,97 @@
     }
 
     function buildBaskarooCourse(roundNum) {
-      var rIdx = Math.max(0, (parseInt(roundNum, 10) || 1) - 1) % 6;
+      var rIdx = Math.max(0, (parseInt(roundNum, 10) || 1) - 1) % 100;
       baskarooState.courseIdx = rIdx;
-      var hoopRimR = rIdx === 0 ? 31 : (rIdx === 1 ? 28 : 26);
+      var hoopRimR = rIdx === 0 ? 32 : (rIdx <= 2 ? 29 : 26);
       var hoop = { x: 742, y: 204, baseY: 204, rimR: hoopRimR, boardX: 774, boardTop: 118, boardBottom: 226, moveAmp: 0, moveSpeed: 0, netSwing: 0 };
       var walls = [];
       var bumpers = [];
       var spinners = [];
       var pads = [];
-      var name = "Easy Bank Warmup";
+      var hazards = [];
+      var flipCards = [];
+      var trickPrompt = "";
+      var name = "Standard Moving Hoop";
 
       if (rIdx === 0) {
-        name = "Easy Bank Warmup";
-        // Big forgiving overhead bank board + gentle lower ledge + 1 optional low bomb
-        walls.push(makeBaskarooTiltingWall(565, 148, 84, 17, "#38bdf8", "BANK", { tiltAmpDeg: 5, tiltSpeed: 1.1, isSeeSaw: true }));
-        walls.push(makeBaskarooTiltingWall(410, 334, 68, -10, "#22d3ee", "LEDGE", { tiltAmpDeg: 5, tiltSpeed: 1.2, moveAmpY: 6, isSeeSaw: true, phase: 1.0 }));
-        bumpers.push({ x: 435, y: 274, r: 21, color: "#f472b6", boost: 1.08 });
+        // Round 1: Pure standard basketball shot with gently moving 3D backboard (no bombs or shelves)
+        name = "Moving Hoop Warmup";
+        hoop.moveAmp = 28;
+        hoop.moveSpeed = 1.45;
       } else if (rIdx === 1) {
-        name = "Spin-Blocker Alley";
-        spinners.push({ x: 488, y: 225, len: 64, angle: 0, speed: 2.0, color: "#facc15" });
-        walls.push(makeBaskarooTiltingWall(635, 134, 68, 18, "#34d399", "TILT BANK", { tiltAmpDeg: 11, tiltSpeed: 1.7, moveAmpY: 12, isSeeSaw: true }));
-        bumpers.push({ x: 340, y: 245, r: 22, color: "#38bdf8", boost: 1.05 });
+        // Round 2: Single tilting shelf + small trampoline
+        name = "Single Tilt & Trampoline";
+        pads.push({ x: 375, y: BASKAROO_FLOOR_Y - 12, w: 108, h: 16, boostY: -760, color: "#10b981", compress: 0 });
+        walls.push(makeBaskarooTiltingWall(555, 152, 74, 16, "#38bdf8", "TILT BANK", { tiltAmpDeg: 10, tiltSpeed: 1.5, isSeeSaw: true }));
       } else if (rIdx === 2) {
-        name = "Sky Trampoline";
-        pads.push({ x: 410, y: BASKAROO_FLOOR_Y - 10, w: 116, h: 16, boostY: -690, color: "#10b981" });
-        walls.push(makeBaskarooTiltingWall(542, 138, 68, 14, "#fb923c", "SKY TILT", { tiltAmpDeg: 14, tiltSpeed: 2.0, moveAmpX: 24, isSeeSaw: true }));
-        bumpers.push({ x: 595, y: 280, r: 26, color: "#f43f5e", boost: 1.12 });
+        // Round 3: Twin tilting shelves + small trampoline
+        name = "Twin Tilt & Trampoline";
+        pads.push({ x: 350, y: BASKAROO_FLOOR_Y - 12, w: 106, h: 16, boostY: -760, color: "#22d3ee", compress: 0 });
+        walls.push(makeBaskarooTiltingWall(390, 154, 62, 15, "#22d3ee", "TILT 1", { tiltAmpDeg: 14, tiltSpeed: 1.8, isSeeSaw: true }));
+        walls.push(makeBaskarooTiltingWall(590, 256, 64, -14, "#f472b6", "TILT 2", { tiltAmpDeg: 14, tiltSpeed: 2.0, moveAmpY: 14, isSeeSaw: true, phase: 1.2 }));
       } else if (rIdx === 3) {
-        name = "Double-Bank Zigzag";
-        walls.push(makeBaskarooTiltingWall(375, 150, 62, 16, "#22d3ee", "TILT 1", { tiltAmpDeg: 15, tiltSpeed: 1.9, isSeeSaw: true }));
-        walls.push(makeBaskarooTiltingWall(585, 258, 64, -14, "#f472b6", "TILT 2", { tiltAmpDeg: 16, tiltSpeed: 2.2, moveAmpY: 18, isSeeSaw: true, phase: 1.5 }));
-        spinners.push({ x: 470, y: 205, len: 54, angle: 0.7, speed: -2.5, color: "#fb923c" });
-      } else if (rIdx === 4) {
-        name = "Pinball Chute";
-        bumpers.push({ x: 345, y: 215, r: 23, color: "#facc15", boost: 1.12 });
-        bumpers.push({ x: 465, y: 295, r: 25, color: "#38bdf8", boost: 1.14 });
-        bumpers.push({ x: 585, y: 205, r: 24, color: "#ec4899", boost: 1.12 });
-        walls.push(makeBaskarooTiltingWall(515, 126, 78, 8, "#a78bfa", "TILT CHUTE", { tiltAmpDeg: 14, tiltSpeed: 2.3, moveAmpX: 24, isSeeSaw: true }));
+        // Round 4: Bombs + tilting shelves + trampoline
+        name = "Bomb Debut & Tilt Banks";
+        pads.push({ x: 405, y: BASKAROO_FLOOR_Y - 12, w: 104, h: 16, boostY: -770, color: "#f97316", compress: 0 });
+        walls.push(makeBaskarooTiltingWall(540, 140, 68, 15, "#34d399", "TILT BANK", { tiltAmpDeg: 14, tiltSpeed: 1.9, moveAmpX: 20, isSeeSaw: true }));
+        bumpers.push({ x: 455, y: 266, r: 23, color: "#f43f5e", boost: 1.12 });
+        bumpers.push({ x: 615, y: 292, r: 22, color: "#facc15", boost: 1.1 });
       } else {
-        name = "Chaos Championship";
-        hoop.moveAmp = 34;
-        hoop.moveSpeed = 1.9;
-        walls.push(makeBaskarooTiltingWall(455, 138, 62, 14, "#38bdf8", "CHAOS TILT", { tiltAmpDeg: 18, tiltSpeed: 2.5, moveAmpX: 26, isSeeSaw: true }));
-        spinners.push({ x: 505, y: 222, len: 60, angle: 0, speed: 2.9, color: "#f43f5e" });
-        pads.push({ x: 350, y: BASKAROO_FLOOR_Y - 10, w: 102, h: 16, boostY: -670, color: "#38bdf8" });
-        bumpers.push({ x: 615, y: 296, r: 25, color: "#facc15", boost: 1.14 });
+        // Rounds 5-100: 96 unique procedural stadium styles!
+        var theme = rIdx % 6;
+        var s1 = ((rIdx * 37 + 13) % 100) / 100;
+        var s2 = ((rIdx * 61 + 29) % 100) / 100;
+        var s3 = ((rIdx * 83 + 7) % 100) / 100;
+        var padX = 290 + Math.round(s1 * 230);
+        pads.push({ x: padX, y: BASKAROO_FLOOR_Y - 12, w: 96 + Math.round(s2 * 26), h: 16, boostY: -760 - Math.round(s3 * 55), color: theme % 2 === 0 ? "#10b981" : "#38bdf8", compress: 0, isBonusPad: (theme === 0) });
+
+        if (rIdx % 2 === 0) {
+          hoop.moveAmp = 18 + Math.round(s2 * 28);
+          hoop.moveSpeed = 1.4 + s1 * 1.1;
+        }
+
+        walls.push(makeBaskarooTiltingWall(360 + Math.round(s1 * 90), 140 + Math.round(s2 * 35), 58 + Math.round(s3 * 16), 12 + Math.round(s1 * 10), "#38bdf8", "TILT 1", { tiltAmpDeg: 12 + Math.round(s2 * 10), tiltSpeed: 1.7 + s1, moveAmpY: theme === 2 ? 16 : 0, isSeeSaw: true }));
+        walls.push(makeBaskarooTiltingWall(545 + Math.round(s2 * 70), 235 + Math.round(s3 * 50), 56 + Math.round(s1 * 14), -14, "#f472b6", "TILT 2", { tiltAmpDeg: 14, tiltSpeed: 2.0 + s2, moveAmpX: 18, isSeeSaw: true, phase: 1.4 }));
+
+        if (theme === 0) {
+          name = "Trampoline Trick #" + (rIdx + 1);
+          trickPrompt = "BOUNCE OFF TRAMPOLINE FOR 2X!";
+        } else if (theme === 1) {
+          name = "Flipping Card Arena #" + (rIdx + 1);
+          flipCards.push({ x: 465 + Math.round(s1 * 70), y: 205 + Math.round(s2 * 45), w: 42, h: 54, flipPhase: s3 * Math.PI, hitCooldown: 0 });
+          trickPrompt = "HIT FLIP CARD: 💰 +50% OR 💣 BOOM!";
+        } else if (theme === 2) {
+          name = "Explode Zone Gauntlet #" + (rIdx + 1);
+          hazards.push({ x: 430 + Math.round(s2 * 120), y: 270 + Math.round(s1 * 55), r: 22 });
+          bumpers.push({ x: 350 + Math.round(s3 * 80), y: 220, r: 22, color: "#fb923c", boost: 1.12 });
+          trickPrompt = "DODGE THE 💥 ZAP ZONE!";
+        } else if (theme === 3) {
+          name = "High-Arc Lob #" + (rIdx + 1);
+          walls.push(makeBaskarooTiltingWall(455, 250, 52, 82, "#facc15", "BLOCK", { tiltAmpDeg: 6, tiltSpeed: 1.2, isSeeSaw: false }));
+          trickPrompt = "GO HIGH OR BOUNCE BANK!";
+        } else if (theme === 4) {
+          name = "Pinball Bomb Blitz #" + (rIdx + 1);
+          bumpers.push({ x: 345 + Math.round(s1 * 40), y: 215, r: 22, color: "#facc15", boost: 1.12 });
+          bumpers.push({ x: 485, y: 288, r: 24, color: "#f43f5e", boost: 1.14 });
+          bumpers.push({ x: 605, y: 210, r: 22, color: "#a78bfa", boost: 1.12 });
+        } else {
+          name = "Grand Stadium Mix #" + (rIdx + 1);
+          spinners.push({ x: 485, y: 220, len: 56, angle: s1 * 3, speed: (rIdx % 4 === 0 ? -2.4 : 2.4), color: "#facc15" });
+          flipCards.push({ x: 390, y: 185, w: 40, h: 52, flipPhase: 0.4, hitCooldown: 0 });
+          bumpers.push({ x: 595, y: 295, r: 22, color: "#38bdf8", boost: 1.12 });
+        }
       }
 
       baskarooState.courseName = name;
+      baskarooState.trickPrompt = trickPrompt;
       baskarooState.hoop = hoop;
       baskarooState.walls = walls;
       baskarooState.bumpers = bumpers;
       baskarooState.spinners = spinners;
       baskarooState.pads = pads;
+      baskarooState.hazards = hazards;
+      baskarooState.flipCards = flipCards;
     }
 
     function initBaskarooSpectators() {
@@ -29958,7 +30404,10 @@
       baskarooState.phase = "ready";
       baskarooState.phaseTimer = 0;
       baskarooState.currentTurnIdx = 0;
-      baskarooState.showAimGuide = (!gameState.enabled || (parseInt(gameState.currentRound, 10) || 1) === 1);
+      baskarooState.showAimGuide = true;
+      baskarooState.crowdMood = "idle";
+      baskarooState.bonusMult = 1;
+      baskarooState.trampolineHit = false;
       baskarooState.aimAngleDeg = -42;
       baskarooState.aimPower = 72;
       baskarooState.players = buildBaskarooPlayersRoster();
@@ -29989,7 +30438,7 @@
     function resetBaskarooRound(advanceCourtInChill) {
       if (!isBaskarooActive()) return;
       if (advanceCourtInChill && !gameState.enabled) {
-        baskarooState.courseIdx = (baskarooState.courseIdx + 1) % 6;
+        baskarooState.courseIdx = (baskarooState.courseIdx + 1) % 100;
       }
       cardPointValues[0] = pickRandomCardPoints();
       gameState.pointsPerRound = cardPointValues[0];
@@ -30100,9 +30549,10 @@
       if (!curP) return;
       curP.attemptDone = true;
 
-      var pts = baskarooState.roundPoints || 5000;
+      var pts = Math.round((baskarooState.roundPoints || 5000) * (baskarooState.bonusMult || 1));
       if (outcomeKind === "scored") {
         curP.madeShot = true;
+        baskarooState.crowdMood = "cheer";
         playBaskarooSound("swish");
         spawnBaskarooConfetti(baskarooState.hoop.x, baskarooState.hoop.y);
         baskarooState.popups.push({ x: baskarooState.hoop.x, y: baskarooState.hoop.y - 34, text: "+" + pts.toLocaleString() + " PTS!", color: "#34d399", life: 1.9 });
@@ -30119,10 +30569,17 @@
           renderLeaderboardTicker();
         }
       } else if (outcomeKind === "buzzer") {
+        baskarooState.crowdMood = "sad";
         playBaskarooSound("buzzer");
         baskarooState.popups.push({ x: BASKAROO_SHOOTER_X + 35, y: BASKAROO_FLOOR_Y - 95, text: "⏰ BUZZER!", color: "#fb7185", life: 1.6 });
         baskarooState.commentaryText = "⏰ " + curP.name;
+      } else if (outcomeKind === "explode") {
+        baskarooState.crowdMood = "sad";
+        playBaskarooSound("buzzer");
+        baskarooState.popups.push({ x: baskarooState.ball.x, y: Math.max(150, baskarooState.ball.y - 28), text: "💥 ZAP BOOM!", color: "#fb7185", life: 1.6 });
+        baskarooState.commentaryText = "💥 " + curP.name;
       } else {
+        baskarooState.crowdMood = "sad";
         playBaskarooSound("bounce");
         baskarooState.popups.push({ x: baskarooState.ball.x, y: Math.max(150, baskarooState.ball.y - 28), text: baskarooState.ball.hitRim ? "RIM OUT!" : "MISS!", color: "#fde047", life: 1.4 });
         baskarooState.commentaryText = (baskarooState.ball.hitRim ? "😬 " : "🏀 ") + curP.name;
@@ -30136,6 +30593,10 @@
         baskarooState.shotClockLeft = baskarooState.shotClockLimit;
         baskarooState.phase = "ready";
         baskarooState.phaseTimer = 0;
+        baskarooState.showAimGuide = true;
+        baskarooState.crowdMood = "idle";
+        baskarooState.bonusMult = 1;
+        baskarooState.trampolineHit = false;
         var nextP = baskarooState.players[baskarooState.currentTurnIdx];
         baskarooState.commentaryText = "🏀 " + (nextP ? nextP.name : "Player") + " (" + baskarooState.shotClockLimit + "s)";
         resetBaskarooBallForTurn();
@@ -30322,15 +30783,56 @@
           }
         }
 
-        // Trampoline bounce pads
+        // Trampoline bounce pads (big spring bounce + 2x trick bonus!)
         for (var pi = 0; pi < baskarooState.pads.length; pi++) {
           var pad = baskarooState.pads[pi];
-          if (ball.x >= pad.x && ball.x <= pad.x + pad.w && ball.y + BASKAROO_BALL_R >= pad.y - 4 && ball.vy > 0) {
-            ball.y = pad.y - 4 - BASKAROO_BALL_R;
+          pad.compress = Math.max(0, (pad.compress || 0) - dt * 5);
+          if (ball.x >= pad.x - 6 && ball.x <= pad.x + pad.w + 6 && ball.y + BASKAROO_BALL_R >= pad.y - 6 && ball.vy > 0) {
+            ball.y = pad.y - 6 - BASKAROO_BALL_R;
             ball.vy = pad.boostY;
-            ball.vx *= 1.06;
+            ball.vx *= 1.08;
+            pad.compress = 1;
+            if (!baskarooState.trampolineHit && pad.isBonusPad) {
+              baskarooState.trampolineHit = true;
+              baskarooState.bonusMult = Math.min(3, (baskarooState.bonusMult || 1) + 1);
+              baskarooState.popups.push({ x: pad.x + pad.w * 0.5, y: pad.y - 24, text: "🌀 2X BOUNCE!", color: "#34d399", life: 1.4 });
+            }
             playBaskarooSound("bumper");
-            spawnBaskarooBurst(ball.x, pad.y, pad.color, 10);
+            spawnBaskarooBurst(ball.x, pad.y, pad.color, 12);
+          }
+        }
+
+        // Flipping Mystery Cards (Money side vs Bomb side!)
+        for (var fci = 0; fci < baskarooState.flipCards.length; fci++) {
+          var fc = baskarooState.flipCards[fci];
+          fc.flipPhase += dt * 2.5;
+          if (fc.hitCooldown > 0) { fc.hitCooldown = Math.max(0, fc.hitCooldown - dt); continue; }
+          if (Math.abs(ball.x - fc.x) < fc.w * 0.5 + BASKAROO_BALL_R && Math.abs(ball.y - fc.y) < fc.h * 0.5 + BASKAROO_BALL_R) {
+            fc.hitCooldown = 0.7;
+            var isMoneySide = Math.cos(fc.flipPhase) >= 0;
+            if (isMoneySide) {
+              baskarooState.bonusMult = Math.min(3, (baskarooState.bonusMult || 1) + 0.5);
+              ball.vy = -Math.max(320, Math.abs(ball.vy) * 0.9);
+              playBaskarooSound("swish");
+              spawnBaskarooBurst(fc.x, fc.y, "#fde047", 14);
+              baskarooState.popups.push({ x: fc.x, y: fc.y - 28, text: "💰 +50% BONUS!", color: "#fde047", life: 1.5 });
+            } else {
+              ball.vx = -Math.max(220, Math.abs(ball.vx));
+              ball.vy = -240;
+              playBaskarooSound("buzzer");
+              spawnBaskarooBurst(fc.x, fc.y, "#fb7185", 16);
+              baskarooState.popups.push({ x: fc.x, y: fc.y - 28, text: "💣 CARD BOOM!", color: "#fb7185", life: 1.5 });
+            }
+          }
+        }
+
+        // Explode-Zone Hazards
+        for (var hzi = 0; hzi < baskarooState.hazards.length; hzi++) {
+          var hz = baskarooState.hazards[hzi];
+          if (Math.hypot(ball.x - hz.x, ball.y - hz.y) < BASKAROO_BALL_R + hz.r) {
+            spawnBaskarooBurst(hz.x, hz.y, "#ef4444", 22);
+            finishBaskarooShotAttempt("explode");
+            break;
           }
         }
 
@@ -30611,32 +31113,68 @@
       var bb = hoop.boardBottom;
       var bh = bb - bt;
 
-      // Support Stanchion
-      ctx.fillStyle = "#334155";
-      ctx.fillRect(bx + 8, bt + 32, 34, 14);
-      ctx.fillRect(bx + 34, bt + 32, 16, BASKAROO_FLOOR_Y - (bt + 32));
-
-      // Super 3D Tempered-Glass Backboard with Neon Frame & Depth Extrusion
+      // Cylindrical Stainless-Steel Support Pole with Vertical FLIPCHATPLAY.COM Ad
+      var poleX = bx + 34;
+      var poleTop = bt + 32;
+      var poleH = BASKAROO_FLOOR_Y - poleTop;
+      var poleW = 20;
       ctx.save();
-      ctx.fillStyle = "#0f172a";
+      var steelG = ctx.createLinearGradient(poleX, 0, poleX + poleW, 0);
+      steelG.addColorStop(0, "#334155");
+      steelG.addColorStop(0.24, "#f8fafc");
+      steelG.addColorStop(0.5, "#94a3b8");
+      steelG.addColorStop(0.76, "#e2e8f0");
+      steelG.addColorStop(1, "#1e293b");
+      ctx.fillStyle = steelG;
+      ctx.fillRect(bx + 8, bt + 32, 30, 14);
       ctx.beginPath();
-      ctx.roundRect(bx + 4, bt + 4, 16, bh, 5);
+      ctx.roundRect(poleX, poleTop, poleW, poleH, 6);
+      ctx.fill();
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      // Vertical FLIPCHATPLAY.COM ad along the stainless-steel pole
+      if (poleH > 90) {
+        ctx.save();
+        ctx.translate(poleX + poleW * 0.5 + 3.5, poleTop + poleH * 0.54);
+        ctx.rotate(-Math.PI / 2);
+        ctx.textAlign = "center";
+        ctx.font = "900 9.5px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.fillStyle = "#0f172a";
+        ctx.fillText("FLIPCHATPLAY.COM", 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      // Super 3D Tempered-Glass Backboard with 3D Extrusion, Glass Sheen & Shooter's Square
+      ctx.save();
+      ctx.fillStyle = "#020617";
+      ctx.beginPath();
+      ctx.roundRect(bx + 6, bt + 6, 17, bh, 5);
+      ctx.fill();
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath();
+      ctx.roundRect(bx + 3, bt + 3, 16, bh, 5);
       ctx.fill();
 
-      var bgG = ctx.createLinearGradient(bx - 4, bt, bx + 12, bb);
-      bgG.addColorStop(0, "rgba(224, 242, 254, 0.92)");
-      bgG.addColorStop(0.5, "rgba(56, 189, 248, 0.45)");
-      bgG.addColorStop(1, "rgba(15, 23, 42, 0.9)");
+      var bgG = ctx.createLinearGradient(bx - 6, bt, bx + 12, bb);
+      bgG.addColorStop(0, "rgba(240, 249, 255, 0.96)");
+      bgG.addColorStop(0.45, "rgba(56, 189, 248, 0.55)");
+      bgG.addColorStop(1, "rgba(15, 23, 42, 0.92)");
       ctx.fillStyle = bgG;
       ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 3;
       ctx.shadowColor = "rgba(56, 189, 248, 0.75)";
       ctx.shadowBlur = 14;
       ctx.beginPath();
-      ctx.roundRect(bx - 4, bt, 14, bh, 5);
+      ctx.roundRect(bx - 5, bt, 15, bh, 5);
       ctx.fill();
       ctx.stroke();
       ctx.shadowBlur = 0;
+      // 3D orange shooter's box accent & glass reflection
+      ctx.strokeStyle = "rgba(249, 115, 22, 0.85)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx - 2, hoop.y - 26, 9, 24);
 
       // Super 3D Points Plaque Mounted Above/On Backboard!
       var plaqueW = 132;
@@ -30752,24 +31290,30 @@
         ctx.closePath();
         ctx.fill();
       }
-      var excite = (baskarooState.phase === "settled") ? 9.5 : ((baskarooState.phase === "flying") ? 5.5 : 3.2);
+      var mood = baskarooState.crowdMood || "idle";
+      var excite = mood === "cheer" ? 13 : (mood === "sad" ? 0.8 : ((baskarooState.phase === "flying") ? 5.5 : 3.2));
       for (var si = 0; si < baskarooState.spectators.length; si++) {
         var sp = baskarooState.spectators[si];
-        var bob = Math.abs(Math.sin(tNow * (baskarooState.phase === "settled" ? 9 : 4.2) + sp.phase)) * excite;
-        var waveArm = Math.sin(tNow * 8 + sp.phase) * 4;
+        var bob = mood === "sad" ? -3.5 : Math.abs(Math.sin(tNow * (mood === "cheer" ? 10 : 4.2) + sp.phase)) * excite;
+        var waveArm = mood === "sad" ? 10 : Math.sin(tNow * 8 + sp.phase) * 4;
         var sc = sp.scale;
         var sx = sp.x;
         var sy = sp.y - bob;
 
-        // Waving cheering arms & colorful pom-poms!
+        // Waving cheering arms (or slumped down when sad!)
         ctx.strokeStyle = sp.skin;
         ctx.lineWidth = 2.2 * sc;
         ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.moveTo(sx - 5 * sc, sy + 2 * sc); ctx.lineTo(sx - 9 * sc, sy - 6 * sc + waveArm * 0.5);
-        ctx.moveTo(sx + 5 * sc, sy + 2 * sc); ctx.lineTo(sx + 9 * sc, sy - 6 * sc - waveArm * 0.5);
+        if (mood === "sad") {
+          ctx.moveTo(sx - 5 * sc, sy + 2 * sc); ctx.lineTo(sx - 8 * sc, sy + 8 * sc);
+          ctx.moveTo(sx + 5 * sc, sy + 2 * sc); ctx.lineTo(sx + 8 * sc, sy + 8 * sc);
+        } else {
+          ctx.moveTo(sx - 5 * sc, sy + 2 * sc); ctx.lineTo(sx - 9 * sc, sy - 6 * sc + waveArm * 0.5);
+          ctx.moveTo(sx + 5 * sc, sy + 2 * sc); ctx.lineTo(sx + 9 * sc, sy - 6 * sc - waveArm * 0.5);
+        }
         ctx.stroke();
-        if (sp.hasPom) {
+        if (sp.hasPom && mood !== "sad") {
           ctx.fillStyle = sp.shirt;
           ctx.beginPath();
           ctx.arc(sx + 9 * sc, sy - 7 * sc - waveArm * 0.5, 3 * sc, 0, Math.PI * 2);
@@ -30806,8 +31350,14 @@
         ctx.arc(sx - 1.8 * sc, hy - 0.5 * sc, 0.9 * sc, 0, Math.PI * 2);
         ctx.arc(sx + 1.8 * sc, hy - 0.5 * sc, 0.9 * sc, 0, Math.PI * 2);
         ctx.fill();
-        // Big caricature smile or cheering "O" mouth
-        if (sp.expr === 1 || baskarooState.phase === "settled") {
+        // Big caricature smile, cheering "O" mouth, or sad frown on miss!
+        if (mood === "sad") {
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.3 * sc;
+          ctx.beginPath();
+          ctx.arc(sx, hy + 3.2 * sc, 2.1 * sc, 1.15 * Math.PI, 1.85 * Math.PI);
+          ctx.stroke();
+        } else if (sp.expr === 1 || mood === "cheer") {
           ctx.fillStyle = "#9f1239";
           ctx.beginPath();
           ctx.ellipse(sx, hy + 2.2 * sc, 1.6 * sc, 1.9 * sc, 0, 0, Math.PI * 2);
@@ -30882,19 +31432,80 @@
       ctx.fillText("🏀  FLIPCHATPLAY.COM  🏀", W * 0.5, badgeY + 22);
       ctx.restore();
 
-      // 5. Mini-Golf Obstacles (Trampoline Pads, Bank Walls, Spinners, Bumpers)
+      // 5. Mini-Golf Obstacles (Small Trampoline, Bank Walls, Spinners, Flip Cards, Hazards, Bombs)
       for (var pi = 0; pi < baskarooState.pads.length; pi++) {
         var pad = baskarooState.pads[pi];
+        var comp = (pad.compress || 0) * 5;
+        ctx.save();
+        // Coiled steel springs & legs
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(pad.x + 12, pad.y + 8 + comp); ctx.lineTo(pad.x + 8, BASKAROO_FLOOR_Y);
+        ctx.moveTo(pad.x + pad.w - 12, pad.y + 8 + comp); ctx.lineTo(pad.x + pad.w - 8, BASKAROO_FLOOR_Y);
+        for (var spg = 1; spg <= 4; spg++) {
+          var gx = pad.x + (pad.w * spg) / 5;
+          ctx.moveTo(gx - 3, pad.y + 9 + comp);
+          ctx.lineTo(gx + 3, (pad.y + 9 + comp + BASKAROO_FLOOR_Y) * 0.5);
+          ctx.lineTo(gx - 3, BASKAROO_FLOOR_Y);
+        }
+        ctx.stroke();
+        // Trampoline outer safety rim & taut dark bounce mat
         ctx.fillStyle = pad.color;
         ctx.beginPath();
-        ctx.roundRect(pad.x, pad.y, pad.w, pad.h, 8);
+        ctx.roundRect(pad.x, pad.y + comp, pad.w, pad.h - 2, 8);
         ctx.fill();
         ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 2;
         ctx.stroke();
         ctx.fillStyle = "#0f172a";
-        ctx.font = "900 9px sans-serif";
-        ctx.fillText("BOUNCE!", pad.x + pad.w * 0.5, pad.y + 11.5);
+        ctx.beginPath();
+        ctx.roundRect(pad.x + 8, pad.y + 2 + comp, pad.w - 16, pad.h - 6, 5);
+        ctx.fill();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 8.5px sans-serif";
+        ctx.fillText(pad.isBonusPad ? "BOUNCE 2X!" : "TRAMPOLINE", pad.x + pad.w * 0.5, pad.y + 10.5 + comp);
+        ctx.restore();
+      }
+
+      // Flipping Mystery Cards (Money vs Bomb)
+      for (var fci2 = 0; fci2 < baskarooState.flipCards.length; fci2++) {
+        var fc2 = baskarooState.flipCards[fci2];
+        var sxScale = Math.max(0.14, Math.abs(Math.cos(fc2.flipPhase)));
+        var isMoney = Math.cos(fc2.flipPhase) >= 0;
+        ctx.save();
+        ctx.translate(fc2.x, fc2.y);
+        ctx.scale(sxScale, 1);
+        ctx.fillStyle = isMoney ? "#059669" : "#be123c";
+        ctx.strokeStyle = isMoney ? "#fde047" : "#fb7185";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-fc2.w * 0.5, -fc2.h * 0.5, fc2.w, fc2.h, 8);
+        ctx.fill(); ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 18px sans-serif";
+        ctx.fillText(isMoney ? "💰" : "💣", 0, 4);
+        ctx.font = "900 8.5px sans-serif";
+        ctx.fillText(isMoney ? "+50%" : "BOOM", 0, 18);
+        ctx.restore();
+      }
+
+      // Explode-Zone Hazards
+      for (var hzi2 = 0; hzi2 < baskarooState.hazards.length; hzi2++) {
+        var hz2 = baskarooState.hazards[hzi2];
+        ctx.save();
+        ctx.translate(hz2.x, hz2.y);
+        ctx.fillStyle = "rgba(239, 68, 68, 0.25)";
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(0, 0, hz2.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fecaca";
+        ctx.font = "900 12px sans-serif";
+        ctx.fillText("💥 ZAP", 0, 4);
+        ctx.restore();
       }
 
       for (var wi = 0; wi < baskarooState.walls.length; wi++) {
@@ -31027,42 +31638,46 @@
         }
       }
 
-      // Round 1 Interactive Cartoon Gloved-Hand Tutorial (for first-round players!)
-      var isRoundOneTut = (baskarooState.courseIdx === 0 || (gameState.enabled && parseInt(gameState.currentRound, 10) === 1));
-      if (isRoundOneTut) {
-        if (baskarooState.phase === "ready") {
-          var pulseY = Math.sin(tNow * 6) * 5;
-          drawBaskarooCartoonHand(
-            ctx,
-            W - 145,
-            BASKAROO_FLOOR_Y - 26 + pulseY,
-            2.35,
-            "TAP START BELOW!",
-            "Starts your Shot Clock"
-          );
-        } else if (baskarooState.phase === "aiming" && baskarooState.showAimGuide) {
-          var dragProg = (tNow * 0.75) % 1;
-          var pullX = BASKAROO_SHOOTER_X + 20 - dragProg * 42;
-          var pullY = BASKAROO_FLOOR_Y - 56 + dragProg * 30;
-          ctx.save();
-          ctx.strokeStyle = "#fde047";
-          ctx.lineWidth = 3;
-          ctx.setLineDash([6, 5]);
-          ctx.beginPath();
-          ctx.moveTo(BASKAROO_SHOOTER_X + 28, BASKAROO_FLOOR_Y - 64);
-          ctx.lineTo(pullX, pullY);
-          ctx.stroke();
-          ctx.setLineDash([]);
-          ctx.restore();
-          drawBaskarooCartoonHand(
-            ctx,
-            pullX + 95,
-            pullY - 38,
-            -0.35,
-            "DRAG BACK, AIM &",
-            "RELEASE TO SHOOT!"
-          );
-        }
+      // Trick / Round Style Hint Pill (when active)
+      if (baskarooState.trickPrompt) {
+        ctx.save();
+        ctx.font = "900 11px 'Plus Jakarta Sans', system-ui, sans-serif";
+        var tpW = Math.min(360, ctx.measureText(baskarooState.trickPrompt).width + 28);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(W * 0.5 - tpW * 0.5, 16, tpW, 24, 12);
+        ctx.fill(); ctx.stroke();
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(baskarooState.trickPrompt, W * 0.5, 32);
+        ctx.restore();
+      }
+
+      // Interactive Cartoon Gloved-Hand Guide (shows automatically for every next player without clicking Start!)
+      if ((baskarooState.phase === "ready" || baskarooState.phase === "aiming") && baskarooState.showAimGuide) {
+        var dragProg = (tNow * 0.75) % 1;
+        var pullX = BASKAROO_SHOOTER_X + 20 - dragProg * 42;
+        var pullY = BASKAROO_FLOOR_Y - 56 + dragProg * 30;
+        ctx.save();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 5]);
+        ctx.beginPath();
+        ctx.moveTo(BASKAROO_SHOOTER_X + 28, BASKAROO_FLOOR_Y - 64);
+        ctx.lineTo(pullX, pullY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+        drawBaskarooCartoonHand(
+          ctx,
+          pullX + 95,
+          pullY - 38,
+          -0.35,
+          baskarooState.phase === "ready" ? "DRAG HERE TO START!" : "DRAG BACK, AIM &",
+          "AIM & RELEASE TO SHOOT!"
+        );
       }
 
       // 9. Basketball Trail + 3D Orange Basketball
@@ -31435,13 +32050,13 @@
         ghost.className = "ziparoo-streak-ghost";
         ghost.style.left = Math.round(gx) + "px";
         ghost.style.top = Math.round(gy) + "px";
-        ghost.style.animationDelay = (i * 22) + "ms";
+        ghost.style.animationDelay = (40 + i * 48) + "ms";
         ghost.innerHTML = svgHtml;
         layer.appendChild(ghost);
         (function(g) {
           setTimeout(function() {
             if (g.parentNode) g.parentNode.removeChild(g);
-          }, 480);
+          }, 1300);
         })(ghost);
       }
     }
@@ -31516,6 +32131,9 @@
         var bx = Math.max(10, Math.min(vw - bw - 10, targetX + 78));
         if (bx + bw > vw - 10) bx = Math.max(10, targetX - bw - 8);
         var by = (rect.bottom + bh + 16 <= vh) ? (rect.bottom + 10) : Math.max(10, rect.top - bh - 12);
+        if (bx < targetX + 74 && Math.abs(by - targetY) < 88) {
+          by = (targetY + 90 + bh <= vh - 8) ? (targetY + 90) : Math.max(10, targetY - bh - 8);
+        }
         by = Math.max(10, Math.min(vh - bh - 10, by));
         bubble.style.transform = "translate3d(" + Math.round(bx) + "px," + Math.round(by) + "px,0)";
       }
@@ -31630,11 +32248,33 @@
       startZiparooTrickLoop();
     }
 
+    function getActiveZiparooGameKey() {
+      if (typeof gameState === "object" && gameState) {
+        if (gameState.baskarooMode) return "baskaroo";
+        if (gameState.truearooMode) return "truearoo";
+        if (gameState.bouncarooMode) return "bouncaroo";
+        if (gameState.knockarooMode) return "knockaroo";
+        if (gameState.mazarooMode) return "mazaroo";
+        if (gameState.puzzlarooMode) return "puzzlaroo";
+      }
+      if (typeof lingoState === "object" && lingoState && lingoState.enabled) return "lingo";
+      return "topicaroo";
+    }
+
+    function getZiparooStorageKey(ctx) {
+      if (ctx === "hub") return "nellieb_ziparoo_hub_seen";
+      if (ctx === "detail") return "nellieb_ziparoo_detail_seen";
+      return "nellieb_ziparoo_game_seen_" + getActiveZiparooGameKey();
+    }
+
     function maybeAutoStartZiparoo(ctx) {
-      var key = ctx === "hub" ? "nellieb_ziparoo_hub_seen" : (ctx === "detail" ? "nellieb_ziparoo_detail_seen" : "nellieb_ziparoo_game_seen");
+      var key = getZiparooStorageKey(ctx);
       try {
         if (localStorage.getItem(key) === "1") return;
       } catch (e) {}
+      if (ctx === "game") {
+        try { localStorage.setItem(key, "1"); } catch (e) {}
+      }
       startZiparooTour(ctx, false);
     }
 
@@ -31645,7 +32285,7 @@
 
     function dismissZiparooTour(silentNoPersist) {
       if (!silentNoPersist && ziparooState.context) {
-        var key = ziparooState.context === "hub" ? "nellieb_ziparoo_hub_seen" : (ziparooState.context === "detail" ? "nellieb_ziparoo_detail_seen" : "nellieb_ziparoo_game_seen");
+        var key = getZiparooStorageKey(ziparooState.context);
         try { localStorage.setItem(key, "1"); } catch (e) {}
       }
       ziparooState.active = false;
@@ -39717,7 +40357,21 @@
       renderTutorialStep();
     }
 
+    function triggerZipperAction(type) {
+      var el = document.getElementById("fcpZipperMascot");
+      if (!el) return;
+      var cls = type === "jump" ? "is-jumping" : "is-flipping";
+      el.classList.remove("is-flipping", "is-jumping");
+      void el.offsetWidth;
+      el.classList.add(cls);
+      var duration = type === "jump" ? 680 : 880;
+      setTimeout(function() {
+        el.classList.remove(cls);
+      }, duration);
+    }
+
     function stepTutorial(delta) {
+      triggerZipperAction("flip");
       var steps = getActiveTutorialSteps();
       if (currentTutorialStep + delta >= steps.length) {
         toggleTutorialModal(false);
