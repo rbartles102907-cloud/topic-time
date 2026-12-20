@@ -604,22 +604,26 @@
       text-shadow: 0 2px 12px rgba(2, 6, 23, 0.85), 0 1px 2px rgba(0, 0, 0, 0.9) !important;
     }
 
-    .custom-scroll::-webkit-scrollbar { height: 14px; width: 14px; }
+    .custom-scroll {
+      scrollbar-width: auto;
+      scrollbar-color: rgba(56, 189, 248, 0.9) rgba(15, 23, 42, 0.35);
+    }
+    .custom-scroll::-webkit-scrollbar { height: 24px; width: 24px; }
     .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.12);
-      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.22);
+      border-radius: 12px;
     }
     .dark .custom-scroll::-webkit-scrollbar-track {
-      background: rgba(2, 6, 23, 0.55);
+      background: rgba(2, 6, 23, 0.72);
     }
     .custom-scroll::-webkit-scrollbar-thumb {
-      background: rgba(56, 189, 248, 0.75);
-      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.9);
+      border-radius: 12px;
       border: 3px solid transparent;
       background-clip: padding-box;
     }
     .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(56, 189, 248, 0.95);
+      background: rgba(103, 232, 249, 1);
       border: 2px solid transparent;
       background-clip: padding-box;
     }
@@ -4496,6 +4500,275 @@
         min-height: 0 !important;
       }
     }
+    /* Spinaroo! 4x4 Pin-Mounted 3D Silver Frame & Spinning Cards */
+    .spinaroo-silver-frame {
+      background: linear-gradient(145deg, #f8fafc 0%, #cbd5e1 18%, #64748b 46%, #e2e8f0 74%, #94a3b8 100%);
+      border: 2px solid #f8fafc;
+      border-radius: 1.5rem;
+      padding: 8px;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -4px 6px rgba(15, 23, 42, 0.65),
+        0 14px 34px rgba(2, 6, 23, 0.78),
+        0 0 22px rgba(148, 163, 184, 0.35);
+    }
+    .spinaroo-inner-stage {
+      background: radial-gradient(circle at 50% 35%, #1e293b 0%, #0f172a 65%, #020617 100%);
+      border-radius: 1.15rem;
+      border: 2px solid rgba(15, 23, 42, 0.85);
+      box-shadow: inset 0 4px 14px rgba(2, 6, 23, 0.9);
+      padding: 8px;
+    }
+    .spinaroo-board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+    @media (min-width: 640px) {
+      .spinaroo-board-grid {
+        gap: 10px;
+      }
+    }
+    .spinaroo-slot {
+      position: relative;
+      padding: 7px 0;
+      perspective: 900px;
+      -webkit-perspective: 900px;
+    }
+    .spinaroo-pin-top,
+    .spinaroo-pin-bottom {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 9px;
+      z-index: 5;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #64748b 0%, #f8fafc 45%, #94a3b8 75%, #475569 100%);
+      border: 1px solid #334155;
+      box-shadow: 0 1px 3px rgba(2, 6, 23, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+    }
+    .spinaroo-pin-top { top: 0; }
+    .spinaroo-pin-bottom { bottom: 0; }
+    .spinaroo-card-btn {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      min-height: 62px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+      cursor: pointer;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      display: block;
+    }
+    @media (min-width: 640px) {
+      .spinaroo-card-btn {
+        min-height: 84px;
+      }
+    }
+    .spinaroo-card-btn.is-claimed {
+      transform: rotateY(180deg);
+    }
+    .spinaroo-card-btn.is-spinning-open {
+      animation: spinarooPinSpin 0.42s ease-in-out;
+    }
+    @keyframes spinarooPinSpin {
+      0% { transform: rotateY(0deg) scale(1); }
+      50% { transform: rotateY(180deg) scale(1.06); }
+      100% { transform: rotateY(360deg) scale(1); }
+    }
+    .spinaroo-card-btn.is-drumroll {
+      animation: spinarooDrumrollShake 0.56s ease-in-out;
+    }
+    @keyframes spinarooDrumrollShake {
+      0%, 100% { transform: rotateY(0deg) rotateZ(0deg) scale(1); }
+      15% { transform: rotateY(-18deg) rotateZ(-4deg) scale(1.05); }
+      30% { transform: rotateY(18deg) rotateZ(4deg) scale(1.07); }
+      45% { transform: rotateY(-16deg) rotateZ(-3.5deg) scale(1.06); }
+      60% { transform: rotateY(16deg) rotateZ(3.5deg) scale(1.07); }
+      75% { transform: rotateY(-10deg) rotateZ(-2deg) scale(1.04); }
+      90% { transform: rotateY(8deg) rotateZ(2deg) scale(1.02); }
+    }
+    .spinaroo-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 0.75rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      overflow: hidden;
+    }
+    .spinaroo-face-front {
+      transform: rotateY(0deg) translateZ(1px);
+    }
+    .spinaroo-face-back {
+      transform: rotateY(180deg) translateZ(1px);
+      font-weight: 900;
+      gap: 2px;
+    }
+    .spinaroo-claimed-char {
+      position: relative;
+      width: 34px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .spinaroo-claimed-char {
+        width: 44px;
+        height: 46px;
+      }
+    }
+    .spinaroo-pet-nap {
+      animation: spinarooPetNap 2.4s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .spinaroo-char-bob {
+      animation: spinarooCharBob 1.9s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .spinaroo-pet-zzz {
+      position: absolute;
+      top: -4px;
+      right: -6px;
+      font-size: 9px;
+      font-weight: 900;
+      color: #fde047;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+      animation: spinarooZzzFloat 2.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes spinarooPetNap {
+      0%, 100% { transform: translateY(2px) scaleY(0.95) rotate(-4deg); }
+      50% { transform: translateY(0px) scaleY(1.03) rotate(2deg); }
+    }
+    @keyframes spinarooCharBob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-3px) scale(1.04); }
+    }
+    @keyframes spinarooZzzFloat {
+      0%, 100% { opacity: 0.45; transform: translate(0, 2px) scale(0.9); }
+      50% { opacity: 1; transform: translate(3px, -4px) scale(1.1); }
+    }
+    .spinaroo-win-cell .spinaroo-face-back {
+      box-shadow: 0 0 0 3px #fde047, 0 0 22px rgba(250, 204, 21, 0.9) !important;
+      animation: spinarooWinPulse 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes spinarooWinPulse {
+      from { filter: brightness(1); }
+      to { filter: brightness(1.22); }
+    }
+    html.vp-spinaroo-active #single-card-stage,
+    html.vp-mobile-landscape.vp-spinaroo-active #single-card-stage {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    html.vp-spinaroo-active #bomb-timer-widget {
+      width: min(100%, 420px) !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
+    html.vp-spinaroo-active #twin-bell-clock-wrapper {
+      display: none !important;
+    }
+    #spinaroo-question-overlay {
+      z-index: 68;
+    }
+    #spinaroo-mini-clock-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.92));
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      overflow: hidden;
+    }
+    #spinaroo-mini-clock-bar.is-critical {
+      border-color: rgba(248, 113, 113, 0.9);
+      background: linear-gradient(90deg, rgba(69, 10, 10, 0.92), rgba(127, 29, 29, 0.92), rgba(15, 23, 42, 0.92));
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+    }
+    #spinaroo-mini-clock-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.25s ease;
+    }
+    #spinaroo-mini-clock-svg-slot #twin-bell-clock-svg {
+      width: 48px !important;
+      height: 48px !important;
+      max-width: 100% !important;
+      max-height: 100% !important;
+      display: block;
+      flex-shrink: 0;
+    }
+    #spinaroo-mini-clock-bar.is-critical #spinaroo-mini-clock-wrap {
+      animation: spinarooMiniClockPace 2.4s ease-in-out infinite;
+    }
+    #spinaroo-mini-clock-bar.is-urgent-3s #spinaroo-mini-clock-wrap {
+      animation: spinarooMiniClockPace 1.2s ease-in-out infinite, spinarooMiniClockShake 0.25s linear infinite;
+    }
+    #spinaroo-q-timer-pill {
+      font-size: 1.45rem;
+      line-height: 1;
+      font-weight: 900;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: #67e8f9;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 640px) {
+      #spinaroo-q-timer-pill {
+        font-size: 1.85rem;
+      }
+    }
+    #spinaroo-mini-clock-bar.is-critical #spinaroo-q-timer-pill {
+      color: #fde047;
+      text-shadow: 0 0 12px rgba(239, 68, 68, 0.95);
+    }
+    @keyframes spinarooMiniClockPace {
+      0%, 100% { transform: translateX(0px) rotate(-3deg); }
+      50% { transform: translateX(48px) rotate(4deg); }
+    }
+    @keyframes spinarooMiniClockShake {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -3px; }
+    }
+    #spinaroo-question-overlay > div:last-child {
+      width: min(92vw, 760px);
+      min-height: 54vh;
+      max-height: 82dvh;
+      background: linear-gradient(145deg, rgba(226, 232, 240, 0.45), rgba(148, 163, 184, 0.35)) !important;
+    }
+    #spinaroo-question-overlay .spinaroo-inner-stage {
+      background: radial-gradient(circle at 50% 35%, rgba(30, 41, 59, 0.62) 0%, rgba(15, 23, 42, 0.56) 65%, rgba(2, 6, 23, 0.64) 100%) !important;
+    }
+    #spinaroo-q-text {
+      text-shadow: 0 2px 10px rgba(2, 6, 23, 0.95), 0 0 18px rgba(2, 6, 23, 0.85);
+    }
     .setup-game-card-perspective.is-preview-mode .setup-game-card-back {
       background: #0f172a !important;
       background-image: none !important;
@@ -7989,11 +8262,20 @@
   <main id="main-content-area" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between">
     <div id="top-controls-wrapper" class="shrink-0 mb-1 space-y-1">
       <div id="top-controls-row" class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch py-0.5 text-xs">
-        <button id="main-setup-cta-btn" type="button" onclick="openScoresModal(false)" title="CLICK HERE FOR MORE GAMES" class="btn-3d-metallic-purple setup-cta-card lg:col-span-7 w-full min-h-[60px] px-4 py-2.5 rounded-2xl flex items-center justify-center text-center cursor-pointer touch-manipulation select-none">
-          <span id="main-setup-cta-title" class="setup-cta-pulse-text cta-3d-block-title">
-            CLICK HERE FOR MORE GAMES
-          </span>
-        </button>
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2 items-stretch">
+          <button id="main-setup-cta-btn" type="button" onclick="openScoresModal(false)" title="CLICK HERE FOR MORE GAMES" class="btn-3d-metallic-purple setup-cta-card w-full min-h-[56px] px-3 py-2 rounded-2xl flex items-center justify-center text-center cursor-pointer touch-manipulation select-none">
+            <span id="main-setup-cta-title" class="setup-cta-pulse-text cta-3d-block-title text-xs sm:text-sm leading-tight">
+              CLICK HERE FOR MORE GAMES
+            </span>
+          </button>
+
+          <button id="header-online-room-btn" type="button" onclick="openOnlineRoomModal()" title="Click Here to Play Together Online" aria-label="Click Here to Play Together Online" class="btn-3d-metallic-blue w-full min-h-[56px] px-3 py-2 rounded-2xl flex items-center justify-center gap-2 text-center cursor-pointer touch-manipulation select-none">
+            <span id="header-online-dot" class="w-2.5 h-2.5 rounded-full bg-cyan-300 shrink-0"></span>
+            <span id="header-online-label" class="font-black text-xs sm:text-sm leading-tight uppercase tracking-wide text-white">
+              Click Here to Play Together Online
+            </span>
+          </button>
+        </div>
 
         <button id="main-flashy-round-display" type="button" onclick="openScoresModal(true)" title="Current Game Type, Round &amp; Card Count (Click to configure)" class="flashy-3d-plaque lg:col-span-5 w-full min-h-[60px] px-4 py-2 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer transition-transform hover:scale-[1.01] active:translate-y-[2px] touch-manipulation">
           <div class="min-w-0 flex flex-col justify-center">
@@ -8755,7 +9037,7 @@
   <footer class="relative z-30 w-full py-2 px-3 border-t border-slate-200/50 dark:border-slate-800/50 text-center text-[10px] leading-snug text-slate-400 dark:text-slate-500 shrink-0 space-y-1">
     <p>
       Copyright &copy; 2026 Richard Bartleson. All Rights Reserved. &bull;
-      Project: FlipChatPlay&copy; (Topicaroo&copy;, Langafun&copy;, Knockaboom!&copy;, Puzzlaroo!&copy;, Mazaroo!&copy;, Bouncaroo!&copy;, Truearoo!&copy;, Baskaroo!&copy;, Rickaroo&copy;), Fliposel&copy;, Ziparoo&copy;, Clockomizer&copy;, Guestaroo&copy; &bull;
+      Project: FlipChatPlay&copy; (Topicaroo&copy;, Langafun&copy;, Knockaboom!&copy;, Puzzlaroo!&copy;, Mazaroo!&copy;, Bouncaroo!&copy;, Truearoo!&copy;, Baskaroo!&copy;, Spinaroo!&copy;, Rickaroo&copy;), Fliposel&copy;, Ziparoo&copy;, Clockomizer&copy;, Guestaroo&copy; &bull;
       <button id="footer-tutorial-btn" onclick="toggleTutorialModal(true)" class="underline hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">Tutorial</button> &bull;
       <button id="privacy-link-btn" onclick="togglePrivacyModal(true)" class="underline hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">Privacy Policy</button>
     </p>
@@ -9769,6 +10051,41 @@
             </div>
           </div>
 
+          <!-- Card: Spinaroo! (Alphabetical between Rickaroo & Topicaroo) -->
+          <div id="game-mode-spinaroo-toggle" role="switch" aria-checked="false" aria-label="Spinaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('spinaroo')" onkeydown="handleSetupCardKeydown(event, 'spinaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Spinaroo!</span>
+                </div>
+                <div id="setup-card-parade-9" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-spinaroo" onclick="event.stopPropagation(); activateSetupGameCard('spinaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="spinaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Spinaroo!</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-spinaroo" class="text-[10.5px] font-bold text-white leading-tight">
+                    4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-spinaroo" onclick="event.stopPropagation(); activateSetupGameCard('spinaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Card 7: Topicaroo -->
           <div id="game-mode-topicaroo-toggle" role="switch" aria-checked="true" aria-label="Topicaroo game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('topicaroo')" onkeydown="handleSetupCardKeydown(event, 'topicaroo')" class="setup-game-card-perspective is-active-game w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
@@ -9994,6 +10311,20 @@
               <button type="button" id="detail-baskaroo-clock-15" onclick="setDetailBaskarooShotClock(15)" class="btn-3d-metallic-amber px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">15s</button>
               <button type="button" id="detail-baskaroo-clock-20" onclick="setDetailBaskarooShotClock(20)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">20s</button>
               <button type="button" id="detail-baskaroo-clock-30" onclick="setDetailBaskarooShotClock(30)" class="btn-3d-metallic-slate px-2.5 py-0.5 rounded-lg text-[10px] font-black cursor-pointer">30s</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Spinaroo Win Pattern Selector (Shown for Spinaroo only) -->
+        <div id="detail-spinaroo-pattern-section" class="hidden pt-2 border-t border-cyan-400/25 dark:border-cyan-500/25 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10.5px] font-black uppercase tracking-wider text-cyan-700 dark:text-cyan-300 flex items-center gap-1.5">
+              <span>🪩</span>
+              <span id="detail-spinaroo-pattern-label">Win Pattern:</span>
+            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="detail-spinaroo-pat-row4" onclick="setDetailSpinarooPattern('row4')" class="btn-3d-metallic-amber px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer">4-in-a-Row</button>
+              <button type="button" id="detail-spinaroo-pat-zigzag" onclick="setDetailSpinarooPattern('zigzag')" class="btn-3d-metallic-slate px-2.5 py-1 rounded-lg text-[10px] font-black cursor-pointer">⚡ Zigzag Grand Champion</button>
             </div>
           </div>
         </div>
@@ -10632,6 +10963,11 @@
 
       <div id="universal-pass-prev-banner" class="hidden rounded-2xl px-3.5 py-2.5 border text-xs sm:text-sm font-bold text-center"></div>
 
+      <button type="button" id="universal-pass-ready-btn" onclick="confirmUniversalPassPlayReady()" class="btn-3d-metallic-emerald w-full min-h-[60px] sm:min-h-[68px] py-3.5 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
+        <i class="fa-solid fa-gamepad text-xl sm:text-2xl"></i>
+        <span id="universal-pass-ready-label">I&#39;m Ready! Let&#39;s Play!</span>
+      </button>
+
       <div class="rounded-2xl bg-slate-950/75 border border-cyan-400/45 p-4 sm:p-5 flex flex-col items-center text-center gap-3 shadow-inner">
         <div id="universal-pass-avatar-ring" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-amber-300 to-emerald-400 shadow-lg shrink-0">
           <div id="universal-pass-avatar-inner" class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden"></div>
@@ -10662,11 +10998,6 @@
         </div>
       </div>
 
-      <button type="button" id="universal-pass-ready-btn" onclick="confirmUniversalPassPlayReady()" class="btn-3d-metallic-emerald w-full min-h-[64px] sm:min-h-[72px] py-4 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
-        <i class="fa-solid fa-gamepad text-xl sm:text-2xl"></i>
-        <span id="universal-pass-ready-label">I&#39;m Ready! Let&#39;s Play!</span>
-      </button>
-
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cyan-400/25">
         <button type="button" onclick="closeUniversalPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
           <i class="fa-solid fa-users"></i> <span id="universal-pass-players-label">Players &amp; Setup</span>
@@ -10674,6 +11005,178 @@
         <button type="button" onclick="closeUniversalPassPlayModal()" class="btn-3d-metallic-slate min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation">
           <span id="universal-pass-peek-label">Peek at Board</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spinaroo! 2/3-Screen Expanded Question Overlay -->
+  <div id="spinaroo-question-overlay" class="hidden fixed inset-0 z-[68] flex items-center justify-center p-3 sm:p-5">
+    <div onclick="cancelSpinarooQuestionOverlay()" style="background: rgba(2, 6, 23, 0.22);" class="absolute inset-0 cursor-pointer"></div>
+    <div class="relative z-10 spinaroo-silver-frame flex flex-col">
+      <div class="spinaroo-inner-stage flex-1 flex flex-col justify-between gap-4 p-4 sm:p-6 text-white">
+        <div class="space-y-2.5 border-b border-cyan-400/35 pb-3">
+          <!-- Real Clockomizer + Large Timer Header Bar -->
+          <div id="spinaroo-mini-clock-bar" class="hidden">
+            <div id="spinaroo-mini-clock-wrap">
+              <div id="spinaroo-mini-clock-svg-slot" style="width:48px;height:48px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"></div>
+              <div class="leading-tight">
+                <div class="text-[10px] font-black uppercase tracking-widest text-cyan-300">Clockomizer</div>
+                <div id="spinaroo-mini-clock-status" class="text-[11px] font-bold text-slate-200">Time Remaining</div>
+              </div>
+            </div>
+            <div id="spinaroo-q-timer-pill" aria-live="polite">00:30</div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <span id="spinaroo-q-cat-pill" class="px-3 py-1 rounded-full bg-indigo-600/90 border border-cyan-300/60 text-xs sm:text-sm font-black uppercase tracking-wider text-white">
+                Category
+              </span>
+              <span id="spinaroo-q-type-pill" class="px-2.5 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-[11px] font-black uppercase tracking-wider text-amber-200">
+                Multiple Choice
+              </span>
+            </div>
+            <span id="spinaroo-q-player-pill" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/60 text-xs font-black text-emerald-200 shrink-0">
+              Player 1
+            </span>
+          </div>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center text-center px-2 py-3">
+          <h2 id="spinaroo-q-text" class="text-lg sm:text-2xl md:text-3xl font-black leading-snug text-white drop-shadow">
+            Question goes here...
+          </h2>
+        </div>
+
+        <div id="spinaroo-q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spinaroo! Right / Wrong Answer Feedback Modal (1.5s before next player) -->
+  <div id="spinaroo-feedback-modal" style="z-index: 70;" class="hidden fixed inset-0 flex items-center justify-center p-4">
+    <div class="absolute inset-0 bg-slate-950/80 backdrop-blur-sm"></div>
+    <div id="spinaroo-feedback-card" class="relative w-full max-w-sm rounded-3xl p-5 sm:p-6 text-center text-white shadow-2xl z-10 space-y-2.5 border-2 border-emerald-400 bg-gradient-to-b from-emerald-800 via-teal-950 to-slate-950">
+      <div id="spinaroo-feedback-icon" class="text-4xl sm:text-5xl leading-none">🎉</div>
+      <h3 id="spinaroo-feedback-title" class="text-xl sm:text-2xl font-black tracking-tight">Correct!</h3>
+      <p id="spinaroo-feedback-body" class="text-sm font-bold text-white/90">Player claimed Category!</p>
+    </div>
+  </div>
+
+  <!-- Minimal Host Online Game / Join Room Modal (Firebase RTDB + Anonymous Auth) -->
+  <div id="online-room-modal" style="z-index: 75;" class="hidden fixed inset-0 flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeOnlineRoomModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-md max-h-[90dvh] overflow-y-auto custom-scroll bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 rounded-3xl p-4 sm:p-5 shadow-2xl z-10 text-white space-y-4 box-border">
+      <div class="flex items-center justify-between gap-3 border-b border-cyan-400/30 pb-2.5">
+        <div class="min-w-0">
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">Firebase Live Sync</span>
+          <h3 class="text-lg font-black text-white leading-tight mt-1">Online Room</h3>
+        </div>
+        <button type="button" onclick="closeOnlineRoomModal()" aria-label="Close Online Room Modal" class="btn-3d-metallic-slate w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer shrink-0">
+          <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+      </div>
+
+      <div id="online-room-error" class="hidden px-3 py-2 rounded-xl bg-rose-500/20 border border-rose-400/60 text-rose-200 text-xs font-bold"></div>
+
+      <!-- Disconnected: Host or Join Toggle -->
+      <div id="online-room-setup-view" class="space-y-3.5">
+        <p class="text-xs text-slate-200 leading-relaxed bg-slate-950/60 border border-cyan-400/25 rounded-2xl px-3.5 py-2.5">
+          Play live with friends across different devices! <strong class="text-cyan-300">1)</strong> Create a nickname for the game, then <strong class="text-cyan-300">2)</strong> choose <strong>Host</strong> to start a new room or <strong>Join</strong> if a host gave you a 4-letter code.
+        </p>
+
+        <div>
+          <div class="block text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1.5">1. Choose How to Sign In</div>
+          <div class="grid grid-cols-2 gap-2 mb-2.5">
+            <button id="online-auth-guest-btn" type="button" onclick="selectOnlineGuestSignIn()" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5 border border-cyan-400/50">
+              <i class="fa-solid fa-user-secret text-cyan-300"></i>
+              <span>Continue as Guest</span>
+            </button>
+            <button id="online-google-signin-btn" type="button" onclick="handleOnlineGoogleSignIn()" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5 border border-white/25">
+              <i class="fa-brands fa-google text-amber-300"></i>
+              <span>Sign in with Google</span>
+            </button>
+          </div>
+          <div id="online-google-signedin-badge" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-bold flex items-center justify-between gap-2">
+            <span id="online-google-signedin-text" class="truncate">Signed in with Google</span>
+            <button type="button" onclick="handleOnlineSignOutToGuest()" class="text-[11px] underline text-cyan-200 cursor-pointer shrink-0">Use Guest</button>
+          </div>
+          <label for="online-nickname-input" class="block text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1">Player Name / Nickname</label>
+          <input id="online-nickname-input" type="text" maxlength="24" placeholder="Enter your nickname..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-cyan-400/50 text-white text-sm font-bold focus:outline-none focus:border-cyan-300" />
+        </div>
+
+        <div>
+          <div class="block text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1.5">2. Choose Host or Join Room</div>
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-950/80 border border-white/10">
+            <button id="online-mode-host-tab" type="button" onclick="setOnlineRoomModeTab('host')" class="btn-3d-metallic-emerald min-h-[42px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-tower-broadcast"></i>
+              <span>Host Room</span>
+            </button>
+            <button id="online-mode-join-tab" type="button" onclick="setOnlineRoomModeTab('join')" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-right-to-bracket"></i>
+              <span>Join Room</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="online-host-panel" class="space-y-2.5 pt-1">
+          <p class="text-[11px] text-slate-300 leading-snug">
+            Start a new online room and get a 4-letter code to share with your friends.
+          </p>
+          <button id="online-host-btn" type="button" onclick="handleHostOnlineRoom()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+            <i class="fa-solid fa-tower-broadcast"></i>
+            <span>Host Online Game</span>
+          </button>
+        </div>
+
+        <div id="online-join-panel" class="hidden space-y-2.5 pt-1">
+          <p class="text-[11px] text-slate-300 leading-snug">
+            Enter the 4-letter room code you were given by the host:
+          </p>
+          <div class="flex items-stretch gap-2">
+            <input id="online-join-code-input" type="text" maxlength="4" placeholder="ABCD" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z]/g,'')" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-950/80 border border-indigo-400/60 text-center text-white text-base font-black tracking-[0.3em] uppercase focus:outline-none focus:border-cyan-300" />
+            <button id="online-join-btn" type="button" onclick="handleJoinOnlineRoom()" class="btn-3d-metallic-blue min-h-[44px] px-5 py-2.5 rounded-xl font-black text-sm cursor-pointer select-none shrink-0">
+              Join Room
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected: Room Code, Players & Leave -->
+      <div id="online-room-active-view" class="hidden space-y-3.5">
+        <div class="p-3.5 rounded-2xl bg-slate-950/75 border border-emerald-400/50 text-center space-y-1.5">
+          <div class="flex items-center justify-center gap-2">
+            <span id="online-role-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-[10px] font-black uppercase tracking-wider">Host</span>
+            <span class="text-[11px] font-bold text-slate-300">Share this 4-letter code:</span>
+          </div>
+          <div class="flex items-center justify-center gap-2.5">
+            <span id="online-room-code-display" class="text-3xl font-black tracking-[0.25em] text-cyan-300 select-all">----</span>
+            <button type="button" onclick="copyOnlineRoomCode()" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">
+              <i class="fa-solid fa-copy mr-1"></i>Copy
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1">Synced Players &amp; Scores</div>
+          <p class="text-[11px] text-slate-300 mb-1.5">Any joined player can flip cards, start/reset the timer, and advance rounds.</p>
+          <div id="online-room-players-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <button id="online-leave-btn" type="button" onclick="handleLeaveOnlineRoom()" class="btn-3d-metallic-red w-full min-h-[44px] px-4 py-2 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Leave Room</span>
+        </button>
+      </div>
+
+      <div id="online-room-security-note" class="px-3.5 py-2.5 rounded-2xl bg-slate-950/75 border border-emerald-400/30 text-[11px] text-slate-300 leading-relaxed space-y-1">
+        <div class="font-black text-emerald-300 uppercase tracking-wider text-[10px] flex items-center gap-1.5">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>Security &amp; Privacy</span>
+        </div>
+        <p>
+          <strong>Google Sign-In</strong> is handled securely by Google &amp; Firebase, so FlipChatPlay never sees or stores your password or email. <strong>Guest Mode</strong> uses a temporary anonymous session ID with just your nickname. All room data is encrypted in transit over HTTPS, only players with your 4-letter code can join, and only your nickname, scores, card, timer, and round are synced.
+        </p>
       </div>
     </div>
   </div>
@@ -11341,7 +11844,7 @@
           </div>
           <p>
             <strong>Copyright &copy; 2026 Richard Bartleson. All Rights Reserved.</strong><br>
-            <strong>Project:</strong> FlipChatPlay&copy;: Topicaroo&copy; &bull; Langafun&copy; &bull; Knockaboom!&copy; &bull; Puzzlaroo!&copy; &bull; Mazaroo!&copy; &bull; Bouncaroo!&copy; &bull; Truearoo!&copy; &bull; Baskaroo!&copy; &bull; Rickaroo&copy; &bull; Fliposel&copy; &bull; Ziparoo&copy; &bull; Clockomizer&copy; &bull; Guestaroo&copy;<br>
+            <strong>Project:</strong> FlipChatPlay&copy;: Topicaroo&copy; &bull; Langafun&copy; &bull; Knockaboom!&copy; &bull; Puzzlaroo!&copy; &bull; Mazaroo!&copy; &bull; Bouncaroo!&copy; &bull; Truearoo!&copy; &bull; Baskaroo!&copy; &bull; Spinaroo!&copy; &bull; Rickaroo&copy; &bull; Fliposel&copy; &bull; Ziparoo&copy; &bull; Clockomizer&copy; &bull; Guestaroo&copy;<br>
             <strong>PROPRIETARY AND CONFIDENTIAL.</strong> Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this source code, visual assets, or game mechanics, via any medium, is strictly prohibited without express written permission.
           </p>
         </div>
@@ -11371,7 +11874,7 @@
             <i class="fa-solid fa-shield-halved"></i> Privacy &amp; How It Works
           </div>
           <p id="info-help-privacy-body">
-            Nellie B - FlipChatPlay (flipchatplay.com) is a 100% browser-based party and conversation game running over encrypted HTTPS (required for Progressive Web Apps). Just like our <strong>Privacy Policy</strong>, it runs safely inside your device's browser sandbox without invasive app permissions, no account is required, and your scores, favorites, and settings stay privately in your browser.
+            Nellie B - FlipChatPlay (flipchatplay.com) is a 100% browser-based party and conversation game running over encrypted HTTPS (required for Progressive Web Apps). Just like our <strong>Privacy Policy</strong>, it runs safely inside your device's browser sandbox without invasive app permissions, no account is required, and your single-device scores, favorites, and settings stay privately in your browser. When using optional <strong>Online Rooms</strong>, Guest Mode uses a temporary anonymous Firebase session ID and Google Sign-In is handled directly by Google &amp; Firebase (FlipChatPlay never sees your password or shares private details; only your nickname, scores, active card, timer, and round sync to your 4-letter room).
           </p>
         </div>
 
@@ -11390,7 +11893,7 @@
           </div>
           <p id="info-help-legal-body" class="text-[11px] leading-relaxed">
             <strong>Copyright &copy; 2026 Richard Bartleson. All Rights Reserved.</strong><br>
-            <strong>Project:</strong> FlipChatPlay&copy;: Topicaroo&copy; &bull; Langafun&copy; &bull; Knockaboom!&copy; &bull; Puzzlaroo!&copy; &bull; Mazaroo!&copy; &bull; Bouncaroo!&copy; &bull; Truearoo!&copy; &bull; Baskaroo!&copy; &bull; Rickaroo&copy; &bull; Fliposel&copy; &bull; Ziparoo&copy; &bull; Clockomizer&copy; &bull; Guestaroo&copy;<br>
+            <strong>Project:</strong> FlipChatPlay&copy;: Topicaroo&copy; &bull; Langafun&copy; &bull; Knockaboom!&copy; &bull; Puzzlaroo!&copy; &bull; Mazaroo!&copy; &bull; Bouncaroo!&copy; &bull; Truearoo!&copy; &bull; Baskaroo!&copy; &bull; Spinaroo!&copy; &bull; Rickaroo&copy; &bull; Fliposel&copy; &bull; Ziparoo&copy; &bull; Clockomizer&copy; &bull; Guestaroo&copy;<br>
             <strong>PROPRIETARY AND CONFIDENTIAL.</strong> Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this source code, visual assets, or game mechanics, via any medium, is strictly prohibited without express written permission.
           </p>
         </div>
@@ -11884,6 +12387,8 @@
     gameState.bouncarooMode = Boolean(gameState.bouncarooMode);
     gameState.truearooMode = Boolean(gameState.truearooMode);
     gameState.baskarooMode = Boolean(gameState.baskarooMode);
+    gameState.spinarooMode = Boolean(gameState.spinarooMode);
+    gameState.spinarooPattern = (gameState.spinarooPattern === "zigzag") ? "zigzag" : "row4";
     gameState.truearooRoundPot = Math.max(1000, Math.min(1000000, parseInt(gameState.truearooRoundPot, 10) || 20000));
     gameState.baskarooShotClockSec = Math.max(10, Math.min(30, parseInt(gameState.baskarooShotClockSec, 10) || 15));
     gameState.rickarooMode = false;
@@ -11893,11 +12398,13 @@
       gameState.bouncarooMode = false;
       gameState.truearooMode = false;
       gameState.baskarooMode = false;
+      gameState.spinarooMode = false;
     } else if (gameState.puzzlarooMode) {
       gameState.mazarooMode = false;
       gameState.bouncarooMode = false;
       gameState.truearooMode = false;
       gameState.baskarooMode = false;
+      gameState.spinarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.puzzlarooMode = false;
       }
@@ -11905,28 +12412,36 @@
       gameState.bouncarooMode = false;
       gameState.truearooMode = false;
       gameState.baskarooMode = false;
+      gameState.spinarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.mazarooMode = false;
       }
     } else if (gameState.bouncarooMode) {
       gameState.truearooMode = false;
       gameState.baskarooMode = false;
+      gameState.spinarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.bouncarooMode = false;
       }
     } else if (gameState.truearooMode) {
       gameState.baskarooMode = false;
+      gameState.spinarooMode = false;
       if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
         gameState.truearooMode = false;
       }
-    } else if (gameState.baskarooMode && typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
-      gameState.baskarooMode = false;
+    } else if (gameState.baskarooMode) {
+      gameState.spinarooMode = false;
+      if (typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
+        gameState.baskarooMode = false;
+      }
+    } else if (gameState.spinarooMode && typeof lingoState !== "undefined" && lingoState && lingoState.enabled) {
+      gameState.spinarooMode = false;
     }
-    if ((gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode || gameState.baskarooMode) && typeof cardCountView === "number" && cardCountView !== 1) {
+    if ((gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode || gameState.baskarooMode || gameState.spinarooMode) && typeof cardCountView === "number" && cardCountView !== 1) {
       cardCountView = 1;
     }
     gameState.totalRounds = Math.max(1, parseInt(gameState.totalRounds) || 5);
-    gameState.questionsPerRound = (gameState.knockarooMode || gameState.puzzlarooMode || gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode || gameState.baskarooMode) ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
+    gameState.questionsPerRound = (gameState.knockarooMode || gameState.puzzlarooMode || gameState.mazarooMode || gameState.bouncarooMode || gameState.truearooMode || gameState.baskarooMode || gameState.spinarooMode) ? 1 : Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound) || 1));
     var initRange = normalizePointsRange(gameState.pointsMin, gameState.pointsMax);
     gameState.pointsMin = initRange.min;
     gameState.pointsMax = initRange.max;
@@ -11978,12 +12493,17 @@
     }
 
     function isBaskarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.baskarooMode && !gameState.spinarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+    }
+
+    function isSpinarooActive() {
+      return Boolean(!gameState.rickarooMode && gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
       var persistCopy = Object.assign({}, gameState, { rickarooMode: false });
       localStorage.setItem("nellieb_game_mode", JSON.stringify(persistCopy));
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("gameState");
     }
 
     var CATEGORY_STYLES = {
@@ -12676,6 +13196,7 @@
         cardSummaryLingo: "Learn Multiple Languages with a Flip of a Card! Same words across languages to learn faster!",
         cardSummaryMazaroo: "Tilt your phone or drag to roll the steel ball! Dodge quicksand and blast timed blocks to grab the Golden Ankh bonus!",
         cardSummaryBaskaroo: "3D Stadium Mini-Golf Basketball! Suit up in your team jersey, beat the shot clock & bank shots off wild obstacles to sink the 3D backboard points!",
+        cardSummarySpinaroo: "4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
         cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
         cardSummaryTopicaroo: "Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!",
@@ -12732,6 +13253,7 @@
         truearooMusicUnmuteTitle: "Unmute dramatic music",
         gameCardBaskarooSummary: "3D Stadium Mini-Golf Basketball! Suit up in baggy name jerseys, start the shot clock & bank shots off wild round obstacles to sink the 3D backboard points!",
         detailOverviewBaskaroo: "Stadium bank-shot mini-golf basketball! Each player wears a baggy name jersey, hits Start to trigger the shot clock, and aims bank shots around round-changing obstacles to drain the 3D backboard points!",
+        detailOverviewSpinaroo: "4x4 Spinning Silver Frame! Pick a category card mounted on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         baskarooBarHint: "Click Start for the Shot Clock, drag to aim a bank shot & drain the basket for round points!",
         baskarooNewShotBtn: "New Shot",
         baskarooStartClockBtn: "Start",
@@ -12818,6 +13340,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} won +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} hit Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "Pull back on the ball, aim for the 3D backboard & release before the Shot Clock expires!",
+        univPassInstrSpinaroo: "Pick a category card on the 4x4 silver frame, spin it open & answer to claim 4 in a row!",
         univPassInstrTruearoo: "Read the arena question and step onto the green TRUE or red FALSE trapeze!",
         univPassInstrKnockaroo: "Pick any closed door and knock 3 times for big points — watch out for Clockomizer!",
         univPassInstrPuzzlaroo: "Tap the card to scramble it into 6 3D pieces, then drag & swap them back together!",
@@ -13260,6 +13783,7 @@
         cardSummaryLingo: "¡Aprende varios idiomas volteando una carta! ¡Las mismas palabras en distintos idiomas para aprender más rápido!",
         cardSummaryMazaroo: "¡Inclina tu teléfono o arrastra para rodar la esfera! ¡Evita la arena movediza y explota bloques por el bono del Ankh Dorado!",
         cardSummaryBaskaroo: "¡Baloncesto Mini-Golf 3D en el Estadio! Ponte la camiseta, vence el reloj de tiro y haz rebotes increíbles para encestar puntos 3D!",
+        cardSummarySpinaroo: "¡Tablero 4x4 Giratorio de Plata! Elige una categoría en pines metálicos, responde Sí/No, Verdadero/Falso o Opción Múltiple y logra 4 en línea (o Zigzag)!",
         cardSummaryBouncaroo: "¡Desliza por el riel superior, elige una abertura, pulsa SOLTAR y rebota entre bombas anime con el joystick y sacudidas!",
         cardSummaryPuzzlaroo: "¡Rompe las cartas en 6 piezas 3D de foto! ¡Arrastra y gira cada pieza antes de que se acabe el tiempo!",
         cardSummaryTopicaroo: "¡Voltea cartas para charlas divertidas y risas! ¡Vence el reloj o reparte cuatro cartas para crear grandes historias!",
@@ -13316,6 +13840,7 @@
         truearooMusicUnmuteTitle: "Activar música dramática",
         gameCardBaskarooSummary: "¡Básquet Minigolf 3D en Estadio! Ponte tu camiseta holgada con tu nombre, activa el reloj de tiro y encesta con rebotes para ganar los puntos del tablero!",
         detailOverviewBaskaroo: "¡Básquet minigolf con rebotes en estadio! Cada jugador usa su camiseta con nombre, pulsa Iniciar para el reloj de tiro y apunta entre obstáculos para encestar!",
+        detailOverviewSpinaroo: "¡Tablero 4x4 Giratorio de Plata! Elige una categoría en pines metálicos, responde Sí/No, Verdadero/Falso o Opción Múltiple y logra 4 en línea (o Zigzag)!",
         baskarooBarHint: "¡Pulsa Iniciar para el reloj de tiro, arrastra para apuntar con rebote y encesta para ganar puntos!",
         baskarooNewShotBtn: "Nuevo Tiro",
         baskarooStartClockBtn: "Iniciar",
@@ -13402,6 +13927,7 @@
         univPassPrevKnockWinFmt: "🚪 ¡{name} ganó +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 ¡{name} encontró a Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "¡Tira del balón hacia atrás, apunta al tablero 3D y suelta antes de que acabe el reloj!",
+        univPassInstrSpinaroo: "¡Elige una categoría en el marco plateado 4x4, gírala y responde para lograr 4 en línea!",
         univPassInstrTruearoo: "¡Lee la pregunta de la arena y sube al trapecio verde VERDADERO o rojo FALSO!",
         univPassInstrKnockaroo: "¡Elige una puerta cerrada y toca 3 veces para ganar puntos — cuidado con Clockomizer!",
         univPassInstrPuzzlaroo: "¡Toca la tarjeta para dividirla en 6 piezas 3D y arrastra para armarla!",
@@ -13844,6 +14370,7 @@
         cardSummaryLingo: "Apprends plusieurs langues en retournant une carte ! Les mêmes mots traduits pour apprendre plus vite !",
         cardSummaryMazaroo: "Incline ton téléphone ou glisse pour faire rouler la bille d'acier ! Évite les sables mouvants et saisis l'Ankh d'Or !",
         cardSummaryBaskaroo: "Basketball Mini-Golf 3D au Stade ! Enfile ton maillot, bats le chrono et réussis des rebonds fous pour marquer sur le panneau 3D !",
+        cardSummarySpinaroo: "Grille 4x4 Pivotante en Argent ! Choisis une catégorie sur pivots métalliques, réponds et aligne 4 cases (ou Zigzag Grand Champion) !",
         cardSummaryBouncaroo: "Glisse sur le rail, vise une ouverture, appuie sur LÂCHER et rebondis sur les bombes anime au joystick et aux secousses !",
         cardSummaryPuzzlaroo: "Brise les cartes en 6 pièces photo 3D ! Glisse et tourne chaque pièce avant la fin du chrono !",
         cardSummaryTopicaroo: "Retourne les cartes pour des discussions hilarantes ! Bats le chrono ou tire 4 cartes !",
@@ -13900,6 +14427,7 @@
         truearooMusicUnmuteTitle: "Activer la musique dramatique",
         gameCardBaskarooSummary: "Basket Mini-Golf 3D en Stade ! Enfilez votre maillot ample à votre nom, lancez le chrono et réussissez des tirs avec rebond !",
         detailOverviewBaskaroo: "Basket mini-golf en stade ! Chaque joueur porte un maillot ample avec son nom, clique Démarrer pour le chrono de tir et vise les rebonds !",
+        detailOverviewSpinaroo: "Grille 4x4 Pivotante en Argent ! Choisis une catégorie sur pivots métalliques, réponds et aligne 4 cases (ou Zigzag Grand Champion) !",
         baskarooBarHint: "Cliquez Démarrer pour le chrono, glissez pour viser un rebond et marquez le panier !",
         baskarooNewShotBtn: "Nouveau Tir",
         baskarooStartClockBtn: "Démarrer",
@@ -13986,6 +14514,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} a gagné +{pts} {unit} !",
         univPassPrevKnockTrapFmt: "💣 {name} a trouvé Clockomizer ! (0 {unit})",
         univPassInstrBaskaroo: "Tirez le ballon en arrière, visez le panneau 3D et relâchez avant la fin du chrono !",
+        univPassInstrSpinaroo: "Choisissez une catégorie sur le cadre argenté 4x4, faites-la pivoter et répondez pour aligner 4 cases !",
         univPassInstrTruearoo: "Lisez la question et montez sur le trapèze vert VRAI ou rouge FAUX !",
         univPassInstrKnockaroo: "Choisissez une porte fermée et frappez 3 fois — attention à Clockomizer !",
         univPassInstrPuzzlaroo: "Touchez la carte pour la mélanger en 6 pièces 3D puis réassemblez-la !",
@@ -14428,6 +14957,7 @@
         cardSummaryLingo: "Lerne mehrere Sprachen mit einem Kartenflip! Gleiche Wörter in allen Sprachen!",
         cardSummaryMazaroo: "Neige dein Handy oder ziehe die Stahlkugel! Weiche Treibsand aus und schnapp dir das Goldene Ankh!",
         cardSummaryBaskaroo: "3D-Stadion-Minigolf-Basketball! Schlüpfe ins Trikot, schlage die Shot-Clock und versenke verrückte Bank-Shots am 3D-Brett!",
+        cardSummarySpinaroo: "4x4 Silber-Drehrahmen! Wähle eine Kategorie an Metallstiften, beantworte Ja/Nein, Wahr/Falsch oder Multiple-Choice für 4 in einer Reihe (oder Zickzack)!",
         cardSummaryBouncaroo: "Gleite über die Schiene, ziele auf eine Öffnung, drücke FALLEN und pralle an Anime-Bomben ab, mit Joystick & Rütteln!",
         cardSummaryPuzzlaroo: "Zerbrich Karten in 6 3D-Fototeile! Ziehe und drehe jedes Teil rechtzeitig an seinen Platz!",
         cardSummaryTopicaroo: "Drehe Karten für tolle Gespräche und Lacher! Besiege den Timer oder spiele mit 4 Karten!",
@@ -14484,6 +15014,7 @@
         truearooMusicUnmuteTitle: "Dramatische Musik einschalten",
         gameCardBaskarooSummary: "3D-Stadion-Minigolf-Basketball! Zieh dein weites Namens-Trikot an, starte die Wurfuhr & triff per Bandenwurf für die 3D-Punkte!",
         detailOverviewBaskaroo: "Stadion-Minigolf-Basketball! Jeder trägt ein weites Tank-Trikot mit Namen, startet die Wurfuhr und zielt Bandenwürfe um Hindernisse!",
+        detailOverviewSpinaroo: "4x4 Silber-Drehrahmen! Wähle eine Kategorie an Metallstiften, beantworte Ja/Nein, Wahr/Falsch oder Multiple-Choice für 4 in einer Reihe (oder Zickzack)!",
         baskarooBarHint: "Start für die Wurfuhr klicken, ziehen zum Zielen & den Korb für Rundenpunkte treffen!",
         baskarooNewShotBtn: "Neuer Wurf",
         baskarooStartClockBtn: "Start",
@@ -14570,6 +15101,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} gewann +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} traf Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "Ziehe den Ball zurück, ziele auf das 3D-Brett und wirf vor Ablauf der Shot Clock!",
+        univPassInstrSpinaroo: "Wähle eine Kategorie im 4x4-Silberrahmen, drehe sie um und hole 4 in einer Reihe!",
         univPassInstrTruearoo: "Lies die Arena-Frage und wähle das grüne WAHR- oder rote FALSCH-Trapez!",
         univPassInstrKnockaroo: "Wähle eine geschlossene Tür und klopfe 3-mal — pass auf Clockomizer auf!",
         univPassInstrPuzzlaroo: "Tippe auf die Karte, um 6 3D-Teile zu mischen, und setze sie wieder zusammen!",
@@ -15012,6 +15544,7 @@
         cardSummaryLingo: "Aprenda vários idiomas virando uma carta! As mesmas palavras em vários idiomas para aprender rápido!",
         cardSummaryMazaroo: "Incline o celular ou arraste a esfera de aço! Desvie da areia movediça e pegue o Ankh Dourado!",
         cardSummaryBaskaroo: "Basquete Minigolfe 3D no Estádio! Vista a camisa, vença o relógio e acerte tabelas incríveis para marcar pontos 3D!",
+        cardSummarySpinaroo: "Moldura Prateada 4x4 Giratória! Escolha uma categoria nos pinos metálicos, responda e faça 4 em linha (ou Zigzag Grande Campeão)!",
         cardSummaryBouncaroo: "Deslize no trilho, mire numa abertura, aperte SOLTAR e quique nas bombas anime com joystick e sacudidas!",
         cardSummaryPuzzlaroo: "Quebre cartas em 6 peças 3D de foto! Arraste e gire cada peça antes que o tempo acabe!",
         cardSummaryTopicaroo: "Vire cartas para conversas divertidas e risadas! Vença o relógio ou abra 4 cartas!",
@@ -15068,6 +15601,7 @@
         truearooMusicUnmuteTitle: "Ativar música dramática",
         gameCardBaskarooSummary: "Basquete Minigolfe 3D no Estádio! Vista a regata larga com seu nome, ative o cronômetro e acerte cestas com tabela!",
         detailOverviewBaskaroo: "Basquete minigolfe em estádio! Cada jogador usa regata larga com seu nome, clica Iniciar para o cronômetro e mira tabelas e obstáculos!",
+        detailOverviewSpinaroo: "Moldura Prateada 4x4 Giratória! Escolha uma categoria nos pinos metálicos, responda e faça 4 em linha (ou Zigzag Grande Campeão)!",
         baskarooBarHint: "Clique Iniciar para o cronômetro, arraste para mirar e acerte a cesta pelos pontos!",
         baskarooNewShotBtn: "Novo Arremesso",
         baskarooStartClockBtn: "Iniciar",
@@ -15154,6 +15688,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} ganhou +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} encontrou o Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "Puxe a bola para trás, mire na tabela 3D e solte antes do tempo acabar!",
+        univPassInstrSpinaroo: "Escolha uma categoria na moldura prateada 4x4, gire e responda para fazer 4 em linha!",
         univPassInstrTruearoo: "Leia a pergunta da arena e suba no trapézio verde VERDADEIRO ou vermelho FALSO!",
         univPassInstrKnockaroo: "Escolha uma porta fechada e bata 3 vezes — cuidado com o Clockomizer!",
         univPassInstrPuzzlaroo: "Toque no cartão para dividir em 6 peças 3D e arraste para montar!",
@@ -15596,6 +16131,7 @@
         cardSummaryLingo: "Impara più lingue girando una carta! Le stesse parole tradotte per imparare più in fretta!",
         cardSummaryMazaroo: "Inclina il telefono o trascina la sfera d'acciaio! Evita le sabbie mobili e prendi l'Ankh d'Oro!",
         cardSummaryBaskaroo: "Basket Mini-Golf 3D nello Stadio! Indossa la maglia, batti il cronometro e fai rimbalzi pazzeschi sul tabellone 3D!",
+        cardSummarySpinaroo: "Griglia 4x4 Girevole in Argento! Scegli una categoria sui perni metallici, rispondi e fai 4 di fila (o Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Scorri sul binario, mira un'apertura, premi LASCIA e rimbalza sulle bombe anime con joystick e scosse!",
         cardSummaryPuzzlaroo: "Spezza le carte in 6 pezzi foto 3D! Trascina e ruota ogni pezzo prima dello scadere del tempo!",
         cardSummaryTopicaroo: "Gira le carte per chiacchiere divertenti e risate! Batti il timer o pesca 4 carte!",
@@ -15652,6 +16188,7 @@
         truearooMusicUnmuteTitle: "Attiva musica drammatica",
         gameCardBaskarooSummary: "Basket Minigolf 3D nello Stadio! Indossa la canotta larga col tuo nome, avvia lo shot clock e segna di sponda!",
         detailOverviewBaskaroo: "Basket minigolf nello stadio! Ogni giocatore indossa una canotta larga col suo nome, preme Avvia per lo shot clock e mira di sponda!",
+        detailOverviewSpinaroo: "Griglia 4x4 Girevole in Argento! Scegli una categoria sui perni metallici, rispondi e fai 4 di fila (o Zigzag Grand Champion)!",
         baskarooBarHint: "Premi Avvia per lo shot clock, trascina per mirare di sponda e fai canestro!",
         baskarooNewShotBtn: "Nuovo Tiro",
         baskarooStartClockBtn: "Avvia",
@@ -15738,6 +16275,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} ha vinto +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} ha trovato Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "Tira indietro la palla, mira al tabellone 3D e rilascia prima dello scadere del tempo!",
+        univPassInstrSpinaroo: "Scegli una categoria nella cornice argentata 4x4, falla girare e rispondi per fare 4 di fila!",
         univPassInstrTruearoo: "Leggi la domanda e sali sul trapezio verde VERO o rosso FALSO!",
         univPassInstrKnockaroo: "Scegli una porta chiusa e bussa 3 volte — attento a Clockomizer!",
         univPassInstrPuzzlaroo: "Tocca la carta per dividerla in 6 pezzi 3D e ricomponila!",
@@ -16180,6 +16718,7 @@
         cardSummaryLingo: "Lär dig flera språk med en kortvändning! Samma ord på alla språk för snabbare inlärning!",
         cardSummaryMazaroo: "Luta mobilen eller dra stålkulan! Undvik kvicksand och fånga Guld-Ankh-bonusen!",
         cardSummaryBaskaroo: "3D Stadion-Minigolf-Basket! Dra på dig tröjan, slå skottklockan och sätt galna bank-shots på 3D-tavlan!",
+        cardSummarySpinaroo: "4x4 Snurrande Silverram! Välj en kategori på metallstift, svara rätt på frågor och få 4 i rad (eller Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Glid på skenan, sikta på en öppning, tryck SLÄPP och studsa på anime-bomber med joystick och skak!",
         cardSummaryPuzzlaroo: "Splittra kort i 6 3D-fotobitar! Dra och rotera varje bit på plats innan tiden tar slut!",
         cardSummaryTopicaroo: "Vänd kort för roliga samtal och skratt! Slå klockan eller dra 4 kort!",
@@ -16236,6 +16775,7 @@
         truearooMusicUnmuteTitle: "Slå på dramatisk musik",
         gameCardBaskarooSummary: "3D-Stadion Minigolf-Basket! Ta på ditt stora namnträninglinne, starta skottklockan & sätt bankskott!",
         detailOverviewBaskaroo: "Stadion minigolf-basket! Varje spelare bär ett stort linne med sitt namn, klickar Start för skottklockan och siktar förbi hinder!",
+        detailOverviewSpinaroo: "4x4 Snurrande Silverram! Välj en kategori på metallstift, svara rätt på frågor och få 4 i rad (eller Zigzag Grand Champion)!",
         baskarooBarHint: "Klicka Start för skottklockan, dra för att sikta och sätt korgen för rundpoäng!",
         baskarooNewShotBtn: "Nytt Skott",
         baskarooStartClockBtn: "Start",
@@ -16322,6 +16862,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} vann +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} träffade Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "Dra bak bollen, sikta mot 3D-tavlan och släpp innan skottklockan tar slut!",
+        univPassInstrSpinaroo: "Välj en kategori på 4x4-silverramen, snurra upp kortet och svara rätt för 4 i rad!",
         univPassInstrTruearoo: "Läs frågan och kliv upp på den gröna SANT- eller röda FALSKT-trapetsen!",
         univPassInstrKnockaroo: "Välj en stängd dörr och knacka 3 gånger — akta dig för Clockomizer!",
         univPassInstrPuzzlaroo: "Tryck på kortet för att blanda 6 3D-bitar och pussla ihop det igen!",
@@ -16764,6 +17305,7 @@
         cardSummaryLingo: "Leer meerdere talen met één kaartdraai! Dezelfde woorden in alle talen om sneller te leren!",
         cardSummaryMazaroo: "Kantel je telefoon of sleep de stalen kogel! Ontwijk drijfzand en pak de Gouden Ankh-bonus!",
         cardSummaryBaskaroo: "3D Stadion Minigolf Basketbal! Trek je shirt aan, versla de schotklok en scoor via gekke obstakels op het 3D-bord!",
+        cardSummarySpinaroo: "4x4 Draaiend Zilveren Frame! Kies een categorie op metalen pinnen, beantwoord de vraag en haal 4 op een rij (of Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Schuif op de rail, kies een opening, druk op DROP en stuiter op anime-bommen met joystick en schudden!",
         cardSummaryPuzzlaroo: "Breek kaarten in 6 3D-fotostukjes! Sleep en draai elk stukje op tijd op zijn plek!",
         cardSummaryTopicaroo: "Draai kaarten voor leuke gesprekken en gelach! Versla de klok of deel 4 kaarten uit!",
@@ -16820,6 +17362,7 @@
         truearooMusicUnmuteTitle: "Dramatische muziek aanzetten",
         gameCardBaskarooSummary: "3D Stadion Minigolf-Basketbal! Trek je wijde naam-hemd aan, start de schotklok & scoor via bankshots!",
         detailOverviewBaskaroo: "Stadion minigolf-basketbal! Elke speler draagt een wijd naam-hemd, klikt Start voor de schotklok en mikt langs obstakels!",
+        detailOverviewSpinaroo: "4x4 Draaiend Zilveren Frame! Kies een categorie op metalen pinnen, beantwoord de vraag en haal 4 op een rij (of Zigzag Grand Champion)!",
         baskarooBarHint: "Klik Start voor de schotklok, sleep om te mikken & scoor voor rondepunten!",
         baskarooNewShotBtn: "Nieuw Schot",
         baskarooStartClockBtn: "Start",
@@ -16906,6 +17449,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} won +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} raakte Clockomizer! (0 {unit})",
         univPassInstrBaskaroo: "Trek de bal naar achteren, richt op het 3D-bord en laat los voordat de klok afloopt!",
+        univPassInstrSpinaroo: "Kies een categorie op het 4x4-zilveren frame, draai open en haal 4 op een rij!",
         univPassInstrTruearoo: "Lees de vraag en stap op de groene WAAR- of rode ONWAAR-trapeze!",
         univPassInstrKnockaroo: "Kies een dichte deur en klop 3 keer — pas op voor Clockomizer!",
         univPassInstrPuzzlaroo: "Tik op de kaart om 6 3D-stukken te husselen en leg ze weer goed!",
@@ -18408,6 +18952,7 @@
       if (isBouncarooActive()) return "bouncaroo";
       if (isTruearooActive()) return "truearoo";
       if (isBaskarooActive()) return "baskaroo";
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) return "spinaroo";
       if (isPuzzlarooActive()) return "puzzlaroo";
       if (isLingoModeActive()) return "lingo";
       return "topicaroo";
@@ -18804,11 +19349,12 @@
       mazaroo: "game-mode-mazaroo-toggle",
       puzzlaroo: "game-mode-puzzlaroo-toggle",
       rickaroo: "game-mode-rickaroo-toggle",
+      spinaroo: "game-mode-spinaroo-toggle",
       topicaroo: "game-mode-topicaroo-toggle",
       truearoo: "game-mode-truearoo-toggle"
     };
 
-    var SETUP_CARD_SPIN_KEYS = ["baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "topicaroo", "truearoo"];
+    var SETUP_CARD_SPIN_KEYS = ["baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
     var setupCardSpinState = {
       active: false,
       bag: [],
@@ -18964,6 +19510,16 @@
           '<circle cx="26" cy="15" r="2.5" fill="#fde047"/><circle cx="214" cy="15" r="2.5" fill="#fde047"/>' +
           '<circle cx="26" cy="39" r="2.5" fill="#fde047"/><circle cx="214" cy="39" r="2.5" fill="#fde047"/>' +
           '<text x="120" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="1.5" fill="#fef08a" stroke="#be185d" stroke-width="2" paint-order="stroke">RICKAROO</text>' +
+        '</svg>';
+      }
+      if (k === "spinaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<rect x="14" y="4" width="10" height="46" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>' +
+          '<rect x="216" y="4" width="10" height="46" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="1.4"/>' +
+          '<rect x="26" y="8" width="188" height="38" rx="9" fill="#0f172a" stroke="#e2e8f0" stroke-width="2.4"/>' +
+          '<circle cx="120" cy="6" r="3" fill="#f8fafc" stroke="#334155" stroke-width="1"/>' +
+          '<circle cx="120" cy="48" r="3" fill="#f8fafc" stroke="#334155" stroke-width="1"/>' +
+          '<text x="120" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="#38bdf8" stroke="#fef08a" stroke-width="1.2" paint-order="stroke">SPINAROO!</text>' +
         '</svg>';
       }
       if (k === "truearoo") {
@@ -19185,7 +19741,7 @@
       }, 7100);
     }
 
-    var HUB_CAROUSEL_KEYS = ["baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "topicaroo", "truearoo"];
+    var HUB_CAROUSEL_KEYS = ["baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
     var hubCarouselIdx = 7;
 
     function centerHubCarouselOnKey(key) {
@@ -19200,6 +19756,7 @@
       var activeKey = "topicaroo";
       if (typeof gameState === "object" && gameState) {
         if (gameState.baskarooMode) activeKey = "baskaroo";
+        else if (gameState.spinarooMode) activeKey = "spinaroo";
         else if (gameState.bouncarooMode) activeKey = "bouncaroo";
         else if (gameState.knockarooMode) activeKey = "knockaroo";
         else if (gameState.mazarooMode) activeKey = "mazaroo";
@@ -19432,6 +19989,7 @@
         { key: "mazaroo", id: "game-mode-mazaroo-toggle", badgeId: "mazaroo-mode-status-badge", name: "Mazaroo!", summaryKey: "cardSummaryMazaroo" },
         { key: "puzzlaroo", id: "game-mode-puzzlaroo-toggle", badgeId: "puzzlaroo-mode-status-badge", name: "Puzzlaroo!", summaryKey: "cardSummaryPuzzlaroo" },
         { key: "rickaroo", id: "game-mode-rickaroo-toggle", badgeId: "rickaroo-mode-status-badge", name: "Rickaroo", summaryKey: "cardSummaryRickaroo" },
+        { key: "spinaroo", id: "game-mode-spinaroo-toggle", badgeId: "spinaroo-mode-status-badge", name: "Spinaroo!", summaryKey: "cardSummarySpinaroo" },
         { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" },
         { key: "truearoo", id: "game-mode-truearoo-toggle", badgeId: "truearoo-mode-status-badge", name: "Truearoo!", summaryKey: "cardSummaryTruearoo" }
       ];
@@ -19850,6 +20408,26 @@
         fixedLingoPts: false,
         tutorialStepGame: 20,
         tutorialStepChill: 20
+      },
+      spinaroo: {
+        key: "spinaroo",
+        name: "Spinaroo!",
+        icon: "🪩",
+        themeClass: "detail-theme-topicaroo",
+        badgeGrad: "linear-gradient(135deg, #38bdf8 0%, #6366f1 100%)",
+        bannerSpeech: "🪩 Spinaroo!© • 4x4 Spinning Silver Frame!",
+        overviewKey: "detailOverviewSpinaroo",
+        overview: "4x4 Spinning Silver Frame! Pick a category card mounted on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
+        hasChillMode: true,
+        hasQpr: false,
+        hasCardCount: false,
+        hasPresetsCats: false,
+        hasLingoLangs: false,
+        hasMazarooTilt: false,
+        hasSpinarooPattern: true,
+        fixedLingoPts: false,
+        tutorialStepGame: 0,
+        tutorialStepChill: 4
       }
     };
 
@@ -20201,6 +20779,12 @@
         if (bClkVal) bClkVal.innerText = (detailDraft.baskarooShotClock || gameState.baskarooShotClockSec || 15) + "s";
       }
 
+      var spinarooPatSec = document.getElementById("detail-spinaroo-pattern-section");
+      if (spinarooPatSec) spinarooPatSec.classList.toggle("hidden", !cfg.hasSpinarooPattern);
+      if (cfg.hasSpinarooPattern && typeof syncDetailSpinarooPatternButtonsUI === "function") {
+        syncDetailSpinarooPatternButtonsUI(detailDraft.spinarooPattern || gameState.spinarooPattern || "row4");
+      }
+
       var presetsCatsSec = document.getElementById("setup-presets-cats-section");
       if (presetsCatsSec) presetsCatsSec.classList.toggle("hidden", !cfg.hasPresetsCats);
 
@@ -20249,6 +20833,7 @@
           mazarooTilt: (typeof getMazarooTiltMode === "function") ? getMazarooTiltMode() : "card",
           truearooPot: Math.max(1000, Math.min(1000000, parseInt(gameState.truearooRoundPot, 10) || 20000)),
           baskarooShotClock: Math.max(10, Math.min(30, parseInt(gameState.baskarooShotClockSec, 10) || 15)),
+          spinarooPattern: (gameState.spinarooPattern === "zigzag") ? "zigzag" : "row4",
           stacyMode: Number(gameState.stacyMode) === 1 ? 1 : 0
         };
       }
@@ -20406,6 +20991,8 @@
       gameState.bouncarooMode = (key === "bouncaroo");
       gameState.truearooMode = (key === "truearoo");
       gameState.baskarooMode = (key === "baskaroo");
+      gameState.spinarooMode = (key === "spinaroo");
+      gameState.spinarooPattern = (detailDraft.spinarooPattern === "zigzag") ? "zigzag" : "row4";
       lingoState.enabled = (key === "lingo");
 
       var potInput = document.getElementById("detail-truearoo-pot-input");
@@ -20530,6 +21117,7 @@
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
       var bkActive = isBaskarooActive();
+      var spActive = (typeof isSpinarooActive === "function") && isSpinarooActive();
       var pActive = isPuzzlarooActive();
       var knockSyncResult = null;
       var knockStartedFresh = false;
@@ -20576,6 +21164,13 @@
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
         if (typeof initBaskarooRound === "function") initBaskarooRound(false);
+      } else if (spActive) {
+        cardCountView = 1;
+        pauseBombTimerSilently();
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        cardRevealedStates[0] = true;
+        if (typeof initSpinarooRound === "function") initSpinarooRound(true);
       } else {
         if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
         if (pActive && typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
@@ -20695,6 +21290,12 @@
           openUniversalPassPlayModal("baskaroo");
         } else {
           showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
+        }
+      } else if (spActive) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("spinaroo");
+        } else {
+          showToast("🪩 Spinaroo! Pick a category card on the silver frame to spin & claim 4 in a row!", "success", 3400);
         }
       } else if (pActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -25952,6 +26553,7 @@
       var k = String(gameKey || "topicaroo").toLowerCase();
       var map = {
         baskaroo: { emoji: "🏀", name: "Baskaroo!", instrKey: "univPassInstrBaskaroo" },
+        spinaroo: { emoji: "🪩", name: "Spinaroo!", instrKey: "univPassInstrSpinaroo" },
         truearoo: { emoji: "🎪", name: "Truearoo!", instrKey: "univPassInstrTruearoo" },
         knockaroo: { emoji: "🚪", name: "Knockaboom!", instrKey: "univPassInstrKnockaroo" },
         puzzlaroo: { emoji: "🧩", name: "Puzzlaroo!", instrKey: "univPassInstrPuzzlaroo" },
@@ -25983,6 +26585,12 @@
         playerObj = baskarooState.players[turnIdx] || roster[turnIdx];
         potPts = baskarooState.roundPoints || potPts;
         timerSec = baskarooState.shotClockLimit || 15;
+      } else if (k === "spinaroo" && typeof spinarooState === "object" && spinarooState) {
+        totalTurns = Math.max(1, spinarooState.players.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, spinarooState.currentTurnIdx || 0));
+        playerObj = spinarooState.players[turnIdx] || roster[turnIdx];
+        potPts = spinarooState.roundPoints || potPts;
+        timerSec = 0;
       } else if (k === "truearoo" && typeof truearooState === "object" && truearooState) {
         totalTurns = Math.max(1, truearooState.players.length || roster.length);
         turnIdx = Math.max(0, Math.min(totalTurns - 1, truearooState.currentTurnIdx || 0));
@@ -35133,7 +35741,7 @@
     }
 
     function isRoundOrWinnerModalOpen() {
-      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "universal-pass-play-modal", "share-app-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
+      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "universal-pass-play-modal", "spinaroo-feedback-modal", "share-app-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]);
         if (el && !el.classList.contains("hidden")) return true;
@@ -35176,7 +35784,7 @@
         updateGameModeUI();
         playRoundCelebrationSound();
         showProminentFloatingRoundStart(gameState.currentRound, gameState.totalRounds, cardPts);
-        if (cardCountView === 1 && !mazarooOn && !isRoundOrWinnerModalOpen()) {
+        if (!lingoSingle && !mazarooOn && !isRoundOrWinnerModalOpen()) {
           resetBombTimer(true);
         }
         return;
@@ -35187,6 +35795,9 @@
         gameState.currentQuestionInRound = Math.min(gameState.questionsPerRound, Math.max(1, flippedCount));
         saveGameState();
         updateGameModeUI();
+        if (!mazarooOn && !isRoundOrWinnerModalOpen()) {
+          resetBombTimer(true);
+        }
       } else if (cardCountView === 1) {
         if (lingoSingle && !cardFlipScoredThisDeal[index]) {
           gameState.roundFlipCount = (parseInt(gameState.roundFlipCount) || 0) + 1;
@@ -38180,6 +38791,7 @@
       } else if (!skipKnockarooPrompt && !wasFinal && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
         if (isTruearooActive()) openUniversalPassPlayModal("truearoo");
         else if (isBaskarooActive()) openUniversalPassPlayModal("baskaroo");
+        else if (typeof isSpinarooActive === "function" && isSpinarooActive()) { initSpinarooRound(true); renderTopicCards(); openUniversalPassPlayModal("spinaroo"); }
         else if (isPuzzlarooActive()) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("puzzlaroo"); }
         else if (lingoState && lingoState.enabled) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("lingo"); }
         else { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("topicaroo"); }
@@ -38306,6 +38918,21 @@
           openUniversalPassPlayModal("truearoo");
         } else {
           showToast("🎪 Truearoo! Round 1 started!", "success");
+        }
+        return;
+      }
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) {
+        cardCountView = 1;
+        updateGameModeUI();
+        closeWinnerCelebrationModal(true);
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        if (typeof initSpinarooRound === "function") initSpinarooRound(true);
+        renderTopicCards();
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("spinaroo");
+        } else {
+          showToast("🪩 Spinaroo! Round 1 started!", "success");
         }
         return;
       }
@@ -39014,12 +39641,12 @@
       var gameNames = {
         baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", knockaroo: "Knockaboom!",
         lingo: "Langafun", mazaroo: "Mazaroo!", puzzlaroo: "Puzzlaroo!",
-        rickaroo: "Rickaroo", topicaroo: "Topicaroo", truearoo: "Truearoo!"
+        rickaroo: "Rickaroo", spinaroo: "Spinaroo!", topicaroo: "Topicaroo", truearoo: "Truearoo!"
       };
       var summaryKeys = {
         baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", knockaroo: "cardSummaryKnockaroo",
         lingo: "cardSummaryLingo", mazaroo: "cardSummaryMazaroo", puzzlaroo: "cardSummaryPuzzlaroo",
-        rickaroo: "cardSummaryRickaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
+        rickaroo: "cardSummaryRickaroo", spinaroo: "cardSummarySpinaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
       };
       var playTxt = t("playGame");
       var flipTxt = t("flipForDetails");
@@ -39913,7 +40540,7 @@
       if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
       if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
       stopWinnerStageChoreography();
-      var modalIdsToHide = ["scores-modal", "game-detail-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "universal-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
+      var modalIdsToHide = ["scores-modal", "game-detail-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "universal-pass-play-modal", "spinaroo-question-overlay", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       modalIdsToHide.forEach(function(mid) {
         var m = document.getElementById(mid);
         if (m) m.classList.add("hidden");
@@ -43809,7 +44436,9 @@
       }
 
       // In Langafun / Topicaroo / Puzzlaroo / Bouncaroo (Single Card): step out at <= 10s and patrol top of card!
-      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && !mActive && !kActive && !rActive && !modalBlocked);
+      var spinarooOverlayEl = document.getElementById("spinaroo-question-overlay");
+      var spinarooModalShowing = Boolean(spinarooOverlayEl && !spinarooOverlayEl.classList.contains("hidden"));
+      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && !mActive && !kActive && !rActive && !modalBlocked && !spinarooModalShowing);
       if (shouldRoam) {
         if (!clockomizerRoam.active) {
           startClockomizerRoam();
@@ -43835,6 +44464,26 @@
 
     function updateBombUI() {
       updateDurationButtonsHighlight();
+      var spinarooMiniBar = document.getElementById("spinaroo-mini-clock-bar");
+      var spinarooTimerPill = document.getElementById("spinaroo-q-timer-pill");
+      var spinarooMiniStatus = document.getElementById("spinaroo-mini-clock-status");
+      if (spinarooMiniBar && spinarooTimerPill) {
+        var spinarooOverlayOpen = Boolean(typeof isSpinarooActive === "function" && isSpinarooActive() && gameState && gameState.enabled);
+        spinarooMiniBar.classList.toggle("hidden", !spinarooOverlayOpen);
+        if (spinarooOverlayOpen) {
+          var dispSec = Math.max(0, Math.ceil(bombRunning ? bombRemainingExact : bombRemaining));
+          var mm = String(Math.floor(dispSec / 60)).padStart(2, "0");
+          var ss = String(dispSec % 60).padStart(2, "0");
+          spinarooTimerPill.textContent = mm + ":" + ss;
+          var isCritMini = Boolean(bombRunning && dispSec <= 10 && dispSec > 0);
+          var isUrgent3Mini = Boolean(bombRunning && dispSec <= 3 && dispSec > 0);
+          spinarooMiniBar.classList.toggle("is-critical", isCritMini);
+          spinarooMiniBar.classList.toggle("is-urgent-3s", isUrgent3Mini);
+          if (spinarooMiniStatus) {
+            spinarooMiniStatus.textContent = isCritMini ? "Hurry! Pacing..." : (bombRunning ? "Clock is Ticking..." : "Ready");
+          }
+        }
+      }
       var actionRowEl = document.getElementById("bomb-action-row");
       if (actionRowEl) {
         actionRowEl.classList.toggle("hidden", Boolean(typeof isMazarooActive === "function" && isMazarooActive()));
@@ -44042,6 +44691,10 @@
         finishBouncarooTurnOrRound(true);
         return;
       }
+      if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof handleSpinarooTimeout === "function") {
+        handleSpinarooTimeout();
+        return;
+      }
       if (isPuzzlarooActive() && typeof getPuzzlarooProgressStats === "function" && getPuzzlarooProgressStats().anyRevealed && !puzzlarooState.exploding) {
         if (bombModalTimeout) {
           clearTimeout(bombModalTimeout);
@@ -44086,6 +44739,7 @@
           bombInterval = null;
         }
         updateBombUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("timerPause");
         return;
       }
 
@@ -44143,6 +44797,7 @@
       bombLastTickWhole = Math.ceil(bombRemainingExact);
       bombLastHalfStep = Math.floor(bombRemainingExact * 2);
       updateBombUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("timerStart");
 
       if (bombInterval) clearInterval(bombInterval);
       bombInterval = setInterval(function() {
@@ -44190,6 +44845,7 @@
       bombLastTickWhole = bombDuration;
       bombLastHalfStep = bombDuration * 2;
       updateBombUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("timerReset");
       if (autoStart && !isRoundOrWinnerModalOpen()) toggleBombTimer();
     }
 
@@ -45673,6 +46329,7 @@
           }
         }
         currentTopics = nextTopics;
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("topicDeal");
         if (cardCountView === 1 || !gameState.roundStarted) {
           gameState.pointsPerRound = cardPointValues[0] || pickRandomCardPoints();
           saveGameState();
@@ -45727,6 +46384,7 @@
           if (topic) {
             translateThenTypeCard(index, topic, true);
           }
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("cardFlip");
         }, true);
         return;
       }
@@ -45794,8 +46452,12 @@
         cardPointValues[index] = pickRandomCardPoints();
         if (cardCountView === 1 && gameState.enabled) {
           gameState.pointsPerRound = cardPointValues[0];
-          saveGameState();
-          updateGameModeUI();
+          if (!nextFaceDown) {
+            onCardFlippedInGameMode(0);
+          } else {
+            saveGameState();
+            updateGameModeUI();
+          }
         }
         cardResolvedTexts[index] = getCardInitialDisplayText(currentTopics[index]);
         if (nextFaceDown) {
@@ -45809,8 +46471,8 @@
         }
       }, true);
 
-      if (cardCountView === 1 && !(lingoOn && gameState.enabled && gameState.roundStarted)) {
-        resetBombTimer(Boolean(!lingoOn && gameState.enabled && gameState.roundStarted && !isRoundOrWinnerModalOpen()));
+      if (cardCountView === 1 && lingoOn && !(gameState.enabled && gameState.roundStarted)) {
+        resetBombTimer(false);
       }
     }
 
@@ -45869,6 +46531,527 @@
           });
         }, 250);
       }, 200);
+    }
+
+    /* =========================================================
+       SPINAROO! 4x4 PIN-MOUNTED SPINNING SILVER FRAME GAME ENGINE
+       ========================================================= */
+    var SPINAROO_CATEGORIES = [
+      { id: "Science", icon: "🔬", grad: "linear-gradient(135deg,#0284c7,#4f46e5)" },
+      { id: "History", icon: "🏛️", grad: "linear-gradient(135deg,#b45309,#7c2d12)" },
+      { id: "Pop Culture", icon: "🎬", grad: "linear-gradient(135deg,#db2777,#7e22ce)" },
+      { id: "Geography", icon: "🌍", grad: "linear-gradient(135deg,#059669,#0d9488)" },
+      { id: "Sports", icon: "⚽", grad: "linear-gradient(135deg,#ea580c,#dc2626)" },
+      { id: "Animals", icon: "🐾", grad: "linear-gradient(135deg,#16a34a,#65a30d)" },
+      { id: "Food & Fun", icon: "🍕", grad: "linear-gradient(135deg,#f59e0b,#e11d48)" },
+      { id: "Space & Tech", icon: "🚀", grad: "linear-gradient(135deg,#4338ca,#0891b2)" }
+    ];
+
+    var SPINAROO_PLAYER_COLORS = [
+      { bg: "linear-gradient(135deg,#0ea5e9,#2563eb)", border: "#7dd3fc", text: "#ffffff" },
+      { bg: "linear-gradient(135deg,#ec4899,#be185d)", border: "#f9a8d4", text: "#ffffff" },
+      { bg: "linear-gradient(135deg,#10b981,#047857)", border: "#6ee7b7", text: "#ffffff" },
+      { bg: "linear-gradient(135deg,#f59e0b,#b45309)", border: "#fde047", text: "#0f172a" },
+      { bg: "linear-gradient(135deg,#8b5cf6,#6d28d9)", border: "#c4b5fd", text: "#ffffff" },
+      { bg: "linear-gradient(135deg,#ef4444,#b91c1c)", border: "#fca5a5", text: "#ffffff" }
+    ];
+
+    var SPINAROO_QUESTION_BANK = [
+      { cat: "Science", type: "tf", q: "Water expands when it freezes into ice.", opts: ["True", "False"], ans: 0 },
+      { cat: "Science", type: "yn", q: "Does sound travel faster in water than in air?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Science", type: "mc", q: "What is the chemical symbol for Gold?", opts: ["Gd", "Au", "Ag", "Go"], ans: 1 },
+      { cat: "Science", type: "tf", q: "Humans have more bones as adults than as babies.", opts: ["True", "False"], ans: 1 },
+      { cat: "Science", type: "mc", q: "Which gas do plants absorb for photosynthesis?", opts: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Helium"], ans: 2 },
+      { cat: "Science", type: "yn", q: "Is the Earth's inner core solid metal?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "History", type: "tf", q: "The Great Wall of China is older than the Eiffel Tower.", opts: ["True", "False"], ans: 0 },
+      { cat: "History", type: "yn", q: "Did the Apollo 11 moon landing happen in 1969?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "History", type: "mc", q: "Which ancient civilization built Machu Picchu?", opts: ["Maya", "Aztec", "Inca", "Roman"], ans: 2 },
+      { cat: "History", type: "tf", q: "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.", opts: ["True", "False"], ans: 0 },
+      { cat: "History", type: "mc", q: "In what year did the Titanic sink?", opts: ["1905", "1912", "1918", "1923"], ans: 1 },
+      { cat: "History", type: "yn", q: "Was George Washington the first President of the United States?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Pop Culture", type: "tf", q: "Mickey Mouse's original name was Mortimer Mouse.", opts: ["True", "False"], ans: 0 },
+      { cat: "Pop Culture", type: "yn", q: "Was Toy Story the first full-length computer-animated feature film?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Pop Culture", type: "mc", q: "Which superhero is known as the Caped Crusader?", opts: ["Superman", "Batman", "Spider-Man", "Iron Man"], ans: 1 },
+      { cat: "Pop Culture", type: "mc", q: "What color is Mario's cap in Super Mario?", opts: ["Blue", "Green", "Red", "Yellow"], ans: 2 },
+      { cat: "Pop Culture", type: "tf", q: "Pikachu is a Water-type Pokémon.", opts: ["True", "False"], ans: 1 },
+      { cat: "Pop Culture", type: "yn", q: "Did The Beatles come from Liverpool, England?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Geography", type: "tf", q: "Australia is both a country and a continent.", opts: ["True", "False"], ans: 0 },
+      { cat: "Geography", type: "yn", q: "Is the Nile River located in Africa?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Geography", type: "mc", q: "Which is the largest ocean on Earth?", opts: ["Atlantic", "Indian", "Pacific", "Arctic"], ans: 2 },
+      { cat: "Geography", type: "mc", q: "What is the capital city of Japan?", opts: ["Osaka", "Kyoto", "Seoul", "Tokyo"], ans: 3 },
+      { cat: "Geography", type: "tf", q: "Mount Everest is the tallest mountain above sea level.", opts: ["True", "False"], ans: 0 },
+      { cat: "Geography", type: "yn", q: "Does Canada have more lakes than the rest of the world combined?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Sports", type: "tf", q: "A standard soccer match has 11 players per team on the field.", opts: ["True", "False"], ans: 0 },
+      { cat: "Sports", type: "yn", q: "Is a basketball hoop 10 feet high in the NBA?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Sports", type: "mc", q: "How many rings are on the Olympic flag?", opts: ["4", "5", "6", "7"], ans: 1 },
+      { cat: "Sports", type: "mc", q: "In bowling, what is three strikes in a row called?", opts: ["Eagle", "Turkey", "Spare", "Strikeout"], ans: 1 },
+      { cat: "Sports", type: "tf", q: "In tennis, a score of zero is called 'Love'.", opts: ["True", "False"], ans: 0 },
+      { cat: "Sports", type: "yn", q: "Are there 9 innings in a standard Major League Baseball game?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Animals", type: "tf", q: "Octopuses have three hearts.", opts: ["True", "False"], ans: 0 },
+      { cat: "Animals", type: "yn", q: "Can penguins fly in the air?", opts: ["Yes", "No"], ans: 1 },
+      { cat: "Animals", type: "mc", q: "Which mammal is capable of true sustained flight?", opts: ["Flying Squirrel", "Bat", "Sugar Glider", "Penguin"], ans: 1 },
+      { cat: "Animals", type: "mc", q: "What is a group of lions called?", opts: ["Pack", "Herd", "Pride", "Flock"], ans: 2 },
+      { cat: "Animals", type: "tf", q: "A group of flamingos is called a flamboyance.", opts: ["True", "False"], ans: 0 },
+      { cat: "Animals", type: "yn", q: "Do dolphins sleep with one eye open?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Food & Fun", type: "tf", q: "Peanuts grow underground rather than on trees.", opts: ["True", "False"], ans: 0 },
+      { cat: "Food & Fun", type: "yn", q: "Is a tomato botanically classified as a fruit?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Food & Fun", type: "mc", q: "Which country is the origin of pizza Margherita?", opts: ["France", "Spain", "Italy", "Greece"], ans: 2 },
+      { cat: "Food & Fun", type: "mc", q: "What is the main ingredient in guacamole?", opts: ["Avocado", "Cucumber", "Zucchini", "Peas"], ans: 0 },
+      { cat: "Food & Fun", type: "tf", q: "Honey is the only natural food that practically never spoils.", opts: ["True", "False"], ans: 0 },
+      { cat: "Food & Fun", type: "yn", q: "Does a standard Rubik's Cube have 6 faces?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Space & Tech", type: "tf", q: "The Sun is a star.", opts: ["True", "False"], ans: 0 },
+      { cat: "Space & Tech", type: "yn", q: "Is Mars often called the Red Planet?", opts: ["Yes", "No"], ans: 0 },
+      { cat: "Space & Tech", type: "mc", q: "Which planet in our solar system has the most prominent rings?", opts: ["Mars", "Venus", "Saturn", "Mercury"], ans: 2 },
+      { cat: "Space & Tech", type: "mc", q: "What does 'HTTP' stand for on the web?", opts: ["HyperText Transfer Protocol", "High Tech Text Page", "Home Tool Transfer Path", "Host Terminal Type Port"], ans: 0 },
+      { cat: "Space & Tech", type: "tf", q: "A day on Venus is longer than a year on Venus.", opts: ["True", "False"], ans: 0 },
+      { cat: "Space & Tech", type: "yn", q: "Was the Moon the first celestial body humans walked on?", opts: ["Yes", "No"], ans: 0 }
+    ];
+
+    var spinarooState = {
+      cells: [],
+      players: [],
+      currentTurnIdx: 0,
+      activeCellIdx: -1,
+      busy: false,
+      roundComplete: false,
+      winCells: [],
+      winPattern: "row4",
+      roundPoints: 5000
+    };
+
+    function syncDetailSpinarooPatternButtonsUI(pat) {
+      var isZig = (pat === "zigzag");
+      var bRow = document.getElementById("detail-spinaroo-pat-row4");
+      var bZig = document.getElementById("detail-spinaroo-pat-zigzag");
+      if (bRow) {
+        bRow.classList.toggle("btn-3d-metallic-amber", !isZig);
+        bRow.classList.toggle("btn-3d-metallic-slate", isZig);
+      }
+      if (bZig) {
+        bZig.classList.toggle("btn-3d-metallic-amber", isZig);
+        bZig.classList.toggle("btn-3d-metallic-slate", !isZig);
+      }
+    }
+
+    function setDetailSpinarooPattern(pat) {
+      var clean = (pat === "zigzag") ? "zigzag" : "row4";
+      if (typeof detailDraft === "object" && detailDraft) detailDraft.spinarooPattern = clean;
+      syncDetailSpinarooPatternButtonsUI(clean);
+    }
+
+    function initSpinarooRound(resetBoard) {
+      var roster = (Array.isArray(sessionScores) && sessionScores.length > 0)
+        ? sessionScores
+        : [{ name: "Player 1", points: 0, characterIdx: 0 }];
+      spinarooState.players = roster.map(function(p, idx) {
+        var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
+        var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
+        var styleObj = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES.length)
+          ? PARADE_PLAYER_STYLES[(Number(charIdx) || 0) % PARADE_PLAYER_STYLES.length]
+          : null;
+        return {
+          name: p.name || ("Player " + (idx + 1)),
+          characterIdx: charIdx,
+          outfitId: outfitId,
+          isPet: Boolean(styleObj && styleObj.petKind),
+          color: SPINAROO_PLAYER_COLORS[idx % SPINAROO_PLAYER_COLORS.length]
+        };
+      });
+      spinarooState.winPattern = (gameState.spinarooPattern === "zigzag") ? "zigzag" : "row4";
+      spinarooState.roundPoints = gameState.pointsPerRound || pickRandomCardPoints();
+      if (resetBoard || !spinarooState.cells || spinarooState.cells.length !== 16) {
+        spinarooState.currentTurnIdx = 0;
+        spinarooState.activeCellIdx = -1;
+        spinarooState.busy = false;
+        spinarooState.roundComplete = false;
+        spinarooState.winCells = [];
+        var pool = SPINAROO_QUESTION_BANK.slice();
+        for (var i = pool.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+        }
+        spinarooState.cells = [];
+        for (var c = 0; c < 16; c++) {
+          var qObj = pool[c % pool.length];
+          var catObj = SPINAROO_CATEGORIES.find(function(x) { return x.id === qObj.cat; }) || SPINAROO_CATEGORIES[c % SPINAROO_CATEGORIES.length];
+          spinarooState.cells.push({
+            idx: c,
+            cat: catObj.id,
+            icon: catObj.icon,
+            grad: catObj.grad,
+            question: qObj,
+            ownerIdx: -1
+          });
+        }
+      }
+    }
+
+    function playSpinarooSound(kind) {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        if (kind === "spin") {
+          var o = ctx.createOscillator();
+          var g = ctx.createGain();
+          o.type = "triangle";
+          o.frequency.setValueAtTime(320, now);
+          o.frequency.exponentialRampToValueAtTime(740, now + 0.16);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.19);
+        } else if (kind === "drumroll") {
+          for (var d = 0; d < 7; d++) {
+            var od = ctx.createOscillator();
+            var gd = ctx.createGain();
+            od.type = "triangle";
+            od.frequency.setValueAtTime(140 + d * 14, now + d * 0.068);
+            gd.gain.setValueAtTime(0.07, now + d * 0.068);
+            gd.gain.exponentialRampToValueAtTime(0.001, now + d * 0.068 + 0.055);
+            od.connect(gd); gd.connect(ctx.destination);
+            od.start(now + d * 0.068); od.stop(now + d * 0.068 + 0.06);
+          }
+        } else if (kind === "wrong") {
+          var ow = ctx.createOscillator();
+          var gw = ctx.createGain();
+          ow.type = "sawtooth";
+          ow.frequency.setValueAtTime(220, now);
+          ow.frequency.exponentialRampToValueAtTime(130, now + 0.25);
+          gw.gain.setValueAtTime(0.08, now);
+          gw.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          ow.connect(gw); gw.connect(ctx.destination);
+          ow.start(now); ow.stop(now + 0.27);
+        }
+      } catch (e) {}
+    }
+
+    function checkSpinarooWinForPlayer(ownerIdx) {
+      var cells = spinarooState.cells;
+      // 1. Check 4-in-a-row lines (horizontal, vertical, diagonal)
+      var lines = [
+        [0,1,2,3],[4,5,6,7],[8,9,10,11],[12,13,14,15],
+        [0,4,8,12],[1,5,9,13],[2,6,10,14],[3,7,11,15],
+        [0,5,10,15],[3,6,9,12]
+      ];
+      for (var i = 0; i < lines.length; i++) {
+        var pat = lines[i];
+        if (pat.every(function(idx) { return cells[idx] && cells[idx].ownerIdx === ownerIdx; })) {
+          return pat;
+        }
+      }
+      // 2. Check any 4+ orthogonally touching squares (2x2 square, L, T, S/Z, etc.)
+      var visited = {};
+      for (var start = 0; start < 16; start++) {
+        if (visited[start] || !cells[start] || cells[start].ownerIdx !== ownerIdx) continue;
+        var queue = [start];
+        var comp = [];
+        visited[start] = true;
+        while (queue.length > 0) {
+          var cur = queue.shift();
+          comp.push(cur);
+          var r = Math.floor(cur / 4);
+          var c = cur % 4;
+          var neighbors = [];
+          if (r > 0) neighbors.push(cur - 4);
+          if (r < 3) neighbors.push(cur + 4);
+          if (c > 0) neighbors.push(cur - 1);
+          if (c < 3) neighbors.push(cur + 1);
+          for (var n = 0; n < neighbors.length; n++) {
+            var nb = neighbors[n];
+            if (!visited[nb] && cells[nb] && cells[nb].ownerIdx === ownerIdx) {
+              visited[nb] = true;
+              queue.push(nb);
+            }
+          }
+        }
+        if (comp.length >= 4) {
+          return comp.slice(0, 4);
+        }
+      }
+      return null;
+    }
+
+    function renderSpinarooCardSurface() {
+      if (!spinarooState.cells || spinarooState.cells.length !== 16) initSpinarooRound(true);
+      var curP = spinarooState.players[spinarooState.currentTurnIdx] || { name: "Player 1", color: SPINAROO_PLAYER_COLORS[0] };
+      var isZig = (spinarooState.winPattern === "zigzag");
+      var cellsHtml = spinarooState.cells.map(function(cell, idx) {
+        var isClaimed = cell.ownerIdx >= 0;
+        var owner = isClaimed ? spinarooState.players[cell.ownerIdx] : null;
+        var isWin = spinarooState.winCells.indexOf(idx) >= 0;
+        var claimedStyle = owner ? ('background:' + owner.color.bg + ';border:2px solid ' + owner.color.border + ';color:' + owner.color.text + ';') : '';
+        return (
+          '<div class="spinaroo-slot' + (isWin ? ' spinaroo-win-cell' : '') + '">' +
+            '<span class="spinaroo-pin-top" aria-hidden="true"></span>' +
+            '<button type="button" id="spinaroo-cell-' + idx + '" onclick="handleSpinarooCardClick(' + idx + ')" class="spinaroo-card-btn' + (isClaimed ? ' is-claimed' : '') + '" ' + (isClaimed || spinarooState.roundComplete ? 'disabled' : '') + ' aria-label="' + escapeHtml(cell.cat) + '">' +
+              '<div class="spinaroo-face spinaroo-face-front setup-game-card-surface">' +
+                '<span class="text-xl sm:text-2xl leading-none">' + cell.icon + '</span>' +
+                '<span class="text-[9.5px] sm:text-[11px] font-black text-white text-center leading-tight mt-1 px-0.5 line-clamp-2">' + escapeHtml(cell.cat) + '</span>' +
+                '<span class="mt-1 px-1.5 py-0.2 rounded-full bg-slate-950/60 border border-cyan-300/45 text-[7.5px] font-black text-cyan-200 uppercase tracking-wider">Spin</span>' +
+              '</div>' +
+              '<div class="spinaroo-face spinaroo-face-back" style="' + claimedStyle + '">' +
+                (function() {
+                  if (!owner) return '<span class="text-base sm:text-xl leading-none font-black">&#10003;</span>';
+                  var charMarkup = (typeof buildParadeCharacterPreviewSvg === "function")
+                    ? buildParadeCharacterPreviewSvg(owner.characterIdx || 0, owner.outfitId || "casual", true)
+                    : '<span class="text-base sm:text-xl leading-none font-black">&#10003;</span>';
+                  var animCls = owner.isPet ? 'spinaroo-pet-nap' : 'spinaroo-char-bob';
+                  var zzzHtml = owner.isPet ? '<span class="spinaroo-pet-zzz" aria-hidden="true">Zzz</span>' : '';
+                  return '<div class="spinaroo-claimed-char">' +
+                    '<div class="w-full h-full ' + animCls + '">' + charMarkup + '</div>' +
+                    zzzHtml +
+                  '</div>';
+                })() +
+                '<span class="text-[9px] sm:text-[11px] font-black text-center leading-tight truncate max-w-full px-1">' + escapeHtml(owner ? owner.name : '') + '</span>' +
+              '</div>' +
+            '</button>' +
+            '<span class="spinaroo-pin-bottom" aria-hidden="true"></span>' +
+          '</div>'
+        );
+      }).join("");
+
+      return (
+        '<div class="w-full space-y-2.5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-900/90 border border-cyan-400/45 text-white shadow-lg">' +
+            '<div class="flex items-center gap-2 flex-wrap">' +
+              '<span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-black text-[11px] uppercase tracking-wider">🪩 Spinaroo!<sup class="fcp-c-mark">&copy;</sup></span>' +
+              '<span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-[10px] font-black text-cyan-200 uppercase">Round ' + (gameState.currentRound || 1) + ' of ' + (gameState.totalRounds || 5) + '</span>' +
+              '<span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-[10px] font-black text-amber-200 uppercase">' + (isZig ? '⚡ Zigzag Grand Champion' : '4-in-a-Row') + '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-1.5 ml-auto">' +
+              '<button type="button" onclick="openGameDetailModal(\'spinaroo\', false)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10.5px] font-black uppercase tracking-wider cursor-pointer"><i class="fa-solid fa-sliders mr-1"></i>Setup</button>' +
+              '<button type="button" onclick="shareFlipChatPlay(\'spinaroo\')" class="btn-3d-metallic-purple px-2.5 py-1 rounded-xl text-[10.5px] font-black uppercase tracking-wider cursor-pointer"><i class="fa-solid fa-share-nodes mr-1"></i>Share</button>' +
+            '</div>' +
+          '</div>' +
+          '<div id="spinaroo-turn-banner" class="px-3 py-1.5 rounded-xl bg-slate-950/85 border border-cyan-400/40 text-center text-xs sm:text-sm font-black text-cyan-100">' +
+            '👉 <span style="color:#fde047;">' + escapeHtml(curP.name) + '</span>&#39;s Turn! Pick a category card to spin &amp; answer!' +
+          '</div>' +
+          '<div class="spinaroo-silver-frame">' +
+            '<div class="spinaroo-inner-stage">' +
+              '<div id="spinaroo-board-grid" class="spinaroo-board-grid">' + cellsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+
+    function handleSpinarooCardClick(cellIdx) {
+      if (!isSpinarooActive() || spinarooState.busy || spinarooState.roundComplete) return;
+      var cell = spinarooState.cells[cellIdx];
+      if (!cell || cell.ownerIdx >= 0) return;
+      unlockAudioOnGesture();
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
+      spinarooState.busy = true;
+      spinarooState.activeCellIdx = cellIdx;
+      playSpinarooSound("spin");
+      var btn = document.getElementById("spinaroo-cell-" + cellIdx);
+      if (btn) btn.classList.add("is-spinning-open");
+      setTimeout(function() {
+        if (btn) btn.classList.remove("is-spinning-open");
+        openSpinarooQuestionOverlay(cell);
+      }, 360);
+    }
+
+    function dockRealClockomizerToSpinarooModal(intoModal) {
+      var svg = document.getElementById("twin-bell-clock-svg");
+      var spinarooSlot = document.getElementById("spinaroo-mini-clock-svg-slot");
+      var homeTiltWrap = document.querySelector("#twin-bell-clock-wrapper .clock-3d-tilt-wrap");
+      if (!svg) return;
+      if (intoModal && spinarooSlot) {
+        if (typeof dockClockomizerHome === "function") dockClockomizerHome(false);
+        if (svg.parentNode !== spinarooSlot) {
+          spinarooSlot.appendChild(svg);
+        }
+      } else if (!intoModal && homeTiltWrap && svg.parentNode !== homeTiltWrap) {
+        homeTiltWrap.appendChild(svg);
+      }
+    }
+
+    function openSpinarooQuestionOverlay(cell) {
+      var overlay = document.getElementById("spinaroo-question-overlay");
+      if (!overlay || !cell || !cell.question) {
+        spinarooState.busy = false;
+        return;
+      }
+      var curP = spinarooState.players[spinarooState.currentTurnIdx] || { name: "Player 1" };
+      var qObj = cell.question;
+      var typeLbl = qObj.type === "tf" ? "True / False" : (qObj.type === "yn" ? "Yes / No" : "Multiple Choice");
+      var catEl = document.getElementById("spinaroo-q-cat-pill");
+      var typeEl = document.getElementById("spinaroo-q-type-pill");
+      var pEl = document.getElementById("spinaroo-q-player-pill");
+      var qEl = document.getElementById("spinaroo-q-text");
+      var optsEl = document.getElementById("spinaroo-q-options");
+      if (catEl) catEl.innerText = cell.icon + " " + cell.cat;
+      if (typeEl) typeEl.innerText = typeLbl;
+      if (pEl) pEl.innerText = curP.name;
+      if (qEl) qEl.innerText = qObj.q;
+      if (optsEl) {
+        optsEl.innerHTML = qObj.opts.map(function(opt, idx) {
+          var cls = qObj.opts.length === 2
+            ? (idx === 0 ? "btn-3d-metallic-emerald" : "btn-3d-metallic-red")
+            : "btn-3d-metallic-blue";
+          return '<button type="button" onclick="submitSpinarooAnswer(' + idx + ')" class="' + cls + ' w-full min-h-[54px] px-4 py-3 rounded-2xl font-black text-sm sm:text-base cursor-pointer select-none">' +
+            escapeHtml(opt) +
+          '</button>';
+        }).join("");
+      }
+      overlay.classList.remove("hidden");
+      dockRealClockomizerToSpinarooModal(true);
+      if (gameState && gameState.enabled && !isRoundOrWinnerModalOpen() && typeof resetBombTimer === "function") {
+        resetBombTimer(true);
+      } else if (typeof updateBombUI === "function") {
+        updateBombUI();
+      }
+    }
+
+    function cancelSpinarooQuestionOverlay() {
+      var overlay = document.getElementById("spinaroo-question-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      dockRealClockomizerToSpinarooModal(false);
+      if (typeof pauseBombTimerSilently === "function") pauseBombTimerSilently();
+      spinarooState.busy = false;
+      spinarooState.activeCellIdx = -1;
+    }
+
+    function handleSpinarooTimeout() {
+      if (!isSpinarooActive() || spinarooState.roundComplete) return;
+      var overlay = document.getElementById("spinaroo-question-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      dockRealClockomizerToSpinarooModal(false);
+      var cellIdx = spinarooState.activeCellIdx;
+      var cell = spinarooState.cells[cellIdx];
+      var turnIdx = spinarooState.currentTurnIdx;
+      var curP = spinarooState.players[turnIdx] || { name: "Player 1" };
+      var catName = cell ? cell.cat : "Question";
+      spinarooState.currentTurnIdx = (turnIdx + 1) % Math.max(1, spinarooState.players.length);
+      spinarooState.activeCellIdx = -1;
+      renderTopicCards();
+      showSpinarooFeedbackModal(false, curP.name, catName, function() {
+        spinarooState.busy = false;
+        if (!isSpinarooActive()) return;
+        if (spinarooState.players.length >= 2 && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("spinaroo", {
+            prevMsg: "⏰ Time's up for " + curP.name + "!",
+            prevWarn: true
+          });
+        }
+      });
+    }
+
+    function showSpinarooFeedbackModal(isCorrect, playerName, categoryName, onDone) {
+      var modal = document.getElementById("spinaroo-feedback-modal");
+      var card = document.getElementById("spinaroo-feedback-card");
+      var iconEl = document.getElementById("spinaroo-feedback-icon");
+      var titleEl = document.getElementById("spinaroo-feedback-title");
+      var bodyEl = document.getElementById("spinaroo-feedback-body");
+      if (!modal || !card) {
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      if (isCorrect) {
+        card.className = "relative w-full max-w-sm rounded-3xl p-5 sm:p-6 text-center text-white shadow-2xl z-10 space-y-2.5 border-2";
+        card.style.background = "linear-gradient(180deg, #065f46 0%, #042f2e 55%, #020617 100%)";
+        card.style.borderColor = "#34d399";
+        card.style.boxShadow = "0 20px 50px rgba(16, 185, 129, 0.45)";
+        if (iconEl) iconEl.textContent = "🎉";
+        if (titleEl) titleEl.textContent = "Right Answer!";
+        if (bodyEl) bodyEl.textContent = playerName + " claimed " + categoryName + "!";
+      } else {
+        card.className = "relative w-full max-w-sm rounded-3xl p-5 sm:p-6 text-center text-white shadow-2xl z-10 space-y-2.5 border-2";
+        card.style.background = "linear-gradient(180deg, #9f1239 0%, #450a0a 55%, #020617 100%)";
+        card.style.borderColor = "#fb7185";
+        card.style.boxShadow = "0 20px 50px rgba(244, 63, 94, 0.5)";
+        if (iconEl) iconEl.textContent = "❌";
+        if (titleEl) titleEl.textContent = "Wrong Answer!";
+        if (bodyEl) bodyEl.textContent = "Not quite, " + playerName + "! Next player up...";
+      }
+      modal.classList.remove("hidden");
+      setTimeout(function() {
+        modal.classList.add("hidden");
+        if (typeof onDone === "function") onDone();
+      }, 1500);
+    }
+
+    function submitSpinarooAnswer(choiceIdx) {
+      var overlay = document.getElementById("spinaroo-question-overlay");
+      if (overlay) overlay.classList.add("hidden");
+      dockRealClockomizerToSpinarooModal(false);
+      if (typeof pauseBombTimerSilently === "function") pauseBombTimerSilently();
+      var cellIdx = spinarooState.activeCellIdx;
+      var cell = spinarooState.cells[cellIdx];
+      if (!cell || !cell.question) {
+        spinarooState.busy = false;
+        return;
+      }
+      var isCorrect = (choiceIdx === cell.question.ans);
+      var turnIdx = spinarooState.currentTurnIdx;
+      var curP = spinarooState.players[turnIdx] || { name: "Player 1" };
+
+      playSpinarooSound("drumroll");
+      var cardBtn = document.getElementById("spinaroo-cell-" + cellIdx);
+      if (cardBtn) cardBtn.classList.add("is-drumroll");
+
+      setTimeout(function() {
+        if (cardBtn) cardBtn.classList.remove("is-drumroll");
+        if (isCorrect) {
+          cell.ownerIdx = turnIdx;
+          if (typeof playRoundCelebrationSound === "function") playRoundCelebrationSound();
+          var winPat = checkSpinarooWinForPlayer(turnIdx);
+          if (winPat) {
+            spinarooState.winCells = winPat;
+            spinarooState.roundComplete = true;
+            spinarooState.busy = false;
+            renderTopicCards();
+            var found = findPlayerRecordByName(curP.name);
+            var pts = spinarooState.roundPoints || 5000;
+            if (found && found.player) {
+              found.player.points = (parseInt(found.player.points, 10) || 0) + pts;
+            }
+            try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+            renderLeaderboardTicker();
+            showSpinarooFeedbackModal(true, curP.name, cell.cat, function() {
+              if (!isSpinarooActive()) return;
+              if (typeof openRoundWinnerModal === "function") {
+                openRoundWinnerModal("🪩 Spinaroo! " + curP.name + " Wins Round " + (gameState.currentRound || 1) + "!");
+              }
+            });
+            return;
+          }
+          var anyOpen = spinarooState.cells.some(function(c) { return c.ownerIdx < 0; });
+          if (!anyOpen) {
+            spinarooState.roundComplete = true;
+            spinarooState.busy = false;
+            renderTopicCards();
+            showSpinarooFeedbackModal(true, curP.name, cell.cat, function() {
+              if (!isSpinarooActive()) return;
+              if (typeof openRoundWinnerModal === "function") {
+                openRoundWinnerModal("🪩 Spinaroo! Round " + (gameState.currentRound || 1) + " Complete!");
+              }
+            });
+            return;
+          }
+        } else {
+          playSpinarooSound("wrong");
+        }
+
+        spinarooState.currentTurnIdx = (turnIdx + 1) % Math.max(1, spinarooState.players.length);
+        spinarooState.activeCellIdx = -1;
+        renderTopicCards();
+
+        showSpinarooFeedbackModal(isCorrect, curP.name, cell.cat, function() {
+          spinarooState.busy = false;
+          if (!isSpinarooActive()) return;
+          if (spinarooState.players.length >= 2 && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+            openUniversalPassPlayModal("spinaroo", {
+              prevMsg: isCorrect
+                ? ("🪩 " + curP.name + " claimed " + cell.cat + "!")
+                : ("❌ " + curP.name + " missed " + cell.cat + "!"),
+              prevWarn: !isCorrect
+            });
+          }
+        });
+      }, 580);
     }
 
     function renderTopicCards() {
@@ -45936,6 +47119,12 @@
         drawBaskarooCanvas();
         startBaskarooLoop();
         updateBaskarooControlsUI();
+        return;
+      }
+
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) {
+        grid.className = "w-full max-w-3xl py-1 flex-grow flex items-center justify-center mx-auto";
+        grid.innerHTML = renderSpinarooCardSurface();
         return;
       }
 
@@ -46576,6 +47765,7 @@
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
       var bkActive = isBaskarooActive();
+      var spActive = (typeof isSpinarooActive === "function") && isSpinarooActive();
       var pActive = isPuzzlarooActive();
       var knockSyncResult = null;
       var knockStartedFresh = false;
@@ -46709,6 +47899,12 @@
         } else {
           showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
         }
+      } else if (spActive) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("spinaroo");
+        } else {
+          showToast("🪩 Spinaroo! Pick a category card on the silver frame to spin & claim 4 in a row!", "success", 3400);
+        }
       } else if (pActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           cardGamePassState.turnIdx = 0;
@@ -46798,6 +47994,7 @@
 
       var loopHtml = itemsHtml + itemsHtml + itemsHtml;
       tickers.forEach(function(el) { el.innerHTML = loopHtml; });
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("scores");
     }
 
     function persistFavoritesState() {
@@ -47852,6 +49049,9 @@
         "mazaroo-pass-play-modal",
         "bouncaroo-pass-play-modal",
         "universal-pass-play-modal",
+        "spinaroo-question-overlay",
+        "spinaroo-feedback-modal",
+        "online-room-modal",
         "share-app-modal",
         "round-winner-modal",
         "winner-celebration-modal",
@@ -48085,6 +49285,7 @@
           var isMobileLandscape = isLandscape && h <= 560 && w <= 1024;
           isCompactMobile = isMobilePortrait || isMobileLandscape;
           var rActive = typeof isRickarooActive === "function" && isRickarooActive();
+          var spActive = Boolean(typeof isSpinarooActive === "function" && isSpinarooActive());
           var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
           mActive = typeof isMazarooActive === "function" && isMazarooActive();
           var bActive = typeof isBouncarooActive === "function" && isBouncarooActive();
@@ -48108,6 +49309,7 @@
           root.classList.toggle("vp-baskaroo-active", Boolean(bkActive));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
+          root.classList.toggle("vp-spinaroo-active", Boolean(spActive));
           root.classList.toggle("menu-is-collapsed", Boolean(isTopMenuCollapsed));
         }
       } catch (e) {}
@@ -48326,6 +49528,439 @@
         });
       });
     }
+
+    // =========================================================
+    // FIREBASE ONLINE ROOM & TOPICAROO REAL-TIME SYNC
+    // =========================================================
+    function getOnlineRoomState() {
+      if (!window.__fcpOnlineRoomState) {
+        window.__fcpOnlineRoomState = {
+          active: false,
+          roomCode: "",
+          isHost: false,
+          uid: "",
+          nickname: "",
+          applyingRemote: false,
+          syncTimer: null,
+          lastSyncedHash: ""
+        };
+      }
+      return window.__fcpOnlineRoomState;
+    }
+
+    function setOnlineRoomError(msg) {
+      var errEl = document.getElementById("online-room-error");
+      if (!errEl) return;
+      if (msg) {
+        errEl.textContent = msg;
+        errEl.classList.remove("hidden");
+      } else {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+    }
+
+    function updateOnlineRoomUI(roomData) {
+      var setupView = document.getElementById("online-room-setup-view");
+      var activeView = document.getElementById("online-room-active-view");
+      var codeEl = document.getElementById("online-room-code-display");
+      var roleBadge = document.getElementById("online-role-badge");
+      var playersListEl = document.getElementById("online-room-players-list");
+      var headerDot = document.getElementById("header-online-dot");
+      var headerLabel = document.getElementById("header-online-label");
+
+      var state = getOnlineRoomState();
+      if (state.active) {
+        if (setupView) setupView.classList.add("hidden");
+        if (activeView) activeView.classList.remove("hidden");
+        if (codeEl) codeEl.textContent = state.roomCode || "----";
+        if (roleBadge) roleBadge.textContent = state.isHost ? "Host" : "Joined";
+        if (headerDot) {
+          headerDot.classList.remove("bg-cyan-300");
+          headerDot.classList.add("bg-emerald-400");
+        }
+        if (headerLabel) headerLabel.textContent = "Online Room: " + state.roomCode;
+      } else {
+        if (setupView) setupView.classList.remove("hidden");
+        if (activeView) activeView.classList.add("hidden");
+        if (headerDot) {
+          headerDot.classList.remove("bg-emerald-400");
+          headerDot.classList.add("bg-cyan-300");
+        }
+        if (headerLabel) headerLabel.textContent = "Click Here to Play Together Online";
+      }
+
+      if (playersListEl) {
+        var list = (roomData && Array.isArray(roomData.players)) ? roomData.players : sessionScores;
+        if (!Array.isArray(list) || list.length === 0) {
+          playersListEl.innerHTML = '<div class="text-xs text-slate-400 italic">No players synced yet.</div>';
+        } else {
+          playersListEl.innerHTML = list.map(function(p) {
+            return '<div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs">' +
+              '<span class="font-bold text-white truncate">' + escapeHtml(String((p && p.name) || "Player")) + '</span>' +
+              '<span class="font-mono font-black text-cyan-300 shrink-0">' + Number((p && p.points) || 0).toLocaleString() + ' pts</span>' +
+            '</div>';
+          }).join("");
+        }
+      }
+    }
+
+    function setOnlineRoomModeTab(mode) {
+      var isJoin = mode === "join";
+      var hostTab = document.getElementById("online-mode-host-tab");
+      var joinTab = document.getElementById("online-mode-join-tab");
+      var hostPanel = document.getElementById("online-host-panel");
+      var joinPanel = document.getElementById("online-join-panel");
+
+      if (hostTab) {
+        hostTab.className = (isJoin ? "btn-3d-metallic-slate" : "btn-3d-metallic-emerald") +
+          " min-h-[42px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5";
+      }
+      if (joinTab) {
+        joinTab.className = (isJoin ? "btn-3d-metallic-blue" : "btn-3d-metallic-slate") +
+          " min-h-[42px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5";
+      }
+      if (hostPanel) hostPanel.classList.toggle("hidden", isJoin);
+      if (joinPanel) joinPanel.classList.toggle("hidden", !isJoin);
+
+      if (isJoin) {
+        var codeInput = document.getElementById("online-join-code-input");
+        if (codeInput) setTimeout(function() { codeInput.focus(); }, 40);
+      }
+    }
+
+    function selectOnlineGuestSignIn() {
+      setOnlineRoomError("");
+      var badge = document.getElementById("online-google-signedin-badge");
+      if (badge) badge.classList.add("hidden");
+      var nickInput = document.getElementById("online-nickname-input");
+      if (nickInput) {
+        nickInput.readOnly = false;
+        nickInput.focus();
+      }
+    }
+
+    async function handleOnlineGoogleSignIn() {
+      setOnlineRoomError("");
+      if (!window.FCPFirebase || typeof window.FCPFirebase.signInWithGoogle !== "function") {
+        setOnlineRoomError("Firebase SDK is still loading. Please try again.");
+        return;
+      }
+      var gBtn = document.getElementById("online-google-signin-btn");
+      if (gBtn) gBtn.disabled = true;
+      try {
+        var res = await window.FCPFirebase.signInWithGoogle();
+        var nickInput = document.getElementById("online-nickname-input");
+        if (nickInput && res && res.nickname) {
+          nickInput.value = res.nickname;
+        }
+        var badge = document.getElementById("online-google-signedin-badge");
+        var badgeText = document.getElementById("online-google-signedin-text");
+        if (badge) badge.classList.remove("hidden");
+        if (badgeText) badgeText.textContent = "Google: " + (res.nickname || "Signed In");
+        if (typeof showToast === "function") showToast("Signed in with Google as " + res.nickname + "!", "success");
+      } catch (err) {
+        setOnlineRoomError((err && err.message) ? err.message : "Google Sign-In could not complete.");
+      } finally {
+        if (gBtn) gBtn.disabled = false;
+      }
+    }
+
+    async function handleOnlineSignOutToGuest() {
+      if (window.FCPFirebase && typeof window.FCPFirebase.signOutFirebaseUser === "function") {
+        try { await window.FCPFirebase.signOutFirebaseUser(); } catch (e) {}
+      }
+      selectOnlineGuestSignIn();
+    }
+
+    function openOnlineRoomModal() {
+      var modal = document.getElementById("online-room-modal");
+      if (!modal) return;
+      setOnlineRoomError("");
+      setOnlineRoomModeTab("host");
+      var nickInput = document.getElementById("online-nickname-input");
+      if (nickInput && !nickInput.value.trim()) {
+        var defaultNick = (Array.isArray(sessionScores) && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
+        nickInput.value = defaultNick;
+      }
+      updateOnlineRoomUI(null);
+      modal.classList.remove("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function closeOnlineRoomModal() {
+      var modal = document.getElementById("online-room-modal");
+      if (!modal) return;
+      modal.classList.add("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function buildOnlineSyncPayload() {
+      var card0 = (Array.isArray(currentTopics) && currentTopics[0]) ? currentTopics[0] : null;
+      var activeCard = card0 ? {
+        category: card0.category || "Fun",
+        text: card0.text || "",
+        points: Number(cardPointValues[0] || gameState.pointsPerRound || 1000) || 1000,
+        isLingo: Boolean(card0.isLingo),
+        words: card0.words || null
+      } : null;
+
+      var cleanPlayers = Array.isArray(sessionScores) ? sessionScores.slice(0, MAX_GAME_PLAYERS).map(function(p) {
+        return {
+          name: String((p && p.name) || "Player"),
+          points: Number((p && p.points) || 0) || 0,
+          characterIdx: Number((p && p.characterIdx) || 0) || 0
+        };
+      }) : [];
+
+      return {
+        activeCard: activeCard,
+        flipped: Boolean(Array.isArray(cardRevealedStates) && cardRevealedStates[0]),
+        timerEndTime: bombRunning ? (Number(bombEndTimestamp) || 0) : 0,
+        timerRunning: Boolean(bombRunning),
+        timerDuration: Number(bombDuration) || 30,
+        round: Number(gameState && gameState.currentRound) || 1,
+        totalRounds: Number(gameState && gameState.totalRounds) || 5,
+        players: cleanPlayers
+      };
+    }
+
+    function scheduleOnlineRoomSync(reason) {
+      var state = getOnlineRoomState();
+      if (!state.active || state.applyingRemote) return;
+      if (!window.FCPFirebase || typeof window.FCPFirebase.syncRoomState !== "function") return;
+      var payload = buildOnlineSyncPayload();
+      var nextHash = JSON.stringify(payload);
+      if (nextHash === state.lastSyncedHash) return;
+      state.lastSyncedHash = nextHash;
+
+      if (state.syncTimer) clearTimeout(state.syncTimer);
+      state.syncTimer = setTimeout(function() {
+        var cur = getOnlineRoomState();
+        if (!cur.active || cur.applyingRemote) return;
+        window.FCPFirebase.syncRoomState(payload).catch(function(err) {
+          console.warn("[FlipChatPlay Online Sync] Push failed:", err && err.message ? err.message : err);
+        });
+      }, 60);
+    }
+
+    function syncRemoteTimerFromEndTime(timerEndTime, timerRunning, timerDuration) {
+      if (typeof timerDuration === "number" && timerDuration > 0) {
+        bombDuration = timerDuration;
+      }
+      if (timerRunning && timerEndTime && timerEndTime > Date.now()) {
+        bombEndTimestamp = timerEndTime;
+        bombRemainingExact = Math.max(0, (bombEndTimestamp - Date.now()) / 1000);
+        bombRemaining = Math.ceil(bombRemainingExact);
+        if (!bombRunning) {
+          bombRunning = true;
+          bombLastTickWhole = bombRemaining;
+          bombLastHalfStep = Math.floor(bombRemainingExact * 2);
+          if (bombInterval) clearInterval(bombInterval);
+          bombInterval = setInterval(function() {
+            if (isRoundOrWinnerModalOpen()) {
+              pauseBombTimerSilently();
+              return;
+            }
+            var remSec = Math.max(0, (bombEndTimestamp - Date.now()) / 1000);
+            bombRemainingExact = remSec;
+            var newWhole = Math.ceil(remSec);
+            if (remSec <= 0) {
+              triggerBombExplosion();
+              return;
+            }
+            if (newWhole < bombLastTickWhole) {
+              bombLastTickWhole = newWhole;
+              bombRemaining = newWhole;
+              playAnticipationTick(newWhole);
+            }
+            updateBombUI();
+          }, 80);
+        }
+        updateBombUI();
+      } else {
+        if (bombRunning) {
+          bombRunning = false;
+          if (bombInterval) {
+            clearInterval(bombInterval);
+            bombInterval = null;
+          }
+        }
+        if (!timerEndTime) {
+          bombRemainingExact = bombDuration;
+          bombRemaining = bombDuration;
+        }
+        updateBombUI();
+      }
+    }
+
+    function handleOnlineRoomRemoteUpdate(roomData, roomCode) {
+      var state = getOnlineRoomState();
+      if (!roomData || !state.active) return;
+      state.applyingRemote = true;
+      try {
+        // 1. Update players & scores list
+        if (Array.isArray(roomData.players) && roomData.players.length > 0) {
+          sessionScores = roomData.players.slice(0, MAX_GAME_PLAYERS).map(function(p) {
+            return {
+              name: String((p && p.name) || "Player"),
+              points: Number((p && p.points) || 0) || 0,
+              characterIdx: Number((p && p.characterIdx) || 0) || 0
+            };
+          });
+          try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+          if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+        }
+
+        // 2. Update round number
+        var roundChanged = false;
+        if (typeof roomData.round === "number" && roomData.round >= 1 && gameState.currentRound !== roomData.round) {
+          gameState.currentRound = roomData.round;
+          roundChanged = true;
+        }
+        if (typeof roomData.totalRounds === "number" && roomData.totalRounds >= 1 && gameState.totalRounds !== roomData.totalRounds) {
+          gameState.totalRounds = roomData.totalRounds;
+          roundChanged = true;
+        }
+        if (roundChanged && typeof updateGameModeUI === "function") {
+          updateGameModeUI();
+        }
+
+        // 3. Update active Topicaroo card & flip state
+        var cardNeedsRender = false;
+        if (roomData.activeCard && typeof roomData.activeCard.text === "string") {
+          var cur0 = currentTopics && currentTopics[0];
+          if (!cur0 || cur0.text !== roomData.activeCard.text || cur0.category !== roomData.activeCard.category) {
+            currentTopics[0] = {
+              category: roomData.activeCard.category || "Fun",
+              text: roomData.activeCard.text,
+              isLingo: Boolean(roomData.activeCard.isLingo),
+              words: roomData.activeCard.words || null
+            };
+            cardPointValues[0] = Number(roomData.activeCard.points) || 1000;
+            cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
+            cardNeedsRender = true;
+          }
+        }
+        if (typeof roomData.flipped === "boolean" && Boolean(cardRevealedStates[0]) !== roomData.flipped) {
+          cardRevealedStates[0] = roomData.flipped;
+          cardNeedsRender = true;
+        }
+        if (cardNeedsRender && typeof renderTopicCards === "function") {
+          renderTopicCards();
+          if (cardRevealedStates[0] && currentTopics[0] && typeof translateThenTypeCard === "function") {
+            translateThenTypeCard(0, currentTopics[0], true);
+          }
+        }
+
+        // 4. Sync timerEndTime
+        syncRemoteTimerFromEndTime(
+          Number(roomData.timerEndTime) || 0,
+          Boolean(roomData.timerRunning),
+          Number(roomData.timerDuration) || bombDuration
+        );
+
+        state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
+        updateOnlineRoomUI(roomData);
+      } finally {
+        state.applyingRemote = false;
+      }
+    }
+
+    async function handleHostOnlineRoom() {
+      setOnlineRoomError("");
+      if (!window.FCPFirebase) {
+        setOnlineRoomError("Firebase SDK is still loading. Please try again.");
+        return;
+      }
+      var nickInput = document.getElementById("online-nickname-input");
+      var nickname = (nickInput && nickInput.value.trim()) || "Player 1";
+      var hostBtn = document.getElementById("online-host-btn");
+      if (hostBtn) hostBtn.disabled = true;
+      try {
+        var initial = buildOnlineSyncPayload();
+        var res = await window.FCPFirebase.hostRoom({
+          nickname: nickname,
+          initialState: initial,
+          onRoomUpdate: handleOnlineRoomRemoteUpdate
+        });
+        var state = getOnlineRoomState();
+        state.active = true;
+        state.roomCode = res.code;
+        state.isHost = true;
+        state.uid = res.uid;
+        state.nickname = res.nickname;
+        state.lastSyncedHash = JSON.stringify(initial);
+        updateOnlineRoomUI({ players: initial.players });
+        if (typeof showToast === "function") showToast("🌐 Hosted Online Room " + res.code + "!", "success");
+      } catch (err) {
+        setOnlineRoomError((err && err.message) ? err.message : "Could not host online room.");
+      } finally {
+        if (hostBtn) hostBtn.disabled = false;
+      }
+    }
+
+    async function handleJoinOnlineRoom() {
+      setOnlineRoomError("");
+      if (!window.FCPFirebase) {
+        setOnlineRoomError("Firebase SDK is still loading. Please try again.");
+        return;
+      }
+      var nickInput = document.getElementById("online-nickname-input");
+      var codeInput = document.getElementById("online-join-code-input");
+      var nickname = (nickInput && nickInput.value.trim()) || "Guest";
+      var code = (codeInput && codeInput.value.trim().toUpperCase()) || "";
+      var joinBtn = document.getElementById("online-join-btn");
+      if (joinBtn) joinBtn.disabled = true;
+      try {
+        var res = await window.FCPFirebase.joinRoom({
+          code: code,
+          nickname: nickname,
+          onRoomUpdate: handleOnlineRoomRemoteUpdate
+        });
+        var state = getOnlineRoomState();
+        state.active = true;
+        state.roomCode = res.code;
+        state.isHost = res.isHost;
+        state.uid = res.uid;
+        state.nickname = res.nickname;
+        if (res.roomData) {
+          handleOnlineRoomRemoteUpdate(res.roomData, res.code);
+        } else {
+          updateOnlineRoomUI(null);
+        }
+        if (typeof showToast === "function") showToast("🌐 Joined Online Room " + res.code + "!", "success");
+      } catch (err) {
+        setOnlineRoomError((err && err.message) ? err.message : "Could not join room.");
+      } finally {
+        if (joinBtn) joinBtn.disabled = false;
+      }
+    }
+
+    async function handleLeaveOnlineRoom() {
+      setOnlineRoomError("");
+      if (window.FCPFirebase && typeof window.FCPFirebase.leaveRoom === "function") {
+        await window.FCPFirebase.leaveRoom();
+      }
+      var state = getOnlineRoomState();
+      state.active = false;
+      state.roomCode = "";
+      state.isHost = false;
+      state.lastSyncedHash = "";
+      updateOnlineRoomUI(null);
+      if (typeof showToast === "function") showToast("Returned to single-device play.", "info");
+    }
+
+    function copyOnlineRoomCode() {
+      var code = getOnlineRoomState().roomCode;
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function() {
+          if (typeof showToast === "function") showToast("Copied room code: " + code, "success");
+        }).catch(function() {});
+      }
+    }
   </script>
+  <script type="module" src="./firebase.js"></script>
 </body>
 </html>
