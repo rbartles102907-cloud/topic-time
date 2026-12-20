@@ -36059,6 +36059,10 @@
       advanceRoundCounterAfterWinner();
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
       if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) {
+        initSpinarooRound(true);
+        renderTopicCards();
+      }
     }
 
     function awardRoundPointsToPlayer(playerIdx) {
@@ -38798,6 +38802,10 @@
       }
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
       if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) {
+        initSpinarooRound(true);
+        renderTopicCards();
+      }
     }
 
     function handleWinnerModalPlayKnockaroo() {
@@ -46607,6 +46615,31 @@
       { cat: "Space & Tech", type: "yn", q: "Was the Moon the first celestial body humans walked on?", opts: ["Yes", "No"], ans: 0 }
     ];
 
+    var spinarooQuestionBankLoaded = false;
+    var spinarooQuestionBankPromise = null;
+
+    function loadSpinarooQuestionBank() {
+      if (spinarooQuestionBankLoaded && SPINAROO_QUESTION_BANK.length >= 100) {
+        return runImmediateThenable(SPINAROO_QUESTION_BANK);
+      }
+      if (spinarooQuestionBankPromise) return spinarooQuestionBankPromise;
+      spinarooQuestionBankPromise = httpGetJsonWithTimeout("data/spinaroo-questions.json?v=" + Date.now(), 5000)
+        .then(function(data) {
+          if (Array.isArray(data) && data.length >= 100) {
+            SPINAROO_QUESTION_BANK = data;
+            spinarooQuestionBankLoaded = true;
+            spinarooState.deckQueue = [];
+            var pill = document.getElementById("spinaroo-deck-pill");
+            if (pill) pill.textContent = SPINAROO_QUESTION_BANK.length.toLocaleString() + " QS";
+          }
+          return SPINAROO_QUESTION_BANK;
+        })
+        .catch(function() {
+          return SPINAROO_QUESTION_BANK;
+        });
+      return spinarooQuestionBankPromise;
+    }
+
     var spinarooState = {
       cells: [],
       players: [],
@@ -46616,8 +46649,61 @@
       roundComplete: false,
       winCells: [],
       winPattern: "row4",
-      roundPoints: 5000
+      roundPoints: 5000,
+      deckQueue: []
     };
+
+    function getSpinarooUsedSet() {
+      try {
+        var raw = JSON.parse(localStorage.getItem("nellieb_spinaroo_used_v1") || "[]");
+        return new Set(Array.isArray(raw) ? raw : []);
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveSpinarooUsedSet(usedSet) {
+      try {
+        localStorage.setItem("nellieb_spinaroo_used_v1", JSON.stringify(Array.from(usedSet)));
+      } catch (e) {}
+    }
+
+    function drawNonRepeatingSpinarooQuestions(count) {
+      var usedSet = getSpinarooUsedSet();
+      if (!Array.isArray(spinarooState.deckQueue) || spinarooState.deckQueue.length === 0) {
+        var available = [];
+        for (var i = 0; i < SPINAROO_QUESTION_BANK.length; i++) {
+          if (!usedSet.has(SPINAROO_QUESTION_BANK[i].q)) available.push(i);
+        }
+        if (available.length < count) {
+          usedSet.clear();
+          available = [];
+          for (var j = 0; j < SPINAROO_QUESTION_BANK.length; j++) available.push(j);
+        }
+        for (var s = available.length - 1; s > 0; s--) {
+          var r = Math.floor(Math.random() * (s + 1));
+          var tmp = available[s]; available[s] = available[r]; available[r] = tmp;
+        }
+        spinarooState.deckQueue = available;
+      }
+      var picked = [];
+      for (var k = 0; k < count; k++) {
+        if (spinarooState.deckQueue.length === 0) {
+          usedSet.clear();
+          for (var m = 0; m < SPINAROO_QUESTION_BANK.length; m++) spinarooState.deckQueue.push(m);
+          for (var s2 = spinarooState.deckQueue.length - 1; s2 > 0; s2--) {
+            var r2 = Math.floor(Math.random() * (s2 + 1));
+            var tmp2 = spinarooState.deckQueue[s2]; spinarooState.deckQueue[s2] = spinarooState.deckQueue[r2]; spinarooState.deckQueue[r2] = tmp2;
+          }
+        }
+        var idx = spinarooState.deckQueue.pop();
+        var qObj = SPINAROO_QUESTION_BANK[idx] || SPINAROO_QUESTION_BANK[k % SPINAROO_QUESTION_BANK.length];
+        usedSet.add(qObj.q);
+        picked.push(qObj);
+      }
+      saveSpinarooUsedSet(usedSet);
+      return picked;
+    }
 
     function syncDetailSpinarooPatternButtonsUI(pat) {
       var isZig = (pat === "zigzag");
@@ -46659,20 +46745,17 @@
       });
       spinarooState.winPattern = (gameState.spinarooPattern === "zigzag") ? "zigzag" : "row4";
       spinarooState.roundPoints = gameState.pointsPerRound || pickRandomCardPoints();
+      loadSpinarooQuestionBank();
       if (resetBoard || !spinarooState.cells || spinarooState.cells.length !== 16) {
         spinarooState.currentTurnIdx = 0;
         spinarooState.activeCellIdx = -1;
         spinarooState.busy = false;
         spinarooState.roundComplete = false;
         spinarooState.winCells = [];
-        var pool = SPINAROO_QUESTION_BANK.slice();
-        for (var i = pool.length - 1; i > 0; i--) {
-          var j = Math.floor(Math.random() * (i + 1));
-          var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
-        }
+        var dealt = drawNonRepeatingSpinarooQuestions(16);
         spinarooState.cells = [];
         for (var c = 0; c < 16; c++) {
-          var qObj = pool[c % pool.length];
+          var qObj = dealt[c];
           var catObj = SPINAROO_CATEGORIES.find(function(x) { return x.id === qObj.cat; }) || SPINAROO_CATEGORIES[c % SPINAROO_CATEGORIES.length];
           spinarooState.cells.push({
             idx: c,
@@ -46818,6 +46901,7 @@
               '<span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-black text-[11px] uppercase tracking-wider">🪩 Spinaroo!<sup class="fcp-c-mark">&copy;</sup></span>' +
               '<span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-[10px] font-black text-cyan-200 uppercase">Round ' + (gameState.currentRound || 1) + ' of ' + (gameState.totalRounds || 5) + '</span>' +
               '<span class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-[10px] font-black text-amber-200 uppercase">' + (isZig ? '⚡ Zigzag Grand Champion' : '4-in-a-Row') + '</span>' +
+              '<span id="spinaroo-deck-pill" class="px-2 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/65 text-[10px] font-black text-cyan-200 uppercase">' + SPINAROO_QUESTION_BANK.length.toLocaleString() + ' QS</span>' +
             '</div>' +
             '<div class="flex items-center gap-1.5 ml-auto">' +
               '<button type="button" onclick="openGameDetailModal(\'spinaroo\', false)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10.5px] font-black uppercase tracking-wider cursor-pointer"><i class="fa-solid fa-sliders mr-1"></i>Setup</button>' +
@@ -47010,10 +47094,29 @@
             }
             try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
             renderLeaderboardTicker();
+            var completedRoundNum = gameState.currentRound || 1;
+            var isFinalWin = completedRoundNum >= (gameState.totalRounds || 1);
+            var winPlayerObj = (found && found.player) ? found.player : curP;
+            var rankIdx = Array.isArray(sessionScores) ? sessionScores.findIndex(function(p) { return p && p.name === curP.name; }) : turnIdx;
             showSpinarooFeedbackModal(true, curP.name, cell.cat, function() {
               if (!isSpinarooActive()) return;
-              if (typeof openRoundWinnerModal === "function") {
-                openRoundWinnerModal("🪩 Spinaroo! " + curP.name + " Wins Round " + (gameState.currentRound || 1) + "!");
+              if (typeof advanceRoundCounterAfterWinner === "function") advanceRoundCounterAfterWinner();
+              pendingWinnerCelebrationData = {
+                name: curP.name,
+                pointsEarned: pts,
+                totalPoints: parseInt(winPlayerObj.points, 10) || pts,
+                roundNumber: completedRoundNum,
+                totalRounds: gameState.totalRounds || 5,
+                isFinalRound: isFinalWin,
+                isKnockaroo: false,
+                isMazaroo: false,
+                isSpinaroo: true,
+                characterIdx: curP.characterIdx || 0,
+                outfitId: curP.outfitId || "casual",
+                avatar: (typeof getFunWinnerAvatar === "function") ? getFunWinnerAvatar(curP.name, rankIdx >= 0 ? rankIdx : 0) : "🪩"
+              };
+              if (typeof openWinnerCelebrationModal === "function") {
+                openWinnerCelebrationModal(pendingWinnerCelebrationData);
               }
             });
             return;
@@ -47023,10 +47126,35 @@
             spinarooState.roundComplete = true;
             spinarooState.busy = false;
             renderTopicCards();
+            var completedFullRound = gameState.currentRound || 1;
+            var isFinalFull = completedFullRound >= (gameState.totalRounds || 1);
+            var fullPts = spinarooState.roundPoints || 5000;
+            var fullFound = findPlayerRecordByName(curP.name);
+            if (fullFound && fullFound.player) {
+              fullFound.player.points = (parseInt(fullFound.player.points, 10) || 0) + fullPts;
+            }
+            try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+            renderLeaderboardTicker();
+            var fullWinObj = (fullFound && fullFound.player) ? fullFound.player : curP;
             showSpinarooFeedbackModal(true, curP.name, cell.cat, function() {
               if (!isSpinarooActive()) return;
-              if (typeof openRoundWinnerModal === "function") {
-                openRoundWinnerModal("🪩 Spinaroo! Round " + (gameState.currentRound || 1) + " Complete!");
+              if (typeof advanceRoundCounterAfterWinner === "function") advanceRoundCounterAfterWinner();
+              pendingWinnerCelebrationData = {
+                name: curP.name,
+                pointsEarned: fullPts,
+                totalPoints: parseInt(fullWinObj.points, 10) || fullPts,
+                roundNumber: completedFullRound,
+                totalRounds: gameState.totalRounds || 5,
+                isFinalRound: isFinalFull,
+                isKnockaroo: false,
+                isMazaroo: false,
+                isSpinaroo: true,
+                characterIdx: curP.characterIdx || 0,
+                outfitId: curP.outfitId || "casual",
+                avatar: (typeof getFunWinnerAvatar === "function") ? getFunWinnerAvatar(curP.name, turnIdx) : "🪩"
+              };
+              if (typeof openWinnerCelebrationModal === "function") {
+                openWinnerCelebrationModal(pendingWinnerCelebrationData);
               }
             });
             return;
@@ -49499,6 +49627,10 @@
     }
 
     updatePwaInstallUI();
+
+    if (typeof loadSpinarooQuestionBank === "function") {
+      setTimeout(loadSpinarooQuestionBank, 900);
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", function() {
