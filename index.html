@@ -5773,6 +5773,11 @@
       70%      { transform: translateY(0) scale(1.08, 0.92); }
     }
 
+    #baskaroo-skin-select option {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-weight: 800;
+    }
     /* Ziparoo! 3D Zipper Mascot & Fading Speed-Streak Tour Overlay */
     #ziparoo-overlay {
       position: fixed;
@@ -7634,6 +7639,11 @@
           <span id="favorites-badge" class="hidden absolute -top-1.5 -right-1.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow border border-white/60">0</span>
         </button>
 
+        <button id="global-music-toggle-btn" onclick="toggleGlobalMusicMute()" title="Mute / Unmute Music" aria-label="Mute or Unmute Music" aria-pressed="false" class="btn-3d-metallic-amber h-9 px-2.5 box-border inline-flex items-center justify-center gap-1 rounded-xl cursor-pointer shrink-0 select-none text-xs font-black">
+          <i class="global-music-icon fa-solid fa-music text-sm"></i>
+          <span class="global-music-label hidden sm:inline">Music</span>
+        </button>
+
         <button onclick="toggleDarkMode()" title="Toggle Theme" aria-label="Toggle Theme" class="btn-3d-metallic-slate h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
           <i class="fa-solid fa-sun text-amber-300 dark:hidden text-sm"></i>
           <i class="fa-solid fa-moon hidden dark:block text-cyan-200 text-sm"></i>
@@ -8491,6 +8501,10 @@
               <span>Intro Trailer</span>
             </span>
             <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" id="welcome-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute Theme Music">
+                <i class="global-music-icon fa-solid fa-music text-[10px]"></i>
+                <span class="global-music-label">Music On</span>
+              </button>
               <button type="button" id="welcome-trailer-sound-btn" onclick="toggleWelcomeTrailerMute()" class="btn-3d-metallic-amber px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">
                 <i id="welcome-trailer-sound-icon" class="fa-solid fa-volume-xmark text-[10px]"></i>
                 <span id="welcome-trailer-sound-label">Tap for Sound</span>
@@ -9188,6 +9202,9 @@
           <button type="button" id="ziparoo-hub-summon-btn" onclick="startZiparooTour('hub', true)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/60 text-cyan-700 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none">
             <span>⚡</span><span class="ziparoo-summon-label">Ziparoo Guide</span>
           </button>
+          <button type="button" id="scores-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none" aria-pressed="false">
+            <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
+          </button>
         </div>
         <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
           <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
@@ -9566,6 +9583,9 @@
           </span>
           <button type="button" id="ziparoo-detail-summon-btn" onclick="startZiparooTour('detail', true)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/60 text-cyan-700 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none">
             <span>⚡</span><span class="ziparoo-summon-label">Ziparoo Guide</span>
+          </button>
+          <button type="button" id="detail-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none" aria-pressed="false">
+            <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
           </button>
         </div>
         <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
@@ -28832,16 +28852,106 @@
       }
     }
 
-    function toggleTruearooMusicMute() {
-      unlockAudioOnGesture();
-      truearooMusic.muted = !truearooMusic.muted;
-      try { localStorage.setItem("nellieb_truearoo_music_muted", truearooMusic.muted ? "1" : "0"); } catch (e) {}
-      if (truearooMusic.muted) {
-        stopTruearooDramaticMusic();
-      } else if (isTruearooActive()) {
-        startTruearooDramaticMusic();
+    var globalMusicMuted = (function() {
+      try { return localStorage.getItem("nellieb_global_music_muted") === "1"; } catch (e) { return false; }
+    })();
+    if (typeof truearooMusic === "object" && truearooMusic) {
+      truearooMusic.muted = globalMusicMuted;
+    }
+
+    function ensureIntroMusicElement() {
+      var el = document.getElementById("fcp-intro-music");
+      if (!el) {
+        el = document.createElement("audio");
+        el.id = "fcp-intro-music";
+        el.src = "FlipChatPlayIntro.mp3";
+        el.loop = true;
+        el.preload = "auto";
+        el.volume = 0.45;
+        document.body.appendChild(el);
       }
-      updateTruearooMusicButtonUI();
+      return el;
+    }
+
+    function isAnyMenuOrIntroOpenForMusic() {
+      var ids = ["welcome-tutorial-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "presets-modal", "categories-modal", "lingo-setup-modal"];
+      for (var i = 0; i < ids.length; i++) {
+        var m = document.getElementById(ids[i]);
+        if (m && !m.classList.contains("hidden")) return true;
+      }
+      return false;
+    }
+
+    function updateGlobalMusicButtonsUI() {
+      var icons = document.querySelectorAll(".global-music-icon");
+      var labels = document.querySelectorAll(".global-music-label");
+      for (var i = 0; i < icons.length; i++) {
+        icons[i].className = "global-music-icon fa-solid " + (globalMusicMuted ? "fa-volume-xmark text-rose-400" : "fa-music");
+      }
+      for (var j = 0; j < labels.length; j++) {
+        labels[j].innerText = globalMusicMuted ? "Muted" : "Music On";
+      }
+      var btnIds = ["global-music-toggle-btn", "welcome-music-toggle-btn", "scores-music-toggle-btn", "detail-music-toggle-btn"];
+      for (var k = 0; k < btnIds.length; k++) {
+        var b = document.getElementById(btnIds[k]);
+        if (b) b.setAttribute("aria-pressed", globalMusicMuted ? "true" : "false");
+      }
+    }
+
+    function syncGlobalIntroMusicPlayback() {
+      var el = ensureIntroMusicElement();
+      if (!el) return;
+      el.muted = Boolean(globalMusicMuted);
+      var wm = document.getElementById("welcome-tutorial-modal");
+      var wv = document.getElementById("welcome-trailer-video");
+      var trailerPlayingAudio = Boolean(wm && !wm.classList.contains("hidden") && wv && !wv.paused && !wv.muted && wv.volume > 0);
+      if (globalMusicMuted || trailerPlayingAudio || !isAnyMenuOrIntroOpenForMusic()) {
+        if (!el.paused) el.pause();
+        return;
+      }
+      if (el.paused) {
+        var p = el.play();
+        if (p && typeof p.catch === "function") p.catch(function() {});
+      }
+    }
+
+    function toggleGlobalMusicMute() {
+      unlockAudioOnGesture();
+      globalMusicMuted = !globalMusicMuted;
+      try {
+        localStorage.setItem("nellieb_global_music_muted", globalMusicMuted ? "1" : "0");
+        localStorage.setItem("nellieb_truearoo_music_muted", globalMusicMuted ? "1" : "0");
+      } catch (e) {}
+      if (typeof truearooMusic === "object" && truearooMusic) {
+        truearooMusic.muted = globalMusicMuted;
+        if (globalMusicMuted) {
+          stopTruearooDramaticMusic();
+        } else if (isTruearooActive()) {
+          startTruearooDramaticMusic();
+        }
+        updateTruearooMusicButtonUI();
+      }
+      updateGlobalMusicButtonsUI();
+      syncGlobalIntroMusicPlayback();
+    }
+
+    window.addEventListener("pointerdown", function() {
+      syncGlobalIntroMusicPlayback();
+    }, { passive: true });
+
+    setInterval(syncGlobalIntroMusicPlayback, 500);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() {
+        ensureIntroMusicElement();
+        updateGlobalMusicButtonsUI();
+      });
+    } else {
+      ensureIntroMusicElement();
+      updateGlobalMusicButtonsUI();
+    }
+
+    function toggleTruearooMusicMute() {
+      toggleGlobalMusicMute();
     }
 
     function buildTruearooPlayersRoster() {
@@ -30137,6 +30247,7 @@
       flipCards: [],
       spectators: [],
       particles: [],
+      trailParticles: [],
       confetti: [],
       popups: [],
       crowdMood: "idle", // "idle" | "cheer" | "sad"
@@ -30177,6 +30288,31 @@
       { id: "donut", label: "🍩 Donut" },
       { id: "ghost", label: "👻 Phantom" }
     ];
+
+    function getBaskarooSkinEmoji(skinId) {
+      for (var i = 0; i < BASKAROO_BALL_SKINS.length; i++) {
+        if (BASKAROO_BALL_SKINS[i].id === skinId) {
+          return String(BASKAROO_BALL_SKINS[i].label || "🏀").split(" ")[0];
+        }
+      }
+      return "🏀";
+    }
+
+    function getBaskarooSkinTrailColors(skinId) {
+      if (skinId === "ice") return ["#ffffff", "#e0f2fe", "#38bdf8", "#0284c7"];
+      if (skinId === "electric") return ["#ffffff", "#bae6fd", "#38bdf8", "#4f46e5"];
+      if (skinId === "watermelon") return ["#ffffff", "#fda4af", "#fb7185", "#16a34a"];
+      if (skinId === "bomb") return ["#ffffff", "#fde047", "#f97316", "#dc2626"];
+      if (skinId === "slime") return ["#ffffff", "#bbf7d0", "#4ade80", "#16a34a"];
+      if (skinId === "gold") return ["#ffffff", "#fef9c3", "#facc15", "#d97706"];
+      if (skinId === "cosmic") return ["#ffffff", "#e9d5ff", "#c084fc", "#6366f1"];
+      if (skinId === "rainbow") return ["#ffffff", "#f472b6", "#facc15", "#38bdf8"];
+      if (skinId === "donut") return ["#ffffff", "#fbcfe8", "#f472b6", "#d97706"];
+      if (skinId === "ghost") return ["#ffffff", "#ecfeff", "#67e8f9", "#0891b2"];
+      if (skinId === "steel") return ["#ffffff", "#f8fafc", "#94a3b8", "#475569"];
+      if (skinId === "disco") return ["#ffffff", "#e0f2fe", "#f472b6", "#fde047"];
+      return ["#ffffff", "#ffea00", "#ff7b00", "#ff2a00"];
+    }
 
     function getBaskarooBallRadius() {
       var sk = baskarooState.ballSkin || "classic";
@@ -30286,27 +30422,33 @@
         // Round 1: Pure standard basketball shot with gently moving 3D backboard (no bombs or shelves)
         name = "Moving Hoop Warmup";
         hoop.moveAmp = 28;
-        hoop.moveSpeed = 1.45;
+        hoop.moveSpeed = 1.35;
       } else if (rIdx === 1) {
-        // Round 2: Single tilting shelf + small trampoline
+        // Round 2: Single tilting shelf + small trampoline + gentle moving hoop
         name = "Single Tilt & Trampoline";
+        hoop.moveAmp = 20;
+        hoop.moveSpeed = 1.25;
         pads.push({ x: 375, y: BASKAROO_FLOOR_Y - 12, w: 108, h: 16, boostY: -760, color: "#10b981", compress: 0 });
         walls.push(makeBaskarooTiltingWall(555, 152, 74, 16, "#38bdf8", "TILT BANK", { tiltAmpDeg: 10, tiltSpeed: 1.5, isSeeSaw: true }));
       } else if (rIdx === 2) {
-        // Round 3: Twin tilting shelves + small trampoline
+        // Round 3: Twin tilting shelves + small trampoline + moving hoop
         name = "Twin Tilt & Trampoline";
+        hoop.moveAmp = 24;
+        hoop.moveSpeed = 1.4;
         pads.push({ x: 350, y: BASKAROO_FLOOR_Y - 12, w: 106, h: 16, boostY: -760, color: "#22d3ee", compress: 0 });
         walls.push(makeBaskarooTiltingWall(390, 154, 62, 15, "#22d3ee", "TILT 1", { tiltAmpDeg: 14, tiltSpeed: 1.8, isSeeSaw: true }));
         walls.push(makeBaskarooTiltingWall(590, 256, 64, -14, "#f472b6", "TILT 2", { tiltAmpDeg: 14, tiltSpeed: 2.0, moveAmpY: 14, isSeeSaw: true, phase: 1.2 }));
       } else if (rIdx === 3) {
-        // Round 4: Bombs + tilting shelves + trampoline
+        // Round 4: Bombs + tilting shelves + trampoline + moving hoop
         name = "Bomb Debut & Tilt Banks";
+        hoop.moveAmp = 26;
+        hoop.moveSpeed = 1.5;
         pads.push({ x: 405, y: BASKAROO_FLOOR_Y - 12, w: 104, h: 16, boostY: -770, color: "#f97316", compress: 0 });
         walls.push(makeBaskarooTiltingWall(540, 140, 68, 15, "#34d399", "TILT BANK", { tiltAmpDeg: 14, tiltSpeed: 1.9, moveAmpX: 20, isSeeSaw: true }));
         bumpers.push({ x: 455, y: 266, r: 23, color: "#f43f5e", boost: 1.12 });
         bumpers.push({ x: 615, y: 292, r: 22, color: "#facc15", boost: 1.1 });
       } else {
-        // Rounds 5-100: 96 unique procedural stadium styles!
+        // Rounds 5-100: 96 unique procedural stadium styles with moving hoop!
         var theme = rIdx % 6;
         var s1 = ((rIdx * 37 + 13) % 100) / 100;
         var s2 = ((rIdx * 61 + 29) % 100) / 100;
@@ -30314,10 +30456,8 @@
         var padX = 290 + Math.round(s1 * 230);
         pads.push({ x: padX, y: BASKAROO_FLOOR_Y - 12, w: 96 + Math.round(s2 * 26), h: 16, boostY: -760 - Math.round(s3 * 55), color: theme % 2 === 0 ? "#10b981" : "#38bdf8", compress: 0, isBonusPad: (theme === 0) });
 
-        if (rIdx % 2 === 0) {
-          hoop.moveAmp = 18 + Math.round(s2 * 28);
-          hoop.moveSpeed = 1.4 + s1 * 1.1;
-        }
+        hoop.moveAmp = 20 + Math.round(s2 * 26);
+        hoop.moveSpeed = 1.25 + s1 * 0.95;
 
         walls.push(makeBaskarooTiltingWall(360 + Math.round(s1 * 90), 140 + Math.round(s2 * 35), 58 + Math.round(s3 * 16), 12 + Math.round(s1 * 10), "#38bdf8", "TILT 1", { tiltAmpDeg: 12 + Math.round(s2 * 10), tiltSpeed: 1.7 + s1, moveAmpY: theme === 2 ? 16 : 0, isSeeSaw: true }));
         walls.push(makeBaskarooTiltingWall(545 + Math.round(s2 * 70), 235 + Math.round(s3 * 50), 56 + Math.round(s1 * 14), -14, "#f472b6", "TILT 2", { tiltAmpDeg: 14, tiltSpeed: 2.0 + s2, moveAmpX: 18, isSeeSaw: true, phase: 1.4 }));
@@ -30552,6 +30692,7 @@
       baskarooState.aimPower = 72;
       baskarooState.players = buildBaskarooPlayersRoster();
       baskarooState.particles = [];
+      baskarooState.trailParticles = [];
       baskarooState.confetti = [];
       baskarooState.popups = [];
       var p0 = baskarooState.players[0];
@@ -30895,22 +31036,26 @@
         ball.rot += ball.vrot * dt;
 
         baskarooState.trail.push({ x: ball.x, y: ball.y });
-        if (baskarooState.trail.length > 16) baskarooState.trail.shift();
+        if (baskarooState.trail.length > 28) baskarooState.trail.shift();
 
         var curSkin = baskarooState.ballSkin || "classic";
         var curBallR = getBaskarooBallRadius();
-        if (Math.random() < 0.45 && (curSkin === "fire" || curSkin === "electric" || curSkin === "bomb" || curSkin === "gold" || curSkin === "rainbow")) {
-          var pCol = curSkin === "fire" ? "#f97316" : (curSkin === "electric" ? "#38bdf8" : (curSkin === "gold" ? "#fde047" : (curSkin === "rainbow" ? "hsl(" + Math.round((tNow * 240) % 360) + ",95%,60%)" : "#fb923c")));
-          baskarooState.particles.push({
-            x: ball.x + (Math.random() - 0.5) * 10,
-            y: ball.y + (Math.random() - 0.5) * 10,
-            vx: -ball.vx * 0.12 + (Math.random() - 0.5) * 50,
-            vy: -ball.vy * 0.12 + (Math.random() - 0.5) * 50,
-            r: 2.5 + Math.random() * 3,
-            life: 0.35,
-            maxLife: 0.35,
-            color: pCol
+        // Dramatic fireball-style additive trail matching exact movement angle & skin colors
+        var tCols = getBaskarooSkinTrailColors(curSkin);
+        for (var tpi = 0; tpi < 4; tpi++) {
+          baskarooState.trailParticles.push({
+            x: ball.x + (Math.random() - 0.5) * 6,
+            y: ball.y + (Math.random() - 0.5) * 6,
+            vx: (Math.random() - 0.5) * 48 - ball.vx * 0.16,
+            vy: (Math.random() - 0.5) * 48 - ball.vy * 0.16,
+            size: Math.random() * 11 + 6,
+            color: tCols[Math.floor(Math.random() * tCols.length)],
+            alpha: 1,
+            decay: 1.35
           });
+        }
+        if (baskarooState.trailParticles.length > 260) {
+          baskarooState.trailParticles.splice(0, baskarooState.trailParticles.length - 260);
         }
 
         // Arena boundaries
@@ -31109,6 +31254,18 @@
         if (baskarooState.phaseTimer >= 1.95) {
           advanceBaskarooTurnOrFinish();
         }
+      }
+
+      // Trail particles (shrinking + additive fade)
+      var tpArr = baskarooState.trailParticles || [];
+      var shrinkPow = Math.pow(0.96, dt * 60);
+      for (var tpi2 = tpArr.length - 1; tpi2 >= 0; tpi2--) {
+        var tp = tpArr[tpi2];
+        tp.x += tp.vx * dt;
+        tp.y += tp.vy * dt;
+        tp.size *= shrinkPow;
+        tp.alpha -= tp.decay * dt;
+        if (tp.alpha <= 0 || tp.size <= 0.5) tpArr.splice(tpi2, 1);
       }
 
       // Particles, confetti & popups
@@ -31370,42 +31527,67 @@
       ctx.fillText(ptsTxt, px + plaqueW * 0.5, py + 35);
       ctx.restore();
 
-      // Animated Gravity-Flowy Swishing Net
-      var velDrag = Math.max(-12, Math.min(12, -(hoop.velY || 0) * 0.08));
+      // 3D Rim Mounting Bracket + Back Elliptical Rim Arc
+      var velDrag = Math.max(-13, Math.min(13, -(hoop.velY || 0) * 0.09));
       var sw = Math.sin(tNow * 14) * hoop.netSwing * 14;
-      var netDrop = 36 + velDrag;
+      var netDrop = 40 + velDrag;
+      var rimDepth = 7.5;
       ctx.save();
-      ctx.strokeStyle = "rgba(248, 250, 252, 0.9)";
-      ctx.lineWidth = 2;
-      for (var ni = -3; ni <= 3; ni++) {
-        var topX = hoop.x + (ni / 3) * (hoop.rimR - 3);
-        var midX = hoop.x + (ni / 3) * (hoop.rimR * 0.7) + sw * 0.65;
-        var botX = hoop.x + (ni / 3) * (hoop.rimR * 0.5) + sw;
-        ctx.beginPath();
-        ctx.moveTo(topX, hoop.y + 2);
-        ctx.quadraticCurveTo(midX, hoop.y + netDrop * 0.52, botX, hoop.y + netDrop);
-        ctx.stroke();
-      }
+      ctx.fillStyle = "#c2410c";
+      ctx.fillRect(hoop.x + hoop.rimR - 2, hoop.y - 4, (bx - 4) - (hoop.x + hoop.rimR) + 4, 8);
+      ctx.strokeStyle = "#9a3412";
+      ctx.lineWidth = 4.5;
       ctx.beginPath();
-      ctx.moveTo(hoop.x - hoop.rimR * 0.76 + sw * 0.45, hoop.y + netDrop * 0.45);
-      ctx.quadraticCurveTo(hoop.x + sw * 0.55, hoop.y + netDrop * 0.54, hoop.x + hoop.rimR * 0.76 + sw * 0.45, hoop.y + netDrop * 0.45);
-      ctx.moveTo(hoop.x - hoop.rimR * 0.58 + sw * 0.8, hoop.y + netDrop * 0.78);
-      ctx.quadraticCurveTo(hoop.x + sw * 0.9, hoop.y + netDrop * 0.86, hoop.x + hoop.rimR * 0.58 + sw * 0.8, hoop.y + netDrop * 0.78);
+      ctx.ellipse(hoop.x, hoop.y, hoop.rimR, rimDepth, 0, Math.PI, Math.PI * 2);
       ctx.stroke();
 
-      // 3D Orange Rim
-      ctx.strokeStyle = "#ea580c";
-      ctx.lineWidth = 6.5;
+      // 3D Criss-Cross Diamond Mesh Net (back + front strands with gravity-flowy sway)
+      ctx.strokeStyle = "rgba(241, 245, 249, 0.82)";
+      ctx.lineWidth = 1.8;
+      for (var ni = -4; ni <= 4; ni++) {
+        var fracN = ni / 4;
+        var topX = hoop.x + fracN * (hoop.rimR - 2);
+        var topY = hoop.y + Math.sqrt(Math.max(0, 1 - fracN * fracN)) * (rimDepth * 0.65);
+        var midX = hoop.x + fracN * (hoop.rimR * 0.66) + sw * 0.65;
+        var botX = hoop.x + fracN * (hoop.rimR * 0.46) + sw;
+        ctx.beginPath();
+        ctx.moveTo(topX, topY);
+        ctx.quadraticCurveTo(midX, hoop.y + netDrop * 0.52, botX, hoop.y + netDrop);
+        ctx.stroke();
+        if (ni < 4) {
+          var nextTopX = hoop.x + ((ni + 1) / 4) * (hoop.rimR - 2);
+          var nextBotX = hoop.x + ((ni + 1) / 4) * (hoop.rimR * 0.46) + sw;
+          ctx.beginPath();
+          ctx.moveTo(topX, topY);
+          ctx.lineTo(nextBotX, hoop.y + netDrop * 0.88);
+          ctx.moveTo(nextTopX, topY);
+          ctx.lineTo(botX, hoop.y + netDrop * 0.88);
+          ctx.stroke();
+        }
+      }
+      ctx.beginPath();
+      ctx.moveTo(hoop.x - hoop.rimR * 0.78 + sw * 0.4, hoop.y + netDrop * 0.42);
+      ctx.quadraticCurveTo(hoop.x + sw * 0.5, hoop.y + netDrop * 0.52, hoop.x + hoop.rimR * 0.78 + sw * 0.4, hoop.y + netDrop * 0.42);
+      ctx.moveTo(hoop.x - hoop.rimR * 0.58 + sw * 0.8, hoop.y + netDrop * 0.76);
+      ctx.quadraticCurveTo(hoop.x + sw * 0.9, hoop.y + netDrop * 0.86, hoop.x + hoop.rimR * 0.58 + sw * 0.8, hoop.y + netDrop * 0.76);
+      ctx.stroke();
+
+      // 3D Front Elliptical Orange Rim with Underside Shadow & Top Specular Highlight
+      ctx.strokeStyle = "#7c2d12";
+      ctx.lineWidth = 7.5;
       ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(hoop.x - hoop.rimR, hoop.y);
-      ctx.lineTo(hoop.x + hoop.rimR, hoop.y);
+      ctx.ellipse(hoop.x, hoop.y + 1.5, hoop.rimR, rimDepth, 0, 0, Math.PI);
+      ctx.stroke();
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 5.5;
+      ctx.beginPath();
+      ctx.ellipse(hoop.x, hoop.y, hoop.rimR, rimDepth, 0, 0, Math.PI);
       ctx.stroke();
       ctx.strokeStyle = "#fed7aa";
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.moveTo(hoop.x - hoop.rimR + 3, hoop.y - 1.5);
-      ctx.lineTo(hoop.x + hoop.rimR - 3, hoop.y - 1.5);
+      ctx.ellipse(hoop.x, hoop.y - 1, hoop.rimR - 3, rimDepth - 1, 0, 0.15, Math.PI - 0.15);
       ctx.stroke();
       ctx.restore();
     }
@@ -31855,16 +32037,22 @@
         );
       }
 
-      // 9. Basketball Trail + 20 Literal Custom Ball Skins!
+      // 9. Dramatic Additive Fireball-Style Trail + 20 Literal Custom Ball Skins!
       var skId = baskarooState.ballSkin || "classic";
       var br = getBaskarooBallRadius();
-      for (var tri = 0; tri < baskarooState.trail.length; tri++) {
-        var tr = baskarooState.trail[tri];
-        var trCol = skId === "ice" ? "125, 211, 252" : (skId === "electric" ? "96, 165, 250" : (skId === "slime" ? "74, 222, 128" : (skId === "fire" ? "239, 68, 68" : "251, 146, 60")));
-        ctx.fillStyle = "rgba(" + trCol + ", " + ((tri + 1) / baskarooState.trail.length * 0.34).toFixed(2) + ")";
-        ctx.beginPath();
-        ctx.arc(tr.x, tr.y, br * 0.72, 0, Math.PI * 2);
-        ctx.fill();
+      var tpList = baskarooState.trailParticles || [];
+      if (tpList.length > 0) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        for (var tdi = 0; tdi < tpList.length; tdi++) {
+          var tp2 = tpList[tdi];
+          ctx.globalAlpha = Math.max(0, tp2.alpha);
+          ctx.fillStyle = tp2.color;
+          ctx.beginPath();
+          ctx.arc(tp2.x, tp2.y, tp2.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
       }
       var ball = baskarooState.ball;
       ctx.save();
@@ -31901,140 +32089,35 @@
       }
 
       ctx.rotate(ball.rot);
-      if (skId === "ghost") ctx.globalAlpha = 0.78;
+      if (skId === "ghost") ctx.globalAlpha = 0.9;
 
-      if (skId === "ice") {
-        // Literal watery-blue frozen ice sphere with frost facets, cracks & icicle glints
-        var iceG = ctx.createRadialGradient(-5, -5, 2, 0, 0, br);
-        iceG.addColorStop(0, "rgba(240, 249, 255, 0.96)");
-        iceG.addColorStop(0.42, "rgba(125, 211, 252, 0.88)");
-        iceG.addColorStop(0.8, "rgba(14, 165, 233, 0.9)");
-        iceG.addColorStop(1, "rgba(3, 105, 161, 0.98)");
-        ctx.fillStyle = iceG;
-        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#e0f2fe"; ctx.lineWidth = 1.8; ctx.stroke();
-        // Frozen ice cracks & crystal facets
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-br * 0.55, -br * 0.35); ctx.lineTo(-br * 0.1, -br * 0.05); ctx.lineTo(br * 0.45, -br * 0.45);
-        ctx.moveTo(-br * 0.1, -br * 0.05); ctx.lineTo(br * 0.25, br * 0.55);
-        ctx.moveTo(-br * 0.45, br * 0.35); ctx.lineTo(-br * 0.05, br * 0.15);
-        ctx.stroke();
-        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
-        ctx.beginPath(); ctx.ellipse(-br * 0.38, -br * 0.38, br * 0.28, br * 0.14, -0.6, 0, Math.PI * 2); ctx.fill();
-      } else if (skId === "watermelon") {
-        // Literal green striped watermelon with juicy pink seed slice
-        ctx.fillStyle = "#16a34a";
-        ctx.beginPath(); ctx.ellipse(0, 0, br * 1.15, br * 0.9, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#14532d"; ctx.lineWidth = 2.6;
-        for (var wi = -2; wi <= 2; wi++) {
-          ctx.beginPath(); ctx.moveTo(wi * 6, -br * 0.84); ctx.quadraticCurveTo(wi * 7 + 3, 0, wi * 6, br * 0.84); ctx.stroke();
-        }
-        ctx.fillStyle = "#fb7185";
-        ctx.beginPath(); ctx.arc(0, 2, br * 0.52, 0, Math.PI); ctx.closePath(); ctx.fill();
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath(); ctx.arc(-4, 6, 1.3, 0, Math.PI * 2); ctx.arc(3, 7, 1.3, 0, Math.PI * 2); ctx.arc(0, 9, 1.3, 0, Math.PI * 2); ctx.fill();
-      } else if (skId === "donut") {
-        // Literal golden-brown donut with pink glaze, sprinkles & center hole
-        ctx.fillStyle = "#d97706";
-        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = "#f472b6";
-        ctx.beginPath(); ctx.arc(0, 0, br * 0.88, 0, Math.PI * 2); ctx.fill();
-        var spCols = ["#fde047", "#38bdf8", "#ffffff", "#34d399"];
-        for (var di = 0; di < 8; di++) {
-          var da = di * 0.78;
-          ctx.fillStyle = spCols[di % spCols.length];
-          ctx.fillRect(Math.cos(da) * br * 0.58 - 2, Math.sin(da) * br * 0.58 - 1, 4, 2);
-        }
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath(); ctx.arc(0, 0, br * 0.34, 0, Math.PI * 2); ctx.fill();
-      } else if (skId === "rainbow") {
-        var rCols = ["#ef4444", "#f97316", "#facc15", "#22c55e", "#3b82f6", "#a855f7"];
-        ctx.save();
-        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.clip();
-        for (var ri = 0; ri < rCols.length; ri++) {
-          ctx.fillStyle = rCols[ri];
-          ctx.fillRect(-br, -br + (ri * 2 * br) / rCols.length, br * 2, (2 * br) / rCols.length + 1);
-        }
-        ctx.restore();
-      } else if (skId === "disco") {
-        ctx.fillStyle = "#cbd5e1";
-        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
-        ctx.strokeStyle = "#475569"; ctx.lineWidth = 1.2;
-        for (var gi = -2; gi <= 2; gi++) {
-          ctx.beginPath(); ctx.moveTo(-br, gi * 6); ctx.lineTo(br, gi * 6); ctx.moveTo(gi * 6, -br); ctx.lineTo(gi * 6, br); ctx.stroke();
-        }
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(-6, -6, 5, 5); ctx.fillRect(3, 1, 5, 5);
-        ctx.fillStyle = "#38bdf8"; ctx.fillRect(1, -9, 5, 5);
-      } else {
-        var c0 = "#fed7aa", c1 = "#f97316", c2 = "#7c2d12";
-        if (skId === "fire") { c0 = "#fef08a"; c1 = "#ef4444"; c2 = "#7f1d1d"; }
-        else if (skId === "electric") { c0 = "#ffffff"; c1 = "#2563eb"; c2 = "#1e1b4b"; }
-        else if (skId === "bomb") { c0 = "#64748b"; c1 = "#1e293b"; c2 = "#020617"; }
-        else if (skId === "smiley" || skId === "goofy" || skId === "cool") { c0 = "#fef9c3"; c1 = "#facc15"; c2 = "#b45309"; }
-        else if (skId === "angry") { c0 = "#fecaca"; c1 = "#dc2626"; c2 = "#7f1d1d"; }
-        else if (skId === "gold") { c0 = "#fef9c3"; c1 = "#eab308"; c2 = "#854d0e"; }
-        else if (skId === "cosmic") { c0 = "#e9d5ff"; c1 = "#7e22ce"; c2 = "#0f172a"; }
-        else if (skId === "slime") { c0 = "#bbf7d0"; c1 = "#22c55e"; c2 = "#14532d"; }
-        else if (skId === "steel") { c0 = "#ffffff"; c1 = "#94a3b8"; c2 = "#1e293b"; }
-        else if (skId === "ghost") { c0 = "#ecfeff"; c1 = "#67e8f9"; c2 = "#0e7490"; }
+      // Solid 100%-opaque 3D backing orb so skins are never transparent/see-through, topped with crisp phone emoji
+      var bTop = "#fde68a", bBot = "#c2410c", bRim = "#fb923c";
+      if (skId === "ice") { bTop = "#e0f2fe"; bBot = "#0284c7"; bRim = "#7dd3fc"; }
+      else if (skId === "electric") { bTop = "#dbeafe"; bBot = "#1d4ed8"; bRim = "#60a5fa"; }
+      else if (skId === "fire") { bTop = "#fef08a"; bBot = "#dc2626"; bRim = "#fb923c"; }
+      else if (skId === "watermelon") { bTop = "#bbf7d0"; bBot = "#15803d"; bRim = "#4ade80"; }
+      else if (skId === "bomb" || skId === "cosmic") { bTop = "#475569"; bBot = "#0f172a"; bRim = "#94a3b8"; }
+      else if (skId === "slime") { bTop = "#dcfce7"; bBot = "#16a34a"; bRim = "#4ade80"; }
+      else if (skId === "donut") { bTop = "#fbcfe8"; bBot = "#be185d"; bRim = "#f472b6"; }
+      else if (skId === "steel" || skId === "disco") { bTop = "#f8fafc"; bBot = "#475569"; bRim = "#cbd5e1"; }
+      else if (skId === "gold" || skId === "smiley" || skId === "goofy" || skId === "cool") { bTop = "#fef9c3"; bBot = "#ca8a04"; bRim = "#fde047"; }
+      var solidBg = ctx.createRadialGradient(-4, -5, 2, 0, 0, br);
+      solidBg.addColorStop(0, bTop);
+      solidBg.addColorStop(1, bBot);
+      ctx.fillStyle = solidBg;
+      ctx.strokeStyle = bRim;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, br, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
 
-        var ballG = ctx.createRadialGradient(-4, -5, 2, 0, 0, br);
-        ballG.addColorStop(0, c0);
-        ballG.addColorStop(0.4, c1);
-        ballG.addColorStop(1, c2);
-        ctx.fillStyle = ballG;
-        ctx.beginPath(); ctx.arc(0, 0, br, 0, Math.PI * 2); ctx.fill();
-
-        if (skId === "bomb") {
-          ctx.fillStyle = "#64748b";
-          ctx.fillRect(-5, -br - 4, 10, 6);
-          ctx.strokeStyle = "#fde047"; ctx.lineWidth = 2.6;
-          ctx.beginPath(); ctx.moveTo(0, -br - 4); ctx.quadraticCurveTo(10, -br - 15, 18, -br - 8); ctx.stroke();
-          ctx.fillStyle = (Math.floor(tNow * 16) % 2 === 0) ? "#fde047" : "#f97316";
-          ctx.beginPath(); ctx.arc(18, -br - 8, 4.5, 0, Math.PI * 2); ctx.fill();
-        } else if (skId === "slime") {
-          ctx.fillStyle = "#4ade80";
-          ctx.beginPath(); ctx.arc(-6, br - 2, 4, 0, Math.PI * 2); ctx.arc(7, br - 3, 3.2, 0, Math.PI * 2); ctx.fill();
-        } else if (skId === "steel") {
-          ctx.fillStyle = "#e2e8f0";
-          ctx.beginPath(); ctx.arc(-8, -8, 2, 0, Math.PI * 2); ctx.arc(8, -8, 2, 0, Math.PI * 2); ctx.arc(-8, 8, 2, 0, Math.PI * 2); ctx.arc(8, 8, 2, 0, Math.PI * 2); ctx.fill();
-        } else if (skId === "ghost") {
-          ctx.fillStyle = "#0f172a";
-          ctx.beginPath(); ctx.ellipse(-5, -3, 2.5, 3.5, 0, 0, Math.PI * 2); ctx.ellipse(5, -3, 2.5, 3.5, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(0, 5, 3, 0, Math.PI * 2); ctx.fill();
-        } else if (skId === "smiley" || skId === "goofy" || skId === "cool" || skId === "angry") {
-          ctx.fillStyle = "#0f172a";
-          if (skId === "cool") {
-            ctx.fillRect(-11, -6, 9, 6); ctx.fillRect(2, -6, 9, 6);
-            ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.8;
-            ctx.beginPath(); ctx.moveTo(-2, -3); ctx.lineTo(2, -3); ctx.stroke();
-          } else {
-            ctx.beginPath(); ctx.arc(-5, -4, 2.5, 0, Math.PI * 2); ctx.arc(5, -4, 2.5, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
-          ctx.beginPath();
-          if (skId === "angry") {
-            ctx.moveTo(-9, -9); ctx.lineTo(-2, -6); ctx.moveTo(9, -9); ctx.lineTo(2, -6); ctx.stroke();
-            ctx.beginPath(); ctx.arc(0, 8, 6, 1.1 * Math.PI, 1.9 * Math.PI); ctx.stroke();
-          } else {
-            ctx.arc(0, 2, 6.5, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
-            if (skId === "goofy") {
-              ctx.fillStyle = "#fb7185";
-              ctx.beginPath(); ctx.ellipse(3, 8, 3.5, 5, 0, 0, Math.PI); ctx.fill();
-            }
-          }
-        } else {
-          ctx.strokeStyle = "#1e293b";
-          ctx.lineWidth = 1.6;
-          ctx.beginPath();
-          ctx.moveTo(-br, 0); ctx.lineTo(br, 0);
-          ctx.moveTo(0, -br); ctx.lineTo(0, br);
-          ctx.stroke();
-        }
-      }
+      var skinEmoji = getBaskarooSkinEmoji(skId);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = Math.round(br * 1.65) + "px 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif";
+      ctx.fillText(skinEmoji, 0, 1);
       ctx.restore();
 
       // Live Shot Clock Box Top-Right
@@ -32260,7 +32343,7 @@
                   '<span>Choose Skin</span>' +
                   '<i class="fa-solid fa-arrow-right text-[10px]"></i>' +
                 '</span>' +
-                '<select id="baskaroo-skin-select" onchange="event.stopPropagation(); setBaskarooBallSkin(this.value)" aria-label="Choose Skin" class="bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold px-1 py-1 rounded-lg focus:outline-none cursor-pointer">' +
+                '<select id="baskaroo-skin-select" onchange="event.stopPropagation(); setBaskarooBallSkin(this.value)" aria-label="Choose Skin" class="bg-slate-800 text-white text-[11px] sm:text-xs font-extrabold px-2 py-1 rounded-lg focus:outline-none cursor-pointer">' +
                   getBaskarooSkinOptionsHtml() +
                 '</select>' +
               '</div>' +
@@ -38113,7 +38196,7 @@
         });
         startWelcomeParadeChoreography();
         startWelcomeFloatingMessages();
-        startWelcomeTrailer(false);
+        startWelcomeTrailer(true);
       } else {
         stopWelcomeTrailer();
         clearWelcomeAssignCelebrateCues();
