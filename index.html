@@ -36,19 +36,7 @@
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png">
   <link rel="shortcut icon" type="image/png" href="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#f0f5ff', 100: '#e0ebff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="stylesheet" href="tailwind.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -4351,6 +4339,163 @@
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+    .fcp-c-mark {
+      font-size: 0.56em;
+      vertical-align: super;
+      font-weight: 800;
+      opacity: 0.82;
+      margin-left: 1px;
+    }
+    .welcome-hero-fliposel-viewport {
+      position: relative;
+      width: 100%;
+      height: 58px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+    }
+    .welcome-hero-fliposel-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      will-change: transform;
+      animation: welcomeHeroFliposelScroll 26s linear infinite;
+    }
+    @keyframes welcomeHeroFliposelScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes pwaDesktopJiggle {
+      0%, 72%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      76% { transform: translate3d(-2px, -1px, 0) rotate(-3deg); }
+      80% { transform: translate3d(2px, -1px, 0) rotate(3deg); }
+      84% { transform: translate3d(-2px, 0, 0) rotate(-2.5deg); }
+      88% { transform: translate3d(2px, 0, 0) rotate(2.5deg); }
+      92% { transform: translate3d(-1px, 0, 0) rotate(-1deg); }
+    }
+    .pwa-desktop-jiggle {
+      animation: pwaDesktopJiggle 3.8s ease-in-out infinite;
+      transform-origin: center center;
+    }
+    .welcome-hero-letter-card {
+      width: 36px;
+      height: 46px;
+      border-radius: 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 2px 0 #0f172a, 0 4px 8px rgba(2, 6, 23, 0.85);
+      border: 1.5px solid rgba(125, 211, 252, 0.78);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.65), inset 0 -2px 0 rgba(2, 6, 23, 0.8), 0 4px 10px rgba(2, 6, 23, 0.55);
+      flex-shrink: 0;
+    }
+    .welcome-hero-mini-game-card {
+      height: 48px;
+      min-width: 66px;
+      padding: 0 8px;
+      border-radius: 0.6rem;
+      background:
+        repeating-linear-gradient(-45deg, rgba(199, 210, 254, 0.14) 0px, rgba(199, 210, 254, 0.14) 5px, transparent 5px, transparent 10px),
+        linear-gradient(135deg, #1e293b 0%, #4338ca 50%, #7e22ce 100%);
+      border: 2px solid rgba(253, 224, 71, 0.88);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.7), 0 0 12px rgba(250, 204, 21, 0.35), 0 4px 10px rgba(2, 6, 23, 0.6);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      flex-shrink: 0;
+    }
+    .welcome-char-fliposel-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 158px;
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .welcome-char-flip-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 114px;
+      height: 138px;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+    .welcome-game-fliposel-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 284px;
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      transform-style: preserve-3d;
+      overflow: hidden;
+      touch-action: pan-y;
+      user-select: none;
+    }
+    .welcome-game-flip-card {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(162px, calc(50% - 8px)) !important;
+      height: 246px !important;
+      min-height: 0 !important;
+      perspective: 1100px;
+      -webkit-perspective: 1100px;
+      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      will-change: transform, opacity;
+      cursor: pointer;
+    }
+    .welcome-game-flip-card .setup-game-card-inner {
+      min-height: 0 !important;
+      height: 100% !important;
+    }
+    .welcome-game-flip-card[data-carousel-center="1"]:not(.is-flipped) .setup-game-card-surface {
+      border-color: rgba(103, 232, 249, 0.92);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.78),
+        inset 0 -3px 0 rgba(2, 6, 23, 0.8),
+        0 0 16px rgba(56, 189, 248, 0.48),
+        0 10px 22px rgba(2, 6, 23, 0.65);
+    }
+    .welcome-game-flip-card.is-flipped {
+      z-index: 36 !important;
+    }
+    .welcome-game-flip-card.is-flipped .setup-game-card-surface {
+      border-color: rgba(253, 224, 71, 0.98);
+      filter: brightness(1.07);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.92),
+        inset 0 -3px 0 rgba(2, 6, 23, 0.85),
+        0 0 18px rgba(56, 189, 248, 0.78),
+        0 0 34px rgba(250, 204, 21, 0.58),
+        0 12px 28px rgba(2, 6, 23, 0.75);
+    }
+    @media (min-width: 768px) {
+      .welcome-game-fliposel-stage {
+        height: 318px;
+      }
+      .welcome-game-flip-card {
+        width: min(246px, calc(48% - 10px)) !important;
+        height: 278px !important;
+        min-height: 0 !important;
+      }
+    }
     .setup-game-card-perspective.is-preview-mode .setup-game-card-back {
       background: #0f172a !important;
       background-image: none !important;
@@ -8610,7 +8755,7 @@
   <footer class="relative z-30 w-full py-2 px-3 border-t border-slate-200/50 dark:border-slate-800/50 text-center text-[10px] leading-snug text-slate-400 dark:text-slate-500 shrink-0 space-y-1">
     <p>
       Copyright &copy; 2026 Richard Bartleson. All Rights Reserved. &bull;
-      Project: FlipChatPlay (Topicaroo, Langafun, Knockaboom!, Puzzlaroo!, Mazaroo!, Rickaroo) &bull;
+      Project: FlipChatPlay&copy; (Topicaroo&copy;, Langafun&copy;, Knockaboom!&copy;, Puzzlaroo!&copy;, Mazaroo!&copy;, Bouncaroo!&copy;, Truearoo!&copy;, Baskaroo!&copy;, Rickaroo&copy;), Fliposel&copy;, Ziparoo&copy;, Clockomizer&copy;, Guestaroo&copy; &bull;
       <button id="footer-tutorial-btn" onclick="toggleTutorialModal(true)" class="underline hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">Tutorial</button> &bull;
       <button id="privacy-link-btn" onclick="togglePrivacyModal(true)" class="underline hover:text-slate-600 dark:hover:text-slate-300 transition-colors cursor-pointer">Privacy Policy</button>
     </p>
@@ -8624,33 +8769,25 @@
     <div onclick="declineInitialTutorial()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
     <div id="welcome-modal-scroll" class="relative w-full max-w-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/60 rounded-3xl p-4 sm:p-5 shadow-[0_0_50px_rgba(99,102,241,0.45)] z-10 text-center text-white space-y-3 max-h-[92vh] overflow-y-auto custom-scroll">
       <div class="flex flex-col items-center gap-1.5 overflow-hidden">
-        <span id="welcome-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[10px] font-black uppercase tracking-widest">
-          <i class="fa-solid fa-sparkles"></i> Welcome to
-        </span>
-        <div id="welcome-fcp-hero-banner" class="welcome-banner-slide-in w-full rounded-2xl bg-gradient-to-r from-indigo-700/95 via-fuchsia-700/90 to-cyan-600/90 border border-white/40 px-3 py-2 sm:px-4 sm:py-2.5 shadow-xl flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-md shrink-0">
-            <div class="w-full h-full rounded-[10px] bg-slate-950 flex items-center justify-center overflow-hidden">
-              <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie Host" class="w-full h-full object-cover anim-grow-shrink">
+        <div id="welcome-fcp-hero-banner" class="welcome-banner-slide-in w-full rounded-2xl bg-gradient-to-r from-slate-900/95 via-indigo-950/95 to-cyan-950/90 border-2 border-cyan-400/55 px-2.5 py-2 sm:px-3.5 sm:py-2 shadow-xl space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-md shrink-0">
+                <div class="w-full h-full rounded-[9px] bg-slate-950 flex items-center justify-center overflow-hidden">
+                  <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie Host" class="w-full h-full object-cover anim-grow-shrink">
+                </div>
+              </div>
+              <span id="welcome-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[10px] font-black uppercase tracking-widest shrink-0">
+                <i class="fa-solid fa-sparkles"></i> Welcome to FlipChatPlay<sup class="fcp-c-mark">&copy;</sup>
+              </span>
             </div>
+            <button type="button" id="welcome-back-to-game-btn" onclick="toggleWelcomeTutorialModal(false)" class="hidden btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10.5px] sm:text-xs font-black inline-flex items-center gap-1 cursor-pointer select-none shrink-0">
+              <i class="fa-solid fa-arrow-left text-[10px]"></i>
+              <span id="welcome-back-to-game-label">Back to Game</span>
+            </button>
           </div>
-          <div id="welcome-banner-headline" class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-lg font-black tracking-tight text-white leading-tight">
-            <span class="text-amber-200">Come</span>
-            <span class="welcome-word-flip inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-amber-300/80 text-amber-300 shadow">
-              <span aria-hidden="true">🃏</span>
-              <span>Flip</span>
-            </span>
-            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-cyan-300/80 text-cyan-200 shadow">
-              <span class="welcome-chat-talker-1 text-xs sm:text-sm" aria-hidden="true">🗣️</span>
-              <span>Chat</span>
-              <span class="welcome-chat-talker-2 text-xs sm:text-sm" aria-hidden="true">💬</span>
-            </span>
-            <span class="welcome-play-bounce inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-950/75 border border-pink-300/80 text-pink-200 shadow">
-              <span>Play!</span>
-              <span class="text-xs sm:text-sm" aria-hidden="true">🎲</span>
-            </span>
-            <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[10px] sm:text-xs font-black uppercase tracking-wider shadow">
-              Easy as 1-2-3
-            </span>
+          <div id="welcome-hero-fliposel" class="welcome-hero-fliposel-viewport" aria-label="Welcome to FlipChatPlay, Flip Alone or Flip with Friends">
+            <div id="welcome-hero-fliposel-track" class="welcome-hero-fliposel-track"></div>
           </div>
         </div>
       </div>
@@ -8708,120 +8845,120 @@
         </div>
       </div>
 
-      <!-- Quad Animated Preview: Flip Cards/Doors, Langafun Wordplay, Puzzlaroo 3D Puzzle & Mazaroo 3D Maze -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
-        <div class="p-2 rounded-2xl bg-gradient-to-br from-indigo-900/75 to-purple-950/85 border border-pink-400/45 flex items-center gap-2.5">
-          <div class="welcome-flip-stage w-16 h-16 shrink-0">
-            <div class="welcome-flip-inner">
-              <div class="welcome-flip-face rounded-xl bg-gradient-to-br from-pink-600 via-purple-600 to-indigo-700 border-2 border-amber-300/80 flex flex-col items-center justify-center p-1 text-center shadow-lg">
-                <span class="text-base leading-none">🃏</span>
-                <span class="text-[8px] font-black uppercase tracking-wider text-amber-200 mt-1">Flip!</span>
-                <span class="text-[7px] font-bold text-white/85">1 or 4</span>
-              </div>
-              <div class="welcome-flip-face welcome-flip-face-back rounded-xl bg-gradient-to-br from-amber-500 via-orange-600 to-rose-600 border-2 border-white/80 flex flex-col items-center justify-center p-1 text-center shadow-lg">
-                <span class="text-base leading-none">🚪</span>
-                <span class="text-[8px] font-black uppercase tracking-wider text-white mt-1">Boom!</span>
-                <span class="text-[8px] font-black text-yellow-200">+5,000</span>
-              </div>
-            </div>
-          </div>
-          <div class="min-w-0 space-y-0.5">
-            <div id="welcome-cards-preview-title" class="text-[11px] font-black text-amber-300 uppercase tracking-wider leading-tight">Flip Cards &amp; Mystery Doors</div>
-            <p id="welcome-cards-preview-desc" class="text-[10px] text-slate-200 leading-snug">
-              Flip fun Chill topics, beat Clockomizer, or open mystery doors for up to 10,000 PTS!
-            </p>
-          </div>
+      <!-- Moved Up: 3D Character Fliposel + Player Name Assignment (Right Under Trailer) -->
+      <div id="welcome-char-section" class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/75 border border-indigo-400/45 shadow-inner space-y-2">
+        <div class="relative flex items-center justify-center gap-2 min-h-[24px]">
+          <span id="welcome-pick-char-label" class="setup-card-3d-title !w-auto !text-xs sm:!text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 text-center">
+            <i class="fa-solid fa-wand-magic-sparkles text-amber-300 shrink-0"></i>
+            <span>Choose a character below</span>
+          </span>
+          <span id="welcome-char-pos-pill" class="sm:absolute sm:right-0 px-2 py-0.5 rounded-full bg-indigo-600/85 border border-cyan-300/40 text-white text-[9.5px] font-black uppercase tracking-wider shrink-0">
+            1 of 15
+          </span>
         </div>
 
-        <div class="p-2 rounded-2xl bg-gradient-to-br from-cyan-950/80 to-emerald-950/80 border border-cyan-400/50 flex items-center gap-2.5">
-          <div class="welcome-flip-stage w-16 h-16 shrink-0">
-            <div class="welcome-flip-inner" style="animation-delay: -2.6s;">
-              <div class="welcome-flip-face rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-600 border-2 border-white/80 flex flex-col items-center justify-center p-1 text-center shadow-lg">
-                <span class="text-sm leading-none">🐸</span>
-                <span id="welcome-lingo-word-front" class="text-[11px] font-black text-white mt-0.5 leading-tight">&iexcl;Hola!</span>
-                <span class="text-[7px] font-black uppercase tracking-wider text-slate-950 bg-amber-300 px-1 rounded-full mt-0.5">Langafun</span>
-              </div>
-              <div class="welcome-flip-face welcome-flip-face-back rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-600 border-2 border-cyan-200/90 flex flex-col items-center justify-center p-1 text-center shadow-lg">
-                <span class="text-sm leading-none">🗣️</span>
-                <span id="welcome-lingo-word-back" class="text-[11px] font-black text-yellow-200 mt-0.5 leading-tight">Hello!</span>
-                <span class="text-[7px] font-bold text-white/90 mt-0.5">Flip &amp; Learn</span>
-              </div>
-            </div>
-          </div>
-          <div class="min-w-0 space-y-0.5">
-            <div id="welcome-lingo-preview-title" class="text-[11px] font-black text-cyan-300 uppercase tracking-wider leading-tight">Play on Words with Langafun</div>
-            <p id="welcome-lingo-preview-desc" class="text-[10px] text-slate-200 leading-snug">
-              1,000 words in 8 languages! Hear it, guess it, flip to check, or flip back to study again!
-            </p>
-          </div>
+        <div class="setup-carousel-shell items-center">
+          <button type="button" id="welcome-char-prev-btn" onclick="stepWelcomeCharCarousel(-1)" aria-label="Scroll Characters Left" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-chevron-left text-base text-amber-300"></i>
+            <span class="hub-mob-left-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Left</span>
+            <span id="welcome-char-prev-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1 of 7</span>
+            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
+          </button>
+          <div id="welcome-char-stage" class="welcome-char-fliposel-stage"></div>
+          <button type="button" id="welcome-char-next-btn" onclick="stepWelcomeCharCarousel(1)" aria-label="Scroll Characters Right" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-chevron-right text-base text-amber-300"></i>
+            <span class="hub-mob-right-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Right</span>
+            <span id="welcome-char-next-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1 of 7</span>
+            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
+          </button>
         </div>
 
-        <div class="p-2 rounded-2xl bg-gradient-to-br from-amber-950/75 to-slate-900/90 border border-amber-400/50 flex items-center gap-2.5">
-          <div class="w-16 h-16 rounded-xl bg-slate-950 border-t border-white/40 border-b-4 border-slate-950 flex flex-col items-center justify-between p-1 text-center shrink-0 relative shadow-md overflow-hidden">
-            <div class="w-full flex items-center justify-between px-0.5">
-              <span class="text-[6px] font-black uppercase tracking-wider text-amber-300 leading-none">🧩 Puzzlaroo</span>
-              <span class="text-[6px] font-black text-cyan-300 leading-none">6 pcs</span>
-            </div>
-            <svg viewBox="0 0 76 44" class="w-full h-10 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="wPzSky" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#0284c7"/>
-                  <stop offset="100%" stop-color="#f59e0b"/>
-                </linearGradient>
-              </defs>
-              <rect x="4" y="4" width="66" height="36" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1" stroke-dasharray="3 2"/>
-              <g>
-                <rect x="6" y="6" width="20" height="16" rx="2" fill="url(#wPzSky)" stroke="#fff" stroke-width="0.8"/>
-                <circle cx="13" cy="12" r="3" fill="#fde047"/>
-                <rect x="26" y="6" width="20" height="16" rx="2" fill="#0ea5e9" stroke="#fff" stroke-width="0.8"/>
-                <path d="M27 21 L35 11 L45 21 Z" fill="#1e293b"/>
-                <rect x="6" y="22" width="20" height="16" rx="2" fill="#059669" stroke="#fff" stroke-width="0.8"/>
-                <rect x="26" y="22" width="20" height="16" rx="2" fill="#10b981" stroke="#fff" stroke-width="0.8"/>
-                <rect x="46" y="22" width="20" height="16" rx="2" fill="#047857" stroke="#fff" stroke-width="0.8"/>
-              </g>
-              <g transform="translate(5 1) rotate(14 58 13)">
-                <rect x="48" y="4" width="20" height="16" rx="2.5" fill="#f97316" stroke="#fef08a" stroke-width="1.1"/>
-                <path d="M51 17 L58 8 L65 17 Z" fill="#fef08a"/>
-                <circle cx="58" cy="12" r="4.5" fill="rgba(15,23,42,0.65)" stroke="#fff" stroke-width="0.7"/>
-                <path d="M56.5 11 A2 2 0 1 1 56.5 13" stroke="#fff" stroke-width="0.9" stroke-linecap="round"/>
-              </g>
-            </svg>
-            <span class="text-[6.5px] font-bold text-slate-300 leading-none truncate max-w-full">Snap &amp; 💥 BOOM!</span>
-          </div>
-          <div class="min-w-0 space-y-0.5">
-            <div id="welcome-puzzle-preview-title" class="text-[11px] font-black text-amber-300 uppercase tracking-wider leading-tight">Puzzlaroo! 3D Jigsaw Boom</div>
-            <p id="welcome-puzzle-preview-desc" class="text-[10px] text-slate-200 leading-snug">
-              Flip all 4 cards (or 1), drag &amp; rotate 6 raised 3D pieces per card, snap them together &amp; watch them BOOM!
-            </p>
-          </div>
+        <div class="flex sm:hidden items-center justify-between gap-2">
+          <button type="button" id="welcome-char-mob-prev" onclick="stepWelcomeCharCarousel(-1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-chevron-left text-amber-300"></i>
+            <span class="hub-mob-left-lbl">Scroll Left</span>
+          </button>
+          <span class="text-[8.5px] font-bold text-cyan-200/80 uppercase tracking-wider">Fliposel&copy;</span>
+          <button type="button" id="welcome-char-mob-next" onclick="stepWelcomeCharCarousel(1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
+            <span class="hub-mob-right-lbl">Scroll Right</span>
+            <i class="fa-solid fa-chevron-right text-amber-300"></i>
+          </button>
         </div>
 
-        <div class="p-2 rounded-2xl bg-gradient-to-br from-amber-900/75 via-yellow-950/60 to-indigo-950/90 border border-yellow-400/60 flex items-center gap-2.5">
-          <div class="w-16 h-16 rounded-xl bg-gradient-to-br from-amber-700 via-amber-900 to-slate-950 border-2 border-amber-300/80 flex flex-col items-center justify-between p-1 text-center shrink-0 relative shadow-md overflow-hidden">
-            <div class="w-full flex items-center justify-between px-0.5">
-              <span class="text-[6px] font-black uppercase tracking-wider text-amber-200 leading-none">🏺 Mazaroo</span>
-              <span class="text-[6px] font-black text-cyan-200 leading-none">1,000</span>
-            </div>
-            <svg viewBox="0 0 76 44" class="w-full h-10 overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <radialGradient id="wMzSteel" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="45%" stop-color="#cbd5e1"/>
-                  <stop offset="100%" stop-color="#334155"/>
-                </radialGradient>
-              </defs>
-              <rect x="4" y="4" width="68" height="36" rx="4" fill="#1e1b2e" stroke="#f59e0b" stroke-width="1.2"/>
-              <path d="M18 4 V28 M34 14 V40 M50 4 V28 M18 14 H50 M34 28 H64" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="11" cy="12" r="5" fill="url(#wMzSteel)" stroke="#f8fafc" stroke-width="0.6"/>
-              <circle cx="65" cy="33" r="4.5" fill="#22d3ee" fill-opacity="0.35" stroke="#22d3ee" stroke-width="1.2"/>
-            </svg>
-            <span class="text-[6.5px] font-bold text-amber-200 leading-none truncate max-w-full">Tilt 3D &amp; Escape!</span>
+        <div id="welcome-name-assign-box" class="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/40 space-y-1.5 text-left">
+          <label for="welcome-player-name-input" id="welcome-name-prompt-label" class="block text-[11px] font-extrabold text-amber-200 leading-snug">
+            <i class="fa-solid fa-user-tag text-cyan-300 mr-1"></i>
+            <span>What&apos;s your name? Pick a character above &amp; enter your name to assign it!</span>
+          </label>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <input id="welcome-player-name-input" type="text" maxlength="24" placeholder="Enter your name..." oninput="updateWelcomeNamePromptAndNote(false)" onkeydown="if(event.key==='Enter'){event.preventDefault();assignWelcomePlayerCharacter();}" class="flex-1 min-h-[40px] rounded-xl bg-slate-950 border border-indigo-400/60 focus:border-cyan-300 px-3 py-2 text-xs sm:text-sm font-bold text-white placeholder:text-slate-400 focus:outline-none">
+            <button type="button" id="welcome-assign-char-btn" onclick="assignWelcomePlayerCharacter()" class="btn-3d-metallic-amber min-h-[40px] px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none shrink-0 flex items-center justify-center gap-1.5">
+              <i id="welcome-assign-btn-icon" class="fa-solid fa-check"></i>
+              <span id="welcome-assign-btn-label">Assign Character</span>
+            </button>
           </div>
-          <div class="min-w-0 space-y-0.5">
-            <div id="welcome-maze-preview-title" class="text-[11px] font-black text-yellow-300 uppercase tracking-wider leading-tight">Mazaroo! 3D Egyptian Maze</div>
-            <p id="welcome-maze-preview-desc" class="text-[10px] text-slate-200 leading-snug">
-              1,000 deep carved mazes! Hit Start, tilt the 3D card &amp; roll the steel ball to the glowing exit!
-            </p>
+          <p id="welcome-no-store-note" class="text-[10px] font-semibold text-cyan-200/90 flex items-center gap-1.5">
+            <i class="fa-solid fa-lock text-emerald-300 text-[9px]"></i>
+            <span>Don&apos;t worry, we don&apos;t store your info!</span>
+          </p>
+        </div>
+        <div id="welcome-char-picked-note" class="text-[11px] font-bold text-emerald-300 min-h-[18px]">
+          Player 1 Character Ready!
+        </div>
+      </div>
+
+      <!-- New: Welcome Game Fliposel Carousel Under Character Selection -->
+      <div id="welcome-game-fliposel-section" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/15 to-pink-500/10 border border-cyan-400/45 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="welcome-game-fliposel-title" class="text-[11px] font-black uppercase tracking-wider text-amber-200 flex items-center gap-1.5 text-left">
+            <i class="fa-solid fa-gamepad text-emerald-300 shrink-0"></i>
+            <span>Pick a Game to Play!</span>
+          </span>
+          <span id="welcome-game-pos-pill" class="px-2 py-0.5 rounded-full bg-indigo-600/90 border border-cyan-300/45 text-white text-[9.5px] font-black uppercase tracking-wider shrink-0">
+            1-2 of 9
+          </span>
+        </div>
+
+        <div class="setup-carousel-shell items-center">
+          <button type="button" id="welcome-game-prev-btn" onclick="stepWelcomeGameCarousel(-1)" aria-label="Scroll Games Left" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-chevron-left text-base text-amber-300"></i>
+            <span class="hub-mob-left-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Left</span>
+            <span id="welcome-game-prev-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1-2 of 9</span>
+            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
+          </button>
+          <div id="welcome-game-carousel-stage" class="welcome-game-fliposel-stage"></div>
+          <button type="button" id="welcome-game-next-btn" onclick="stepWelcomeGameCarousel(1)" aria-label="Scroll Games Right" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-chevron-right text-base text-amber-300"></i>
+            <span class="hub-mob-right-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Right</span>
+            <span id="welcome-game-next-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1-2 of 9</span>
+            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
+          </button>
+        </div>
+
+        <div class="flex sm:hidden items-center justify-between gap-2">
+          <button type="button" id="welcome-game-mob-prev" onclick="stepWelcomeGameCarousel(-1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-chevron-left text-amber-300"></i>
+            <span class="hub-mob-left-lbl">Scroll Left</span>
+          </button>
+          <span class="text-[8.5px] font-bold text-cyan-200/80 uppercase tracking-wider">Fliposel&copy;</span>
+          <button type="button" id="welcome-game-mob-next" onclick="stepWelcomeGameCarousel(1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
+            <span class="hub-mob-right-lbl">Scroll Right</span>
+            <i class="fa-solid fa-chevron-right text-amber-300"></i>
+          </button>
+        </div>
+
+        <div id="welcome-guest-prompt-box" class="hidden p-2.5 rounded-xl bg-amber-500/15 border-2 border-amber-300/85 text-left space-y-2 shadow-lg">
+          <p id="welcome-guest-prompt-text" class="text-[11px] font-extrabold text-amber-100 leading-snug">
+            <i class="fa-solid fa-user-astronaut text-amber-300 mr-1"></i>
+            Assign a character above first, or jump right in as <strong>Guestaroo 1</strong>!
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="focusWelcomeAssignFromPrompt()" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer select-none">
+              <i class="fa-solid fa-user-pen mr-1"></i><span id="welcome-guest-assign-btn-lbl">Assign Character</span>
+            </button>
+            <button type="button" onclick="playAsGuestarooFromWelcome()" class="btn-3d-metallic-emerald px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer select-none">
+              <i class="fa-solid fa-play mr-1"></i><span id="welcome-guest-play-btn-lbl">Play as Guestaroo 1</span>
+            </button>
           </div>
         </div>
       </div>
@@ -8860,40 +8997,7 @@
         </div>
       </div>
 
-      <!-- 3D Rotating Collectible Character Cards + Player Name Assignment -->
-      <div class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/70 border border-indigo-400/40 shadow-inner space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span id="welcome-pick-char-label" class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5 text-left">
-            <i class="fa-solid fa-wand-magic-sparkles text-amber-300 shrink-0"></i>
-            <span>Tap a Rotating 3D Character Card to Pick Yours!</span>
-          </span>
-          <button type="button" onclick="randomizeWelcomeCharacters()" class="btn-3d-metallic-blue px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider cursor-pointer select-none flex items-center gap-1 shrink-0">
-            <i class="fa-solid fa-shuffle text-[9px]"></i>
-            <span id="welcome-shuffle-chars-label">Remix Crew</span>
-          </button>
-        </div>
-        <div id="welcome-char-stage" class="grid grid-cols-4 sm:grid-cols-7 gap-1.5 sm:gap-2 pt-2 pb-1"></div>
-        <div id="welcome-name-assign-box" class="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/40 space-y-1.5 text-left">
-          <label for="welcome-player-name-input" id="welcome-name-prompt-label" class="block text-[11px] font-extrabold text-amber-200 leading-snug">
-            <i class="fa-solid fa-user-tag text-cyan-300 mr-1"></i>
-            <span>What&apos;s your name? Pick a character above &amp; enter your name to assign it!</span>
-          </label>
-          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-            <input id="welcome-player-name-input" type="text" maxlength="24" placeholder="Enter your name..." onkeydown="if(event.key==='Enter'){event.preventDefault();assignWelcomePlayerCharacter();}" class="flex-1 min-h-[40px] rounded-xl bg-slate-950 border border-indigo-400/60 focus:border-cyan-300 px-3 py-2 text-xs sm:text-sm font-bold text-white placeholder:text-slate-400 focus:outline-none">
-            <button type="button" id="welcome-assign-char-btn" onclick="assignWelcomePlayerCharacter()" class="btn-3d-metallic-amber min-h-[40px] px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider cursor-pointer select-none shrink-0 flex items-center justify-center gap-1.5">
-              <i class="fa-solid fa-check"></i>
-              <span id="welcome-assign-btn-label">Assign Character</span>
-            </button>
-          </div>
-          <p id="welcome-no-store-note" class="text-[10px] font-semibold text-cyan-200/90 flex items-center gap-1.5">
-            <i class="fa-solid fa-lock text-emerald-300 text-[9px]"></i>
-            <span>Don&apos;t worry, we don&apos;t store your info!</span>
-          </p>
-        </div>
-        <div id="welcome-char-picked-note" class="text-[11px] font-bold text-emerald-300 min-h-[18px]">
-          Player 1 Character Ready!
-        </div>
-      </div>
+      <!-- Character Selection moved above Parade Stage -->
 
       <div class="flex flex-col sm:flex-row items-center gap-2.5 pt-0.5 pb-1">
         <button id="welcome-decline-btn" onclick="declineInitialTutorial()" class="btn-3d-metallic-emerald w-full sm:flex-1 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm cursor-pointer select-none flex items-center justify-center gap-1.5">
@@ -9412,6 +9516,7 @@
             <i class="fa-solid fa-chevron-left text-lg text-amber-300"></i>
             <span id="hub-scroll-left-label" class="text-[11px] font-black uppercase tracking-wider text-center leading-tight">Scroll Left</span>
             <span id="hub-carousel-prev-pos" class="px-2 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[10px] font-black text-cyan-200 whitespace-nowrap">1 of 9</span>
+            <span class="text-[7.5px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
           </button>
           <div id="setup-carousel-stage" class="setup-game-cards-grid">
           <!-- Card 1: Baskaroo! (Alphabetical) -->
@@ -9738,33 +9843,23 @@
             <i class="fa-solid fa-chevron-right text-lg text-amber-300"></i>
             <span id="hub-scroll-right-label" class="text-[11px] font-black uppercase tracking-wider text-center leading-tight">Scroll Right</span>
             <span id="hub-carousel-next-pos" class="px-2 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[10px] font-black text-cyan-200 whitespace-nowrap">1 of 9</span>
+            <span class="text-[7.5px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
           </button>
         </div>
 
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button type="button" id="hub-carousel-mob-prev" onclick="stepHubCarousel(-1)" class="sm:hidden btn-3d-metallic-blue px-2.5 py-1.5 rounded-xl text-[10.5px] font-black flex items-center gap-1 cursor-pointer select-none">
+        <div class="flex sm:hidden items-center justify-between gap-2 pt-1">
+          <button type="button" id="hub-carousel-mob-prev" onclick="stepHubCarousel(-1)" class="btn-3d-metallic-blue px-2.5 py-1.5 rounded-xl text-[10.5px] font-black flex items-center gap-1 cursor-pointer select-none">
             <i class="fa-solid fa-chevron-left text-amber-300"></i>
             <span class="hub-mob-left-lbl">Scroll Left</span>
           </button>
-          <div class="flex-1 text-center text-[10.5px] font-black text-cyan-700 dark:text-cyan-300 uppercase tracking-wider truncate">
-            <span id="hub-carousel-pos-label">Topicaroo (8/9) &bull; Swipe Left / Right</span>
-          </div>
-          <button type="button" id="hub-carousel-mob-next" onclick="stepHubCarousel(1)" class="sm:hidden btn-3d-metallic-blue px-2.5 py-1.5 rounded-xl text-[10.5px] font-black flex items-center gap-1 cursor-pointer select-none">
+          <span class="text-[8.5px] font-bold text-cyan-200/80 uppercase tracking-wider">Fliposel&copy;</span>
+          <button type="button" id="hub-carousel-mob-next" onclick="stepHubCarousel(1)" class="btn-3d-metallic-blue px-2.5 py-1.5 rounded-xl text-[10.5px] font-black flex items-center gap-1 cursor-pointer select-none">
             <span class="hub-mob-right-lbl">Scroll Right</span>
             <i class="fa-solid fa-chevron-right text-amber-300"></i>
           </button>
         </div>
 
         <div id="setup-easter-egg-banner" class="hidden px-3 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/25 via-fuchsia-500/20 to-amber-500/25 border-2 border-amber-300/80 text-white shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs"></div>
-
-        <div id="setup-game-guide-banner" class="px-3 py-2 rounded-xl bg-slate-900/90 dark:bg-slate-950/90 border border-cyan-400/45 text-white flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <div class="flex items-center gap-2 min-w-0">
-            <i class="fa-solid fa-compass text-cyan-300 shrink-0"></i>
-            <span id="setup-game-guide-text" class="font-bold text-cyan-100 leading-snug">
-              Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!
-            </span>
-          </div>
-        </div>
       </div>
     </div>
   </div>
@@ -11246,7 +11341,7 @@
           </div>
           <p>
             <strong>Copyright &copy; 2026 Richard Bartleson. All Rights Reserved.</strong><br>
-            <strong>Project:</strong> FlipChatPlay: Topicaroo &bull; Langafun &bull; Knockaboom! &bull; Puzzlaroo! &bull; Mazaroo! &bull; Rickaroo<br>
+            <strong>Project:</strong> FlipChatPlay&copy;: Topicaroo&copy; &bull; Langafun&copy; &bull; Knockaboom!&copy; &bull; Puzzlaroo!&copy; &bull; Mazaroo!&copy; &bull; Bouncaroo!&copy; &bull; Truearoo!&copy; &bull; Baskaroo!&copy; &bull; Rickaroo&copy; &bull; Fliposel&copy; &bull; Ziparoo&copy; &bull; Clockomizer&copy; &bull; Guestaroo&copy;<br>
             <strong>PROPRIETARY AND CONFIDENTIAL.</strong> Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this source code, visual assets, or game mechanics, via any medium, is strictly prohibited without express written permission.
           </p>
         </div>
@@ -11295,7 +11390,7 @@
           </div>
           <p id="info-help-legal-body" class="text-[11px] leading-relaxed">
             <strong>Copyright &copy; 2026 Richard Bartleson. All Rights Reserved.</strong><br>
-            <strong>Project:</strong> FlipChatPlay: Topicaroo &bull; Langafun &bull; Knockaboom! &bull; Puzzlaroo! &bull; Mazaroo! &bull; Rickaroo<br>
+            <strong>Project:</strong> FlipChatPlay&copy;: Topicaroo&copy; &bull; Langafun&copy; &bull; Knockaboom!&copy; &bull; Puzzlaroo!&copy; &bull; Mazaroo!&copy; &bull; Bouncaroo!&copy; &bull; Truearoo!&copy; &bull; Baskaroo!&copy; &bull; Rickaroo&copy; &bull; Fliposel&copy; &bull; Ziparoo&copy; &bull; Clockomizer&copy; &bull; Guestaroo&copy;<br>
             <strong>PROPRIETARY AND CONFIDENTIAL.</strong> Unauthorized copying, modification, distribution, reverse engineering, or commercial reuse of this source code, visual assets, or game mechanics, via any medium, is strictly prohibited without express written permission.
           </p>
         </div>
@@ -11397,14 +11492,25 @@
         </div>
       </div>
 
-      <div id="pwa-modal-browser-guide" class="hidden space-y-2 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950/85 border border-emerald-500/35 text-xs leading-relaxed">
+      <div id="pwa-modal-browser-guide" class="hidden space-y-2.5 p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950/85 border border-emerald-500/35 text-xs leading-relaxed">
         <div class="font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-300 flex items-center gap-1.5">
-          <i class="fa-solid fa-mobile-screen-button"></i>
-          <span id="pwa-browser-heading">Android &amp; Desktop (Chrome / Edge)</span>
+          <i class="fa-solid fa-laptop"></i>
+          <span id="pwa-browser-heading">Laptop &amp; Desktop (Windows / Mac / Android)</span>
         </div>
-        <p id="pwa-browser-steps">
-          Click the <strong>Install</strong> icon in your browser&apos;s address bar, or open the browser menu (<strong>&#8942;</strong>) and choose <strong>&quot;Install app&quot;</strong> or <strong>&quot;Add to Home screen&quot;</strong>.
-        </p>
+        <div id="pwa-browser-steps" class="space-y-2">
+          <p>
+            <strong class="text-slate-900 dark:text-white"><i class="fa-brands fa-windows text-sky-400 mr-1"></i>Windows (Chrome / Edge):</strong>
+            Click the <strong>Install</strong> icon in the address bar (or open menu <strong>&#8942; &rarr; Cast, save, and share &rarr; Install FlipChatPlay</strong>). Once installed, Chrome will show <strong>&quot;Open in app&quot;</strong> in the address bar and menu so you can launch it in its own clean app window!
+          </p>
+          <p>
+            <strong class="text-slate-900 dark:text-white"><i class="fa-brands fa-apple text-slate-300 mr-1"></i>Mac (Safari / Chrome):</strong>
+            In <strong>Safari</strong>, click <strong>File &rarr; Add to Dock</strong> (or Share &rarr; <strong>Add to Dock</strong>) to place FlipChatPlay right in your Mac Dock &amp; Applications. In <strong>Chrome</strong>, click the Install icon in the address bar (or <strong>&#8942; &rarr; Install FlipChatPlay</strong>) to open it as a standalone app!
+          </p>
+          <p class="p-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-emerald-900 dark:text-emerald-100 font-semibold">
+            <i class="fa-solid fa-bolt text-amber-400 mr-1"></i>
+            <strong>Why App Mode?</strong> Playing in App Mode gives you a distraction-free, full-screen experience with faster flips, smoother audio/animations, and <strong>local offline caching</strong> so FlipChatPlay works locally on your computer even without steady Wi-Fi!
+          </p>
+        </div>
       </div>
 
       <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/35 flex items-start gap-2.5 text-[11px] leading-relaxed">
@@ -12424,7 +12530,7 @@
         welcomeBannerEasy: "Easy as 1-2-3",
         welcomeNo: "Jump Right In & Play!",
         welcomeYes: "Watch Quick Tutorial",
-        welcomePickChar: "Tap Any Spinning 3D Character Card to Pick Yours!",
+        welcomePickChar: "Choose a character below",
         welcomeShuffleCrew: "Remix Crew",
         welcomeCharReady: "Player 1 Character Ready!",
         welcomeCharPicked: "{name} picked {char} for Player 1!",
@@ -12432,6 +12538,7 @@
         welcomeNamePromptForChar: "What's your name? Enter it below to assign {char}!",
         welcomeNamePlaceholder: "Enter your name...",
         welcomeAssignBtn: "Assign Character",
+        welcomeSwapCharBtn: "Swap Character",
         welcomeNoStoreNote: "Don't worry, we don't store your info!",
         welcomeCharPendingName: "Picked {char}! Now type your name above and tap Assign Character.",
         welcomeCharAssigned: "{name} is all set with {char}!",
@@ -12568,6 +12675,7 @@
         cardSummaryKnockaroo: "Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose it all!",
         cardSummaryLingo: "Learn Multiple Languages with a Flip of a Card! Same words across languages to learn faster!",
         cardSummaryMazaroo: "Tilt your phone or drag to roll the steel ball! Dodge quicksand and blast timed blocks to grab the Golden Ankh bonus!",
+        cardSummaryBaskaroo: "3D Stadium Mini-Golf Basketball! Suit up in your team jersey, beat the shot clock & bank shots off wild obstacles to sink the 3D backboard points!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
         cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
         cardSummaryTopicaroo: "Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!",
@@ -12942,8 +13050,8 @@
         savedConfirmSwitchBtn: "Switch & Load",
         keepPlayingBtn: "Keep Playing",
         pwaIosHeading: "iPhone & iPad (Safari)",
-        pwaBrowserHeading: "Android & Desktop (Chrome / Edge)",
-        pwaBrowserSteps: "Click the <strong>Install</strong> icon in your browser's address bar, or open the browser menu (<strong>⋮</strong>) and choose <strong>&quot;Install app&quot;</strong> or <strong>&quot;Add to Home screen&quot;</strong>.",
+        pwaBrowserHeading: "Laptop & Desktop (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Click the <strong>Install</strong> icon in the address bar (or menu <strong>&#8942; &rarr; Cast, save, and share &rarr; Install FlipChatPlay</strong>). Once installed, Chrome shows <strong>&quot;Open in app&quot;</strong> so it opens in its own clean window!</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> In Safari, click <strong>File &rarr; Add to Dock</strong> (or Share &rarr; <strong>Add to Dock</strong>). In Chrome, click the Install icon in the address bar (or <strong>&#8942; &rarr; Install FlipChatPlay</strong>).</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Why App Mode?</strong> Playing in App Mode gives you a faster, distraction-free full-screen experience and <strong>works locally</strong> with offline caching right on your computer!</p>",
         eggSecretTag: "SECRET +10K!",
         eggCaughtStacyPop: "Caught Stacy! +10,000!",
         eggBonusPop: "+10,000 BONUS!",
@@ -13006,7 +13114,7 @@
         welcomeBannerEasy: "Fácil 1-2-3",
         welcomeNo: "¡Entrar y Jugar Ya!",
         welcomeYes: "Ver Tutorial Rápido",
-        welcomePickChar: "¡Toca cualquier carta 3D giratoria para elegir tu personaje!",
+        welcomePickChar: "Elige un personaje abajo",
         welcomeShuffleCrew: "Mezclar",
         welcomeCharReady: "¡Personaje del Jugador 1 Listo!",
         welcomeCharPicked: "¡{name} eligió a {char} para el Jugador 1!",
@@ -13014,6 +13122,7 @@
         welcomeNamePromptForChar: "¿Cómo te llamas? ¡Escribe tu nombre abajo para asignar a {char}!",
         welcomeNamePlaceholder: "Escribe tu nombre...",
         welcomeAssignBtn: "Asignar Personaje",
+        welcomeSwapCharBtn: "Cambiar Personaje",
         welcomeNoStoreNote: "¡No te preocupes, no guardamos tu información!",
         welcomeCharPendingName: "¡Elegiste a {char}! Ahora escribe tu nombre y toca Asignar.",
         welcomeCharAssigned: "¡{name} ya está listo con {char}!",
@@ -13150,6 +13259,7 @@
         cardSummaryKnockaroo: "¡Elige una Puerta Misteriosa por grandes puntos! ¡Evita a Clockomizer escondido tras una puerta o pierde todo!",
         cardSummaryLingo: "¡Aprende varios idiomas volteando una carta! ¡Las mismas palabras en distintos idiomas para aprender más rápido!",
         cardSummaryMazaroo: "¡Inclina tu teléfono o arrastra para rodar la esfera! ¡Evita la arena movediza y explota bloques por el bono del Ankh Dorado!",
+        cardSummaryBaskaroo: "¡Baloncesto Mini-Golf 3D en el Estadio! Ponte la camiseta, vence el reloj de tiro y haz rebotes increíbles para encestar puntos 3D!",
         cardSummaryBouncaroo: "¡Desliza por el riel superior, elige una abertura, pulsa SOLTAR y rebota entre bombas anime con el joystick y sacudidas!",
         cardSummaryPuzzlaroo: "¡Rompe las cartas en 6 piezas 3D de foto! ¡Arrastra y gira cada pieza antes de que se acabe el tiempo!",
         cardSummaryTopicaroo: "¡Voltea cartas para charlas divertidas y risas! ¡Vence el reloj o reparte cuatro cartas para crear grandes historias!",
@@ -13524,8 +13634,8 @@
         savedConfirmSwitchBtn: "Cambiar y Cargar",
         keepPlayingBtn: "Seguir Jugando",
         pwaIosHeading: "iPhone y iPad (Safari)",
-        pwaBrowserHeading: "Android y Escritorio (Chrome / Edge)",
-        pwaBrowserSteps: "Haz clic en el icono <strong>Instalar</strong> en la barra de direcciones, o abre el menú del navegador (<strong>⋮</strong>) y elige <strong>&quot;Instalar app&quot;</strong> o <strong>&quot;Añadir a pantalla de inicio&quot;</strong>.",
+        pwaBrowserHeading: "Portátil y Escritorio (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Haz clic en el icono <strong>Instalar</strong> en la barra de direcciones (o menú <strong>&#8942; &rarr; Instalar FlipChatPlay</strong>). Luego Chrome mostrará <strong>&quot;Abrir en la aplicación&quot; (Open in app)</strong> para abrirlo en su propia ventana.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> En Safari, haz clic en <strong>Archivo &rarr; Añadir al Dock</strong>. En Chrome, haz clic en Instalar en la barra de direcciones.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>¿Por qué el Modo App?</strong> Jugar en Modo App ofrece una mejor experiencia a pantalla completa, más rápida, y <strong>funciona localmente</strong> con caché sin conexión en tu equipo.</p>",
         eggSecretTag: "¡SECRETO +10K!",
         eggCaughtStacyPop: "¡Atrapaste a Stacy! +10,000!",
         eggBonusPop: "¡+10,000 EXTRA!",
@@ -13583,7 +13693,7 @@
         welcomeTitle: "Retourne seul ou avec tes amis, collègues ou famille !",
         welcomeNo: "Entrer et Jouer !",
         welcomeYes: "Voir le Tutoriel Rapide",
-        welcomePickChar: "Touche une carte 3D rotative pour choisir le Joueur 1 !",
+        welcomePickChar: "Choisis un personnage ci-dessous",
         welcomeShuffleCrew: "Mélanger",
         welcomeCharReady: "Perso Joueur 1 Prêt !",
         welcomeCharPicked: "{name} a choisi {char} pour Joueur 1 !",
@@ -13685,6 +13795,7 @@
         welcomeNamePromptForChar: "Quel est ton prénom ? Entre-le ci-dessous pour choisir {char} !",
         welcomeNamePlaceholder: "Entre ton prénom...",
         welcomeAssignBtn: "Choisir Personnage",
+        welcomeSwapCharBtn: "Changer Personnage",
         welcomeNoStoreNote: "Rassure-toi, nous ne stockons aucune info personnelle !",
         welcomeCharPendingName: "{char} choisi ! Entre ton prénom ci-dessus puis touche Choisir Personnage.",
         welcomeCharAssigned: "{name} est prêt avec {char} !",
@@ -13732,6 +13843,7 @@
         cardSummaryKnockaroo: "Choisis une Porte Mystère pour gagner gros ! Évite Clockomizer caché derrière une porte !",
         cardSummaryLingo: "Apprends plusieurs langues en retournant une carte ! Les mêmes mots traduits pour apprendre plus vite !",
         cardSummaryMazaroo: "Incline ton téléphone ou glisse pour faire rouler la bille d'acier ! Évite les sables mouvants et saisis l'Ankh d'Or !",
+        cardSummaryBaskaroo: "Basketball Mini-Golf 3D au Stade ! Enfile ton maillot, bats le chrono et réussis des rebonds fous pour marquer sur le panneau 3D !",
         cardSummaryBouncaroo: "Glisse sur le rail, vise une ouverture, appuie sur LÂCHER et rebondis sur les bombes anime au joystick et aux secousses !",
         cardSummaryPuzzlaroo: "Brise les cartes en 6 pièces photo 3D ! Glisse et tourne chaque pièce avant la fin du chrono !",
         cardSummaryTopicaroo: "Retourne les cartes pour des discussions hilarantes ! Bats le chrono ou tire 4 cartes !",
@@ -14106,8 +14218,8 @@
         savedConfirmSwitchBtn: "Changer et Charger",
         keepPlayingBtn: "Continuer à Jouer",
         pwaIosHeading: "iPhone & iPad (Safari)",
-        pwaBrowserHeading: "Android & Ordinateur (Chrome / Edge)",
-        pwaBrowserSteps: "Clique sur l'icône <strong>Installer</strong> dans la barre d'adresse, ou ouvre le menu du navigateur (<strong>⋮</strong>) et choisis <strong>&quot;Installer l'application&quot;</strong> ou <strong>&quot;Ajouter à l'écran d'accueil&quot;</strong>.",
+        pwaBrowserHeading: "Ordinateur (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge) :</strong> Cliquez sur l'icône <strong>Installer</strong> dans la barre d'adresse (ou menu <strong>&#8942; &rarr; Installer FlipChatPlay</strong>). Ensuite Chrome affichera <strong>&quot;Ouvrir dans l'application&quot; (Open in app)</strong>.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome) :</strong> Dans Safari, cliquez sur <strong>Fichier &rarr; Ajouter au Dock</strong>. Dans Chrome, cliquez sur l'icône Installer dans la barre d'adresse.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Pourquoi le Mode App ?</strong> Une meilleure expérience plein écran, plus fluide, qui <strong>fonctionne localement</strong> hors ligne sur votre ordinateur !</p>",
         eggSecretTag: "SECRET +10K !",
         eggCaughtStacyPop: "Stacy Attrapée ! +10 000 !",
         eggBonusPop: "+10 000 BONUS !",
@@ -14165,7 +14277,7 @@
         welcomeTitle: "Drehe allein oder mit Freunden, Kollegen oder Familie!",
         welcomeNo: "Direkt Loslegen & Spielen!",
         welcomeYes: "Kurze Anleitung Ansehen",
-        welcomePickChar: "Tippe auf eine drehende 3D-Karte für Spieler 1!",
+        welcomePickChar: "Wähle unten einen Charakter",
         welcomeShuffleCrew: "Mischen",
         welcomeCharReady: "Spieler 1 Charakter Bereit!",
         welcomeCharPicked: "{name} hat {char} für Spieler 1 gewählt!",
@@ -14267,6 +14379,7 @@
         welcomeNamePromptForChar: "Wie heißt du? Gib unten deinen Namen für {char} ein!",
         welcomeNamePlaceholder: "Dein Name...",
         welcomeAssignBtn: "Figur Zuweisen",
+        welcomeSwapCharBtn: "Figur Tauschen",
         welcomeNoStoreNote: "Keine Sorge, wir speichern keine persönlichen Daten!",
         welcomeCharPendingName: "{char} gewählt! Gib oben deinen Namen ein und tippe auf Figur Zuweisen.",
         welcomeCharAssigned: "{name} spielt jetzt mit {char}!",
@@ -14314,6 +14427,7 @@
         cardSummaryKnockaroo: "Wähle eine Geheimtür für dicke Punkte! Weiche Clockomizer hinter einer Tür aus!",
         cardSummaryLingo: "Lerne mehrere Sprachen mit einem Kartenflip! Gleiche Wörter in allen Sprachen!",
         cardSummaryMazaroo: "Neige dein Handy oder ziehe die Stahlkugel! Weiche Treibsand aus und schnapp dir das Goldene Ankh!",
+        cardSummaryBaskaroo: "3D-Stadion-Minigolf-Basketball! Schlüpfe ins Trikot, schlage die Shot-Clock und versenke verrückte Bank-Shots am 3D-Brett!",
         cardSummaryBouncaroo: "Gleite über die Schiene, ziele auf eine Öffnung, drücke FALLEN und pralle an Anime-Bomben ab, mit Joystick & Rütteln!",
         cardSummaryPuzzlaroo: "Zerbrich Karten in 6 3D-Fototeile! Ziehe und drehe jedes Teil rechtzeitig an seinen Platz!",
         cardSummaryTopicaroo: "Drehe Karten für tolle Gespräche und Lacher! Besiege den Timer oder spiele mit 4 Karten!",
@@ -14688,8 +14802,8 @@
         savedConfirmSwitchBtn: "Wechseln & Laden",
         keepPlayingBtn: "Weiterspielen",
         pwaIosHeading: "iPhone & iPad (Safari)",
-        pwaBrowserHeading: "Android & Desktop (Chrome / Edge)",
-        pwaBrowserSteps: "Klicke auf das <strong>Installieren</strong>-Symbol in der Adressleiste oder öffne das Browser-Menü (<strong>⋮</strong>) und wähle <strong>&quot;App installieren&quot;</strong> oder <strong>&quot;Zum Startbildschirm&quot;</strong>.",
+        pwaBrowserHeading: "Laptop & Desktop (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Klicke auf das <strong>Installieren</strong>-Symbol in der Adressleiste (oder Menü <strong>&#8942; &rarr; FlipChatPlay installieren</strong>). Danach zeigt Chrome <strong>&quot;In App öffnen&quot; (Open in app)</strong>.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> In Safari auf <strong>Ablage &rarr; Zum Dock hinzufügen</strong> klicken. In Chrome auf Installieren in der Adressleiste klicken.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Warum App-Modus?</strong> Der App-Modus bietet ein flüssigeres Vollbild-Erlebnis und <strong>funktioniert lokal</strong> mit Offline-Cache auf deinem Gerät!</p>",
         eggSecretTag: "GEHEIM +10K!",
         eggCaughtStacyPop: "Stacy Erwischt! +10.000!",
         eggBonusPop: "+10.000 BONUS!",
@@ -14747,7 +14861,7 @@
         welcomeTitle: "Vire sozinho ou com amigos, colegas ou família!",
         welcomeNo: "Entrar e Jogar Agora!",
         welcomeYes: "Ver Tutorial Rápido",
-        welcomePickChar: "Toque em uma carta 3D giratória para escolher o Jogador 1!",
+        welcomePickChar: "Escolha um personagem abaixo",
         welcomeShuffleCrew: "Misturar",
         welcomeCharReady: "Personagem do Jogador 1 Pronto!",
         welcomeCharPicked: "{name} escolheu {char} para o Jogador 1!",
@@ -14849,6 +14963,7 @@
         welcomeNamePromptForChar: "Qual é o seu nome? Digite abaixo para escolher {char}!",
         welcomeNamePlaceholder: "Digite seu nome...",
         welcomeAssignBtn: "Escolher Personagem",
+        welcomeSwapCharBtn: "Trocar Personagem",
         welcomeNoStoreNote: "Não se preocupe, não guardamos seus dados!",
         welcomeCharPendingName: "{char} escolhido! Digite seu nome acima e toque em Escolher Personagem.",
         welcomeCharAssigned: "{name} está pronto com {char}!",
@@ -14896,6 +15011,7 @@
         cardSummaryKnockaroo: "Escolha uma Porta Misteriosa para grandes pontos! Fuja do Clockomizer escondido atrás de uma porta!",
         cardSummaryLingo: "Aprenda vários idiomas virando uma carta! As mesmas palavras em vários idiomas para aprender rápido!",
         cardSummaryMazaroo: "Incline o celular ou arraste a esfera de aço! Desvie da areia movediça e pegue o Ankh Dourado!",
+        cardSummaryBaskaroo: "Basquete Minigolfe 3D no Estádio! Vista a camisa, vença o relógio e acerte tabelas incríveis para marcar pontos 3D!",
         cardSummaryBouncaroo: "Deslize no trilho, mire numa abertura, aperte SOLTAR e quique nas bombas anime com joystick e sacudidas!",
         cardSummaryPuzzlaroo: "Quebre cartas em 6 peças 3D de foto! Arraste e gire cada peça antes que o tempo acabe!",
         cardSummaryTopicaroo: "Vire cartas para conversas divertidas e risadas! Vença o relógio ou abra 4 cartas!",
@@ -15270,8 +15386,8 @@
         savedConfirmSwitchBtn: "Mudar e Carregar",
         keepPlayingBtn: "Continuar Jogando",
         pwaIosHeading: "iPhone e iPad (Safari)",
-        pwaBrowserHeading: "Android e Computador (Chrome / Edge)",
-        pwaBrowserSteps: "Clique no ícone <strong>Instalar</strong> na barra de endereço ou abra o menu do navegador (<strong>⋮</strong>) e escolha <strong>&quot;Instalar aplicativo&quot;</strong> ou <strong>&quot;Adicionar à tela inicial&quot;</strong>.",
+        pwaBrowserHeading: "Notebook e Desktop (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Clique no ícone <strong>Instalar</strong> na barra de endereços (ou menu <strong>&#8942; &rarr; Instalar FlipChatPlay</strong>). Depois o Chrome mostra <strong>&quot;Abrir no app&quot; (Open in app)</strong>.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> No Safari, clique em <strong>Arquivo &rarr; Adicionar ao Dock</strong>. No Chrome, clique no ícone Instalar na barra de endereços.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Por que Modo App?</strong> Jogar no Modo App oferece uma experiência melhor em tela cheia e <strong>funciona localmente</strong> no seu computador!</p>",
         eggSecretTag: "SECRETO +10K!",
         eggCaughtStacyPop: "Pegou a Stacy! +10.000!",
         eggBonusPop: "+10.000 BÔNUS!",
@@ -15329,7 +15445,7 @@
         welcomeTitle: "Gira da solo o con amici, colleghi o famiglia!",
         welcomeNo: "Entra e Gioca Subito!",
         welcomeYes: "Guarda il Tutorial Rapido",
-        welcomePickChar: "Tocca una carta 3D rotante per scegliere il Giocatore 1!",
+        welcomePickChar: "Scegli un personaggio qui sotto",
         welcomeShuffleCrew: "Mescola",
         welcomeCharReady: "Personaggio Giocatore 1 Pronto!",
         welcomeCharPicked: "{name} ha scelto {char} per Giocatore 1!",
@@ -15431,6 +15547,7 @@
         welcomeNamePromptForChar: "Come ti chiami? Scrivili qui sotto per scegliere {char}!",
         welcomeNamePlaceholder: "Inserisci il tuo nome...",
         welcomeAssignBtn: "Assegna Personaggio",
+        welcomeSwapCharBtn: "Cambia Personaggio",
         welcomeNoStoreNote: "Tranquillo, non salviamo alcun dato personale!",
         welcomeCharPendingName: "Hai scelto {char}! Scrivi il nome sopra e tocca Assegna Personaggio.",
         welcomeCharAssigned: "{name} è pronto con {char}!",
@@ -15478,6 +15595,7 @@
         cardSummaryKnockaroo: "Scegli una Porta Misteriosa per grandi punti! Evita Clockomizer nascosto dietro una porta!",
         cardSummaryLingo: "Impara più lingue girando una carta! Le stesse parole tradotte per imparare più in fretta!",
         cardSummaryMazaroo: "Inclina il telefono o trascina la sfera d'acciaio! Evita le sabbie mobili e prendi l'Ankh d'Oro!",
+        cardSummaryBaskaroo: "Basket Mini-Golf 3D nello Stadio! Indossa la maglia, batti il cronometro e fai rimbalzi pazzeschi sul tabellone 3D!",
         cardSummaryBouncaroo: "Scorri sul binario, mira un'apertura, premi LASCIA e rimbalza sulle bombe anime con joystick e scosse!",
         cardSummaryPuzzlaroo: "Spezza le carte in 6 pezzi foto 3D! Trascina e ruota ogni pezzo prima dello scadere del tempo!",
         cardSummaryTopicaroo: "Gira le carte per chiacchiere divertenti e risate! Batti il timer o pesca 4 carte!",
@@ -15852,8 +15970,8 @@
         savedConfirmSwitchBtn: "Cambia e Carica",
         keepPlayingBtn: "Continua a Giocare",
         pwaIosHeading: "iPhone e iPad (Safari)",
-        pwaBrowserHeading: "Android e Desktop (Chrome / Edge)",
-        pwaBrowserSteps: "Clicca l'icona <strong>Installa</strong> nella barra degli indirizzi o apri il menu del browser (<strong>⋮</strong>) e scegli <strong>&quot;Installa app&quot;</strong> o <strong>&quot;Aggiungi a schermata Home&quot;</strong>.",
+        pwaBrowserHeading: "Laptop e Desktop (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Fai clic sull'icona <strong>Installa</strong> nella barra degli indirizzi (o menu <strong>&#8942; &rarr; Installa FlipChatPlay</strong>). Poi Chrome mostrerà <strong>&quot;Apri nell'app&quot; (Open in app)</strong>.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> In Safari clicca <strong>File &rarr; Aggiungi al Dock</strong>. In Chrome clicca l'icona Installa nella barra degli indirizzi.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Perché Modalità App?</strong> Offre un'esperienza migliore a schermo intero e <strong>funziona localmente</strong> con cache offline!</p>",
         eggSecretTag: "SEGRETO +10K!",
         eggCaughtStacyPop: "Stacy Presa! +10.000!",
         eggBonusPop: "+10.000 BONUS!",
@@ -15911,7 +16029,7 @@
         welcomeTitle: "Vänd själv eller med vänner, kollegor eller familj!",
         welcomeNo: "Hoppa In & Spela!",
         welcomeYes: "Se Snabbguide",
-        welcomePickChar: "Tryck på ett snurrande 3D-kort för att välja Spelare 1!",
+        welcomePickChar: "Välj en karaktär nedan",
         welcomeShuffleCrew: "Blanda",
         welcomeCharReady: "Spelare 1 Figur Redo!",
         welcomeCharPicked: "{name} valde {char} till Spelare 1!",
@@ -16013,6 +16131,7 @@
         welcomeNamePromptForChar: "Vad heter du? Skriv ditt namn nedan för {char}!",
         welcomeNamePlaceholder: "Skriv ditt namn...",
         welcomeAssignBtn: "Tilldela Karaktär",
+        welcomeSwapCharBtn: "Byt Karaktär",
         welcomeNoStoreNote: "Oroa dig inte, vi sparar ingen personlig info!",
         welcomeCharPendingName: "Valde {char}! Skriv ditt namn ovan och tryck Tilldela Karaktär.",
         welcomeCharAssigned: "{name} är redo med {char}!",
@@ -16060,6 +16179,7 @@
         cardSummaryKnockaroo: "Välj en Mysteriedörr för storpoäng! Undvik Clockomizer bakom en av dörrarna!",
         cardSummaryLingo: "Lär dig flera språk med en kortvändning! Samma ord på alla språk för snabbare inlärning!",
         cardSummaryMazaroo: "Luta mobilen eller dra stålkulan! Undvik kvicksand och fånga Guld-Ankh-bonusen!",
+        cardSummaryBaskaroo: "3D Stadion-Minigolf-Basket! Dra på dig tröjan, slå skottklockan och sätt galna bank-shots på 3D-tavlan!",
         cardSummaryBouncaroo: "Glid på skenan, sikta på en öppning, tryck SLÄPP och studsa på anime-bomber med joystick och skak!",
         cardSummaryPuzzlaroo: "Splittra kort i 6 3D-fotobitar! Dra och rotera varje bit på plats innan tiden tar slut!",
         cardSummaryTopicaroo: "Vänd kort för roliga samtal och skratt! Slå klockan eller dra 4 kort!",
@@ -16434,8 +16554,8 @@
         savedConfirmSwitchBtn: "Byt & Ladda",
         keepPlayingBtn: "Fortsätt Spela",
         pwaIosHeading: "iPhone & iPad (Safari)",
-        pwaBrowserHeading: "Android & Dator (Chrome / Edge)",
-        pwaBrowserSteps: "Klicka på ikonen <strong>Installera</strong> i adressfältet, eller öppna webbläsarmenyn (<strong>⋮</strong>) och välj <strong>&quot;Installera app&quot;</strong> eller <strong>&quot;Lägg till på hemskärmen&quot;</strong>.",
+        pwaBrowserHeading: "Laptop & Dator (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Klicka på ikonen <strong>Installera</strong> i adressfältet (eller menyn <strong>&#8942; &rarr; Installera FlipChatPlay</strong>). Sedan visar Chrome <strong>&quot;Öppna i app&quot; (Open in app)</strong>.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> I Safari, klicka på <strong>Arkiv &rarr; Lägg till i Dock</strong>. I Chrome, klicka på Installera i adressfältet.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Varför App-läge?</strong> Ger en bättre helskärmsupplevelse och <strong>fungerar lokalt</strong> med offline-cache på din dator!</p>",
         eggSecretTag: "HEMLIG +10K!",
         eggCaughtStacyPop: "Fångade Stacy! +10 000!",
         eggBonusPop: "+10 000 BONUS!",
@@ -16493,7 +16613,7 @@
         welcomeTitle: "Draai alleen of met vrienden, collega's of familie!",
         welcomeNo: "Direct Spelen!",
         welcomeYes: "Bekijk Korte Uitleg",
-        welcomePickChar: "Tik op een draaiend 3D-karakterkaartje om Speler 1 te kiezen!",
+        welcomePickChar: "Kies hieronder een personage",
         welcomeShuffleCrew: "Schudden",
         welcomeCharReady: "Speler 1 Karakter Klaar!",
         welcomeCharPicked: "{name} koos {char} voor Speler 1!",
@@ -16595,6 +16715,7 @@
         welcomeNamePromptForChar: "Hoe heet je? Vul hieronder je naam in voor {char}!",
         welcomeNamePlaceholder: "Vul je naam in...",
         welcomeAssignBtn: "Personage Kiezen",
+        welcomeSwapCharBtn: "Personage Wisselen",
         welcomeNoStoreNote: "Geen zorgen, we slaan geen persoonlijke gegevens op!",
         welcomeCharPendingName: "{char} gekozen! Vul je naam in en tik op Personage Kiezen.",
         welcomeCharAssigned: "{name} is helemaal klaar met {char}!",
@@ -16642,6 +16763,7 @@
         cardSummaryKnockaroo: "Kies een Mysteriedeur voor hoge punten! Ontwijk Clockomizer achter één van de deuren!",
         cardSummaryLingo: "Leer meerdere talen met één kaartdraai! Dezelfde woorden in alle talen om sneller te leren!",
         cardSummaryMazaroo: "Kantel je telefoon of sleep de stalen kogel! Ontwijk drijfzand en pak de Gouden Ankh-bonus!",
+        cardSummaryBaskaroo: "3D Stadion Minigolf Basketbal! Trek je shirt aan, versla de schotklok en scoor via gekke obstakels op het 3D-bord!",
         cardSummaryBouncaroo: "Schuif op de rail, kies een opening, druk op DROP en stuiter op anime-bommen met joystick en schudden!",
         cardSummaryPuzzlaroo: "Breek kaarten in 6 3D-fotostukjes! Sleep en draai elk stukje op tijd op zijn plek!",
         cardSummaryTopicaroo: "Draai kaarten voor leuke gesprekken en gelach! Versla de klok of deel 4 kaarten uit!",
@@ -17016,8 +17138,8 @@
         savedConfirmSwitchBtn: "Wisselen & Laden",
         keepPlayingBtn: "Verder Spelen",
         pwaIosHeading: "iPhone & iPad (Safari)",
-        pwaBrowserHeading: "Android & Desktop (Chrome / Edge)",
-        pwaBrowserSteps: "Klik op het <strong>Installeren</strong>-icoon in de adresbalk of open het browsermenu (<strong>⋮</strong>) en kies <strong>&quot;App installeren&quot;</strong> of <strong>&quot;Toevoegen aan startscherm&quot;</strong>.",
+        pwaBrowserHeading: "Laptop & Desktop (Windows / Mac / Android)",
+        pwaBrowserSteps: "<p><strong>Windows (Chrome / Edge):</strong> Klik op het pictogram <strong>Installeren</strong> in de adresbalk (of menu <strong>&#8942; &rarr; FlipChatPlay installeren</strong>). Daarna toont Chrome <strong>&quot;Openen in app&quot; (Open in app)</strong>.</p><p class=\"mt-1.5\"><strong>Mac (Safari / Chrome):</strong> Klik in Safari op <strong>Archief &rarr; Zet in Dock</strong>. Klik in Chrome op Installeren in de adresbalk.</p><p class=\"mt-1.5 font-semibold text-emerald-700 dark:text-emerald-200\"><strong>Waarom App-modus?</strong> Geeft een betere volledige scherm-ervaring en <strong>werkt lokaal</strong> met offline caching op je computer!</p>",
         eggSecretTag: "GEHEIM +10K!",
         eggCaughtStacyPop: "Stacy Gepakt! +10.000!",
         eggBonusPop: "+10.000 BONUS!",
@@ -18873,6 +18995,15 @@
         var k = keys[i];
         var card = document.getElementById(SETUP_GAME_CARD_MAP[k]);
         if (!card) continue;
+        var titles = card.querySelectorAll(".setup-card-3d-title");
+        for (var ti = 0; ti < titles.length; ti++) {
+          if (!titles[ti].querySelector(".fcp-c-mark")) {
+            var sup = document.createElement("sup");
+            sup.className = "fcp-c-mark";
+            sup.innerHTML = "&copy;";
+            titles[ti].appendChild(sup);
+          }
+        }
         var front = card.querySelector(".setup-game-card-front");
         if (!front || front.querySelector(".setup-card-themed-wordmark")) continue;
         var flipCta = front.querySelector(".setup-card-flip-cta");
@@ -29798,30 +29929,52 @@
       }
     }
 
+    var welcomeTrailerUserMuted = false;
+
     function syncGlobalIntroMusicPlayback() {
       var el = ensureIntroMusicElement();
       if (!el) return;
       el.muted = Boolean(globalMusicMuted);
+      el.volume = globalMusicMuted ? 0 : 0.45;
       var wm = document.getElementById("welcome-tutorial-modal");
       var wv = document.getElementById("welcome-trailer-video");
-      var trailerPlayingAudio = Boolean(wm && !wm.classList.contains("hidden") && wv && !wv.paused && !wv.muted && wv.volume > 0);
-      if (globalMusicMuted || trailerPlayingAudio || !isAnyMenuOrIntroOpenForMusic()) {
+      var onWelcome = Boolean(wm && !wm.classList.contains("hidden"));
+      var trailerPlayingAudio = Boolean(onWelcome && wv && !wv.paused && !wv.muted && wv.volume > 0);
+      var trailerMutedOnWelcome = Boolean(onWelcome && welcomeTrailerUserMuted);
+      if (globalMusicMuted || trailerPlayingAudio || trailerMutedOnWelcome || !isAnyMenuOrIntroOpenForMusic()) {
         if (!el.paused) el.pause();
         return;
       }
       if (el.paused) {
         var p = el.play();
-        if (p && typeof p.catch === "function") p.catch(function() {});
+        if (p && typeof p.then === "function") {
+          p.then(function() {
+            if (globalMusicMuted || welcomeTrailerUserMuted && isAnyMenuOrIntroOpenForMusic()) {
+              var wmNow = document.getElementById("welcome-tutorial-modal");
+              if (globalMusicMuted || (wmNow && !wmNow.classList.contains("hidden") && welcomeTrailerUserMuted)) {
+                el.pause();
+              }
+            }
+          }, function() {});
+        }
       }
     }
 
     function toggleGlobalMusicMute() {
       unlockAudioOnGesture();
       globalMusicMuted = !globalMusicMuted;
+      if (!globalMusicMuted) {
+        welcomeTrailerUserMuted = false;
+      }
       try {
         localStorage.setItem("nellieb_global_music_muted", globalMusicMuted ? "1" : "0");
         localStorage.setItem("nellieb_truearoo_music_muted", globalMusicMuted ? "1" : "0");
       } catch (e) {}
+      var wv = document.getElementById("welcome-trailer-video");
+      if (globalMusicMuted && wv) {
+        wv.muted = true;
+        if (typeof syncWelcomeTrailerUi === "function") syncWelcomeTrailerUi();
+      }
       if (typeof truearooMusic === "object" && truearooMusic) {
         truearooMusic.muted = globalMusicMuted;
         if (globalMusicMuted) {
@@ -38673,10 +38826,16 @@
         promptLabel.innerHTML = '<i class="fa-solid fa-user-tag text-cyan-300 mr-1"></i> <span>' + escapeHtml(promptText) + '</span>';
       }
 
+      var inputEl = document.getElementById("welcome-player-name-input");
+      var typedName = inputEl ? inputEl.value.trim() : "";
+      var isSwapState = Boolean(welcomeAssignedPlayerKey && (!typedName || typedName.toLowerCase() === welcomeAssignedPlayerKey));
+      var btnLbl = document.getElementById("welcome-assign-btn-label");
+      var btnIcon = document.getElementById("welcome-assign-btn-icon");
+      if (btnLbl) btnLbl.innerText = isSwapState ? t("welcomeSwapCharBtn") : t("welcomeAssignBtn");
+      if (btnIcon) btnIcon.className = isSwapState ? "fa-solid fa-arrows-rotate" : "fa-solid fa-check";
+
       var pickedNote = document.getElementById("welcome-char-picked-note");
       if (pickedNote) {
-        var inputEl = document.getElementById("welcome-player-name-input");
-        var typedName = inputEl ? inputEl.value.trim() : "";
         if (welcomeAssignedPlayerKey && typedName && typedName.toLowerCase() === welcomeAssignedPlayerKey) {
           pickedNote.innerText = "✅ " + t("welcomeCharAssigned").replace("{name}", typedName).replace("{char}", charLabel);
           pickedNote.className = "text-[11px] font-bold text-emerald-300 min-h-[16px]";
@@ -38687,29 +38846,137 @@
       }
     }
 
+    var welcomeCharCarouselIdx = 0;
+    var welcomeGameCarouselIdx = 0;
+    var welcomePendingGuestGameKey = "";
+
+    function renderWelcomeHeroFliposel() {
+      var track = document.getElementById("welcome-hero-fliposel-track");
+      if (!track || track.dataset.built === "1") return;
+      track.dataset.built = "1";
+      var cardColors = [
+        "linear-gradient(135deg,#2563eb,#7c3aed)",
+        "linear-gradient(135deg,#0891b2,#2563eb)",
+        "linear-gradient(135deg,#db2777,#7c3aed)",
+        "linear-gradient(135deg,#059669,#0284c7)",
+        "linear-gradient(135deg,#d97706,#dc2626)"
+      ];
+      var miniGames = [
+        { emoji: "💬", name: "Topicaroo©" },
+        { emoji: "🏀", name: "Baskaroo!©" },
+        { emoji: "🧩", name: "Puzzlaroo!©" },
+        { emoji: "🎪", name: "Truearoo!©" },
+        { emoji: "🏺", name: "Mazaroo!©" },
+        { emoji: "🚪", name: "Knockaboom!©" }
+      ];
+      var items = [
+        "W","E","L","C","O","M","E", { g: 0 },
+        "T","O", { g: 1 },
+        "F","L","I","P", " ", "C","H","A","T", " ", "P","L","A","Y", { g: 2 },
+        "F","L","I","P", " ", "A","L","O","N","E", { g: 3 },
+        "O","R", " ", "F","L","I","P", " ", "W","I","T","H", " ", "F","R","I","E","N","D","S","!", { g: 4 }
+      ];
+      var seqHtml = "";
+      var colorIdx = 0;
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (typeof it === "object" && it !== null) {
+          var mg = miniGames[it.g % miniGames.length];
+          seqHtml += '<span class="welcome-hero-mini-game-card">' +
+            '<span class="text-sm leading-none">' + mg.emoji + '</span>' +
+            '<span class="text-[7.5px] font-black text-amber-200 uppercase tracking-tight leading-none">' + escapeHtml(mg.name) + '</span>' +
+          '</span>';
+        } else if (it === " ") {
+          seqHtml += '<span class="inline-block w-2.5 shrink-0"></span>';
+        } else {
+          var bg = cardColors[colorIdx % cardColors.length];
+          colorIdx++;
+          seqHtml += '<span class="welcome-hero-letter-card" style="background:' + bg + ';">' + escapeHtml(it) + '</span>';
+        }
+      }
+      track.innerHTML = seqHtml + seqHtml;
+    }
+
+    function stepWelcomeCharCarousel(delta) {
+      if (typeof PARADE_PLAYER_STYLES === "undefined" || !PARADE_PLAYER_STYLES.length) return;
+      var n = PARADE_PLAYER_STYLES.length;
+      welcomeCharCarouselIdx = ((welcomeCharCarouselIdx + delta) % n + n) % n;
+      layoutWelcomeCharCarousel();
+    }
+
+    function layoutWelcomeCharCarousel() {
+      var stage = document.getElementById("welcome-char-stage");
+      if (!stage || typeof PARADE_PLAYER_STYLES === "undefined") return;
+      var cards = stage.querySelectorAll(".welcome-char-flip-card");
+      var n = cards.length;
+      if (!n) return;
+      var stageW = stage.clientWidth || 420;
+      var rx = Math.min(280, Math.max(120, stageW * 0.44));
+      var rz = Math.min(180, Math.max(95, stageW * 0.28));
+      for (var i = 0; i < n; i++) {
+        var diff = i - welcomeCharCarouselIdx;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        var theta = diff * ((Math.PI * 2) / n);
+        var tx = Math.sin(theta) * rx;
+        var tz = (Math.cos(theta) - 1) * rz;
+        var ry = Math.sin(theta) * 22;
+        var cosFactor = (Math.cos(theta) + 1) * 0.5;
+        var isCenter = Math.abs(diff) < 0.1;
+        var scale = isCenter ? 1.04 : (0.64 + 0.32 * cosFactor);
+        var opacity = isCenter ? 1 : Math.max(0.2, 0.18 + 0.72 * Math.pow(cosFactor, 1.35));
+        cards[i].style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), -50%, " + Math.round(tz) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
+        cards[i].style.opacity = opacity.toFixed(2);
+        cards[i].style.zIndex = String(isCenter ? 30 : Math.round(16 + Math.cos(theta) * 10));
+      }
+      var posTxt = (welcomeCharCarouselIdx + 1) + " " + t("carouselOfWord") + " " + n;
+      var p1 = document.getElementById("welcome-char-prev-pos");
+      var p2 = document.getElementById("welcome-char-next-pos");
+      var p3 = document.getElementById("welcome-char-pos-pill");
+      if (p1) p1.innerText = posTxt;
+      if (p2) p2.innerText = posTxt;
+      if (p3) p3.innerText = posTxt;
+    }
+
+    function bindWelcomeCharSwipe() {
+      var stage = document.getElementById("welcome-char-stage");
+      if (!stage || stage.dataset.swipeBound === "1") return;
+      stage.dataset.swipeBound = "1";
+      var sx = null;
+      stage.addEventListener("touchstart", function(e) {
+        if (e.touches && e.touches.length === 1) sx = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", function(e) {
+        if (sx === null || !e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        sx = null;
+        if (Math.abs(dx) > 30) stepWelcomeCharCarousel(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
     function renderWelcomeCharacters() {
       var stage = document.getElementById("welcome-char-stage");
       if (!stage || typeof PARADE_PLAYER_STYLES === "undefined") return;
       var totalStyles = PARADE_PLAYER_STYLES.length;
       var selectedIdx = Math.max(0, Math.min(totalStyles - 1, Number(welcomeSelectedCharIdx) || 0));
+      welcomeCharCarouselIdx = selectedIdx;
       var html = "";
-      for (var slot = 0; slot < 7; slot++) {
-        var charIdx = (welcomeCrewOffset + slot) % totalStyles;
+      for (var charIdx = 0; charIdx < totalStyles; charIdx++) {
         var styleObj = PARADE_PLAYER_STYLES[charIdx];
         var isPicked = charIdx === selectedIdx;
         var antic = WELCOME_CREW_ANTICS[charIdx % WELCOME_CREW_ANTICS.length] || "Pick me!";
         var cardSurfaceCls = isPicked
-          ? "welcome-char-card welcome-char-card-picked ring-2 ring-amber-300 scale-[1.03]"
+          ? "welcome-char-card welcome-char-card-picked ring-2 ring-amber-300"
           : "welcome-char-card hover:border-cyan-300/75";
         html +=
-          '<button type="button" onclick="selectWelcomeCharacter(' + charIdx + ')" class="' + cardSurfaceCls + ' relative flex flex-col items-center justify-end p-1.5 pt-4 rounded-xl cursor-pointer select-none group" title="' + escapeHtml(styleObj.name) + '">' +
-            '<span class="welcome-bubble-pop absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-white text-slate-950 font-black text-[8px] leading-none shadow border border-amber-300 whitespace-nowrap z-20" style="animation-delay:' + (slot * 0.3).toFixed(2) + 's;">' +
+          '<button type="button" onclick="selectWelcomeCharacter(' + charIdx + ')" class="welcome-char-flip-card ' + cardSurfaceCls + ' flex flex-col items-center justify-end p-1.5 pt-6 rounded-2xl select-none group" title="' + escapeHtml(styleObj.name) + '">' +
+            '<span class="welcome-bubble-pop absolute left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full bg-white text-slate-950 font-black text-[8px] leading-none shadow border border-amber-300 whitespace-nowrap z-20" style="top:5px;bottom:auto;">' +
               escapeHtml(antic) +
             '</span>' +
-            '<div class="welcome-char-card-spin w-full h-14 sm:h-[60px] flex items-center justify-center" style="animation-delay:-' + (slot * 0.65).toFixed(2) + 's;">' +
+            '<div class="welcome-char-card-spin w-full h-16 flex items-center justify-center">' +
               buildParadeFullBodyCardSvg(charIdx) +
             '</div>' +
-            '<span class="text-[8.5px] sm:text-[9px] font-black text-slate-100 truncate max-w-full mt-1 leading-tight">' +
+            '<span class="text-[9px] font-black text-slate-100 truncate max-w-full mt-1 leading-tight">' +
               escapeHtml(styleObj.name.replace(/\s*\(.*\)$/, "")) +
             '</span>' +
             (isPicked
@@ -38718,7 +38985,245 @@
           '</button>';
       }
       stage.innerHTML = html;
+      bindWelcomeCharSwipe();
+      layoutWelcomeCharCarousel();
       updateWelcomeNamePromptAndNote(false);
+    }
+
+    function toggleWelcomeGameCardFlip(gameKey) {
+      var k = String(gameKey || "topicaroo").toLowerCase();
+      var stage = document.getElementById("welcome-game-carousel-stage");
+      if (!stage) return;
+      var card = stage.querySelector('.welcome-game-flip-card[data-game-key="' + k + '"]');
+      if (!card) return;
+      if (card.dataset.carouselCenter === "0") {
+        var idx = HUB_CAROUSEL_KEYS.indexOf(k);
+        if (idx >= 0) {
+          welcomeGameCarouselIdx = idx;
+          layoutWelcomeGameCarousel();
+        }
+        return;
+      }
+      card.classList.toggle("is-flipped");
+    }
+
+    function renderWelcomeGameFliposel() {
+      var stage = document.getElementById("welcome-game-carousel-stage");
+      if (!stage || typeof HUB_CAROUSEL_KEYS === "undefined") return;
+      var activeKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
+      var gameNames = {
+        baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", knockaroo: "Knockaboom!",
+        lingo: "Langafun", mazaroo: "Mazaroo!", puzzlaroo: "Puzzlaroo!",
+        rickaroo: "Rickaroo", topicaroo: "Topicaroo", truearoo: "Truearoo!"
+      };
+      var summaryKeys = {
+        baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", knockaroo: "cardSummaryKnockaroo",
+        lingo: "cardSummaryLingo", mazaroo: "cardSummaryMazaroo", puzzlaroo: "cardSummaryPuzzlaroo",
+        rickaroo: "cardSummaryRickaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
+      };
+      var playTxt = t("playGame");
+      var flipTxt = t("flipForDetails");
+      var flipWordTxt = t("flipWord");
+      var html = "";
+      for (var i = 0; i < HUB_CAROUSEL_KEYS.length; i++) {
+        var k = HUB_CAROUSEL_KEYS[i];
+        var gTitle = gameNames[k] || k;
+        var isOn = (k === activeKey);
+        var btnCls = isOn ? "setup-card-activate-btn is-active !min-h-[38px] !py-1.5 !text-[11px]" : "setup-card-activate-btn !min-h-[38px] !py-1.5 !text-[11px]";
+        var btnIcon = isOn ? '<i class="fa-solid fa-check"></i> ' : '<i class="fa-solid fa-play"></i> ';
+        var badgeCls = isOn
+          ? "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm"
+          : "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
+        html +=
+          '<div data-game-key="' + escapeHtml(k) + '" role="switch" aria-checked="' + (isOn ? 'true' : 'false') + '" tabindex="0" onclick="toggleWelcomeGameCardFlip(\'' + escapeHtml(k) + '\')" class="welcome-game-flip-card setup-game-card-perspective' + (isOn ? ' is-active-game' : '') + ' text-left cursor-pointer select-none focus:outline-none">' +
+            '<div class="setup-game-card-inner">' +
+              '<div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2 flex flex-col justify-between gap-1 text-white shadow-lg">' +
+                '<div class="w-full flex items-center justify-center shrink-0 pt-0.5">' +
+                  '<span class="setup-card-3d-title !text-xs sm:!text-sm">' + escapeHtml(gTitle) + '<sup class="fcp-c-mark">&copy;</sup></span>' +
+                '</div>' +
+                '<div class="flex-1 min-h-0 flex items-center justify-center overflow-hidden px-0.5">' +
+                  buildSetupCardThemedWordmarkSvg(k) +
+                '</div>' +
+                '<div class="setup-card-flip-cta">' +
+                  '<span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> ' + escapeHtml(flipTxt) + '</span>' +
+                '</div>' +
+                '<button type="button" onclick="event.stopPropagation(); handleWelcomeGameCardPlay(\'' + escapeHtml(k) + '\');" class="' + btnCls + '">' +
+                  btnIcon + escapeHtml(playTxt) +
+                '</button>' +
+              '</div>' +
+              '<div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2 flex flex-col justify-between gap-1 text-white shadow-xl">' +
+                '<div class="w-full flex items-center justify-between gap-1 shrink-0">' +
+                  '<span class="setup-card-back-flip-label text-[9px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> ' + escapeHtml(flipWordTxt) + '</span>' +
+                  '<span class="' + badgeCls + '">' + escapeHtml(isOn ? t("activeWord") : t("offWord")) + '</span>' +
+                '</div>' +
+                '<div class="w-full flex items-center justify-center shrink-0">' +
+                  '<span class="setup-card-3d-title !text-xs sm:!text-sm">' + escapeHtml(gTitle) + '<sup class="fcp-c-mark">&copy;</sup></span>' +
+                '</div>' +
+                '<div class="setup-card-summary-box">' +
+                  '<p class="!text-[11px] sm:!text-[12.5px] font-bold text-white leading-tight">' + escapeHtml(t(summaryKeys[k] || "cardSummaryTopicaroo")) + '</p>' +
+                '</div>' +
+                '<button type="button" onclick="event.stopPropagation(); handleWelcomeGameCardPlay(\'' + escapeHtml(k) + '\');" class="' + btnCls + '">' +
+                  btnIcon + escapeHtml(playTxt) +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+      }
+      stage.innerHTML = html;
+      bindWelcomeGameSwipe();
+      layoutWelcomeGameCarousel();
+    }
+
+    var welcomeGameSpinTimer = null;
+    var welcomeGameFlipBackTimer = null;
+
+    function stopWelcomeGameSpinLoop() {
+      if (welcomeGameSpinTimer) {
+        clearInterval(welcomeGameSpinTimer);
+        welcomeGameSpinTimer = null;
+      }
+      if (welcomeGameFlipBackTimer) {
+        clearTimeout(welcomeGameFlipBackTimer);
+        welcomeGameFlipBackTimer = null;
+      }
+    }
+
+    function startWelcomeGameSpinLoop() {
+      stopWelcomeGameSpinLoop();
+      welcomeGameSpinTimer = setInterval(function() {
+        var modal = document.getElementById("welcome-tutorial-modal");
+        var stage = document.getElementById("welcome-game-carousel-stage");
+        if (!modal || modal.classList.contains("hidden") || !stage) return;
+        stepWelcomeGameCarousel(1);
+        var activeCard = stage.querySelector('.welcome-game-flip-card[data-game-key="' + HUB_CAROUSEL_KEYS[welcomeGameCarouselIdx] + '"]');
+        if (activeCard && !activeCard.classList.contains("is-flipped")) {
+          activeCard.classList.add("is-flipped");
+          if (welcomeGameFlipBackTimer) clearTimeout(welcomeGameFlipBackTimer);
+          welcomeGameFlipBackTimer = setTimeout(function() {
+            if (activeCard) activeCard.classList.remove("is-flipped");
+          }, 1650);
+        }
+      }, 3400);
+    }
+
+    function stepWelcomeGameCarousel(delta) {
+      var n = HUB_CAROUSEL_KEYS.length;
+      welcomeGameCarouselIdx = ((welcomeGameCarouselIdx + delta) % n + n) % n;
+      layoutWelcomeGameCarousel();
+    }
+
+    function layoutWelcomeGameCarousel() {
+      var stage = document.getElementById("welcome-game-carousel-stage");
+      if (!stage) return;
+      var cards = stage.querySelectorAll(".welcome-game-flip-card");
+      var n = cards.length;
+      if (!n) return;
+      var stageW = stage.clientWidth || 520;
+      var pairCenter = welcomeGameCarouselIdx + 0.5;
+      var rx = Math.min(420, Math.max(205, stageW * 0.62));
+      var rz = Math.min(220, Math.max(105, stageW * 0.32));
+      for (var i = 0; i < n; i++) {
+        var diff = i - pairCenter;
+        if (diff > n / 2) diff -= n;
+        if (diff < -n / 2) diff += n;
+        var theta = diff * ((Math.PI * 2) / n);
+        var tx = Math.sin(theta) * rx;
+        var tz = (Math.cos(theta) - 1) * rz;
+        var ry = Math.sin(theta) * 20;
+        var cosFactor = (Math.cos(theta) + 1) * 0.5;
+        var isCenter = Math.abs(diff) <= 0.55;
+        var scale = isCenter ? 1 : (0.64 + 0.32 * cosFactor);
+        var opacity = isCenter ? 1 : Math.max(0.18, 0.16 + 0.68 * Math.pow(cosFactor, 1.45));
+        cards[i].style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), -50%, " + Math.round(tz) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
+        cards[i].style.opacity = opacity.toFixed(2);
+        cards[i].style.zIndex = String(isCenter ? 30 : Math.round(16 + Math.cos(theta) * 10));
+        cards[i].dataset.carouselCenter = isCenter ? "1" : "0";
+      }
+      var idxA = welcomeGameCarouselIdx;
+      var idxB = (welcomeGameCarouselIdx + 1) % n;
+      var posStr = (idxA + 1) + "-" + (idxB + 1) + " " + t("carouselOfWord") + " " + n;
+      var g1 = document.getElementById("welcome-game-prev-pos");
+      var g2 = document.getElementById("welcome-game-next-pos");
+      var g3 = document.getElementById("welcome-game-pos-pill");
+      if (g1) g1.innerText = posStr;
+      if (g2) g2.innerText = posStr;
+      if (g3) g3.innerText = posStr;
+    }
+
+    function bindWelcomeGameSwipe() {
+      var stage = document.getElementById("welcome-game-carousel-stage");
+      if (!stage || stage.dataset.swipeBound === "1") return;
+      stage.dataset.swipeBound = "1";
+      var sx = null;
+      stage.addEventListener("touchstart", function(e) {
+        if (e.touches && e.touches.length === 1) sx = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener("touchend", function(e) {
+        if (sx === null || !e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        sx = null;
+        if (Math.abs(dx) > 30) stepWelcomeGameCarousel(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    function handleWelcomeGameCardPlay(gameKey) {
+      var inputEl = document.getElementById("welcome-player-name-input");
+      var typedName = inputEl ? inputEl.value.trim() : "";
+      if (typedName) {
+        assignWelcomePlayerCharacter(true);
+      }
+      if (!welcomeAssignedPlayerKey) {
+        welcomePendingGuestGameKey = String(gameKey || "topicaroo").toLowerCase();
+        var promptBox = document.getElementById("welcome-guest-prompt-box");
+        if (promptBox) {
+          promptBox.classList.remove("hidden");
+        }
+        focusWelcomeAssignFromPrompt(true);
+        return;
+      }
+      launchGameFromWelcomeFliposel(gameKey);
+    }
+
+    function focusWelcomeAssignFromPrompt(keepGuestPrompt) {
+      var promptBox = document.getElementById("welcome-guest-prompt-box");
+      if (promptBox && !keepGuestPrompt) promptBox.classList.add("hidden");
+      var assignBox = document.getElementById("welcome-name-assign-box");
+      var inputEl = document.getElementById("welcome-player-name-input");
+      if (assignBox) {
+        assignBox.classList.add("ring-2", "ring-amber-300");
+        assignBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(function() {
+          if (assignBox) assignBox.classList.remove("ring-2", "ring-amber-300");
+        }, 1800);
+      }
+      if (inputEl) {
+        if (!assignBox) inputEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        inputEl.focus();
+      }
+    }
+
+    function playAsGuestarooFromWelcome() {
+      var inputEl = document.getElementById("welcome-player-name-input");
+      if (inputEl && !inputEl.value.trim()) {
+        inputEl.value = "Guestaroo 1";
+      }
+      assignWelcomePlayerCharacter(true);
+      var promptBox = document.getElementById("welcome-guest-prompt-box");
+      if (promptBox) promptBox.classList.add("hidden");
+      launchGameFromWelcomeFliposel(welcomePendingGuestGameKey || "topicaroo");
+    }
+
+    function launchGameFromWelcomeFliposel(gameKey) {
+      localStorage.setItem("nellieb_tutorial_seen", "1");
+      toggleWelcomeTutorialModal(false);
+      var k = String(gameKey || "topicaroo").toLowerCase();
+      if (k === "rickaroo" && typeof activateRickarooShow === "function") {
+        activateRickarooShow();
+      } else if (typeof openGameDetailModal === "function") {
+        openGameDetailModal(k, false);
+      } else if (typeof toggleScoresModal === "function") {
+        toggleScoresModal(true);
+      }
     }
 
     function selectWelcomeCharacter(charIdx) {
@@ -38847,6 +39352,13 @@
         try {
           if (typeof playRoundCelebrationSound === "function") playRoundCelebrationSound();
         } catch (e) {}
+        if (welcomePendingGuestGameKey) {
+          var pendingGame = welcomePendingGuestGameKey;
+          welcomePendingGuestGameKey = "";
+          var promptBox = document.getElementById("welcome-guest-prompt-box");
+          if (promptBox) promptBox.classList.add("hidden");
+          launchGameFromWelcomeFliposel(pendingGame);
+        }
       }
       return true;
     }
@@ -39028,8 +39540,9 @@
       if (collapsedBar) collapsedBar.classList.add("hidden");
       if (endedOverlay) endedOverlay.classList.add("hidden");
       video.playsInline = true;
-      video.muted = !withSound;
-      if (withSound) video.volume = 1;
+      var allowSound = Boolean(withSound && !globalMusicMuted && !welcomeTrailerUserMuted);
+      video.muted = !allowSound;
+      if (allowSound) video.volume = 1;
       if (video.ended) {
         try { video.currentTime = 0; } catch (e) {}
       }
@@ -39060,6 +39573,7 @@
     function unmuteAndPlayWelcomeTrailer() {
       var video = document.getElementById("welcome-trailer-video");
       if (!video) return;
+      welcomeTrailerUserMuted = false;
       var endedOverlay = document.getElementById("welcome-trailer-ended-overlay");
       if (endedOverlay) endedOverlay.classList.add("hidden");
       try {
@@ -39070,6 +39584,7 @@
       video.muted = false;
       video.volume = 1;
       syncWelcomeTrailerUi();
+      syncGlobalIntroMusicPlayback();
       try {
         var p = video.play();
         if (p && typeof p.catch === "function") p.catch(function() {});
@@ -39082,8 +39597,10 @@
       if (video.muted || video.volume === 0) {
         unmuteAndPlayWelcomeTrailer();
       } else {
+        welcomeTrailerUserMuted = true;
         video.muted = true;
         syncWelcomeTrailerUi();
+        syncGlobalIntroMusicPlayback();
       }
     }
 
@@ -39134,7 +39651,19 @@
             : 0;
           if (inputEl) inputEl.value = "";
         }
+        var hasVisitedWelcome = localStorage.getItem("nellieb_tutorial_seen") === "1";
+        var backGameBtn = document.getElementById("welcome-back-to-game-btn");
+        if (backGameBtn) {
+          if (hasVisitedWelcome) backGameBtn.classList.remove("hidden");
+          else backGameBtn.classList.add("hidden");
+        }
+        welcomePendingGuestGameKey = "";
+        var guestPrompt = document.getElementById("welcome-guest-prompt-box");
+        if (guestPrompt) guestPrompt.classList.add("hidden");
+        renderWelcomeHeroFliposel();
         renderWelcomeCharacters();
+        renderWelcomeGameFliposel();
+        startWelcomeGameSpinLoop();
         startWelcomeWordplayLoop();
         modal.classList.remove("hidden");
         var wScroll = document.getElementById("welcome-modal-scroll");
@@ -39153,6 +39682,7 @@
         startWelcomeTrailer(true);
       } else {
         stopWelcomeTrailer();
+        stopWelcomeGameSpinLoop();
         clearWelcomeAssignCelebrateCues();
         stopWelcomeFloatingMessages();
         stopWelcomeWordplayLoop();
@@ -45907,7 +46437,7 @@
       }
       var existing = tbody.querySelectorAll(".score-row").length;
       for (var i = existing + 1; i <= MAX_GAME_PLAYERS; i++) {
-        addScoreRow("Player " + i, 0);
+        addScoreRow("Guestaroo " + i, 0);
       }
       updatePlayerCountBadge();
     }
@@ -47647,17 +48177,21 @@
       var collapsedInstallBtn = document.getElementById("collapsed-install-app-btn");
       var showMobileCollapsedInstall = Boolean(!standalone && isMobileAppViewport());
 
+      var isDesktopBrowser = Boolean(!standalone && !isMobileAppViewport());
       if (headerBtn) {
         if (standalone) headerBtn.classList.add("hidden");
         else headerBtn.classList.remove("hidden");
+        headerBtn.classList.toggle("pwa-desktop-jiggle", isDesktopBrowser);
       }
       if (welcomeBtn) {
         if (standalone) welcomeBtn.classList.add("hidden");
         else welcomeBtn.classList.remove("hidden");
+        welcomeBtn.classList.toggle("pwa-desktop-jiggle", isDesktopBrowser);
       }
       if (welcomeTopBtn) {
         if (standalone) welcomeTopBtn.classList.add("hidden");
         else welcomeTopBtn.classList.remove("hidden");
+        welcomeTopBtn.classList.toggle("pwa-desktop-jiggle", isDesktopBrowser);
       }
       if (welcomeTitleEl) {
         welcomeTitleEl.classList.toggle("text-left", !standalone);
