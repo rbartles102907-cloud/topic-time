@@ -49560,6 +49560,18 @@
       }
     }
 
+    function normalizeOnlinePlayersList(rawPlayers) {
+      if (!rawPlayers) return [];
+      var arr = Array.isArray(rawPlayers)
+        ? rawPlayers.slice()
+        : Object.keys(rawPlayers).map(function(k) {
+            var item = rawPlayers[k] || {};
+            if (!item.uid) item = Object.assign({ uid: k }, item);
+            return item;
+          });
+      return arr.filter(Boolean);
+    }
+
     function updateOnlineRoomUI(roomData) {
       var setupView = document.getElementById("online-room-setup-view");
       var activeView = document.getElementById("online-room-active-view");
@@ -49591,7 +49603,7 @@
       }
 
       if (playersListEl) {
-        var list = (roomData && Array.isArray(roomData.players)) ? roomData.players : sessionScores;
+        var list = (roomData && roomData.players) ? normalizeOnlinePlayersList(roomData.players) : sessionScores;
         if (!Array.isArray(list) || list.length === 0) {
           playersListEl.innerHTML = '<div class="text-xs text-slate-400 italic">No players synced yet.</div>';
         } else {
@@ -49705,13 +49717,28 @@
         words: card0.words || null
       } : null;
 
-      var cleanPlayers = Array.isArray(sessionScores) ? sessionScores.slice(0, MAX_GAME_PLAYERS).map(function(p) {
-        return {
-          name: String((p && p.name) || "Player"),
-          points: Number((p && p.points) || 0) || 0,
-          characterIdx: Number((p && p.characterIdx) || 0) || 0
+      var st = getOnlineRoomState();
+      var playersMap = (st.playersMap && typeof st.playersMap === "object") ? Object.assign({}, st.playersMap) : {};
+      if (Array.isArray(sessionScores)) {
+        sessionScores.slice(0, MAX_GAME_PLAYERS).forEach(function(p, idx) {
+          if (!p) return;
+          var key = (p.uid && String(p.uid)) || (st.uid && idx === 0 ? st.uid : ("local_" + idx));
+          playersMap[key] = Object.assign({}, playersMap[key] || {}, {
+            name: String(p.name || "Player"),
+            points: Number(p.points) || 0,
+            characterIdx: Number(p.characterIdx) || 0,
+            uid: key
+          });
+        });
+      }
+      if (st.uid && !playersMap[st.uid]) {
+        playersMap[st.uid] = {
+          name: st.nickname || "Player",
+          points: 0,
+          characterIdx: 0,
+          uid: st.uid
         };
-      }) : [];
+      }
 
       return {
         activeCard: activeCard,
@@ -49721,7 +49748,7 @@
         timerDuration: Number(bombDuration) || 30,
         round: Number(gameState && gameState.currentRound) || 1,
         totalRounds: Number(gameState && gameState.totalRounds) || 5,
-        players: cleanPlayers
+        players: playersMap
       };
     }
 
@@ -49799,17 +49826,24 @@
       if (!roomData || !state.active) return;
       state.applyingRemote = true;
       try {
-        // 1. Update players & scores list
-        if (Array.isArray(roomData.players) && roomData.players.length > 0) {
-          sessionScores = roomData.players.slice(0, MAX_GAME_PLAYERS).map(function(p) {
-            return {
-              name: String((p && p.name) || "Player"),
-              points: Number((p && p.points) || 0) || 0,
-              characterIdx: Number((p && p.characterIdx) || 0) || 0
-            };
-          });
-          try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
-          if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+        // 1. Update players & scores list (supports object keyed by auth.uid or array)
+        if (roomData.players) {
+          if (!Array.isArray(roomData.players) && typeof roomData.players === "object") {
+            state.playersMap = Object.assign({}, roomData.players);
+          }
+          var normalizedPlayers = normalizeOnlinePlayersList(roomData.players);
+          if (normalizedPlayers.length > 0) {
+            sessionScores = normalizedPlayers.slice(0, MAX_GAME_PLAYERS).map(function(p) {
+              return {
+                name: String((p && p.name) || "Player"),
+                points: Number((p && p.points) || 0) || 0,
+                characterIdx: Number((p && p.characterIdx) || 0) || 0,
+                uid: (p && p.uid) ? String(p.uid) : undefined
+              };
+            });
+            try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+            if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+          }
         }
 
         // 2. Update round number

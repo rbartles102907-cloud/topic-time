@@ -21,7 +21,14 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const DEFAULT_FIREBASE_CONFIG = {
-  databaseURL: "https://flipchatplay-default-rtdb.firebaseio.com"
+  apiKey: "AIzaSyCnkoU0o9ZOZ1DicnFlR2m7Zrgr64dYxQY",
+  authDomain: "flipchatplay.firebaseapp.com",
+  databaseURL: "https://flipchatplay-default-rtdb.firebaseio.com",
+  projectId: "flipchatplay",
+  storageBucket: "flipchatplay.firebasestorage.app",
+  messagingSenderId: "781982966488",
+  appId: "1:781982966488:web:72de694b5e427f148cedad",
+  measurementId: "G-QZ7B24R731"
 };
 
 function getResolvedFirebaseConfig() {
@@ -104,7 +111,11 @@ async function signInWithNickname(nickname) {
         return { uid: currentUid, nickname: cleanName, authMode: currentAuthMode };
       }
     } catch (authErr) {
-      console.warn("[FlipChatPlay Firebase] Anonymous Auth unavailable, using guest ID:", authErr && authErr.message ? authErr.message : authErr);
+      const code = (authErr && authErr.code) ? authErr.code : "";
+      if (code === "auth/operation-not-allowed" || code === "auth/admin-restricted-operation") {
+        throw new Error("Guest Anonymous Auth is not enabled in Firebase Console (Authentication -> Sign-in method -> Anonymous).");
+      }
+      throw new Error("Firebase Anonymous Sign-In failed: " + ((authErr && authErr.message) ? authErr.message : code || "unknown error"));
     }
   }
 
@@ -214,9 +225,37 @@ async function hostRoom({ nickname, initialState, onRoomUpdate }) {
   const now = Date.now();
   currentIsHost = true;
 
-  const initialPlayers = Array.isArray(initialState && initialState.players) && initialState.players.length > 0
-    ? initialState.players
-    : [{ name: identity.nickname, points: 0, uid: identity.uid }];
+  const initialPlayersMap = {
+    [identity.uid]: {
+      name: identity.nickname,
+      points: (initialState && typeof initialState.hostPoints === "number") ? initialState.hostPoints : 0,
+      uid: identity.uid,
+      isHost: true,
+      joinedAt: now
+    }
+  };
+  if (initialState && initialState.players && typeof initialState.players === "object") {
+    const entries = Array.isArray(initialState.players)
+      ? initialState.players.map((p, i) => [(p && p.uid) ? p.uid : ("local_" + i), p])
+      : Object.entries(initialState.players);
+    for (const [k, p] of entries) {
+      if (!p) continue;
+      const key = String((p.uid) || k);
+      if (key === identity.uid) {
+        initialPlayersMap[identity.uid].points = Number(p.points) || initialPlayersMap[identity.uid].points;
+        initialPlayersMap[identity.uid].characterIdx = Number(p.characterIdx) || 0;
+      } else if (!initialPlayersMap[key]) {
+        initialPlayersMap[key] = {
+          name: String(p.name || "Player"),
+          points: Number(p.points) || 0,
+          characterIdx: Number(p.characterIdx) || 0,
+          uid: key,
+          isHost: false,
+          joinedAt: now
+        };
+      }
+    }
+  }
 
   const payload = {
     code,
@@ -232,7 +271,7 @@ async function hostRoom({ nickname, initialState, onRoomUpdate }) {
     timerEndTime: (initialState && initialState.timerEndTime) || 0,
     timerRunning: Boolean(initialState && initialState.timerRunning),
     timerDuration: (initialState && initialState.timerDuration) || 30,
-    players: initialPlayers,
+    players: initialPlayersMap,
     members: {
       [identity.uid]: {
         name: identity.nickname,
@@ -268,24 +307,26 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
   const now = Date.now();
   currentIsHost = roomData.hostUid === identity.uid;
 
-  const existingPlayers = Array.isArray(roomData.players) ? roomData.players.slice() : [];
-  const alreadyListed = existingPlayers.some(
-    (p) => p && String(p.name || "").trim().toLowerCase() === identity.nickname.toLowerCase()
-  );
-  if (!alreadyListed) {
-    existingPlayers.push({ name: identity.nickname, points: 0, uid: identity.uid });
-  }
+  const existingPlayerEntry =
+    roomData.players && !Array.isArray(roomData.players) && roomData.players[identity.uid]
+      ? roomData.players[identity.uid]
+      : null;
 
-  await update(roomRef, {
-    players: existingPlayers,
-    updatedAt: now,
-    updatedBy: identity.uid,
-    ["members/" + identity.uid]: {
+  await update(ref(db, "rooms/" + cleanCode + "/players/" + identity.uid), {
+    name: identity.nickname,
+    points: existingPlayerEntry ? (Number(existingPlayerEntry.points) || 0) : 0,
+    uid: identity.uid,
+    isHost: currentIsHost,
+    joinedAt: now
+  });
+
+  try {
+    await update(ref(db, "rooms/" + cleanCode + "/members/" + identity.uid), {
       name: identity.nickname,
       isHost: currentIsHost,
       joinedAt: now
-    }
-  });
+    });
+  } catch (e) {}
 
   try {
     onDisconnect(ref(db, "rooms/" + cleanCode + "/members/" + identity.uid)).remove();
