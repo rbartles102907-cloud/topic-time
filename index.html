@@ -3876,7 +3876,7 @@
     .setup-card-parade-window {
       position: relative;
       width: 100%;
-      height: 104px;
+      height: 92px;
       flex-shrink: 0;
       border-radius: 0.75rem;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.56) 76%, rgba(30, 41, 59, 0.88) 76%, rgba(2, 6, 23, 0.92) 100%);
@@ -3886,27 +3886,53 @@
       contain: layout paint;
     }
     .setup-card-flip-cta {
-      flex: 1 1 auto;
+      flex: 0 0 auto;
       width: 100%;
-      min-height: 28px;
+      min-height: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0.15rem 0.25rem;
+      padding: 0;
+      margin-top: -1px;
     }
     .setup-card-flip-cta-label {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.35rem;
-      font-size: 12.5px;
+      gap: 0.3rem;
+      font-size: 11px;
       font-weight: 900;
       letter-spacing: 0.02em;
-      line-height: 1.15;
+      line-height: 1.1;
       color: #e0f2fe;
       text-shadow: 0 1px 6px rgba(2, 6, 23, 0.85), 0 0 12px rgba(56, 189, 248, 0.45);
       transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .setup-card-themed-wordmark {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .setup-card-themed-wordmark svg {
+      width: 100%;
+      height: 100%;
+      max-height: 54px;
+      display: block;
+      filter: drop-shadow(0 3px 6px rgba(2, 6, 23, 0.65));
+    }
+    @media (min-width: 768px) {
+      .setup-card-flip-cta-label {
+        font-size: 13px;
+      }
+      .setup-card-themed-wordmark svg {
+        max-height: 74px;
+      }
     }
     .setup-game-card-perspective:hover .setup-card-flip-cta-label {
       color: #fef08a;
@@ -4247,21 +4273,27 @@
         transform: rotateY(360deg) scale(1);
       }
     }
-    .setup-game-card-perspective.is-hub-card-spinning {
-      z-index: 6;
+    .setup-game-card-perspective.is-hub-card-spinning,
+    .setup-game-card-perspective.is-preview-mode,
+    .setup-game-card-perspective.is-flipped {
+      z-index: 36 !important;
     }
     .setup-game-card-perspective.is-hub-card-spinning .setup-game-card-inner {
       transform-origin: 50% 50%;
       animation: setupHubCardCenterSpin 1.5s cubic-bezier(0.25, 0.72, 0.25, 1) both;
     }
-    .setup-game-card-perspective.is-hub-card-spinning .setup-game-card-surface {
-      border-color: rgba(253, 224, 71, 0.95);
+    .setup-game-card-perspective.is-hub-card-spinning .setup-game-card-surface,
+    .setup-game-card-perspective.is-preview-mode .setup-game-card-surface,
+    .setup-game-card-perspective.is-flipped .setup-game-card-surface {
+      border-color: rgba(253, 224, 71, 0.98);
+      filter: brightness(1.07);
       box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.85),
+        inset 0 2px 0 rgba(255, 255, 255, 0.92),
         inset 0 -3px 0 rgba(2, 6, 23, 0.85),
-        0 0 22px rgba(56, 189, 248, 0.72),
-        0 0 36px rgba(250, 204, 21, 0.45),
-        0 12px 26px rgba(2, 6, 23, 0.72);
+        inset 0 0 14px rgba(253, 224, 71, 0.22),
+        0 0 18px rgba(56, 189, 248, 0.78),
+        0 0 34px rgba(250, 204, 21, 0.58),
+        0 12px 28px rgba(2, 6, 23, 0.75);
     }
     /* Mini Animated Game Preview Back on Choose Your Game Cards */
     .setup-card-mini-preview {
@@ -6278,16 +6310,19 @@
     }
     html.vp-mobile-landscape #mazaroo-pass-play-modal > div:last-child,
     html.vp-mobile-landscape #bouncaroo-pass-play-modal > div:last-child,
+    html.vp-mobile-landscape #universal-pass-play-modal > div:last-child,
     html.vp-mobile-landscape #share-app-modal > div:last-child {
       max-height: calc(100dvh - 0.65rem) !important;
       padding: 0.6rem 0.85rem !important;
     }
     html.vp-mobile-landscape #mazaroo-pass-play-modal > div:last-child > * + *,
-    html.vp-mobile-landscape #bouncaroo-pass-play-modal > div:last-child > * + * {
+    html.vp-mobile-landscape #bouncaroo-pass-play-modal > div:last-child > * + *,
+    html.vp-mobile-landscape #universal-pass-play-modal > div:last-child > * + * {
       margin-top: 0.45rem !important;
     }
     html.vp-mobile-landscape #mazaroo-pass-avatar-ring,
-    html.vp-mobile-landscape #bouncaroo-pass-avatar-ring {
+    html.vp-mobile-landscape #bouncaroo-pass-avatar-ring,
+    html.vp-mobile-landscape #universal-pass-avatar-ring {
       width: 50px !important;
       height: 50px !important;
     }
@@ -10481,6 +10516,73 @@
     </div>
   </div>
 
+  <!-- Universal Multiplayer Next-Up Pass-and-Play Floating Modal (All Game Modes) -->
+  <div id="universal-pass-play-modal" class="hidden fixed inset-0 z-[65] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeUniversalPassPlayModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto custom-scroll bg-gradient-to-b from-indigo-950 via-slate-900 to-cyan-950 border-2 border-cyan-400/80 rounded-3xl p-4 sm:p-6 shadow-[0_24px_60px_rgba(2,6,23,0.92),0_0_32px_rgba(56,189,248,0.28)] z-10 text-white space-y-4 box-border">
+      <div class="flex items-center justify-between gap-3 border-b border-cyan-400/30 pb-3">
+        <div class="min-w-0 flex-1">
+          <span id="universal-pass-round-tag" class="block text-[10px] sm:text-[11px] font-black uppercase tracking-widest text-cyan-300">
+            🎮 Game Mode &bull; Round 1 of 5 &bull; Turn 1 of 2
+          </span>
+          <h3 class="font-black text-lg sm:text-xl text-white flex items-center gap-2 mt-0.5">
+            <span class="text-xl sm:text-2xl">🤝</span>
+            <span id="universal-pass-heading-label">Next Up! Pass Controls!</span>
+          </h3>
+        </div>
+        <button type="button" onclick="closeUniversalPassPlayModal()" class="btn-3d-metallic-blue px-3.5 py-2 rounded-xl font-black text-xs tracking-wide shrink-0 cursor-pointer flex items-center gap-1.5 select-none touch-manipulation">
+          <span class="i18n-close-window-label">Close Window</span>
+        </button>
+      </div>
+
+      <div id="universal-pass-prev-banner" class="hidden rounded-2xl px-3.5 py-2.5 border text-xs sm:text-sm font-bold text-center"></div>
+
+      <div class="rounded-2xl bg-slate-950/75 border border-cyan-400/45 p-4 sm:p-5 flex flex-col items-center text-center gap-3 shadow-inner">
+        <div id="universal-pass-avatar-ring" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1.5 bg-gradient-to-tr from-cyan-400 via-amber-300 to-emerald-400 shadow-lg shrink-0">
+          <div id="universal-pass-avatar-inner" class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden"></div>
+        </div>
+        <div class="space-y-1 min-w-0 max-w-full">
+          <span id="universal-pass-sub-label" class="block text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-cyan-300">You&#39;re Up Next! Pass Controls To</span>
+          <h2 id="universal-pass-player-name" class="text-2xl sm:text-4xl font-black podium-name-1 tracking-tight leading-tight break-words">
+            Player 1
+          </h2>
+          <p id="universal-pass-instructions" class="text-xs sm:text-sm font-semibold text-cyan-100/90 max-w-md mx-auto leading-snug pt-0.5">
+            Hand the phone, tablet, or mouse to this player to take their turn!
+          </p>
+        </div>
+
+        <div class="w-full grid grid-cols-3 gap-2 pt-1">
+          <div class="rounded-xl bg-amber-500/15 border border-amber-400/45 px-2 py-2 flex flex-col items-center justify-center">
+            <span id="universal-pass-pot-label" class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-amber-300">🏆 Round Pot</span>
+            <span id="universal-pass-pot-val" class="text-sm sm:text-base font-black pts-gold mt-0.5">1,000</span>
+          </div>
+          <div class="rounded-xl bg-pink-500/15 border border-pink-400/45 px-2 py-2 flex flex-col items-center justify-center">
+            <span id="universal-pass-turn-label" class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-pink-200">🎯 Turn</span>
+            <span id="universal-pass-turn-val" class="text-sm sm:text-base font-black text-pink-200 mt-0.5">1 / 2</span>
+          </div>
+          <div class="rounded-xl bg-cyan-500/15 border border-cyan-400/45 px-2 py-2 flex flex-col items-center justify-center">
+            <span id="universal-pass-timer-label" class="text-[9px] sm:text-[10px] font-black uppercase tracking-wider text-cyan-200">⏱️ Timer</span>
+            <span id="universal-pass-timer-val" class="text-sm sm:text-base font-black text-cyan-300 mt-0.5">30s</span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="universal-pass-ready-btn" onclick="confirmUniversalPassPlayReady()" class="btn-3d-metallic-emerald w-full min-h-[64px] sm:min-h-[72px] py-4 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
+        <i class="fa-solid fa-gamepad text-xl sm:text-2xl"></i>
+        <span id="universal-pass-ready-label">I&#39;m Ready! Let&#39;s Play!</span>
+      </button>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cyan-400/25">
+        <button type="button" onclick="closeUniversalPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
+          <i class="fa-solid fa-users"></i> <span id="universal-pass-players-label">Players &amp; Setup</span>
+        </button>
+        <button type="button" onclick="closeUniversalPassPlayModal()" class="btn-3d-metallic-slate min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation">
+          <span id="universal-pass-peek-label">Peek at Board</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Universal Cross-Device Share Modal (Fallback + Direct Channels) -->
   <div id="share-app-modal" class="hidden fixed inset-0 z-[72] flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeShareAppModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
@@ -12596,6 +12698,23 @@
         bouncarooPassInstr: "Hand the phone, tablet, or mouse to this player. Slide over an opening, press DROP!, steer with the joystick & shake left/right for the highest score!",
         bouncarooPassPrevFmt: "🎉 {name} scored +{pts} {unit}!",
         bouncarooPassReadyFmt: "Ready, {player}! Let's Play!",
+        univPassHeading: "Next Up! Pass Controls!",
+        univPassSub: "You're Up Next! Pass Controls To",
+        univPassReadyFmt: "I'm Ready, {player}! Let's Play!",
+        univPassRoundFmt: "{emoji} {game} • Round {cur} of {tot} • Turn {turn} of {total}",
+        univPassRoundPotLabel: "Round Pot",
+        univPassPrevScoredFmt: "{name} finished their turn (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "{name} locked in their answer!",
+        univPassPrevBaskHitFmt: "{name} drained the shot! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} missed the shot!",
+        univPassPrevKnockWinFmt: "🚪 {name} won +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 {name} hit Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "Pull back on the ball, aim for the 3D backboard & release before the Shot Clock expires!",
+        univPassInstrTruearoo: "Read the arena question and step onto the green TRUE or red FALSE trapeze!",
+        univPassInstrKnockaroo: "Pick any closed door and knock 3 times for big points — watch out for Clockomizer!",
+        univPassInstrPuzzlaroo: "Tap the card to scramble it into 6 3D pieces, then drag & swap them back together!",
+        univPassInstrLingo: "Flip the card, listen & practice the phrase aloud, then score your turn!",
+        univPassInstrTopicaroo: "Flip the card for your topic prompt, spark the conversation & beat the timer!",
         bouncarooPassTurnWord: "Turn",
         shareWord: "Share",
         shareWinBtn: "Share Win!",
@@ -13161,6 +13280,23 @@
         bouncarooPassInstr: "Pasa el teléfono, tablet o mouse a este jugador. ¡Desliza sobre una abertura, pulsa SOLTAR, guía con el joystick y sacude izquierda/derecha!",
         bouncarooPassPrevFmt: "🎉 ¡{name} anotó +{pts} {unit}!",
         bouncarooPassReadyFmt: "¡Listo, {player}! ¡A Jugar!",
+        univPassHeading: "¡Siguiente! ¡Pasa el Control!",
+        univPassSub: "¡Te Toca! Pasa el Control a",
+        univPassReadyFmt: "¡Listo, {player}! ¡A Jugar!",
+        univPassRoundFmt: "{emoji} {game} • Ronda {cur} de {tot} • Turno {turn} de {total}",
+        univPassRoundPotLabel: "Bote",
+        univPassPrevScoredFmt: "¡{name} terminó su turno (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "¡{name} registró su respuesta!",
+        univPassPrevBaskHitFmt: "¡{name} encestó! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "¡{name} falló el tiro!",
+        univPassPrevKnockWinFmt: "🚪 ¡{name} ganó +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 ¡{name} encontró a Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "¡Tira del balón hacia atrás, apunta al tablero 3D y suelta antes de que acabe el reloj!",
+        univPassInstrTruearoo: "¡Lee la pregunta de la arena y sube al trapecio verde VERDADERO o rojo FALSO!",
+        univPassInstrKnockaroo: "¡Elige una puerta cerrada y toca 3 veces para ganar puntos — cuidado con Clockomizer!",
+        univPassInstrPuzzlaroo: "¡Toca la tarjeta para dividirla en 6 piezas 3D y arrastra para armarla!",
+        univPassInstrLingo: "¡Voltea la tarjeta, escucha y practica la frase en voz alta!",
+        univPassInstrTopicaroo: "¡Voltea la tarjeta para ver el tema, inicia la charla y vence al reloj!",
         bouncarooPassTurnWord: "Turno",
         shareWord: "Compartir",
         shareWinBtn: "¡Compartir Victoria!",
@@ -13726,6 +13862,23 @@
         bouncarooPassInstr: "Passe le téléphone, la tablette ou la souris à ce joueur. Glisse sur une ouverture, appuie sur LÂCHER, dirige au joystick et secoue gauche/droite !",
         bouncarooPassPrevFmt: "🎉 {name} a marqué +{pts} {unit} !",
         bouncarooPassReadyFmt: "Prêt, {player} ! C'est Parti !",
+        univPassHeading: "Au Suivant ! Passez le Contrôle !",
+        univPassSub: "C'est à Vous ! Passez le Contrôle à",
+        univPassReadyFmt: "Prêt, {player} ! Jouons !",
+        univPassRoundFmt: "{emoji} {game} • Manche {cur} sur {tot} • Tour {turn} sur {total}",
+        univPassRoundPotLabel: "Cagnotte",
+        univPassPrevScoredFmt: "{name} a terminé son tour (+{pts} {unit}) !",
+        univPassPrevTruearooFmt: "{name} a validé sa réponse !",
+        univPassPrevBaskHitFmt: "{name} a réussi le tir ! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} a raté le tir !",
+        univPassPrevKnockWinFmt: "🚪 {name} a gagné +{pts} {unit} !",
+        univPassPrevKnockTrapFmt: "💣 {name} a trouvé Clockomizer ! (0 {unit})",
+        univPassInstrBaskaroo: "Tirez le ballon en arrière, visez le panneau 3D et relâchez avant la fin du chrono !",
+        univPassInstrTruearoo: "Lisez la question et montez sur le trapèze vert VRAI ou rouge FAUX !",
+        univPassInstrKnockaroo: "Choisissez une porte fermée et frappez 3 fois — attention à Clockomizer !",
+        univPassInstrPuzzlaroo: "Touchez la carte pour la mélanger en 6 pièces 3D puis réassemblez-la !",
+        univPassInstrLingo: "Retournez la carte, écoutez et répétez la phrase à voix haute !",
+        univPassInstrTopicaroo: "Retournez la carte pour découvrir le sujet et battez le chronomètre !",
         bouncarooPassTurnWord: "Tour",
         shareWord: "Partager",
         shareWinBtn: "Partager la Victoire !",
@@ -14291,6 +14444,23 @@
         bouncarooPassInstr: "Gib Handy, Tablet oder Maus an diesen Spieler weiter. Über Öffnung ziehen, FALLEN drücken, mit Joystick steuern & links/rechts rütteln!",
         bouncarooPassPrevFmt: "🎉 {name} holte +{pts} {unit}!",
         bouncarooPassReadyFmt: "Bereit, {player}! Los geht's!",
+        univPassHeading: "Nächster! Steuerung Weitergeben!",
+        univPassSub: "Du bist dran! Weitergeben an",
+        univPassReadyFmt: "Bereit, {player}! Los geht's!",
+        univPassRoundFmt: "{emoji} {game} • Runde {cur} von {tot} • Zug {turn} von {total}",
+        univPassRoundPotLabel: "Runden-Pot",
+        univPassPrevScoredFmt: "{name} hat den Zug beendet (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "{name} hat die Antwort gewählt!",
+        univPassPrevBaskHitFmt: "{name} hat getroffen! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} hat daneben geworfen!",
+        univPassPrevKnockWinFmt: "🚪 {name} gewann +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 {name} traf Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "Ziehe den Ball zurück, ziele auf das 3D-Brett und wirf vor Ablauf der Shot Clock!",
+        univPassInstrTruearoo: "Lies die Arena-Frage und wähle das grüne WAHR- oder rote FALSCH-Trapez!",
+        univPassInstrKnockaroo: "Wähle eine geschlossene Tür und klopfe 3-mal — pass auf Clockomizer auf!",
+        univPassInstrPuzzlaroo: "Tippe auf die Karte, um 6 3D-Teile zu mischen, und setze sie wieder zusammen!",
+        univPassInstrLingo: "Drehe die Karte um, höre zu und sprich den Satz laut nach!",
+        univPassInstrTopicaroo: "Drehe die Karte für das Thema um, starte das Gespräch & schlage den Timer!",
         bouncarooPassTurnWord: "Zug",
         shareWord: "Teilen",
         shareWinBtn: "Sieg Teilen!",
@@ -14856,6 +15026,23 @@
         bouncarooPassInstr: "Passe o celular, tablet ou mouse para este jogador. Deslize sobre uma abertura, aperte SOLTAR, use o joystick e sacuda esquerda/direita!",
         bouncarooPassPrevFmt: "🎉 {name} marcou +{pts} {unit}!",
         bouncarooPassReadyFmt: "Pronto, {player}! Vamos Jogar!",
+        univPassHeading: "Próximo! Passe os Controles!",
+        univPassSub: "Sua Vez! Passe os Controles para",
+        univPassReadyFmt: "Pronto, {player}! Vamos Jogar!",
+        univPassRoundFmt: "{emoji} {game} • Rodada {cur} de {tot} • Vez {turn} de {total}",
+        univPassRoundPotLabel: "Prêmio",
+        univPassPrevScoredFmt: "{name} terminou sua vez (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "{name} confirmou a resposta!",
+        univPassPrevBaskHitFmt: "{name} acertou a cesta! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} errou o arremesso!",
+        univPassPrevKnockWinFmt: "🚪 {name} ganhou +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 {name} encontrou o Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "Puxe a bola para trás, mire na tabela 3D e solte antes do tempo acabar!",
+        univPassInstrTruearoo: "Leia a pergunta da arena e suba no trapézio verde VERDADEIRO ou vermelho FALSO!",
+        univPassInstrKnockaroo: "Escolha uma porta fechada e bata 3 vezes — cuidado com o Clockomizer!",
+        univPassInstrPuzzlaroo: "Toque no cartão para dividir em 6 peças 3D e arraste para montar!",
+        univPassInstrLingo: "Vire o cartão, ouça e pratique a frase em voz alta!",
+        univPassInstrTopicaroo: "Vire o cartão para ver o tema, puxe a conversa e vença o relógio!",
         bouncarooPassTurnWord: "Vez",
         shareWord: "Compartilhar",
         shareWinBtn: "Compartilhar Vitória!",
@@ -15421,6 +15608,23 @@
         bouncarooPassInstr: "Passa telefono, tablet o mouse a questo giocatore. Scorri su un'apertura, premi LASCIA, guida col joystick e scuoti sinistra/destra!",
         bouncarooPassPrevFmt: "🎉 {name} ha totalizzato +{pts} {unit}!",
         bouncarooPassReadyFmt: "Pronto, {player}! Giochiamo!",
+        univPassHeading: "Tocca a Te! Passa i Comandi!",
+        univPassSub: "Tocca a Te! Passa i Comandi a",
+        univPassReadyFmt: "Pronto, {player}! Giochiamo!",
+        univPassRoundFmt: "{emoji} {game} • Round {cur} di {tot} • Turno {turn} di {total}",
+        univPassRoundPotLabel: "Montepremi",
+        univPassPrevScoredFmt: "{name} ha finito il turno (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "{name} ha confermato la risposta!",
+        univPassPrevBaskHitFmt: "{name} ha fatto canestro! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} ha sbagliato il tiro!",
+        univPassPrevKnockWinFmt: "🚪 {name} ha vinto +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 {name} ha trovato Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "Tira indietro la palla, mira al tabellone 3D e rilascia prima dello scadere del tempo!",
+        univPassInstrTruearoo: "Leggi la domanda e sali sul trapezio verde VERO o rosso FALSO!",
+        univPassInstrKnockaroo: "Scegli una porta chiusa e bussa 3 volte — attento a Clockomizer!",
+        univPassInstrPuzzlaroo: "Tocca la carta per dividerla in 6 pezzi 3D e ricomponila!",
+        univPassInstrLingo: "Gira la carta, ascolta e ripeti la frase ad alta voce!",
+        univPassInstrTopicaroo: "Gira la carta per l'argomento, avvia la sfida e batti il timer!",
         bouncarooPassTurnWord: "Turno",
         shareWord: "Condividi",
         shareWinBtn: "Condividi Vittoria!",
@@ -15986,6 +16190,23 @@
         bouncarooPassInstr: "Lämna telefon, surfplatta eller mus till den här spelaren. Glid över en öppning, tryck SLÄPP, styr med joysticken och skaka vänster/höger!",
         bouncarooPassPrevFmt: "🎉 {name} fick +{pts} {unit}!",
         bouncarooPassReadyFmt: "Redo, {player}! Nu Kör Vi!",
+        univPassHeading: "Nästa! Skicka Kontrollerna!",
+        univPassSub: "Din Tur! Skicka Kontrollerna till",
+        univPassReadyFmt: "Redo, {player}! Nu Kör Vi!",
+        univPassRoundFmt: "{emoji} {game} • Omgång {cur} av {tot} • Tur {turn} av {total}",
+        univPassRoundPotLabel: "Omgångspott",
+        univPassPrevScoredFmt: "{name} avslutade sin tur (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "{name} låste sitt svar!",
+        univPassPrevBaskHitFmt: "{name} satte skottet! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} missade skottet!",
+        univPassPrevKnockWinFmt: "🚪 {name} vann +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 {name} träffade Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "Dra bak bollen, sikta mot 3D-tavlan och släpp innan skottklockan tar slut!",
+        univPassInstrTruearoo: "Läs frågan och kliv upp på den gröna SANT- eller röda FALSKT-trapetsen!",
+        univPassInstrKnockaroo: "Välj en stängd dörr och knacka 3 gånger — akta dig för Clockomizer!",
+        univPassInstrPuzzlaroo: "Tryck på kortet för att blanda 6 3D-bitar och pussla ihop det igen!",
+        univPassInstrLingo: "Vänd på kortet, lyssna och öva frasen högt!",
+        univPassInstrTopicaroo: "Vänd på kortet för ditt ämne, starta snacket och slå timern!",
         bouncarooPassTurnWord: "Tur",
         shareWord: "Dela",
         shareWinBtn: "Dela Vinst!",
@@ -16551,6 +16772,23 @@
         bouncarooPassInstr: "Geef telefoon, tablet of muis aan deze speler. Schuif boven een opening, druk op DROP, stuur met de joystick en schud links/rechts!",
         bouncarooPassPrevFmt: "🎉 {name} scoorde +{pts} {unit}!",
         bouncarooPassReadyFmt: "Klaar, {player}! Laten We Spelen!",
+        univPassHeading: "Volgende! Geef de Besturing Door!",
+        univPassSub: "Jij bent! Geef de Besturing aan",
+        univPassReadyFmt: "Klaar, {player}! Spelen Maar!",
+        univPassRoundFmt: "{emoji} {game} • Ronde {cur} van {tot} • Beurt {turn} van {total}",
+        univPassRoundPotLabel: "Ronde-pot",
+        univPassPrevScoredFmt: "{name} heeft de beurt afgerond (+{pts} {unit})!",
+        univPassPrevTruearooFmt: "{name} heeft het antwoord vastgezet!",
+        univPassPrevBaskHitFmt: "{name} scoorde! +{pts} {unit}",
+        univPassPrevBaskMissFmt: "{name} miste het schot!",
+        univPassPrevKnockWinFmt: "🚪 {name} won +{pts} {unit}!",
+        univPassPrevKnockTrapFmt: "💣 {name} raakte Clockomizer! (0 {unit})",
+        univPassInstrBaskaroo: "Trek de bal naar achteren, richt op het 3D-bord en laat los voordat de klok afloopt!",
+        univPassInstrTruearoo: "Lees de vraag en stap op de groene WAAR- of rode ONWAAR-trapeze!",
+        univPassInstrKnockaroo: "Kies een dichte deur en klop 3 keer — pas op voor Clockomizer!",
+        univPassInstrPuzzlaroo: "Tik op de kaart om 6 3D-stukken te husselen en leg ze weer goed!",
+        univPassInstrLingo: "Draai de kaart om, luister en spreek de zin hardop uit!",
+        univPassInstrTopicaroo: "Draai de kaart om voor je onderwerp en versla de timer!",
         bouncarooPassTurnWord: "Beurt",
         shareWord: "Delen",
         shareWinBtn: "Deel Winst!",
@@ -18524,7 +18762,133 @@
       );
     }
 
+    function buildSetupCardThemedWordmarkSvg(key) {
+      var k = String(key || "topicaroo").toLowerCase();
+      if (k === "puzzlaroo") {
+        var pLetters = ["P","U","Z","Z","L","A","R","O","O","!"];
+        var pCols = ["#38bdf8","#f472b6","#facc15","#34d399","#a78bfa","#fb923c","#22d3ee","#f43f5e","#4ade80","#fbbf24"];
+        var pHtml = '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+        for (var pi = 0; pi < pLetters.length; pi++) {
+          var px = 5 + pi * 23;
+          var py = (pi % 2 === 0) ? 7 : 12;
+          var pc = pCols[pi % pCols.length];
+          pHtml += '<g transform="translate(' + px + ',' + py + ')">' +
+            '<rect x="0" y="0" width="21" height="32" rx="4" fill="' + pc + '" stroke="#0f172a" stroke-width="2"/>' +
+            '<circle cx="21" cy="16" r="4" fill="' + pc + '" stroke="#0f172a" stroke-width="1.6"/>' +
+            '<circle cx="10.5" cy="0" r="3.6" fill="' + pc + '" stroke="#0f172a" stroke-width="1.6"/>' +
+            '<text x="10.5" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#0f172a">' + pLetters[pi] + '</text>' +
+          '</g>';
+        }
+        return pHtml + '</svg>';
+      }
+      if (k === "baskaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs><linearGradient id="wmBask" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="55%" stop-color="#fb923c"/><stop offset="100%" stop-color="#ea580c"/></linearGradient></defs>' +
+          '<circle cx="22" cy="27" r="14" fill="#f97316" stroke="#0f172a" stroke-width="2.2"/>' +
+          '<path d="M12 20 Q22 27 12 34 M32 20 Q22 27 32 34 M8 27 L36 27" stroke="#0f172a" stroke-width="1.6" fill="none"/>' +
+          '<rect x="42" y="9" width="186" height="36" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2.2"/>' +
+          '<text x="135" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" letter-spacing="1" fill="url(#wmBask)" stroke="#0f172a" stroke-width="1.2">BASKAROO!</text>' +
+        '</svg>';
+      }
+      if (k === "bouncaroo") {
+        var bLetters = ["B","O","U","N","C","A","R","O","O","!"];
+        var bCols = ["#f472b6","#38bdf8","#facc15","#a78bfa","#34d399","#fb7185","#22d3ee","#fbbf24","#818cf8","#f472b6"];
+        var bHtml = '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+        for (var bi = 0; bi < bLetters.length; bi++) {
+          var bx = 14 + bi * 22;
+          var by = 28 + ((bi % 2 === 0) ? -5 : 5);
+          var brot = (bi % 2 === 0) ? -8 : 8;
+          bHtml += '<g transform="translate(' + bx + ',' + by + ') rotate(' + brot + ')">' +
+            '<circle cx="0" cy="-2" r="11.5" fill="' + bCols[bi] + '" stroke="#0f172a" stroke-width="2"/>' +
+            '<text x="0" y="3.5" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="14" fill="#0f172a">' + bLetters[bi] + '</text>' +
+          '</g>';
+        }
+        return bHtml + '</svg>';
+      }
+      if (k === "knockaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<rect x="8" y="8" width="26" height="38" rx="4" fill="#b45309" stroke="#fef08a" stroke-width="2"/>' +
+          '<circle cx="28" cy="27" r="3" fill="#fde047"/>' +
+          '<polygon points="46,10 56,18 68,12 64,24 74,30 62,36 66,46 52,40 42,46 44,34 36,28 46,22" fill="#ef4444" stroke="#fef08a" stroke-width="1.6"/>' +
+          '<text x="150" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="21" fill="#fde047" stroke="#0f172a" stroke-width="2.2" paint-order="stroke">KNOCKABOOM!</text>' +
+        '</svg>';
+      }
+      if (k === "lingo") {
+        var lLetters = ["L","A","N","G","A","F","U","N"];
+        var lCols = ["#34d399","#38bdf8","#fbbf24","#f472b6","#a78bfa","#22d3ee","#4ade80","#fb923c"];
+        var lHtml = '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+        for (var li = 0; li < lLetters.length; li++) {
+          var lx = 10 + li * 27.5;
+          var lc = lCols[li % lCols.length];
+          lHtml += '<g transform="translate(' + lx + ',9)">' +
+            '<rect x="0" y="0" width="24" height="28" rx="7" fill="' + lc + '" stroke="#0f172a" stroke-width="2"/>' +
+            '<polygon points="7,28 13,28 9,35" fill="' + lc + '" stroke="#0f172a" stroke-width="1.5"/>' +
+            '<text x="12" y="20" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#0f172a">' + lLetters[li] + '</text>' +
+          '</g>';
+        }
+        return lHtml + '</svg>';
+      }
+      if (k === "mazaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs><linearGradient id="wmMaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs>' +
+          '<rect x="12" y="8" width="216" height="38" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="2.4"/>' +
+          '<path d="M22 14 H36 V40 H22 M204 14 H218 V40 H204" stroke="#22d3ee" stroke-width="2.2" fill="none"/>' +
+          '<text x="120" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="url(#wmMaze)" stroke="#0f172a" stroke-width="1.4">MAZAROO!</text>' +
+        '</svg>';
+      }
+      if (k === "rickaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<rect x="14" y="7" width="212" height="40" rx="12" fill="#311042" stroke="#f472b6" stroke-width="2.4"/>' +
+          '<circle cx="26" cy="15" r="2.5" fill="#fde047"/><circle cx="214" cy="15" r="2.5" fill="#fde047"/>' +
+          '<circle cx="26" cy="39" r="2.5" fill="#fde047"/><circle cx="214" cy="39" r="2.5" fill="#fde047"/>' +
+          '<text x="120" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="1.5" fill="#fef08a" stroke="#be185d" stroke-width="2" paint-order="stroke">RICKAROO</text>' +
+        '</svg>';
+      }
+      if (k === "truearoo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<polygon points="6,10 34,10 28,27 34,44 6,44" fill="#10b981" stroke="#0f172a" stroke-width="2"/>' +
+          '<text x="18" y="31" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#0f172a">T</text>' +
+          '<polygon points="234,10 206,10 212,27 206,44 234,44" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>' +
+          '<text x="222" y="31" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="11" fill="#ffffff">F</text>' +
+          '<text x="120" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="23" letter-spacing="1" fill="#fef08a" stroke="#0f172a" stroke-width="2.4" paint-order="stroke">TRUEAROO!</text>' +
+        '</svg>';
+      }
+      var tLetters = ["T","O","P","I","C","A","R","O","O"];
+      var tCols = ["#38bdf8","#60a5fa","#818cf8","#a78bfa","#34d399","#fbbf24","#fb7185","#22d3ee","#38bdf8"];
+      var tHtml = '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">';
+      for (var ti = 0; ti < tLetters.length; ti++) {
+        var tx = 10 + ti * 24.5;
+        var trot = (ti % 2 === 0) ? -4 : 4;
+        tHtml += '<g transform="translate(' + tx + ',8) rotate(' + trot + ')">' +
+          '<rect x="0" y="0" width="22" height="34" rx="5" fill="' + tCols[ti] + '" stroke="#0f172a" stroke-width="2"/>' +
+          '<text x="11" y="23" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="16" fill="#0f172a">' + tLetters[ti] + '</text>' +
+        '</g>';
+      }
+      return tHtml + '</svg>';
+    }
+
+    function ensureSetupCardThemedWordmarks() {
+      var keys = Object.keys(SETUP_GAME_CARD_MAP);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var card = document.getElementById(SETUP_GAME_CARD_MAP[k]);
+        if (!card) continue;
+        var front = card.querySelector(".setup-game-card-front");
+        if (!front || front.querySelector(".setup-card-themed-wordmark")) continue;
+        var flipCta = front.querySelector(".setup-card-flip-cta");
+        var wm = document.createElement("div");
+        wm.className = "setup-card-themed-wordmark";
+        wm.innerHTML = buildSetupCardThemedWordmarkSvg(k);
+        if (flipCta && flipCta.nextSibling) {
+          front.insertBefore(wm, flipCta.nextSibling);
+        } else {
+          front.appendChild(wm);
+        }
+      }
+    }
+
     function ensureSetupCardMiniPreviews() {
+      ensureSetupCardThemedWordmarks();
       var keys = Object.keys(SETUP_GAME_CARD_MAP);
       var activeKey = getActiveSetupGameKey();
       var playText = t("playGame");
@@ -18717,7 +19081,7 @@
 
     function stepHubCarousel(delta) {
       var n = HUB_CAROUSEL_KEYS.length;
-      hubCarouselIdx = ((hubCarouselIdx + delta * 2) % n + n) % n;
+      hubCarouselIdx = ((hubCarouselIdx + delta) % n + n) % n;
       clearActiveSetupCardSpinVisuals();
       layoutHubGameCarousel();
       if (setupCardSpinState.active) scheduleNextSetupCardSpin(false);
@@ -20166,9 +20530,17 @@
         showStacyModeActivatedFlash();
       }
       if (kActive && knockStartedFresh) {
-        showToast("🚪 Knockaboom! Round " + gameState.currentRound + ": " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("knockaroo");
+        } else {
+          showToast("🚪 Knockaboom! Round " + gameState.currentRound + ": " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
+        }
       } else if (kActive && knockSyncResult) {
-        showToast("🚪 Knockaboom! Ready for Round " + gameState.currentRound + "!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("knockaroo");
+        } else {
+          showToast("🚪 Knockaboom! Ready for Round " + gameState.currentRound + "!", "success");
+        }
       } else if (mActive) {
         if (typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer()) {
           openMazarooPassPlayModal();
@@ -20182,15 +20554,38 @@
           showToast("🕹️ Bouncaroo! Drag left/right over an opening & hit DROP! Use joystick & Space/SHAKE!", "success", 3400);
         }
       } else if (tActive) {
-        showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("truearoo");
+        } else {
+          showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+        }
       } else if (bkActive) {
-        showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("baskaroo");
+        } else {
+          showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
+        }
       } else if (pActive) {
-        showToast("🧩 Puzzlaroo! Tap a card to flip into 6 3D pieces!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          cardGamePassState.turnIdx = 0;
+          openUniversalPassPlayModal("puzzlaroo");
+        } else {
+          showToast("🧩 Puzzlaroo! Tap a card to flip into 6 3D pieces!", "success");
+        }
       } else if (lingoState.enabled) {
-        showToast("🗣️ Langafun Ready! Tap a card to flip & practice!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          cardGamePassState.turnIdx = 0;
+          openUniversalPassPlayModal("lingo");
+        } else {
+          showToast("🗣️ Langafun Ready! Tap a card to flip & practice!", "success");
+        }
       } else if (gameState.enabled) {
-        showToast("💬 Topicaroo Game Mode! Round " + gameState.currentRound + " ready! Tap a card to start!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          cardGamePassState.turnIdx = 0;
+          openUniversalPassPlayModal("topicaroo");
+        } else {
+          showToast("💬 Topicaroo Game Mode! Round " + gameState.currentRound + " ready! Tap a card to start!", "success");
+        }
       } else {
         showToast("💬 Topicaroo Chill Mode Ready!", "success");
       }
@@ -25415,6 +25810,154 @@
       startBouncarooLoop();
     }
 
+    var universalPassActiveGame = "";
+    var cardGamePassState = { turnIdx: 0, round: 1, lastPlayer: null };
+
+    function isPassPlayGameMode() {
+      return Boolean(gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2);
+    }
+
+    function getUniversalPassGameMeta(gameKey) {
+      var k = String(gameKey || "topicaroo").toLowerCase();
+      var map = {
+        baskaroo: { emoji: "🏀", name: "Baskaroo!", instrKey: "univPassInstrBaskaroo" },
+        truearoo: { emoji: "🎪", name: "Truearoo!", instrKey: "univPassInstrTruearoo" },
+        knockaroo: { emoji: "🚪", name: "Knockaboom!", instrKey: "univPassInstrKnockaroo" },
+        puzzlaroo: { emoji: "🧩", name: "Puzzlaroo!", instrKey: "univPassInstrPuzzlaroo" },
+        lingo: { emoji: "🗣️", name: "Langafun", instrKey: "univPassInstrLingo" },
+        topicaroo: { emoji: "💬", name: "Topicaroo", instrKey: "univPassInstrTopicaroo" }
+      };
+      return map[k] || map.topicaroo;
+    }
+
+    function openUniversalPassPlayModal(gameKey, opts) {
+      if (!isPassPlayGameMode()) return;
+      var k = String(gameKey || "topicaroo").toLowerCase();
+      universalPassActiveGame = k;
+      var options = opts || {};
+      var modal = document.getElementById("universal-pass-play-modal");
+      if (!modal) return;
+      pauseBombTimerSilently();
+
+      var roster = Array.isArray(sessionScores) ? sessionScores : [];
+      var totalTurns = Math.max(1, roster.length);
+      var turnIdx = 0;
+      var potPts = gameState.pointsPerRound || 1000;
+      var timerSec = (typeof bombDuration === "number" && bombDuration > 0) ? bombDuration : 30;
+      var playerObj = null;
+
+      if (k === "baskaroo" && typeof baskarooState === "object" && baskarooState) {
+        totalTurns = Math.max(1, baskarooState.players.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, baskarooState.currentTurnIdx || 0));
+        playerObj = baskarooState.players[turnIdx] || roster[turnIdx];
+        potPts = baskarooState.roundPoints || potPts;
+        timerSec = baskarooState.shotClockLimit || 15;
+      } else if (k === "truearoo" && typeof truearooState === "object" && truearooState) {
+        totalTurns = Math.max(1, truearooState.players.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, truearooState.currentTurnIdx || 0));
+        playerObj = truearooState.players[turnIdx] || roster[turnIdx];
+        potPts = truearooState.roundPoints || 20000;
+        timerSec = 0;
+      } else if (k === "knockaroo" && typeof knockarooState === "object" && knockarooState) {
+        totalTurns = Math.max(1, knockarooState.turnOrder.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, knockarooState.currentTurnIdx || 0));
+        var kName = knockarooState.turnOrder[turnIdx];
+        var kFound = kName ? findPlayerRecordByName(kName) : null;
+        playerObj = (kFound && kFound.player) ? kFound.player : (roster[turnIdx] || { name: kName || "Player 1" });
+      } else {
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, cardGamePassState.turnIdx || 0));
+        playerObj = roster[turnIdx] || { name: "Player 1", characterIdx: 0 };
+      }
+
+      var playerName = (options.playerName) ? options.playerName : ((playerObj && playerObj.name) ? playerObj.name : "Player 1");
+      var turnNum = turnIdx + 1;
+      var meta = getUniversalPassGameMeta(k);
+
+      var roundTagEl = document.getElementById("universal-pass-round-tag");
+      var headingEl = document.getElementById("universal-pass-heading-label");
+      var subEl = document.getElementById("universal-pass-sub-label");
+      var instrEl = document.getElementById("universal-pass-instructions");
+      var prevEl = document.getElementById("universal-pass-prev-banner");
+      var avatarEl = document.getElementById("universal-pass-avatar-inner");
+      var nameEl = document.getElementById("universal-pass-player-name");
+      var potLblEl = document.getElementById("universal-pass-pot-label");
+      var potValEl = document.getElementById("universal-pass-pot-val");
+      var turnLblEl = document.getElementById("universal-pass-turn-label");
+      var turnValEl = document.getElementById("universal-pass-turn-val");
+      var timerSecEl = document.getElementById("universal-pass-timer-val");
+      var readyLblEl = document.getElementById("universal-pass-ready-label");
+      var playersLblEl = document.getElementById("universal-pass-players-label");
+      var peekLblEl = document.getElementById("universal-pass-peek-label");
+
+      if (roundTagEl) {
+        roundTagEl.innerText = tFmt("univPassRoundFmt", {
+          emoji: meta.emoji,
+          game: meta.name,
+          cur: gameState.currentRound || 1,
+          tot: gameState.totalRounds || 5,
+          turn: turnNum,
+          total: totalTurns
+        });
+      }
+      if (headingEl) headingEl.innerText = t("univPassHeading");
+      if (subEl) subEl.innerText = t("univPassSub");
+      if (instrEl) instrEl.innerText = t(meta.instrKey);
+      if (potLblEl) potLblEl.innerText = "🏆 " + t("univPassRoundPotLabel");
+      if (potValEl) potValEl.innerText = Number(potPts || 0).toLocaleString();
+      if (turnLblEl) turnLblEl.innerText = "🎯 " + t("bouncarooPassTurnWord");
+      if (turnValEl) turnValEl.innerText = turnNum + " / " + totalTurns;
+      if (timerSecEl) timerSecEl.innerText = timerSec > 0 ? (timerSec + "s") : "∞";
+      if (readyLblEl) readyLblEl.innerText = tFmt("univPassReadyFmt", { player: playerName });
+      if (playersLblEl) playersLblEl.innerText = t("playersAndSetupBtn");
+      if (peekLblEl) peekLblEl.innerText = t("peekAtBoardBtn");
+
+      if (prevEl) {
+        if (options.prevMsg) {
+          prevEl.className = options.prevWarn
+            ? "rounded-2xl px-3.5 py-2.5 border border-rose-400/60 bg-rose-500/20 text-rose-100 text-xs sm:text-sm font-bold text-center"
+            : "rounded-2xl px-3.5 py-2.5 border border-emerald-400/60 bg-emerald-500/20 text-emerald-100 text-xs sm:text-sm font-bold text-center";
+          prevEl.innerText = options.prevMsg;
+          prevEl.classList.remove("hidden");
+        } else {
+          prevEl.classList.add("hidden");
+          prevEl.innerText = "";
+        }
+      }
+
+      if (avatarEl) {
+        var foundP = findPlayerRecordByName(playerName);
+        var pRec = (foundP && foundP.player) ? foundP.player : playerObj;
+        var fallbackIdx = turnIdx % PARADE_PLAYER_STYLES.length;
+        var charIdx = pRec ? getEffectivePlayerCharacterIdx(pRec, fallbackIdx) : fallbackIdx;
+        var outfitId = pRec ? getEffectivePlayerOutfitId(pRec) : "casual";
+        var isNellie = playerName.toLowerCase() === "nellie";
+        avatarEl.innerHTML = isNellie
+          ? '<img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-contain">'
+          : buildParadeCharacterPreviewSvg(charIdx, outfitId, true);
+      }
+
+      if (nameEl) nameEl.innerText = playerName;
+      modal.classList.remove("hidden");
+    }
+
+    function closeUniversalPassPlayModal() {
+      var modal = document.getElementById("universal-pass-play-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function confirmUniversalPassPlayReady() {
+      unlockAudioOnGesture();
+      closeUniversalPassPlayModal();
+      if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
+      var k = universalPassActiveGame;
+      if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
+        if (typeof startBaskarooLoop === "function") startBaskarooLoop();
+        if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
+      } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
+        if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
+      }
+    }
+
     function playBouncarooSound(kind, comboLvl) {
       try {
         var ctx = ensureAudioContext();
@@ -29485,6 +30028,16 @@
 
       truearooState.currentTurnIdx += 1;
       updateTruearooHudUI();
+      if (truearooState.currentTurnIdx < truearooState.players.length && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+        var prevTName = p.name;
+        setTimeout(function() {
+          if (!isTruearooActive() || truearooState.phase !== "choosing") return;
+          if (truearooState.currentTurnIdx >= truearooState.players.length) return;
+          openUniversalPassPlayModal("truearoo", {
+            prevMsg: prevTName ? tFmt("univPassPrevTruearooFmt", { name: prevTName }) : ""
+          });
+        }, 900);
+      }
     }
 
     function triggerTruearooSwayAndReveal() {
@@ -31227,6 +31780,7 @@
 
     function advanceBaskarooTurnOrFinish() {
       if (baskarooState.currentTurnIdx + 1 < baskarooState.players.length) {
+        var prevP = baskarooState.players[baskarooState.currentTurnIdx];
         baskarooState.currentTurnIdx += 1;
         baskarooState.shotClockLeft = baskarooState.shotClockLimit;
         baskarooState.phase = "ready";
@@ -31239,6 +31793,14 @@
         baskarooState.commentaryText = "🏀 " + (nextP ? nextP.name : "Player") + " (" + baskarooState.shotClockLimit + "s)";
         resetBaskarooBallForTurn();
         updateBaskarooHudUI();
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("baskaroo", {
+            prevMsg: prevP ? (prevP.madeShot
+              ? tFmt("univPassPrevBaskHitFmt", { name: prevP.name, pts: (baskarooState.roundPoints || 5000).toLocaleString(), unit: t("ptsSuffix") })
+              : tFmt("univPassPrevBaskMissFmt", { name: prevP.name })) : "",
+            prevWarn: Boolean(prevP && !prevP.madeShot)
+          });
+        }
       } else {
         baskarooState.phase = "round_done";
         baskarooState.phaseTimer = 0;
@@ -34307,7 +34869,16 @@
               knockarooState.nextTurnFloatTimer = null;
               if (!isKnockarooActive() || knockarooState.roundComplete) return;
               if (knockarooState.currentTurnIdx !== nextTurnIdx) return;
-              showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, nextPlayerName, true);
+              if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+                openUniversalPassPlayModal("knockaroo", {
+                  prevMsg: isTrap
+                    ? tFmt("univPassPrevKnockTrapFmt", { name: currentPlayer, unit: t("ptsSuffix") })
+                    : tFmt("univPassPrevKnockWinFmt", { name: currentPlayer, pts: gainedPts.toLocaleString(), unit: t("ptsSuffix") }),
+                  prevWarn: isTrap
+                });
+              } else {
+                showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, nextPlayerName, true);
+              }
             }, isTrap ? 3050 : 1950);
           }
         }
@@ -34409,7 +34980,7 @@
     }
 
     function isRoundOrWinnerModalOpen() {
-      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "share-app-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
+      var ids = ["round-winner-modal", "winner-celebration-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "character-outfit-modal", "rickaroo-rolled-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "universal-pass-play-modal", "share-app-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       for (var i = 0; i < ids.length; i++) {
         var el = document.getElementById(ids[i]);
         if (el && !el.classList.contains("hidden")) return true;
@@ -37439,7 +38010,11 @@
         renderKnockarooTurnBanner();
         renderTopicCards();
         if (knockarooState.turnOrder.length > 0) {
-          showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, knockarooState.turnOrder[0]);
+          if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+            openUniversalPassPlayModal("knockaroo");
+          } else {
+            showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, knockarooState.turnOrder[0]);
+          }
         }
       } else if (!skipKnockarooPrompt && !wasFinal && typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer()) {
         renderMazarooTurnBanner();
@@ -37449,6 +38024,12 @@
         if (typeof renderBouncarooTurnBanner === "function") renderBouncarooTurnBanner();
         renderTopicCards();
         if (typeof openBouncarooPassPlayModal === "function") openBouncarooPassPlayModal();
+      } else if (!skipKnockarooPrompt && !wasFinal && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+        if (isTruearooActive()) openUniversalPassPlayModal("truearoo");
+        else if (isBaskarooActive()) openUniversalPassPlayModal("baskaroo");
+        else if (isPuzzlarooActive()) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("puzzlaroo"); }
+        else if (lingoState && lingoState.enabled) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("lingo"); }
+        else { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("topicaroo"); }
       }
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
       if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
@@ -37522,7 +38103,11 @@
         updateToggleUI();
         updateGameModeUI();
         renderTopicCards();
-        showToast("🚪 Knockaboom Round 1 started!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("knockaroo");
+        } else {
+          showToast("🚪 Knockaboom Round 1 started!", "success");
+        }
         return;
       }
       if (isMazarooActive()) {
@@ -37564,7 +38149,11 @@
         closeWinnerCelebrationModal(true);
         if (typeof initTruearooRound === "function") initTruearooRound(true, true);
         renderTopicCards();
-        showToast("🎪 Truearoo! Round 1 started!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("truearoo");
+        } else {
+          showToast("🎪 Truearoo! Round 1 started!", "success");
+        }
         return;
       }
       if (isBaskarooActive()) {
@@ -37575,7 +38164,11 @@
         gameState.pointsPerRound = cardPointValues[0];
         if (typeof initBaskarooRound === "function") initBaskarooRound(true);
         renderTopicCards();
-        showToast("🏀 Baskaroo! Round 1 started!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("baskaroo");
+        } else {
+          showToast("🏀 Baskaroo! Round 1 started!", "success");
+        }
         return;
       }
       updateGameModeUI();
@@ -38790,7 +39383,7 @@
       if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
       if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
       stopWinnerStageChoreography();
-      var modalIdsToHide = ["scores-modal", "game-detail-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
+      var modalIdsToHide = ["scores-modal", "game-detail-modal", "lingo-setup-modal", "presets-modal", "categories-modal", "round-winner-modal", "winner-celebration-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal", "universal-pass-play-modal", "mazaroo-portrait-modal", "puzzlaroo-landscape-modal"];
       modalIdsToHide.forEach(function(mid) {
         var m = document.getElementById(mid);
         if (m) m.classList.add("hidden");
@@ -45544,13 +46137,21 @@
         showStacyModeActivatedFlash();
       }
       if (kActive && knockStartedFresh) {
-        showToast("🚪 Knockaboom! Round " + gameState.currentRound + " - " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("knockaroo");
+        } else {
+          showToast("🚪 Knockaboom! Round " + gameState.currentRound + " - " + (knockarooState.turnOrder[0] || "Player 1") + ", pick a door!", "success");
+        }
       } else if (kActive && knockSyncResult) {
         if (knockSyncResult.roundFinishedNow) {
           showToast("Roster updated! Wrapping up Round " + gameState.currentRound + "!", "info");
         } else if (knockSyncResult.turnChanged && knockSyncResult.nextPlayer) {
-          showToast("Roster updated! Up next: " + knockSyncResult.nextPlayer + "!", "info");
-          showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, knockSyncResult.nextPlayer, true);
+          if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+            openUniversalPassPlayModal("knockaroo", { playerName: knockSyncResult.nextPlayer });
+          } else {
+            showToast("Roster updated! Up next: " + knockSyncResult.nextPlayer + "!", "info");
+            showProminentFloatingKnockarooPrompt(gameState.currentRound, gameState.totalRounds, knockSyncResult.nextPlayer, true);
+          }
         } else {
           showToast("Knockaboom roster & scores updated!", "success");
         }
@@ -45567,16 +46168,36 @@
           showToast("🕹️ Bouncaroo! Drag left/right over an opening & hit DROP! Use joystick & Space/SHAKE!", "success", 3400);
         }
       } else if (tActive) {
-        showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("truearoo");
+        } else {
+          showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+        }
+      } else if (bkActive) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("baskaroo");
+        } else {
+          showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
+        }
       } else if (pActive) {
-        showToast("🧩 Puzzlaroo! Tap a card to flip & break into 6 3D pieces!", "success");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          cardGamePassState.turnIdx = 0;
+          openUniversalPassPlayModal("puzzlaroo");
+        } else {
+          showToast("🧩 Puzzlaroo! Tap a card to flip & break into 6 3D pieces!", "success");
+        }
       } else if (startingGame) {
-        showToast(
-          cardCountView === 1
-            ? "Tap the card to flip & start Round " + gameState.currentRound + "!"
-            : "Round " + gameState.currentRound + " ready - tap a card to start!",
-          "success"
-        );
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          cardGamePassState.turnIdx = 0;
+          openUniversalPassPlayModal(lingoState && lingoState.enabled ? "lingo" : "topicaroo");
+        } else {
+          showToast(
+            cardCountView === 1
+              ? "Tap the card to flip & start Round " + gameState.currentRound + "!"
+              : "Round " + gameState.currentRound + " ready - tap a card to start!",
+            "success"
+          );
+        }
       } else {
         showToast(gameState.enabled ? "Game Mode & Leaderboard updated!" : "Chill Mode & Leaderboard updated!", "success");
       }
@@ -46352,6 +46973,11 @@
           closeBouncarooPassPlayModal();
           return;
         }
+        var univPassModal = document.getElementById("universal-pass-play-modal");
+        if (univPassModal && !univPassModal.classList.contains("hidden")) {
+          closeUniversalPassPlayModal();
+          return;
+        }
         var shareModal = document.getElementById("share-app-modal");
         if (shareModal && !shareModal.classList.contains("hidden")) {
           closeShareAppModal();
@@ -46695,6 +47321,7 @@
         "character-outfit-modal",
         "mazaroo-pass-play-modal",
         "bouncaroo-pass-play-modal",
+        "universal-pass-play-modal",
         "share-app-modal",
         "round-winner-modal",
         "winner-celebration-modal",
