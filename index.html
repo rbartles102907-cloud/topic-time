@@ -47154,8 +47154,10 @@
           if (winPat) {
             spinarooState.winCells = winPat;
             spinarooState.roundComplete = true;
+            spinarooState.activeCellIdx = -1;
             spinarooState.busy = false;
             renderTopicCards();
+            if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooWin");
             var found = findPlayerRecordByName(curP.name);
             var pts = spinarooState.roundPoints || 5000;
             if (found && found.player) {
@@ -47193,8 +47195,10 @@
           var anyOpen = spinarooState.cells.some(function(c) { return c.ownerIdx < 0; });
           if (!anyOpen) {
             spinarooState.roundComplete = true;
+            spinarooState.activeCellIdx = -1;
             spinarooState.busy = false;
             renderTopicCards();
+            if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooWin");
             var completedFullRound = gameState.currentRound || 1;
             var isFinalFull = completedFullRound >= (gameState.totalRounds || 1);
             var fullPts = spinarooState.roundPoints || 5000;
@@ -50362,9 +50366,13 @@
           }
           if (typeof sp.activeCellIdx === "number") {
             spinarooState.activeCellIdx = sp.activeCellIdx;
+            if (sp.activeCellIdx < 0) {
+              spinarooState.busy = false;
+            }
           }
           if (typeof sp.roundComplete === "boolean") {
             spinarooState.roundComplete = sp.roundComplete;
+            if (!sp.roundComplete) spinarooState.busy = false;
             boardNeedsFullRerender = true;
           }
           if (Array.isArray(sp.winCells)) {
