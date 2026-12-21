@@ -411,7 +411,8 @@ async function syncRoomState(partialState) {
       }
     }
   }
-  await update(ref(db, "rooms/" + activeRoomCode), patch);
+  const cleanPatch = JSON.parse(JSON.stringify(patch));
+  await update(ref(db, "rooms/" + activeRoomCode), cleanPatch);
 }
 
 async function kickPlayer(targetUid) {

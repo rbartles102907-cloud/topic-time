@@ -11018,6 +11018,16 @@
     </div>
   </div>
 
+  <!-- Live Online Multiplayer Waiting-On-Turn Banner (shown to non-active players) -->
+  <div id="online-waiting-turn-banner" style="z-index: 62; bottom: 14px; top: auto; left: 50%; transform: translateX(-50%);" class="hidden fixed w-[92vw] max-w-lg px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/95 border-2 border-amber-400/85 shadow-[0_12px_36px_rgba(2,6,23,0.9),0_0_24px_rgba(251,191,36,0.35)] text-center text-white pointer-events-none">
+    <div id="online-waiting-turn-title" class="text-base sm:text-xl font-black tracking-tight text-amber-300 leading-tight">
+      ⏳ Waiting on Player&#39;s Turn...
+    </div>
+    <div id="online-waiting-turn-sub" class="text-xs sm:text-sm font-bold text-cyan-100 mt-0.5">
+      Watch the board until they pick a question &amp; start the timer!
+    </div>
+  </div>
+
   <!-- Spinaroo! 2/3-Screen Expanded Question Overlay -->
   <div id="spinaroo-question-overlay" class="hidden fixed inset-0 z-[68] flex items-center justify-center p-3 sm:p-5">
     <div onclick="cancelSpinarooQuestionOverlay()" style="background: rgba(2, 6, 23, 0.22);" class="absolute inset-0 cursor-pointer"></div>
@@ -23902,6 +23912,10 @@
     }
 
     function openMazarooPassPlayModal() {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+        return;
+      }
       if (!isMazarooMultiPlayer()) return;
       if (mazarooTurnState.turnOrder.length === 0) {
         initMazarooRoundTurnState();
@@ -26480,6 +26494,10 @@
     }
 
     function openBouncarooPassPlayModal() {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+        return;
+      }
       if (!isBouncarooMultiPlayer()) return;
       if (!bouncarooTurnState.turnOrder || bouncarooTurnState.turnOrder.length === 0) {
         initBouncarooRoundTurnState();
@@ -26591,6 +26609,10 @@
     }
 
     function openUniversalPassPlayModal(gameKey, opts) {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+        return;
+      }
       if (!isPassPlayGameMode()) return;
       var k = String(gameKey || "topicaroo").toLowerCase();
       universalPassActiveGame = k;
@@ -46767,6 +46789,7 @@
           : null;
         return {
           name: p.name || ("Player " + (idx + 1)),
+          uid: p.uid ? String(p.uid) : "",
           characterIdx: charIdx,
           outfitId: outfitId,
           isPet: Boolean(styleObj && styleObj.petKind),
@@ -46952,6 +46975,11 @@
 
     function handleSpinarooCardClick(cellIdx) {
       if (!isSpinarooActive() || spinarooState.busy || spinarooState.roundComplete) return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        var curTurnP = (spinarooState.players && spinarooState.players[spinarooState.currentTurnIdx]) || { name: "next player" };
+        if (typeof showToast === "function") showToast("⏳ Waiting on " + curTurnP.name + "'s turn!", "info");
+        return;
+      }
       var cell = spinarooState.cells[cellIdx];
       if (!cell || cell.ownerIdx >= 0) return;
       unlockAudioOnGesture();
@@ -47287,6 +47315,7 @@
       if (typeof isSpinarooActive === "function" && isSpinarooActive()) {
         grid.className = "w-full max-w-3xl py-1 flex-grow flex items-center justify-center mx-auto";
         grid.innerHTML = renderSpinarooCardSurface();
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
         return;
       }
 
@@ -49698,6 +49727,92 @@
     // =========================================================
     // FIREBASE ONLINE ROOM & TOPICAROO REAL-TIME SYNC
     // =========================================================
+    function getActiveTurnPlayerInfo() {
+      if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && Array.isArray(spinarooState.players) && spinarooState.players.length > 0) {
+        return spinarooState.players[spinarooState.currentTurnIdx % spinarooState.players.length] || null;
+      }
+      if (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object" && Array.isArray(mazarooTurnState.players) && mazarooTurnState.players.length > 0) {
+        return mazarooTurnState.players[mazarooTurnState.currentTurnIdx % mazarooTurnState.players.length] || null;
+      }
+      if (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object" && Array.isArray(bouncarooTurnState.players) && bouncarooTurnState.players.length > 0) {
+        return bouncarooTurnState.players[bouncarooTurnState.currentTurnIdx % bouncarooTurnState.players.length] || null;
+      }
+      if (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && Array.isArray(truearooState.players) && truearooState.players.length > 0) {
+        return truearooState.players[(truearooState.turnIdx || 0) % truearooState.players.length] || null;
+      }
+      if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && Array.isArray(baskarooState.players) && baskarooState.players.length > 0) {
+        return baskarooState.players[(baskarooState.turnIdx || 0) % baskarooState.players.length] || null;
+      }
+      if (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && Array.isArray(knockarooState.turnOrder) && knockarooState.turnOrder.length > 0) {
+        var kName = knockarooState.turnOrder[(knockarooState.turnIdx || 0) % knockarooState.turnOrder.length];
+        return { name: kName };
+      }
+      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+        var tIdx = (typeof cardGamePassState === "object" && cardGamePassState && typeof cardGamePassState.turnIdx === "number") ? cardGamePassState.turnIdx : 0;
+        return sessionScores[tIdx % sessionScores.length] || sessionScores[0];
+      }
+      return null;
+    }
+
+    function isLocalOnlinePlayersTurn() {
+      var st = getOnlineRoomState();
+      if (!st || !st.active) return true;
+      var turnP = getActiveTurnPlayerInfo();
+      if (!turnP) return true;
+      if (turnP.uid && st.uid) {
+        return String(turnP.uid) === String(st.uid);
+      }
+      if (turnP.name && st.nickname) {
+        return String(turnP.name).trim().toLowerCase() === String(st.nickname).trim().toLowerCase();
+      }
+      return true;
+    }
+
+    function updateOnlineWaitingTurnUI() {
+      var banner = document.getElementById("online-waiting-turn-banner");
+      var titleEl = document.getElementById("online-waiting-turn-title");
+      var subEl = document.getElementById("online-waiting-turn-sub");
+      var st = getOnlineRoomState();
+      if (!banner) return;
+
+      if (!st || !st.active || !gameState || !gameState.enabled) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      var isMine = isLocalOnlinePlayersTurn();
+      if (isMine) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      // On other players' screens, close Pass & Play modals so they see the live board + waiting banner
+      ["universal-pass-play-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal"].forEach(function(pid) {
+        var pel = document.getElementById(pid);
+        if (pel && !pel.classList.contains("hidden")) {
+          pel.classList.add("hidden");
+        }
+      });
+
+      var turnP = getActiveTurnPlayerInfo();
+      var pName = (turnP && turnP.name) ? turnP.name : "Next Player";
+      var hasActiveQ = Boolean(
+        (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && spinarooState.activeCellIdx >= 0) ||
+        bombRunning
+      );
+      if (titleEl) {
+        titleEl.textContent = hasActiveQ
+          ? ("⏱️ " + pName + "'s Turn: Question Active!")
+          : ("⏳ Waiting on " + pName + "'s Turn...");
+      }
+      if (subEl) {
+        subEl.textContent = hasActiveQ
+          ? "Watch the board and listen for the timer!"
+          : "Waiting until " + pName + " chooses a question & starts the timer.";
+      }
+      banner.classList.remove("hidden");
+    }
+
     function isOnlineRoomNonHostLocked() {
       var st = getOnlineRoomState();
       return Boolean(st && st.active && !st.isHost);
@@ -49756,7 +49871,14 @@
             if (!item.uid) item = Object.assign({ uid: k }, item);
             return item;
           });
-      return arr.filter(Boolean);
+      arr = arr.filter(Boolean);
+      arr.sort(function(a, b) {
+        var ah = (a && a.isHost) ? 0 : 1;
+        var bh = (b && b.isHost) ? 0 : 1;
+        if (ah !== bh) return ah - bh;
+        return (Number(a && a.joinedAt) || 0) - (Number(b && b.joinedAt) || 0);
+      });
+      return arr;
     }
 
     function updateOnlineRoomUI(roomData) {
@@ -49977,6 +50099,7 @@
           players: Array.isArray(spinarooState.players) ? spinarooState.players.map(function(p) {
             return {
               name: p.name,
+              uid: p.uid ? String(p.uid) : "",
               characterIdx: Number(p.characterIdx) || 0,
               outfitId: p.outfitId || "casual",
               isPet: Boolean(p.isPet),
@@ -50267,6 +50390,7 @@
 
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
         updateOnlineRoomUI(roomData);
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
       } finally {
         state.applyingRemote = false;
       }
@@ -50302,6 +50426,14 @@
           [res.uid]: { name: res.nickname, points: 0, uid: res.uid, isHost: true }
         };
         sessionScores = [{ name: res.nickname, points: 0, characterIdx: 0, uid: res.uid }];
+        if (typeof spinarooState === "object") {
+          spinarooState.cells = [];
+          spinarooState.players = [];
+          if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof initSpinarooRound === "function") {
+            initSpinarooRound(true);
+            if (typeof renderTopicCards === "function") renderTopicCards();
+          }
+        }
         if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
         updateOnlineRoomUI({ players: state.playersMap, hostUid: res.uid });
@@ -50329,6 +50461,10 @@
         var preJoinState = getOnlineRoomState();
         preJoinState.playersMap = {};
         preJoinState.lastSyncedHash = "";
+        if (typeof spinarooState === "object") {
+          spinarooState.cells = [];
+          spinarooState.players = [];
+        }
         var res = await window.FCPFirebase.joinRoom({
           code: code,
           nickname: nickname,
@@ -50366,6 +50502,7 @@
       state.lastSyncedHash = "";
       state.lastSeenGameStartedAt = 0;
       updateOnlineRoomUI(null);
+      if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
       if (!kickedByHost && typeof showToast === "function") showToast("Returned to single-device play.", "info");
     }
 
