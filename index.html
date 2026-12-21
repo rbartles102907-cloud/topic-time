@@ -47025,15 +47025,21 @@
       var pEl = document.getElementById("spinaroo-q-player-pill");
       var qEl = document.getElementById("spinaroo-q-text");
       var optsEl = document.getElementById("spinaroo-q-options");
+      var canSelect = (typeof isLocalOnlinePlayersTurn !== "function") || isLocalOnlinePlayersTurn();
       if (catEl) catEl.innerText = cell.icon + " " + cell.cat;
       if (typeEl) typeEl.innerText = typeLbl;
-      if (pEl) pEl.innerText = curP.name;
+      if (pEl) pEl.innerText = canSelect ? curP.name : ("👀 Watching " + curP.name + "'s Turn");
       if (qEl) qEl.innerText = qObj.q;
       if (optsEl) {
         optsEl.innerHTML = qObj.opts.map(function(opt, idx) {
           var cls = qObj.opts.length === 2
             ? (idx === 0 ? "btn-3d-metallic-emerald" : "btn-3d-metallic-red")
             : "btn-3d-metallic-blue";
+          if (!canSelect) {
+            return '<button type="button" disabled aria-disabled="true" style="opacity:0.68;cursor:not-allowed;pointer-events:none;" class="' + cls + ' w-full min-h-[54px] px-4 py-3 rounded-2xl font-black text-sm sm:text-base select-none">' +
+              escapeHtml(opt) +
+            '</button>';
+          }
           return '<button type="button" onclick="submitSpinarooAnswer(' + idx + ')" class="' + cls + ' w-full min-h-[54px] px-4 py-3 rounded-2xl font-black text-sm sm:text-base cursor-pointer select-none">' +
             escapeHtml(opt) +
           '</button>';
@@ -47049,6 +47055,7 @@
     }
 
     function cancelSpinarooQuestionOverlay() {
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
       var overlay = document.getElementById("spinaroo-question-overlay");
       if (overlay) overlay.classList.add("hidden");
       dockRealClockomizerToSpinarooModal(false);
@@ -47119,6 +47126,7 @@
     }
 
     function submitSpinarooAnswer(choiceIdx) {
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
       var overlay = document.getElementById("spinaroo-question-overlay");
       if (overlay) overlay.classList.add("hidden");
       dockRealClockomizerToSpinarooModal(false);
