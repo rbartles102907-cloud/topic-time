@@ -21338,6 +21338,12 @@
       } else {
         showToast("💬 Topicaroo Chill Mode Ready!", "success");
       }
+      if (typeof getOnlineRoomState === "function") {
+        getOnlineRoomState().lastGameLaunchAt = Date.now();
+      }
+      if (typeof scheduleOnlineRoomSync === "function") {
+        scheduleOnlineRoomSync("startGame");
+      }
     }
 
     function selectSetupGameCard(gameType) {
@@ -49933,25 +49939,17 @@
 
       var st = getOnlineRoomState();
       var playersMap = (st.playersMap && typeof st.playersMap === "object") ? Object.assign({}, st.playersMap) : {};
-      if (Array.isArray(sessionScores)) {
-        sessionScores.slice(0, MAX_GAME_PLAYERS).forEach(function(p, idx) {
-          if (!p) return;
-          var key = (p.uid && String(p.uid)) || (st.uid && idx === 0 ? st.uid : ("local_" + idx));
-          playersMap[key] = Object.assign({}, playersMap[key] || {}, {
-            name: String(p.name || "Player"),
-            points: Number(p.points) || 0,
-            characterIdx: Number(p.characterIdx) || 0,
-            uid: key
-          });
+      if (st.uid) {
+        var localEntry = Array.isArray(sessionScores)
+          ? sessionScores.find(function(p) { return p && p.uid === st.uid; })
+          : null;
+        playersMap[st.uid] = Object.assign({}, playersMap[st.uid] || {}, {
+          name: (localEntry && localEntry.name) || st.nickname || "Player",
+          points: (localEntry && Number(localEntry.points)) || (playersMap[st.uid] && Number(playersMap[st.uid].points)) || 0,
+          characterIdx: (localEntry && Number(localEntry.characterIdx)) || (playersMap[st.uid] && Number(playersMap[st.uid].characterIdx)) || 0,
+          uid: st.uid,
+          isHost: Boolean(st.isHost)
         });
-      }
-      if (st.uid && !playersMap[st.uid]) {
-        playersMap[st.uid] = {
-          name: st.nickname || "Player",
-          points: 0,
-          characterIdx: 0,
-          uid: st.uid
-        };
       }
 
       var activeKey = (typeof isSpinarooActive === "function" && isSpinarooActive())
@@ -49991,6 +49989,9 @@
       return {
         activeGameKey: activeKey,
         gameModeEnabled: Boolean(gameState && gameState.enabled),
+        gameStartedAt: Number(st.lastGameLaunchAt) || 0,
+        cardCountView: (typeof cardCountView === "number") ? cardCountView : 1,
+        lingoEnabled: Boolean(typeof lingoState === "object" && lingoState && lingoState.enabled),
         activeCard: activeCard,
         flipped: Boolean(Array.isArray(cardRevealedStates) && cardRevealedStates[0]),
         timerEndTime: bombRunning ? (Number(bombEndTimestamp) || 0) : 0,
@@ -50111,35 +50112,54 @@
         // 2. Sync active game mode & round number
         var roundChanged = false;
         var boardNeedsFullRerender = false;
+        var hasActivePlaySignal = Boolean(
+          (typeof roomData.gameStartedAt === "number" && roomData.gameStartedAt > (state.lastSeenGameStartedAt || 0)) ||
+          roomData.flipped === true ||
+          roomData.timerRunning === true ||
+          (roomData.spinaroo && (
+            (typeof roomData.spinaroo.activeCellIdx === "number" && roomData.spinaroo.activeCellIdx >= 0) ||
+            (Array.isArray(roomData.spinaroo.cells) && roomData.spinaroo.cells.some(function(c) { return c && c.ownerIdx >= 0; }))
+          ))
+        );
+        if (typeof roomData.gameStartedAt === "number" && roomData.gameStartedAt > (state.lastSeenGameStartedAt || 0)) {
+          state.lastSeenGameStartedAt = roomData.gameStartedAt;
+        }
+        if (hasActivePlaySignal) {
+          ["welcome-tutorial-modal", "online-room-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "tutorial-modal", "presets-modal", "categories-modal", "lingo-setup-modal"].forEach(function(mid) {
+            var mel = document.getElementById(mid);
+            if (mel && !mel.classList.contains("hidden")) {
+              mel.classList.add("hidden");
+            }
+          });
+          if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+        }
         if (typeof roomData.gameModeEnabled === "boolean" && gameState.enabled !== roomData.gameModeEnabled) {
           gameState.enabled = roomData.gameModeEnabled;
           roundChanged = true;
+          boardNeedsFullRerender = true;
         }
-        if (roomData.activeGameKey === "spinaroo") {
-          var wasSpinaroo = Boolean(typeof isSpinarooActive === "function" && isSpinarooActive());
-          gameState.spinarooMode = true;
-          gameState.knockarooMode = false;
-          gameState.puzzlarooMode = false;
-          gameState.mazarooMode = false;
-          gameState.bouncarooMode = false;
-          gameState.truearooMode = false;
-          gameState.baskarooMode = false;
-          gameState.rickarooMode = false;
-          if (typeof lingoState === "object" && lingoState && lingoState.enabled) {
-            lingoState.enabled = false;
+        if (typeof roomData.cardCountView === "number" && cardCountView !== roomData.cardCountView) {
+          cardCountView = roomData.cardCountView;
+          boardNeedsFullRerender = true;
+        }
+        if (roomData.activeGameKey && typeof getActiveSetupGameKey === "function" && getActiveSetupGameKey() !== roomData.activeGameKey) {
+          var rk = roomData.activeGameKey;
+          gameState.spinarooMode = (rk === "spinaroo");
+          gameState.knockarooMode = (rk === "knockaroo");
+          gameState.puzzlarooMode = (rk === "puzzlaroo");
+          gameState.mazarooMode = (rk === "mazaroo");
+          gameState.bouncarooMode = (rk === "bouncaroo");
+          gameState.truearooMode = (rk === "truearoo");
+          gameState.baskarooMode = (rk === "baskaroo");
+          gameState.rickarooMode = (rk === "rickaroo");
+          if (typeof lingoState === "object" && lingoState) {
+            lingoState.enabled = (rk === "langafun");
           }
-          if (typeof cardCountView !== "undefined" && cardCountView !== 1) {
+          if (rk !== "topicaroo" && rk !== "langafun" && rk !== "puzzlaroo") {
             cardCountView = 1;
           }
-          var wModal = document.getElementById("welcome-modal");
-          if (wModal && !wModal.classList.contains("hidden")) {
-            wModal.classList.add("hidden");
-            if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
-          }
-          if (!wasSpinaroo) {
-            boardNeedsFullRerender = true;
-            roundChanged = true;
-          }
+          boardNeedsFullRerender = true;
+          roundChanged = true;
         }
         if (typeof roomData.round === "number" && roomData.round >= 1 && gameState.currentRound !== roomData.round) {
           gameState.currentRound = roomData.round;
@@ -50263,6 +50283,9 @@
       var hostBtn = document.getElementById("online-host-btn");
       if (hostBtn) hostBtn.disabled = true;
       try {
+        var preState = getOnlineRoomState();
+        preState.playersMap = {};
+        preState.lastSyncedHash = "";
         var initial = buildOnlineSyncPayload();
         var res = await window.FCPFirebase.hostRoom({
           nickname: nickname,
@@ -50275,8 +50298,13 @@
         state.isHost = true;
         state.uid = res.uid;
         state.nickname = res.nickname;
-        state.lastSyncedHash = JSON.stringify(initial);
-        updateOnlineRoomUI({ players: initial.players });
+        state.playersMap = {
+          [res.uid]: { name: res.nickname, points: 0, uid: res.uid, isHost: true }
+        };
+        sessionScores = [{ name: res.nickname, points: 0, characterIdx: 0, uid: res.uid }];
+        if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+        state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
+        updateOnlineRoomUI({ players: state.playersMap, hostUid: res.uid });
         if (typeof showToast === "function") showToast("🌐 Hosted Online Room " + res.code + "!", "success");
       } catch (err) {
         setOnlineRoomError((err && err.message) ? err.message : "Could not host online room.");
@@ -50298,6 +50326,9 @@
       var joinBtn = document.getElementById("online-join-btn");
       if (joinBtn) joinBtn.disabled = true;
       try {
+        var preJoinState = getOnlineRoomState();
+        preJoinState.playersMap = {};
+        preJoinState.lastSyncedHash = "";
         var res = await window.FCPFirebase.joinRoom({
           code: code,
           nickname: nickname,
@@ -50331,7 +50362,9 @@
       state.active = false;
       state.roomCode = "";
       state.isHost = false;
+      state.playersMap = {};
       state.lastSyncedHash = "";
+      state.lastSeenGameStartedAt = 0;
       updateOnlineRoomUI(null);
       if (!kickedByHost && typeof showToast === "function") showToast("Returned to single-device play.", "info");
     }

@@ -268,37 +268,16 @@ async function hostRoom({ nickname, initialState, onRoomUpdate }) {
   const now = Date.now();
   currentIsHost = true;
 
+  // Start room with ONLY the host; other players appear only when they join with this room's code
   const initialPlayersMap = {
     [identity.uid]: {
       name: identity.nickname,
-      points: (initialState && typeof initialState.hostPoints === "number") ? initialState.hostPoints : 0,
+      points: 0,
       uid: identity.uid,
       isHost: true,
       joinedAt: now
     }
   };
-  if (initialState && initialState.players && typeof initialState.players === "object") {
-    const entries = Array.isArray(initialState.players)
-      ? initialState.players.map((p, i) => [(p && p.uid) ? p.uid : ("local_" + i), p])
-      : Object.entries(initialState.players);
-    for (const [k, p] of entries) {
-      if (!p) continue;
-      const key = String((p.uid) || k);
-      if (key === identity.uid) {
-        initialPlayersMap[identity.uid].points = Number(p.points) || initialPlayersMap[identity.uid].points;
-        initialPlayersMap[identity.uid].characterIdx = Number(p.characterIdx) || 0;
-      } else if (!initialPlayersMap[key]) {
-        initialPlayersMap[key] = {
-          name: String(p.name || "Player"),
-          points: Number(p.points) || 0,
-          characterIdx: Number(p.characterIdx) || 0,
-          uid: key,
-          isHost: false,
-          joinedAt: now
-        };
-      }
-    }
-  }
 
   const payload = {
     code,
