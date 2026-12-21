@@ -416,7 +416,53 @@ async function syncRoomState(partialState) {
     updatedAt: Date.now(),
     updatedBy: uid
   };
+  // Non-host players can update gameplay state and their own player entry,
+  // never change host, kick players, or switch the room's game type/setup
+  if (!currentIsHost) {
+    delete patch.hostUid;
+    delete patch.hostName;
+    delete patch.activeGameKey;
+    delete patch.gameModeEnabled;
+    delete patch.kicked;
+    if (patch.players && typeof patch.players === "object") {
+      const ownEntry = patch.players[uid];
+      delete patch.players;
+      if (ownEntry) {
+        patch["players/" + uid] = ownEntry;
+      }
+    }
+  }
   await update(ref(db, "rooms/" + activeRoomCode), patch);
+}
+
+async function kickPlayer(targetUid) {
+  if (!activeRoomCode) throw new Error("Not connected to an online room.");
+  if (!currentIsHost) throw new Error("Only the room host can kick players.");
+  const cleanTarget = String(targetUid || "").trim();
+  if (!cleanTarget || cleanTarget === currentUid) {
+    throw new Error("Cannot kick yourself.");
+  }
+  const { auth, db } = ensureFirebaseInit();
+  if (auth) {
+    const user = await waitForAuthReady(auth);
+    if (!user || !user.uid || user.uid !== currentUid) {
+      throw new Error("Host authentication is not ready.");
+    }
+  }
+  const snap = await get(ref(db, "rooms/" + activeRoomCode));
+  if (!snap.exists()) return;
+  const roomData = snap.val() || {};
+  if (roomData.hostUid !== currentUid) {
+    currentIsHost = false;
+    throw new Error("Only the room host can kick players.");
+  }
+  await update(ref(db, "rooms/" + activeRoomCode), {
+    ["players/" + cleanTarget]: null,
+    ["members/" + cleanTarget]: null,
+    ["kicked/" + cleanTarget]: true,
+    updatedAt: Date.now(),
+    updatedBy: currentUid
+  });
 }
 
 async function leaveRoom() {
@@ -469,6 +515,7 @@ if (typeof window !== "undefined") {
     hostRoom,
     joinRoom,
     syncRoomState,
+    kickPlayer,
     leaveRoom,
     getStatus,
     databaseURL: "https://flipchatplay-default-rtdb.firebaseio.com"
@@ -484,6 +531,7 @@ export {
   hostRoom,
   joinRoom,
   syncRoomState,
+  kickPlayer,
   leaveRoom,
   getStatus
 };

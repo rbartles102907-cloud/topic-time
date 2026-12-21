@@ -4669,6 +4669,15 @@
       from { filter: brightness(1); }
       to { filter: brightness(1.22); }
     }
+    html.online-nonhost-locked #main-setup-cta-btn,
+    html.online-nonhost-locked #main-flashy-round-display,
+    html.online-nonhost-locked #collapsed-more-games-btn,
+    html.online-nonhost-locked button[onclick*="openScoresModal"],
+    html.online-nonhost-locked button[onclick*="openGameDetailModal"] {
+      filter: grayscale(1) opacity(0.48) !important;
+      cursor: not-allowed !important;
+      pointer-events: none !important;
+    }
     html.vp-spinaroo-active #single-card-stage,
     html.vp-mobile-landscape.vp-spinaroo-active #single-card-stage {
       display: flex !important;
@@ -20812,6 +20821,10 @@
     }
 
     function openGameDetailModal(gameType, preserveDraft) {
+      if (typeof isOnlineRoomNonHostLocked === "function" && isOnlineRoomNonHostLocked()) {
+        if (typeof showToast === "function") showToast("Only the room host can change the game or setup.", "warning");
+        return;
+      }
       var target = String(gameType || getActiveSetupGameKey() || "topicaroo").toLowerCase();
       if (!GAME_DETAIL_CONFIG[target]) target = "topicaroo";
       var cfg = GAME_DETAIL_CONFIG[target];
@@ -20962,6 +20975,10 @@
     }
 
     function commitGameDetailSetup() {
+      if (typeof isOnlineRoomNonHostLocked === "function" && isOnlineRoomNonHostLocked()) {
+        if (typeof showToast === "function") showToast("Only the room host can change the game or setup.", "warning");
+        return;
+      }
       var key = GAME_DETAIL_CONFIG[detailDraft.gameKey] ? detailDraft.gameKey : "topicaroo";
       var cfg = GAME_DETAIL_CONFIG[key];
 
@@ -22180,6 +22197,10 @@
     }
 
     function openScoresModal(focusGameMode) {
+      if (typeof isOnlineRoomNonHostLocked === "function" && isOnlineRoomNonHostLocked()) {
+        if (typeof showToast === "function") showToast("Only the room host can change the game or setup.", "warning");
+        return;
+      }
       if (typeof isRickarooActive === "function" && isRickarooActive()) {
         exitRickarooMode(false);
       }
@@ -35851,6 +35872,7 @@
     }
 
     function completeCurrentRound() {
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("endRound");
       if (!gameState.enabled) {
         activateGameModeAndOpenScores();
         return;
@@ -36063,6 +36085,7 @@
         initSpinarooRound(true);
         renderTopicCards();
       }
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("roundAdvance");
     }
 
     function awardRoundPointsToPlayer(playerIdx) {
@@ -38806,6 +38829,7 @@
         initSpinarooRound(true);
         renderTopicCards();
       }
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("roundAdvance");
     }
 
     function handleWinnerModalPlayKnockaroo() {
@@ -46928,6 +46952,7 @@
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       spinarooState.busy = true;
       spinarooState.activeCellIdx = cellIdx;
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooCardOpen");
       playSpinarooSound("spin");
       var btn = document.getElementById("spinaroo-cell-" + cellIdx);
       if (btn) btn.classList.add("is-spinning-open");
@@ -46952,7 +46977,7 @@
       }
     }
 
-    function openSpinarooQuestionOverlay(cell) {
+    function openSpinarooQuestionOverlay(cell, skipTimerReset) {
       var overlay = document.getElementById("spinaroo-question-overlay");
       if (!overlay || !cell || !cell.question) {
         spinarooState.busy = false;
@@ -46982,7 +47007,7 @@
       }
       overlay.classList.remove("hidden");
       dockRealClockomizerToSpinarooModal(true);
-      if (gameState && gameState.enabled && !isRoundOrWinnerModalOpen() && typeof resetBombTimer === "function") {
+      if (!skipTimerReset && gameState && gameState.enabled && !isRoundOrWinnerModalOpen() && typeof resetBombTimer === "function") {
         resetBombTimer(true);
       } else if (typeof updateBombUI === "function") {
         updateBombUI();
@@ -46996,6 +47021,7 @@
       if (typeof pauseBombTimerSilently === "function") pauseBombTimerSilently();
       spinarooState.busy = false;
       spinarooState.activeCellIdx = -1;
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooCancel");
     }
 
     function handleSpinarooTimeout() {
@@ -47011,6 +47037,7 @@
       spinarooState.currentTurnIdx = (turnIdx + 1) % Math.max(1, spinarooState.players.length);
       spinarooState.activeCellIdx = -1;
       renderTopicCards();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooTimeout");
       showSpinarooFeedbackModal(false, curP.name, catName, function() {
         spinarooState.busy = false;
         if (!isSpinarooActive()) return;
@@ -47166,6 +47193,7 @@
         spinarooState.currentTurnIdx = (turnIdx + 1) % Math.max(1, spinarooState.players.length);
         spinarooState.activeCellIdx = -1;
         renderTopicCards();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooAnswer");
 
         showSpinarooFeedbackModal(isCorrect, curP.name, cell.cat, function() {
           spinarooState.busy = false;
@@ -49664,6 +49692,27 @@
     // =========================================================
     // FIREBASE ONLINE ROOM & TOPICAROO REAL-TIME SYNC
     // =========================================================
+    function isOnlineRoomNonHostLocked() {
+      var st = getOnlineRoomState();
+      return Boolean(st && st.active && !st.isHost);
+    }
+
+    function syncOnlineNonHostLockUI() {
+      var locked = isOnlineRoomNonHostLocked();
+      if (document.documentElement) {
+        document.documentElement.classList.toggle("online-nonhost-locked", locked);
+      }
+      if (locked) {
+        ["scores-modal", "game-detail-modal", "player-setup-modal", "presets-modal", "categories-modal", "lingo-setup-modal"].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && !el.classList.contains("hidden")) {
+            el.classList.add("hidden");
+          }
+        });
+        if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      }
+    }
+
     function getOnlineRoomState() {
       if (!window.__fcpOnlineRoomState) {
         window.__fcpOnlineRoomState = {
@@ -49714,6 +49763,7 @@
       var headerLabel = document.getElementById("header-online-label");
 
       var state = getOnlineRoomState();
+      syncOnlineNonHostLockUI();
       if (state.active) {
         if (setupView) setupView.classList.add("hidden");
         if (activeView) activeView.classList.remove("hidden");
@@ -49736,16 +49786,48 @@
 
       if (playersListEl) {
         var list = (roomData && roomData.players) ? normalizeOnlinePlayersList(roomData.players) : sessionScores;
+        var hostUid = (roomData && roomData.hostUid) ? String(roomData.hostUid) : "";
         if (!Array.isArray(list) || list.length === 0) {
           playersListEl.innerHTML = '<div class="text-xs text-slate-400 italic">No players synced yet.</div>';
         } else {
           playersListEl.innerHTML = list.map(function(p) {
-            return '<div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs">' +
-              '<span class="font-bold text-white truncate">' + escapeHtml(String((p && p.name) || "Player")) + '</span>' +
-              '<span class="font-mono font-black text-cyan-300 shrink-0">' + Number((p && p.points) || 0).toLocaleString() + ' pts</span>' +
+            var pUid = (p && p.uid) ? String(p.uid) : "";
+            var pIsHost = Boolean((p && p.isHost) || (hostUid && pUid === hostUid));
+            var canKick = Boolean(state.active && state.isHost && pUid && pUid !== state.uid && !pIsHost);
+            var hostBadge = pIsHost
+              ? '<span class="px-1.5 py-0.5 rounded bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[9px] font-black uppercase tracking-wider shrink-0">Host</span>'
+              : '';
+            var kickBtn = canKick
+              ? '<button type="button" onclick="handleKickOnlinePlayer(\'' + escapeHtml(pUid) + '\')" class="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[10px] font-black uppercase tracking-wider cursor-pointer shrink-0" title="Kick player from room">Kick</button>'
+              : '';
+            return '<div class="flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/70 border border-white/10 text-xs">' +
+              '<div class="flex items-center gap-1.5 min-w-0">' +
+                '<span class="font-bold text-white truncate">' + escapeHtml(String((p && p.name) || "Player")) + '</span>' +
+                hostBadge +
+              '</div>' +
+              '<div class="flex items-center gap-2 shrink-0">' +
+                '<span class="font-mono font-black text-cyan-300">' + Number((p && p.points) || 0).toLocaleString() + ' pts</span>' +
+                kickBtn +
+              '</div>' +
             '</div>';
           }).join("");
         }
+      }
+    }
+
+    async function handleKickOnlinePlayer(targetUid) {
+      setOnlineRoomError("");
+      var state = getOnlineRoomState();
+      if (!state.active || !state.isHost) {
+        setOnlineRoomError("Only the host can kick players.");
+        return;
+      }
+      if (!window.FCPFirebase || typeof window.FCPFirebase.kickPlayer !== "function") return;
+      try {
+        await window.FCPFirebase.kickPlayer(targetUid);
+        if (typeof showToast === "function") showToast("Player removed from room.", "info");
+      } catch (err) {
+        setOnlineRoomError((err && err.message) ? err.message : "Could not kick player.");
       }
     }
 
@@ -49872,7 +49954,43 @@
         };
       }
 
+      var activeKey = (typeof isSpinarooActive === "function" && isSpinarooActive())
+        ? "spinaroo"
+        : (typeof getActiveSetupGameKey === "function" ? getActiveSetupGameKey() : "topicaroo");
+      var spinarooPayload = null;
+      if (activeKey === "spinaroo" && typeof spinarooState === "object" && Array.isArray(spinarooState.cells) && spinarooState.cells.length === 16) {
+        spinarooPayload = {
+          currentTurnIdx: Number(spinarooState.currentTurnIdx) || 0,
+          activeCellIdx: Number(spinarooState.activeCellIdx),
+          roundComplete: Boolean(spinarooState.roundComplete),
+          winCells: Array.isArray(spinarooState.winCells) ? spinarooState.winCells.slice() : [],
+          winPattern: spinarooState.winPattern || "row4",
+          roundPoints: Number(spinarooState.roundPoints) || 5000,
+          cells: spinarooState.cells.map(function(c) {
+            return {
+              idx: c.idx,
+              cat: c.cat,
+              icon: c.icon,
+              grad: c.grad,
+              question: c.question,
+              ownerIdx: Number(c.ownerIdx)
+            };
+          }),
+          players: Array.isArray(spinarooState.players) ? spinarooState.players.map(function(p) {
+            return {
+              name: p.name,
+              characterIdx: Number(p.characterIdx) || 0,
+              outfitId: p.outfitId || "casual",
+              isPet: Boolean(p.isPet),
+              color: p.color
+            };
+          }) : []
+        };
+      }
+
       return {
+        activeGameKey: activeKey,
+        gameModeEnabled: Boolean(gameState && gameState.enabled),
         activeCard: activeCard,
         flipped: Boolean(Array.isArray(cardRevealedStates) && cardRevealedStates[0]),
         timerEndTime: bombRunning ? (Number(bombEndTimestamp) || 0) : 0,
@@ -49880,7 +49998,8 @@
         timerDuration: Number(bombDuration) || 30,
         round: Number(gameState && gameState.currentRound) || 1,
         totalRounds: Number(gameState && gameState.totalRounds) || 5,
-        players: playersMap
+        players: playersMap,
+        spinaroo: spinarooPayload
       };
     }
 
@@ -49956,6 +50075,17 @@
     function handleOnlineRoomRemoteUpdate(roomData, roomCode) {
       var state = getOnlineRoomState();
       if (!roomData || !state.active) return;
+      if (!state.isHost && state.uid) {
+        var wasKicked = Boolean(roomData.kicked && roomData.kicked[state.uid]);
+        var missingFromPlayers = Boolean(
+          roomData.players && !Array.isArray(roomData.players) && typeof roomData.players === "object" && !roomData.players[state.uid]
+        );
+        if (wasKicked || missingFromPlayers) {
+          handleLeaveOnlineRoom(true);
+          if (typeof showToast === "function") showToast("You were removed from the room by the host.", "warning");
+          return;
+        }
+      }
       state.applyingRemote = true;
       try {
         // 1. Update players & scores list (supports object keyed by auth.uid or array)
@@ -49978,8 +50108,39 @@
           }
         }
 
-        // 2. Update round number
+        // 2. Sync active game mode & round number
         var roundChanged = false;
+        var boardNeedsFullRerender = false;
+        if (typeof roomData.gameModeEnabled === "boolean" && gameState.enabled !== roomData.gameModeEnabled) {
+          gameState.enabled = roomData.gameModeEnabled;
+          roundChanged = true;
+        }
+        if (roomData.activeGameKey === "spinaroo") {
+          var wasSpinaroo = Boolean(typeof isSpinarooActive === "function" && isSpinarooActive());
+          gameState.spinarooMode = true;
+          gameState.knockarooMode = false;
+          gameState.puzzlarooMode = false;
+          gameState.mazarooMode = false;
+          gameState.bouncarooMode = false;
+          gameState.truearooMode = false;
+          gameState.baskarooMode = false;
+          gameState.rickarooMode = false;
+          if (typeof lingoState === "object" && lingoState && lingoState.enabled) {
+            lingoState.enabled = false;
+          }
+          if (typeof cardCountView !== "undefined" && cardCountView !== 1) {
+            cardCountView = 1;
+          }
+          var wModal = document.getElementById("welcome-modal");
+          if (wModal && !wModal.classList.contains("hidden")) {
+            wModal.classList.add("hidden");
+            if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+          }
+          if (!wasSpinaroo) {
+            boardNeedsFullRerender = true;
+            roundChanged = true;
+          }
+        }
         if (typeof roomData.round === "number" && roomData.round >= 1 && gameState.currentRound !== roomData.round) {
           gameState.currentRound = roomData.round;
           roundChanged = true;
@@ -49988,8 +50149,66 @@
           gameState.totalRounds = roomData.totalRounds;
           roundChanged = true;
         }
+
+        // 2b. Sync Spinaroo! 4x4 board, active turn, claimed cards & winner state
+        if (roomData.spinaroo && typeof isSpinarooActive === "function" && isSpinarooActive()) {
+          var sp = roomData.spinaroo;
+          if (Array.isArray(sp.cells) && sp.cells.length === 16) {
+            spinarooState.cells = sp.cells.map(function(c) {
+              return {
+                idx: Number(c.idx),
+                cat: c.cat,
+                icon: c.icon,
+                grad: c.grad,
+                question: c.question,
+                ownerIdx: (typeof c.ownerIdx === "number") ? c.ownerIdx : -1
+              };
+            });
+            boardNeedsFullRerender = true;
+          }
+          if (Array.isArray(sp.players) && sp.players.length > 0) {
+            spinarooState.players = sp.players.slice();
+            boardNeedsFullRerender = true;
+          }
+          if (typeof sp.currentTurnIdx === "number") {
+            spinarooState.currentTurnIdx = sp.currentTurnIdx;
+            boardNeedsFullRerender = true;
+          }
+          if (typeof sp.activeCellIdx === "number") {
+            spinarooState.activeCellIdx = sp.activeCellIdx;
+          }
+          if (typeof sp.roundComplete === "boolean") {
+            spinarooState.roundComplete = sp.roundComplete;
+            boardNeedsFullRerender = true;
+          }
+          if (Array.isArray(sp.winCells)) {
+            spinarooState.winCells = sp.winCells.slice();
+          }
+          if (sp.winPattern) spinarooState.winPattern = sp.winPattern;
+          if (typeof sp.roundPoints === "number") spinarooState.roundPoints = sp.roundPoints;
+        }
+
         if (roundChanged && typeof updateGameModeUI === "function") {
           updateGameModeUI();
+        }
+        if (boardNeedsFullRerender) {
+          if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
+          if (typeof renderTopicCards === "function") renderTopicCards();
+          if (typeof updateGameModeUI === "function") updateGameModeUI();
+        }
+
+        // 2c. Sync Spinaroo! question overlay open/closed state on remote screens
+        if (roomData.spinaroo && typeof isSpinarooActive === "function" && isSpinarooActive()) {
+          var spOverlay = document.getElementById("spinaroo-question-overlay");
+          var remoteCellIdx = (typeof roomData.spinaroo.activeCellIdx === "number") ? roomData.spinaroo.activeCellIdx : -1;
+          if (remoteCellIdx >= 0 && remoteCellIdx < 16 && !spinarooState.roundComplete && spinarooState.cells[remoteCellIdx]) {
+            if (typeof openSpinarooQuestionOverlay === "function") {
+              openSpinarooQuestionOverlay(spinarooState.cells[remoteCellIdx], true);
+            }
+          } else if (spOverlay && !spOverlay.classList.contains("hidden")) {
+            spOverlay.classList.add("hidden");
+            if (typeof dockRealClockomizerToSpinarooModal === "function") dockRealClockomizerToSpinarooModal(false);
+          }
         }
 
         // 3. Update active Topicaroo card & flip state
@@ -50103,7 +50322,7 @@
       }
     }
 
-    async function handleLeaveOnlineRoom() {
+    async function handleLeaveOnlineRoom(kickedByHost) {
       setOnlineRoomError("");
       if (window.FCPFirebase && typeof window.FCPFirebase.leaveRoom === "function") {
         await window.FCPFirebase.leaveRoom();
@@ -50114,7 +50333,7 @@
       state.isHost = false;
       state.lastSyncedHash = "";
       updateOnlineRoomUI(null);
-      if (typeof showToast === "function") showToast("Returned to single-device play.", "info");
+      if (!kickedByHost && typeof showToast === "function") showToast("Returned to single-device play.", "info");
     }
 
     function copyOnlineRoomCode() {
