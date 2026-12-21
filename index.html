@@ -47224,6 +47224,24 @@
           playSpinarooSound("wrong");
         }
 
+        // Sync spinarooState.players with all joined room players before advancing turn
+        if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && Array.isArray(sessionScores) && sessionScores.length > 0) {
+          spinarooState.players = sessionScores.map(function(p, idx) {
+            var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
+            var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
+            var styleObj = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES.length)
+              ? PARADE_PLAYER_STYLES[(Number(charIdx) || 0) % PARADE_PLAYER_STYLES.length]
+              : null;
+            return {
+              name: p.name || ("Player " + (idx + 1)),
+              uid: p.uid ? String(p.uid) : "",
+              characterIdx: charIdx,
+              outfitId: outfitId,
+              isPet: Boolean(styleObj && styleObj.petKind),
+              color: SPINAROO_PLAYER_COLORS[idx % SPINAROO_PLAYER_COLORS.length]
+            };
+          });
+        }
         spinarooState.currentTurnIdx = (turnIdx + 1) % Math.max(1, spinarooState.players.length);
         spinarooState.activeCellIdx = -1;
         renderTopicCards();
@@ -50309,7 +50327,24 @@
             });
             boardNeedsFullRerender = true;
           }
-          if (Array.isArray(sp.players) && sp.players.length > 0) {
+          if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+            spinarooState.players = sessionScores.map(function(p, idx) {
+              var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
+              var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
+              var styleObj = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES.length)
+                ? PARADE_PLAYER_STYLES[(Number(charIdx) || 0) % PARADE_PLAYER_STYLES.length]
+                : null;
+              return {
+                name: p.name || ("Player " + (idx + 1)),
+                uid: p.uid ? String(p.uid) : "",
+                characterIdx: charIdx,
+                outfitId: outfitId,
+                isPet: Boolean(styleObj && styleObj.petKind),
+                color: SPINAROO_PLAYER_COLORS[idx % SPINAROO_PLAYER_COLORS.length]
+              };
+            });
+            boardNeedsFullRerender = true;
+          } else if (Array.isArray(sp.players) && sp.players.length > 0) {
             spinarooState.players = sp.players.slice();
             boardNeedsFullRerender = true;
           }
@@ -50391,6 +50426,22 @@
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
         updateOnlineRoomUI(roomData);
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+
+        // Pop the Pass & Play / Your Turn modal on the newly active player's device when turn advances to them
+        if (gameState && gameState.enabled && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+          var activeGKey = (typeof isSpinarooActive === "function" && isSpinarooActive()) ? "spinaroo" : (roomData.activeGameKey || "topicaroo");
+          var curTurnToken = activeGKey + ":" + (roomData.round || 1) + ":" + ((roomData.spinaroo && typeof roomData.spinaroo.currentTurnIdx === "number") ? roomData.spinaroo.currentTurnIdx : 0);
+          var hasNoActiveCardOpen = Boolean(!roomData.spinaroo || (typeof roomData.spinaroo.activeCellIdx !== "number" || roomData.spinaroo.activeCellIdx < 0));
+          if (state.lastNotifiedTurnToken && state.lastNotifiedTurnToken !== curTurnToken && hasNoActiveCardOpen && !(roomData.spinaroo && roomData.spinaroo.roundComplete)) {
+            if (typeof openUniversalPassPlayModal === "function") {
+              openUniversalPassPlayModal(activeGKey);
+            }
+          }
+          state.lastNotifiedTurnToken = curTurnToken;
+        } else if (roomData.spinaroo && typeof roomData.spinaroo.currentTurnIdx === "number") {
+          var activeGKeyWait = (typeof isSpinarooActive === "function" && isSpinarooActive()) ? "spinaroo" : (roomData.activeGameKey || "topicaroo");
+          state.lastNotifiedTurnToken = activeGKeyWait + ":" + (roomData.round || 1) + ":" + roomData.spinaroo.currentTurnIdx;
+        }
       } finally {
         state.applyingRemote = false;
       }
