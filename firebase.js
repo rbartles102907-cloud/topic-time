@@ -86,42 +86,82 @@ function makeFallbackUid() {
   }
 }
 
-async function signInWithNickname(nickname) {
+async function waitForAuthReady(auth) {
+  if (!auth) return null;
+  if (typeof auth.authStateReady === "function") {
+    try {
+      await auth.authStateReady();
+      return auth.currentUser || null;
+    } catch (e) {}
+  }
+  if (auth.currentUser) return auth.currentUser;
+  return new Promise((resolve) => {
+    let settled = false;
+    const unsub = onAuthStateChanged(
+      auth,
+      (user) => {
+        if (settled) return;
+        settled = true;
+        try { unsub(); } catch (e) {}
+        resolve(user || null);
+      },
+      () => {
+        if (settled) return;
+        settled = true;
+        try { unsub(); } catch (e) {}
+        resolve(auth.currentUser || null);
+      }
+    );
+    setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      try { unsub(); } catch (e) {}
+      resolve(auth.currentUser || null);
+    }, 2500);
+  });
+}
+
+async function ensureAuthenticatedUser(nickname) {
   const cleanName = String(nickname || "").trim().slice(0, 24) || "Guest";
   currentNickname = cleanName;
   const { auth } = ensureFirebaseInit();
 
   if (auth) {
     try {
-      let user = auth.currentUser;
+      let user = await waitForAuthReady(auth);
       if (!user) {
         const cred = await signInAnonymously(auth);
-        user = cred && cred.user ? cred.user : null;
+        user = cred && cred.user ? cred.user : auth.currentUser;
       }
-      if (user) {
-        currentUid = user.uid;
-        currentAuthMode = user.isAnonymous ? "anonymous" : "google";
-        try {
-          if (user.isAnonymous && user.displayName !== cleanName) {
-            await updateProfile(user, { displayName: cleanName });
-          }
-        } catch (profileErr) {
-          // Non-fatal if profile update is restricted
+      if (!user || !user.uid) {
+        throw new Error("Firebase Auth user UID is not ready yet. Please try again.");
+      }
+      currentUid = user.uid;
+      currentAuthMode = user.isAnonymous ? "anonymous" : "google";
+      try {
+        if (user.isAnonymous && user.displayName !== cleanName) {
+          await updateProfile(user, { displayName: cleanName });
         }
-        return { uid: currentUid, nickname: cleanName, authMode: currentAuthMode };
+      } catch (profileErr) {
+        // Non-fatal if profile update is restricted
       }
+      return { uid: currentUid, nickname: cleanName, authMode: currentAuthMode };
     } catch (authErr) {
       const code = (authErr && authErr.code) ? authErr.code : "";
       if (code === "auth/operation-not-allowed" || code === "auth/admin-restricted-operation") {
         throw new Error("Guest Anonymous Auth is not enabled in Firebase Console (Authentication -> Sign-in method -> Anonymous).");
       }
-      throw new Error("Firebase Anonymous Sign-In failed: " + ((authErr && authErr.message) ? authErr.message : code || "unknown error"));
+      throw new Error("Firebase Auth failed: " + ((authErr && authErr.message) ? authErr.message : code || "unknown error"));
     }
   }
 
   currentUid = makeFallbackUid();
   currentAuthMode = "guest-fallback";
   return { uid: currentUid, nickname: cleanName, authMode: currentAuthMode };
+}
+
+async function signInWithNickname(nickname) {
+  return ensureAuthenticatedUser(nickname);
 }
 
 async function signInWithGoogle() {
@@ -219,7 +259,10 @@ function subscribeToRoom(code, onRoomUpdate) {
 }
 
 async function hostRoom({ nickname, initialState, onRoomUpdate }) {
-  const identity = await signInWithNickname(nickname);
+  const identity = await ensureAuthenticatedUser(nickname);
+  if (!identity || !identity.uid) {
+    throw new Error("Authentication UID is missing. Cannot host room.");
+  }
   const { db } = ensureFirebaseInit();
   const code = await generateUniqueRoomCode();
   const now = Date.now();
@@ -295,7 +338,10 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
   if (cleanCode.length !== 4) {
     throw new Error("Please enter a valid 4-letter room code.");
   }
-  const identity = await signInWithNickname(nickname);
+  const identity = await ensureAuthenticatedUser(nickname);
+  if (!identity || !identity.uid) {
+    throw new Error("Authentication UID is missing. Cannot join room.");
+  }
   const { db } = ensureFirebaseInit();
   const roomRef = ref(db, "rooms/" + cleanCode);
   const snap = await get(roomRef);
@@ -312,13 +358,21 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
       ? roomData.players[identity.uid]
       : null;
 
-  await update(ref(db, "rooms/" + cleanCode + "/players/" + identity.uid), {
+  const joinedPlayerRecord = {
     name: identity.nickname,
     points: existingPlayerEntry ? (Number(existingPlayerEntry.points) || 0) : 0,
     uid: identity.uid,
     isHost: currentIsHost,
     joinedAt: now
-  });
+  };
+
+  // Use update() on players/{uid} (never set() on the room node) so existing room data is preserved
+  await update(ref(db, "rooms/" + cleanCode + "/players/" + identity.uid), joinedPlayerRecord);
+
+  if (!roomData.players || typeof roomData.players !== "object" || Array.isArray(roomData.players)) {
+    roomData.players = {};
+  }
+  roomData.players[identity.uid] = joinedPlayerRecord;
 
   try {
     await update(ref(db, "rooms/" + cleanCode + "/members/" + identity.uid), {
@@ -345,11 +399,22 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
 
 async function syncRoomState(partialState) {
   if (!activeRoomCode) return;
-  const { db } = ensureFirebaseInit();
+  const { auth, db } = ensureFirebaseInit();
+  let uid = currentUid;
+  if (auth) {
+    const user = await waitForAuthReady(auth);
+    if (!user || !user.uid) {
+      throw new Error("Auth user is not ready; skipped room update.");
+    }
+    uid = user.uid;
+    currentUid = uid;
+    currentAuthMode = user.isAnonymous ? "anonymous" : "google";
+  }
+  if (!uid) return;
   const patch = {
     ...partialState,
     updatedAt: Date.now(),
-    updatedBy: currentUid || "local"
+    updatedBy: uid
   };
   await update(ref(db, "rooms/" + activeRoomCode), patch);
 }
@@ -386,7 +451,10 @@ if (typeof window !== "undefined") {
       onAuthStateChanged(auth, (user) => {
         if (user) {
           currentUid = user.uid;
-          currentAuthMode = "anonymous";
+          currentAuthMode = user.isAnonymous ? "anonymous" : "google";
+          if (user.displayName && !currentNickname) {
+            currentNickname = user.displayName;
+          }
         }
       });
     }
