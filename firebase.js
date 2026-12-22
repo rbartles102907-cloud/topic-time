@@ -11,6 +11,8 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {
   getDatabase,
+  goOnline,
+  goOffline,
   ref,
   set,
   get,
@@ -53,13 +55,14 @@ let currentUid = null;
 let currentNickname = "";
 let currentIsHost = false;
 let currentAuthMode = "pending";
+let idleDisconnectTimer = null;
+const IDLE_OFFLINE_MS = 5 * 60 * 1000;
 
-function ensureFirebaseInit() {
+function ensureFirebaseAppAndAuth() {
   if (!firebaseApp) {
     const config = getResolvedFirebaseConfig();
     const existing = getApps();
     firebaseApp = existing.length > 0 ? existing[0] : initializeApp(config);
-    firebaseDb = getDatabase(firebaseApp, config.databaseURL);
     if (config.apiKey) {
       try {
         firebaseAuth = getAuth(firebaseApp);
@@ -69,7 +72,37 @@ function ensureFirebaseInit() {
       }
     }
   }
-  return { app: firebaseApp, auth: firebaseAuth, db: firebaseDb };
+  return { app: firebaseApp, auth: firebaseAuth };
+}
+
+function ensureFirebaseDb() {
+  const { app } = ensureFirebaseAppAndAuth();
+  if (!firebaseDb) {
+    const config = getResolvedFirebaseConfig();
+    firebaseDb = getDatabase(app, config.databaseURL);
+  }
+  return firebaseDb;
+}
+
+function bringDbOnline() {
+  const db = ensureFirebaseDb();
+  try {
+    goOnline(db);
+  } catch (e) {}
+  return db;
+}
+
+function putDbOffline() {
+  if (!firebaseDb) return;
+  try {
+    goOffline(firebaseDb);
+  } catch (e) {}
+}
+
+function ensureFirebaseInit(options) {
+  const { app, auth } = ensureFirebaseAppAndAuth();
+  const db = options && options.withDb ? ensureFirebaseDb() : firebaseDb;
+  return { app, auth, db };
 }
 
 function makeFallbackUid() {
@@ -213,7 +246,7 @@ function randomFourLetterCode() {
 }
 
 async function generateUniqueRoomCode() {
-  const { db } = ensureFirebaseInit();
+  const db = ensureFirebaseDb();
   for (let attempt = 0; attempt < 8; attempt++) {
     const candidate = randomFourLetterCode();
     const snap = await get(ref(db, "rooms/" + candidate));
@@ -240,7 +273,7 @@ function detachActiveRoomListener() {
 }
 
 function subscribeToRoom(code, onRoomUpdate) {
-  const { db } = ensureFirebaseInit();
+  const db = ensureFirebaseDb();
   detachActiveRoomListener();
   activeRoomCode = code;
   activeRoomRef = ref(db, "rooms/" + code);
@@ -263,7 +296,7 @@ async function hostRoom({ nickname, initialState, onRoomUpdate }) {
   if (!identity || !identity.uid) {
     throw new Error("Authentication UID is missing. Cannot host room.");
   }
-  const { db } = ensureFirebaseInit();
+  const db = bringDbOnline();
   const code = await generateUniqueRoomCode();
   const now = Date.now();
   currentIsHost = true;
@@ -321,7 +354,7 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
   if (!identity || !identity.uid) {
     throw new Error("Authentication UID is missing. Cannot join room.");
   }
-  const { db } = ensureFirebaseInit();
+  const db = bringDbOnline();
   const roomRef = ref(db, "rooms/" + cleanCode);
   const snap = await get(roomRef);
   if (!snap.exists()) {
@@ -378,7 +411,7 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
 
 async function syncRoomState(partialState) {
   if (!activeRoomCode) return;
-  const { auth, db } = ensureFirebaseInit();
+  const { auth, db } = ensureFirebaseInit({ withDb: true });
   let uid = currentUid;
   if (auth) {
     const user = await waitForAuthReady(auth);
@@ -422,7 +455,7 @@ async function kickPlayer(targetUid) {
   if (!cleanTarget || cleanTarget === currentUid) {
     throw new Error("Cannot kick yourself.");
   }
-  const { auth, db } = ensureFirebaseInit();
+  const { auth, db } = ensureFirebaseInit({ withDb: true });
   if (auth) {
     const user = await waitForAuthReady(auth);
     if (!user || !user.uid || user.uid !== currentUid) {
@@ -446,6 +479,10 @@ async function kickPlayer(targetUid) {
 }
 
 async function leaveRoom() {
+  if (idleDisconnectTimer) {
+    clearTimeout(idleDisconnectTimer);
+    idleDisconnectTimer = null;
+  }
   const code = activeRoomCode;
   const uid = currentUid;
   detachActiveRoomListener();
@@ -456,6 +493,7 @@ async function leaveRoom() {
       await set(ref(firebaseDb, "rooms/" + code + "/members/" + uid), null);
     } catch (e) {}
   }
+  putDbOffline();
 }
 
 function getStatus() {
@@ -472,7 +510,7 @@ function getStatus() {
 
 if (typeof window !== "undefined") {
   try {
-    const { auth } = ensureFirebaseInit();
+    const { auth } = ensureFirebaseAppAndAuth();
     if (auth) {
       onAuthStateChanged(auth, (user) => {
         if (user) {
@@ -485,6 +523,37 @@ if (typeof window !== "undefined") {
       });
     }
   } catch (e) {}
+
+  const handlePageDisconnect = () => {
+    if (idleDisconnectTimer) {
+      clearTimeout(idleDisconnectTimer);
+      idleDisconnectTimer = null;
+    }
+    detachActiveRoomListener();
+    putDbOffline();
+  };
+  window.addEventListener("pagehide", handlePageDisconnect);
+  window.addEventListener("beforeunload", handlePageDisconnect);
+
+  if (typeof document !== "undefined") {
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (idleDisconnectTimer) clearTimeout(idleDisconnectTimer);
+        idleDisconnectTimer = setTimeout(() => {
+          idleDisconnectTimer = null;
+          putDbOffline();
+        }, IDLE_OFFLINE_MS);
+      } else {
+        if (idleDisconnectTimer) {
+          clearTimeout(idleDisconnectTimer);
+          idleDisconnectTimer = null;
+        }
+        if (firebaseDb && activeRoomCode) {
+          bringDbOnline();
+        }
+      }
+    });
+  }
 
   window.FCPFirebase = {
     init: ensureFirebaseInit,
