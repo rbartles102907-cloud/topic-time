@@ -4674,10 +4674,25 @@
     html.online-nonhost-locked #main-flashy-round-display,
     html.online-nonhost-locked #collapsed-more-games-btn,
     html.online-nonhost-locked button[onclick*="openScoresModal"],
-    html.online-nonhost-locked button[onclick*="openGameDetailModal"] {
+    html.online-nonhost-locked button[onclick*="openGameDetailModal"],
+    html.online-nonhost-locked #winner-celebration-modal > div:first-child,
+    html.online-nonhost-locked #celebration-top-bar button[onclick*="closeWinnerCelebrationModal"],
+    html.online-nonhost-locked #celebration-continue-btn,
+    html.online-nonhost-locked #celebration-knockaroo-btn,
+    html.online-nonhost-locked #celebration-end-game-btn,
+    html.online-nonhost-locked #celebration-new-round-btn,
+    html.online-nonhost-locked #round-winner-modal > div:first-child,
+    html.online-nonhost-locked #round-winner-card button[onclick*="closeRoundWinnerModal"],
+    html.online-nonhost-locked #round-winner-skip-btn,
+    html.online-nonhost-locked #winner-candidates-list button,
+    html.online-nonhost-locked #winner-modal-card-pts-options button {
       filter: grayscale(1) opacity(0.48) !important;
       cursor: not-allowed !important;
       pointer-events: none !important;
+    }
+    html.online-nonhost-locked #celebration-nonhost-wait-pill,
+    html.online-nonhost-locked #round-winner-nonhost-wait-pill {
+      display: inline-flex !important;
     }
     html.vp-spinaroo-active #single-card-stage,
     html.vp-mobile-landscape.vp-spinaroo-active #single-card-stage {
@@ -9188,6 +9203,14 @@
           </button>
         </div>
 
+        <div id="welcome-outfit-picker-wrap" class="flex flex-wrap items-center justify-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-900/75 border border-cyan-400/30">
+          <span class="text-[10px] font-black uppercase tracking-wider text-cyan-200 mr-1 flex items-center gap-1 shrink-0">
+            <i class="fa-solid fa-shirt text-amber-300"></i>
+            <span>Outfit:</span>
+          </span>
+          <div id="welcome-outfit-picker-row" class="flex flex-wrap items-center justify-center gap-1.5"></div>
+        </div>
+
         <div id="welcome-name-assign-box" class="p-2 sm:p-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/40 space-y-1.5 text-left">
           <label for="welcome-player-name-input" id="welcome-name-prompt-label" class="block text-[11px] font-extrabold text-amber-200 leading-snug">
             <i class="fa-solid fa-user-tag text-cyan-300 mr-1"></i>
@@ -10560,6 +10583,25 @@
         </button>
       </div>
 
+      <!-- Chill Mode Single-Player Character Picker (Shown in Chill Mode only, no name input) -->
+      <div id="detail-chill-char-picker-wrap" class="hidden pt-1 space-y-2">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <span class="text-[11px] font-black uppercase tracking-wider text-cyan-300 flex items-center gap-1.5">
+            <span>🛋️</span>
+            <span id="detail-chill-char-label">Choose Your Character</span>
+          </span>
+          <span id="detail-chill-char-picked-name" class="text-[11px] font-bold text-emerald-300 truncate">Star Shades</span>
+        </div>
+        <div id="detail-chill-char-grid" class="flex items-stretch gap-2 overflow-x-auto custom-scroll pb-2 pt-1 px-1"></div>
+        <div id="detail-chill-outfit-wrap" class="flex flex-wrap items-center gap-1.5 px-2 py-1.5 rounded-xl bg-slate-900/75 border border-cyan-400/30">
+          <span class="text-[10px] font-black uppercase tracking-wider text-cyan-200 mr-1 flex items-center gap-1 shrink-0">
+            <i class="fa-solid fa-shirt text-amber-300"></i>
+            <span>Outfit:</span>
+          </span>
+          <div id="detail-chill-outfit-row" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+      </div>
+
       <div class="pt-2.5 pb-1 border-t border-slate-200 dark:border-slate-800">
         <div class="w-full grid grid-cols-2 gap-2.5">
           <button type="button" id="detail-secondary-action-btn" onclick="handleDetailSecondaryAction()" class="btn-3d-metallic-slate w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation">
@@ -10827,6 +10869,9 @@
         <button type="button" onclick="openScoresModal(true)" class="btn-3d-metallic-blue px-4 py-2 rounded-xl text-xs font-black cursor-pointer select-none flex items-center gap-1.5">
           <i class="fa-solid fa-user-plus"></i> <span id="round-winner-players-label">Players</span>
         </button>
+        <span id="round-winner-nonhost-wait-pill" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-300/60 text-amber-200 text-xs font-black">
+          ⏳ Waiting for Host...
+        </span>
         <button id="round-winner-skip-btn" type="button" onclick="closeRoundWinnerModal()" class="btn-3d-metallic-slate px-4 py-2 rounded-xl text-xs font-black cursor-pointer select-none">
           Skip
         </button>
@@ -11282,6 +11327,52 @@
     </div>
   </div>
 
+  <!-- Chill Mode Intro Modal (Character relaxing on couch, fades after 1.8s) -->
+  <div id="chill-mode-intro-modal" onclick="hideChillModeCouchModal(true)" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-4 opacity-0 transition-opacity duration-500 cursor-pointer">
+    <div class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-3xl bg-gradient-to-b from-indigo-950 via-slate-900 to-teal-950 border-2 border-cyan-300/75 p-5 sm:p-6 shadow-[0_20px_60px_rgba(6,182,212,0.45)] text-center text-white space-y-3 box-border">
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-400/20 border border-cyan-300/60 text-cyan-200 text-[11px] font-black uppercase tracking-widest">
+        <span>🛋️</span>
+        <span id="chill-couch-player-badge">Chill Mode</span>
+      </div>
+      <div class="relative bg-white text-slate-900 rounded-2xl px-4 py-3.5 shadow-xl border-2 border-cyan-300">
+        <p id="chill-couch-speech-text" class="text-xl sm:text-2xl font-black leading-snug tracking-tight">
+          Chill Mode, Play as Long as You Want, Chill
+        </p>
+        <div class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-4 h-4 bg-white border-r-2 border-b-2 border-cyan-300 rotate-45"></div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[300px] h-[168px] flex items-end justify-center pt-2 select-none" aria-hidden="true">
+        <svg viewBox="0 0 300 165" class="w-full h-full drop-shadow-[0_12px_20px_rgba(2,6,23,0.7)]" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="chillCouchBack" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#14b8a6"/><stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+            <linearGradient id="chillCouchSeat" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2dd4bf"/><stop offset="100%" stop-color="#0d9488"/>
+            </linearGradient>
+          </defs>
+          <!-- Warm lounge glow -->
+          <ellipse cx="150" cy="148" rx="126" ry="12" fill="rgba(2,6,23,0.55)"/>
+          <!-- Couch legs -->
+          <rect x="46" y="136" width="12" height="14" rx="3" fill="#78350f"/>
+          <rect x="242" y="136" width="12" height="14" rx="3" fill="#78350f"/>
+          <!-- Couch backrest -->
+          <rect x="34" y="48" width="232" height="62" rx="20" fill="url(#chillCouchBack)" stroke="#99f6e4" stroke-width="2"/>
+          <!-- Throw pillows -->
+          <rect x="52" y="66" width="34" height="30" rx="8" transform="rotate(-12 69 81)" fill="#f59e0b" stroke="#fef08a" stroke-width="1.8"/>
+          <rect x="214" y="66" width="34" height="30" rx="8" transform="rotate(12 231 81)" fill="#ec4899" stroke="#fbcfe8" stroke-width="1.8"/>
+          <!-- Couch seat cushions -->
+          <rect x="34" y="100" width="232" height="38" rx="12" fill="url(#chillCouchSeat)" stroke="#99f6e4" stroke-width="2"/>
+          <line x1="150" y1="102" x2="150" y2="136" stroke="#0f766e" stroke-width="2" opacity="0.65"/>
+          <!-- Couch armrests -->
+          <rect x="22" y="72" width="28" height="64" rx="13" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+          <rect x="250" y="72" width="28" height="64" rx="13" fill="#0f766e" stroke="#5eead4" stroke-width="2"/>
+        </svg>
+        <div id="chill-couch-character-slot" class="absolute left-1/2 -translate-x-1/2 bottom-[42px] w-24 h-24 flex items-center justify-center pointer-events-none"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Winner Celebration Popup Modal (Standard & Wide Final-Round Fanfare + 3D Animated Game-Show Host) -->
   <div id="winner-celebration-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div onclick="closeWinnerCelebrationModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
@@ -11351,6 +11442,10 @@
               <i class="fa-solid fa-rotate-right"></i>
               <span id="celebration-new-round-label">New Round</span>
             </button>
+          </div>
+
+          <div id="celebration-nonhost-wait-pill" class="hidden items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-500/20 border border-amber-300/60 text-amber-200 text-xs font-black w-full sm:w-auto">
+            ⏳ Waiting for Host to continue...
           </div>
         </div>
       </div>
@@ -20833,6 +20928,13 @@
 
       var playerWrap = document.getElementById("detail-player-setup-wrap");
       if (playerWrap) playerWrap.classList.toggle("hidden", !isGameOn);
+      var chillCharWrap = document.getElementById("detail-chill-char-picker-wrap");
+      if (chillCharWrap) {
+        chillCharWrap.classList.toggle("hidden", isGameOn);
+        if (!isGameOn && typeof renderDetailChillCharPicker === "function") {
+          renderDetailChillCharPicker();
+        }
+      }
 
       var rangeTextEl = document.getElementById("gm-points-range-text");
       if (rangeTextEl) {
@@ -21015,11 +21117,10 @@
 
       var playerModal = document.getElementById("player-setup-modal");
       var tableBody = document.getElementById("scores-table-body");
-      if (tableBody && ((playerModal && !playerModal.classList.contains("hidden")) || tableBody.querySelectorAll(".score-row").length > 0)) {
+      var targetEnabled = cfg.hasChillMode ? Boolean(detailDraft.enabled) : true;
+      if (targetEnabled && tableBody && ((playerModal && !playerModal.classList.contains("hidden")) || tableBody.querySelectorAll(".score-row").length > 0)) {
         syncPlayerRowsToSessionScores();
       }
-
-      var targetEnabled = cfg.hasChillMode ? Boolean(detailDraft.enabled) : true;
       var wasKnockActiveBeforeSave = Boolean(
         gameState.enabled &&
         gameState.knockarooMode &&
@@ -21302,6 +21403,8 @@
 
       if (gameState.enabled && Number(gameState.stacyMode) === 1 && typeof showStacyModeActivatedFlash === "function") {
         showStacyModeActivatedFlash();
+      } else if (!gameState.enabled && typeof showChillModeCouchModal === "function") {
+        showChillModeCouchModal();
       }
       if (kActive && knockStartedFresh) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -36126,9 +36229,14 @@
         ptsOptionsEl.innerHTML = chipsHtml;
       }
       renderWinnerCandidatesList(cardCountView === 1);
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("roundWinnerOpen");
     }
 
     function closeRoundWinnerModal() {
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can close or advance the round.", "info");
+        return;
+      }
       var modal = document.getElementById("round-winner-modal");
       if (modal) modal.classList.add("hidden");
       advanceRoundCounterAfterWinner();
@@ -36142,6 +36250,10 @@
     }
 
     function awardRoundPointsToPlayer(playerIdx) {
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can award the round winner.", "info");
+        return;
+      }
       pauseBombTimerSilently();
       var player = sessionScores[playerIdx];
       if (!player) return;
@@ -36353,9 +36465,11 @@
         ptsEl.innerText = "+" + Number(data.pointsEarned).toLocaleString() + " " + t("ptsSuffix") + " • " + t("totalWord") + ": " + Number(data.totalPoints).toLocaleString() + " " + t("ptsSuffix");
       }
 
+      pendingWinnerCelebrationData = data;
       modal.classList.remove("hidden");
       var stacyActiveForModal = Boolean(isFinal && Number(gameState.stacyMode) === 1 && data.stacyHeist);
       startWinnerStageChoreography(stacyActiveForModal, data, hostGoodJobText);
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("winnerCelebration");
     }
 
     var PARADE_PLAYER_STYLES = [
@@ -38845,6 +38959,10 @@
     }
 
     function closeWinnerCelebrationModal(skipKnockarooPrompt) {
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can close or advance the parade.", "info");
+        return;
+      }
       var wasFinal = Boolean(pendingWinnerCelebrationData && pendingWinnerCelebrationData.isFinalRound);
       stopWinnerStageChoreography();
       var modal = document.getElementById("winner-celebration-modal");
@@ -38934,11 +39052,20 @@
     }
 
     function handleFinalModalEndGame() {
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can end the game.", "info");
+        return;
+      }
       closeWinnerCelebrationModal(true);
       switchToPartyMode();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("finalEndGame");
     }
 
     function handleFinalModalNewRound() {
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can start a new round.", "info");
+        return;
+      }
       gameState.enabled = true;
       gameState.currentRound = 1;
       gameState.currentQuestionInRound = 1;
@@ -39672,6 +39799,7 @@
       var totalStyles = PARADE_PLAYER_STYLES.length;
       var selectedIdx = Math.max(0, Math.min(totalStyles - 1, Number(welcomeSelectedCharIdx) || 0));
       welcomeCharCarouselIdx = selectedIdx;
+      var activeOutfitId = (typeof getActiveSinglePlayerOutfitId === "function") ? getActiveSinglePlayerOutfitId() : "casual";
       var html = "";
       for (var charIdx = 0; charIdx < totalStyles; charIdx++) {
         var styleObj = PARADE_PLAYER_STYLES[charIdx];
@@ -39686,7 +39814,7 @@
               escapeHtml(antic) +
             '</span>' +
             '<div class="welcome-char-card-spin w-full h-16 flex items-center justify-center">' +
-              buildParadeFullBodyCardSvg(charIdx) +
+              buildParadeFullBodyCardSvg(charIdx, activeOutfitId) +
             '</div>' +
             '<span class="text-[9px] font-black text-slate-100 truncate max-w-full mt-1 leading-tight">' +
               escapeHtml(styleObj.name.replace(/\s*\(.*\)$/, "")) +
@@ -39699,6 +39827,7 @@
       stage.innerHTML = html;
       bindWelcomeCharSwipe();
       layoutWelcomeCharCarousel();
+      if (typeof renderOutfitPickerRows === "function") renderOutfitPickerRows();
       updateWelcomeNamePromptAndNote(false);
     }
 
@@ -40014,16 +40143,15 @@
         sessionScores[2] && sessionScores[2].name === "Roberto" && Number(sessionScores[2].points) === 998
       );
       var nextCharIdx = (idx + 1) % PARADE_PLAYER_STYLES.length;
-      var savedOutfit = "casual";
+      var savedOutfit = (typeof getActiveSinglePlayerOutfitId === "function") ? getActiveSinglePlayerOutfitId() : "casual";
       if (isUntouchedDemoRoster) {
         sessionScores = [
-          { name: cleanName, points: 0, characterIdx: idx, outfitId: "casual" },
+          { name: cleanName, points: 0, characterIdx: idx, outfitId: savedOutfit },
           { name: "Player 2", points: 0, characterIdx: nextCharIdx, outfitId: "hero" }
         ];
       } else if (targetIdx !== -1) {
         sessionScores[targetIdx].name = cleanName;
         sessionScores[targetIdx].characterIdx = idx;
-        savedOutfit = getEffectivePlayerOutfitId(sessionScores[targetIdx]);
         sessionScores[targetIdx].outfitId = savedOutfit;
         if (sessionScores.length === 1) {
           sessionScores.push({ name: "Player 2", points: 0, characterIdx: nextCharIdx, outfitId: "hero" });
@@ -48101,6 +48229,8 @@
       }
       if (gameState.enabled && Number(gameState.stacyMode) === 1 && typeof showStacyModeActivatedFlash === "function") {
         showStacyModeActivatedFlash();
+      } else if (!gameState.enabled && typeof showChillModeCouchModal === "function") {
+        showChillModeCouchModal();
       }
       if (kActive && knockStartedFresh) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -49873,6 +50003,11 @@
       return Boolean(st && st.active && !st.isHost);
     }
 
+    function isBlockedByOnlineNonHostModalLock() {
+      var st = getOnlineRoomState();
+      return Boolean(st && st.active && !st.isHost && !st.applyingRemote);
+    }
+
     function syncOnlineNonHostLockUI() {
       var locked = isOnlineRoomNonHostLocked();
       if (document.documentElement) {
@@ -50159,6 +50294,178 @@
       if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
     }
 
+    var chillCouchFadeTimer = null;
+    var chillCouchHideTimer = null;
+
+    function hideChillModeCouchModal(immediate) {
+      if (chillCouchFadeTimer) {
+        clearTimeout(chillCouchFadeTimer);
+        chillCouchFadeTimer = null;
+      }
+      if (chillCouchHideTimer) {
+        clearTimeout(chillCouchHideTimer);
+        chillCouchHideTimer = null;
+      }
+      var modal = document.getElementById("chill-mode-intro-modal");
+      if (!modal) return;
+      modal.classList.remove("opacity-100");
+      modal.classList.add("opacity-0");
+      if (immediate) {
+        modal.classList.add("hidden");
+        if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      } else {
+        chillCouchHideTimer = setTimeout(function() {
+          chillCouchHideTimer = null;
+          modal.classList.add("hidden");
+          if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+        }, 480);
+      }
+    }
+
+    var welcomeSelectedOutfitId = "casual";
+
+    function getActiveSinglePlayerOutfitId() {
+      if (typeof getLocalOnlineSelfIdentity === "function") {
+        var selfId = getLocalOnlineSelfIdentity("");
+        if (selfId && selfId.outfitId) return normalizeOutfitId(selfId.outfitId);
+      }
+      return normalizeOutfitId(welcomeSelectedOutfitId || "casual");
+    }
+
+    function renderOutfitPickerRows() {
+      if (typeof OUTFIT_STYLES === "undefined") return;
+      var activeOutfit = getActiveSinglePlayerOutfitId();
+      var html = OUTFIT_STYLES.map(function(oItem) {
+        var isSel = (oItem.id === activeOutfit);
+        var label = (typeof getOutfitLabel === "function") ? getOutfitLabel(oItem.id) : (oItem.fallbackName || oItem.id);
+        return '<button type="button" onclick="selectSinglePlayerOutfit(\'' + oItem.id + '\')" class="' +
+          (isSel ? 'btn-3d-metallic-amber ring-1 ring-white/80' : 'btn-3d-metallic-slate opacity-90 hover:opacity-100') +
+          ' px-2.5 py-1 rounded-lg text-[10px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">' +
+          '<span>' + oItem.icon + '</span>' +
+          '<span>' + escapeHtml(label) + '</span>' +
+        '</button>';
+      }).join("");
+      var welcomeRow = document.getElementById("welcome-outfit-picker-row");
+      if (welcomeRow) welcomeRow.innerHTML = html;
+      var detailRow = document.getElementById("detail-chill-outfit-row");
+      if (detailRow) detailRow.innerHTML = html;
+    }
+
+    function selectSinglePlayerOutfit(outfitId) {
+      var cleanOutfit = (typeof normalizeOutfitId === "function") ? normalizeOutfitId(outfitId) : (outfitId || "casual");
+      welcomeSelectedOutfitId = cleanOutfit;
+      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+        var target = null;
+        if (typeof welcomeAssignedPlayerKey === "string" && welcomeAssignedPlayerKey) {
+          target = sessionScores.find(function(p) {
+            return p && String(p.name || "").trim().toLowerCase() === welcomeAssignedPlayerKey;
+          }) || null;
+        }
+        if (!target) target = sessionScores[0];
+        if (target) {
+          target.outfitId = cleanOutfit;
+          try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+        }
+      }
+      renderOutfitPickerRows();
+      if (typeof renderWelcomeCharacters === "function") renderWelcomeCharacters();
+      var playerSlot = document.getElementById("welcome-parade-player-slot");
+      if (playerSlot && typeof buildParadePlayerCharacterMarkup === "function") {
+        var pNameSel = (typeof getWelcomePreviewPlayerName === "function") ? getWelcomePreviewPlayerName() : "You";
+        playerSlot.innerHTML = buildParadePlayerCharacterMarkup(pNameSel, 0, welcomeSelectedCharIdx || 0, welcomeCurrentSceneId, cleanOutfit);
+      }
+      renderDetailChillCharPicker();
+    }
+
+    function selectDetailChillCharacter(idx) {
+      if (typeof PARADE_PLAYER_STYLES === "undefined") return;
+      var safeIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Math.floor(Number(idx) || 0)));
+      welcomeSelectedCharIdx = safeIdx;
+      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+        var target = null;
+        if (typeof welcomeAssignedPlayerKey === "string" && welcomeAssignedPlayerKey) {
+          target = sessionScores.find(function(p) {
+            return p && String(p.name || "").trim().toLowerCase() === welcomeAssignedPlayerKey;
+          }) || null;
+        }
+        if (!target) target = sessionScores[0];
+        if (target) {
+          target.characterIdx = safeIdx;
+          try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+        }
+      }
+      if (typeof renderWelcomeCharacters === "function") renderWelcomeCharacters();
+      renderDetailChillCharPicker();
+    }
+
+    function renderDetailChillCharPicker() {
+      var grid = document.getElementById("detail-chill-char-grid");
+      var pickedLabel = document.getElementById("detail-chill-char-picked-name");
+      if (!grid || typeof PARADE_PLAYER_STYLES === "undefined") return;
+      var selfId = (typeof getLocalOnlineSelfIdentity === "function")
+        ? getLocalOnlineSelfIdentity("")
+        : { characterIdx: 0, outfitId: "casual" };
+      var activeIdx = Math.max(0, Math.min(PARADE_PLAYER_STYLES.length - 1, Number(selfId.characterIdx) || 0));
+      var outfitId = selfId.outfitId || "casual";
+      if (pickedLabel && PARADE_PLAYER_STYLES[activeIdx]) {
+        pickedLabel.textContent = (PARADE_PLAYER_STYLES[activeIdx].icon || "") + " " + PARADE_PLAYER_STYLES[activeIdx].name;
+      }
+      var html = "";
+      for (var i = 0; i < PARADE_PLAYER_STYLES.length; i++) {
+        var st = PARADE_PLAYER_STYLES[i];
+        var isPicked = (i === activeIdx);
+        var svgHtml = (typeof buildParadeCharacterPreviewSvg === "function")
+          ? buildParadeCharacterPreviewSvg(i, outfitId, true)
+          : '<span class="text-2xl">' + escapeHtml(st.icon || "🎭") + '</span>';
+        html +=
+          '<button type="button" onclick="selectDetailChillCharacter(' + i + ')" class="' +
+            (isPicked
+              ? 'bg-emerald-600/35 border-2 border-amber-300 ring-2 ring-cyan-300/70 shadow-lg'
+              : 'bg-slate-900/80 border border-cyan-400/35 hover:border-cyan-300/80') +
+            ' shrink-0 w-[86px] rounded-2xl p-2 flex flex-col items-center justify-between gap-1 cursor-pointer select-none transition-all">' +
+            '<div class="w-12 h-12 flex items-center justify-center">' + svgHtml + '</div>' +
+            '<span class="text-[10px] font-black text-white leading-tight truncate w-full text-center">' + escapeHtml(st.name) + '</span>' +
+            '<span class="text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded-full ' +
+              (isPicked ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-cyan-200') + '">' +
+              (isPicked ? 'Picked' : 'Tap') +
+            '</span>' +
+          '</button>';
+      }
+      grid.innerHTML = html;
+      renderOutfitPickerRows();
+    }
+
+    function showChillModeCouchModal() {
+      var modal = document.getElementById("chill-mode-intro-modal");
+      var slot = document.getElementById("chill-couch-character-slot");
+      var badge = document.getElementById("chill-couch-player-badge");
+      if (!modal || !slot) return;
+      if (chillCouchFadeTimer) {
+        clearTimeout(chillCouchFadeTimer);
+        chillCouchFadeTimer = null;
+      }
+      if (chillCouchHideTimer) {
+        clearTimeout(chillCouchHideTimer);
+        chillCouchHideTimer = null;
+      }
+      var selfId = (typeof getLocalOnlineSelfIdentity === "function")
+        ? getLocalOnlineSelfIdentity("")
+        : { name: "Player", characterIdx: 0, outfitId: "casual" };
+      if (badge) {
+        badge.textContent = selfId.name ? (selfId.name + " • Chill Mode") : "Chill Mode";
+      }
+      if (typeof buildParadeCharacterPreviewSvg === "function") {
+        slot.innerHTML = buildParadeCharacterPreviewSvg(selfId.characterIdx, selfId.outfitId || "casual", true);
+      }
+      modal.classList.remove("hidden", "opacity-0");
+      modal.classList.add("opacity-100");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      chillCouchFadeTimer = setTimeout(function() {
+        chillCouchFadeTimer = null;
+        hideChillModeCouchModal(false);
+      }, 1800);
+    }
+
     function openOnlineRoomFromDetail() {
       var detailModal = document.getElementById("game-detail-modal");
       if (detailModal) detailModal.classList.add("hidden");
@@ -50245,6 +50552,24 @@
         };
       }
 
+      var winModalEl = document.getElementById("winner-celebration-modal");
+      var winModalOpen = Boolean(winModalEl && !winModalEl.classList.contains("hidden") && pendingWinnerCelebrationData);
+      var winnerCelebrationPayload = winModalOpen ? {
+        name: String(pendingWinnerCelebrationData.name || "Winner"),
+        pointsEarned: Number(pendingWinnerCelebrationData.pointsEarned) || 0,
+        totalPoints: Number(pendingWinnerCelebrationData.totalPoints) || 0,
+        characterIdx: Number(pendingWinnerCelebrationData.characterIdx) || 0,
+        outfitId: String(pendingWinnerCelebrationData.outfitId || "casual"),
+        avatar: String(pendingWinnerCelebrationData.avatar || "👑"),
+        roundNumber: Number(pendingWinnerCelebrationData.roundNumber) || 1,
+        totalRounds: Number(pendingWinnerCelebrationData.totalRounds) || 5,
+        isFinalRound: Boolean(pendingWinnerCelebrationData.isFinalRound),
+        isKnockaroo: Boolean(pendingWinnerCelebrationData.isKnockaroo),
+        stacyHeist: pendingWinnerCelebrationData.stacyHeist || null
+      } : null;
+      var rwModalEl = document.getElementById("round-winner-modal");
+      var rwModalOpen = Boolean(rwModalEl && !rwModalEl.classList.contains("hidden"));
+
       return {
         activeGameKey: activeKey,
         gameModeEnabled: Boolean(gameState && gameState.enabled),
@@ -50259,7 +50584,9 @@
         round: Number(gameState && gameState.currentRound) || 1,
         totalRounds: Number(gameState && gameState.totalRounds) || 5,
         players: playersMap,
-        spinaroo: spinarooPayload
+        spinaroo: spinarooPayload,
+        roundWinnerModalOpen: rwModalOpen,
+        winnerCelebration: winnerCelebrationPayload
       };
     }
 
@@ -50545,6 +50872,45 @@
           Boolean(roomData.timerRunning),
           Number(roomData.timerDuration) || bombDuration
         );
+
+        // 5. Sync Round-End Parade / Final Winner Modal & Pick Round Winner Modal
+        var remoteWinEl = document.getElementById("winner-celebration-modal");
+        var remoteRwEl = document.getElementById("round-winner-modal");
+        if (roomData.winnerCelebration && roomData.winnerCelebration.name) {
+          if (remoteRwEl && !remoteRwEl.classList.contains("hidden")) {
+            remoteRwEl.classList.add("hidden");
+          }
+          var spQOverlay = document.getElementById("spinaroo-question-overlay");
+          if (spQOverlay && !spQOverlay.classList.contains("hidden")) {
+            spQOverlay.classList.add("hidden");
+          }
+          var rc = roomData.winnerCelebration;
+          var curPending = pendingWinnerCelebrationData;
+          var needsCelebrateOpen = Boolean(
+            !remoteWinEl ||
+            remoteWinEl.classList.contains("hidden") ||
+            !curPending ||
+            curPending.name !== rc.name ||
+            Number(curPending.roundNumber) !== Number(rc.roundNumber) ||
+            Number(curPending.totalPoints) !== Number(rc.totalPoints) ||
+            Boolean(curPending.isFinalRound) !== Boolean(rc.isFinalRound)
+          );
+          if (needsCelebrateOpen && typeof openWinnerCelebrationModal === "function") {
+            pendingWinnerCelebrationData = Object.assign({}, rc);
+            openWinnerCelebrationModal(pendingWinnerCelebrationData);
+          }
+        } else {
+          if (remoteWinEl && !remoteWinEl.classList.contains("hidden") && typeof closeWinnerCelebrationModal === "function") {
+            closeWinnerCelebrationModal(true);
+          }
+          if (roomData.roundWinnerModalOpen) {
+            if (remoteRwEl && remoteRwEl.classList.contains("hidden") && typeof openRoundWinnerModal === "function") {
+              openRoundWinnerModal();
+            }
+          } else if (remoteRwEl && !remoteRwEl.classList.contains("hidden")) {
+            remoteRwEl.classList.add("hidden");
+          }
+        }
 
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
         updateOnlineRoomUI(roomData);
