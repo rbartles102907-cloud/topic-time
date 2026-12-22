@@ -3939,9 +3939,9 @@
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       border-radius: 0.75rem;
-      background: rgba(2, 6, 23, 0.74);
-      border: 1px solid rgba(125, 211, 252, 0.5);
-      box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.65);
+      background: rgba(2, 6, 23, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.75);
       padding: 0.5rem 0.65rem;
       display: flex;
       align-items: flex-start;
@@ -3951,9 +3951,11 @@
     .setup-card-summary-box > p {
       margin: auto 0;
       width: 100%;
-      font-size: clamp(12px, 3.2vw, 15px) !important;
-      line-height: 1.26 !important;
+      font-size: clamp(12.5px, 3.3vw, 15px) !important;
+      line-height: 1.3 !important;
       font-weight: 700;
+      color: #f8fafc;
+      text-shadow: 0 1px 3px rgba(2, 6, 23, 0.9);
     }
     .setup-game-card-back .setup-card-back-flip-label {
       font-size: 10.5px !important;
@@ -3984,8 +3986,8 @@
         padding: 0.7rem 0.85rem;
       }
       .setup-card-summary-box > p {
-        font-size: clamp(20px, 1.8vw, 24px) !important;
-        line-height: 1.24 !important;
+        font-size: clamp(18px, 1.55vw, 21px) !important;
+        line-height: 1.28 !important;
         font-weight: 800;
       }
       .setup-game-card-back .setup-card-back-flip-label {
@@ -4470,12 +4472,11 @@
       height: 100% !important;
     }
     .welcome-game-flip-card[data-carousel-center="1"]:not(.is-flipped) .setup-game-card-surface {
-      border-color: rgba(103, 232, 249, 0.92);
+      border: 2px solid #7dd3fc !important;
       box-shadow:
-        inset 0 2px 0 rgba(255, 255, 255, 0.78),
-        inset 0 -3px 0 rgba(2, 6, 23, 0.8),
-        0 0 16px rgba(56, 189, 248, 0.48),
-        0 10px 22px rgba(2, 6, 23, 0.65);
+        inset 0 0 6px rgba(125, 211, 252, 0.55),
+        0 0 8px rgba(56, 189, 248, 0.78),
+        0 8px 18px rgba(2, 6, 23, 0.65) !important;
     }
     .welcome-game-flip-card.is-flipped {
       z-index: 36 !important;
@@ -8178,6 +8179,11 @@
       <i class="fa-solid fa-gamepad text-amber-200 text-xs shrink-0"></i>
       <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[11px] sm:text-xs leading-none">Games</span>
     </button>
+    <button id="collapsed-online-room-btn" onclick="openOnlineRoomModal()" type="button" title="Play Together Online" aria-label="Play Together Online" class="btn-3d-metallic-emerald min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/70 shadow-[0_6px_18px_rgba(16,185,129,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+      <span id="collapsed-online-dot" class="w-2 h-2 rounded-full bg-cyan-200 shrink-0"></span>
+      <i class="fa-solid fa-tower-broadcast text-cyan-100 text-xs shrink-0"></i>
+      <span id="collapsed-online-label">Play Together</span>
+    </button>
     <button id="collapsed-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-pink-300/70 shadow-[0_6px_18px_rgba(168,85,247,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-300">
       <i class="fa-solid fa-share-nodes text-pink-200 text-xs shrink-0"></i>
       <span class="i18n-share-word">Share</span>
@@ -9061,7 +9067,7 @@
     <div id="welcome-modal-scroll" class="relative w-full max-w-2xl bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/60 rounded-3xl p-4 sm:p-5 shadow-[0_0_50px_rgba(99,102,241,0.45)] z-10 text-center text-white space-y-3 max-h-[92vh] overflow-y-auto custom-scroll">
       <div class="flex flex-col items-center gap-1.5 overflow-hidden">
         <div id="welcome-fcp-hero-banner" class="welcome-banner-slide-in w-full rounded-2xl bg-gradient-to-r from-slate-900/95 via-indigo-950/95 to-cyan-950/90 border-2 border-cyan-400/55 px-2.5 py-2 sm:px-3.5 sm:py-2 shadow-xl space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
               <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-pink-500 via-purple-600 to-cyan-400 p-0.5 shadow-md shrink-0">
                 <div class="w-full h-full rounded-[9px] bg-slate-950 flex items-center justify-center overflow-hidden">
@@ -9072,10 +9078,16 @@
                 <i class="fa-solid fa-sparkles"></i> Welcome to FlipChatPlay<sup class="fcp-c-mark">&copy;</sup>
               </span>
             </div>
-            <button type="button" id="welcome-back-to-game-btn" onclick="toggleWelcomeTutorialModal(false)" class="hidden btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10.5px] sm:text-xs font-black inline-flex items-center gap-1 cursor-pointer select-none shrink-0">
-              <i class="fa-solid fa-arrow-left text-[10px]"></i>
-              <span id="welcome-back-to-game-label">Back to Game</span>
-            </button>
+            <div class="flex items-center gap-1.5 flex-wrap justify-end max-w-full">
+              <button type="button" id="welcome-online-room-btn" onclick="toggleWelcomeTutorialModal(false); openOnlineRoomModal('welcome');" class="btn-3d-metallic-emerald px-2.5 py-1 rounded-xl text-[10.5px] sm:text-xs font-black inline-flex items-center gap-1 cursor-pointer select-none shrink-0">
+                <i class="fa-solid fa-tower-broadcast text-[10px]"></i>
+                <span>Play Together Online with a Code</span>
+              </button>
+              <button type="button" id="welcome-back-to-game-btn" onclick="toggleWelcomeTutorialModal(false)" class="hidden btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10.5px] sm:text-xs font-black inline-flex items-center gap-1 cursor-pointer select-none shrink-0">
+                <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                <span id="welcome-back-to-game-label">Back to Game</span>
+              </button>
+            </div>
           </div>
           <div id="welcome-hero-fliposel" class="welcome-hero-fliposel-viewport" aria-label="Welcome to FlipChatPlay, Flip Alone or Flip with Friends">
             <div id="welcome-hero-fliposel-track" class="welcome-hero-fliposel-track"></div>
@@ -9086,15 +9098,15 @@
       <!-- Responsive Intro Trailer Video (Plays inside Welcome Modal, Dismissible & Reopenable) -->
       <div id="welcome-trailer-section" class="w-full">
         <div id="welcome-trailer-card" class="rounded-2xl bg-slate-950/90 border border-cyan-400/55 shadow-[0_8px_28px_rgba(6,182,212,0.22)] overflow-hidden">
-          <div class="flex items-center justify-between gap-2 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/90 border-b border-cyan-400/30">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/90 border-b border-cyan-400/30">
             <span id="welcome-trailer-badge" class="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-cyan-200 truncate">
               <i class="fa-solid fa-film text-amber-300 shrink-0"></i>
               <span>Intro Trailer</span>
             </span>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" id="welcome-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute Theme Music">
+            <div class="flex flex-wrap items-center justify-end gap-1.5 max-w-full">
+              <button type="button" id="welcome-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-200 text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute Theme Song">
                 <i class="global-music-icon fa-solid fa-music text-[10px]"></i>
-                <span class="global-music-label">Music On</span>
+                <span id="welcome-theme-song-label" class="global-music-label">Mute Theme Song</span>
               </button>
               <button type="button" id="welcome-trailer-sound-btn" onclick="toggleWelcomeTrailerMute()" class="btn-3d-metallic-amber px-2.5 py-1 rounded-lg text-[10px] sm:text-[11px] font-black inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap">
                 <i id="welcome-trailer-sound-icon" class="fa-solid fa-volume-xmark text-[10px]"></i>
@@ -9764,7 +9776,7 @@
             <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
           </button>
         </div>
-        <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
+        <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
           <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-wand-magic-sparkles shrink-0"></i>
             <span id="setup-welcome-btn-label" class="truncate">Welcome</span>
@@ -9772,6 +9784,10 @@
           <button type="button" id="setup-open-tutorial-btn" onclick="toggleScoresModal(false); toggleTutorialModal(true);" title="Open How to Play interactive tutorial" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-graduation-cap shrink-0"></i>
             <span id="setup-tutorial-btn-label" class="truncate">How to Play</span>
+          </button>
+          <button type="button" id="setup-open-online-btn" onclick="toggleScoresModal(false); openOnlineRoomModal('scores');" title="Host or Join an Online Room" class="btn-3d-metallic-amber w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+            <i class="fa-solid fa-tower-broadcast shrink-0"></i>
+            <span id="setup-online-btn-label" class="truncate">Play Together</span>
           </button>
           <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <span id="setup-close-window-label" class="truncate">Close Window</span>
@@ -9979,8 +9995,8 @@
                   <span class="setup-card-3d-title">Mazaroo!</span>
                 </div>
                 <div class="setup-card-summary-box">
-                  <p id="setup-card-summary-mazaroo" class="text-[10px] font-bold text-white leading-tight">
-                    Tilt your phone or drag to roll the steel ball! Dodge quicksand and blast timed blocks to grab the Golden Ankh bonus!
+                  <p id="setup-card-summary-mazaroo" class="text-[11px] font-bold text-slate-50 leading-snug">
+                    Tilt or drag to roll the steel ball! Dodge quicksand, blast blocks &amp; grab the Golden Ankh!
                   </p>
                 </div>
                 <button type="button" id="setup-card-activate-back-mazaroo" onclick="event.stopPropagation(); activateSetupGameCard('mazaroo');" class="setup-card-activate-btn">
@@ -10210,7 +10226,7 @@
             <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
           </button>
         </div>
-        <div class="w-full grid grid-cols-3 gap-2 sm:gap-2.5">
+        <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
           <button type="button" id="detail-back-btn" onclick="closeGameDetailModal(true)" title="Return to All Games" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-arrow-left shrink-0"></i>
             <span id="detail-back-label" class="truncate">Back to Games</span>
@@ -10218,6 +10234,10 @@
           <button type="button" id="detail-tutorial-btn" onclick="openDetailGameTutorial()" title="Open How to Play guide for this game" class="btn-3d-metallic-emerald w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <i class="fa-solid fa-graduation-cap shrink-0"></i>
             <span id="detail-tutorial-btn-label" class="truncate">How to Play</span>
+          </button>
+          <button type="button" id="detail-open-online-btn" onclick="openOnlineRoomFromDetail()" title="Host or Join an Online Room" class="btn-3d-metallic-amber w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
+            <i class="fa-solid fa-tower-broadcast shrink-0"></i>
+            <span id="detail-online-btn-label" class="truncate">Play Together</span>
           </button>
           <button type="button" id="detail-close-btn" onclick="closeGameDetailModal(false)" title="Close setup without changing active game" class="btn-3d-metallic-blue w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <span id="detail-close-label" class="truncate">Close Window</span>
@@ -11091,8 +11111,9 @@
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black uppercase tracking-wider">Firebase Live Sync</span>
           <h3 class="text-lg font-black text-white leading-tight mt-1">Online Room</h3>
         </div>
-        <button type="button" onclick="closeOnlineRoomModal()" aria-label="Close Online Room Modal" class="btn-3d-metallic-slate w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer shrink-0">
-          <i class="fa-solid fa-xmark text-sm"></i>
+        <button type="button" id="online-room-back-btn" onclick="closeOnlineRoomModal()" aria-label="Back" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl flex items-center justify-center gap-1.5 text-xs font-black cursor-pointer shrink-0">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Back</span>
         </button>
       </div>
 
@@ -11106,14 +11127,14 @@
 
         <div>
           <div class="block text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1.5">1. Choose How to Sign In</div>
-          <div class="grid grid-cols-2 gap-2 mb-2.5">
-            <button id="online-auth-guest-btn" type="button" onclick="selectOnlineGuestSignIn()" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5 border border-cyan-400/50">
-              <i class="fa-solid fa-user-secret text-cyan-300"></i>
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-950/80 border border-white/10 mb-2.5">
+            <button id="online-auth-guest-btn" type="button" onclick="selectOnlineGuestSignIn()" class="btn-3d-metallic-emerald min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-user-secret text-cyan-200"></i>
               <span>Continue as Guest</span>
             </button>
-            <button id="online-google-signin-btn" type="button" onclick="handleOnlineGoogleSignIn()" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5 border border-white/25">
+            <button id="online-google-signin-btn" type="button" onclick="handleOnlineGoogleSignIn()" class="btn-3d-metallic-slate min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5">
               <i class="fa-brands fa-google text-amber-300"></i>
-              <span>Sign in with Google</span>
+              <span id="online-google-signin-label">Sign in with Google</span>
             </button>
           </div>
           <div id="online-google-signedin-badge" class="hidden mb-2 px-3 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-xs font-bold flex items-center justify-between gap-2">
@@ -13213,7 +13234,7 @@
         setupGameGuideHtml: "<strong>{game} Active:</strong> Tap any card to flip for details, or tap <strong>Play Game</strong> to open that game&#39;s setup screen!",
         cardSummaryKnockaroo: "Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose it all!",
         cardSummaryLingo: "Learn Multiple Languages with a Flip of a Card! Same words across languages to learn faster!",
-        cardSummaryMazaroo: "Tilt your phone or drag to roll the steel ball! Dodge quicksand and blast timed blocks to grab the Golden Ankh bonus!",
+        cardSummaryMazaroo: "Tilt or drag to roll the steel ball! Dodge quicksand, blast blocks & grab the Golden Ankh!",
         cardSummaryBaskaroo: "3D Stadium Mini-Golf Basketball! Suit up in your team jersey, beat the shot clock & bank shots off wild obstacles to sink the 3D backboard points!",
         cardSummarySpinaroo: "4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
@@ -19517,10 +19538,10 @@
       }
       if (k === "mazaroo") {
         return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-          '<defs><linearGradient id="wmMaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient></defs>' +
-          '<rect x="12" y="8" width="216" height="38" rx="6" fill="#451a03" stroke="#fbbf24" stroke-width="2.4"/>' +
+          '<defs><linearGradient id="wmMaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#fef08a"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient></defs>' +
+          '<rect x="12" y="8" width="216" height="38" rx="6" fill="#2a1205" stroke="#fbbf24" stroke-width="2.4"/>' +
           '<path d="M22 14 H36 V40 H22 M204 14 H218 V40 H204" stroke="#22d3ee" stroke-width="2.2" fill="none"/>' +
-          '<text x="120" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="url(#wmMaze)" stroke="#0f172a" stroke-width="1.4">MAZAROO!</text>' +
+          '<text x="120" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="url(#wmMaze)" stroke="#451a03" stroke-width="3.2" paint-order="stroke">MAZAROO!</text>' +
         '</svg>';
       }
       if (k === "rickaroo") {
@@ -30577,7 +30598,11 @@
         icons[i].className = "global-music-icon fa-solid " + (globalMusicMuted ? "fa-volume-xmark text-rose-400" : "fa-music");
       }
       for (var j = 0; j < labels.length; j++) {
-        labels[j].innerText = globalMusicMuted ? "Muted" : "Music On";
+        if (labels[j].id === "welcome-theme-song-label") {
+          labels[j].innerText = globalMusicMuted ? "Theme Song Muted" : "Mute Theme Song";
+        } else {
+          labels[j].innerText = globalMusicMuted ? "Muted" : "Music On";
+        }
       }
       var btnIds = ["global-music-toggle-btn", "welcome-music-toggle-btn", "scores-music-toggle-btn", "detail-music-toggle-btn"];
       for (var k = 0; k < btnIds.length; k++) {
@@ -30597,8 +30622,7 @@
       var wv = document.getElementById("welcome-trailer-video");
       var onWelcome = Boolean(wm && !wm.classList.contains("hidden"));
       var trailerPlayingAudio = Boolean(onWelcome && wv && !wv.paused && !wv.muted && wv.volume > 0);
-      var trailerMutedOnWelcome = Boolean(onWelcome && welcomeTrailerUserMuted);
-      if (globalMusicMuted || trailerPlayingAudio || trailerMutedOnWelcome || !isAnyMenuOrIntroOpenForMusic()) {
+      if (globalMusicMuted || trailerPlayingAudio || !isAnyMenuOrIntroOpenForMusic()) {
         if (!el.paused) el.pause();
         return;
       }
@@ -30606,11 +30630,12 @@
         var p = el.play();
         if (p && typeof p.then === "function") {
           p.then(function() {
-            if (globalMusicMuted || welcomeTrailerUserMuted && isAnyMenuOrIntroOpenForMusic()) {
-              var wmNow = document.getElementById("welcome-tutorial-modal");
-              if (globalMusicMuted || (wmNow && !wmNow.classList.contains("hidden") && welcomeTrailerUserMuted)) {
-                el.pause();
-              }
+            var wmNow = document.getElementById("welcome-tutorial-modal");
+            var wvNow = document.getElementById("welcome-trailer-video");
+            var onWelcomeNow = Boolean(wmNow && !wmNow.classList.contains("hidden"));
+            var trailerAudioNow = Boolean(onWelcomeNow && wvNow && !wvNow.paused && !wvNow.muted && wvNow.volume > 0);
+            if (globalMusicMuted || trailerAudioNow || !isAnyMenuOrIntroOpenForMusic()) {
+              el.pause();
             }
           }, function() {});
         }
@@ -39160,21 +39185,21 @@
       ["Gracias", "Thanks!"]
     ];
     var WELCOME_CREW_ANTICS = [
-      "Do a 360!",
-      "Boing!",
-      "Flip it!",
-      "Send it!",
-      "Backflip!",
-      "Parkour!",
-      "Kickflip!",
-      "Blast off!",
-      "Winner!",
-      "Zoom!",
-      "Woof!",
-      "Meow!",
-      "Purr!",
-      "Squeak!",
-      "Arf! 🦋"
+      "Pick me!!",
+      "Choose me!",
+      "I'm ready!",
+      "Pick me pls!",
+      "Let's win!",
+      "Over here!",
+      "Tap me!!",
+      "I got this!",
+      "Take me!",
+      "Me! Me! Me!",
+      "Choose me pls!",
+      "I'm lucky!",
+      "Pick your star!",
+      "Let's go!!",
+      "Pick me! 🦋"
     ];
 
     function buildParadeFullBodyCardSvg(styleSlot, outfitId, sizeClass) {
@@ -40166,7 +40191,7 @@
           : "fa-solid fa-volume-high text-[10px]";
       }
       if (soundLabel) {
-        soundLabel.textContent = isMuted ? t("welcomeTrailerTapSound") : t("welcomeTrailerMute");
+        soundLabel.textContent = isMuted ? "Unmute Trailer" : "Mute Trailer";
       }
       if (soundBtn) {
         soundBtn.classList.toggle("btn-3d-metallic-amber", isMuted);
@@ -49919,6 +49944,8 @@
       var playersListEl = document.getElementById("online-room-players-list");
       var headerDot = document.getElementById("header-online-dot");
       var headerLabel = document.getElementById("header-online-label");
+      var collapsedDot = document.getElementById("collapsed-online-dot");
+      var collapsedLabel = document.getElementById("collapsed-online-label");
 
       var state = getOnlineRoomState();
       syncOnlineNonHostLockUI();
@@ -49932,6 +49959,11 @@
           headerDot.classList.add("bg-emerald-400");
         }
         if (headerLabel) headerLabel.textContent = "Online Room: " + state.roomCode;
+        if (collapsedDot) {
+          collapsedDot.classList.remove("bg-cyan-300");
+          collapsedDot.classList.add("bg-emerald-400");
+        }
+        if (collapsedLabel) collapsedLabel.textContent = "Room: " + state.roomCode;
       } else {
         if (setupView) setupView.classList.remove("hidden");
         if (activeView) activeView.classList.add("hidden");
@@ -49940,6 +49972,11 @@
           headerDot.classList.add("bg-cyan-300");
         }
         if (headerLabel) headerLabel.textContent = "Click Here to Play Together Online";
+        if (collapsedDot) {
+          collapsedDot.classList.remove("bg-emerald-400");
+          collapsedDot.classList.add("bg-cyan-300");
+        }
+        if (collapsedLabel) collapsedLabel.textContent = "Play Together";
       }
 
       if (playersListEl) {
@@ -50013,8 +50050,27 @@
       }
     }
 
+    function setOnlineAuthModeUI(mode) {
+      var isGoogle = mode === "google";
+      var guestBtn = document.getElementById("online-auth-guest-btn");
+      var googleBtn = document.getElementById("online-google-signin-btn");
+      var googleLabel = document.getElementById("online-google-signin-label");
+      if (guestBtn) {
+        guestBtn.className = (isGoogle ? "btn-3d-metallic-slate" : "btn-3d-metallic-emerald") +
+          " min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5";
+      }
+      if (googleBtn) {
+        googleBtn.className = (isGoogle ? "btn-3d-metallic-blue" : "btn-3d-metallic-slate") +
+          " min-h-[42px] px-3 py-2 rounded-xl font-black text-xs cursor-pointer select-none flex items-center justify-center gap-1.5";
+      }
+      if (googleLabel) {
+        googleLabel.textContent = isGoogle ? "Logged in with Google" : "Sign in with Google";
+      }
+    }
+
     function selectOnlineGuestSignIn() {
       setOnlineRoomError("");
+      setOnlineAuthModeUI("guest");
       var badge = document.getElementById("online-google-signedin-badge");
       if (badge) badge.classList.add("hidden");
       var nickInput = document.getElementById("online-nickname-input");
@@ -50038,6 +50094,7 @@
         if (nickInput && res && res.nickname) {
           nickInput.value = res.nickname;
         }
+        setOnlineAuthModeUI("google");
         var badge = document.getElementById("online-google-signedin-badge");
         var badgeText = document.getElementById("online-google-signedin-text");
         if (badge) badge.classList.remove("hidden");
@@ -50057,11 +50114,17 @@
       selectOnlineGuestSignIn();
     }
 
-    function openOnlineRoomModal() {
+    var onlineRoomReturnTarget = null;
+
+    function openOnlineRoomModal(returnTarget) {
       var modal = document.getElementById("online-room-modal");
       if (!modal) return;
+      onlineRoomReturnTarget = returnTarget || null;
       setOnlineRoomError("");
       setOnlineRoomModeTab("host");
+      var badge = document.getElementById("online-google-signedin-badge");
+      var isGoogleActive = Boolean(badge && !badge.classList.contains("hidden"));
+      setOnlineAuthModeUI(isGoogleActive ? "google" : "guest");
       var nickInput = document.getElementById("online-nickname-input");
       if (nickInput && !nickInput.value.trim()) {
         var defaultNick = (Array.isArray(sessionScores) && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
@@ -50072,11 +50135,29 @@
       if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
     }
 
+    function openOnlineRoomFromDetail() {
+      var detailModal = document.getElementById("game-detail-modal");
+      if (detailModal) detailModal.classList.add("hidden");
+      openOnlineRoomModal("detail");
+    }
+
     function closeOnlineRoomModal() {
       var modal = document.getElementById("online-room-modal");
       if (!modal) return;
       modal.classList.add("hidden");
-      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      var target = onlineRoomReturnTarget;
+      onlineRoomReturnTarget = null;
+      if (target === "scores" && typeof toggleScoresModal === "function") {
+        toggleScoresModal(true);
+      } else if (target === "welcome" && typeof toggleWelcomeTutorialModal === "function") {
+        toggleWelcomeTutorialModal(true);
+      } else if (target === "detail") {
+        var detailModal = document.getElementById("game-detail-modal");
+        if (detailModal) detailModal.classList.remove("hidden");
+        if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      } else if (typeof syncModalBodyScrollLock === "function") {
+        syncModalBodyScrollLock();
+      }
     }
 
     function buildOnlineSyncPayload() {
