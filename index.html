@@ -50116,6 +50116,31 @@
 
     var onlineRoomReturnTarget = null;
 
+    function getLocalOnlineSelfIdentity(overrideName) {
+      var matched = null;
+      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+        if (typeof welcomeAssignedPlayerKey === "string" && welcomeAssignedPlayerKey) {
+          matched = sessionScores.find(function(p) {
+            return p && String(p.name || "").trim().toLowerCase() === welcomeAssignedPlayerKey;
+          }) || null;
+        }
+        if (!matched) {
+          matched = sessionScores[0] || null;
+        }
+      }
+      var charIdx = (matched && typeof matched.characterIdx === "number")
+        ? matched.characterIdx
+        : ((typeof welcomeSelectedCharIdx === "number" && welcomeSelectedCharIdx >= 0) ? welcomeSelectedCharIdx : 0);
+      var outfitId = (matched && matched.outfitId) ? String(matched.outfitId) : "casual";
+      var rawName = String(overrideName || "").trim();
+      var name = rawName || (matched && matched.name && String(matched.name).trim()) || "Player 1";
+      return {
+        name: name.slice(0, 24),
+        characterIdx: Number(charIdx) || 0,
+        outfitId: outfitId
+      };
+    }
+
     function openOnlineRoomModal(returnTarget) {
       var modal = document.getElementById("online-room-modal");
       if (!modal) return;
@@ -50127,8 +50152,7 @@
       setOnlineAuthModeUI(isGoogleActive ? "google" : "guest");
       var nickInput = document.getElementById("online-nickname-input");
       if (nickInput && !nickInput.value.trim()) {
-        var defaultNick = (Array.isArray(sessionScores) && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
-        nickInput.value = defaultNick;
+        nickInput.value = getLocalOnlineSelfIdentity("").name;
       }
       updateOnlineRoomUI(null);
       modal.classList.remove("hidden");
@@ -50179,7 +50203,8 @@
         playersMap[st.uid] = Object.assign({}, playersMap[st.uid] || {}, {
           name: (localEntry && localEntry.name) || st.nickname || "Player",
           points: (localEntry && Number(localEntry.points)) || (playersMap[st.uid] && Number(playersMap[st.uid].points)) || 0,
-          characterIdx: (localEntry && Number(localEntry.characterIdx)) || (playersMap[st.uid] && Number(playersMap[st.uid].characterIdx)) || 0,
+          characterIdx: (localEntry && typeof localEntry.characterIdx === "number") ? localEntry.characterIdx : ((playersMap[st.uid] && Number(playersMap[st.uid].characterIdx)) || 0),
+          outfitId: (localEntry && localEntry.outfitId) || (playersMap[st.uid] && playersMap[st.uid].outfitId) || "casual",
           uid: st.uid,
           isHost: Boolean(st.isHost)
         });
@@ -50335,6 +50360,7 @@
                 name: String((p && p.name) || "Player"),
                 points: Number((p && p.points) || 0) || 0,
                 characterIdx: Number((p && p.characterIdx) || 0) || 0,
+                outfitId: (p && p.outfitId) ? String(p.outfitId) : "casual",
                 uid: (p && p.uid) ? String(p.uid) : undefined
               };
             });
@@ -50551,16 +50577,23 @@
         return;
       }
       var nickInput = document.getElementById("online-nickname-input");
-      var nickname = (nickInput && nickInput.value.trim()) || "Player 1";
+      var selfIdentity = getLocalOnlineSelfIdentity(nickInput ? nickInput.value : "");
+      var nickname = selfIdentity.name;
       var hostBtn = document.getElementById("online-host-btn");
       if (hostBtn) hostBtn.disabled = true;
       try {
         var preState = getOnlineRoomState();
         preState.playersMap = {};
         preState.lastSyncedHash = "";
+        if (typeof spinarooState === "object") {
+          spinarooState.cells = [];
+          spinarooState.players = [];
+        }
         var initial = buildOnlineSyncPayload();
         var res = await window.FCPFirebase.hostRoom({
           nickname: nickname,
+          characterIdx: selfIdentity.characterIdx,
+          outfitId: selfIdentity.outfitId,
           initialState: initial,
           onRoomUpdate: handleOnlineRoomRemoteUpdate
         });
@@ -50571,12 +50604,23 @@
         state.uid = res.uid;
         state.nickname = res.nickname;
         state.playersMap = {
-          [res.uid]: { name: res.nickname, points: 0, uid: res.uid, isHost: true }
+          [res.uid]: {
+            name: res.nickname,
+            points: 0,
+            characterIdx: selfIdentity.characterIdx,
+            outfitId: selfIdentity.outfitId,
+            uid: res.uid,
+            isHost: true
+          }
         };
-        sessionScores = [{ name: res.nickname, points: 0, characterIdx: 0, uid: res.uid }];
+        sessionScores = [{
+          name: res.nickname,
+          points: 0,
+          characterIdx: selfIdentity.characterIdx,
+          outfitId: selfIdentity.outfitId,
+          uid: res.uid
+        }];
         if (typeof spinarooState === "object") {
-          spinarooState.cells = [];
-          spinarooState.players = [];
           if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof initSpinarooRound === "function") {
             initSpinarooRound(true);
             if (typeof renderTopicCards === "function") renderTopicCards();
@@ -50601,7 +50645,8 @@
       }
       var nickInput = document.getElementById("online-nickname-input");
       var codeInput = document.getElementById("online-join-code-input");
-      var nickname = (nickInput && nickInput.value.trim()) || "Guest";
+      var selfIdentity = getLocalOnlineSelfIdentity((nickInput && nickInput.value.trim()) || "Guest");
+      var nickname = selfIdentity.name;
       var code = (codeInput && codeInput.value.trim().toUpperCase()) || "";
       var joinBtn = document.getElementById("online-join-btn");
       if (joinBtn) joinBtn.disabled = true;
@@ -50616,6 +50661,8 @@
         var res = await window.FCPFirebase.joinRoom({
           code: code,
           nickname: nickname,
+          characterIdx: selfIdentity.characterIdx,
+          outfitId: selfIdentity.outfitId,
           onRoomUpdate: handleOnlineRoomRemoteUpdate
         });
         var state = getOnlineRoomState();

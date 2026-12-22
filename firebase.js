@@ -291,7 +291,7 @@ function subscribeToRoom(code, onRoomUpdate) {
   );
 }
 
-async function hostRoom({ nickname, initialState, onRoomUpdate }) {
+async function hostRoom({ nickname, characterIdx = 0, outfitId = "casual", initialState, onRoomUpdate }) {
   const identity = await ensureAuthenticatedUser(nickname);
   if (!identity || !identity.uid) {
     throw new Error("Authentication UID is missing. Cannot host room.");
@@ -306,6 +306,8 @@ async function hostRoom({ nickname, initialState, onRoomUpdate }) {
     [identity.uid]: {
       name: identity.nickname,
       points: 0,
+      characterIdx: Number(characterIdx) || 0,
+      outfitId: String(outfitId || "casual"),
       uid: identity.uid,
       isHost: true,
       joinedAt: now
@@ -345,7 +347,7 @@ async function hostRoom({ nickname, initialState, onRoomUpdate }) {
   return { code, uid: identity.uid, nickname: identity.nickname, isHost: true, authMode: identity.authMode };
 }
 
-async function joinRoom({ code, nickname, onRoomUpdate }) {
+async function joinRoom({ code, nickname, characterIdx = 0, outfitId = "casual", onRoomUpdate }) {
   const cleanCode = String(code || "").trim().toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
   if (cleanCode.length !== 4) {
     throw new Error("Please enter a valid 4-letter room code.");
@@ -373,6 +375,8 @@ async function joinRoom({ code, nickname, onRoomUpdate }) {
   const joinedPlayerRecord = {
     name: identity.nickname,
     points: existingPlayerEntry ? (Number(existingPlayerEntry.points) || 0) : 0,
+    characterIdx: Number(characterIdx) || (existingPlayerEntry ? (Number(existingPlayerEntry.characterIdx) || 0) : 0),
+    outfitId: String(outfitId || (existingPlayerEntry && existingPlayerEntry.outfitId) || "casual"),
     uid: identity.uid,
     isHost: currentIsHost,
     joinedAt: now
