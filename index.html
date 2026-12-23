@@ -7452,7 +7452,7 @@
       padding-bottom: 0.18rem !important;
     }
     html.vp-mobile-portrait.vp-bouncaroo-active #collapsed-menu-restore-bar {
-      flex-wrap: nowrap !important;
+      flex-wrap: wrap !important;
       gap: 0.28rem !important;
       padding: 0.22rem 0.45rem !important;
     }
@@ -7816,7 +7816,7 @@
       overflow-x: clip;
     }
     html.vp-mobile-portrait.vp-truearoo-active #collapsed-menu-restore-bar {
-      flex-wrap: nowrap !important;
+      flex-wrap: wrap !important;
       gap: 0.28rem !important;
       padding: 0.22rem 0.45rem !important;
     }
@@ -7957,7 +7957,7 @@
       overflow-x: clip;
     }
     html.vp-mobile-portrait.vp-baskaroo-active #collapsed-menu-restore-bar {
-      flex-wrap: nowrap !important;
+      flex-wrap: wrap !important;
       gap: 0.28rem !important;
       padding: 0.22rem 0.45rem !important;
     }
@@ -30800,6 +30800,7 @@
           var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
           return {
             name: String(p.name || ("Player " + (idx + 1))),
+            uid: p.uid ? String(p.uid) : "",
             characterIdx: cIdx,
             outfitId: outfitId
           };
@@ -32170,11 +32171,17 @@
     }
 
     function setBaskarooBallSkin(skinId) {
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
+        if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
+        return;
+      }
       baskarooState.ballSkin = String(skinId || "classic");
       try { localStorage.setItem("nellieb_baskaroo_skin", baskarooState.ballSkin); } catch (e) {}
       var sel = document.getElementById("baskaroo-skin-select");
       if (sel && sel.value !== baskarooState.ballSkin) sel.value = baskarooState.ballSkin;
       if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooSkin");
     }
 
     function getBaskarooSkinOptionsHtml() {
@@ -32389,6 +32396,7 @@
           var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
           return {
             name: String(p.name || ("Player " + (idx + 1))),
+            uid: p.uid ? String(p.uid) : "",
             characterIdx: cIdx,
             outfitId: outfitId
           };
@@ -32572,6 +32580,8 @@
       cardPointValues[0] = pickRandomCardPoints();
       gameState.pointsPerRound = cardPointValues[0];
       initBaskarooRound(true);
+      if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooNextRound");
     }
 
     function startBaskarooLoop() {
@@ -32589,6 +32599,11 @@
 
     function startBaskarooTurnClock() {
       if (!isBaskarooActive() || baskarooState.phase !== "ready") return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
+        if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
+        return;
+      }
       unlockAudioOnGesture();
       playBaskarooSound("whistle");
       baskarooState.shotClockLeft = baskarooState.shotClockLimit;
@@ -32601,6 +32616,7 @@
 
     function adjustBaskarooAim(dAngle, dPower) {
       if (!isBaskarooActive()) return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
       if (baskarooState.phase === "ready") startBaskarooTurnClock();
       if (baskarooState.phase !== "aiming") return;
       baskarooState.showAimGuide = false;
@@ -32612,6 +32628,11 @@
 
     function shootBaskarooBall() {
       if (!isBaskarooActive()) return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
+        if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
+        return;
+      }
       if (baskarooState.phase === "ready") startBaskarooTurnClock();
       if (baskarooState.phase !== "aiming") return;
       baskarooState.showAimGuide = false;
@@ -32749,10 +32770,16 @@
           : "🏀 " + t("baskarooNextRoundBtn");
         updateBaskarooHudUI();
       }
+      if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooTurn");
     }
 
     function nextBaskarooRoundOrCelebrate() {
       if (!isBaskarooActive()) return;
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can start the next round.", "info");
+        return;
+      }
       unlockAudioOnGesture();
       if (gameState.enabled && baskarooState.phase === "round_done") {
         if (gameState.currentRound >= gameState.totalRounds) {
@@ -32806,6 +32833,8 @@
       cardPointValues[0] = pickRandomCardPoints();
       gameState.pointsPerRound = cardPointValues[0];
       initBaskarooRound(true);
+      if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooNextRound");
     }
 
     function collideBaskarooSegment(ball, x1, y1, x2, y2, thickness, bounceMult) {
@@ -34081,6 +34110,11 @@
       }
 
       canvas.addEventListener("pointerdown", function(ev) {
+        if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+          var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
+          if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
+          return;
+        }
         if (baskarooState.phase === "ready") startBaskarooTurnClock();
         if (baskarooState.phase !== "aiming") return;
         baskarooState.showAimGuide = false;
@@ -49923,13 +49957,13 @@
         return bouncarooTurnState.players[bouncarooTurnState.currentTurnIdx % bouncarooTurnState.players.length] || null;
       }
       if (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && Array.isArray(truearooState.players) && truearooState.players.length > 0) {
-        return truearooState.players[(truearooState.turnIdx || 0) % truearooState.players.length] || null;
+        return truearooState.players[(truearooState.currentTurnIdx || 0) % truearooState.players.length] || null;
       }
       if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && Array.isArray(baskarooState.players) && baskarooState.players.length > 0) {
-        return baskarooState.players[(baskarooState.turnIdx || 0) % baskarooState.players.length] || null;
+        return baskarooState.players[(baskarooState.currentTurnIdx || 0) % baskarooState.players.length] || null;
       }
       if (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && Array.isArray(knockarooState.turnOrder) && knockarooState.turnOrder.length > 0) {
-        var kName = knockarooState.turnOrder[(knockarooState.turnIdx || 0) % knockarooState.turnOrder.length];
+        var kName = knockarooState.turnOrder[(knockarooState.currentTurnIdx || 0) % knockarooState.turnOrder.length];
         return { name: kName };
       }
       if (Array.isArray(sessionScores) && sessionScores.length > 0) {
@@ -50570,6 +50604,20 @@
       var rwModalEl = document.getElementById("round-winner-modal");
       var rwModalOpen = Boolean(rwModalEl && !rwModalEl.classList.contains("hidden"));
 
+      var turnSyncPayload = {
+        baskarooTurnIdx: (typeof baskarooState === "object") ? (Number(baskarooState.currentTurnIdx) || 0) : 0,
+        baskarooPhase: (typeof baskarooState === "object" && baskarooState.phase) ? String(baskarooState.phase) : "ready",
+        baskarooCourseIdx: (typeof baskarooState === "object") ? (Number(baskarooState.courseIdx) || 0) : 0,
+        baskarooBallSkin: (typeof baskarooState === "object" && baskarooState.ballSkin) ? String(baskarooState.ballSkin) : "classic",
+        baskarooShotClockLimit: (typeof baskarooState === "object") ? (Number(baskarooState.shotClockLimit) || 15) : 15,
+        baskarooRoundPoints: (typeof baskarooState === "object") ? (Number(baskarooState.roundPoints) || 5000) : 5000,
+        truearooTurnIdx: (typeof truearooState === "object") ? (Number(truearooState.currentTurnIdx) || 0) : 0,
+        knockarooTurnIdx: (typeof knockarooState === "object") ? (Number(knockarooState.currentTurnIdx) || 0) : 0,
+        mazarooTurnIdx: (typeof mazarooTurnState === "object") ? (Number(mazarooTurnState.currentTurnIdx) || 0) : 0,
+        bouncarooTurnIdx: (typeof bouncarooTurnState === "object") ? (Number(bouncarooTurnState.currentTurnIdx) || 0) : 0,
+        cardPassTurnIdx: (typeof cardGamePassState === "object") ? (Number(cardGamePassState.turnIdx) || 0) : 0
+      };
+
       return {
         activeGameKey: activeKey,
         gameModeEnabled: Boolean(gameState && gameState.enabled),
@@ -50585,6 +50633,7 @@
         totalRounds: Number(gameState && gameState.totalRounds) || 5,
         players: playersMap,
         spinaroo: spinarooPayload,
+        turnSync: turnSyncPayload,
         roundWinnerModalOpen: rwModalOpen,
         winnerCelebration: winnerCelebrationPayload
       };
@@ -50729,8 +50778,10 @@
           cardCountView = roomData.cardCountView;
           boardNeedsFullRerender = true;
         }
+        var activeGameChanged = false;
         if (roomData.activeGameKey && typeof getActiveSetupGameKey === "function" && getActiveSetupGameKey() !== roomData.activeGameKey) {
           var rk = roomData.activeGameKey;
+          activeGameChanged = true;
           gameState.spinarooMode = (rk === "spinaroo");
           gameState.knockarooMode = (rk === "knockaroo");
           gameState.puzzlarooMode = (rk === "puzzlaroo");
@@ -50755,6 +50806,70 @@
         if (typeof roomData.totalRounds === "number" && roomData.totalRounds >= 1 && gameState.totalRounds !== roomData.totalRounds) {
           gameState.totalRounds = roomData.totalRounds;
           roundChanged = true;
+        }
+
+        // 2a-2. Port remote device cleanly into newly switched game + sync turnSync state
+        if (activeGameChanged) {
+          ["welcome-tutorial-modal", "online-room-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "tutorial-modal", "presets-modal", "categories-modal", "lingo-setup-modal"].forEach(function(mid) {
+            var mel = document.getElementById(mid);
+            if (mel && !mel.classList.contains("hidden")) mel.classList.add("hidden");
+          });
+          if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+          var switchedKey = roomData.activeGameKey;
+          if (switchedKey === "baskaroo" && typeof initBaskarooRound === "function") {
+            initBaskarooRound(false);
+          } else if (switchedKey === "truearoo" && typeof initTruearooRound === "function") {
+            initTruearooRound(true, false);
+          } else if (switchedKey === "knockaroo" && typeof initKnockarooRound === "function") {
+            initKnockarooRound(true);
+          } else if (switchedKey === "mazaroo") {
+            if (typeof initMazarooRoundTurnState === "function") initMazarooRoundTurnState();
+            if (typeof initMazarooMazeDeal === "function") initMazarooMazeDeal(true);
+          } else if (switchedKey === "bouncaroo") {
+            if (typeof initBouncarooRoundTurnState === "function") initBouncarooRoundTurnState();
+            if (typeof resetBouncarooArena === "function") resetBouncarooArena(false);
+          } else if (switchedKey === "puzzlaroo") {
+            if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+            if (typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
+          } else if (switchedKey === "spinaroo" && (!roomData.spinaroo || !Array.isArray(roomData.spinaroo.cells)) && typeof initSpinarooRound === "function") {
+            initSpinarooRound(true);
+          }
+        }
+        if (roomData.turnSync && typeof roomData.turnSync === "object") {
+          var ts = roomData.turnSync;
+          if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object") {
+            if (typeof buildBaskarooPlayersRoster === "function") {
+              baskarooState.players = buildBaskarooPlayersRoster();
+            }
+            var prevBaskTurn = Number(baskarooState.currentTurnIdx) || 0;
+            if (typeof ts.baskarooShotClockLimit === "number" && ts.baskarooShotClockLimit >= 10) {
+              baskarooState.shotClockLimit = ts.baskarooShotClockLimit;
+            }
+            if (typeof ts.baskarooCourseIdx === "number" && baskarooState.courseIdx !== ts.baskarooCourseIdx) {
+              baskarooState.courseIdx = ts.baskarooCourseIdx;
+              if (typeof buildBaskarooCourse === "function") buildBaskarooCourse(gameState.enabled ? gameState.currentRound : ((baskarooState.courseIdx + 1) || 1));
+            }
+            if (ts.baskarooBallSkin && baskarooState.ballSkin !== ts.baskarooBallSkin) {
+              baskarooState.ballSkin = String(ts.baskarooBallSkin);
+              var bSkinSel = document.getElementById("baskaroo-skin-select");
+              if (bSkinSel) bSkinSel.value = baskarooState.ballSkin;
+            }
+            if (typeof ts.baskarooRoundPoints === "number") baskarooState.roundPoints = ts.baskarooRoundPoints;
+            if (typeof ts.baskarooTurnIdx === "number") {
+              baskarooState.currentTurnIdx = Math.max(0, Math.min(Math.max(0, baskarooState.players.length - 1), ts.baskarooTurnIdx));
+            }
+            if (ts.baskarooPhase) baskarooState.phase = String(ts.baskarooPhase);
+            if (prevBaskTurn !== baskarooState.currentTurnIdx && typeof resetBaskarooBallForTurn === "function") {
+              resetBaskarooBallForTurn();
+            }
+            if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
+            if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
+          }
+          if (typeof ts.truearooTurnIdx === "number" && typeof truearooState === "object") truearooState.currentTurnIdx = ts.truearooTurnIdx;
+          if (typeof ts.knockarooTurnIdx === "number" && typeof knockarooState === "object") knockarooState.currentTurnIdx = ts.knockarooTurnIdx;
+          if (typeof ts.mazarooTurnIdx === "number" && typeof mazarooTurnState === "object") mazarooTurnState.currentTurnIdx = ts.mazarooTurnIdx;
+          if (typeof ts.bouncarooTurnIdx === "number" && typeof bouncarooTurnState === "object") bouncarooTurnState.currentTurnIdx = ts.bouncarooTurnIdx;
+          if (typeof ts.cardPassTurnIdx === "number" && typeof cardGamePassState === "object") cardGamePassState.turnIdx = ts.cardPassTurnIdx;
         }
 
         // 2b. Sync Spinaroo! 4x4 board, active turn, claimed cards & winner state
@@ -50914,6 +51029,7 @@
 
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
         updateOnlineRoomUI(roomData);
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
 
         // Pop the Pass & Play / Your Turn modal on the newly active player's device when turn advances to them
