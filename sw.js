@@ -1,5 +1,5 @@
 /* Nellie B - FlipChatPlay Service Worker */
-const CACHE_VERSION = "flipchatplay-v11";
+const CACHE_VERSION = "flipchatplay-v12";
 const SHELL_CACHE = CACHE_VERSION + "-shell";
 const RUNTIME_CACHE = CACHE_VERSION + "-runtime";
 
@@ -99,23 +99,24 @@ self.addEventListener("fetch", function(event) {
   const isSameOrigin = urlObj.origin === self.location.origin;
   if (isSameOrigin && (urlObj.pathname.startsWith("/@") || urlObj.pathname.startsWith("/__"))) return;
 
-  // Navigation & HTML shell: Network-first with cached shell fallback
-  if (req.mode === "navigate" || (isSameOrigin && (urlObj.pathname === "/" || urlObj.pathname === "/index.html"))) {
+  // Navigation, HTML shell & Firebase helper script: Network-first with cached fallback
+  if (req.mode === "navigate" || (isSameOrigin && (urlObj.pathname === "/" || urlObj.pathname === "/index.html" || urlObj.pathname === "/firebase.js"))) {
+    const cacheTarget = (urlObj.pathname === "/firebase.js") ? "/firebase.js" : "/index.html";
     event.respondWith(
       fetch(req)
         .then(function(networkRes) {
           if (networkRes && networkRes.ok) {
             const copy = networkRes.clone();
             caches.open(SHELL_CACHE).then(function(cache) {
-              cache.put("/index.html", copy.clone());
-              cache.put("/", copy);
+              cache.put(cacheTarget, copy.clone());
+              if (cacheTarget === "/index.html") cache.put("/", copy);
             }).catch(function() {});
           }
           return networkRes;
         })
         .catch(function() {
-          return caches.match("/index.html", { ignoreSearch: true }).then(function(cached) {
-            return cached || caches.match("/", { ignoreSearch: true });
+          return caches.match(cacheTarget, { ignoreSearch: true }).then(function(cached) {
+            return cached || (cacheTarget === "/index.html" ? caches.match("/", { ignoreSearch: true }) : undefined);
           });
         })
     );

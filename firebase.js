@@ -209,7 +209,19 @@ async function signInWithGoogle() {
     firebaseAuth = authInstance;
   }
   const provider = new GoogleAuthProvider();
-  const cred = await signInWithPopup(authInstance, provider);
+  let cred;
+  try {
+    cred = await signInWithPopup(authInstance, provider);
+  } catch (err) {
+    const code = (err && err.code) ? err.code : "";
+    if (code === "auth/popup-blocked" || code === "auth/operation-not-supported-in-this-environment") {
+      throw new Error("Google Sign-In popup was blocked on this browser/app mode. Allow popups or tap Continue as Guest!");
+    }
+    if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") {
+      throw new Error("Google Sign-In was cancelled.");
+    }
+    throw err;
+  }
   const user = cred && cred.user ? cred.user : null;
   if (!user) {
     throw new Error("Google Sign-In did not return a user.");

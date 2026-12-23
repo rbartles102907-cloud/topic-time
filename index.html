@@ -4694,6 +4694,10 @@
     html.online-nonhost-locked #round-winner-nonhost-wait-pill {
       display: inline-flex !important;
     }
+    html.online-turn-locked #main-content-area {
+      pointer-events: none !important;
+      user-select: none !important;
+    }
     html.vp-spinaroo-active #single-card-stage,
     html.vp-mobile-landscape.vp-spinaroo-active #single-card-stage {
       display: flex !important;
@@ -20966,7 +20970,7 @@
         var normPts = normalizePointsRange(gameState.pointsMin, gameState.pointsMax);
         detailDraft = {
           gameKey: target,
-          enabled: cfg.hasChillMode ? Boolean(gameState.enabled) : true,
+          enabled: (typeof getOnlineRoomState === "function" && getOnlineRoomState().active) ? true : (cfg.hasChillMode ? Boolean(gameState.enabled) : true),
           rounds: Math.max(1, Math.min(99, parseInt(gameState.totalRounds, 10) || 5)),
           qpr: Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound, 10) || 1)),
           pointsMin: normPts.min,
@@ -36088,6 +36092,11 @@
 
     function handleKnockarooDoorClick(doorIdx) {
       if (!isKnockarooActive() || knockarooState.roundComplete) return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
+        if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
+        return;
+      }
       if (typeof knockarooState.busyDoorIdx === "number" && knockarooState.busyDoorIdx >= 0) return;
       var door = knockarooState.doors[doorIdx];
       if (!door || door.opened) return;
@@ -36219,6 +36228,8 @@
         if (knockarooState.currentTurnIdx >= knockarooState.turnOrder.length) {
           knockarooState.roundComplete = true;
           renderKnockarooTurnBanner();
+          if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("knockarooDoor");
           if (knockarooState.roundCompleteTimer) {
             clearTimeout(knockarooState.roundCompleteTimer);
           }
@@ -36228,6 +36239,8 @@
           }, isTrap ? 3200 : 2100);
         } else {
           renderKnockarooTurnBanner();
+          if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("knockarooDoor");
           var nextTurnIdx = knockarooState.currentTurnIdx;
           var nextPlayerName = knockarooState.turnOrder[nextTurnIdx];
           if (nextPlayerName) {
@@ -50389,11 +50402,15 @@
       if (!banner) return;
 
       if (!st || !st.active || !gameState || !gameState.enabled) {
+        if (document.documentElement) document.documentElement.classList.remove("online-turn-locked");
         banner.classList.add("hidden");
         return;
       }
 
       var isMine = isLocalOnlinePlayersTurn();
+      if (document.documentElement) {
+        document.documentElement.classList.toggle("online-turn-locked", !isMine);
+      }
       if (isMine) {
         banner.classList.add("hidden");
         return;
@@ -51012,6 +51029,24 @@
         cardPassTurnIdx: (typeof cardGamePassState === "object") ? (Number(cardGamePassState.turnIdx) || 0) : 0
       };
 
+      var knockarooSyncPayload = null;
+      if (activeKey === "knockaroo" && typeof knockarooState === "object" && Array.isArray(knockarooState.doors) && knockarooState.doors.length > 0) {
+        knockarooSyncPayload = {
+          currentTurnIdx: Number(knockarooState.currentTurnIdx) || 0,
+          roundComplete: Boolean(knockarooState.roundComplete),
+          turnOrder: Array.isArray(knockarooState.turnOrder) ? knockarooState.turnOrder.slice() : [],
+          doors: knockarooState.doors.map(function(d, idx) {
+            return {
+              idx: (typeof d.idx === "number") ? d.idx : idx,
+              opened: Boolean(d.opened),
+              isClockomizer: Boolean(d.isClockomizer),
+              points: Number(d.points) || 0,
+              openedBy: d.openedBy ? String(d.openedBy) : ""
+            };
+          })
+        };
+      }
+
       return {
         activeGameKey: activeKey,
         gameModeEnabled: Boolean(gameState && gameState.enabled),
@@ -51021,12 +51056,14 @@
         activeCard: activeCard,
         flipped: Boolean(Array.isArray(cardRevealedStates) && cardRevealedStates[0]),
         timerEndTime: bombRunning ? (Number(bombEndTimestamp) || 0) : 0,
+        timerRemainingMs: bombRunning ? Math.max(0, Math.round(bombEndTimestamp - Date.now())) : 0,
         timerRunning: Boolean(bombRunning),
         timerDuration: Number(bombDuration) || 30,
         round: Number(gameState && gameState.currentRound) || 1,
         totalRounds: Number(gameState && gameState.totalRounds) || 5,
         players: playersMap,
         spinaroo: spinarooPayload,
+        knockarooSync: knockarooSyncPayload,
         turnSync: turnSyncPayload,
         roundWinnerModalOpen: rwModalOpen,
         winnerCelebration: winnerCelebrationPayload
@@ -51052,14 +51089,22 @@
       }, 60);
     }
 
-    function syncRemoteTimerFromEndTime(timerEndTime, timerRunning, timerDuration) {
+    function syncRemoteTimerFromEndTime(timerEndTime, timerRunning, timerDuration, timerRemainingMs) {
       if (typeof timerDuration === "number" && timerDuration > 0) {
         bombDuration = timerDuration;
       }
-      if (timerRunning && timerEndTime && timerEndTime > Date.now()) {
-        bombEndTimestamp = timerEndTime;
-        bombRemainingExact = Math.max(0, (bombEndTimestamp - Date.now()) / 1000);
-        bombRemaining = Math.ceil(bombRemainingExact);
+      var st = getOnlineRoomState();
+      var remMs = (typeof timerRemainingMs === "number" && timerRemainingMs > 0)
+        ? timerRemainingMs
+        : ((timerEndTime && timerEndTime > Date.now()) ? (timerEndTime - Date.now()) : 0);
+      if (timerRunning && remMs > 0) {
+        var timerJustStartedOrChanged = !bombRunning || st.lastSyncedRemoteTimerEndTime !== timerEndTime;
+        if (timerJustStartedOrChanged) {
+          st.lastSyncedRemoteTimerEndTime = timerEndTime;
+          bombEndTimestamp = Date.now() + remMs;
+          bombRemainingExact = Math.max(0, remMs / 1000);
+          bombRemaining = Math.ceil(bombRemainingExact);
+        }
         if (!bombRunning) {
           bombRunning = true;
           bombLastTickWhole = bombRemaining;
@@ -51087,6 +51132,7 @@
         }
         updateBombUI();
       } else {
+        st.lastSyncedRemoteTimerEndTime = 0;
         if (bombRunning) {
           bombRunning = false;
           if (bombInterval) {
@@ -51266,6 +51312,30 @@
           if (typeof ts.cardPassTurnIdx === "number" && typeof cardGamePassState === "object") cardGamePassState.turnIdx = ts.cardPassTurnIdx;
         }
 
+        // 2b-2. Sync Knockaboom doors, opened reveals & turn order
+        if (roomData.knockarooSync && typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object") {
+          var ks = roomData.knockarooSync;
+          if (Array.isArray(ks.turnOrder) && ks.turnOrder.length > 0) {
+            knockarooState.turnOrder = ks.turnOrder.slice();
+          } else if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+            knockarooState.turnOrder = sessionScores.map(function(p) { return p.name; });
+          }
+          if (typeof ks.currentTurnIdx === "number") knockarooState.currentTurnIdx = ks.currentTurnIdx;
+          if (typeof ks.roundComplete === "boolean") knockarooState.roundComplete = ks.roundComplete;
+          if (Array.isArray(ks.doors) && ks.doors.length > 0) {
+            ks.doors.forEach(function(rd, idx) {
+              if (knockarooState.doors[idx]) {
+                knockarooState.doors[idx].opened = Boolean(rd.opened);
+                knockarooState.doors[idx].isClockomizer = Boolean(rd.isClockomizer);
+                knockarooState.doors[idx].points = Number(rd.points) || 0;
+                knockarooState.doors[idx].openedBy = rd.openedBy ? String(rd.openedBy) : "";
+              }
+            });
+          }
+          if (typeof renderKnockarooTurnBanner === "function") renderKnockarooTurnBanner();
+          boardNeedsFullRerender = true;
+        }
+
         // 2b. Sync Spinaroo! 4x4 board, active turn, claimed cards & winner state
         if (roomData.spinaroo && typeof isSpinarooActive === "function" && isSpinarooActive()) {
           var sp = roomData.spinaroo;
@@ -51375,11 +51445,12 @@
           }
         }
 
-        // 4. Sync timerEndTime
+        // 4. Sync timer (clock-skew safe using timerRemainingMs)
         syncRemoteTimerFromEndTime(
           Number(roomData.timerEndTime) || 0,
           Boolean(roomData.timerRunning),
-          Number(roomData.timerDuration) || bombDuration
+          Number(roomData.timerDuration) || bombDuration,
+          (typeof roomData.timerRemainingMs === "number") ? roomData.timerRemainingMs : undefined
         );
 
         // 5. Sync Round-End Parade / Final Winner Modal & Pick Round Winner Modal
@@ -51424,6 +51495,31 @@
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
         updateOnlineRoomUI(roomData);
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+
+        // Auto-open Next-Player modal on the active online player's device when turn transitions to them
+        var winOpenNow = Boolean(remoteWinEl && !remoteWinEl.classList.contains("hidden"));
+        var rwOpenNow = Boolean(remoteRwEl && !remoteRwEl.classList.contains("hidden"));
+        if (!winOpenNow && !rwOpenNow && gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2 && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+          var turnNowP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
+          var activeKeyNow = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
+          var turnPromptKey = activeKeyNow + ":" + (gameState.currentRound || 1) + ":" + (turnNowP ? (turnNowP.uid || turnNowP.name) : "");
+          if (turnPromptKey !== state.lastOnlineTurnPromptKey) {
+            var anyPassOpen = ["universal-pass-play-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal"].some(function(pid) {
+              var pel = document.getElementById(pid);
+              return Boolean(pel && !pel.classList.contains("hidden"));
+            });
+            if (!anyPassOpen) {
+              state.lastOnlineTurnPromptKey = turnPromptKey;
+              if (activeKeyNow === "mazaroo" && typeof openMazarooPassPlayModal === "function") {
+                openMazarooPassPlayModal();
+              } else if (activeKeyNow === "bouncaroo" && typeof openBouncarooPassPlayModal === "function") {
+                openBouncarooPassPlayModal();
+              } else if (typeof openUniversalPassPlayModal === "function") {
+                openUniversalPassPlayModal(activeKeyNow);
+              }
+            }
+          }
+        }
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
 
         // Pop the Pass & Play / Your Turn modal on the newly active player's device when turn advances to them
@@ -51458,9 +51554,15 @@
       var hostBtn = document.getElementById("online-host-btn");
       if (hostBtn) hostBtn.disabled = true;
       try {
+        if (!gameState.enabled) {
+          gameState.enabled = true;
+          saveGameState();
+          if (typeof updateGameModeUI === "function") updateGameModeUI();
+        }
         var preState = getOnlineRoomState();
         preState.playersMap = {};
         preState.lastSyncedHash = "";
+        preState.lastOnlineTurnPromptKey = "";
         if (typeof spinarooState === "object") {
           spinarooState.cells = [];
           spinarooState.players = [];
@@ -51527,9 +51629,15 @@
       var joinBtn = document.getElementById("online-join-btn");
       if (joinBtn) joinBtn.disabled = true;
       try {
+        if (!gameState.enabled) {
+          gameState.enabled = true;
+          saveGameState();
+          if (typeof updateGameModeUI === "function") updateGameModeUI();
+        }
         var preJoinState = getOnlineRoomState();
         preJoinState.playersMap = {};
         preJoinState.lastSyncedHash = "";
+        preJoinState.lastOnlineTurnPromptKey = "";
         if (typeof spinarooState === "object") {
           spinarooState.cells = [];
           spinarooState.players = [];
@@ -51572,6 +51680,8 @@
       state.playersMap = {};
       state.lastSyncedHash = "";
       state.lastSeenGameStartedAt = 0;
+      state.lastOnlineTurnPromptKey = "";
+      state.lastSyncedRemoteTimerEndTime = 0;
       updateOnlineRoomUI(null);
       if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
       if (!kickedByHost && typeof showToast === "function") showToast("Returned to single-device play.", "info");
