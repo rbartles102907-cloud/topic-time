@@ -32056,7 +32056,7 @@
     var BASKAROO_CW = 860;
     var BASKAROO_CH = 455;
     var BASKAROO_FLOOR_Y = 398;
-    var BASKAROO_SHOOTER_X = 118;
+    var BASKAROO_SHOOTER_X = 64;
     var BASKAROO_BALL_R = 18;
     var BASKAROO_JERSEY_COLORS = [
       { main: "#f97316", trim: "#fde047", text: "#0f172a" },
@@ -32094,11 +32094,13 @@
       pads: [],
       hazards: [],
       flipCards: [],
+      bonusHoops: [],
       spectators: [],
       particles: [],
       trailParticles: [],
       confetti: [],
       popups: [],
+      scoreFlash: null,
       crowdMood: "idle", // "idle" | "cheer" | "sad"
       bonusMult: 1,
       trampolineHit: false,
@@ -32249,7 +32251,9 @@
         moveSpeed: o.moveSpeed || 1.4,
         phase: o.phase || 0,
         isSeeSaw: Boolean(o.isSeeSaw),
-        bounce: o.bounce || 0.94,
+        bounce: o.bounce || 1.32,
+        flexAmp: 0,
+        flexPhase: 0,
         color: color || "#38bdf8",
         label: label || "TILT BANK",
         x1: cx - Math.cos(baseRad) * halfLen,
@@ -32270,6 +32274,7 @@
       var pads = [];
       var hazards = [];
       var flipCards = [];
+      var bonusHoops = [];
       var trickPrompt = "";
       var name = "Standard Moving Hoop";
 
@@ -32283,14 +32288,14 @@
         name = "Single Tilt & Trampoline";
         hoop.moveAmp = 20;
         hoop.moveSpeed = 1.25;
-        pads.push({ x: 375, y: BASKAROO_FLOOR_Y - 12, w: 108, h: 16, boostY: -760, color: "#10b981", compress: 0 });
+        pads.push({ x: 375, y: BASKAROO_FLOOR_Y - 12, w: 108, h: 16, boostY: -1040, color: "#10b981", compress: 0 });
         walls.push(makeBaskarooTiltingWall(555, 152, 74, 16, "#38bdf8", "TILT BANK", { tiltAmpDeg: 10, tiltSpeed: 1.5, isSeeSaw: true }));
       } else if (rIdx === 2) {
         // Round 3: Twin tilting shelves + small trampoline + moving hoop
         name = "Twin Tilt & Trampoline";
         hoop.moveAmp = 24;
         hoop.moveSpeed = 1.4;
-        pads.push({ x: 350, y: BASKAROO_FLOOR_Y - 12, w: 106, h: 16, boostY: -760, color: "#22d3ee", compress: 0 });
+        pads.push({ x: 350, y: BASKAROO_FLOOR_Y - 12, w: 106, h: 16, boostY: -1040, color: "#22d3ee", compress: 0 });
         walls.push(makeBaskarooTiltingWall(390, 154, 62, 15, "#22d3ee", "TILT 1", { tiltAmpDeg: 14, tiltSpeed: 1.8, isSeeSaw: true }));
         walls.push(makeBaskarooTiltingWall(590, 256, 64, -14, "#f472b6", "TILT 2", { tiltAmpDeg: 14, tiltSpeed: 2.0, moveAmpY: 14, isSeeSaw: true, phase: 1.2 }));
       } else if (rIdx === 3) {
@@ -32298,7 +32303,7 @@
         name = "Bomb Debut & Tilt Banks";
         hoop.moveAmp = 26;
         hoop.moveSpeed = 1.5;
-        pads.push({ x: 405, y: BASKAROO_FLOOR_Y - 12, w: 104, h: 16, boostY: -770, color: "#f97316", compress: 0 });
+        pads.push({ x: 405, y: BASKAROO_FLOOR_Y - 12, w: 104, h: 16, boostY: -1060, color: "#f97316", compress: 0 });
         walls.push(makeBaskarooTiltingWall(540, 140, 68, 15, "#34d399", "TILT BANK", { tiltAmpDeg: 14, tiltSpeed: 1.9, moveAmpX: 20, isSeeSaw: true }));
         bumpers.push({ x: 455, y: 266, r: 23, color: "#f43f5e", boost: 1.12 });
         bumpers.push({ x: 615, y: 292, r: 22, color: "#facc15", boost: 1.1 });
@@ -32309,7 +32314,7 @@
         var s2 = ((rIdx * 61 + 29) % 100) / 100;
         var s3 = ((rIdx * 83 + 7) % 100) / 100;
         var padX = 290 + Math.round(s1 * 230);
-        pads.push({ x: padX, y: BASKAROO_FLOOR_Y - 12, w: 96 + Math.round(s2 * 26), h: 16, boostY: -760 - Math.round(s3 * 55), color: theme % 2 === 0 ? "#10b981" : "#38bdf8", compress: 0, isBonusPad: (theme === 0) });
+        pads.push({ x: padX, y: BASKAROO_FLOOR_Y - 12, w: 96 + Math.round(s2 * 26), h: 16, boostY: -1040 - Math.round(s3 * 80), color: theme % 2 === 0 ? "#10b981" : "#38bdf8", compress: 0, isBonusPad: (theme === 0) });
 
         hoop.moveAmp = 20 + Math.round(s2 * 26);
         hoop.moveSpeed = 1.25 + s1 * 0.95;
@@ -32346,6 +32351,87 @@
         }
       }
 
+      // Bonus Hoops from different angles (fire, ice, electric, rainbow, gold) sliding back & forth (moderate Rounds 1-3, faster after Round 3!)
+      var ringThemes = ["fire", "ice", "electric", "rainbow", "gold"];
+      var theme0 = ringThemes[rIdx % ringThemes.length];
+      var theme1 = ringThemes[(rIdx + 1) % ringThemes.length];
+      var theme2 = ringThemes[(rIdx + 2) % ringThemes.length];
+      var themeColors = { fire: "#fb923c", ice: "#67e8f9", electric: "#38bdf8", rainbow: "#f472b6", gold: "#facc15" };
+      var ringBaseSpd = (rIdx <= 2)
+        ? (1.15 + rIdx * 0.14)
+        : (2.05 + Math.min(1.85, (rIdx - 2) * 0.24));
+      var bh0X = 365 + ((rIdx * 37) % 110);
+      var bh0Y = 76;
+      bonusHoops.push({
+        x: bh0X,
+        y: bh0Y,
+        baseX: bh0X,
+        baseY: bh0Y,
+        moveAmpX: 74,
+        moveAmpY: 0,
+        moveSpeed: ringBaseSpd,
+        phase: rIdx * 0.7,
+        velX: 0,
+        velY: 0,
+        r: 22,
+        pts: 750,
+        ringStyle: theme0,
+        color: themeColors[theme0] || "#38bdf8",
+        orient: "ceiling",
+        hitCooldown: 0,
+        burstTimer: 0,
+        netSwing: 0
+      });
+      var bh1X = (rIdx % 2 === 0) ? 108 : 684;
+      var bh1Y = 175;
+      bonusHoops.push({
+        x: bh1X,
+        y: bh1Y,
+        baseX: bh1X,
+        baseY: bh1Y,
+        moveAmpX: 0,
+        moveAmpY: 56,
+        moveSpeed: ringBaseSpd * 1.08,
+        phase: 1.4 + rIdx * 0.5,
+        velX: 0,
+        velY: 0,
+        r: 22,
+        pts: 500,
+        ringStyle: theme1,
+        color: themeColors[theme1] || "#f472b6",
+        orient: (rIdx % 2 === 0) ? "side-left" : "side-right",
+        hitCooldown: 0,
+        burstTimer: 0,
+        netSwing: 0
+      });
+      if (bumpers.length > 0) {
+        var b0 = bumpers[0];
+        var bh2X = Math.min(BASKAROO_CW - 120, b0.x + b0.r + 24);
+        var bh2Y = Math.max(95, b0.y - 16);
+        bonusHoops.push({
+          x: bh2X,
+          y: bh2Y,
+          baseX: bh2X,
+          baseY: bh2Y,
+          moveAmpX: 28,
+          moveAmpY: 24,
+          moveSpeed: ringBaseSpd * 1.15,
+          phase: 2.3 + rIdx * 0.6,
+          velX: 0,
+          velY: 0,
+          r: 20,
+          pts: theme2 === "gold" ? 1250 : 1000,
+          ringStyle: theme2,
+          color: themeColors[theme2] || "#facc15",
+          orient: "bomb-side",
+          anchorX: b0.x,
+          anchorY: b0.y,
+          hitCooldown: 0,
+          burstTimer: 0,
+          netSwing: 0
+        });
+      }
+
       baskarooState.courseName = name;
       baskarooState.trickPrompt = trickPrompt;
       baskarooState.hoop = hoop;
@@ -32355,6 +32441,7 @@
       baskarooState.pads = pads;
       baskarooState.hazards = hazards;
       baskarooState.flipCards = flipCards;
+      baskarooState.bonusHoops = bonusHoops;
     }
 
     function initBaskarooSpectators() {
@@ -32551,6 +32638,7 @@
       baskarooState.trailParticles = [];
       baskarooState.confetti = [];
       baskarooState.popups = [];
+      baskarooState.scoreFlash = null;
       var p0 = baskarooState.players[0];
       baskarooState.commentaryText = "🏀 " + (p0 ? p0.name : "Player 1") + " (" + baskarooState.shotClockLimit + "s)";
       buildBaskarooCourse(gameState.enabled ? gameState.currentRound : ((baskarooState.courseIdx + 1) || 1));
@@ -32691,6 +32779,15 @@
       }
     }
 
+    function triggerBaskarooScoreFlash(ptsDelta, totalPts, isBonus) {
+      baskarooState.scoreFlash = {
+        deltaText: Number(ptsDelta || 0).toLocaleString() + (isBonus ? " BONUS!" : " PTS!"),
+        totalText: Number(totalPts || 0).toLocaleString() + " PTS TOTAL!",
+        life: 2.2,
+        maxLife: 2.2
+      };
+    }
+
     function finishBaskarooShotAttempt(outcomeKind) {
       if (baskarooState.phase === "settled" || baskarooState.phase === "round_done") return;
       baskarooState.phase = "settled";
@@ -32707,17 +32804,22 @@
         spawnBaskarooConfetti(baskarooState.hoop.x, baskarooState.hoop.y);
         baskarooState.popups.push({ x: baskarooState.hoop.x, y: baskarooState.hoop.y - 34, text: "+" + pts.toLocaleString() + " PTS!", color: "#34d399", life: 1.9 });
         baskarooState.commentaryText = "🔥 " + curP.name + " +" + pts.toLocaleString() + " PTS!";
+        curP.score = (curP.score || 0) + pts;
+        var flashTotal = curP.score;
         if (gameState.enabled) {
           var rec = (typeof findPlayerRecordByName === "function") ? findPlayerRecordByName(curP.name) : null;
           if (rec && rec.player) {
             rec.player.points = (parseInt(rec.player.points, 10) || 0) + pts;
+            flashTotal = rec.player.points;
           } else {
             sessionScores.push({ name: curP.name, points: pts, characterIdx: curP.characterIdx, outfitId: curP.outfitId });
+            flashTotal = pts;
           }
           sessionScores.sort(function(a, b) { return (parseInt(b.points, 10) || 0) - (parseInt(a.points, 10) || 0); });
           try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
           renderLeaderboardTicker();
         }
+        triggerBaskarooScoreFlash(pts, flashTotal, false);
       } else if (outcomeKind === "buzzer") {
         baskarooState.crowdMood = "sad";
         playBaskarooSound("buzzer");
@@ -32896,6 +32998,58 @@
         wl.y1 = wl.cy - Math.sin(wl.angle) * wl.halfLen;
         wl.x2 = wl.cx + Math.cos(wl.angle) * wl.halfLen;
         wl.y2 = wl.cy + Math.sin(wl.angle) * wl.halfLen;
+        if (wl.flexAmp > 0.05) {
+          wl.flexAmp *= Math.pow(0.015, dt);
+          wl.flexPhase += dt * 32;
+        } else {
+          wl.flexAmp = 0;
+        }
+      }
+
+      // Slide bonus hoops smoothly back and forth & emit flowy gravity-directed additive trails
+      var bHoopsEmit = baskarooState.bonusHoops || [];
+      var ringTrailPalMap = {
+        fire: ["#ffffff", "#ffea00", "#ff7b00", "#ff2a00"],
+        ice: ["#ffffff", "#e0f2fe", "#7dd3fc", "#0284c7"],
+        electric: ["#ffffff", "#e0f2fe", "#38bdf8", "#818cf8"],
+        rainbow: ["#ffffff", "#f43f5e", "#facc15", "#34d399", "#38bdf8", "#c084fc"],
+        gold: ["#ffffff", "#fef08a", "#facc15", "#f59e0b"]
+      };
+      for (var rei = 0; rei < bHoopsEmit.length; rei++) {
+        var rEmit = bHoopsEmit[rei];
+        var prevBx = rEmit.x;
+        var prevBy = rEmit.y;
+        if (rEmit.moveAmpX) {
+          rEmit.x = rEmit.baseX + Math.sin(tNow * (rEmit.moveSpeed || 1.2) + (rEmit.phase || 0)) * rEmit.moveAmpX;
+        }
+        if (rEmit.moveAmpY) {
+          rEmit.y = rEmit.baseY + Math.sin(tNow * (rEmit.moveSpeed || 1.2) + (rEmit.phase || 0)) * rEmit.moveAmpY;
+        }
+        rEmit.velX = (rEmit.x - prevBx) / Math.max(0.001, dt);
+        rEmit.velY = (rEmit.y - prevBy) / Math.max(0.001, dt);
+        if (rEmit.burstTimer > 0) continue;
+        var rPal = ringTrailPalMap[rEmit.ringStyle || "gold"] || ringTrailPalMap.gold;
+        var partGrav = rEmit.ringStyle === "fire" ? -85 : (rEmit.ringStyle === "ice" ? 135 : 55);
+        var baseDriftY = rEmit.ringStyle === "fire" ? -32 : (rEmit.ringStyle === "ice" ? 28 : 14);
+        for (var rpi = 0; rpi < 2; rpi++) {
+          var rAng = Math.random() * Math.PI * 2;
+          var rx = rEmit.x + Math.cos(rAng) * rEmit.r;
+          var ry = rEmit.y + Math.sin(rAng) * rEmit.r;
+          baskarooState.trailParticles.push({
+            x: rx,
+            y: ry,
+            vx: -rEmit.velX * 0.28 + (Math.random() - 0.5) * 18,
+            vy: -rEmit.velY * 0.28 + baseDriftY + (Math.random() - 0.5) * 14,
+            grav: partGrav,
+            size: Math.random() * 8 + 4.5,
+            color: rPal[Math.floor(Math.random() * rPal.length)],
+            alpha: 0.92,
+            decay: 1.45
+          });
+        }
+      }
+      if (baskarooState.trailParticles.length > 320) {
+        baskarooState.trailParticles.splice(0, baskarooState.trailParticles.length - 320);
       }
 
       // Shot clock countdown during aiming
@@ -32956,40 +33110,43 @@
         }
         if (ball.y - curBallR < 14) {
           ball.y = 14 + curBallR;
-          ball.vy = Math.abs(ball.vy) * 0.82;
-          playBaskarooSound("bounce");
+          ball.vy = Math.max(280, Math.abs(ball.vy) * 1.12 + 80);
+          ball.bounceCount += 1;
+          playBaskarooSound("bumper");
+          spawnBaskarooBurst(ball.x, 16, "#38bdf8", 8);
         }
         if (ball.y + curBallR > BASKAROO_FLOOR_Y) {
           ball.y = BASKAROO_FLOOR_Y - curBallR;
-          var floorRest = (curSkin === "slime") ? 0.86 : 0.68;
-          var floorFric = (curSkin === "ice") ? 0.992 : 0.88;
-          if (Math.abs(ball.vy) > 95) {
-            ball.vy = -Math.abs(ball.vy) * floorRest;
-            ball.vx *= floorFric;
-            ball.bounceCount += 1;
-            playBaskarooSound("bounce");
+          // Entire court floor is bouncy rubber-court material that builds playful momentum!
+          ball.vy = -Math.max(460, Math.min(920, Math.abs(ball.vy) * 1.08 + 150));
+          if (Math.abs(ball.vx) < 160) {
+            ball.vx = (ball.vx >= 0 ? 1 : -1) * Math.max(180, Math.abs(ball.vx) * 1.25 + 60);
           } else {
-            ball.vy = 0;
-            ball.vx *= (curSkin === "ice" ? 0.988 : 0.82);
+            ball.vx *= (curSkin === "ice" ? 1.04 : 1.01);
           }
+          ball.bounceCount += 1;
+          playBaskarooSound("bumper");
+          spawnBaskarooBurst(ball.x, BASKAROO_FLOOR_Y, "#22d3ee", 10);
         }
 
-        // Trampoline bounce pads (big spring bounce + 2x trick bonus!)
+        // Trampoline bounce pads (super-bouncy launch + 2x trick bonus!)
         for (var pi = 0; pi < baskarooState.pads.length; pi++) {
           var pad = baskarooState.pads[pi];
-          pad.compress = Math.max(0, (pad.compress || 0) - dt * 5);
-          if (ball.x >= pad.x - 6 && ball.x <= pad.x + pad.w + 6 && ball.y + BASKAROO_BALL_R >= pad.y - 6 && ball.vy > 0) {
-            ball.y = pad.y - 6 - BASKAROO_BALL_R;
-            ball.vy = pad.boostY;
-            ball.vx *= 1.08;
+          pad.compress = Math.max(0, (pad.compress || 0) - dt * 4.5);
+          if (ball.x >= pad.x - 8 && ball.x <= pad.x + pad.w + 8 && ball.y + curBallR >= pad.y - 8 && ball.vy > 0) {
+            ball.y = pad.y - 8 - curBallR;
+            ball.vy = Math.max(-1180, Math.min(pad.boostY, -Math.abs(ball.vy) * 1.35 - 320));
+            ball.vx *= 1.12;
             pad.compress = 1;
             if (!baskarooState.trampolineHit && pad.isBonusPad) {
               baskarooState.trampolineHit = true;
               baskarooState.bonusMult = Math.min(3, (baskarooState.bonusMult || 1) + 1);
-              baskarooState.popups.push({ x: pad.x + pad.w * 0.5, y: pad.y - 24, text: "🌀 2X BOUNCE!", color: "#34d399", life: 1.4 });
+              baskarooState.popups.push({ x: pad.x + pad.w * 0.5, y: pad.y - 26, text: "🌀 2X MEGA BOUNCE!", color: "#34d399", life: 1.4 });
+            } else {
+              baskarooState.popups.push({ x: pad.x + pad.w * 0.5, y: pad.y - 24, text: "🚀 MEGA BOUNCE!", color: "#fde047", life: 1.1 });
             }
             playBaskarooSound("bumper");
-            spawnBaskarooBurst(ball.x, pad.y, pad.color, 12);
+            spawnBaskarooBurst(ball.x, pad.y, pad.color, 18);
           }
         }
 
@@ -33027,17 +33184,19 @@
           }
         }
 
-        // Angled & tilting bank-shot ledges (impact tilts see-saw ledges dynamically!)
+        // Angled & tilting 3D rubber-band bank-shot bars (very bouncy + dynamic twang!)
         for (var wi = 0; wi < baskarooState.walls.length; wi++) {
           var w = baskarooState.walls[wi];
-          if (collideBaskarooSegment(ball, w.x1, w.y1, w.x2, w.y2, 6, w.bounce)) {
+          if (collideBaskarooSegment(ball, w.x1, w.y1, w.x2, w.y2, 8, w.bounce)) {
             if (w.isSeeSaw) {
               var hitSide = (ball.x - w.cx) / Math.max(10, w.halfLen);
-              w.angVel += Math.max(-1.6, Math.min(1.6, hitSide * 2.2));
+              w.angVel += Math.max(-2.0, Math.min(2.0, hitSide * 2.6));
             }
+            w.flexAmp = 15;
+            w.flexPhase = 0;
             ball.bounceCount += 1;
             playBaskarooSound("bumper");
-            spawnBaskarooBurst(ball.x, ball.y, w.color, 8);
+            spawnBaskarooBurst(ball.x, ball.y, w.color, 12);
           }
         }
 
@@ -33114,6 +33273,81 @@
           }
         }
 
+        // Bonus Hoops (fire, ice, electric, rainbow, gold) — dramatic ring burst & points fanfare without ending the shot!
+        var bHoops = baskarooState.bonusHoops || [];
+        for (var bhi = 0; bhi < bHoops.length; bhi++) {
+          var bh = bHoops[bhi];
+          if (bh.hitCooldown > 0) bh.hitCooldown = Math.max(0, bh.hitCooldown - dt);
+          if (bh.burstTimer > 0) bh.burstTimer = Math.max(0, bh.burstTimer - dt);
+          bh.netSwing = (bh.netSwing || 0) * Math.pow(0.08, dt);
+          if (bh.hitCooldown <= 0 && Math.hypot(ball.x - bh.x, ball.y - bh.y) < bh.r + curBallR * 0.55) {
+            bh.hitCooldown = 1.3;
+            bh.burstTimer = 0.75;
+            bh.netSwing = 1.0;
+            baskarooState.crowdMood = "cheer";
+            playBaskarooSound("swish");
+            playBaskarooSound("bumper");
+            var rSt = bh.ringStyle || "gold";
+            var burstPal = rSt === "fire" ? ["#ff2a00", "#ff7b00", "#fde047", "#ffffff"]
+              : rSt === "ice" ? ["#e0f2fe", "#67e8f9", "#38bdf8", "#ffffff"]
+              : rSt === "electric" ? ["#38bdf8", "#818cf8", "#e0f2fe", "#ffffff"]
+              : rSt === "rainbow" ? ["#f43f5e", "#facc15", "#34d399", "#38bdf8", "#c084fc"]
+              : ["#fef08a", "#facc15", "#f59e0b", "#ffffff"];
+            for (var bpi = 0; bpi < 28; bpi++) {
+              var bAng = (Math.PI * 2 * bpi) / 28 + Math.random() * 0.25;
+              var bSpd = 120 + Math.random() * 240;
+              baskarooState.particles.push({
+                x: bh.x,
+                y: bh.y,
+                vx: Math.cos(bAng) * bSpd,
+                vy: Math.sin(bAng) * bSpd - 60,
+                r: 3 + Math.random() * 4.5,
+                color: burstPal[bpi % burstPal.length],
+                life: 0.65 + Math.random() * 0.45
+              });
+            }
+            for (var bci = 0; bci < 18; bci++) {
+              baskarooState.confetti.push({
+                x: bh.x + (Math.random() - 0.5) * 18,
+                y: bh.y + (Math.random() - 0.5) * 18,
+                vx: (Math.random() - 0.5) * 320,
+                vy: -140 - Math.random() * 220,
+                w: 6 + Math.random() * 5,
+                h: 4 + Math.random() * 4,
+                rot: Math.random() * Math.PI * 2,
+                vrot: (Math.random() - 0.5) * 12,
+                color: burstPal[bci % burstPal.length],
+                life: 1.1 + Math.random() * 0.5
+              });
+            }
+            var activeP = baskarooState.players[baskarooState.currentTurnIdx];
+            var bonusFlashTotal = bh.pts;
+            if (activeP) {
+              activeP.score = (activeP.score || 0) + bh.pts;
+              bonusFlashTotal = activeP.score;
+              if (Array.isArray(sessionScores)) {
+                var sMatch = sessionScores.find(function(sp) {
+                  return sp && ((activeP.uid && sp.uid === activeP.uid) || String(sp.name || "").trim() === String(activeP.name || "").trim());
+                });
+                if (sMatch) {
+                  sMatch.points = (parseInt(sMatch.points, 10) || 0) + bh.pts;
+                  bonusFlashTotal = sMatch.points;
+                  try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+                  if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+                }
+              }
+            }
+            triggerBaskarooScoreFlash(bh.pts, bonusFlashTotal, true);
+            var fanfareMsg = rSt === "fire" ? ("🔥 +" + bh.pts + " FIRE BURST!")
+              : rSt === "ice" ? ("❄️ +" + bh.pts + " ICE SHATTER!")
+              : rSt === "electric" ? ("⚡ +" + bh.pts + " ZAP BONUS!")
+              : rSt === "rainbow" ? ("🌈 +" + bh.pts + " PRISM POP!")
+              : ("👑 +" + bh.pts + " JACKPOT!");
+            baskarooState.popups.push({ x: bh.x, y: bh.y - 24, text: fanfareMsg, color: burstPal[1] || bh.color, life: 1.5, scale: 1.4 });
+            if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooBonusHoop");
+          }
+        }
+
         // Swish / Basket Score Detection!
         if (!ball.scored && ball.vy > 0 && prevY <= hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < hoop.rimR - 4) {
           ball.scored = true;
@@ -33121,9 +33355,8 @@
           finishBaskarooShotAttempt("scored");
         }
 
-        // Settle detection when ball stops rolling or flies out of time
-        var speedMag = Math.hypot(ball.vx, ball.vy);
-        if (!ball.scored && (ball.flightTime > 5.2 || (ball.flightTime > 0.9 && ball.y >= BASKAROO_FLOOR_Y - BASKAROO_BALL_R - 2 && speedMag < 45))) {
+        // Keep floor & ceiling bouncing for the full ball flight timer (6.8s)
+        if (!ball.scored && ball.flightTime > 6.8) {
           finishBaskarooShotAttempt("miss");
         }
       } else if (baskarooState.phase === "settled") {
@@ -33147,6 +33380,7 @@
       var shrinkPow = Math.pow(0.96, dt * 60);
       for (var tpi2 = tpArr.length - 1; tpi2 >= 0; tpi2--) {
         var tp = tpArr[tpi2];
+        if (tp.grav) tp.vy += tp.grav * dt;
         tp.x += tp.vx * dt;
         tp.y += tp.vy * dt;
         tp.size *= shrinkPow;
@@ -33177,6 +33411,10 @@
         pop.life -= dt;
         pop.y -= 26 * dt;
         if (pop.life <= 0) baskarooState.popups.splice(uii, 1);
+      }
+      if (baskarooState.scoreFlash) {
+        baskarooState.scoreFlash.life -= dt;
+        if (baskarooState.scoreFlash.life <= 0) baskarooState.scoreFlash = null;
       }
     }
 
@@ -33219,21 +33457,22 @@
         }
       }
 
-      // Crisp Nameplate Pill cleanly above chosen character
-      ctx.font = "900 10px 'Plus Jakarta Sans', sans-serif";
+      // Crisp Nameplate Pill cleanly above chosen character (2x size for easy reading)
+      ctx.font = "900 20px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
       var labelTxt = String(p.name || "Player").slice(0, 11);
-      var pillW = Math.max(46, ctx.measureText(labelTxt).width + 14);
-      var pillY = -topH - 18;
+      var pillW = Math.max(82, ctx.measureText(labelTxt).width + 24);
+      var pillH = 28;
+      var pillY = -topH - 32;
       ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
       ctx.strokeStyle = "#fde047";
-      ctx.lineWidth = 1.6;
+      ctx.lineWidth = 2.2;
       ctx.beginPath();
-      ctx.roundRect(-pillW * 0.5, pillY, pillW, 16, 8);
+      ctx.roundRect(-pillW * 0.5, pillY, pillW, pillH, 12);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = "#fde047";
-      ctx.fillText(labelTxt, 0, pillY + 11.5);
+      ctx.fillText(labelTxt, 0, pillY + 21);
 
       ctx.restore();
     }
@@ -33635,18 +33874,33 @@
       }
       ctx.restore();
 
-      // 4. Hardwood Basketball Court Floor
+      // Bouncy Ceiling Bumper Strip
+      ctx.save();
+      ctx.fillStyle = "rgba(56, 189, 248, 0.25)";
+      ctx.fillRect(0, 0, W, 14);
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 14); ctx.lineTo(W, 14); ctx.stroke();
+      ctx.restore();
+
+      // 4. Bouncy Rubberized Hardwood Basketball Court Floor
       var courtG = ctx.createLinearGradient(0, BASKAROO_FLOOR_Y, 0, H);
       courtG.addColorStop(0, "#d97706");
       courtG.addColorStop(0.35, "#b45309");
       courtG.addColorStop(1, "#78350f");
       ctx.fillStyle = courtG;
       ctx.fillRect(0, BASKAROO_FLOOR_Y, W, H - BASKAROO_FLOOR_Y);
-      ctx.strokeStyle = "rgba(254, 243, 199, 0.7)";
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(0, BASKAROO_FLOOR_Y);
       ctx.lineTo(W, BASKAROO_FLOOR_Y);
+      ctx.stroke();
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.8)";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, BASKAROO_FLOOR_Y - 1.5);
+      ctx.lineTo(W, BASKAROO_FLOOR_Y - 1.5);
       ctx.stroke();
 
       // Stylish FlipChatPlay.com Court Center Emblem (centered cleanly inside badge!)
@@ -33673,7 +33927,94 @@
       ctx.fillStyle = "#fde047";
       ctx.font = "900 13.5px 'Plus Jakarta Sans', system-ui, sans-serif";
       ctx.fillText("🏀  FLIPCHATPLAY.COM  🏀", W * 0.5, badgeY + 22);
+
+      // 3D "ROUND #" Floor Text to the right of the FlipChatPlay shape (black inner fill, #fde047 border)
+      var floorRoundNum = gameState.enabled ? (Number(gameState.currentRound) || 1) : ((Number(baskarooState.courseIdx) || 0) + 1);
+      var floorRoundText = "ROUND " + floorRoundNum;
+      var roundTextX = badgeX + badgeW + (W - (badgeX + badgeW)) * 0.5;
+      var roundTextY = badgeY + 24;
+      ctx.font = "900 21px 'Orbitron', 'Plus Jakarta Sans', system-ui, sans-serif";
+      ctx.lineJoin = "round";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(2, 6, 23, 0.78)";
+      ctx.fillText(floorRoundText, roundTextX + 3, roundTextY + 3);
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 4.5;
+      ctx.strokeText(floorRoundText, roundTextX, roundTextY);
+      ctx.fillStyle = "#000000";
+      ctx.fillText(floorRoundText, roundTextX, roundTextY);
       ctx.restore();
+
+      // Bonus Hoops (fire, ice, electric, rainbow, gold) with animated style aura & dramatic burst shockwaves
+      var bHoopsDraw = baskarooState.bonusHoops || [];
+      for (var bhdi = 0; bhdi < bHoopsDraw.length; bhdi++) {
+        var bhd = bHoopsDraw[bhdi];
+        var bSt = bhd.ringStyle || "gold";
+        ctx.save();
+        // Connector bracket
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        if (bhd.orient === "ceiling") {
+          ctx.moveTo(bhd.x, 14); ctx.lineTo(bhd.x, bhd.y - bhd.r + 2);
+        } else if (bhd.orient === "side-left") {
+          ctx.moveTo(16, bhd.y); ctx.lineTo(bhd.x - bhd.r + 2, bhd.y);
+        } else if (bhd.orient === "side-right") {
+          ctx.moveTo(W - 16, bhd.y); ctx.lineTo(bhd.x + bhd.r - 2, bhd.y);
+        } else if (bhd.orient === "bomb-side" && typeof bhd.anchorX === "number") {
+          ctx.moveTo(bhd.anchorX, bhd.anchorY); ctx.lineTo(bhd.x, bhd.y);
+        }
+        ctx.stroke();
+
+        if (bhd.burstTimer > 0) {
+          // Dramatic Ring Burst Shockwaves & Flying Shards!
+          var prog = 1 - (bhd.burstTimer / 0.75);
+          ctx.globalAlpha = Math.max(0, 1 - prog);
+          ctx.strokeStyle = bhd.color;
+          ctx.lineWidth = 5 * (1 - prog * 0.6);
+          ctx.beginPath(); ctx.arc(bhd.x, bhd.y, bhd.r + prog * 48, 0, Math.PI * 2); ctx.stroke();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 3 * (1 - prog * 0.7);
+          ctx.beginPath(); ctx.arc(bhd.x, bhd.y, bhd.r * 0.7 + prog * 30, 0, Math.PI * 2); ctx.stroke();
+          for (var sh = 0; sh < 8; sh++) {
+            var sAng = (Math.PI * 2 * sh) / 8 + prog * 1.4;
+            var sDist = bhd.r + prog * 40;
+            ctx.fillStyle = sh % 2 === 0 ? bhd.color : "#fef08a";
+            ctx.beginPath();
+            ctx.arc(bhd.x + Math.cos(sAng) * sDist, bhd.y + Math.sin(sAng) * sDist, 4 * (1 - prog), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+          continue;
+        }
+
+        // Swaying mini net (flowy fire/ice/electric/rainbow/gold particles are emitted live in stepBaskarooLoop)
+        var sw = (bhd.netSwing || 0) * 6;
+        ctx.strokeStyle = "rgba(248, 250, 252, 0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.moveTo(bhd.x - bhd.r + 4, bhd.y + 2); ctx.lineTo(bhd.x - bhd.r * 0.55 + sw, bhd.y + 18);
+        ctx.lineTo(bhd.x + bhd.r * 0.55 + sw, bhd.y + 18); ctx.lineTo(bhd.x + bhd.r - 4, bhd.y + 2);
+        ctx.stroke();
+
+        // Styled 3D Bonus Rim
+        var rimCol = bSt === "rainbow"
+          ? ("hsl(" + Math.round((tNow * 140) % 360) + ", 90%, 62%)")
+          : bhd.color;
+        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+        ctx.strokeStyle = rimCol;
+        ctx.lineWidth = 4.5;
+        ctx.shadowColor = rimCol;
+        ctx.shadowBlur = 10;
+        ctx.beginPath(); ctx.arc(bhd.x, bhd.y, bhd.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 9.5px sans-serif";
+        var iconTxt = bSt === "fire" ? "🔥" : (bSt === "ice" ? "❄️" : (bSt === "electric" ? "⚡" : (bSt === "rainbow" ? "🌈" : "👑")));
+        ctx.fillText(iconTxt + "+" + bhd.pts, bhd.x, bhd.y + 3.5);
+        ctx.restore();
+      }
 
       // 5. Mini-Golf Obstacles (Small Trampoline, Bank Walls, Spinners, Flip Cards, Hazards, Bombs)
       for (var pi = 0; pi < baskarooState.pads.length; pi++) {
@@ -33751,18 +34092,41 @@
         ctx.restore();
       }
 
+      // 3D Thick Bouncy Rubber-Band Bars (tilting, moving, and still)
       for (var wi = 0; wi < baskarooState.walls.length; wi++) {
         var w = baskarooState.walls[wi];
-        ctx.strokeStyle = "#020617";
-        ctx.lineWidth = 14;
+        var flexOff = (w.flexAmp || 0) * Math.sin(w.flexPhase || 0);
+        var nx = -Math.sin(w.angle);
+        var ny = Math.cos(w.angle);
+        var ctrlX = w.cx + nx * flexOff;
+        var ctrlY = w.cy + ny * flexOff;
+        ctx.save();
         ctx.lineCap = "round";
-        ctx.beginPath(); ctx.moveTo(w.x1, w.y1 + 2); ctx.lineTo(w.x2, w.y2 + 2); ctx.stroke();
+        // 3D drop shadow
+        ctx.strokeStyle = "rgba(2, 6, 23, 0.72)";
+        ctx.lineWidth = 18;
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1 + 3); ctx.quadraticCurveTo(ctrlX, ctrlY + 3, w.x2, w.y2 + 3); ctx.stroke();
+        // Thick 3D rubber band body
         ctx.strokeStyle = w.color;
-        ctx.lineWidth = 10;
-        ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.lineTo(w.x2, w.y2); ctx.stroke();
-        ctx.strokeStyle = "#ffffff";
-        ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(w.x1, w.y1 - 2); ctx.lineTo(w.x2, w.y2 - 2); ctx.stroke();
+        ctx.lineWidth = 14;
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1); ctx.quadraticCurveTo(ctrlX, ctrlY, w.x2, w.y2); ctx.stroke();
+        // Glossy 3D top specular highlight
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(w.x1, w.y1 - 3); ctx.quadraticCurveTo(ctrlX, ctrlY - 3, w.x2, w.y2 - 3); ctx.stroke();
+        // 3D metallic anchor pins at both ends of the rubber band
+        var pins = [[w.x1, w.y1], [w.x2, w.y2]];
+        for (var pIdx = 0; pIdx < pins.length; pIdx++) {
+          var px = pins[pIdx][0], py = pins[pIdx][1];
+          var pinGrad = ctx.createRadialGradient(px - 2, py - 2, 1, px, py, 8.5);
+          pinGrad.addColorStop(0, "#f8fafc");
+          pinGrad.addColorStop(0.5, "#94a3b8");
+          pinGrad.addColorStop(1, "#1e293b");
+          ctx.fillStyle = pinGrad;
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(px, py, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
         if (w.isSeeSaw) {
           ctx.fillStyle = "#fde047";
           ctx.strokeStyle = "#0f172a";
@@ -33772,6 +34136,7 @@
           ctx.fill();
           ctx.stroke();
         }
+        ctx.restore();
       }
 
       for (var spi = 0; spi < baskarooState.spinners.length; spi++) {
@@ -33845,7 +34210,7 @@
           var flashAlpha = 0.65 + 0.35 * Math.abs(Math.sin(tNow * 10));
           var pulseScale = 1 + 0.14 * Math.abs(Math.sin(tNow * 9));
           ctx.save();
-          ctx.translate(BASKAROO_SHOOTER_X - 52, BASKAROO_FLOOR_Y - 122);
+          ctx.translate(Math.max(42, BASKAROO_SHOOTER_X + 48), BASKAROO_FLOOR_Y - 122);
           ctx.scale(pulseScale, pulseScale);
           ctx.globalAlpha = flashAlpha;
           ctx.textAlign = "center";
@@ -34047,13 +34412,42 @@
         var pp = baskarooState.popups[u2];
         ctx.save();
         ctx.globalAlpha = Math.min(1, pp.life / 0.5);
+        var pScale = pp.scale || 1;
+        ctx.translate(pp.x, pp.y);
+        ctx.scale(pScale, pScale);
         ctx.font = "900 17px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
         ctx.textAlign = "center";
         ctx.strokeStyle = "#020617";
         ctx.lineWidth = 4;
-        ctx.strokeText(pp.text, pp.x, pp.y);
+        ctx.strokeText(pp.text, 0, 0);
         ctx.fillStyle = pp.color;
-        ctx.fillText(pp.text, pp.x, pp.y);
+        ctx.fillText(pp.text, 0, 0);
+        ctx.restore();
+      }
+
+      // Big Flashing Score Banner in Upper-Left of Arena ("500 BONUS! / 50,000 PTS TOTAL!")
+      if (baskarooState.scoreFlash) {
+        var sf = baskarooState.scoreFlash;
+        var sfAlpha = Math.min(1, sf.life / 0.45);
+        var sfPulse = 1 + 0.07 * Math.abs(Math.sin(tNow * 14));
+        ctx.save();
+        ctx.globalAlpha = sfAlpha;
+        ctx.translate(22, 42);
+        ctx.scale(sfPulse, sfPulse);
+        ctx.textAlign = "left";
+        ctx.lineJoin = "round";
+        ctx.font = "900 24px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 5;
+        ctx.strokeText(sf.deltaText, 0, 0);
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(sf.deltaText, 0, 0);
+        ctx.font = "900 18px 'Orbitron', 'Plus Jakarta Sans', sans-serif";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 4.5;
+        ctx.strokeText(sf.totalText, 0, 24);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText(sf.totalText, 0, 24);
         ctx.restore();
       }
 
