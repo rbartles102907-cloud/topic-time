@@ -33726,7 +33726,9 @@
         }
       } else if (baskarooState.phase === "flying") {
         var ball = baskarooState.ball;
+        var prevX = ball.x;
         var prevY = ball.y;
+        hoop.netUp = Math.max(0, (hoop.netUp || 0) * Math.pow(0.06, dt));
         ball.flightTime += dt;
         ball.vy += 640 * dt;
         ball.x += ball.vx * dt;
@@ -34006,11 +34008,23 @@
           }
         }
 
-        // Swish / Basket Score Detection!
-        if (!ball.scored && ball.vy > 0 && prevY <= hoop.y && ball.y >= hoop.y && Math.abs(ball.x - hoop.x) < hoop.rimR - 4) {
-          ball.scored = true;
-          hoop.netSwing = 1.0;
-          finishBaskarooShotAttempt("scored");
+        // Swish / Basket Score Detection (Top-to-Bottom AND Bottom-to-Top Reverse Swish!)
+        if (!ball.scored && ball.vy !== 0) {
+          var crossedDown = (ball.vy > 0 && prevY <= hoop.y && ball.y >= hoop.y);
+          var crossedUp = (ball.vy < 0 && prevY >= hoop.y && ball.y <= hoop.y);
+          if (crossedDown || crossedUp) {
+            var crossFrac = (hoop.y - prevY) / ((ball.y - prevY) || 1);
+            var crossX = prevX + (ball.x - prevX) * crossFrac;
+            if (Math.abs(crossX - hoop.x) < hoop.rimR + 2) {
+              ball.scored = true;
+              hoop.netSwing = crossedUp ? 1.35 : 1.0;
+              if (crossedUp) {
+                hoop.netUp = 1.0;
+                baskarooState.popups.push({ x: hoop.x, y: hoop.y - 34, text: "🌀 REVERSE SWISH!", color: "#67e8f9", life: 1.5 });
+              }
+              finishBaskarooShotAttempt("scored");
+            }
+          }
         }
 
         // Keep floor & ceiling bouncing for the full ball flight timer (6.8s)
@@ -34313,7 +34327,7 @@
       // 3D Rim Mounting Bracket + Back Elliptical Rim Arc
       var velDrag = Math.max(-13, Math.min(13, -(hoop.velY || 0) * 0.09));
       var sw = Math.sin(tNow * 14) * hoop.netSwing * 14;
-      var netDrop = 40 + velDrag;
+      var netDrop = 40 + velDrag - ((hoop.netUp || 0) * 66);
       var rimDepth = 7.5;
       ctx.save();
       ctx.fillStyle = "#c2410c";
@@ -35166,12 +35180,12 @@
 
         if (pullDx > 6) {
           baskarooState.hasDraggedAim = true;
-          var degPull = (Math.atan2(pullDy, pullDx) * 180) / Math.PI;
+          var degPull = (Math.atan2(pullDy - pullDx * 0.55, pullDx) * 180) / Math.PI;
           baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, Math.round(degPull)));
           var pullDist = Math.hypot(pullDx, pullDy);
           baskarooState.aimPower = Math.max(30, Math.min(100, Math.round((pullDist / 130) * 100)));
           updateBaskarooHudUI();
-        } else if (fwdDx > 8 && Math.abs(pt.x - startPt.x) > 6) {
+        } else if (fwdDx > 8 && (pt.x - startPt.x) > 6) {
           baskarooState.hasDraggedAim = true;
           var degFwd = (Math.atan2(fwdDy, fwdDx) * 180) / Math.PI;
           baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, Math.round(degFwd)));
