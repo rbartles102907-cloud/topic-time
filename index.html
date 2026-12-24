@@ -21125,7 +21125,8 @@
       var playerModal = document.getElementById("player-setup-modal");
       var tableBody = document.getElementById("scores-table-body");
       var targetEnabled = cfg.hasChillMode ? Boolean(detailDraft.enabled) : true;
-      if (targetEnabled && tableBody && ((playerModal && !playerModal.classList.contains("hidden")) || tableBody.querySelectorAll(".score-row").length > 0)) {
+      var onlineRoomNow = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+      if (targetEnabled && !(onlineRoomNow && onlineRoomNow.active) && tableBody && ((playerModal && !playerModal.classList.contains("hidden")) || tableBody.querySelectorAll(".score-row").length > 0)) {
         syncPlayerRowsToSessionScores();
       }
       var wasKnockActiveBeforeSave = Boolean(
@@ -21326,7 +21327,8 @@
         cardPointValues[0] = pickRandomCardPoints();
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
-        if (typeof initSpinarooRound === "function") initSpinarooRound(true);
+        var spResumeExisting = Boolean(prevActiveKey === "spinaroo" && typeof spinarooState === "object" && Array.isArray(spinarooState.cells) && spinarooState.cells.length === 16 && !spinarooState.roundComplete);
+        if (typeof initSpinarooRound === "function") initSpinarooRound(!spResumeExisting);
       } else {
         if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
         if (pActive && typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
@@ -21450,10 +21452,10 @@
           showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
         }
       } else if (spActive) {
-        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+        if (!spResumeExisting && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("spinaroo");
         } else {
-          showToast("🪩 Spinaroo! Pick a category card on the silver frame to spin & claim 4 in a row!", "success", 3400);
+          showToast(spResumeExisting ? ("🪩 Spinaroo! Updated (" + gameState.totalRounds + " rounds) — back to the board!") : "🪩 Spinaroo! Pick a category card on the silver frame to spin & claim 4 in a row!", "success", 3400);
         }
       } else if (pActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -48748,10 +48750,10 @@
           showToast("🏀 Baskaroo! Stadium Court Ready! Click Start for Shot Clock & bank it in!", "success", 3400);
         }
       } else if (spActive) {
-        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+        if (!spResumeExisting && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("spinaroo");
         } else {
-          showToast("🪩 Spinaroo! Pick a category card on the silver frame to spin & claim 4 in a row!", "success", 3400);
+          showToast(spResumeExisting ? ("🪩 Spinaroo! Updated (" + gameState.totalRounds + " rounds) — back to the board!") : "🪩 Spinaroo! Pick a category card on the silver frame to spin & claim 4 in a row!", "success", 3400);
         }
       } else if (pActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
