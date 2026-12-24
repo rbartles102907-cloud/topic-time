@@ -32496,10 +32496,19 @@
       return list;
     }
 
+    function getOrderedTurnRoster() {
+      var st = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+      if (st && st.active && st.playersMap && typeof st.playersMap === "object" && Object.keys(st.playersMap).length > 0 && typeof normalizeOnlinePlayersList === "function") {
+        return normalizeOnlinePlayersList(st.playersMap);
+      }
+      return Array.isArray(sessionScores) ? sessionScores : [];
+    }
+
     function buildBaskarooPlayersRoster() {
       var roster = [];
-      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
-        roster = sessionScores.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
+      var sourceRoster = getOrderedTurnRoster();
+      if (Array.isArray(sourceRoster) && sourceRoster.length > 0) {
+        roster = sourceRoster.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
           var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : (idx % 15);
           var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
           return {
@@ -45347,6 +45356,9 @@
       updateBombUI();
       playExplosionTone();
       showToast(t("boomBanner"), "warning");
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        return;
+      }
       if (isMazarooActive() && typeof stopMazarooLoop === "function") {
         stopMazarooLoop(false);
         if (typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer() && typeof handleMazarooTurnTimeout === "function") {
@@ -47405,8 +47417,9 @@
     }
 
     function initSpinarooRound(resetBoard) {
-      var roster = (Array.isArray(sessionScores) && sessionScores.length > 0)
-        ? sessionScores
+      var sourceRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      var roster = (Array.isArray(sourceRoster) && sourceRoster.length > 0)
+        ? sourceRoster
         : [{ name: "Player 1", points: 0, characterIdx: 0 }];
       spinarooState.players = roster.map(function(p, idx) {
         var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
@@ -47863,9 +47876,10 @@
           playSpinarooSound("wrong");
         }
 
-        // Sync spinarooState.players with all joined room players before advancing turn
-        if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && Array.isArray(sessionScores) && sessionScores.length > 0) {
-          spinarooState.players = sessionScores.map(function(p, idx) {
+        // Sync spinarooState.players in stable room join order before advancing turn (never score-sorted!)
+        var stableSpRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+        if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && Array.isArray(stableSpRoster) && stableSpRoster.length > 0) {
+          spinarooState.players = stableSpRoster.map(function(p, idx) {
             var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
             var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
             var styleObj = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES.length)
@@ -47884,6 +47898,7 @@
         spinarooState.currentTurnIdx = (turnIdx + 1) % Math.max(1, spinarooState.players.length);
         spinarooState.activeCellIdx = -1;
         renderTopicCards();
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("spinarooAnswer");
 
         showSpinarooFeedbackModal(isCorrect, curP.name, cell.cat, function() {
@@ -50409,9 +50424,10 @@
         }) : null;
         return kMatch ? kMatch : { name: kName };
       }
-      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
+      var cardRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      if (Array.isArray(cardRoster) && cardRoster.length > 0) {
         var tIdx = (typeof cardGamePassState === "object" && cardGamePassState && typeof cardGamePassState.turnIdx === "number") ? cardGamePassState.turnIdx : 0;
-        return sessionScores[tIdx % sessionScores.length] || sessionScores[0];
+        return cardRoster[tIdx % cardRoster.length] || cardRoster[0];
       }
       return null;
     }
@@ -51388,8 +51404,9 @@
             });
             boardNeedsFullRerender = true;
           }
-          if (Array.isArray(sessionScores) && sessionScores.length > 0) {
-            spinarooState.players = sessionScores.map(function(p, idx) {
+          var remoteSpRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+          if (Array.isArray(remoteSpRoster) && remoteSpRoster.length > 0) {
+            spinarooState.players = remoteSpRoster.map(function(p, idx) {
               var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
               var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
               var styleObj = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES.length)
