@@ -8193,6 +8193,13 @@
       0%, 100% { transform: scale(1); filter: brightness(1); }
       50% { transform: scale(1.07); filter: brightness(1.28); }
     }
+    .online-lobby-march {
+      animation: onlineLobbyMarch 0.85s ease-in-out infinite;
+    }
+    @keyframes onlineLobbyMarch {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(4deg); }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .mazaroo-tilter-3d {
@@ -11295,10 +11302,10 @@
             <span>👑</span>
             <span id="online-lobby-host-status">Host is choosing the game...</span>
           </div>
-          <p class="text-[11px] font-semibold text-cyan-200/90">
-            Enjoy the character parade while the host picks the game — you&#39;ll jump right in automatically!
+          <p id="online-lobby-parade-sub" class="text-[11px] font-semibold text-cyan-200/90">
+            Enjoy the character parade while the host picks the game! You&#39;ll jump right in automatically!
           </p>
-          <div id="online-lobby-parade-track" class="relative flex items-end justify-center gap-3 pt-2 pb-1 min-h-[86px] rounded-xl bg-slate-900/75 border border-cyan-400/30 px-2 overflow-x-auto custom-scroll"></div>
+          <div id="online-lobby-parade-track" class="relative flex flex-wrap items-end justify-center gap-2.5 pt-2.5 pb-1.5 min-h-[86px] rounded-xl bg-slate-900/75 border border-cyan-400/30 px-2"></div>
         </div>
 
         <button id="online-leave-btn" type="button" onclick="handleLeaveOnlineRoom()" class="btn-3d-metallic-red w-full min-h-[44px] px-4 py-2 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
@@ -11501,6 +11508,14 @@
             ⏳ Waiting for Host to continue...
           </div>
         </div>
+      </div>
+
+      <div id="celebration-standings-wrap" class="hidden relative z-10 w-full rounded-2xl bg-slate-950/75 border border-cyan-400/35 p-2.5 text-left">
+        <div class="flex items-center justify-between gap-2 mb-1.5 px-1">
+          <span class="text-[10px] font-black uppercase tracking-wider text-cyan-300">🏅 Final Standings (Top 3 + All Places)</span>
+          <span id="celebration-standings-count" class="text-[10px] font-bold text-slate-400"></span>
+        </div>
+        <div id="celebration-standings-list" class="space-y-1 max-h-24 sm:max-h-28 overflow-y-auto custom-scroll pr-1"></div>
       </div>
 
       <!-- 3D Caricature Game-Show Host Walking Across the Bottom Stage -->
@@ -27027,8 +27042,13 @@
       if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
         if (typeof startBaskarooLoop === "function") startBaskarooLoop();
         if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooTurnReady");
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
+        if (typeof resetBombTimer === "function") resetBombTimer(true);
+      } else if ((k === "lingo" || k === "langafun") && typeof isLingoModeActive === "function" && isLingoModeActive()) {
+        gameState.roundFlipCount = 0;
+        cardFlipScoredThisDeal = [false, false, false, false];
         if (typeof resetBombTimer === "function") resetBombTimer(true);
       }
     }
@@ -35111,18 +35131,28 @@
       if (!canvas || canvas.dataset.baskarooBound === "1") return;
       canvas.dataset.baskarooBound = "1";
 
+      function getClientXY(ev) {
+        if (ev.changedTouches && ev.changedTouches.length > 0) {
+          return { clientX: ev.changedTouches[0].clientX, clientY: ev.changedTouches[0].clientY };
+        }
+        if (ev.touches && ev.touches.length > 0) {
+          return { clientX: ev.touches[0].clientX, clientY: ev.touches[0].clientY };
+        }
+        return { clientX: ev.clientX, clientY: ev.clientY };
+      }
+
       function toCanvasCoords(ev) {
         var rect = canvas.getBoundingClientRect();
-        var clientX = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
-        var clientY = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
+        var xy = getClientXY(ev);
         return {
-          x: ((clientX - rect.left) / Math.max(1, rect.width)) * BASKAROO_CW,
-          y: ((clientY - rect.top) / Math.max(1, rect.height)) * BASKAROO_CH
+          x: ((xy.clientX - rect.left) / Math.max(1, rect.width)) * BASKAROO_CW,
+          y: ((xy.clientY - rect.top) / Math.max(1, rect.height)) * BASKAROO_CH
         };
       }
 
       function onAimMove(ev) {
         if (!baskarooState.isDraggingAim || baskarooState.phase !== "aiming") return;
+        if (ev.type === "touchmove" && ev.cancelable) ev.preventDefault();
         var pt = toCanvasCoords(ev);
         var startPt = baskarooState.dragStartPt || pt;
         var bx = BASKAROO_SHOOTER_X + 28;
@@ -35151,8 +35181,9 @@
         }
       }
 
-      canvas.addEventListener("pointerdown", function(ev) {
-        if (ev.button !== undefined && ev.button !== 0) return;
+      var activeTouchDrag = false;
+      function beginAimDrag(ev, isTouch) {
+        if (!isTouch && ev.button !== undefined && ev.button !== 0) return;
         if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
           var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
           if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
@@ -35167,11 +35198,14 @@
         baskarooState.hasDraggedAim = false;
         baskarooState.dragStartPt = toCanvasCoords(ev);
         canvas.style.cursor = "grabbing";
-        try { if (canvas.setPointerCapture) canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        if (!isTouch) {
+          try { if (canvas.setPointerCapture && ev.pointerId !== undefined) canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        }
         onAimMove(ev);
-      });
-      window.addEventListener("pointermove", onAimMove);
+      }
+
       function endAimDrag() {
+        activeTouchDrag = false;
         canvas.style.cursor = "crosshair";
         var shouldShoot = Boolean(baskarooState.isDraggingAim && baskarooState.hasDraggedAim && baskarooState.phase === "aiming");
         baskarooState.isDraggingAim = false;
@@ -35181,6 +35215,23 @@
           shootBaskarooBall();
         }
       }
+
+      canvas.addEventListener("pointerdown", function(ev) {
+        if (ev.pointerType === "touch" && activeTouchDrag) return;
+        beginAimDrag(ev, false);
+      });
+      canvas.addEventListener("touchstart", function(ev) {
+        activeTouchDrag = true;
+        beginAimDrag(ev, true);
+      }, { passive: false });
+      canvas.addEventListener("touchmove", function(ev) {
+        if (activeTouchDrag) onAimMove(ev);
+      }, { passive: false });
+      canvas.addEventListener("touchend", function() {
+        if (activeTouchDrag) endAimDrag();
+      }, { passive: false });
+      canvas.addEventListener("touchcancel", endAimDrag);
+      window.addEventListener("pointermove", onAimMove);
       window.addEventListener("pointerup", endAimDrag);
       window.addEventListener("pointercancel", endAimDrag);
     }
@@ -35239,8 +35290,9 @@
       if (nextBtn) nextBtn.classList.toggle("hidden", !isDone);
       if (nextLbl) {
         var isFinal = Boolean(gameState.enabled && gameState.currentRound >= gameState.totalRounds);
-        nextLbl.innerText = isFinal ? "🏆" : "Next";
+        nextLbl.innerText = isFinal ? "🏆 Next" : "Next";
       }
+      if (typeof bindBaskarooCanvasInput === "function") bindBaskarooCanvasInput();
       var angEl = document.getElementById("baskaroo-aim-readout");
       if (angEl) {
         angEl.innerText = Math.abs(Math.round(baskarooState.aimAngleDeg)) + "° • " + Math.round(baskarooState.aimPower) + "%";
@@ -35272,8 +35324,14 @@
 
           '<div class="baskaroo-arena-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
             '<canvas id="baskaroo-canvas-0" width="' + BASKAROO_CW + '" height="' + BASKAROO_CH + '" class="baskaroo-canvas-el w-full h-auto block rounded-xl"></canvas>' +
-            '<button type="button" id="baskaroo-next-round-btn" onclick="event.stopPropagation(); nextBaskarooRoundOrCelebrate()" aria-label="Next Round" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:25;width:92px;height:92px;border-radius:9999px;background:radial-gradient(circle at 32% 28%, #fed7aa 0%, #f97316 42%, #9a3412 100%);border:3px solid #fde047;box-shadow:0 12px 30px rgba(0,0,0,0.85), inset 0 2px 6px rgba(255,255,255,0.6);" class="hidden flex items-center justify-center text-white font-black text-2xl tracking-tight cursor-pointer select-none touch-manipulation">' +
-              '<span id="baskaroo-next-round-label" style="text-shadow:0 2px 6px #000;">Next</span>' +
+            '<button type="button" id="baskaroo-next-round-btn" onclick="event.stopPropagation(); nextBaskarooRoundOrCelebrate()" aria-label="Next Round" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:25;width:clamp(82px,19vw,108px);height:clamp(82px,19vw,108px);border-radius:9999px;background:radial-gradient(circle at 32% 28%, #fb923c 0%, #ea580c 48%, #7c2d12 100%);border:3px solid #fde047;box-shadow:0 12px 30px rgba(0,0,0,0.85), inset 0 2px 6px rgba(255,255,255,0.45);" class="hidden flex items-center justify-center text-white font-black tracking-tight cursor-pointer select-none touch-manipulation overflow-hidden">' +
+              '<svg viewBox="0 0 100 100" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">' +
+                '<line x1="50" y1="2" x2="50" y2="98" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round"/>' +
+                '<line x1="2" y1="50" x2="98" y2="50" stroke="#1c1917" stroke-width="4.5" stroke-linecap="round"/>' +
+                '<path d="M 22 10 C 42 32, 42 68, 22 90" fill="none" stroke="#1c1917" stroke-width="4.2" stroke-linecap="round"/>' +
+                '<path d="M 78 10 C 58 32, 58 68, 78 90" fill="none" stroke="#1c1917" stroke-width="4.2" stroke-linecap="round"/>' +
+              '</svg>' +
+              '<span id="baskaroo-next-round-label" style="position:relative;z-index:2;font-size:clamp(15px,3.6vw,22px);padding:2px 8px;border-radius:9999px;background:rgba(28,25,23,0.58);text-shadow:0 2px 6px #000;line-height:1.1;">Next</span>' +
             '</button>' +
           '</div>' +
 
@@ -37649,6 +37707,43 @@
       if (nameEl) nameEl.innerText = data.name;
       if (ptsEl) {
         ptsEl.innerText = "+" + Number(data.pointsEarned).toLocaleString() + " " + t("ptsSuffix") + " • " + t("totalWord") + ": " + Number(data.totalPoints).toLocaleString() + " " + t("ptsSuffix");
+      }
+
+      var standingsWrap = document.getElementById("celebration-standings-wrap");
+      var standingsList = document.getElementById("celebration-standings-list");
+      var standingsCount = document.getElementById("celebration-standings-count");
+      if (standingsWrap && standingsList) {
+        var sortedStandings = Array.isArray(sessionScores)
+          ? sessionScores.slice().sort(function(a, b) { return (Number(b && b.points) || 0) - (Number(a && a.points) || 0); })
+          : [];
+        if (sortedStandings.length >= 2) {
+          standingsWrap.classList.remove("hidden");
+          if (standingsCount) standingsCount.textContent = sortedStandings.length + " Players";
+          standingsList.innerHTML = sortedStandings.map(function(sp, idx) {
+            var rank = idx + 1;
+            var medal = rank === 1 ? "🥇" : (rank === 2 ? "🥈" : (rank === 3 ? "🥉" : ("#" + rank)));
+            var rowCls = rank === 1
+              ? "bg-amber-500/20 border-amber-300/65 text-amber-100"
+              : (rank === 2
+                ? "bg-slate-400/15 border-slate-300/50 text-slate-100"
+                : (rank === 3
+                  ? "bg-orange-500/15 border-orange-300/50 text-orange-100"
+                  : "bg-slate-900/80 border-white/10 text-slate-300"));
+            var flipsNote = (sp && Number(sp.lingoFlips) > 0)
+              ? (Number(sp.lingoFlips) + (Number(sp.lingoFlips) === 1 ? " Flip • " : " Flips • "))
+              : "";
+            return '<div class="flex items-center justify-between gap-2 px-2.5 py-1 rounded-xl border text-xs ' + rowCls + '">' +
+              '<div class="flex items-center gap-2 min-w-0">' +
+                '<span class="font-black w-6 shrink-0">' + medal + '</span>' +
+                '<span class="font-bold truncate">' + escapeHtml(String((sp && sp.name) || "Player")) + '</span>' +
+              '</div>' +
+              '<span class="font-mono font-black text-cyan-200 shrink-0">' + flipsNote + Number((sp && sp.points) || 0).toLocaleString() + ' ' + escapeHtml(t("ptsSuffix")) + '</span>' +
+            '</div>';
+          }).join("");
+        } else {
+          standingsWrap.classList.add("hidden");
+          standingsList.innerHTML = "";
+        }
       }
 
       pendingWinnerCelebrationData = data;
@@ -40422,13 +40517,21 @@
         }
         return;
       }
+      if (Array.isArray(sessionScores)) {
+        sessionScores.forEach(function(sp) { if (sp) sp.lingoFlips = 0; });
+      }
       updateGameModeUI();
       closeWinnerCelebrationModal(true);
       if (cardCountView !== 1) {
         playRoundCelebrationSound();
       }
       generateTopics();
-      showToast(cardCountView === 1 ? "Flip the card to start Round 1!" : "New Round 1 started!", "success");
+      if (typeof isLingoModeActive === "function" && isLingoModeActive() && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+        cardGamePassState.turnIdx = 0;
+        openUniversalPassPlayModal("lingo");
+      } else {
+        showToast(cardCountView === 1 ? "Flip the card to start Round 1!" : "New Round 1 started!", "success");
+      }
     }
 
     function advanceRoundCounterAfterWinner() {
@@ -46225,15 +46328,62 @@
         return;
       }
       if (gameState.enabled && cardCountView === 1 && !isRoundOrWinnerModalOpen()) {
+        if (isLingoModeActive()) {
+          if (bombModalTimeout) clearTimeout(bombModalTimeout);
+          bombModalTimeout = setTimeout(function() {
+            bombModalTimeout = null;
+            if (!gameState.enabled || cardCountView !== 1 || isRoundOrWinnerModalOpen() || !isLingoModeActive()) return;
+            var flips = parseInt(gameState.roundFlipCount, 10) || 0;
+            var lingoRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+            if (!Array.isArray(lingoRoster) || lingoRoster.length === 0) lingoRoster = [{ name: "Player 1", points: 0 }];
+            var turnIdx = (typeof cardGamePassState === "object" && cardGamePassState) ? (cardGamePassState.turnIdx || 0) : 0;
+            var curPlayer = lingoRoster[turnIdx % lingoRoster.length] || lingoRoster[0];
+            var curName = (curPlayer && curPlayer.name) ? String(curPlayer.name) : "Player 1";
+
+            // Credit flips & points (100 PTS per flip) to the player who just finished
+            var targetRow = Array.isArray(sessionScores) ? sessionScores.find(function(s) {
+              if (curPlayer.uid && s.uid) return String(s.uid) === String(curPlayer.uid);
+              return String(s.name || "").trim().toLowerCase() === curName.trim().toLowerCase();
+            }) : null;
+            if (targetRow) {
+              targetRow.lingoFlips = (Number(targetRow.lingoFlips) || 0) + flips;
+              targetRow.points = (Number(targetRow.points) || 0) + (flips * 100);
+              var onlineLg = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+              if (onlineLg && onlineLg.active && targetRow.uid && onlineLg.playersMap && onlineLg.playersMap[targetRow.uid]) {
+                onlineLg.playersMap[targetRow.uid].points = targetRow.points;
+              }
+              try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+              if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+            }
+            var flipSummary = "🗣️ " + curName + " flipped " + flips + (flips === 1 ? " card!" : " cards!");
+            if (typeof showToast === "function") showToast(flipSummary, "success");
+
+            if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && (turnIdx + 1) < lingoRoster.length) {
+              cardGamePassState.turnIdx = turnIdx + 1;
+              gameState.roundFlipCount = 0;
+              cardFlipScoredThisDeal = [false, false, false, false];
+              cardRevealedStates[0] = false;
+              currentTopics[0] = generateSequentialTopic();
+              cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
+              renderTopicCards();
+              if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+              if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("lingoTurn");
+              if (typeof openUniversalPassPlayModal === "function") {
+                openUniversalPassPlayModal("lingo", { prevMsg: flipSummary });
+              }
+            } else {
+              if (typeof cardGamePassState === "object" && cardGamePassState) cardGamePassState.turnIdx = 0;
+              gameState.roundFlipCount = 0;
+              autoCelebrateRoundWinnerByPoints("Langafun Round " + gameState.currentRound + " 🗣️", false);
+            }
+          }, 710);
+          return;
+        }
         if (bombModalTimeout) clearTimeout(bombModalTimeout);
         bombModalTimeout = setTimeout(function() {
           bombModalTimeout = null;
           if (!gameState.enabled || cardCountView !== 1 || isRoundOrWinnerModalOpen()) return;
           var endReason = "Timer Expired";
-          if (isLingoModeActive()) {
-            var flips = parseInt(gameState.roundFlipCount) || 0;
-            endReason += " • " + flips + (flips === 1 ? " Flip" : " Flips");
-          }
           advanceQuestionOrTriggerRoundEnd(endReason);
         }, 710);
       }
@@ -46279,7 +46429,7 @@
             triggerBouncarooDrop();
             return;
           }
-        } else if (!cardRevealedStates[0]) {
+        } else if (!cardRevealedStates[0] && !isLingoModeActive()) {
           if (isPuzzlarooActive()) {
             handlePuzzlarooFlipAllBtn();
             return;
@@ -47833,11 +47983,11 @@
 
       var hadRevealedBeforeDeal = Array.isArray(cardRevealedStates) && cardRevealedStates.some(Boolean);
       triggerCardFlip(indicesToFlip, function() {
-        if (hadRevealedBeforeDeal && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof cardGamePassState === "object" && Array.isArray(sessionScores) && sessionScores.length >= 2) {
+        if (hadRevealedBeforeDeal && !lingoOn && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof cardGamePassState === "object" && Array.isArray(sessionScores) && sessionScores.length >= 2) {
           cardGamePassState.turnIdx = (cardGamePassState.turnIdx + 1) % sessionScores.length;
           if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           if (!(typeof getOnlineRoomState === "function" && getOnlineRoomState().active)) {
-            openUniversalPassPlayModal(puzzlarooOn ? "puzzlaroo" : (lingoOn ? "lingo" : "topicaroo"));
+            openUniversalPassPlayModal(puzzlarooOn ? "puzzlaroo" : "topicaroo");
           }
         }
         var shouldHideInitially = lingoOn || puzzlarooOn || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
@@ -47971,12 +48121,12 @@
 
       triggerCardFlip([index], function() {
         if (index >= cardCountView) return;
-        if (cardCountView === 1 && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof cardGamePassState === "object" && Array.isArray(sessionScores) && sessionScores.length >= 2) {
+        if (cardCountView === 1 && !lingoOn && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof cardGamePassState === "object" && Array.isArray(sessionScores) && sessionScores.length >= 2) {
           cardGamePassState.turnIdx = (cardGamePassState.turnIdx + 1) % sessionScores.length;
           if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("cardTurn");
           if (!(typeof getOnlineRoomState === "function" && getOnlineRoomState().active)) {
-            openUniversalPassPlayModal(lingoOn ? "lingo" : "topicaroo");
+            openUniversalPassPlayModal("topicaroo");
           }
         }
         var nextFaceDown = lingoOn;
@@ -51299,6 +51449,9 @@
     function isLocalOnlinePlayersTurn() {
       var st = getOnlineRoomState();
       if (!st || !st.active) return true;
+      if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && baskarooState.phase === "round_done") {
+        return Boolean(st.isHost);
+      }
       var turnP = getActiveTurnPlayerInfo();
       if (!turnP) return true;
       if (turnP.uid && st.uid) {
@@ -51528,15 +51681,23 @@
         var lobbyHostStatus = document.getElementById("online-lobby-host-status");
         var lobbyParadeTrack = document.getElementById("online-lobby-parade-track");
         if (lobbyStage) {
-          var showNonHostLobby = Boolean(state.active && !state.isHost);
-          lobbyStage.classList.toggle("hidden", !showNonHostLobby);
-          if (showNonHostLobby) {
+          var showLobbyParade = Boolean(state.active && list.length > 0);
+          lobbyStage.classList.toggle("hidden", !showLobbyParade);
+          if (showLobbyParade) {
             var hostRec = list.find(function(pl) {
               var pUid = (pl && pl.uid) ? String(pl.uid) : "";
               return Boolean((pl && pl.isHost) || (hostUid && pUid === hostUid));
             }) || list[0] || { name: "Host", characterIdx: 0, outfitId: "casual" };
+            var lobbySubEl = document.getElementById("online-lobby-parade-sub");
             if (lobbyHostStatus) {
-              lobbyHostStatus.textContent = String(hostRec.name || "Host") + " (Host) is choosing the game!";
+              lobbyHostStatus.textContent = state.isHost
+                ? ("Room Lobby (" + list.length + " / " + maxP + " Players Ready)")
+                : (String(hostRec.name || "Host") + " (Host) is choosing the game!");
+            }
+            if (lobbySubEl) {
+              lobbySubEl.textContent = state.isHost
+                ? "All joined characters are marching below! Pick a game in Setup to launch everyone together."
+                : "Enjoy the character parade while the host picks the game! You'll jump right in automatically!";
             }
             if (lobbyParadeTrack) {
               lobbyParadeTrack.innerHTML = list.map(function(pl, idx) {
@@ -51545,12 +51706,12 @@
                 var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(pl, idx) : idx;
                 var oId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(pl) : "casual";
                 var svg = (typeof buildParadeCharacterPreviewSvg === "function") ? buildParadeCharacterPreviewSvg(cIdx, oId, true) : "🎭";
-                var animCls = isH ? "animate-bounce" : "animate-pulse";
+                var delay = (idx * 0.16).toFixed(2);
                 var badge = isH ? '<span class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[8px] font-black uppercase">HOST</span>' : '';
-                return '<div class="flex flex-col items-center gap-0.5 shrink-0 min-w-[54px]">' +
-                  '<div class="w-12 h-12 flex items-center justify-center ' + animCls + '">' + svg + '</div>' +
+                return '<div class="flex flex-col items-center gap-0.5 shrink-0 min-w-[52px]">' +
+                  '<div class="w-11 h-11 flex items-center justify-center online-lobby-march" style="animation-delay:' + delay + 's;">' + svg + '</div>' +
                   badge +
-                  '<span class="text-[10px] font-black text-white truncate max-w-[64px]">' + escapeHtml(String((pl && pl.name) || "Player")) + '</span>' +
+                  '<span class="text-[10px] font-black text-white truncate max-w-[60px]">' + escapeHtml(String((pl && pl.name) || "Player")) + '</span>' +
                 '</div>';
               }).join("");
             }
@@ -52361,8 +52522,11 @@
             }
             if (ts.baskarooPhase) baskarooState.phase = String(ts.baskarooPhase);
             if (prevBaskTurn !== baskarooState.currentTurnIdx && typeof resetBaskarooBallForTurn === "function") {
+              baskarooState.isDraggingAim = false;
+              baskarooState.hasDraggedAim = false;
               resetBaskarooBallForTurn();
             }
+            if (typeof bindBaskarooCanvasInput === "function") bindBaskarooCanvasInput();
             if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
             if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
           }
@@ -52620,7 +52784,7 @@
           (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && (truearooState.phase !== "choosing" || truearooState.currentTurnIdx >= truearooState.players.length)) ||
           (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && spinarooState.roundComplete) ||
           (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && knockarooState.roundComplete) ||
-          (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && baskarooState.phase === "roundEnd") ||
+          (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && (baskarooState.phase === "round_done" || baskarooState.phase === "roundEnd")) ||
           (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object" && mazarooTurnState.roundComplete) ||
           (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object" && bouncarooTurnState.roundComplete)
         );
