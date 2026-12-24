@@ -4694,7 +4694,10 @@
     html.online-nonhost-locked #round-winner-nonhost-wait-pill {
       display: inline-flex !important;
     }
-    html.online-turn-locked #main-content-area {
+    html.online-turn-locked #main-content-area,
+    html.online-turn-locked #universal-pass-play-modal,
+    html.online-turn-locked #mazaroo-pass-play-modal,
+    html.online-turn-locked #bouncaroo-pass-play-modal {
       pointer-events: none !important;
       user-select: none !important;
     }
@@ -8186,25 +8189,25 @@
 
   <!-- Collapsed Top Menu Restore Bar (Visible Only When Menu Is Collapsed) -->
   <div id="collapsed-menu-restore-bar" class="hidden relative z-40 w-full flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1.5 pb-1 px-2 sm:px-3 shrink-0">
-    <button id="collapsed-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="hidden btn-3d-metallic-emerald install-tab-attention min-h-[42px] px-3 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-2 ring-emerald-200/80 shadow-[0_6px_18px_rgba(16,185,129,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
-      <i class="fa-solid fa-download text-white text-xs shrink-0"></i>
+    <button id="collapsed-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="hidden btn-3d-metallic-emerald install-tab-attention min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-2 ring-emerald-200/80 shadow-[0_6px_18px_rgba(16,185,129,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
+      <i class="fa-solid fa-download text-white text-[10px] sm:text-xs shrink-0"></i>
       <span id="collapsed-install-label">Install App</span>
     </button>
-    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu" aria-label="Expand Menu" class="btn-3d-metallic-blue min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-cyan-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
-      <i class="fa-solid fa-angles-down text-cyan-200 text-xs shrink-0"></i>
+    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu" aria-label="Expand Menu" class="btn-3d-metallic-blue min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-cyan-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
+      <i class="fa-solid fa-angles-down text-cyan-200 text-[10px] sm:text-xs shrink-0"></i>
       <span id="expand-menu-label">Expand Menu</span>
     </button>
-    <button id="collapsed-games-btn" onclick="toggleScoresModal(true)" type="button" title="Choose a Game" aria-label="Games" class="btn-3d-metallic-blue min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-amber-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
-      <i class="fa-solid fa-gamepad text-amber-200 text-xs shrink-0"></i>
-      <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[11px] sm:text-xs leading-none">Games</span>
+    <button id="collapsed-games-btn" onclick="toggleScoresModal(true)" type="button" title="Choose a Game" aria-label="Games" class="btn-3d-metallic-blue min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-amber-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+      <i class="fa-solid fa-gamepad text-amber-200 text-[10px] sm:text-xs shrink-0"></i>
+      <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[10.5px] sm:text-xs leading-none">Games</span>
     </button>
-    <button id="collapsed-online-room-btn" onclick="openOnlineRoomModal()" type="button" title="Play Together Online" aria-label="Play Together Online" class="btn-3d-metallic-emerald min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/70 shadow-[0_6px_18px_rgba(16,185,129,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+    <button id="collapsed-online-room-btn" onclick="openOnlineRoomModal()" type="button" title="Play Together Online" aria-label="Play Together Online" class="btn-3d-metallic-emerald min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/70 shadow-[0_6px_18px_rgba(16,185,129,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
       <span id="collapsed-online-dot" class="w-2 h-2 rounded-full bg-cyan-200 shrink-0"></span>
-      <i class="fa-solid fa-tower-broadcast text-cyan-100 text-xs shrink-0"></i>
+      <i class="fa-solid fa-tower-broadcast text-cyan-100 text-[10px] sm:text-xs shrink-0"></i>
       <span id="collapsed-online-label">Play Together</span>
     </button>
-    <button id="collapsed-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple min-h-[42px] px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-pink-300/70 shadow-[0_6px_18px_rgba(168,85,247,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-300">
-      <i class="fa-solid fa-share-nodes text-pink-200 text-xs shrink-0"></i>
+    <button id="collapsed-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-pink-300/70 shadow-[0_6px_18px_rgba(168,85,247,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-pink-300">
+      <i class="fa-solid fa-share-nodes text-pink-200 text-[10px] sm:text-xs shrink-0"></i>
       <span class="i18n-share-word">Share</span>
     </button>
   </div>
@@ -24125,6 +24128,10 @@
     }
 
     function confirmMazarooPassPlayStart() {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        closeMazarooPassPlayModal();
+        return;
+      }
       if (getMazarooTiltMode() === "phone") {
         requestMazarooMotionPermission(true);
       }
@@ -26551,7 +26558,7 @@
     };
 
     function isBouncarooMultiPlayer() {
-      return Boolean(gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2);
+      return Boolean(isBouncarooActive() && gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2);
     }
 
     function getBouncarooCurrentPlayer() {
@@ -26708,6 +26715,10 @@
     }
 
     function confirmBouncarooPassPlayReady() {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        closeBouncarooPassPlayModal();
+        return;
+      }
       unlockAudioOnGesture();
       closeBouncarooPassPlayModal();
       if (!isBouncarooActive()) return;
@@ -26862,6 +26873,10 @@
     }
 
     function confirmUniversalPassPlayReady() {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        closeUniversalPassPlayModal();
+        return;
+      }
       unlockAudioOnGesture();
       closeUniversalPassPlayModal();
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
@@ -46966,7 +46981,15 @@
         clearCardCameo(i);
       }
 
+      var hadRevealedBeforeDeal = Array.isArray(cardRevealedStates) && cardRevealedStates.some(Boolean);
       triggerCardFlip(indicesToFlip, function() {
+        if (hadRevealedBeforeDeal && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof cardGamePassState === "object" && Array.isArray(sessionScores) && sessionScores.length >= 2) {
+          cardGamePassState.turnIdx = (cardGamePassState.turnIdx + 1) % sessionScores.length;
+          if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          if (!(typeof getOnlineRoomState === "function" && getOnlineRoomState().active)) {
+            openUniversalPassPlayModal(puzzlarooOn ? "puzzlaroo" : (lingoOn ? "lingo" : "topicaroo"));
+          }
+        }
         var shouldHideInitially = lingoOn || puzzlarooOn || (cardCountView === 4) || (cardCountView === 1 && gameState.enabled && !gameState.roundStarted);
         var nextTopics = [];
         var cueIndices = [];
@@ -47098,6 +47121,14 @@
 
       triggerCardFlip([index], function() {
         if (index >= cardCountView) return;
+        if (cardCountView === 1 && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof cardGamePassState === "object" && Array.isArray(sessionScores) && sessionScores.length >= 2) {
+          cardGamePassState.turnIdx = (cardGamePassState.turnIdx + 1) % sessionScores.length;
+          if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("cardTurn");
+          if (!(typeof getOnlineRoomState === "function" && getOnlineRoomState().active)) {
+            openUniversalPassPlayModal(lingoOn ? "lingo" : "topicaroo");
+          }
+        }
         var nextFaceDown = lingoOn;
         cardRevealedStates[index] = !nextFaceDown;
         cardFlipScoredThisDeal[index] = false;
@@ -50371,7 +50402,10 @@
       }
       if (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && Array.isArray(knockarooState.turnOrder) && knockarooState.turnOrder.length > 0) {
         var kName = knockarooState.turnOrder[(knockarooState.currentTurnIdx || 0) % knockarooState.turnOrder.length];
-        return { name: kName };
+        var kMatch = Array.isArray(sessionScores) ? sessionScores.find(function(sp) {
+          return sp && String(sp.name || "").trim().toLowerCase() === String(kName || "").trim().toLowerCase();
+        }) : null;
+        return kMatch ? kMatch : { name: kName };
       }
       if (Array.isArray(sessionScores) && sessionScores.length > 0) {
         var tIdx = (typeof cardGamePassState === "object" && cardGamePassState && typeof cardGamePassState.turnIdx === "number") ? cardGamePassState.turnIdx : 0;
@@ -51502,7 +51536,15 @@
         if (!winOpenNow && !rwOpenNow && gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2 && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
           var turnNowP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
           var activeKeyNow = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
-          var turnPromptKey = activeKeyNow + ":" + (gameState.currentRound || 1) + ":" + (turnNowP ? (turnNowP.uid || turnNowP.name) : "");
+          var activeTurnIdxNow = 0;
+          if (activeKeyNow === "spinaroo" && typeof spinarooState === "object") activeTurnIdxNow = spinarooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "knockaroo" && typeof knockarooState === "object") activeTurnIdxNow = knockarooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "baskaroo" && typeof baskarooState === "object") activeTurnIdxNow = baskarooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "truearoo" && typeof truearooState === "object") activeTurnIdxNow = truearooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "mazaroo" && typeof mazarooTurnState === "object") activeTurnIdxNow = mazarooTurnState.currentTurnIdx || 0;
+          else if (activeKeyNow === "bouncaroo" && typeof bouncarooTurnState === "object") activeTurnIdxNow = bouncarooTurnState.currentTurnIdx || 0;
+          else if (typeof cardGamePassState === "object") activeTurnIdxNow = cardGamePassState.turnIdx || 0;
+          var turnPromptKey = activeKeyNow + ":" + (gameState.currentRound || 1) + ":" + activeTurnIdxNow + ":" + (turnNowP ? (turnNowP.uid || turnNowP.name) : "");
           if (turnPromptKey !== state.lastOnlineTurnPromptKey) {
             var anyPassOpen = ["universal-pass-play-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal"].some(function(pid) {
               var pel = document.getElementById(pid);
