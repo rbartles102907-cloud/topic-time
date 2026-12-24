@@ -31062,13 +31062,20 @@
         spawnTruearooConfetti(winX);
 
         // Award equal split to each winning player in sessionScores (Game Mode)
-        if (gameState.enabled && Array.isArray(sessionScores)) {
+        // In online rooms, only the Host authoritatively awards points and syncs them to Firebase
+        var onlineTr = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+        var canAwardTruearooPts = !(onlineTr && onlineTr.active && !onlineTr.isHost);
+        if (gameState.enabled && Array.isArray(sessionScores) && canAwardTruearooPts) {
           winners.forEach(function(w) {
             var targetRow = sessionScores.find(function(s) {
+              if (w.uid && s.uid) return String(s.uid) === String(w.uid);
               return String(s.name || "").trim().toLowerCase() === String(w.name || "").trim().toLowerCase();
             });
             if (targetRow) {
               targetRow.points = (Number(targetRow.points) || 0) + shareEach;
+              if (onlineTr && onlineTr.active && targetRow.uid && onlineTr.playersMap && onlineTr.playersMap[targetRow.uid]) {
+                onlineTr.playersMap[targetRow.uid].points = targetRow.points;
+              }
             }
           });
           sessionScores.sort(function(a, b) { return b.points - a.points; });
@@ -31146,6 +31153,9 @@
           if (typeof openWinnerCelebrationModal === "function") {
             openWinnerCelebrationModal(pendingWinnerCelebrationData);
           }
+          if (typeof scheduleOnlineRoomSync === "function") {
+            scheduleOnlineRoomSync("truearooFinalWinner");
+          }
           return;
         }
         gameState.currentRound += 1;
@@ -31153,6 +31163,12 @@
         updateGameModeUI();
       }
       initTruearooRound(true, true);
+      if (typeof scheduleOnlineRoomSync === "function") {
+        scheduleOnlineRoomSync("truearooNextRound");
+      }
+      if (gameState.enabled && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+        openUniversalPassPlayModal("truearoo");
+      }
     }
 
     function stepTruearooPhysics(dt) {
@@ -31253,9 +31269,15 @@
       } else if (truearooState.phase === "falling") {
         truearooState.phaseTimer += dt;
         var stillFalling = truearooState.players.some(function(pl) { return pl.state === "falling"; });
-        if (truearooState.phaseTimer >= 1.45 && !stillFalling) {
+        if (truearooState.phaseTimer >= 1.75 && !stillFalling) {
           truearooState.phase = "revealed";
           updateTruearooHudUI();
+          if (gameState && gameState.enabled) {
+            var onlineTrRev = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+            if (!onlineTrRev || !onlineTrRev.active || onlineTrRev.isHost) {
+              flipNextTruearooQuestionCard(false);
+            }
+          }
         }
       }
 
@@ -36534,6 +36556,20 @@
         }
         return;
       }
+      if (isTruearooActive()) {
+        if (typeof stopTruearooLoop === "function") stopTruearooLoop();
+        autoCelebrateRoundWinnerByPoints("Truearoo! Round " + gameState.currentRound + " 🎪", false);
+        return;
+      }
+      if (isBaskarooActive()) {
+        if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
+        autoCelebrateRoundWinnerByPoints("Baskaroo! Round " + gameState.currentRound + " 🏀", false);
+        return;
+      }
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) {
+        autoCelebrateRoundWinnerByPoints("Spinaroo! Round " + gameState.currentRound + " 🪩", false);
+        return;
+      }
       var summaryLabel = "Round " + gameState.currentRound + " Complete!";
       if (cardCountView === 1 && isLingoModeActive()) {
         var flips = parseInt(gameState.roundFlipCount) || 0;
@@ -36554,8 +36590,83 @@
       openRoundWinnerModal(summaryLabel);
     }
 
+    function autoCelebrateRoundWinnerByPoints(subtitleText, awardRoundPts) {
+      pauseBombTimerSilently();
+      if (!Array.isArray(sessionScores) || sessionScores.length === 0) {
+        advanceRoundCounterAfterWinner();
+        return;
+      }
+      sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+      var winnerPlayer = sessionScores[0];
+      if (!winnerPlayer) {
+        advanceRoundCounterAfterWinner();
+        return;
+      }
+      var ptsAwarded = awardRoundPts ? (Number(gameState.pointsPerRound) || 0) : 0;
+      if (ptsAwarded > 0) {
+        winnerPlayer.points = (parseInt(winnerPlayer.points) || 0) + ptsAwarded;
+        sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+        winnerPlayer = sessionScores[0];
+      }
+
+      var completedRoundNum = gameState.currentRound;
+      var wasFinalRound = completedRoundNum >= gameState.totalRounds;
+      var stacyHeist = null;
+      if (wasFinalRound && Number(gameState.stacyMode) === 1 && sessionScores.length >= 2) {
+        var victim = sessionScores[sessionScores.length - 1];
+        if (victim && victim !== winnerPlayer) {
+          var stolenAmt = Math.max(0, parseInt(victim.points) || 0);
+          victim.points = 0;
+          winnerPlayer.points = (parseInt(winnerPlayer.points) || 0) + stolenAmt;
+          sessionScores.sort(function(a, b) { return (parseInt(b.points) || 0) - (parseInt(a.points) || 0); });
+          stacyHeist = { victimName: victim.name, stolenAmount: stolenAmt, winnerName: winnerPlayer.name };
+        }
+      }
+
+      try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+      renderLeaderboardTicker();
+      populateScoresTable();
+      updatePlayerCountBadge();
+
+      var winnerRankIdx = sessionScores.indexOf(winnerPlayer);
+      var winnerCharIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(winnerPlayer, winnerRankIdx >= 0 ? winnerRankIdx : 0) : 0;
+      var winnerOutfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(winnerPlayer) : "casual";
+      advanceRoundCounterAfterWinner();
+      pendingWinnerCelebrationData = {
+        name: winnerPlayer.name,
+        pointsEarned: ptsAwarded,
+        totalPoints: parseInt(winnerPlayer.points) || 0,
+        roundNumber: completedRoundNum,
+        totalRounds: gameState.totalRounds,
+        isFinalRound: wasFinalRound,
+        isKnockaroo: false,
+        isMazaroo: false,
+        stacyHeist: stacyHeist,
+        characterIdx: winnerCharIdx,
+        outfitId: winnerOutfitId,
+        avatar: (typeof getFunWinnerAvatar === "function") ? getFunWinnerAvatar(winnerPlayer.name, winnerRankIdx >= 0 ? winnerRankIdx : 0) : "🏆"
+      };
+      if (typeof openWinnerCelebrationModal === "function") {
+        openWinnerCelebrationModal(pendingWinnerCelebrationData);
+      }
+      if (typeof scheduleOnlineRoomSync === "function") {
+        scheduleOnlineRoomSync("winnerCelebration");
+      }
+    }
+
     function openRoundWinnerModal(subtitleText) {
       pauseBombTimerSilently();
+      var isFinalRoundAuto = Boolean(gameState && gameState.enabled && gameState.currentRound >= gameState.totalRounds);
+      var hasAnyGamePoints = Array.isArray(sessionScores) && sessionScores.some(function(p) { return (parseInt(p && p.points, 10) || 0) > 0; });
+      var isAutoScoredGame = Boolean(
+        isTruearooActive() || isBaskarooActive() ||
+        (typeof isSpinarooActive === "function" && isSpinarooActive()) ||
+        isKnockarooActive() || isMazarooActive() || isBouncarooActive()
+      );
+      if (gameState && gameState.enabled && (isAutoScoredGame || (isFinalRoundAuto && hasAnyGamePoints))) {
+        autoCelebrateRoundWinnerByPoints(subtitleText || "Round Complete", false);
+        return;
+      }
       var modal = document.getElementById("round-winner-modal");
       var cardEl = document.getElementById("round-winner-card");
       var prizeBoxEl = document.getElementById("round-winner-prize-box");
@@ -51451,26 +51562,41 @@
         // 2b-1. Sync Truearoo! question, choices, phase & turn progression
         if (roomData.truearooSync && typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object") {
           var trs = roomData.truearooSync;
-          if (trs.questionObj && (!truearooState.questionObj || truearooState.questionObj.q !== trs.questionObj.q)) {
+          var questionChanged = Boolean(trs.questionObj && (!truearooState.questionObj || truearooState.questionObj.q !== trs.questionObj.q));
+          var resetToNewChoosingRound = Boolean(
+            trs.phase === "choosing" &&
+            (questionChanged || (truearooState.phase && truearooState.phase !== "choosing")) &&
+            Array.isArray(trs.players) &&
+            trs.players.every(function(rp) { return typeof rp.choice !== "boolean"; })
+          );
+          if (trs.questionObj && questionChanged) {
             truearooState.questionObj = Object.assign({}, trs.questionObj);
           }
           if (typeof trs.roundPot === "number" && trs.roundPot > 0) truearooState.roundPot = trs.roundPot;
-          if (typeof trs.currentTurnIdx === "number") truearooState.currentTurnIdx = trs.currentTurnIdx;
-          if (Array.isArray(trs.players) && Array.isArray(truearooState.players)) {
-            trs.players.forEach(function(rp, rIdx) {
-              var localP = truearooState.players[rIdx];
-              if (!localP) return;
-              if (typeof rp.choice === "boolean" && localP.choice !== rp.choice) {
-                localP.choice = rp.choice;
-                if (localP.state === "riser") {
-                  localP.state = "walking";
-                  localP.startX = localP.x;
-                  localP.startY = localP.y;
-                  localP.walkT = 0;
-                  if (typeof computeTrapezeSlotOffsets === "function") computeTrapezeSlotOffsets(localP.choice);
+          if (resetToNewChoosingRound) {
+            if (typeof initTruearooRound === "function") {
+              initTruearooRound(false, true);
+            }
+            if (trs.questionObj) truearooState.questionObj = Object.assign({}, trs.questionObj);
+            if (typeof trs.currentTurnIdx === "number") truearooState.currentTurnIdx = trs.currentTurnIdx;
+          } else {
+            if (typeof trs.currentTurnIdx === "number") truearooState.currentTurnIdx = trs.currentTurnIdx;
+            if (Array.isArray(trs.players) && Array.isArray(truearooState.players)) {
+              trs.players.forEach(function(rp, rIdx) {
+                var localP = truearooState.players[rIdx];
+                if (!localP) return;
+                if (typeof rp.choice === "boolean" && localP.choice !== rp.choice) {
+                  localP.choice = rp.choice;
+                  if (localP.state === "riser") {
+                    localP.state = "walking";
+                    localP.startX = localP.x;
+                    localP.startY = localP.y;
+                    localP.walkT = 0;
+                    if (typeof computeTrapezeSlotOffsets === "function") computeTrapezeSlotOffsets(localP.choice);
+                  }
                 }
-              }
-            });
+              });
+            }
           }
           if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
           if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
@@ -51664,7 +51790,15 @@
         // Auto-open Next-Player modal on the active online player's device when turn transitions to them
         var winOpenNow = Boolean(remoteWinEl && !remoteWinEl.classList.contains("hidden"));
         var rwOpenNow = Boolean(remoteRwEl && !remoteRwEl.classList.contains("hidden"));
-        if (!winOpenNow && !rwOpenNow && gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2 && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+        var roundNotCompleteNow = !(
+          (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && (truearooState.phase !== "choosing" || truearooState.currentTurnIdx >= truearooState.players.length)) ||
+          (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && spinarooState.roundComplete) ||
+          (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && knockarooState.roundComplete) ||
+          (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && baskarooState.phase === "roundEnd") ||
+          (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object" && mazarooTurnState.roundComplete) ||
+          (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object" && bouncarooTurnState.roundComplete)
+        );
+        if (!winOpenNow && !rwOpenNow && roundNotCompleteNow && gameState && gameState.enabled && Array.isArray(sessionScores) && sessionScores.length >= 2 && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
           var turnNowP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
           var activeKeyNow = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
           var activeTurnIdxNow = 0;
@@ -51696,11 +51830,11 @@
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
 
         // Pop the Pass & Play / Your Turn modal on the newly active player's device when turn advances to them
-        if (gameState && gameState.enabled && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+        if (!winOpenNow && !rwOpenNow && roundNotCompleteNow && gameState && gameState.enabled && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
           var activeGKey = (typeof isSpinarooActive === "function" && isSpinarooActive()) ? "spinaroo" : (roomData.activeGameKey || "topicaroo");
           var curTurnToken = activeGKey + ":" + (roomData.round || 1) + ":" + ((roomData.spinaroo && typeof roomData.spinaroo.currentTurnIdx === "number") ? roomData.spinaroo.currentTurnIdx : 0);
           var hasNoActiveCardOpen = Boolean(!roomData.spinaroo || (typeof roomData.spinaroo.activeCellIdx !== "number" || roomData.spinaroo.activeCellIdx < 0));
-          if (state.lastNotifiedTurnToken && state.lastNotifiedTurnToken !== curTurnToken && hasNoActiveCardOpen && !(roomData.spinaroo && roomData.spinaroo.roundComplete)) {
+          if (activeGKey !== "mazaroo" && activeGKey !== "bouncaroo" && state.lastNotifiedTurnToken && state.lastNotifiedTurnToken !== curTurnToken && hasNoActiveCardOpen && !(roomData.spinaroo && roomData.spinaroo.roundComplete)) {
             if (typeof openUniversalPassPlayModal === "function") {
               openUniversalPassPlayModal(activeGKey);
             }
