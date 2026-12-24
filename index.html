@@ -8162,6 +8162,37 @@
       55% { transform: scale(1.45); opacity: 0.95; }
       100% { transform: scale(2.15); opacity: 0; }
     }
+    .play-together-wave {
+      position: relative;
+      overflow: hidden;
+    }
+    .play-together-wave::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 55%;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(167,243,208,0.48) 45%, rgba(103,232,249,0.52) 55%, rgba(255,255,255,0) 100%);
+      transform: translateX(-160%);
+      pointer-events: none;
+      animation: playTogetherWaveSweep 6.8s ease-in-out infinite;
+    }
+    .play-together-wave.is-playing-together::after {
+      animation: none !important;
+      opacity: 0;
+    }
+    @keyframes playTogetherWaveSweep {
+      0%, 72% { transform: translateX(-160%); opacity: 0; }
+      78% { opacity: 0.95; }
+      94%, 100% { transform: translateX(280%); opacity: 0; }
+    }
+    .share-host-flash {
+      animation: shareHostFlashPulse 0.95s ease-in-out infinite !important;
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.85), 0 0 22px rgba(236, 72, 153, 0.9) !important;
+    }
+    @keyframes shareHostFlashPulse {
+      0%, 100% { transform: scale(1); filter: brightness(1); }
+      50% { transform: scale(1.07); filter: brightness(1.28); }
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .mazaroo-tilter-3d {
@@ -8201,7 +8232,7 @@
       <i class="fa-solid fa-gamepad text-amber-200 text-[10px] sm:text-xs shrink-0"></i>
       <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[10.5px] sm:text-xs leading-none">Games</span>
     </button>
-    <button id="collapsed-online-room-btn" onclick="openOnlineRoomModal()" type="button" title="Play Together Online" aria-label="Play Together Online" class="btn-3d-metallic-emerald min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/70 shadow-[0_6px_18px_rgba(16,185,129,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+    <button id="collapsed-online-room-btn" onclick="openOnlineRoomModal()" type="button" title="Play Together Online" aria-label="Play Together Online" class="btn-3d-metallic-emerald play-together-wave min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/70 shadow-[0_6px_18px_rgba(16,185,129,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
       <span id="collapsed-online-dot" class="w-2 h-2 rounded-full bg-cyan-200 shrink-0"></span>
       <i class="fa-solid fa-tower-broadcast text-cyan-100 text-[10px] sm:text-xs shrink-0"></i>
       <span id="collapsed-online-label">Play Together</span>
@@ -8306,7 +8337,7 @@
             </span>
           </button>
 
-          <button id="header-online-room-btn" type="button" onclick="openOnlineRoomModal()" title="Click Here to Play Together Online" aria-label="Click Here to Play Together Online" class="btn-3d-metallic-blue w-full min-h-[56px] px-3 py-2 rounded-2xl flex items-center justify-center gap-2 text-center cursor-pointer touch-manipulation select-none">
+          <button id="header-online-room-btn" type="button" onclick="openOnlineRoomModal()" title="Click Here to Play Together Online" aria-label="Click Here to Play Together Online" class="btn-3d-metallic-blue play-together-wave w-full min-h-[56px] px-3 py-2 rounded-2xl flex items-center justify-center gap-2 text-center cursor-pointer touch-manipulation select-none">
             <span id="header-online-dot" class="w-2.5 h-2.5 rounded-full bg-cyan-300 shrink-0"></span>
             <span id="header-online-label" class="font-black text-xs sm:text-sm leading-tight uppercase tracking-wide text-white">
               Click Here to Play Together Online
@@ -10907,6 +10938,11 @@
 
       <div id="mazaroo-pass-prev-banner" class="hidden rounded-2xl px-3.5 py-2.5 border text-xs sm:text-sm font-bold text-center"></div>
 
+      <button type="button" id="mazaroo-pass-start-btn" onclick="confirmMazarooPassPlayStart()" class="btn-3d-metallic-emerald w-full min-h-[60px] sm:min-h-[68px] py-3.5 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
+        <i class="fa-solid fa-play text-xl sm:text-2xl"></i>
+        <span id="mazaroo-pass-start-label">Start Maze Turn!</span>
+      </button>
+
       <div class="rounded-2xl bg-slate-950/70 border border-amber-400/40 p-4 sm:p-5 flex flex-col items-center text-center gap-3 shadow-inner">
         <div id="mazaroo-pass-avatar-ring" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1.5 bg-gradient-to-tr from-amber-400 via-yellow-300 to-cyan-400 shadow-lg shrink-0">
           <div id="mazaroo-pass-avatar-inner" class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden"></div>
@@ -10936,11 +10972,6 @@
           </div>
         </div>
       </div>
-
-      <button type="button" id="mazaroo-pass-start-btn" onclick="confirmMazarooPassPlayStart()" class="btn-3d-metallic-emerald w-full min-h-[64px] sm:min-h-[72px] py-4 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
-        <i class="fa-solid fa-play text-xl sm:text-2xl"></i>
-        <span id="mazaroo-pass-start-label">Start Maze Turn!</span>
-      </button>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-400/25">
         <button type="button" onclick="closeMazarooPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
@@ -10977,6 +11008,11 @@
 
       <div id="bouncaroo-pass-prev-banner" class="hidden rounded-2xl px-3.5 py-2.5 border text-xs sm:text-sm font-bold text-center"></div>
 
+      <button type="button" id="bouncaroo-pass-ready-btn" onclick="confirmBouncarooPassPlayReady()" class="btn-3d-metallic-emerald w-full min-h-[60px] sm:min-h-[68px] py-3.5 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
+        <i class="fa-solid fa-gamepad text-xl sm:text-2xl"></i>
+        <span id="bouncaroo-pass-ready-label">I&#39;m Ready! Let&#39;s Drop!</span>
+      </button>
+
       <div class="rounded-2xl bg-slate-950/75 border border-pink-400/45 p-4 sm:p-5 flex flex-col items-center text-center gap-3 shadow-inner">
         <div id="bouncaroo-pass-avatar-ring" class="w-20 h-20 sm:w-24 sm:h-24 rounded-full p-1.5 bg-gradient-to-tr from-pink-400 via-amber-300 to-cyan-400 shadow-lg shrink-0">
           <div id="bouncaroo-pass-avatar-inner" class="w-full h-full rounded-full bg-slate-950 flex items-center justify-center overflow-hidden"></div>
@@ -11006,11 +11042,6 @@
           </div>
         </div>
       </div>
-
-      <button type="button" id="bouncaroo-pass-ready-btn" onclick="confirmBouncarooPassPlayReady()" class="btn-3d-metallic-emerald w-full min-h-[64px] sm:min-h-[72px] py-4 px-6 rounded-2xl font-black text-lg sm:text-2xl uppercase tracking-wider flex items-center justify-center gap-3 cursor-pointer select-none touch-manipulation ring-2 ring-emerald-200/75 shadow-2xl">
-        <i class="fa-solid fa-gamepad text-xl sm:text-2xl"></i>
-        <span id="bouncaroo-pass-ready-label">I&#39;m Ready! Let&#39;s Drop!</span>
-      </button>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cyan-400/25">
         <button type="button" onclick="closeBouncarooPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
@@ -11250,9 +11281,24 @@
         </div>
 
         <div>
-          <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300 mb-1">Synced Players &amp; Scores</div>
-          <p class="text-[11px] text-slate-300 mb-1.5">Any joined player can flip cards, start/reset the timer, and advance rounds.</p>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <div class="text-[11px] font-black uppercase tracking-wider text-cyan-300">Synced Players &amp; Scores</div>
+            <span id="online-lobby-count-badge" class="px-2 py-0.5 rounded-full bg-indigo-500/25 border border-cyan-400/40 text-cyan-200 text-[10px] font-black uppercase tracking-wider">1 / 10 Players</span>
+          </div>
+          <p id="online-lobby-sub-note" class="text-[11px] text-slate-300 mb-1.5">Any joined player can flip cards, start/reset the timer, and advance rounds.</p>
           <div id="online-room-players-list" class="space-y-1.5 max-h-40 overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+
+        <!-- Non-Host Waiting Lobby Entertainment Parade Stage -->
+        <div id="online-nonhost-lobby-stage" class="hidden rounded-2xl bg-gradient-to-b from-indigo-950/90 via-slate-950/95 to-fuchsia-950/85 border border-amber-400/55 p-3.5 text-center space-y-2 shadow-inner overflow-hidden">
+          <div class="flex items-center justify-center gap-1.5 text-xs font-black text-amber-300 uppercase tracking-wider">
+            <span>👑</span>
+            <span id="online-lobby-host-status">Host is choosing the game...</span>
+          </div>
+          <p class="text-[11px] font-semibold text-cyan-200/90">
+            Enjoy the character parade while the host picks the game — you&#39;ll jump right in automatically!
+          </p>
+          <div id="online-lobby-parade-track" class="relative flex items-end justify-center gap-3 pt-2 pb-1 min-h-[86px] rounded-xl bg-slate-900/75 border border-cyan-400/30 px-2 overflow-x-auto custom-scroll"></div>
         </div>
 
         <button id="online-leave-btn" type="button" onclick="handleLeaveOnlineRoom()" class="btn-3d-metallic-red w-full min-h-[44px] px-4 py-2 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
@@ -12648,6 +12694,93 @@
       if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("gameState");
     }
 
+    var CHILL_PROGRESS_STORAGE_KEY = "nellieb_chill_progress_v1";
+
+    function readChillProgressStore() {
+      try {
+        var raw = localStorage.getItem(CHILL_PROGRESS_STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") return parsed;
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function saveChillProgress() {
+      try {
+        var store = readChillProgressStore();
+        if (typeof categoryPointers === "object" && categoryPointers) {
+          store.categoryPointers = Object.assign({}, categoryPointers);
+        }
+        if (typeof lingoCategoryPointers === "object" && lingoCategoryPointers) {
+          store.lingoCategoryPointers = Object.assign({}, lingoCategoryPointers);
+        }
+        if (typeof truearooState === "object" && truearooState) {
+          if (Array.isArray(truearooState.usedIndices)) {
+            store.truearooUsedIndices = truearooState.usedIndices.slice();
+          }
+          if (typeof truearooState.questionIdx === "number") {
+            store.truearooQuestionIdx = truearooState.questionIdx;
+          }
+          if (truearooState.questionObj && typeof truearooState.questionObj === "object") {
+            store.truearooQuestionObj = truearooState.questionObj;
+          }
+        }
+        if (typeof baskarooState === "object" && baskarooState) {
+          store.baskarooCourseIdx = Number(baskarooState.courseIdx) || 0;
+          if (baskarooState.ballSkin) store.baskarooBallSkin = String(baskarooState.ballSkin);
+        }
+        if (typeof bouncarooState === "object" && bouncarooState && typeof bouncarooState.gameHighScore === "number") {
+          store.bouncarooGameHighScore = bouncarooState.gameHighScore;
+        }
+        localStorage.setItem(CHILL_PROGRESS_STORAGE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function restoreChillProgressOnBoot() {
+      var store = readChillProgressStore();
+      if (store.categoryPointers && typeof store.categoryPointers === "object" && typeof categoryPointers === "object") {
+        Object.keys(store.categoryPointers).forEach(function(cat) {
+          var v = parseInt(store.categoryPointers[cat], 10);
+          if (!isNaN(v) && v >= 0) categoryPointers[cat] = v;
+        });
+      }
+      if (store.lingoCategoryPointers && typeof store.lingoCategoryPointers === "object" && typeof lingoCategoryPointers === "object") {
+        Object.keys(store.lingoCategoryPointers).forEach(function(cat) {
+          var v = parseInt(store.lingoCategoryPointers[cat], 10);
+          if (!isNaN(v) && v >= 0) lingoCategoryPointers[cat] = v;
+        });
+      }
+      if (typeof truearooState === "object" && truearooState) {
+        if (Array.isArray(store.truearooUsedIndices)) {
+          truearooState.usedIndices = store.truearooUsedIndices.slice();
+        }
+        if (store.truearooQuestionObj && typeof store.truearooQuestionObj === "object" && !gameState.enabled) {
+          truearooState.questionObj = store.truearooQuestionObj;
+          if (typeof store.truearooQuestionIdx === "number") {
+            truearooState.questionIdx = store.truearooQuestionIdx;
+          }
+        } else if (typeof store.truearooQuestionIdx === "number" && store.truearooQuestionIdx >= 0 && store.truearooQuestionIdx < TRUEAROO_QUESTION_BANK.length) {
+          truearooState.questionIdx = store.truearooQuestionIdx;
+          if (!gameState.enabled) {
+            truearooState.questionObj = TRUEAROO_QUESTION_BANK[store.truearooQuestionIdx];
+          }
+        }
+      }
+      if (typeof baskarooState === "object" && baskarooState) {
+        if (typeof store.baskarooCourseIdx === "number" && store.baskarooCourseIdx >= 0) {
+          baskarooState.courseIdx = store.baskarooCourseIdx;
+        }
+        if (store.baskarooBallSkin) {
+          baskarooState.ballSkin = String(store.baskarooBallSkin);
+        }
+      }
+      if (typeof bouncarooState === "object" && bouncarooState && typeof store.bouncarooGameHighScore === "number") {
+        bouncarooState.gameHighScore = store.bouncarooGameHighScore;
+      }
+    }
+
     var CATEGORY_STYLES = {
       "Philosophy": { bg: "bg-purple-100 dark:bg-purple-950/80", text: "text-purple-700 dark:text-purple-200", border: "border-purple-300 dark:border-purple-600" },
       "Deep Questions": { bg: "bg-indigo-100 dark:bg-indigo-950/80", text: "text-indigo-700 dark:text-indigo-200", border: "border-indigo-300 dark:border-indigo-600" },
@@ -13469,10 +13602,10 @@
         bouncarooPassSub: "You're Up Next! Pass Controls To",
         bouncarooPassInstr: "Hand the phone, tablet, or mouse to this player. Slide over an opening, press DROP!, steer with the joystick & shake left/right for the highest score!",
         bouncarooPassPrevFmt: "🎉 {name} scored +{pts} {unit}!",
-        bouncarooPassReadyFmt: "Ready, {player}! Let's Play!",
+        bouncarooPassReadyFmt: "{player}'s Turn",
         univPassHeading: "Next Up! Pass Controls!",
         univPassSub: "You're Up Next! Pass Controls To",
-        univPassReadyFmt: "I'm Ready, {player}! Let's Play!",
+        univPassReadyFmt: "{player}'s Turn",
         univPassRoundFmt: "{emoji} {game} • Round {cur} of {tot} • Turn {turn} of {total}",
         univPassRoundPotLabel: "Round Pot",
         univPassPrevScoredFmt: "{name} finished their turn (+{pts} {unit})!",
@@ -21487,6 +21620,9 @@
       if (typeof scheduleOnlineRoomSync === "function") {
         scheduleOnlineRoomSync("startGame");
       }
+      if (typeof playSubtleFirstGameEntryTheme === "function") {
+        playSubtleFirstGameEntryTheme();
+      }
     }
 
     function selectSetupGameCard(gameType) {
@@ -21522,7 +21658,8 @@
           updateKnockarooModeCheckboxUI();
           updatePuzzlarooModeCheckboxUI();
           updateMazarooModeCheckboxUI();
-          if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
+          if (typeof restoreChillProgressOnBoot === "function") restoreChillProgressOnBoot();
+        if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
           updateLingoControlsUI();
           updateSetupModeAndViewButtons();
           syncGameQprInputState(false);
@@ -24118,7 +24255,7 @@
       if (basePtsEl) basePtsEl.innerText = "+" + basePts.toLocaleString();
       if (ankhPtsEl) ankhPtsEl.innerText = "+" + ankhPts.toLocaleString();
       if (timerSecEl) timerSecEl.innerText = (bombDuration || 30) + "s";
-      if (startLabelEl) startLabelEl.innerText = tFmt("startPlayerMazeFmt", { player: playerName });
+      if (startLabelEl) startLabelEl.innerText = tFmt("univPassReadyFmt", { player: playerName });
 
       renderMazarooTurnBanner();
       modal.classList.remove("hidden");
@@ -26790,7 +26927,7 @@
         turnIdx = Math.max(0, Math.min(totalTurns - 1, truearooState.currentTurnIdx || 0));
         playerObj = truearooState.players[turnIdx] || roster[turnIdx];
         potPts = truearooState.roundPoints || 20000;
-        timerSec = 0;
+        timerSec = (typeof bombDuration === "number" && bombDuration > 0) ? bombDuration : 30;
       } else if (k === "knockaroo" && typeof knockarooState === "object" && knockarooState) {
         totalTurns = Math.max(1, knockarooState.turnOrder.length || roster.length);
         turnIdx = Math.max(0, Math.min(totalTurns - 1, knockarooState.currentTurnIdx || 0));
@@ -26892,6 +27029,7 @@
         if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
+        if (typeof resetBombTimer === "function") resetBombTimer(true);
       }
     }
 
@@ -30251,7 +30389,7 @@
               if (mEn === curEn) {
                 truearooState.questionIdx = m;
                 if (truearooState.usedIndices.indexOf(m) === -1) {
-                  truearooState.usedIndices = [m];
+                  truearooState.usedIndices.push(m);
                 }
                 break;
               }
@@ -30269,6 +30407,7 @@
       return truearooQuestionBankLoadingPromise;
     }
 
+    var TRUEAROO_PIT_THEMES = ["firepit", "trampoline", "stacy", "ice", "sports"];
     var truearooState = {
       phase: "choosing", // "choosing" | "swaying" | "falling" | "revealed"
       questionIdx: 0,
@@ -30278,6 +30417,10 @@
       currentTurnIdx: 0,
       leftTrapeze: { sagY: 0, targetSagY: 0, sagVel: 0, sway: 0, tilt: 0, snapped: false, lift: 0 },
       rightTrapeze: { sagY: 0, targetSagY: 0, sagVel: 0, sway: 0, tilt: 0, snapped: false, lift: 0 },
+      leftPitTheme: "firepit",
+      rightPitTheme: "trampoline",
+      leftPitBounce: 0,
+      rightPitBounce: 0,
       spectators: [],
       particles: [],
       popups: [],
@@ -30328,6 +30471,7 @@
       truearooState.usedIndices.push(pick);
       truearooState.questionIdx = pick;
       truearooState.questionObj = TRUEAROO_QUESTION_BANK[pick];
+      if (typeof saveChillProgress === "function") saveChillProgress();
       return truearooState.questionObj;
     }
 
@@ -30696,6 +30840,9 @@
       truearooMusic.muted = globalMusicMuted;
     }
 
+    var introPlayedOnFirstGameEntry = false;
+    var introPlayingFirstEntryCue = false;
+
     function ensureIntroMusicElement() {
       var el = document.getElementById("fcp-intro-music");
       if (!el) {
@@ -30704,19 +30851,34 @@
         el.src = "FlipChatPlayIntro.mp3";
         el.loop = true;
         el.preload = "auto";
-        el.volume = 0.45;
+        el.volume = 0.22;
+        el.addEventListener("ended", function() {
+          introPlayingFirstEntryCue = false;
+        });
         document.body.appendChild(el);
       }
       return el;
     }
 
-    function isAnyMenuOrIntroOpenForMusic() {
-      var ids = ["welcome-tutorial-modal", "scores-modal", "game-detail-modal", "player-setup-modal", "presets-modal", "categories-modal", "lingo-setup-modal"];
-      for (var i = 0; i < ids.length; i++) {
-        var m = document.getElementById(ids[i]);
-        if (m && !m.classList.contains("hidden")) return true;
+    function playSubtleFirstGameEntryTheme() {
+      if (introPlayedOnFirstGameEntry || globalMusicMuted) return;
+      introPlayedOnFirstGameEntry = true;
+      var el = ensureIntroMusicElement();
+      if (!el) return;
+      introPlayingFirstEntryCue = true;
+      el.loop = false;
+      el.muted = false;
+      el.volume = 0.14;
+      try { el.currentTime = 0; } catch (e) {}
+      var p = el.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function() { introPlayingFirstEntryCue = false; });
       }
-      return false;
+    }
+
+    function isAnyMenuOrIntroOpenForMusic() {
+      var wm = document.getElementById("welcome-tutorial-modal");
+      return Boolean(wm && !wm.classList.contains("hidden"));
     }
 
     function updateGlobalMusicButtonsUI() {
@@ -30745,12 +30907,24 @@
       var el = ensureIntroMusicElement();
       if (!el) return;
       el.muted = Boolean(globalMusicMuted);
-      el.volume = globalMusicMuted ? 0 : 0.45;
+      if (globalMusicMuted) {
+        introPlayingFirstEntryCue = false;
+        el.volume = 0;
+        if (!el.paused) el.pause();
+        return;
+      }
+      if (introPlayingFirstEntryCue && !el.paused && !el.ended) {
+        el.volume = 0.14;
+        return;
+      }
+      introPlayingFirstEntryCue = false;
+      el.loop = true;
+      el.volume = 0.22;
       var wm = document.getElementById("welcome-tutorial-modal");
       var wv = document.getElementById("welcome-trailer-video");
       var onWelcome = Boolean(wm && !wm.classList.contains("hidden"));
       var trailerPlayingAudio = Boolean(onWelcome && wv && !wv.paused && !wv.muted && wv.volume > 0);
-      if (globalMusicMuted || trailerPlayingAudio || !isAnyMenuOrIntroOpenForMusic()) {
+      if (trailerPlayingAudio || !isAnyMenuOrIntroOpenForMusic()) {
         if (!el.paused) el.pause();
         return;
       }
@@ -30882,6 +31056,12 @@
       truearooState.players = buildTruearooPlayersRoster();
       truearooState.leftTrapeze = { sagY: 0, targetSagY: 0, sagVel: 0, sway: 0, tilt: 0, snapped: false, lift: 0 };
       truearooState.rightTrapeze = { sagY: 0, targetSagY: 0, sagVel: 0, sway: 0, tilt: 0, snapped: false, lift: 0 };
+      var lThemeIdx = Math.floor(Math.random() * TRUEAROO_PIT_THEMES.length);
+      var rThemeIdx = (lThemeIdx + 1 + Math.floor(Math.random() * (TRUEAROO_PIT_THEMES.length - 1))) % TRUEAROO_PIT_THEMES.length;
+      truearooState.leftPitTheme = TRUEAROO_PIT_THEMES[lThemeIdx];
+      truearooState.rightPitTheme = TRUEAROO_PIT_THEMES[rThemeIdx];
+      truearooState.leftPitBounce = 0;
+      truearooState.rightPitBounce = 0;
       truearooState.particles = [];
       truearooState.popups = [];
       truearooState.confetti = [];
@@ -30985,6 +31165,7 @@
       }
       var p = truearooState.players[truearooState.currentTurnIdx];
       if (!p || p.state !== "riser") return;
+      pauseBombTimerSilently();
       unlockAudioOnGesture();
       startTruearooDramaticMusic();
 
@@ -31012,6 +31193,40 @@
       }
     }
 
+    function handleTruearooTurnTimeout() {
+      if (!isTruearooActive() || truearooState.phase !== "choosing") return;
+      var p = truearooState.players[truearooState.currentTurnIdx];
+      if (!p || p.state !== "riser") return;
+      p.choice = null;
+      p.timedOut = true;
+      p.pitReacted = false;
+      p.state = "falling";
+      p.vx = (Math.random() < 0.5 ? -1 : 1) * (28 + Math.random() * 35);
+      p.vy = -125;
+      p.vrot = (p.vx >= 0 ? 1 : -1) * (8 + Math.random() * 4);
+      p.scale = 1;
+      p.alpha = 1;
+      playTruearooSound("fall");
+      spawnTruearooBurst(p.x, p.y - 12, "#f43f5e", 18, 210);
+      spawnTruearooPopup(p.x, p.y - 38, "⏰ TIME'S UP!", "#fb7185");
+
+      truearooState.currentTurnIdx += 1;
+      updateTruearooHudUI();
+      if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("truearooTimeout");
+      if (truearooState.currentTurnIdx < truearooState.players.length && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+        var timedOutName = p.name;
+        setTimeout(function() {
+          if (!isTruearooActive() || truearooState.phase !== "choosing") return;
+          if (truearooState.currentTurnIdx >= truearooState.players.length) return;
+          openUniversalPassPlayModal("truearoo", {
+            prevMsg: "⏰ " + timedOutName + " ran out of time and fell into the pit!",
+            prevWarn: true
+          });
+        }, 1100);
+      }
+    }
+
     function triggerTruearooSwayAndReveal() {
       truearooState.phase = "swaying";
       truearooState.phaseTimer = 0;
@@ -31036,11 +31251,13 @@
         if (pl.choice === correctAns) {
           pl.state = "winner";
           winners.push(pl);
-        } else {
+        } else if (pl.state !== "vanished" && pl.state !== "falling") {
           pl.state = "falling";
           pl.vx = (pl.choice ? -1 : 1) * (45 + Math.random() * 65);
           pl.vy = -85 - Math.random() * 55;
           pl.vrot = (pl.choice ? -1 : 1) * (6 + Math.random() * 5);
+          losers.push(pl);
+        } else {
           losers.push(pl);
         }
       }
@@ -31187,14 +31404,14 @@
         if (truearooState.phase === "swaying") {
           var ramp = Math.min(1, truearooState.phaseTimer / 0.55);
           var dirSign = (ti === 0) ? 1 : -1;
-          tr.sway = Math.sin(truearooState.phaseTimer * 7.2) * ramp * 0.24 * dirSign;
+          tr.sway = Math.sin(truearooState.phaseTimer * 7.8) * ramp * 0.34 * dirSign;
         } else if (tr.snapped) {
           var targetTilt = (ti === 0) ? -1.08 : 1.08;
           tr.tilt += (targetTilt - tr.tilt) * Math.min(1, dt * 8.5);
           tr.sway *= Math.pow(0.25, dt);
         } else {
-          var idleSway = Math.sin(tNow * 1.9 + ti * 1.4) * 0.024;
-          tr.sway += (idleSway - tr.sway) * Math.min(1, dt * 4.5);
+          var idleSway = Math.sin(tNow * 2.6 + ti * 1.5) * 0.095 + Math.sin(tNow * 4.3 + ti) * 0.018;
+          tr.sway += (idleSway - tr.sway) * Math.min(1, dt * 5.5);
           tr.tilt *= Math.pow(0.2, dt);
         }
       }
@@ -31245,7 +31462,42 @@
           p.x += p.vx * dt;
           p.y += p.vy * dt;
           p.rot += p.vrot * dt;
-          if (p.y > TRUEAROO_PIT_Y - 10) {
+          if (!p.pitReacted && p.y >= 354) {
+            p.pitReacted = true;
+            var hitLeft = (p.x < TRUEAROO_CW * 0.5);
+            var pitTheme = hitLeft ? (truearooState.leftPitTheme || "firepit") : (truearooState.rightPitTheme || "trampoline");
+            if (pitTheme === "trampoline") {
+              p.vy = -275 - Math.random() * 55;
+              p.vx = (hitLeft ? 1 : -1) * (150 + Math.random() * 55);
+              p.vrot = -p.vrot * 1.35;
+              if (hitLeft) truearooState.leftPitBounce = 1.0;
+              else truearooState.rightPitBounce = 1.0;
+              playTruearooSound("sag");
+              spawnTruearooBurst(p.x, p.y, "#22d3ee", 18, 220);
+              spawnTruearooPopup(p.x, p.y - 26, "BOING!", "#67e8f9");
+            } else if (pitTheme === "sports") {
+              p.vy = -225 - Math.random() * 45;
+              p.vx = (hitLeft ? 1 : -1) * (130 + Math.random() * 65);
+              if (hitLeft) truearooState.leftPitBounce = 0.85;
+              else truearooState.rightPitBounce = 0.85;
+              playTruearooSound("sag");
+              spawnTruearooBurst(p.x, p.y, "#fbbf24", 18, 220);
+              spawnTruearooPopup(p.x, p.y - 26, "BONK!", "#fde047");
+            } else if (pitTheme === "firepit") {
+              spawnTruearooBurst(p.x, p.y, "#fb923c", 22, 240);
+              spawnTruearooBurst(p.x, p.y, "#fde047", 12, 180);
+              spawnTruearooPopup(p.x, p.y - 24, "SIZZLE!", "#fb923c");
+            } else if (pitTheme === "stacy") {
+              spawnTruearooBurst(p.x, p.y, "#f472b6", 20, 230);
+              spawnTruearooBurst(p.x, p.y, "#fbbf24", 14, 190);
+              spawnTruearooPopup(p.x, p.y - 24, "STACY'D!", "#f472b6");
+            } else {
+              spawnTruearooBurst(p.x, p.y, "#67e8f9", 20, 230);
+              spawnTruearooBurst(p.x, p.y, "#e0f2fe", 14, 180);
+              spawnTruearooPopup(p.x, p.y - 24, "BRRR!", "#67e8f9");
+            }
+          }
+          if (p.y > TRUEAROO_PIT_Y + 6 && (!p.pitReacted || p.vy > 0)) {
             p.scale = Math.max(0, p.scale - dt * 2.8);
             p.alpha = Math.max(0, p.alpha - dt * 2.8);
           }
@@ -31257,9 +31509,12 @@
           }
         }
       }
+      truearooState.leftPitBounce = Math.max(0, (truearooState.leftPitBounce || 0) * Math.pow(0.03, dt));
+      truearooState.rightPitBounce = Math.max(0, (truearooState.rightPitBounce || 0) * Math.pow(0.03, dt));
 
       // Phase transitions
-      if (truearooState.phase === "choosing" && allChosen && !anyWalking && truearooState.players.length > 0) {
+      var anyFallingNow = truearooState.players.some(function(pl) { return pl.state === "falling"; });
+      if (truearooState.phase === "choosing" && allChosen && !anyWalking && !anyFallingNow && truearooState.players.length > 0) {
         triggerTruearooSwayAndReveal();
       } else if (truearooState.phase === "swaying") {
         truearooState.phaseTimer += dt;
@@ -31395,9 +31650,17 @@
       ctx.save();
       ctx.globalAlpha = p.alpha;
       var swayJitterX = isSwaying ? Math.sin(tNow * 34 + p.hopPhase) * 1.6 : 0;
-      ctx.translate(p.x + swayJitterX, p.y);
+      var waitingDanceHop = 0;
+      if (!isFalling && !isWalking && !isPrompted && (p.state === "riser" || p.state === "trapeze")) {
+        waitingDanceHop = Math.abs(Math.sin(tNow * 4.8 + (p.hopPhase || 0))) * (p.state === "riser" ? 7 : 4.5);
+      }
+      ctx.translate(p.x + swayJitterX, p.y - waitingDanceHop);
       ctx.rotate(p.rot || 0);
-      ctx.scale(p.scale || 1, p.scale || 1);
+      var activeTurnScale = (p.state === "riser" && isPrompted)
+        ? 1.5
+        : (isWalking ? (1.5 - 0.5 * Math.min(1, Math.max(0, p.walkT || 0))) : 1.0);
+      var finalCharScale = (p.scale || 1) * activeTurnScale;
+      ctx.scale(finalCharScale, finalCharScale);
 
       // Active-turn spotlight halo or winner golden aura under feet
       if (!isFalling && (isPrompted || isWinner)) {
@@ -31421,8 +31684,14 @@
 
       // Lively per-state sprite animation transform (walk trot, idle breath, facing direction!)
       ctx.save();
-      var walkTilt = isWalking ? Math.sin(tNow * 24) * 0.14 : (isSwaying ? Math.sin(tNow * 18 + p.hopPhase) * 0.08 : 0);
-      var idleSquash = (!isWalking && !isFalling) ? (1 + Math.sin(tNow * 5.2 + p.hopPhase) * 0.025) : 1;
+      var walkTilt = isWalking
+        ? Math.sin(tNow * 24) * 0.14
+        : (isSwaying
+          ? Math.sin(tNow * 18 + p.hopPhase) * 0.08
+          : ((!isPrompted && !isFalling && (p.state === "riser" || p.state === "trapeze"))
+            ? Math.sin(tNow * 4.8 + (p.hopPhase || 0)) * 0.10
+            : 0));
+      var idleSquash = (!isWalking && !isFalling) ? (1 + Math.sin(tNow * 5.6 + p.hopPhase) * 0.04) : 1;
       // Flip pets horizontally when heading left to TRUE or standing on right FALSE trapeze facing center
       var faceLeft = sprite.isPet && ((isWalking && p.choice === true) || ((p.state === "trapeze" || isWinner) && p.choice === false));
       ctx.rotate(walkTilt);
@@ -31631,6 +31900,317 @@
       }
     }
 
+    function getTruearooCanvasPoint(evt, canvas) {
+      var rect = canvas.getBoundingClientRect();
+      if (!rect || rect.width <= 0 || rect.height <= 0) return null;
+      return {
+        x: (evt.clientX - rect.left) * (TRUEAROO_CW / rect.width),
+        y: (evt.clientY - rect.top) * (TRUEAROO_CH / rect.height)
+      };
+    }
+
+    function handleTruearooCanvasPointerMove(evt) {
+      var canvas = evt && evt.currentTarget;
+      if (!canvas) return;
+      if (!isTruearooActive() || truearooState.phase !== "choosing") {
+        canvas.style.cursor = "default";
+        return;
+      }
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        canvas.style.cursor = "default";
+        return;
+      }
+      var pt = getTruearooCanvasPoint(evt, canvas);
+      if (pt && pt.y >= 166 && (pt.x < TRUEAROO_CW * 0.45 || pt.x > TRUEAROO_CW * 0.55)) {
+        canvas.style.cursor = "pointer";
+      } else {
+        canvas.style.cursor = "default";
+      }
+    }
+
+    function handleTruearooCanvasClick(evt) {
+      var canvas = evt && evt.currentTarget;
+      if (!canvas || !isTruearooActive() || truearooState.phase !== "choosing") return;
+      var pt = getTruearooCanvasPoint(evt, canvas);
+      if (!pt || pt.y < 166) return;
+      if (pt.x < TRUEAROO_CW * 0.45) {
+        chooseTruearooAnswer(true);
+      } else if (pt.x > TRUEAROO_CW * 0.55) {
+        chooseTruearooAnswer(false);
+      }
+    }
+
+    function drawTruearooFlowySideFlames(ctx, isLeft, tNow) {
+      var x1 = isLeft ? 18 : 482;
+      var x2 = isLeft ? 378 : 842;
+      var w = x2 - x1;
+      var baseY = TRUEAROO_CH - 10;
+      var outerCol = isLeft ? "rgba(16, 185, 129, 0.42)" : "rgba(244, 63, 94, 0.42)";
+      var midCol = isLeft ? "rgba(52, 211, 153, 0.72)" : "rgba(251, 113, 133, 0.72)";
+      var coreCol = isLeft ? "rgba(167, 243, 208, 0.88)" : "rgba(254, 205, 211, 0.88)";
+      var glowCol = isLeft ? "rgba(16, 185, 129, 0.65)" : "rgba(244, 63, 94, 0.65)";
+
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      ctx.shadowColor = glowCol;
+      ctx.shadowBlur = 14;
+
+      var ribbonCount = 8;
+      for (var ri = 0; ri < ribbonCount; ri++) {
+        var frac = (ri + 0.5) / ribbonCount;
+        var bx = x1 + frac * w;
+        var phase = tNow * 3.4 + ri * 1.15 + (isLeft ? 0 : 2.3);
+        var h = 92 + Math.sin(phase * 0.9) * 24 + (ri % 2) * 18;
+        var tipY = baseY - h;
+        var sway1 = Math.sin(phase) * 20;
+        var sway2 = Math.cos(phase * 1.3) * 24;
+        var tipX = bx + sway2 * 0.85;
+
+        // Outer flowy trail ribbon
+        var grad = ctx.createLinearGradient(bx, baseY, tipX, tipY);
+        grad.addColorStop(0, outerCol);
+        grad.addColorStop(0.55, midCol);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(bx - 16, baseY);
+        ctx.bezierCurveTo(bx - 14 + sway1, baseY - h * 0.35, tipX - 8 - sway1 * 0.5, baseY - h * 0.72, tipX, tipY);
+        ctx.bezierCurveTo(tipX + 8 - sway1 * 0.5, baseY - h * 0.72, bx + 14 + sway1, baseY - h * 0.35, bx + 16, baseY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Inner bright plasma core trail
+        var coreGrad = ctx.createLinearGradient(bx, baseY, tipX, tipY + 18);
+        coreGrad.addColorStop(0, coreCol);
+        coreGrad.addColorStop(0.7, midCol);
+        coreGrad.addColorStop(1, "rgba(255,255,255,0)");
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.moveTo(bx - 6, baseY);
+        ctx.bezierCurveTo(bx - 5 + sway1 * 0.8, baseY - h * 0.32, tipX - 3, baseY - h * 0.68, tipX, tipY + 16);
+        ctx.bezierCurveTo(tipX + 3, baseY - h * 0.68, bx + 5 + sway1 * 0.8, baseY - h * 0.32, bx + 6, baseY);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawTruearooPitZone(ctx, isLeft, theme, tNow, bounceAmt) {
+      drawTruearooFlowySideFlames(ctx, isLeft, tNow);
+      var x1 = isLeft ? 14 : 478;
+      var x2 = isLeft ? 382 : 846;
+      var w = x2 - x1;
+      var cx = (x1 + x2) * 0.5;
+      var topY = 340;
+      var botY = TRUEAROO_CH - 4;
+      var rimY = TRUEAROO_PIT_Y - 4;
+
+      ctx.save();
+      if (theme === "firepit") {
+        // Baskaroo-style glowing Fire Pit Hole across the entire under-trapeze zone
+        var lavaGrad = ctx.createLinearGradient(0, rimY - 12, 0, botY);
+        lavaGrad.addColorStop(0, "rgba(251, 146, 60, 0.25)");
+        lavaGrad.addColorStop(0.35, "rgba(234, 88, 12, 0.85)");
+        lavaGrad.addColorStop(0.75, "rgba(185, 28, 28, 0.96)");
+        lavaGrad.addColorStop(1, "#450a0a");
+        ctx.fillStyle = lavaGrad;
+        ctx.beginPath();
+        ctx.roundRect(x1, rimY, w, botY - rimY, 18);
+        ctx.fill();
+
+        // Flickering flames spanning full width
+        for (var fi = 0; fi < 11; fi++) {
+          var fx = x1 + 18 + (fi / 10) * (w - 36);
+          var fh = 26 + Math.sin(tNow * 8.5 + fi * 1.3) * 12 + Math.cos(tNow * 5.2 + fi) * 7;
+          var fg = ctx.createLinearGradient(fx, rimY + 12, fx, rimY - fh);
+          fg.addColorStop(0, "#ef4444");
+          fg.addColorStop(0.55, "#fb923c");
+          fg.addColorStop(1, "#fef08a");
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.moveTo(fx - 18, rimY + 10);
+          ctx.quadraticCurveTo(fx - 6, rimY - fh * 0.55, fx + Math.sin(tNow * 7 + fi) * 5, rimY - fh);
+          ctx.quadraticCurveTo(fx + 8, rimY - fh * 0.45, fx + 18, rimY + 10);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Glowing ember rim
+        ctx.strokeStyle = "#fb923c";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(x1, rimY, w, botY - rimY, 18);
+        ctx.stroke();
+        // Rising embers
+        for (var ei = 0; ei < 8; ei++) {
+          var eProg = ((tNow * 0.75 + ei * 0.14) % 1);
+          var ex = x1 + 24 + ((ei * 47 + Math.sin(tNow * 3 + ei) * 14) % (w - 48));
+          var ey = rimY + 6 - eProg * 58;
+          ctx.fillStyle = "rgba(253, 224, 71, " + (1 - eProg).toFixed(2) + ")";
+          ctx.beginPath();
+          ctx.arc(ex, ey, 2.5 + (1 - eProg) * 2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (theme === "trampoline") {
+        // Baskaroo-style Angled Bouncy Rubber-Band Trampoline across full width
+        var sag = bounceAmt * 18;
+        var p1x = x1 + 10;
+        var p2x = x2 - 10;
+        var p1y = isLeft ? (rimY + 16) : (rimY - 14);
+        var p2y = isLeft ? (rimY - 14) : (rimY + 16);
+        var midX = (p1x + p2x) * 0.5;
+        var midY = (p1y + p2y) * 0.5 + sag;
+
+        // Neon glow base pit underneath
+        var trPit = ctx.createLinearGradient(0, rimY, 0, botY);
+        trPit.addColorStop(0, "rgba(6, 182, 212, 0.18)");
+        trPit.addColorStop(1, "rgba(15, 23, 42, 0.95)");
+        ctx.fillStyle = trPit;
+        ctx.beginPath();
+        ctx.roundRect(x1, rimY - 4, w, botY - rimY + 4, 16);
+        ctx.fill();
+
+        // Support springs
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 3;
+        for (var si = 0; si < 5; si++) {
+          var st = si / 4;
+          var sx = p1x + (p2x - p1x) * st;
+          var sy = p1y + (p2y - p1y) * st + sag * Math.sin(st * Math.PI);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy + 6);
+          ctx.lineTo(sx, botY - 4);
+          ctx.stroke();
+        }
+
+        // Thick 3D Bouncy Rubber Band Bed
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#0ea5e9";
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        ctx.moveTo(p1x, p1y);
+        ctx.quadraticCurveTo(midX, midY, p2x, p2y);
+        ctx.stroke();
+
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(p1x, p1y - 2);
+        ctx.quadraticCurveTo(midX, midY - 2, p2x, p2y - 2);
+        ctx.stroke();
+
+        // End anchor caps
+        [ [p1x, p1y], [p2x, p2y] ].forEach(function(pt) {
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(pt[0], pt[1], 9, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      } else if (theme === "stacy") {
+        // Stacy's Heist Glitter Vault & Gold Coins
+        var stGrad = ctx.createLinearGradient(0, rimY, 0, botY);
+        stGrad.addColorStop(0, "rgba(236, 72, 153, 0.30)");
+        stGrad.addColorStop(0.45, "rgba(147, 51, 234, 0.78)");
+        stGrad.addColorStop(1, "#3b0764");
+        ctx.fillStyle = stGrad;
+        ctx.strokeStyle = "#f472b6";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(x1, rimY, w, botY - rimY, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        // Floating gold coins & Stacy sparkles across full width
+        for (var ci = 0; ci < 9; ci++) {
+          var coinX = x1 + 24 + (ci / 8) * (w - 48);
+          var coinY = rimY + 12 + Math.sin(tNow * 4 + ci * 1.1) * 10;
+          ctx.fillStyle = "#fbbf24";
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(coinX, coinY, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#78350f";
+          ctx.font = "900 9px Outfit, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("$", coinX, coinY + 0.5);
+        }
+      } else if (theme === "ice") {
+        // Frost / Ice Rink Crystal Pit
+        var iceGrad = ctx.createLinearGradient(0, rimY, 0, botY);
+        iceGrad.addColorStop(0, "rgba(103, 232, 249, 0.32)");
+        iceGrad.addColorStop(0.5, "rgba(14, 116, 144, 0.85)");
+        iceGrad.addColorStop(1, "#083344");
+        ctx.fillStyle = iceGrad;
+        ctx.strokeStyle = "#67e8f9";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.roundRect(x1, rimY, w, botY - rimY, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        // Jagged ice crystals across full width
+        for (var ii = 0; ii < 10; ii++) {
+          var ix = x1 + 18 + (ii / 9) * (w - 36);
+          var ih = 22 + (ii % 3) * 11 + Math.sin(tNow * 2.5 + ii) * 3;
+          ctx.fillStyle = ii % 2 === 0 ? "rgba(165, 243, 252, 0.88)" : "rgba(56, 189, 248, 0.78)";
+          ctx.beginPath();
+          ctx.moveTo(ix - 15, rimY + 12);
+          ctx.lineTo(ix, rimY - ih);
+          ctx.lineTo(ix + 15, rimY + 12);
+          ctx.closePath();
+          ctx.fill();
+        }
+      } else {
+        // Sports & Bouncaroo Peg Zone
+        var spGrad = ctx.createLinearGradient(0, rimY, 0, botY);
+        spGrad.addColorStop(0, "rgba(16, 185, 129, 0.25)");
+        spGrad.addColorStop(0.5, "rgba(6, 78, 59, 0.85)");
+        spGrad.addColorStop(1, "#022c22");
+        ctx.fillStyle = spGrad;
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 2.8;
+        ctx.beginPath();
+        ctx.roundRect(x1, rimY, w, botY - rimY, 18);
+        ctx.fill();
+        ctx.stroke();
+
+        // Neon Bouncaroo pegs + sports balls
+        for (var bi = 0; bi < 7; bi++) {
+          var bx = x1 + 28 + (bi / 6) * (w - 56);
+          var by = rimY + 14 + ((bi % 2) * 14) - bounceAmt * 8;
+          ctx.fillStyle = bi % 2 === 0 ? "#fb923c" : "#38bdf8";
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(bx, by, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      // Theme Label Pill centered in the zone
+      var labelMap = {
+        firepit: "🔥 BASKAROO FIRE PIT",
+        trampoline: "🏀 BOUNCY TRAMPOLINE",
+        stacy: "😈 STACY HEIST VAULT",
+        ice: "❄️ FROST CRYSTAL PIT",
+        sports: "⚽ BOUNCE PEGS ZONE"
+      };
+      ctx.font = "900 11px Outfit, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(2, 6, 23, 0.82)";
+      ctx.beginPath();
+      ctx.roundRect(cx - 88, botY - 22, 176, 18, 9);
+      ctx.fill();
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillText(labelMap[theme] || "🔥 HAZARD PIT", cx, botY - 13);
+      ctx.restore();
+    }
+
     function drawTruearooCanvas() {
       var canvas = document.getElementById("truearoo-canvas-0");
       if (!canvas) return;
@@ -31729,30 +32309,16 @@
         ctx.fill();
       }
 
-      // 3. Deep Dramatic Abyss Pit at Bottom of Arena (Emphasizes High Elevation!)
-      var pitGrad = ctx.createLinearGradient(0, TRUEAROO_PIT_Y - 30, 0, H);
+      // 3. Full-Width Themed Game-Tie-In Hazard Zones Under Each Trapeze!
+      var pitGrad = ctx.createLinearGradient(0, TRUEAROO_PIT_Y - 58, 0, H);
       pitGrad.addColorStop(0, "rgba(2, 6, 23, 0)");
-      pitGrad.addColorStop(0.32, "rgba(2, 6, 23, 0.94)");
+      pitGrad.addColorStop(0.36, "rgba(2, 6, 23, 0.90)");
       pitGrad.addColorStop(1, "#000000");
       ctx.fillStyle = pitGrad;
-      ctx.fillRect(0, TRUEAROO_PIT_Y - 30, W, H - (TRUEAROO_PIT_Y - 30));
+      ctx.fillRect(0, TRUEAROO_PIT_Y - 58, W, H - (TRUEAROO_PIT_Y - 58));
 
-      // Glowing Pit Rim + Swirling Void Mist
-      ctx.fillStyle = "rgba(139, 92, 246, 0.16)";
-      for (var mi = 0; mi < 6; mi++) {
-        var mx = ((mi * 170 + tNow * 22) % (W + 140)) - 70;
-        ctx.beginPath();
-        ctx.ellipse(mx, H - 14, 95, 22, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.strokeStyle = "rgba(244, 63, 94, 0.55)";
-      ctx.lineWidth = 2;
-      ctx.setLineDash([12, 8]);
-      ctx.beginPath();
-      ctx.moveTo(20, TRUEAROO_PIT_Y);
-      ctx.lineTo(W - 20, TRUEAROO_PIT_Y);
-      ctx.stroke();
-      ctx.setLineDash([]);
+      drawTruearooPitZone(ctx, true, truearooState.leftPitTheme || "firepit", tNow, truearooState.leftPitBounce || 0);
+      drawTruearooPitZone(ctx, false, truearooState.rightPitTheme || "trampoline", tNow, truearooState.rightPitBounce || 0);
 
       // 4. Tall Central High-Riser Platform Tower (Appears High Above the Pit!)
       var riserW = 176;
@@ -31793,10 +32359,14 @@
       drawTruearooTrapeze(ctx, false, truearooState.rightTrapeze, tNow);
 
       // 6. All Player Characters (Standing High on Riser, Walking, Riding Trapeze, or Falling into Pit!)
+      // Draw waiting/trapeze players first, then the active 2x prompted player on top
       for (var pi2 = 0; pi2 < truearooState.players.length; pi2++) {
         var pl2 = truearooState.players[pi2];
         var isPrompted = (truearooState.phase === "choosing" && pi2 === truearooState.currentTurnIdx);
-        drawTruearooMiniCharacter(ctx, pl2, tNow, isPrompted);
+        if (!isPrompted) drawTruearooMiniCharacter(ctx, pl2, tNow, false);
+      }
+      if (truearooState.phase === "choosing" && truearooState.players[truearooState.currentTurnIdx]) {
+        drawTruearooMiniCharacter(ctx, truearooState.players[truearooState.currentTurnIdx], tNow, true);
       }
 
       // 7. Giant Glowing Arena Jumbotron Screen (Question + Answer Reveal!)
@@ -32036,8 +32606,10 @@
           '</div>' +
 
           '<div class="truearoo-arena-wrap relative rounded-2xl overflow-hidden bg-slate-950 p-0.5">' +
-            '<canvas id="truearoo-canvas-0" width="' + TRUEAROO_CW + '" height="' + TRUEAROO_CH + '" class="truearoo-canvas-el w-full h-auto block rounded-xl"></canvas>' +
+            '<canvas id="truearoo-canvas-0" width="' + TRUEAROO_CW + '" height="' + TRUEAROO_CH + '" onclick="event.stopPropagation(); handleTruearooCanvasClick(event)" onmousemove="handleTruearooCanvasPointerMove(event)" onmouseleave="this.style.cursor=\'default\'" class="truearoo-canvas-el w-full h-auto block rounded-xl"></canvas>' +
           '</div>' +
+
+          '<div id="truearoo-waiting-slot" class="hidden w-full"></div>' +
 
           '<div class="truearoo-control-deck rounded-2xl px-2.5 py-2 bg-slate-950/90 border border-cyan-400/40 flex flex-wrap items-center justify-between gap-2">' +
             '<div id="truearoo-prompt-banner" class="text-xs sm:text-sm font-black text-amber-200 truncate flex-1 min-w-[160px] text-left"></div>' +
@@ -32729,6 +33301,7 @@
       if (!isBaskarooActive()) return;
       if (advanceCourtInChill && !gameState.enabled) {
         baskarooState.courseIdx = (baskarooState.courseIdx + 1) % 100;
+        if (typeof saveChillProgress === "function") saveChillProgress();
       }
       cardPointValues[0] = pickRandomCardPoints();
       gameState.pointsPerRound = cardPointValues[0];
@@ -34540,8 +35113,8 @@
 
       function toCanvasCoords(ev) {
         var rect = canvas.getBoundingClientRect();
-        var clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
-        var clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+        var clientX = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
+        var clientY = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
         return {
           x: ((clientX - rect.left) / Math.max(1, rect.width)) * BASKAROO_CW,
           y: ((clientY - rect.top) / Math.max(1, rect.height)) * BASKAROO_CH
@@ -34551,46 +35124,65 @@
       function onAimMove(ev) {
         if (!baskarooState.isDraggingAim || baskarooState.phase !== "aiming") return;
         var pt = toCanvasCoords(ev);
+        var startPt = baskarooState.dragStartPt || pt;
         var bx = BASKAROO_SHOOTER_X + 28;
         var by = BASKAROO_FLOOR_Y - 64;
-        var dx = pt.x - bx;
-        var dy = pt.y - by;
-        // Support slingshot pull-back (left/down of ball) AND direct forward aim
-        var aimX = dx < -6 ? -dx : dx;
-        var aimY = dx < -6 ? -dy : dy;
-        if (aimX > 8) {
+
+        // Slingshot pull-back relative to dragStartPt (works anywhere on court, even with shooter at x=64!)
+        var pullDx = startPt.x - pt.x;
+        var pullDy = startPt.y - pt.y;
+        var fwdDx = pt.x - bx;
+        var fwdDy = pt.y - by;
+
+        if (pullDx > 6) {
           baskarooState.hasDraggedAim = true;
-          var deg = (Math.atan2(aimY, aimX) * 180) / Math.PI;
-          baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, Math.round(deg)));
-          var dist = Math.hypot(aimX, aimY);
-          baskarooState.aimPower = Math.max(30, Math.min(100, Math.round((dist / 220) * 100)));
+          var degPull = (Math.atan2(pullDy, pullDx) * 180) / Math.PI;
+          baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, Math.round(degPull)));
+          var pullDist = Math.hypot(pullDx, pullDy);
+          baskarooState.aimPower = Math.max(30, Math.min(100, Math.round((pullDist / 130) * 100)));
+          updateBaskarooHudUI();
+        } else if (fwdDx > 8 && Math.abs(pt.x - startPt.x) > 6) {
+          baskarooState.hasDraggedAim = true;
+          var degFwd = (Math.atan2(fwdDy, fwdDx) * 180) / Math.PI;
+          baskarooState.aimAngleDeg = Math.max(-82, Math.min(-10, Math.round(degFwd)));
+          var fwdDist = Math.hypot(fwdDx, fwdDy);
+          baskarooState.aimPower = Math.max(30, Math.min(100, Math.round((fwdDist / 220) * 100)));
           updateBaskarooHudUI();
         }
       }
 
       canvas.addEventListener("pointerdown", function(ev) {
+        if (ev.button !== undefined && ev.button !== 0) return;
         if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
           var turnP = (typeof getActiveTurnPlayerInfo === "function") ? getActiveTurnPlayerInfo() : null;
           if (typeof showToast === "function") showToast("⏳ Wait for " + ((turnP && turnP.name) || "the active player") + "'s turn!", "info");
           return;
         }
+        if (ev.cancelable) ev.preventDefault();
         if (baskarooState.phase === "ready") startBaskarooTurnClock();
         if (baskarooState.phase !== "aiming") return;
         baskarooState.showAimGuide = false;
         try { localStorage.setItem("nellieb_baskaroo_aim_seen", "1"); } catch (e) {}
         baskarooState.isDraggingAim = true;
         baskarooState.hasDraggedAim = false;
+        baskarooState.dragStartPt = toCanvasCoords(ev);
+        canvas.style.cursor = "grabbing";
+        try { if (canvas.setPointerCapture) canvas.setPointerCapture(ev.pointerId); } catch (e) {}
         onAimMove(ev);
       });
       window.addEventListener("pointermove", onAimMove);
-      window.addEventListener("pointerup", function() {
+      function endAimDrag() {
+        canvas.style.cursor = "crosshair";
         var shouldShoot = Boolean(baskarooState.isDraggingAim && baskarooState.hasDraggedAim && baskarooState.phase === "aiming");
         baskarooState.isDraggingAim = false;
         baskarooState.hasDraggedAim = false;
+        baskarooState.dragStartPt = null;
         if (shouldShoot) {
           shootBaskarooBall();
         }
-      });
+      }
+      window.addEventListener("pointerup", endAimDrag);
+      window.addEventListener("pointercancel", endAimDrag);
     }
 
     function openBaskarooSetupFromCard() {
@@ -39597,9 +40189,18 @@
       if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("roundAdvance");
     }
 
+    var knockarooReturnGameKey = "";
+
     function handleWinnerModalPlayKnockaroo() {
+      var originGameKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
+      if (originGameKey && originGameKey !== "knockaroo") {
+        knockarooReturnGameKey = originGameKey;
+      }
       var wasFinal = Boolean(pendingWinnerCelebrationData && pendingWinnerCelebrationData.isFinalRound);
       closeWinnerCelebrationModal(true);
+      if (gameState.spinarooMode) {
+        gameState.spinarooMode = false;
+      }
       if (gameState.puzzlarooMode) {
         gameState.puzzlarooMode = false;
         if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
@@ -39642,7 +40243,64 @@
       updateGameModeUI();
       updateLingoControlsUI();
       renderTopicCards();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("knockarooLevelUp");
       showToast("🚪 Knockaboom! Pick a door to level up your points!", "success");
+    }
+
+    function returnFromKnockarooToOriginGame(targetKey) {
+      var rk = String(targetKey || "topicaroo").toLowerCase();
+      gameState.knockarooMode = false;
+      gameState.spinarooMode = (rk === "spinaroo");
+      gameState.puzzlarooMode = (rk === "puzzlaroo");
+      gameState.mazarooMode = (rk === "mazaroo");
+      gameState.bouncarooMode = (rk === "bouncaroo");
+      gameState.truearooMode = (rk === "truearoo");
+      gameState.baskarooMode = (rk === "baskaroo");
+      gameState.rickarooMode = false;
+      lingoState.enabled = (rk === "lingo" || rk === "langafun");
+      saveLingoState();
+      gameState.enabled = true;
+      if (!gameState.currentRound || gameState.currentRound > gameState.totalRounds) {
+        gameState.currentRound = 1;
+      }
+      gameState.currentQuestionInRound = 1;
+      gameState.roundStarted = false;
+      saveGameState();
+
+      if (typeof updateKnockarooModeCheckboxUI === "function") updateKnockarooModeCheckboxUI();
+      if (typeof updatePuzzlarooModeCheckboxUI === "function") updatePuzzlarooModeCheckboxUI();
+      if (typeof updateMazarooModeCheckboxUI === "function") updateMazarooModeCheckboxUI();
+      if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
+      if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
+      if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
+
+      if (rk === "truearoo" && typeof initTruearooRound === "function") {
+        initTruearooRound(true, false);
+      } else if (rk === "spinaroo" && typeof initSpinarooRound === "function") {
+        initSpinarooRound(true);
+      } else if (rk === "baskaroo" && typeof initBaskarooRound === "function") {
+        initBaskarooRound(false);
+      } else if (rk === "mazaroo") {
+        if (typeof initMazarooRoundTurnState === "function") initMazarooRoundTurnState();
+        if (typeof initMazarooMazeDeal === "function") initMazarooMazeDeal(true);
+      } else if (rk === "bouncaroo") {
+        if (typeof initBouncarooRoundTurnState === "function") initBouncarooRoundTurnState();
+        if (typeof resetBouncarooArena === "function") resetBouncarooArena(false);
+      } else if (rk === "puzzlaroo") {
+        if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+        if (typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
+      }
+
+      updateToggleUI();
+      updateGameModeUI();
+      updateLingoControlsUI();
+      renderTopicCards();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("returnFromKnockaroo");
+      if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+        if (rk === "mazaroo" && typeof openMazarooPassPlayModal === "function") openMazarooPassPlayModal();
+        else if (rk === "bouncaroo" && typeof openBouncarooPassPlayModal === "function") openBouncarooPassPlayModal();
+        else openUniversalPassPlayModal(rk === "langafun" ? "lingo" : rk);
+      }
     }
 
     function handleFinalModalEndGame() {
@@ -39651,6 +40309,13 @@
         return;
       }
       closeWinnerCelebrationModal(true);
+      if (isKnockarooActive() && knockarooReturnGameKey) {
+        var backKey = knockarooReturnGameKey;
+        knockarooReturnGameKey = "";
+        returnFromKnockarooToOriginGame(backKey);
+        return;
+      }
+      knockarooReturnGameKey = "";
       switchToPartyMode();
       if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("finalEndGame");
     }
@@ -40602,13 +41267,35 @@
     }
 
     function handleWelcomeGameCardPlay(gameKey) {
+      var cleanKey = String(gameKey || "topicaroo").toLowerCase();
+      if (typeof HUB_CAROUSEL_KEYS !== "undefined" && Array.isArray(HUB_CAROUSEL_KEYS)) {
+        var kIdx = HUB_CAROUSEL_KEYS.indexOf(cleanKey);
+        if (kIdx >= 0) {
+          welcomeGameCarouselIdx = kIdx;
+          if (typeof layoutWelcomeGameCarousel === "function") layoutWelcomeGameCarousel();
+        }
+      }
+
       var inputEl = document.getElementById("welcome-player-name-input");
       var typedName = inputEl ? inputEl.value.trim() : "";
       if (typedName) {
         assignWelcomePlayerCharacter(true);
+      } else if (!welcomeAssignedPlayerKey && Array.isArray(sessionScores) && sessionScores.length > 0 && sessionScores[0] && sessionScores[0].name) {
+        var existingName = String(sessionScores[0].name).trim();
+        var hasSavedChar = typeof sessionScores[0].characterIdx === "number" && sessionScores[0].characterIdx >= 0;
+        if (existingName && (existingName !== "Player 1" || hasSavedChar)) {
+          welcomeAssignedPlayerKey = existingName.toLowerCase();
+          if (typeof sessionScores[0].characterIdx === "number") {
+            welcomeSelectedCharIdx = sessionScores[0].characterIdx;
+          }
+          if (inputEl && !inputEl.value.trim()) {
+            inputEl.value = existingName;
+          }
+        }
       }
+
       if (!welcomeAssignedPlayerKey) {
-        welcomePendingGuestGameKey = String(gameKey || "topicaroo").toLowerCase();
+        welcomePendingGuestGameKey = cleanKey;
         var promptBox = document.getElementById("welcome-guest-prompt-box");
         if (promptBox) {
           promptBox.classList.remove("hidden");
@@ -40616,7 +41303,7 @@
         focusWelcomeAssignFromPrompt(true);
         return;
       }
-      launchGameFromWelcomeFliposel(gameKey);
+      launchGameFromWelcomeFliposel(cleanKey);
     }
 
     function focusWelcomeAssignFromPrompt(keepGuestPrompt) {
@@ -41422,6 +42109,7 @@
         if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
         if (typeof closeBouncarooPassPlayModal === "function") closeBouncarooPassPlayModal();
         saveGameState();
+        if (typeof restoreChillProgressOnBoot === "function") restoreChillProgressOnBoot();
         if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
         if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
@@ -41496,7 +42184,8 @@
           updateKnockarooModeCheckboxUI();
           updatePuzzlarooModeCheckboxUI();
           updateMazarooModeCheckboxUI();
-          if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
+          if (typeof restoreChillProgressOnBoot === "function") restoreChillProgressOnBoot();
+        if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
           updateMazarooControlsUI();
           if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
@@ -45016,8 +45705,18 @@
       }
 
       var size = isLandscapeMob ? 64 : (isPortraitMob ? 78 : 96);
-      // Anchor Clockomizer along the TOP RIM of the card so he never blocks Langafun words or card prompts!
+      // Anchor Clockomizer along the TOP RIM of the card so he never blocks Langafun words or the top Play Together bar!
       var minSafeTop = 18; // Leaves room for the -12px countdown badge above his head
+      var topBarEl = document.getElementById("collapsed-menu-restore-bar");
+      if (!topBarEl || topBarEl.classList.contains("hidden")) {
+        topBarEl = document.getElementById("app-top-header");
+      }
+      if (topBarEl && typeof topBarEl.getBoundingClientRect === "function") {
+        var tbRect = topBarEl.getBoundingClientRect();
+        if (tbRect && tbRect.height > 0) {
+          minSafeTop = Math.max(minSafeTop, Math.ceil(tbRect.bottom + 14));
+        }
+      }
       var targetY = cardRect.top - Math.round(size * 0.62);
       if (targetY < minSafeTop) {
         targetY = Math.max(minSafeTop, cardRect.top - 10);
@@ -45503,6 +46202,12 @@
       }
       if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof handleSpinarooTimeout === "function") {
         handleSpinarooTimeout();
+        return;
+      }
+      if (typeof isTruearooActive === "function" && isTruearooActive()) {
+        if (typeof handleTruearooTurnTimeout === "function") {
+          handleTruearooTurnTimeout();
+        }
         return;
       }
       if (isPuzzlarooActive() && typeof getPuzzlarooProgressStats === "function" && getPuzzlarooProgressStats().anyRevealed && !puzzlarooState.exploding) {
@@ -46570,6 +47275,7 @@
         if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
         if (typeof closeBouncarooPassPlayModal === "function") closeBouncarooPassPlayModal();
         saveGameState();
+        if (typeof restoreChillProgressOnBoot === "function") restoreChillProgressOnBoot();
         if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
         if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
@@ -46727,6 +47433,7 @@
         if (mazarooBanner) mazarooBanner.classList.add("mt-1.5");
       }
       if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
+      if (typeof syncHostShareFlashUI === "function") syncHostShareFlashUI();
       else if (typeof updateMobileSingleCardTipUI === "function") updateMobileSingleCardTipUI();
     }
 
@@ -46769,7 +47476,7 @@
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
-      } else if (tActive || bkActive) {
+      } else if (bkActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
@@ -46788,14 +47495,14 @@
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "grid gap-2.5 sm:gap-3.5 w-full py-1 mx-auto items-stretch";
-      } else if (mActive || bActive || cardCountView === 1) {
+      } else if (mActive || bActive || tActive || cardCountView === 1) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) globalTicker.classList.add("hidden");
         if (bombTimerBox) bombTimerBox.classList.remove("hidden");
         if (floatingTicker) floatingTicker.classList.remove("hidden");
-        if (topicsGrid) topicsGrid.className = "w-full " + ((mActive || bActive) ? "max-w-3xl" : "max-w-xl") + " py-1 flex-grow flex items-center";
+        if (topicsGrid) topicsGrid.className = "w-full " + ((mActive || bActive || tActive) ? "max-w-3xl" : "max-w-xl") + " py-1 flex-grow flex items-center";
       } else {
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
@@ -46829,6 +47536,7 @@
       var pointer = lingoCategoryPointers[category] || 0;
       var entry = wordList[pointer % wordList.length];
       lingoCategoryPointers[category] = (pointer + 1) % wordList.length;
+      if (typeof saveChillProgress === "function") saveChillProgress();
 
       var primaryText = (entry && entry.words)
         ? (entry.words[lingoState.primaryLang] || entry.words.en || "")
@@ -46864,6 +47572,7 @@
       var text = questionsList[pointer % questionsList.length];
 
       categoryPointers[category] = (pointer + 1) % questionsList.length;
+      if (typeof saveChillProgress === "function") saveChillProgress();
 
       var numMatch = text.match(/^(\d+)\./);
       var qNum = numMatch ? numMatch[1] : (pointer + 1);
@@ -48087,7 +48796,7 @@
       if (isTruearooActive()) {
         grid.className = "w-full max-w-4xl py-1 flex-grow flex items-center justify-center mx-auto";
         if (!truearooState.questionObj || !truearooState.players || truearooState.players.length === 0) {
-          initTruearooRound(true, false);
+          initTruearooRound(!truearooState.questionObj, false);
         }
         grid.innerHTML = renderTruearooCardSurface(0);
         updateTruearooHudUI();
@@ -49308,6 +50017,7 @@
         syncTimerDefaultForActiveMode();
         updateKnockarooModeCheckboxUI();
         updateMazarooModeCheckboxUI();
+        if (typeof restoreChillProgressOnBoot === "function") restoreChillProgressOnBoot();
         if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
         if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
         if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
@@ -49409,6 +50119,8 @@
         mazaroo: { label: "🏺 Mazaroo!", title: "Mazaroo! on FlipChatPlay", msg: "🏺 I'm rolling through 3D Egyptian mazes in Mazaroo! on FlipChatPlay! Can you beat the clock and grab the Golden Ankh?" },
         puzzlaroo: { label: "🧩 Puzzlaroo!", title: "Puzzlaroo! on FlipChatPlay", msg: "🧩 I'm solving 3D photo puzzles against Clockomizer in Puzzlaroo! on FlipChatPlay! Come play free!" },
         knockaroo: { label: "🚪 Knockaboom!", title: "Knockaboom! on FlipChatPlay", msg: "🚪 I'm opening Mystery Doors and dodging Clockomizer in Knockaboom! on FlipChatPlay! Come play with us!" },
+        spinaroo: { label: "🪩 Spinaroo!", title: "Spinaroo! on FlipChatPlay", msg: "🪩 Spinning trivia tiles for 4-in-a-row in Spinaroo! on FlipChatPlay! Come play free!" },
+        baskaroo: { label: "🏀 Baskaroo!", title: "Baskaroo! on FlipChatPlay", msg: "🏀 Shooting hoops off bouncy trampolines in Baskaroo! on FlipChatPlay! Come play free!" },
         lingo: { label: "🗣️ Langafun", title: "Langafun on FlipChatPlay", msg: "🗣️ I'm learning new languages with interactive flashcards in Langafun on FlipChatPlay! Try it free!" },
         rickaroo: { label: "🕺 Rickaroo", title: "FlipChatPlay VIP Stage", msg: "🕺 Come check out the games and VIP surprises on FlipChatPlay!" },
         topicaroo: { label: "💬 Topicaroo", title: "Topicaroo on FlipChatPlay", msg: "💬 Playing Topicaroo on FlipChatPlay for fun conversations, laughs & party rounds! Come play free!" },
@@ -49425,6 +50137,11 @@
         if (topSc > 0) {
           msg = "🕹️ I just hit " + topSc.toLocaleString() + " PTS in Bouncaroo! (Anime Bomb Pinball) on FlipChatPlay! Can you top it?";
         }
+      }
+
+      var onlineStShare = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+      if (onlineStShare && onlineStShare.active && onlineStShare.roomCode) {
+        msg += " 🌐 We're playing together online right now! Tap Play Together and join with Room Code: " + onlineStShare.roomCode + "!";
       }
 
       return {
@@ -49516,7 +50233,23 @@
       });
     }
 
+    function syncHostShareFlashUI() {
+      var st = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+      var shouldFlash = Boolean(st && st.active && st.isHost && st.needsInitialShareFlash);
+      var shareBtn = document.getElementById("collapsed-share-btn");
+      if (shareBtn) shareBtn.classList.toggle("share-host-flash", shouldFlash);
+      var gameShareBtns = document.querySelectorAll('button[onclick*="shareFlipChatPlay"]');
+      for (var i = 0; i < gameShareBtns.length; i++) {
+        gameShareBtns[i].classList.toggle("share-host-flash", shouldFlash);
+      }
+    }
+
     function shareFlipChatPlay(gameOverride) {
+      var stShare = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+      if (stShare && stShare.needsInitialShareFlash) {
+        stShare.needsInitialShareFlash = false;
+        syncHostShareFlashUI();
+      }
       var payload = buildFlipChatPlaySharePayload(gameOverride);
       currentSharePayload = payload;
       if (navigator && typeof navigator.share === "function") {
@@ -49649,6 +50382,7 @@
         selectedCategories = createCompatSet(Object.keys(CATEGORY_STYLES));
         Object.keys(categoryPointers).forEach(function(k) { categoryPointers[k] = 0; });
       }
+      if (typeof saveChillProgress === "function") saveChillProgress();
       resetBombTimer(false);
       updateFilterButtonsUI();
       renderModePills();
@@ -49865,6 +50599,7 @@
         updateLingoControlsUI();
         updateMazarooModeCheckboxUI();
         updateMazarooControlsUI();
+        if (typeof restoreChillProgressOnBoot === "function") restoreChillProgressOnBoot();
         if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
         if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
@@ -50585,6 +51320,8 @@
       if (!st || !st.active || !gameState || !gameState.enabled) {
         if (document.documentElement) document.documentElement.classList.remove("online-turn-locked");
         banner.classList.add("hidden");
+        var idleSlot = document.getElementById("truearoo-waiting-slot");
+        if (idleSlot) idleSlot.classList.add("hidden");
         return;
       }
 
@@ -50594,6 +51331,8 @@
       }
       if (isMine) {
         banner.classList.add("hidden");
+        var mineSlot = document.getElementById("truearoo-waiting-slot");
+        if (mineSlot) mineSlot.classList.add("hidden");
         return;
       }
 
@@ -50604,6 +51343,26 @@
           pel.classList.add("hidden");
         }
       });
+
+      var truearooSlot = (typeof isTruearooActive === "function" && isTruearooActive())
+        ? document.getElementById("truearoo-waiting-slot")
+        : null;
+      if (truearooSlot) {
+        if (banner.parentElement !== truearooSlot) {
+          truearooSlot.appendChild(banner);
+        }
+        truearooSlot.classList.remove("hidden");
+        banner.removeAttribute("style");
+        banner.className = "relative w-full px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/95 border-2 border-amber-400/85 shadow-[0_8px_24px_rgba(2,6,23,0.75),0_0_18px_rgba(251,191,36,0.28)] text-center text-white pointer-events-none";
+      } else {
+        var oldSlot = document.getElementById("truearoo-waiting-slot");
+        if (oldSlot) oldSlot.classList.add("hidden");
+        if (banner.parentElement !== document.body) {
+          document.body.appendChild(banner);
+        }
+        banner.setAttribute("style", "z-index: 62; bottom: 14px; top: auto; left: 50%; transform: translateX(-50%);");
+        banner.className = "fixed w-[92vw] max-w-lg px-4 py-3 rounded-2xl bg-gradient-to-r from-indigo-950/95 via-slate-900/95 to-cyan-950/95 border-2 border-amber-400/85 shadow-[0_12px_36px_rgba(2,6,23,0.9),0_0_24px_rgba(251,191,36,0.35)] text-center text-white pointer-events-none";
+      }
 
       var turnP = getActiveTurnPlayerInfo();
       var pName = (turnP && turnP.name) ? turnP.name : "Next Player";
@@ -50710,6 +51469,14 @@
 
       var state = getOnlineRoomState();
       syncOnlineNonHostLockUI();
+      var collapsedOnlineBtn = document.getElementById("collapsed-online-room-btn");
+      var headerOnlineBtn = document.getElementById("header-online-room-btn");
+      [collapsedOnlineBtn, headerOnlineBtn].forEach(function(btn) {
+        if (!btn) return;
+        btn.classList.toggle("is-playing-together", Boolean(state.active));
+        btn.classList.toggle("play-together-wave", !Boolean(state.active));
+      });
+      if (typeof syncHostShareFlashUI === "function") syncHostShareFlashUI();
       if (state.active) {
         if (setupView) setupView.classList.add("hidden");
         if (activeView) activeView.classList.remove("hidden");
@@ -50741,8 +51508,54 @@
       }
 
       if (playersListEl) {
-        var list = (roomData && roomData.players) ? normalizeOnlinePlayersList(roomData.players) : sessionScores;
+        var list = (roomData && roomData.players)
+          ? normalizeOnlinePlayersList(roomData.players)
+          : ((typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores);
+        var maxP = (typeof MAX_GAME_PLAYERS === "number") ? MAX_GAME_PLAYERS : 10;
+        list = Array.isArray(list) ? list.slice(0, maxP) : [];
         var hostUid = (roomData && roomData.hostUid) ? String(roomData.hostUid) : "";
+        var countBadge = document.getElementById("online-lobby-count-badge");
+        if (countBadge) {
+          countBadge.textContent = list.length + " / " + maxP + " Players";
+        }
+        var lobbySubNote = document.getElementById("online-lobby-sub-note");
+        if (lobbySubNote) {
+          lobbySubNote.textContent = (state.active && !state.isHost)
+            ? "Active Lobby: Waiting for the Host to pick & start the game."
+            : "Any joined player can flip cards, start/reset the timer, and advance rounds.";
+        }
+        var lobbyStage = document.getElementById("online-nonhost-lobby-stage");
+        var lobbyHostStatus = document.getElementById("online-lobby-host-status");
+        var lobbyParadeTrack = document.getElementById("online-lobby-parade-track");
+        if (lobbyStage) {
+          var showNonHostLobby = Boolean(state.active && !state.isHost);
+          lobbyStage.classList.toggle("hidden", !showNonHostLobby);
+          if (showNonHostLobby) {
+            var hostRec = list.find(function(pl) {
+              var pUid = (pl && pl.uid) ? String(pl.uid) : "";
+              return Boolean((pl && pl.isHost) || (hostUid && pUid === hostUid));
+            }) || list[0] || { name: "Host", characterIdx: 0, outfitId: "casual" };
+            if (lobbyHostStatus) {
+              lobbyHostStatus.textContent = String(hostRec.name || "Host") + " (Host) is choosing the game!";
+            }
+            if (lobbyParadeTrack) {
+              lobbyParadeTrack.innerHTML = list.map(function(pl, idx) {
+                var pUid = (pl && pl.uid) ? String(pl.uid) : "";
+                var isH = Boolean((pl && pl.isHost) || (hostUid && pUid === hostUid));
+                var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(pl, idx) : idx;
+                var oId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(pl) : "casual";
+                var svg = (typeof buildParadeCharacterPreviewSvg === "function") ? buildParadeCharacterPreviewSvg(cIdx, oId, true) : "🎭";
+                var animCls = isH ? "animate-bounce" : "animate-pulse";
+                var badge = isH ? '<span class="px-1.5 py-0.2 rounded bg-amber-400 text-slate-950 text-[8px] font-black uppercase">HOST</span>' : '';
+                return '<div class="flex flex-col items-center gap-0.5 shrink-0 min-w-[54px]">' +
+                  '<div class="w-12 h-12 flex items-center justify-center ' + animCls + '">' + svg + '</div>' +
+                  badge +
+                  '<span class="text-[10px] font-black text-white truncate max-w-[64px]">' + escapeHtml(String((pl && pl.name) || "Player")) + '</span>' +
+                '</div>';
+              }).join("");
+            }
+          }
+        }
         if (!Array.isArray(list) || list.length === 0) {
           playersListEl.innerHTML = '<div class="text-xs text-slate-400 italic">No players synced yet.</div>';
         } else {
@@ -51242,7 +52055,8 @@
             return {
               uid: p.uid ? String(p.uid) : "",
               name: p.name,
-              choice: (typeof p.choice === "boolean") ? p.choice : null
+              choice: (typeof p.choice === "boolean") ? p.choice : null,
+              timedOut: Boolean(p.timedOut)
             };
           }) : []
         };
@@ -51585,7 +52399,18 @@
               trs.players.forEach(function(rp, rIdx) {
                 var localP = truearooState.players[rIdx];
                 if (!localP) return;
-                if (typeof rp.choice === "boolean" && localP.choice !== rp.choice) {
+                if (rp.timedOut && !localP.timedOut && localP.state === "riser") {
+                  localP.choice = null;
+                  localP.timedOut = true;
+                  localP.pitReacted = false;
+                  localP.state = "falling";
+                  localP.vx = (Math.random() < 0.5 ? -1 : 1) * (28 + Math.random() * 35);
+                  localP.vy = -125;
+                  localP.vrot = (localP.vx >= 0 ? 1 : -1) * (8 + Math.random() * 4);
+                  if (typeof playTruearooSound === "function") playTruearooSound("fall");
+                  if (typeof spawnTruearooBurst === "function") spawnTruearooBurst(localP.x, localP.y - 12, "#f43f5e", 18, 210);
+                  if (typeof spawnTruearooPopup === "function") spawnTruearooPopup(localP.x, localP.y - 38, "⏰ TIME'S UP!", "#fb7185");
+                } else if (typeof rp.choice === "boolean" && localP.choice !== rp.choice) {
                   localP.choice = rp.choice;
                   if (localP.state === "riser") {
                     localP.state = "walking";
@@ -51691,6 +52516,7 @@
         }
         if (boardNeedsFullRerender) {
           if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
+      if (typeof syncHostShareFlashUI === "function") syncHostShareFlashUI();
           if (typeof renderTopicCards === "function") renderTopicCards();
           if (typeof updateGameModeUI === "function") updateGameModeUI();
         }
@@ -51912,9 +52738,12 @@
           }
         }
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
+        state.needsInitialShareFlash = true;
         if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
         updateOnlineRoomUI({ players: state.playersMap, hostUid: res.uid });
-        if (typeof showToast === "function") showToast("🌐 Hosted Online Room " + res.code + "!", "success");
+        if (typeof closeOnlineRoomModal === "function") closeOnlineRoomModal();
+        if (typeof syncHostShareFlashUI === "function") syncHostShareFlashUI();
+        if (typeof showToast === "function") showToast("🌐 Hosted Online Room " + res.code + "! Tap Share to invite friends!", "success");
       } catch (err) {
         setOnlineRoomError((err && err.message) ? err.message : "Could not host online room.");
       } finally {
@@ -51984,6 +52813,7 @@
       state.active = false;
       state.roomCode = "";
       state.isHost = false;
+      state.needsInitialShareFlash = false;
       state.playersMap = {};
       state.lastSyncedHash = "";
       state.lastSeenGameStartedAt = 0;
