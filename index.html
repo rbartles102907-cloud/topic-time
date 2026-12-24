@@ -23959,9 +23959,10 @@
       }
       var names = [];
       var seen = {};
-      if (Array.isArray(sessionScores)) {
-        for (var i = 0; i < sessionScores.length; i++) {
-          var nm = String((sessionScores[i] && sessionScores[i].name) || "").trim();
+      var mRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      if (Array.isArray(mRoster)) {
+        for (var i = 0; i < mRoster.length; i++) {
+          var nm = String((mRoster[i] && mRoster[i].name) || "").trim();
           var key = nm.toLowerCase();
           if (nm && !seen[key]) {
             seen[key] = true;
@@ -26581,9 +26582,10 @@
 
     function initBouncarooRoundTurnState() {
       var names = [];
-      if (Array.isArray(sessionScores)) {
-        for (var i = 0; i < sessionScores.length; i++) {
-          var nm = String((sessionScores[i] && sessionScores[i].name) || "").trim();
+      var bRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      if (Array.isArray(bRoster)) {
+        for (var i = 0; i < bRoster.length; i++) {
+          var nm = String((bRoster[i] && bRoster[i].name) || "").trim();
           if (nm) names.push(nm);
         }
       }
@@ -26762,7 +26764,9 @@
       if (!modal) return;
       pauseBombTimerSilently();
 
-      var roster = Array.isArray(sessionScores) ? sessionScores : [];
+      var roster = (typeof getOrderedTurnRoster === "function")
+        ? getOrderedTurnRoster()
+        : (Array.isArray(sessionScores) ? sessionScores : []);
       var totalTurns = Math.max(1, roster.length);
       var turnIdx = 0;
       var potPts = gameState.pointsPerRound || 1000;
@@ -30815,8 +30819,9 @@
 
     function buildTruearooPlayersRoster() {
       var roster = [];
-      if (Array.isArray(sessionScores) && sessionScores.length > 0) {
-        roster = sessionScores.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
+      var tSource = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      if (Array.isArray(tSource) && tSource.length > 0) {
+        roster = tSource.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
           var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : (idx % 15);
           var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
           return {
@@ -30839,6 +30844,7 @@
         return {
           idx: idx,
           name: p.name,
+          uid: p.uid ? String(p.uid) : "",
           characterIdx: p.characterIdx,
           outfitId: p.outfitId,
           choice: null, // null | true | false
@@ -30973,6 +30979,10 @@
     function chooseTruearooAnswer(isTrueChoice) {
       if (!isTruearooActive()) return;
       if (truearooState.phase !== "choosing") return;
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        if (typeof showToast === "function") showToast("Wait for the active player's turn!", "info");
+        return;
+      }
       var p = truearooState.players[truearooState.currentTurnIdx];
       if (!p || p.state !== "riser") return;
       unlockAudioOnGesture();
@@ -30988,6 +30998,8 @@
 
       truearooState.currentTurnIdx += 1;
       updateTruearooHudUI();
+      if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("truearooChoice");
       if (truearooState.currentTurnIdx < truearooState.players.length && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
         var prevTName = p.name;
         setTimeout(function() {
@@ -31939,13 +31951,14 @@
         }
       }
 
+      var isMyOnlineTurn = !(typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn());
       if (trueBtn) {
         trueBtn.classList.toggle("hidden", !isChoosing);
-        trueBtn.disabled = !isChoosing || !activeP;
+        trueBtn.disabled = !isChoosing || !activeP || !isMyOnlineTurn;
       }
       if (falseBtn) {
         falseBtn.classList.toggle("hidden", !isChoosing);
-        falseBtn.disabled = !isChoosing || !activeP;
+        falseBtn.disabled = !isChoosing || !activeP || !isMyOnlineTurn;
       }
       if (nextBtn) {
         nextBtn.classList.toggle("hidden", !isRevealed);
@@ -35512,9 +35525,12 @@
       }
 
       var names = [];
-      for (var i = 0; i < sessionScores.length; i++) {
-        var nm = String((sessionScores[i] && sessionScores[i].name) || "").trim();
-        if (nm) names.push(nm);
+      var kRoster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      if (Array.isArray(kRoster)) {
+        for (var i = 0; i < kRoster.length; i++) {
+          var nm = String((kRoster[i] && kRoster[i].name) || "").trim();
+          if (nm) names.push(nm);
+        }
       }
       if (names.length === 0) {
         names = ["Player 1"];
@@ -48177,6 +48193,8 @@
     }
 
     function syncPlayerRowsToSessionScores() {
+      var onlineSt = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+      if (onlineSt && onlineSt.active) return;
       var rows = document.querySelectorAll("#scores-table-body .score-row");
       var newScores = [];
       rows.forEach(function(row, idx) {
@@ -51099,6 +51117,26 @@
         };
       }
 
+      var truearooSyncPayload = null;
+      if (activeKey === "truearoo" && typeof truearooState === "object") {
+        truearooSyncPayload = {
+          phase: String(truearooState.phase || "choosing"),
+          currentTurnIdx: Number(truearooState.currentTurnIdx) || 0,
+          roundPot: Number(truearooState.roundPot) || 20000,
+          questionObj: truearooState.questionObj || null,
+          lastResultText: String(truearooState.lastResultText || ""),
+          lastWinnersCount: Number(truearooState.lastWinnersCount) || 0,
+          lastShareEach: Number(truearooState.lastShareEach) || 0,
+          players: Array.isArray(truearooState.players) ? truearooState.players.map(function(p) {
+            return {
+              uid: p.uid ? String(p.uid) : "",
+              name: p.name,
+              choice: (typeof p.choice === "boolean") ? p.choice : null
+            };
+          }) : []
+        };
+      }
+
       return {
         activeGameKey: activeKey,
         gameModeEnabled: Boolean(gameState && gameState.enabled),
@@ -51115,6 +51153,7 @@
         totalRounds: Number(gameState && gameState.totalRounds) || 5,
         players: playersMap,
         spinaroo: spinarooPayload,
+        truearooSync: truearooSyncPayload,
         knockarooSync: knockarooSyncPayload,
         turnSync: turnSyncPayload,
         roundWinnerModalOpen: rwModalOpen,
@@ -51234,6 +51273,51 @@
             });
             try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
             if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+
+            // Keep active game rosters synced whenever online players join/leave, even if activeGameKey didn't change
+            var orderedRosterNow = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+            if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && Array.isArray(orderedRosterNow) && orderedRosterNow.length > 0) {
+              spinarooState.players = orderedRosterNow.map(function(p, idx) {
+                var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
+                var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
+                var styleObj = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES.length)
+                  ? PARADE_PLAYER_STYLES[(Number(charIdx) || 0) % PARADE_PLAYER_STYLES.length]
+                  : null;
+                return {
+                  name: p.name || ("Player " + (idx + 1)),
+                  uid: p.uid ? String(p.uid) : "",
+                  characterIdx: charIdx,
+                  outfitId: outfitId,
+                  isPet: Boolean(styleObj && styleObj.petKind),
+                  color: SPINAROO_PLAYER_COLORS[idx % SPINAROO_PLAYER_COLORS.length]
+                };
+              });
+              boardNeedsFullRerender = true;
+            }
+            if (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && typeof buildTruearooPlayersRoster === "function") {
+              var prevTrueKey = Array.isArray(truearooState.players) ? truearooState.players.map(function(tp) { return (tp.uid || tp.name || ""); }).join("|") : "";
+              var nextTrueKey = Array.isArray(orderedRosterNow) ? orderedRosterNow.slice(0, MAX_GAME_PLAYERS).map(function(tp) { return (tp.uid || tp.name || ""); }).join("|") : "";
+              if (prevTrueKey !== nextTrueKey) {
+                truearooState.players = buildTruearooPlayersRoster();
+                if (truearooState.currentTurnIdx >= truearooState.players.length) truearooState.currentTurnIdx = 0;
+                if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
+                if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
+              }
+            }
+            if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && typeof buildBaskarooPlayersRoster === "function") {
+              baskarooState.players = buildBaskarooPlayersRoster();
+              if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
+            }
+            if (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && (!roomData.knockarooSync || !Array.isArray(roomData.knockarooSync.turnOrder) || roomData.knockarooSync.turnOrder.length !== orderedRosterNow.length)) {
+              knockarooState.turnOrder = orderedRosterNow.map(function(p) { return p.name; });
+              if (typeof renderKnockarooTurnBanner === "function") renderKnockarooTurnBanner();
+            }
+            if (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object") {
+              mazarooTurnState.turnOrder = orderedRosterNow.map(function(p) { return p.name; });
+            }
+            if (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object") {
+              bouncarooTurnState.turnOrder = orderedRosterNow.map(function(p) { return p.name; });
+            }
           }
         }
 
@@ -51362,6 +51446,34 @@
           if (typeof ts.mazarooTurnIdx === "number" && typeof mazarooTurnState === "object") mazarooTurnState.currentTurnIdx = ts.mazarooTurnIdx;
           if (typeof ts.bouncarooTurnIdx === "number" && typeof bouncarooTurnState === "object") bouncarooTurnState.currentTurnIdx = ts.bouncarooTurnIdx;
           if (typeof ts.cardPassTurnIdx === "number" && typeof cardGamePassState === "object") cardGamePassState.turnIdx = ts.cardPassTurnIdx;
+        }
+
+        // 2b-1. Sync Truearoo! question, choices, phase & turn progression
+        if (roomData.truearooSync && typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object") {
+          var trs = roomData.truearooSync;
+          if (trs.questionObj && (!truearooState.questionObj || truearooState.questionObj.q !== trs.questionObj.q)) {
+            truearooState.questionObj = Object.assign({}, trs.questionObj);
+          }
+          if (typeof trs.roundPot === "number" && trs.roundPot > 0) truearooState.roundPot = trs.roundPot;
+          if (typeof trs.currentTurnIdx === "number") truearooState.currentTurnIdx = trs.currentTurnIdx;
+          if (Array.isArray(trs.players) && Array.isArray(truearooState.players)) {
+            trs.players.forEach(function(rp, rIdx) {
+              var localP = truearooState.players[rIdx];
+              if (!localP) return;
+              if (typeof rp.choice === "boolean" && localP.choice !== rp.choice) {
+                localP.choice = rp.choice;
+                if (localP.state === "riser") {
+                  localP.state = "walking";
+                  localP.startX = localP.x;
+                  localP.startY = localP.y;
+                  localP.walkT = 0;
+                  if (typeof computeTrapezeSlotOffsets === "function") computeTrapezeSlotOffsets(localP.choice);
+                }
+              }
+            });
+          }
+          if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
+          if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
         }
 
         // 2b-2. Sync Knockaboom doors, opened reveals & turn order
@@ -51665,8 +51777,8 @@
             if (typeof renderTopicCards === "function") renderTopicCards();
           }
         }
-        if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
         state.lastSyncedHash = JSON.stringify(buildOnlineSyncPayload());
+        if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
         updateOnlineRoomUI({ players: state.playersMap, hostUid: res.uid });
         if (typeof showToast === "function") showToast("🌐 Hosted Online Room " + res.code + "!", "success");
       } catch (err) {

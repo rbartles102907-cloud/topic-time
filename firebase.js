@@ -444,8 +444,8 @@ async function syncRoomState(partialState) {
     updatedAt: Date.now(),
     updatedBy: uid
   };
-  // Non-host players can update gameplay state and their own player entry,
-  // never change host, kick players, or switch the room's game type/setup
+  // Never overwrite the entire rooms/{code}/players map in a patch (only update per-UID child paths)
+  // so concurrent player joins are never wiped out; only kickPlayer() removes a player.
   if (!currentIsHost) {
     delete patch.hostUid;
     delete patch.hostName;
@@ -459,6 +459,14 @@ async function syncRoomState(partialState) {
         patch["players/" + uid] = ownEntry;
       }
     }
+  } else if (patch.players && typeof patch.players === "object") {
+    const playersObj = patch.players;
+    delete patch.players;
+    Object.keys(playersObj).forEach((pUid) => {
+      if (pUid && playersObj[pUid] && typeof playersObj[pUid] === "object") {
+        patch["players/" + pUid] = playersObj[pUid];
+      }
+    });
   }
   const cleanPatch = JSON.parse(JSON.stringify(patch));
   await update(ref(db, "rooms/" + activeRoomCode), cleanPatch);
