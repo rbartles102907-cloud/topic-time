@@ -509,15 +509,78 @@ async function leaveRoom() {
   }
   const code = activeRoomCode;
   const uid = currentUid;
+  const wasHost = currentIsHost;
   detachActiveRoomListener();
   activeRoomCode = null;
   currentIsHost = false;
   if (code && uid && firebaseDb) {
     try {
-      await set(ref(firebaseDb, "rooms/" + code + "/members/" + uid), null);
+      const roomRef = ref(firebaseDb, "rooms/" + code);
+      const patch = {
+        ["members/" + uid]: null,
+        ["players/" + uid]: null,
+        updatedAt: Date.now(),
+        updatedBy: uid
+      };
+      if (wasHost) {
+        const snap = await get(roomRef);
+        if (snap.exists()) {
+          const roomData = snap.val() || {};
+          const rawPlayers = (roomData.players && typeof roomData.players === "object") ? roomData.players : {};
+          const remaining = Object.keys(rawPlayers)
+            .map((k) => rawPlayers[k])
+            .filter((p) => p && p.uid && p.uid !== uid)
+            .sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0));
+          if (remaining.length > 0) {
+            const nextHost = remaining[0];
+            patch.hostUid = nextHost.uid;
+            patch.hostName = nextHost.name || "Host";
+            patch["players/" + nextHost.uid + "/isHost"] = true;
+            patch["members/" + nextHost.uid + "/isHost"] = true;
+          }
+        }
+      }
+      await update(roomRef, patch);
     } catch (e) {}
   }
   putDbOffline();
+}
+
+async function claimHostIfEligible(roomCode) {
+  if (!roomCode || !currentUid || !firebaseDb) return false;
+  try {
+    const roomRef = ref(firebaseDb, "rooms/" + roomCode);
+    const snap = await get(roomRef);
+    if (!snap.exists()) return false;
+    const roomData = snap.val() || {};
+    const members = (roomData.members && typeof roomData.members === "object") ? roomData.members : {};
+    if (roomData.hostUid && members[roomData.hostUid]) {
+      currentIsHost = (roomData.hostUid === currentUid);
+      return currentIsHost;
+    }
+    const rawPlayers = (roomData.players && typeof roomData.players === "object") ? roomData.players : {};
+    const candidates = Object.keys(rawPlayers)
+      .map((k) => rawPlayers[k])
+      .filter((p) => p && p.uid && members[p.uid])
+      .sort((a, b) => (Number(a.joinedAt) || 0) - (Number(b.joinedAt) || 0));
+    if (candidates.length > 0 && candidates[0].uid === currentUid) {
+      currentIsHost = true;
+      await update(roomRef, {
+        hostUid: currentUid,
+        hostName: candidates[0].name || currentNickname || "Host",
+        ["players/" + currentUid + "/isHost"]: true,
+        ["members/" + currentUid + "/isHost"]: true,
+        updatedAt: Date.now(),
+        updatedBy: currentUid
+      });
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function setHostStatus(isHostFlag) {
+  currentIsHost = Boolean(isHostFlag);
 }
 
 function getStatus() {
@@ -590,6 +653,8 @@ if (typeof window !== "undefined") {
     syncRoomState,
     kickPlayer,
     leaveRoom,
+    claimHostIfEligible,
+    setHostStatus,
     getStatus,
     databaseURL: "https://flipchatplay-default-rtdb.firebaseio.com"
   };
@@ -606,5 +671,7 @@ export {
   syncRoomState,
   kickPlayer,
   leaveRoom,
+  claimHostIfEligible,
+  setHostStatus,
   getStatus
 };

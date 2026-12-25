@@ -3761,16 +3761,27 @@
       gap: 10px;
       width: 100%;
     }
+    .setup-carousel-shell {
+      overflow-x: clip;
+      overflow-y: visible;
+      border-radius: 1rem;
+      background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.94) 0%, rgba(2, 6, 23, 0.98) 100%);
+    }
     .setup-game-cards-grid {
+      --card-w: 156px;
+      --ring-h: 22px;
+      --drum-radius: 260px;
       position: relative !important;
       display: block !important;
       flex: 1 1 auto;
       min-width: 0;
       height: 304px;
+      padding: 12px 0;
       perspective: 1350px;
       -webkit-perspective: 1350px;
       transform-style: preserve-3d;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       touch-action: pan-y;
       user-select: none;
     }
@@ -3779,24 +3790,25 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(162px, calc(50% - 8px)) !important;
-      height: 280px;
-      min-height: 280px;
+      width: var(--card-w, min(148px, calc(46% - 8px))) !important;
+      height: 238px;
+      min-height: 238px;
       padding: 0;
       border: 0;
       background: transparent;
       perspective: 1100px;
       -webkit-perspective: 1100px;
+      transform-origin: center center;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease;
       will-change: transform, opacity;
     }
     .setup-game-card-inner {
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 280px;
+      min-height: 238px;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3972,12 +3984,11 @@
         height: 396px;
       }
       .setup-game-card-perspective {
-        width: min(326px, calc(48% - 14px)) !important;
-        height: 368px;
-        min-height: 368px;
+        height: 356px;
+        min-height: 356px;
       }
       .setup-game-card-inner {
-        min-height: 368px;
+        min-height: 356px;
       }
       .setup-card-parade-window {
         height: 148px;
@@ -3999,14 +4010,14 @@
     }
     @media (max-height: 460px) and (orientation: landscape) {
       .setup-game-cards-grid {
-        height: 272px;
+        height: 280px;
       }
       .setup-game-card-perspective {
-        height: 254px;
-        min-height: 254px;
+        height: 244px;
+        min-height: 244px;
       }
       .setup-game-card-inner {
-        min-height: 254px;
+        min-height: 244px;
       }
       .setup-card-summary-box > p {
         font-size: 14.5px !important;
@@ -4450,20 +4461,76 @@
       perspective: 1200px;
       -webkit-perspective: 1200px;
       transform-style: preserve-3d;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
       touch-action: pan-y;
       user-select: none;
+    }
+    .setup-carousel-shell > button {
+      position: relative;
+      z-index: 40;
+    }
+    .setup-game-card-perspective[data-carousel-center="1"]::before,
+    .setup-game-card-perspective[data-carousel-center="1"]::after,
+    .welcome-game-flip-card[data-carousel-center="1"]::before,
+    .welcome-game-flip-card[data-carousel-center="1"]::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      width: 10px;
+      height: 15px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #475569 0%, #f8fafc 42%, #94a3b8 72%, #334155 100%);
+      border-radius: 999px;
+      border-top: 2px solid rgba(251, 191, 36, 0.85);
+      border-bottom: 2px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.78), 0 0 6px rgba(251, 191, 36, 0.55);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .setup-game-card-perspective[data-carousel-center="1"]::before,
+    .welcome-game-flip-card[data-carousel-center="1"]::before {
+      top: -14px;
+    }
+    .setup-game-card-perspective[data-carousel-center="1"]::after,
+    .welcome-game-flip-card[data-carousel-center="1"]::after {
+      bottom: -14px;
+    }
+    .fliposel-ring-top,
+    .fliposel-ring-bottom {
+      position: absolute;
+      left: 50%;
+      width: var(--fliposel-ring-w, calc(var(--drum-radius, 260px) * 2));
+      height: var(--ring-h, 24px);
+      transform: translate3d(-50%, 0, 0);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .fliposel-ring-top {
+      top: 2px;
+      z-index: 8;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.72) 0%, rgba(15, 23, 42, 0.94) 100%);
+      border: 3px solid rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.78), 0 0 12px rgba(251, 191, 36, 0.52), inset 0 3px 6px rgba(255, 255, 255, 0.65);
+    }
+    .fliposel-ring-bottom {
+      bottom: 2px;
+      z-index: 8;
+      background: linear-gradient(0deg, rgba(226, 232, 240, 0.72) 0%, rgba(15, 23, 42, 0.94) 100%);
+      border: 3px solid rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.78), 0 0 12px rgba(251, 191, 36, 0.52), inset 0 -3px 6px rgba(255, 255, 255, 0.65);
     }
     .welcome-game-flip-card {
       position: absolute;
       left: 50%;
       top: 50%;
-      width: min(162px, calc(50% - 8px)) !important;
-      height: 246px !important;
+      width: var(--card-w, min(146px, calc(46% - 8px))) !important;
+      height: 224px !important;
       min-height: 0 !important;
       perspective: 1100px;
       -webkit-perspective: 1100px;
-      transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+      transform-origin: center center;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
       will-change: transform, opacity;
       cursor: pointer;
     }
@@ -4496,7 +4563,6 @@
         height: 318px;
       }
       .welcome-game-flip-card {
-        width: min(246px, calc(48% - 10px)) !important;
         height: 278px !important;
         min-height: 0 !important;
       }
@@ -7886,8 +7952,8 @@
       background: #070b22 !important;
     }
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-canvas-el {
-      height: calc(100dvh - 114px) !important;
-      max-height: 270px !important;
+      height: calc(100dvh - 122px) !important;
+      max-height: 256px !important;
       width: auto !important;
       max-width: 100% !important;
       aspect-ratio: 860 / 455;
@@ -7895,8 +7961,8 @@
       margin-right: auto;
     }
     html.vp-mobile-landscape.menu-is-collapsed.vp-truearoo-active .truearoo-canvas-el {
-      height: calc(100dvh - 88px) !important;
-      max-height: 286px !important;
+      height: calc(100dvh - 116px) !important;
+      max-height: 262px !important;
     }
     html.vp-mobile-landscape.vp-truearoo-active .truearoo-control-deck {
       padding: 0.18rem 0.38rem !important;
@@ -7960,6 +8026,76 @@
       transition: transform 0.08s ease, filter 0.12s ease;
     }
     .baskaroo-shoot-btn:active { transform: translateY(2px) scale(0.98); }
+    .ballaroo-card-frame {
+      max-width: 100%;
+      overflow: hidden;
+      background: linear-gradient(155deg, rgba(15, 23, 42, 0.97) 0%, rgba(30, 27, 75, 0.97) 52%, rgba(49, 16, 66, 0.97) 100%);
+      border: 2.5px solid rgba(56, 189, 248, 0.72);
+      box-shadow:
+        0 20px 50px rgba(2, 6, 23, 0.85),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 28px rgba(56, 189, 248, 0.25);
+    }
+    .ballaroo-cabinet-stage {
+      position: relative;
+      z-index: 10;
+      perspective: 980px;
+      -webkit-perspective: 980px;
+      overflow: hidden;
+      margin-top: -28px;
+      padding-top: 2px;
+      pointer-events: none;
+    }
+    .ballaroo-cabinet-tilt {
+      position: relative;
+      pointer-events: auto;
+      transform: rotateX(16deg) scale(1.03);
+      transform-origin: bottom center;
+      border-radius: 1rem;
+      box-shadow: 0 20px 44px rgba(2, 6, 23, 0.92), 0 0 26px rgba(56, 189, 248, 0.25);
+    }
+    .ballaroo-glass-glare {
+      position: absolute;
+      inset: 0;
+      border-radius: 1rem;
+      pointer-events: none;
+      background: linear-gradient(122deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 32%, rgba(255, 255, 255, 0) 46%, rgba(56, 189, 248, 0.04) 72%, rgba(255, 255, 255, 0.06) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 0 18px rgba(56, 189, 248, 0.14);
+    }
+    .ballaroo-canvas-el {
+      display: block;
+      width: 100%;
+      max-width: min(390px, calc(100vw - 28px));
+      height: auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @keyframes ballarooBtnFlash {
+      0%, 100% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.45), 0 0 0 0 rgba(125, 211, 252, 0.35); filter: brightness(1); }
+      50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.95), 0 0 12px 2px rgba(186, 230, 253, 0.8); filter: brightness(1.22); }
+    }
+    .ballaroo-flip-btn.is-intro-flash {
+      animation: ballarooBtnFlash 1.25s ease-in-out infinite;
+    }
+    .ballaroo-flip-btn.is-pressed {
+      animation: none !important;
+      background: linear-gradient(180deg, #e0f2fe 0%, #7dd3fc 52%, #38bdf8 100%) !important;
+      color: #0f172a !important;
+      border-color: #e0f2fe !important;
+      filter: brightness(1.08) !important;
+      transform: translateY(2px) scale(0.97);
+      box-shadow: 0 0 24px rgba(125, 211, 252, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+      outline: 2px solid #bae6fd;
+    }
+    html.vp-ballaroo-active #single-card-stage {
+      overflow-x: clip;
+    }
+    html.vp-mobile-landscape.vp-ballaroo-active .ballaroo-canvas-el {
+      max-height: calc(100dvh - 150px);
+      width: auto !important;
+      margin: 0 auto;
+    }
     html.vp-baskaroo-active #single-card-stage {
       overflow-x: clip;
     }
@@ -8623,7 +8759,11 @@
               <span>🎤 Pick a Door!</span>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0 ml-auto">
+          <div class="flex items-center gap-1.5 shrink-0 ml-auto flex-wrap">
+            <button id="knockaroo-back-origin-btn" type="button" onclick="returnFromKnockarooBonusRound()" class="hidden btn-3d-metallic-amber px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1 select-none touch-manipulation" title="Return to your main game">
+              <i class="fa-solid fa-arrow-left"></i>
+              <span id="knockaroo-back-origin-label">Back to Game</span>
+            </button>
             <button id="knockaroo-banner-players-btn" type="button" onclick="openPlayerSetupModal()" class="btn-3d-metallic-emerald px-2.5 sm:px-3 py-1.5 rounded-xl font-black text-[11px] uppercase tracking-wider cursor-pointer flex items-center gap-1 select-none touch-manipulation" title="Add or Edit Players">
               <i class="fa-solid fa-user-plus"></i>
               <span id="knockaroo-banner-players-label">+ Players</span>
@@ -9894,6 +10034,41 @@
             <span class="text-[7.5px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
           </button>
           <div id="setup-carousel-stage" class="setup-game-cards-grid">
+          <!-- Card 0: Ballaroo! (Alphabetical) -->
+          <div id="game-mode-ballaroo-toggle" role="switch" aria-checked="false" aria-label="Ballaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('ballaroo')" onkeydown="handleSetupCardKeydown(event, 'ballaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Ballaroo!</span>
+                </div>
+                <div id="setup-card-parade-10" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-ballaroo" onclick="event.stopPropagation(); activateSetupGameCard('ballaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="ballaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Ballaroo!</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-ballaroo" class="text-[10px] font-bold text-white leading-tight">
+                    3D Neon Arcade Pinball! Pull the bottom plunger LEFT to shoot through the curved loop, fire Flaming Flippers, nudge carefully without TILT, and rack up huge combos!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-ballaroo" onclick="event.stopPropagation(); activateSetupGameCard('ballaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Card 1: Baskaroo! (Alphabetical) -->
           <div id="game-mode-baskaroo-toggle" role="switch" aria-checked="false" aria-label="Baskaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('baskaroo')" onkeydown="handleSetupCardKeydown(event, 'baskaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
@@ -10313,17 +10488,6 @@
         </div>
       </div>
 
-      <!-- Themed Coach Bus Billboard with Nellie Badge & Scrolling Game/Website Ad -->
-      <div id="detail-parade-stage" class="detail-parade-stage detail-theme-topicaroo" aria-hidden="true">
-        <div id="detail-parade-speech" class="detail-parade-speech">💬 Topicaroo &bull; FlipChatPlay.com!</div>
-        <div class="detail-parade-floor"></div>
-        <div id="detail-parade-crew" class="detail-parade-crew"></div>
-      </div>
-
-      <p id="detail-game-overview" class="text-xs sm:text-[13px] font-semibold text-slate-600 dark:text-slate-300 text-center leading-snug px-1">
-        Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories.
-      </p>
-
       <div id="game-mode-settings-panel" class="p-3 sm:p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/10 to-pink-500/10 border border-emerald-400/40 dark:border-emerald-500/40 space-y-3.5">
         <input id="game-mode-enabled-checkbox" type="checkbox" onchange="onGameModeToggleCheckbox(this.checked)" class="sr-only" aria-hidden="true" tabindex="-1">
 
@@ -10479,8 +10643,8 @@
           </p>
         </div>
 
-        <!-- Card Count (Shown for Topicaroo, Langafun, Puzzlaroo only) -->
-        <div id="setup-card-count-section" class="pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25 space-y-2">
+        <!-- Card Count (Removed: all games now run in Single Card mode) -->
+        <div id="setup-card-count-section" class="hidden pt-2.5 border-t border-emerald-400/25 dark:border-emerald-500/25 space-y-2">
           <div class="flex flex-col items-center justify-center text-center gap-0.5">
             <span class="text-[11px] font-black uppercase tracking-wider text-slate-700 dark:text-slate-200 flex items-center justify-center gap-1.5">
               <i class="fa-solid fa-clone text-indigo-500 dark:text-cyan-400"></i>
@@ -10658,6 +10822,17 @@
           </button>
         </div>
       </div>
+
+      <!-- Themed Coach Bus Billboard with Nellie Badge & Scrolling Game/Website Ad (below Start/End for quick button access) -->
+      <div id="detail-parade-stage" class="detail-parade-stage detail-theme-topicaroo" aria-hidden="true">
+        <div id="detail-parade-speech" class="detail-parade-speech">💬 Topicaroo &bull; FlipChatPlay.com!</div>
+        <div class="detail-parade-floor"></div>
+        <div id="detail-parade-crew" class="detail-parade-crew"></div>
+      </div>
+
+      <p id="detail-game-overview" class="text-xs sm:text-[13px] font-semibold text-slate-600 dark:text-slate-300 text-center leading-snug px-1">
+        Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories.
+      </p>
     </div>
   </div>
 
@@ -10770,6 +10945,51 @@
         <i class="fa-solid fa-check"></i>
         <span id="truearoo-portrait-dismiss-label">Got It, Play Anyway</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Ballaroo Mobile Landscape Orientation Suggestion Modal (Recommends Portrait Mode) -->
+  <div id="ballaroo-portrait-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="dismissBallarooPortraitTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-indigo-950 via-slate-900 to-fuchsia-950 border-2 border-cyan-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(56,189,248,0.45)] z-10 text-center text-white space-y-3.5 max-h-[90dvh] overflow-y-auto custom-scroll">
+      <button type="button" onclick="dismissBallarooPortraitTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-300/40 text-cyan-200 flex items-center justify-center text-sm font-bold cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 via-orange-400 to-pink-500 text-slate-950 flex items-center justify-center text-3xl shadow-lg border-2 border-white">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+      <div class="space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/60 text-cyan-200 text-[10px] font-black uppercase tracking-widest">
+          🔥 Ballaroo! Pro Tip
+        </span>
+        <h3 class="text-lg font-black tracking-tight text-white leading-tight">
+          Hold Your Phone Upright!
+        </h3>
+      </div>
+      <p class="text-xs sm:text-sm font-semibold text-cyan-100/95 leading-snug">
+        Ballaroo! is a tall 3D Arcade Pinball cabinet built for <strong>Portrait Mode</strong> so you get full flipper &amp; plunger control!
+      </p>
+      <button type="button" onclick="dismissBallarooPortraitTip()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
+        <i class="fa-solid fa-check"></i>
+        <span>Got It, Play Anyway</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Ballaroo Pinball Skin Picker Modal (Keeps Playfield Clean!) -->
+  <div id="ballaroo-skin-modal" class="hidden fixed inset-0 z-[72] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeBallarooSkinModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/80 rounded-3xl p-4 sm:p-5 shadow-2xl z-10 text-white space-y-3.5 max-h-[88dvh] overflow-y-auto custom-scroll">
+      <div class="flex items-center justify-between gap-2 border-b border-cyan-400/30 pb-2.5">
+        <h3 class="font-black text-base sm:text-lg text-white flex items-center gap-2">
+          <span>🎱</span>
+          <span id="ballaroo-skin-modal-title">Choose Pinball Skin</span>
+        </h3>
+        <button type="button" onclick="closeBallarooSkinModal()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-xs cursor-pointer">
+          <span class="i18n-close-window-label">Close Window</span>
+        </button>
+      </div>
+      <div id="ballaroo-skin-grid" class="grid grid-cols-2 gap-2.5"></div>
     </div>
   </div>
 
@@ -12447,7 +12667,7 @@
     });
 
     var savedCardViewPref = parseInt(localStorage.getItem("nellieb_card_view"), 10);
-    var cardCountView = (savedCardViewPref === 4) ? 4 : 1;
+    var cardCountView = 1;
     var activePreset = "all";
     var selectedCategories = createCompatSet(Object.keys(CATEGORY_FILES));
     var currentTopics = [];
@@ -12590,6 +12810,7 @@
     gameState.bouncarooMode = Boolean(gameState.bouncarooMode);
     gameState.truearooMode = Boolean(gameState.truearooMode);
     gameState.baskarooMode = Boolean(gameState.baskarooMode);
+    gameState.ballarooMode = Boolean(gameState.ballarooMode);
     gameState.spinarooMode = Boolean(gameState.spinarooMode);
     gameState.spinarooPattern = (gameState.spinarooPattern === "zigzag") ? "zigzag" : "row4";
     gameState.truearooRoundPot = Math.max(1000, Math.min(1000000, parseInt(gameState.truearooRoundPot, 10) || 20000));
@@ -12700,7 +12921,11 @@
     }
 
     function isSpinarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.spinarooMode && !gameState.baskarooMode && !gameState.ballarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+    }
+
+    function isBallarooActive() {
+      return Boolean(!gameState.rickarooMode && gameState.ballarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
@@ -12746,6 +12971,10 @@
           store.baskarooCourseIdx = Number(baskarooState.courseIdx) || 0;
           if (baskarooState.ballSkin) store.baskarooBallSkin = String(baskarooState.ballSkin);
         }
+        if (typeof ballarooState === "object" && ballarooState) {
+          store.ballarooHighScore = Number(ballarooState.highScore) || 0;
+          if (ballarooState.ballSkin) store.ballarooBallSkin = String(ballarooState.ballSkin);
+        }
         if (typeof bouncarooState === "object" && bouncarooState && typeof bouncarooState.gameHighScore === "number") {
           store.bouncarooGameHighScore = bouncarooState.gameHighScore;
         }
@@ -12789,6 +13018,14 @@
         }
         if (store.baskarooBallSkin) {
           baskarooState.ballSkin = String(store.baskarooBallSkin);
+        }
+      }
+      if (typeof ballarooState === "object" && ballarooState) {
+        if (typeof store.ballarooHighScore === "number" && store.ballarooHighScore > 0) {
+          ballarooState.highScore = store.ballarooHighScore;
+        }
+        if (store.ballarooBallSkin) {
+          ballarooState.ballSkin = String(store.ballarooBallSkin);
         }
       }
       if (typeof bouncarooState === "object" && bouncarooState && typeof store.bouncarooGameHighScore === "number") {
@@ -13486,6 +13723,7 @@
         cardSummaryLingo: "Learn Multiple Languages with a Flip of a Card! Same words across languages to learn faster!",
         cardSummaryMazaroo: "Tilt or drag to roll the steel ball! Dodge quicksand, blast blocks & grab the Golden Ankh!",
         cardSummaryBaskaroo: "3D Stadium Mini-Golf Basketball! Suit up in your team jersey, beat the shot clock & bank shots off wild obstacles to sink the 3D backboard points!",
+        cardSummaryBallaroo: "3D Neon Arcade Pinball! Pull the bottom plunger LEFT to launch through the curved loop, fire Flaming Flippers, nudge carefully without TILT & rack up combos!",
         cardSummarySpinaroo: "4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
         cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
@@ -13581,6 +13819,10 @@
         ziparooDetStacy: "Flip Stacy Mode ON if you want Stacy to swipe last place's cash on the Final Round!",
         ziparooDetPlayers: "Tap Player Setup to add up to 10 players and pick everyone's character & outfit!",
         ziparooDetStart: "Tap Start Game! to lock in your setup and launch the match!",
+        ziparooDetParade: "Scroll down anytime to read the game overview & watch your crew ride the FlipChatPlay Bus!",
+        ziparooGameBallaroo: "Drag the bottom plunger LEFT & release (or hold Space / Down Arrow) to shoot through the curved arch!",
+        ziparooGameBallarooFlip: "Desktop: use Left / Right Arrow keys (or A / D) for Flaming Flippers & Up Arrow to Nudge! Mobile: tap the blue Flipper buttons or either side of the table!",
+        ziparooGameSpinaroo: "Tap any silver card to spin and answer—claim 4 in a row to win the round!",
         ziparooGameSetup: "Tap Setup anytime to switch games, edit players, or change rounds & points!",
         ziparooGameBoard: "Here is your active game! Follow the on-screen cues to play and score!",
         ziparooGameMenu: "On mobile, the top bar auto-collapses for extra room! Tap Expand Menu anytime!",
@@ -14073,6 +14315,7 @@
         cardSummaryLingo: "¡Aprende varios idiomas volteando una carta! ¡Las mismas palabras en distintos idiomas para aprender más rápido!",
         cardSummaryMazaroo: "¡Inclina tu teléfono o arrastra para rodar la esfera! ¡Evita la arena movediza y explota bloques por el bono del Ankh Dorado!",
         cardSummaryBaskaroo: "¡Baloncesto Mini-Golf 3D en el Estadio! Ponte la camiseta, vence el reloj de tiro y haz rebotes increíbles para encestar puntos 3D!",
+        cardSummaryBallaroo: "¡Pinball Arcade Neón 3D! Tira del lanzador inferior a la IZQUIERDA para disparar por la curva, usa Flippers en Llamas y evita el TILT!",
         cardSummarySpinaroo: "¡Tablero 4x4 Giratorio de Plata! Elige una categoría en pines metálicos, responde Sí/No, Verdadero/Falso o Opción Múltiple y logra 4 en línea (o Zigzag)!",
         cardSummaryBouncaroo: "¡Desliza por el riel superior, elige una abertura, pulsa SOLTAR y rebota entre bombas anime con el joystick y sacudidas!",
         cardSummaryPuzzlaroo: "¡Rompe las cartas en 6 piezas 3D de foto! ¡Arrastra y gira cada pieza antes de que se acabe el tiempo!",
@@ -14660,6 +14903,7 @@
         cardSummaryLingo: "Apprends plusieurs langues en retournant une carte ! Les mêmes mots traduits pour apprendre plus vite !",
         cardSummaryMazaroo: "Incline ton téléphone ou glisse pour faire rouler la bille d'acier ! Évite les sables mouvants et saisis l'Ankh d'Or !",
         cardSummaryBaskaroo: "Basketball Mini-Golf 3D au Stade ! Enfile ton maillot, bats le chrono et réussis des rebonds fous pour marquer sur le panneau 3D !",
+        cardSummaryBallaroo: "Flipper Arcade Néon 3D ! Tire le lanceur en bas à GAUCHE, active les Flippers Enflammés, secoue sans TILT et explose le high score !",
         cardSummarySpinaroo: "Grille 4x4 Pivotante en Argent ! Choisis une catégorie sur pivots métalliques, réponds et aligne 4 cases (ou Zigzag Grand Champion) !",
         cardSummaryBouncaroo: "Glisse sur le rail, vise une ouverture, appuie sur LÂCHER et rebondis sur les bombes anime au joystick et aux secousses !",
         cardSummaryPuzzlaroo: "Brise les cartes en 6 pièces photo 3D ! Glisse et tourne chaque pièce avant la fin du chrono !",
@@ -15247,6 +15491,7 @@
         cardSummaryLingo: "Lerne mehrere Sprachen mit einem Kartenflip! Gleiche Wörter in allen Sprachen!",
         cardSummaryMazaroo: "Neige dein Handy oder ziehe die Stahlkugel! Weiche Treibsand aus und schnapp dir das Goldene Ankh!",
         cardSummaryBaskaroo: "3D-Stadion-Minigolf-Basketball! Schlüpfe ins Trikot, schlage die Shot-Clock und versenke verrückte Bank-Shots am 3D-Brett!",
+        cardSummaryBallaroo: "3D-Neon-Arcade-Pinball! Ziehe den unteren Plunger nach LINKS, feuere Flammen-Flipper ab, rüttle vorsichtig ohne TILT und knacks den Highscore!",
         cardSummarySpinaroo: "4x4 Silber-Drehrahmen! Wähle eine Kategorie an Metallstiften, beantworte Ja/Nein, Wahr/Falsch oder Multiple-Choice für 4 in einer Reihe (oder Zickzack)!",
         cardSummaryBouncaroo: "Gleite über die Schiene, ziele auf eine Öffnung, drücke FALLEN und pralle an Anime-Bomben ab, mit Joystick & Rütteln!",
         cardSummaryPuzzlaroo: "Zerbrich Karten in 6 3D-Fototeile! Ziehe und drehe jedes Teil rechtzeitig an seinen Platz!",
@@ -15834,6 +16079,7 @@
         cardSummaryLingo: "Aprenda vários idiomas virando uma carta! As mesmas palavras em vários idiomas para aprender rápido!",
         cardSummaryMazaroo: "Incline o celular ou arraste a esfera de aço! Desvie da areia movediça e pegue o Ankh Dourado!",
         cardSummaryBaskaroo: "Basquete Minigolfe 3D no Estádio! Vista a camisa, vença o relógio e acerte tabelas incríveis para marcar pontos 3D!",
+        cardSummaryBallaroo: "Pinball Arcade Neon 3D! Puxe o lançador inferior para a ESQUERDA, dispare Flippers Flamejantes e evite o TILT!",
         cardSummarySpinaroo: "Moldura Prateada 4x4 Giratória! Escolha uma categoria nos pinos metálicos, responda e faça 4 em linha (ou Zigzag Grande Campeão)!",
         cardSummaryBouncaroo: "Deslize no trilho, mire numa abertura, aperte SOLTAR e quique nas bombas anime com joystick e sacudidas!",
         cardSummaryPuzzlaroo: "Quebre cartas em 6 peças 3D de foto! Arraste e gire cada peça antes que o tempo acabe!",
@@ -16421,6 +16667,7 @@
         cardSummaryLingo: "Impara più lingue girando una carta! Le stesse parole tradotte per imparare più in fretta!",
         cardSummaryMazaroo: "Inclina il telefono o trascina la sfera d'acciaio! Evita le sabbie mobili e prendi l'Ankh d'Oro!",
         cardSummaryBaskaroo: "Basket Mini-Golf 3D nello Stadio! Indossa la maglia, batti il cronometro e fai rimbalzi pazzeschi sul tabellone 3D!",
+        cardSummaryBallaroo: "Flipper Arcade Neon 3D! Tira il lanciatore in basso a SINISTRA, attiva i Flipper Fiammeggianti ed evita il TILT!",
         cardSummarySpinaroo: "Griglia 4x4 Girevole in Argento! Scegli una categoria sui perni metallici, rispondi e fai 4 di fila (o Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Scorri sul binario, mira un'apertura, premi LASCIA e rimbalza sulle bombe anime con joystick e scosse!",
         cardSummaryPuzzlaroo: "Spezza le carte in 6 pezzi foto 3D! Trascina e ruota ogni pezzo prima dello scadere del tempo!",
@@ -17008,6 +17255,7 @@
         cardSummaryLingo: "Lär dig flera språk med en kortvändning! Samma ord på alla språk för snabbare inlärning!",
         cardSummaryMazaroo: "Luta mobilen eller dra stålkulan! Undvik kvicksand och fånga Guld-Ankh-bonusen!",
         cardSummaryBaskaroo: "3D Stadion-Minigolf-Basket! Dra på dig tröjan, slå skottklockan och sätt galna bank-shots på 3D-tavlan!",
+        cardSummaryBallaroo: "3D Neon Arcade-Pinball! Dra nedre avtryckaren åt VÄNSTER, använd flammande flippers och undvik TILT!",
         cardSummarySpinaroo: "4x4 Snurrande Silverram! Välj en kategori på metallstift, svara rätt på frågor och få 4 i rad (eller Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Glid på skenan, sikta på en öppning, tryck SLÄPP och studsa på anime-bomber med joystick och skak!",
         cardSummaryPuzzlaroo: "Splittra kort i 6 3D-fotobitar! Dra och rotera varje bit på plats innan tiden tar slut!",
@@ -17595,6 +17843,7 @@
         cardSummaryLingo: "Leer meerdere talen met één kaartdraai! Dezelfde woorden in alle talen om sneller te leren!",
         cardSummaryMazaroo: "Kantel je telefoon of sleep de stalen kogel! Ontwijk drijfzand en pak de Gouden Ankh-bonus!",
         cardSummaryBaskaroo: "3D Stadion Minigolf Basketbal! Trek je shirt aan, versla de schotklok en scoor via gekke obstakels op het 3D-bord!",
+        cardSummaryBallaroo: "3D Neon Arcade Pinball! Trek de onderste plunger naar LINKS, gebruik Vlam-Flippers en vermijd TILT!",
         cardSummarySpinaroo: "4x4 Draaiend Zilveren Frame! Kies een categorie op metalen pinnen, beantwoord de vraag en haal 4 op een rij (of Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Schuif op de rail, kies een opening, druk op DROP en stuiter op anime-bommen met joystick en schudden!",
         cardSummaryPuzzlaroo: "Breek kaarten in 6 3D-fotostukjes! Sleep en draai elk stukje op tijd op zijn plek!",
@@ -19242,6 +19491,7 @@
       if (isBouncarooActive()) return "bouncaroo";
       if (isTruearooActive()) return "truearoo";
       if (isBaskarooActive()) return "baskaroo";
+      if (typeof isBallarooActive === "function" && isBallarooActive()) return "ballaroo";
       if (typeof isSpinarooActive === "function" && isSpinarooActive()) return "spinaroo";
       if (isPuzzlarooActive()) return "puzzlaroo";
       if (isLingoModeActive()) return "lingo";
@@ -19315,7 +19565,7 @@
         { type: "player", name: "Comet", slot: 11 }
       ];
       var loopSec = 16;
-      for (var c = 0; c < 9; c++) {
+      for (var c = 0; c < 11; c++) {
         var win = document.getElementById("setup-card-parade-" + c);
         if (!win) continue;
         var html = "";
@@ -19632,6 +19882,7 @@
     }
 
     var SETUP_GAME_CARD_MAP = {
+      ballaroo: "game-mode-ballaroo-toggle",
       baskaroo: "game-mode-baskaroo-toggle",
       bouncaroo: "game-mode-bouncaroo-toggle",
       knockaroo: "game-mode-knockaroo-toggle",
@@ -19738,6 +19989,17 @@
           '</g>';
         }
         return pHtml + '</svg>';
+      }
+      if (k === "ballaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs><linearGradient id="wmBallaroo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#f472b6"/><stop offset="100%" stop-color="#fbbf24"/></linearGradient>' +
+          '<radialGradient id="wmChromeBall" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#334155"/></radialGradient></defs>' +
+          '<rect x="6" y="7" width="228" height="40" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2.2"/>' +
+          '<circle cx="28" cy="27" r="12" fill="url(#wmChromeBall)" stroke="#f8fafc" stroke-width="1.4"/>' +
+          '<path d="M21 20 Q26 17 31 20" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+          '<path d="M44 37 L56 18 L60 25 L48 39 Z" fill="#f97316" stroke="#fde047" stroke-width="1.2"/>' +
+          '<text x="144" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" letter-spacing="1.2" fill="url(#wmBallaroo)" stroke="#020617" stroke-width="1.4" paint-order="stroke">BALLAROO!</text>' +
+        '</svg>';
       }
       if (k === "baskaroo") {
         return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -20031,7 +20293,7 @@
       }, 7100);
     }
 
-    var HUB_CAROUSEL_KEYS = ["baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
+    var HUB_CAROUSEL_KEYS = ["ballaroo", "baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
     var hubCarouselIdx = 7;
 
     function centerHubCarouselOnKey(key) {
@@ -20065,52 +20327,80 @@
       if (setupCardSpinState.active) scheduleNextSetupCardSpin(false);
     }
 
+    function ensureCarouselChrome(stage) {
+      if (!stage) return;
+      if (!stage.querySelector(".fliposel-ring-top")) {
+        var topRing = document.createElement("div");
+        topRing.className = "fliposel-ring-top";
+        topRing.setAttribute("aria-hidden", "true");
+        stage.appendChild(topRing);
+      }
+      if (!stage.querySelector(".fliposel-ring-bottom")) {
+        var botRing = document.createElement("div");
+        botRing.className = "fliposel-ring-bottom";
+        botRing.setAttribute("aria-hidden", "true");
+        stage.appendChild(botRing);
+      }
+      var oldWalkers = stage.querySelector(".fliposel-walkers");
+      if (oldWalkers) oldWalkers.remove();
+    }
+
     function layoutHubGameCarousel() {
       var stage = document.getElementById("setup-carousel-stage");
       if (!stage) return;
+      ensureCarouselChrome(stage);
       var stageW = stage.clientWidth || 640;
       var n = HUB_CAROUSEL_KEYS.length;
-      var pairCenter = hubCarouselIdx + 0.5;
-      var rx = Math.min(540, Math.max(228, stageW * 0.66));
-      var rz = Math.min(260, Math.max(120, stageW * 0.34));
+      var centerIdx = ((hubCarouselIdx % n) + n) % n;
+      var stepDeg = 360 / n;
+      var firstCard = document.getElementById(SETUP_GAME_CARD_MAP[HUB_CAROUSEL_KEYS[0]]);
+      var targetCardW = (stageW < 420) ? 132 : ((stageW < 640) ? 148 : Math.min(220, Math.max(185, Math.round(stageW * 0.25))));
+      stage.style.setProperty("--card-w", targetCardW + "px");
+      stage.style.setProperty("--ring-h", (stageW < 640 ? 20 : 26) + "px");
+      var cardW = targetCardW;
+      var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
+      var radius = Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf)));
+      stage.style.setProperty("--drum-radius", radius + "px");
+      stage.style.setProperty("--fliposel-ring-w", Math.min(stageW - 6, Math.round(radius * 2)) + "px");
       for (var i = 0; i < n; i++) {
         var k = HUB_CAROUSEL_KEYS[i];
         var cid = SETUP_GAME_CARD_MAP[k];
         var card = cid ? document.getElementById(cid) : null;
         if (!card) continue;
-        var diff = i - pairCenter;
+        var diff = i - centerIdx;
         if (diff > n / 2) diff -= n;
         if (diff < -n / 2) diff += n;
-        var theta = diff * ((Math.PI * 2) / n);
-        var tx = Math.sin(theta) * rx;
-        var tz = (Math.cos(theta) - 1) * rz;
-        var ry = Math.sin(theta) * 20;
-        var cosFactor = (Math.cos(theta) + 1) * 0.5;
-        var isCenter = Math.abs(diff) <= 0.55;
-        var scale = isCenter ? 1 : (0.64 + 0.32 * cosFactor);
-        var opacity = isCenter ? 1 : Math.max(0.18, 0.16 + 0.68 * Math.pow(cosFactor, 1.45));
-        card.style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), -50%, " + Math.round(tz) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
-        card.style.opacity = opacity.toFixed(2);
-        card.style.zIndex = String(isCenter ? 30 : Math.round(16 + Math.cos(theta) * 10));
+        var angleDeg = diff * stepDeg;
+        var rad = (angleDeg * Math.PI) / 180;
+        var cosRad = Math.cos(rad);
+        var sinRad = Math.sin(rad);
+        var cosFactor = (cosRad + 1) * 0.5;
+        var tx = sinRad * radius;
+        var tz = (cosRad - 1) * radius;
+        var tyOff = (cosRad - 1) * 2;
+        var isCenter = (i === centerIdx);
+        var isFrontVisible = cosRad > 0.12;
+        if (!isCenter && card.classList.contains("is-flipped")) {
+          card.classList.remove("is-flipped");
+        }
+        card.style.transition = (Math.abs(diff) > n * 0.38) ? "none" : "";
+        card.style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), calc(-50% + " + Math.round(tyOff) + "px), " + Math.round(tz) + "px) rotateY(" + (isCenter ? 0 : angleDeg).toFixed(2) + "deg)";
+        card.style.opacity = isCenter ? "1" : Math.max(0.28, 0.26 + 0.68 * Math.pow(cosFactor, 1.1)).toFixed(2);
+        card.style.pointerEvents = isFrontVisible ? "auto" : "none";
+        card.style.zIndex = String(isCenter ? 30 : Math.round(16 + cosRad * 12));
         card.dataset.carouselCenter = isCenter ? "1" : "0";
       }
-      var idxA = hubCarouselIdx;
-      var idxB = (hubCarouselIdx + 1) % n;
-      var posStr = (idxA + 1) + "-" + (idxB + 1) + " " + t("carouselOfWord") + " " + n;
+      var posStr = (centerIdx + 1) + " " + t("carouselOfWord") + " " + n;
       var prevPosEl = document.getElementById("hub-carousel-prev-pos");
       if (prevPosEl) prevPosEl.innerText = posStr;
       var nextPosEl = document.getElementById("hub-carousel-next-pos");
       if (nextPosEl) nextPosEl.innerText = posStr;
       var posEl = document.getElementById("hub-carousel-pos-label");
       if (posEl) {
-        var curKeyA = HUB_CAROUSEL_KEYS[idxA] || "topicaroo";
-        var curKeyB = HUB_CAROUSEL_KEYS[idxB] || "truearoo";
+        var curKeyA = HUB_CAROUSEL_KEYS[centerIdx] || "topicaroo";
         var cardA = document.getElementById(SETUP_GAME_CARD_MAP[curKeyA]);
-        var cardB = document.getElementById(SETUP_GAME_CARD_MAP[curKeyB]);
         var tA = cardA ? cardA.querySelector(".setup-card-3d-title") : null;
-        var tB = cardB ? cardB.querySelector(".setup-card-3d-title") : null;
-        var gPair = (tA ? tA.innerText : curKeyA) + " & " + (tB ? tB.innerText : curKeyB);
-        posEl.innerText = gPair + " (" + posStr + ") • " + t("carouselSwipeHint");
+        posEl.innerText = (tA ? tA.innerText : curKeyA) + " (" + posStr + ") • " + t("carouselSwipeHint");
       }
     }
 
@@ -20273,6 +20563,8 @@
       var activeKey = getActiveSetupGameKey();
       var playText = t("playGame");
       var cards = [
+        { key: "ballaroo", id: "game-mode-ballaroo-toggle", badgeId: "ballaroo-mode-status-badge", name: "Ballaroo!", summaryKey: "cardSummaryBallaroo" },
+        { key: "baskaroo", id: "game-mode-baskaroo-toggle", badgeId: "baskaroo-mode-status-badge", name: "Baskaroo!", summaryKey: "cardSummaryBaskaroo" },
         { key: "bouncaroo", id: "game-mode-bouncaroo-toggle", badgeId: "bouncaroo-mode-status-badge", name: "Bouncaroo!", summaryKey: "cardSummaryBouncaroo" },
         { key: "knockaroo", id: "game-mode-knockaroo-toggle", badgeId: "knockaroo-mode-status-badge", name: "Knockaboom!", summaryKey: "cardSummaryKnockaroo" },
         { key: "lingo", id: "game-mode-lingo-toggle", badgeId: "lingo-mode-status-badge", name: "Langafun", summaryKey: "cardSummaryLingo" },
@@ -20503,6 +20795,8 @@
         "mazaroo-portrait-modal",
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
+        "ballaroo-portrait-modal",
+        "ballaroo-skin-modal",
         "puzzlaroo-landscape-modal"
       ];
       for (var i = 0; i < modalIdsToHide.length; i++) {
@@ -20545,6 +20839,25 @@
     }
 
     var GAME_DETAIL_CONFIG = {
+      ballaroo: {
+        key: "ballaroo",
+        name: "Ballaroo!",
+        icon: "🔥",
+        themeClass: "detail-theme-baskaroo",
+        badgeGrad: "linear-gradient(135deg, #06b6d4 0%, #f97316 55%, #ec4899 100%)",
+        bannerSpeech: "🔥 Ballaroo! \u2022 FlipChatPlay.com!",
+        overviewKey: "detailOverviewBallaroo",
+        overview: "3D Neon Arcade Pinball! Pull the bottom plunger LEFT to shoot through the curved loop, fire Flaming Flippers, nudge carefully without TILT & rack up high scores!",
+        hasChillMode: true,
+        hasQpr: false,
+        hasCardCount: false,
+        hasPresetsCats: false,
+        hasLingoLangs: false,
+        hasMazarooTilt: false,
+        fixedLingoPts: false,
+        tutorialStepGame: 22,
+        tutorialStepChill: 22
+      },
       topicaroo: {
         key: "topicaroo",
         name: "Topicaroo",
@@ -20556,7 +20869,7 @@
         overview: "Flip Cards for Fun Conversations and Laughs! Play Chill Mode free-play or Game Mode with Rounds, Custom Points & Players.",
         hasChillMode: true,
         hasQpr: true,
-        hasCardCount: true,
+        hasCardCount: false,
         hasPresetsCats: true,
         hasLingoLangs: false,
         hasMazarooTilt: false,
@@ -20591,10 +20904,10 @@
         badgeGrad: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)",
         bannerSpeech: "🗣️ Langafun \u2022 FlipChatPlay.com!",
         overviewKey: "detailOverviewLingo",
-        overview: "1,000 words across 8 languages! Pick your primary language, the language to learn, 1 or 4 cards & vocabulary presets.",
+        overview: "1,000 words across 8 languages! Pick your primary language, the language to learn & vocabulary presets.",
         hasChillMode: true,
         hasQpr: false,
-        hasCardCount: true,
+        hasCardCount: false,
         hasPresetsCats: true,
         hasLingoLangs: true,
         hasMazarooTilt: false,
@@ -20613,7 +20926,7 @@
         overview: "Flip cards to shatter photos into 6 raised 3D pieces! Drag & spin pieces into place before time runs out.",
         hasChillMode: true,
         hasQpr: false,
-        hasCardCount: true,
+        hasCardCount: false,
         hasPresetsCats: true,
         hasLingoLangs: false,
         hasMazarooTilt: false,
@@ -20716,8 +21029,8 @@
         hasMazarooTilt: false,
         hasSpinarooPattern: true,
         fixedLingoPts: false,
-        tutorialStepGame: 0,
-        tutorialStepChill: 4
+        tutorialStepGame: 24,
+        tutorialStepChill: 24
       }
     };
 
@@ -20748,12 +21061,7 @@
     }
 
     function getSavedLingoCardChoice() {
-      try {
-        var v = localStorage.getItem("nellieb_lingo_card_choice");
-        if (v === "1") return 1;
-        if (v === "4") return 4;
-      } catch (e) {}
-      return null;
+      return 1;
     }
 
     var detailParadeRunnerTimer = null;
@@ -21128,7 +21436,7 @@
           pointsMax: normPts.max,
           cardCount: (target === "mazaroo" || target === "bouncaroo" || target === "truearoo" || target === "baskaroo")
             ? 1
-            : (target === "lingo" ? (getSavedLingoCardChoice() || 1) : (cardCountView === 1 ? 1 : 4)),
+            : 1,
           lingoPrimary: (typeof lingoState !== "undefined" && lingoState && lingoState.primaryLang) ? lingoState.primaryLang : "en",
           lingoLearn: (typeof lingoState !== "undefined" && lingoState && lingoState.learnLang) ? lingoState.learnLang : "es",
           mazarooTilt: (typeof getMazarooTiltMode === "function") ? getMazarooTiltMode() : "card",
@@ -21177,6 +21485,7 @@
         if (typeof resumeTruearooAfterSetup === "function") resumeTruearooAfterSetup();
         if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
         if (typeof updateTruearooPortraitTipUI === "function") updateTruearooPortraitTipUI();
+        if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
         if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
       }
     }
@@ -21296,6 +21605,7 @@
       gameState.bouncarooMode = (key === "bouncaroo");
       gameState.truearooMode = (key === "truearoo");
       gameState.baskarooMode = (key === "baskaroo");
+      gameState.ballarooMode = (key === "ballaroo");
       gameState.spinarooMode = (key === "spinaroo");
       gameState.spinarooPattern = (detailDraft.spinarooPattern === "zigzag") ? "zigzag" : "row4";
       lingoState.enabled = (key === "lingo");
@@ -21318,12 +21628,8 @@
       gameState.pointsMin = appliedRange.min;
       gameState.pointsMax = appliedRange.max;
 
-      if (key === "mazaroo" || key === "bouncaroo" || key === "truearoo" || key === "baskaroo") {
-        cardCountView = 1;
-      } else if (cfg.hasCardCount) {
-        cardCountView = (detailDraft.cardCount === 4) ? 4 : 1;
-        try { localStorage.setItem("nellieb_card_view", String(cardCountView)); } catch (e) {}
-      }
+      cardCountView = 1;
+      try { localStorage.setItem("nellieb_card_view", "1"); } catch (e) {}
 
       if (key === "lingo") {
         lingoState.primaryLang = detailDraft.lingoPrimary || "en";
@@ -21462,6 +21768,12 @@
         pauseBombTimerSilently();
         cardRevealedStates[0] = true;
         if (typeof initTruearooRound === "function") initTruearooRound(true, false);
+      } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("ballaroo");
+        } else {
+          showToast("🕹️ Ballaroo! Pull bottom plunger LEFT & release! Fire Flaming Flippers!", "success", 3400);
+        }
       } else if (bkActive) {
         cardCountView = 1;
         pauseBombTimerSilently();
@@ -21548,6 +21860,9 @@
       if (typeof updateTruearooPortraitTipUI === "function") {
         updateTruearooPortraitTipUI();
       }
+      if (typeof updateBallarooPortraitTipUI === "function") {
+        updateBallarooPortraitTipUI();
+      }
       if (typeof updateBaskarooPortraitTipUI === "function") {
         updateBaskarooPortraitTipUI();
       }
@@ -21592,6 +21907,12 @@
           openUniversalPassPlayModal("truearoo");
         } else {
           showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+        }
+      } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("ballaroo");
+        } else {
+          showToast("🕹️ Ballaroo! Pull bottom plunger LEFT & release! Fire Flaming Flippers!", "success", 3400);
         }
       } else if (bkActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -22153,15 +22474,15 @@
 
     function setLayoutViewFromSetup(count) {
       if (typeof isGameDetailModalOpen === "function" && isGameDetailModalOpen()) {
-        detailDraft.cardCount = (count === 4) ? 4 : 1;
+        detailDraft.cardCount = 1;
         if (detailDraft.gameKey === "lingo") {
-          try { localStorage.setItem("nellieb_lingo_card_choice", String(detailDraft.cardCount)); } catch (e) {}
+          try { localStorage.setItem("nellieb_lingo_card_choice", "1"); } catch (e) {}
         }
         updateSetupModeAndViewButtons();
         updateScoresSaveButtonLabel();
         return;
       }
-      setLayoutView(count);
+      setLayoutView(1);
       updateSetupModeAndViewButtons();
       updateScoresSaveButtonLabel();
     }
@@ -24213,6 +24534,9 @@
 
       var modal = document.getElementById("mazaroo-pass-play-modal");
       if (!modal) return;
+      if (typeof ziparooState === "object" && ziparooState && ziparooState.active && ziparooState.context === "game" && typeof dismissZiparooTour === "function") {
+        dismissZiparooTour(true);
+      }
 
       var playerName = getMazarooCurrentPlayerName() || "Player 1";
       var playerObj = findMazarooSessionPlayer(playerName);
@@ -24297,6 +24621,9 @@
       startMazarooMaze(0);
       if (typeof scheduleMazarooBottomScroll === "function") scheduleMazarooBottomScroll();
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
+      if (typeof maybeAutoStartZiparoo === "function") {
+        setTimeout(function() { maybeAutoStartZiparoo("game"); }, 350);
+      }
     }
 
     function resetMazarooFullGame() {
@@ -26800,6 +27127,9 @@
 
       var modal = document.getElementById("bouncaroo-pass-play-modal");
       if (!modal) return;
+      if (typeof ziparooState === "object" && ziparooState && ziparooState.active && ziparooState.context === "game" && typeof dismissZiparooTour === "function") {
+        dismissZiparooTour(true);
+      }
 
       var curPlayer = getBouncarooCurrentPlayer();
       var playerName = (curPlayer && curPlayer.name) ? curPlayer.name : "Player 1";
@@ -26880,6 +27210,9 @@
       if (!isBouncarooActive()) return;
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       startBouncarooLoop();
+      if (typeof maybeAutoStartZiparoo === "function") {
+        setTimeout(function() { maybeAutoStartZiparoo("game"); }, 350);
+      }
     }
 
     var universalPassActiveGame = "";
@@ -26892,6 +27225,7 @@
     function getUniversalPassGameMeta(gameKey) {
       var k = String(gameKey || "topicaroo").toLowerCase();
       var map = {
+        ballaroo: { emoji: "🕹️", name: "Ballaroo!", instrKey: "univPassInstrBaskaroo" },
         baskaroo: { emoji: "🏀", name: "Baskaroo!", instrKey: "univPassInstrBaskaroo" },
         spinaroo: { emoji: "🪩", name: "Spinaroo!", instrKey: "univPassInstrSpinaroo" },
         truearoo: { emoji: "🎪", name: "Truearoo!", instrKey: "univPassInstrTruearoo" },
@@ -26914,6 +27248,9 @@
       var options = opts || {};
       var modal = document.getElementById("universal-pass-play-modal");
       if (!modal) return;
+      if (typeof ziparooState === "object" && ziparooState && ziparooState.active && ziparooState.context === "game" && typeof dismissZiparooTour === "function") {
+        dismissZiparooTour(true);
+      }
       pauseBombTimerSilently();
 
       var roster = (typeof getOrderedTurnRoster === "function")
@@ -26925,7 +27262,13 @@
       var timerSec = (typeof bombDuration === "number" && bombDuration > 0) ? bombDuration : 30;
       var playerObj = null;
 
-      if (k === "baskaroo" && typeof baskarooState === "object" && baskarooState) {
+      if (k === "ballaroo" && typeof ballarooState === "object" && ballarooState) {
+        totalTurns = Math.max(1, ballarooState.players.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, ballarooState.currentTurnIdx || 0));
+        playerObj = ballarooState.players[turnIdx] || roster[turnIdx];
+        potPts = ballarooState.roundPoints || potPts;
+        timerSec = ballarooState.turnTimeLimit || 45;
+      } else if (k === "baskaroo" && typeof baskarooState === "object" && baskarooState) {
         totalTurns = Math.max(1, baskarooState.players.length || roster.length);
         turnIdx = Math.max(0, Math.min(totalTurns - 1, baskarooState.currentTurnIdx || 0));
         playerObj = baskarooState.players[turnIdx] || roster[turnIdx];
@@ -27039,7 +27382,12 @@
       closeUniversalPassPlayModal();
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       var k = universalPassActiveGame;
-      if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
+      if (k === "ballaroo" && typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof startBallarooLoop === "function") startBallarooLoop();
+        if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
+        if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooTurnReady");
+      } else if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
         if (typeof startBaskarooLoop === "function") startBaskarooLoop();
         if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooTurnReady");
@@ -27050,6 +27398,9 @@
         gameState.roundFlipCount = 0;
         cardFlipScoredThisDeal = [false, false, false, false];
         if (typeof resetBombTimer === "function") resetBombTimer(true);
+      }
+      if (typeof maybeAutoStartZiparoo === "function") {
+        setTimeout(function() { maybeAutoStartZiparoo("game"); }, 350);
       }
     }
 
@@ -32424,21 +32775,21 @@
         ctx.fillText("📺 " + window.t("truearooArenaScreenHeader"), W * 0.5, scrY + 20);
       }
 
-      // Main Question / Reveal Fact Text (extra-large, crisp sizing for mobile & TV readability)
+      // Main Question / Reveal Fact Text (crisp sizing centered below header strip so it never clips)
       var qText = getLocalizedTruearooField(qObj, "q");
       var fText = getLocalizedTruearooField(qObj, "fact");
       if (isRevealing && fText) {
         ctx.fillStyle = "#f8fafc";
-        var fFontPx = fText.length > 105 ? 32 : (fText.length > 78 ? 36 : 40);
-        var fLineH = fFontPx <= 32 ? 36 : (fFontPx <= 36 ? 40 : 44);
+        var fFontPx = fText.length > 105 ? 27 : (fText.length > 72 ? 31 : 35);
+        var fLineH = fFontPx <= 27 ? 32 : (fFontPx <= 31 ? 36 : 40);
         ctx.font = "800 " + fFontPx + "px 'Plus Jakarta Sans', sans-serif";
-        drawTruearooWrappedText(ctx, fText, W * 0.5, scrY + 90, scrW - 32, fLineH, 3);
+        drawTruearooWrappedText(ctx, fText, W * 0.5, scrY + 96, scrW - 36, fLineH, 3);
       } else {
         ctx.fillStyle = "#ffffff";
-        var qFontPx = qText.length > 105 ? 34 : (qText.length > 78 ? 38 : 44);
-        var qLineH = qFontPx <= 34 ? 38 : (qFontPx <= 38 ? 42 : 48);
+        var qFontPx = qText.length > 105 ? 28 : (qText.length > 72 ? 32 : 36);
+        var qLineH = qFontPx <= 28 ? 33 : (qFontPx <= 32 ? 37 : 41);
         ctx.font = "800 " + qFontPx + "px 'Plus Jakarta Sans', sans-serif";
-        drawTruearooWrappedText(ctx, qText, W * 0.5, scrY + 90, scrW - 32, qLineH, 3);
+        drawTruearooWrappedText(ctx, qText, W * 0.5, scrY + 96, scrW - 36, qLineH, 3);
       }
 
       // 8. Particles, Confetti & Floating Score Popups
@@ -32698,6 +33049,1687 @@
       var pBtn = document.getElementById("truearoo-portrait-dismiss-label");
       if (pBtn) pBtn.innerText = t("truearooPortraitDismiss");
       updateTruearooMusicButtonUI();
+    }
+
+    // ==================== BALLAROO! 3D NEON SPACE ARCADE PINBALL ====================
+    var BALLAROO_CW = 460;
+    var BALLAROO_CH = 700;
+    var BALLAROO_BALL_R = 12;
+
+    var BALLAROO_SKINS = [
+      { id: "chrome", label: "🪩 Classic Chrome", desc: "Mirror Steel", primary: "#f8fafc", mid: "#94a3b8", dark: "#1e293b", glow: "#38bdf8" },
+      { id: "fire", label: "🔥 Blazing Comet", desc: "Solar Flare", primary: "#fef08a", mid: "#f97316", dark: "#7c2d12", glow: "#fb923c" },
+      { id: "ice", label: "❄️ Cryo Crystal", desc: "Glacier Core", primary: "#f0f9ff", mid: "#38bdf8", dark: "#0c4a6e", glow: "#67e8f9" },
+      { id: "neon", label: "⚡ Cyber Plasma", desc: "Hyper Volt", primary: "#fae8ff", mid: "#e879f9", dark: "#4c1d95", glow: "#d946ef" },
+      { id: "gold", label: "👑 Solid Gold", desc: "Royal Jackpot", primary: "#fef9c3", mid: "#eab308", dark: "#713f12", glow: "#fde047" },
+      { id: "galaxy", label: "🌌 Nebula Orb", desc: "Deep Cosmos", primary: "#e0e7ff", mid: "#6366f1", dark: "#0f172a", glow: "#a855f7" }
+    ];
+
+    var ballarooState = {
+      phase: "plunger", // "plunger" | "playing" | "drained" | "round_done"
+      players: [],
+      currentTurnIdx: 0,
+      roundPoints: 5000,
+      turnTimeLimit: 50,
+      turnTimeLeft: 50,
+      turnScore: 0,
+      highScore: (function() { try { return Number(localStorage.getItem("nellieb_ballaroo_high")) || 0; } catch (e) { return 0; } })(),
+      multiplier: 1,
+      comboCount: 0,
+      comboTimer: 0,
+      ballSkin: (function() { try { return localStorage.getItem("nellieb_ballaroo_skin") || "chrome"; } catch (e) { return "chrome"; } })(),
+      ball: { x: 406, y: 656, vx: 0, vy: 0, rot: 0, inShooterLane: true, spin: 0 },
+      trail: [],
+      plungerPull: 0, // 0..1 pulled LEFT
+      plungerDragging: false,
+      plungerDragStartX: 0,
+      leftFlipHeld: false,
+      rightFlipHeld: false,
+      flippers: [],
+      bumpers: [],
+      slingshots: [],
+      targets: [],
+      bouncyWalls: [],
+      particles: [],
+      explosions: [],
+      popups: [],
+      stars: [],
+      shakeAmt: 0,
+      tiltMeter: 0,
+      tilted: false,
+      nudgeCooldown: 0,
+      animTime: 0,
+      drainTimer: 0,
+      lastTs: 0,
+      rafId: null
+    };
+
+    var ballarooPortraitTipDismissed = false;
+    var ballarooInputBound = false;
+    var ballarooKeyBound = false;
+
+    function updateBallarooModeCheckboxUI() {
+      var bToggle = document.getElementById("game-mode-ballaroo-toggle");
+      var badge = document.getElementById("ballaroo-mode-status-badge");
+      var isActive = Boolean(typeof isBallarooActive === "function" && isBallarooActive());
+      if (bToggle) {
+        bToggle.setAttribute("aria-checked", isActive ? "true" : "false");
+        bToggle.classList.toggle("is-active-game", isActive);
+      }
+      if (badge) {
+        if (isActive) {
+          badge.innerText = t("activeWord");
+          badge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm";
+        } else {
+          badge.innerText = t("offWord");
+          badge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
+        }
+      }
+    }
+
+    function updateBallarooPortraitTipUI() {
+      var modalEl = document.getElementById("ballaroo-portrait-modal");
+      if (!modalEl) return;
+      var root = document.documentElement;
+      var blActive = typeof isBallarooActive === "function" && isBallarooActive();
+      var isLandscapeMobile = Boolean(root && (root.classList.contains("vp-mobile-landscape") || (window.innerWidth > window.innerHeight && window.innerHeight <= 600)));
+      if (!isLandscapeMobile) ballarooPortraitTipDismissed = false;
+      var shouldShow = Boolean(blActive && isLandscapeMobile && !ballarooPortraitTipDismissed && !isAnyBlockingModalOpenForMazaroo());
+      modalEl.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissBallarooPortraitTip() {
+      ballarooPortraitTipDismissed = true;
+      updateBallarooPortraitTipUI();
+    }
+
+    function setBallarooMode(enable) {
+      var on = Boolean(enable);
+      gameState.ballarooMode = on;
+      if (on) {
+        gameState.knockarooMode = false;
+        gameState.spinarooMode = false;
+        gameState.puzzlarooMode = false;
+        gameState.mazarooMode = false;
+        gameState.bouncarooMode = false;
+        gameState.truearooMode = false;
+        gameState.baskarooMode = false;
+        gameState.rickarooMode = false;
+        if (typeof lingoState === "object") {
+          lingoState.enabled = false;
+          if (typeof saveLingoState === "function") saveLingoState();
+        }
+        cardCountView = 1;
+      } else {
+        stopBallarooLoop();
+      }
+      saveGameState();
+      updateBallarooModeCheckboxUI();
+      if (typeof updateToggleUI === "function") updateToggleUI();
+      if (typeof updateGameModeUI === "function") updateGameModeUI();
+      if (typeof renderTopicCards === "function") renderTopicCards();
+    }
+
+    function toggleBallarooMode(forceState) {
+      var next = (typeof forceState === "boolean") ? forceState : !(typeof isBallarooActive === "function" && isBallarooActive());
+      setBallarooMode(next);
+      if (next) {
+        initBallarooRound(true);
+        if (typeof renderTopicCards === "function") renderTopicCards();
+      }
+    }
+
+    function playBallarooSound(kind, param) {
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state === "suspended") return;
+        var now = ctx.currentTime;
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        if (kind === "plungerSlide") {
+          var p = Math.max(0, Math.min(1, Number(param) || 0));
+          o.type = "triangle";
+          o.frequency.setValueAtTime(190 + p * 280, now);
+          o.frequency.exponentialRampToValueAtTime(240 + p * 320, now + 0.045);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.075, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.055);
+        } else if (kind === "plunger") {
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(160, now);
+          o.frequency.exponentialRampToValueAtTime(640, now + 0.18);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.21);
+        } else if (kind === "flipper") {
+          o.type = "triangle";
+          o.frequency.setValueAtTime(240, now);
+          o.frequency.exponentialRampToValueAtTime(520, now + 0.06);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.12, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.08);
+        } else if (kind === "bumper") {
+          o.type = "square";
+          o.frequency.setValueAtTime(440 + Math.random() * 140, now);
+          o.frequency.exponentialRampToValueAtTime(880, now + 0.09);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.12);
+        } else if (kind === "explosion" || kind === "jackpot") {
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(kind === "jackpot" ? 523 : 190, now);
+          o.frequency.exponentialRampToValueAtTime(kind === "jackpot" ? 1046 : 48, now + 0.28);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.18, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.31);
+        } else if (kind === "tilt") {
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(140, now);
+          o.frequency.linearRampToValueAtTime(75, now + 0.35);
+          g.gain.setValueAtTime(0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.39);
+        } else {
+          o.type = "sine";
+          o.frequency.setValueAtTime(320, now);
+          o.frequency.exponentialRampToValueAtTime(120, now + 0.22);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    function buildBallarooPlayersRoster() {
+      var roster = (typeof getOrderedTurnRoster === "function")
+        ? getOrderedTurnRoster()
+        : (Array.isArray(sessionScores) ? sessionScores : []);
+      if (!Array.isArray(roster) || roster.length === 0) {
+        return [{ name: "Player 1", characterIdx: 0, outfitId: "casual", color: "#38bdf8", points: 0 }];
+      }
+      var palette = ["#38bdf8", "#f472b6", "#fbbf24", "#34d399", "#a78bfa", "#fb923c", "#22d3ee", "#f43f5e", "#4ade80", "#eab308"];
+      return roster.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
+        var charIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : idx;
+        var outfitId = (typeof getEffectivePlayerOutfitId === "function") ? getEffectivePlayerOutfitId(p) : "casual";
+        return {
+          name: (p && p.name) ? p.name : ("Player " + (idx + 1)),
+          uid: (p && p.uid) ? String(p.uid) : "",
+          characterIdx: charIdx,
+          outfitId: outfitId,
+          color: palette[idx % palette.length],
+          points: Number(p && p.points) || 0
+        };
+      });
+    }
+
+    function buildBallarooPlayfield(roundNum) {
+      var r = Math.max(1, Number(roundNum) || 1);
+      // Starfield depth background
+      if (!Array.isArray(ballarooState.stars) || ballarooState.stars.length === 0) {
+        ballarooState.stars = [];
+        for (var si = 0; si < 55; si++) {
+          ballarooState.stars.push({
+            x: Math.random() * BALLAROO_CW,
+            y: Math.random() * BALLAROO_CH,
+            r: 0.8 + Math.random() * 1.8,
+            tw: Math.random() * Math.PI * 2,
+            c: (si % 3 === 0) ? "#38bdf8" : ((si % 3 === 1) ? "#f472b6" : "#ffffff")
+          });
+        }
+      }
+
+      // Flaming Flippers: 2 primary bottom + 2 bonus upper/mid flippers on Round 2+ (or Chill Mode!)
+      ballarooState.flippers = [
+        { side: "left", px: 120, py: 598, len: 68, restAngle: 0.44, activeAngle: -0.52, angle: 0.44, prevAngle: 0.44, isUpper: false },
+        { side: "right", px: 304, py: 598, len: 68, restAngle: Math.PI - 0.44, activeAngle: Math.PI + 0.52, angle: Math.PI - 0.44, prevAngle: Math.PI - 0.44, isUpper: false }
+      ];
+      if (!gameState.enabled || r >= 2) {
+        ballarooState.flippers.push(
+          { side: "left", px: 62, py: 356, len: 52, restAngle: 0.42, activeAngle: -0.48, angle: 0.42, prevAngle: 0.42, isUpper: true },
+          { side: "right", px: 356, py: 318, len: 52, restAngle: Math.PI - 0.42, activeAngle: Math.PI + 0.48, angle: Math.PI - 0.42, prevAngle: Math.PI - 0.42, isUpper: true }
+        );
+      }
+
+      var layoutVar = (r - 1) % 4;
+      // Round-varying Neon Explosion Pop Bumpers (Mazaroo Golden Ankh center + Neon Bumpers)
+      if (layoutVar === 1) {
+        ballarooState.bumpers = [
+          { x: 138, y: 214, r: 23, pts: 600, color: "#f43f5e", ring: "#fde047", pulse: 0, label: "600" },
+          { x: 288, y: 214, r: 23, pts: 600, color: "#38bdf8", ring: "#e0f2fe", pulse: 0, label: "600" },
+          { x: 213, y: 256, r: 27, pts: 1500, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" },
+          { x: 213, y: 332, r: 21, pts: 1800, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" }
+        ];
+      } else if (layoutVar === 2) {
+        ballarooState.bumpers = [
+          { x: 213, y: 162, r: 22, pts: 1500, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" },
+          { x: 146, y: 242, r: 24, pts: 800, color: "#a855f7", ring: "#f0abfc", pulse: 0, label: "800" },
+          { x: 280, y: 242, r: 24, pts: 800, color: "#22d3ee", ring: "#e0f2fe", pulse: 0, label: "800" },
+          { x: 213, y: 306, r: 28, pts: 1400, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" }
+        ];
+      } else if (layoutVar === 3) {
+        ballarooState.bumpers = [
+          { x: 168, y: 188, r: 23, pts: 900, color: "#ec4899", ring: "#fef08a", pulse: 0, label: "900" },
+          { x: 258, y: 188, r: 23, pts: 900, color: "#10b981", ring: "#d1fae5", pulse: 0, label: "900" },
+          { x: 213, y: 262, r: 28, pts: 1600, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" },
+          { x: 156, y: 330, r: 20, pts: 2000, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" }
+        ];
+      } else {
+        ballarooState.bumpers = [
+          { x: 158, y: 222, r: 24, pts: 500, color: "#f43f5e", ring: "#fde047", pulse: 0, label: "500" },
+          { x: 268, y: 222, r: 24, pts: 500, color: "#38bdf8", ring: "#e0f2fe", pulse: 0, label: "500" },
+          { x: 213, y: 288, r: 28, pts: 1200, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" },
+          { x: 213, y: 154, r: 21, pts: 1500, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" }
+        ];
+      }
+
+      // Stacy Head Side-Channel Portal (alternates left/right side channel by round; holds 1.5s & steals points!)
+      ballarooState.stacyPortal = {
+        x: (r % 2 === 1) ? 48 : 374,
+        y: (r % 2 === 1) ? 314 : 336,
+        side: (r % 2 === 1) ? "left" : "right",
+        r: 20,
+        holding: false,
+        holdTimer: 0,
+        cooldown: 0
+      };
+
+      // FlipChatPlay Multi-Game Cameo Targets (Baskaroo Fire & Ice Rings, Truearoo T/F, Knockaboom Doors, Stacy Briefcase, Portal)
+      ballarooState.targets = [
+        { x: 74, y: 226, r: 17, pts: 2000, hit: false, color: "#f97316", icon: "🔥", kind: "fireRing", label: "🔥 FIRE RING!" },
+        { x: 354, y: 226, r: 17, pts: 2000, hit: false, color: "#38bdf8", icon: "❄️", kind: "iceRing", label: "❄️ ICE RING!" },
+        { x: 112, y: 156, r: 15, pts: 1500, hit: false, color: "#10b981", icon: "T", kind: "trueStar", label: "🎪 TRUE STAR!" },
+        { x: 316, y: 156, r: 15, pts: 1500, hit: false, color: "#ef4444", icon: "F", kind: "falseStar", label: "🎪 FALSE STAR!" },
+        { x: 64, y: 420, r: 15, pts: 1800, hit: false, color: "#fbbf24", icon: "🚪", kind: "knockDoor", label: "🚪 KNOCKABOOM!" },
+        { x: 362, y: 420, r: 15, pts: 1800, hit: false, color: "#a855f7", icon: "💼", kind: "stacy", label: "💼 STACY HEIST!" },
+        { x: 213, y: 405, r: 19, pts: 3000, hit: false, color: "#e879f9", icon: "🌀", isPortal: true, label: "🌀 PORTAL JACKPOT!" }
+      ];
+
+      // Bouncy Neon Walls (rubber-band style deflectors + slingshots)
+      ballarooState.bouncyWalls = [
+        // Left & right slingshots above main flippers
+        { x1: 68, y1: 492, x2: 110, y2: 562, bounce: 1.48, color: "#f472b6", pts: 300, pulse: 0 },
+        { x1: 356, y1: 492, x2: 314, y2: 562, bounce: 1.48, color: "#38bdf8", pts: 300, pulse: 0 },
+        // Bottom drain funnels guiding to flippers
+        { x1: 30, y1: 552, x2: 120, y2: 598, bounce: 1.05, color: "#6366f1", pts: 50, pulse: 0 },
+        { x1: 392, y1: 552, x2: 304, y2: 598, bounce: 1.05, color: "#6366f1", pts: 50, pulse: 0 },
+        // Mid bouncy neon bumpers
+        { x1: 36, y1: 270, x2: 72, y2: 316, bounce: 1.42, color: "#22d3ee", pts: 400, pulse: 0 },
+        { x1: 386, y1: 250, x2: 352, y2: 292, bounce: 1.42, color: "#fb923c", pts: 400, pulse: 0 }
+      ];
+    }
+
+    function resetBallarooBallForTurn() {
+      ballarooState.phase = "plunger";
+      ballarooState.turnScore = 0;
+      ballarooState.multiplier = 1;
+      ballarooState.comboCount = 0;
+      ballarooState.comboTimer = 0;
+      ballarooState.turnTimeLeft = ballarooState.turnTimeLimit || 50;
+      ballarooState.plungerPull = 0;
+      ballarooState.plungerDragging = false;
+      ballarooState.leftFlipHeld = false;
+      ballarooState.rightFlipHeld = false;
+      ballarooState.tiltMeter = 0;
+      ballarooState.tilted = false;
+      ballarooState.shakeAmt = 0;
+      ballarooState.drainTimer = 0;
+      ballarooState.trail = [];
+      ballarooState.trailParticles = [];
+      ballarooState.stacyCameo = { active: false, timer: 0, x: 330, y: 390, text: "💼 STACY BONUS +5,000!" };
+      ballarooState.fanfareBanner = null;
+      ballarooState.particles = [];
+      ballarooState.explosions = [];
+      ballarooState.popups = [];
+      // Rest ball at the open right mouth of the full-width bottom plunger chute!
+      ballarooState.ball = { x: 378, y: 657, vx: 0, vy: 0, rot: 0, inShooterLane: true, spin: 0 };
+      if (Array.isArray(ballarooState.targets)) {
+        ballarooState.targets.forEach(function(tg) { tg.hit = false; });
+      }
+    }
+
+    function initBallarooRound(fromNewGame) {
+      ballarooState.players = buildBallarooPlayersRoster();
+      if (fromNewGame) {
+        ballarooState.currentTurnIdx = 0;
+      } else if (ballarooState.currentTurnIdx >= ballarooState.players.length) {
+        ballarooState.currentTurnIdx = 0;
+      }
+      buildBallarooPlayfield(gameState.enabled ? gameState.currentRound : 1);
+      resetBallarooBallForTurn();
+      updateBallarooHudUI();
+      drawBallarooCanvas();
+    }
+
+    function openBallarooSkinModal() {
+      var modal = document.getElementById("ballaroo-skin-modal");
+      var grid = document.getElementById("ballaroo-skin-grid");
+      if (!modal || !grid) return;
+      grid.innerHTML = BALLAROO_SKINS.map(function(sk) {
+        var isSel = (ballarooState.ballSkin === sk.id);
+        return '<button type="button" onclick="selectBallarooSkin(\'' + sk.id + '\')" class="p-3 rounded-2xl border-2 text-left transition-all cursor-pointer flex items-center gap-3 ' +
+          (isSel ? 'border-amber-400 bg-amber-500/20 shadow-[0_0_16px_rgba(251,191,36,0.35)]' : 'border-slate-700 bg-slate-900/90 hover:border-cyan-400') + '">' +
+          '<span class="w-9 h-9 rounded-full shrink-0 border-2 border-white/60 shadow-inner" style="background: radial-gradient(circle at 32% 28%, ' + sk.primary + ', ' + sk.mid + ' 55%, ' + sk.dark + ' 100%); box-shadow: 0 0 12px ' + sk.glow + ';"></span>' +
+          '<span class="min-w-0">' +
+            '<span class="block text-xs font-black text-white leading-tight">' + escapeHtml(sk.label) + '</span>' +
+            '<span class="block text-[10px] font-bold text-slate-300">' + escapeHtml(sk.desc) + (isSel ? ' ✓' : '') + '</span>' +
+          '</span>' +
+        '</button>';
+      }).join("");
+      modal.classList.remove("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function closeBallarooSkinModal() {
+      var modal = document.getElementById("ballaroo-skin-modal");
+      if (modal) modal.classList.add("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function selectBallarooSkin(skinId) {
+      ballarooState.ballSkin = String(skinId || "chrome");
+      try { localStorage.setItem("nellieb_ballaroo_skin", ballarooState.ballSkin); } catch (e) {}
+      if (typeof saveChillProgress === "function") saveChillProgress();
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooSkin");
+      closeBallarooSkinModal();
+      drawBallarooCanvas();
+      if (typeof showToast === "function") showToast("🎨 Ballaroo! ball skin updated!", "success");
+    }
+
+    function spawnBallarooExplosion(x, y, color, radius, textLabel) {
+      ballarooState.explosions.push({ x: x, y: y, r: 8, maxR: radius || 58, alpha: 1, color: color || "#fbbf24" });
+      for (var i = 0; i < 20; i++) {
+        var ang = (Math.PI * 2 * i) / 20 + (Math.random() - 0.5) * 0.3;
+        var spd = 90 + Math.random() * 210;
+        ballarooState.particles.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0.45 + Math.random() * 0.35,
+          maxLife: 0.8,
+          r: 2.2 + Math.random() * 3.2,
+          color: (i % 2 === 0) ? color : "#fef08a"
+        });
+      }
+      if (textLabel) {
+        ballarooState.popups.push({ x: x, y: y - 12, text: textLabel, color: color || "#fde047", life: 1.05, vy: -42 });
+      }
+      ballarooState.shakeAmt = Math.min(12, ballarooState.shakeAmt + 5);
+    }
+
+    function addBallarooPoints(rawPts, x, y, color, label) {
+      var pts = Math.round((Number(rawPts) || 0) * (ballarooState.multiplier || 1));
+      ballarooState.turnScore += pts;
+      ballarooState.comboCount += 1;
+      ballarooState.comboTimer = 2.6;
+      if (ballarooState.comboCount >= 12) ballarooState.multiplier = 5;
+      else if (ballarooState.comboCount >= 7) ballarooState.multiplier = 3;
+      else if (ballarooState.comboCount >= 3) ballarooState.multiplier = 2;
+      if (ballarooState.turnScore > ballarooState.highScore) {
+        ballarooState.highScore = ballarooState.turnScore;
+        try { localStorage.setItem("nellieb_ballaroo_high", String(ballarooState.highScore)); } catch (e) {}
+      }
+      if (x !== undefined && y !== undefined) {
+        ballarooState.popups.push({
+          x: x, y: y - 10,
+          text: (label ? (label + " ") : "") + "+" + pts.toLocaleString(),
+          color: color || "#fde047",
+          life: 0.9,
+          vy: -40
+        });
+      }
+      updateBallarooHudUI();
+    }
+
+    function launchBallarooFromPlunger() {
+      if (ballarooState.phase !== "plunger") return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+      var pull = Math.max(0.32, Math.min(1, ballarooState.plungerPull || 0.75));
+      ballarooState.phase = "playing";
+      ballarooState.ball.inShooterLane = true;
+      ballarooState.ball.x = 396;
+      ballarooState.ball.y = 656;
+      // Shoots RIGHT into the curved channel -> sweeps UP the right lane -> arches over top!
+      ballarooState.ball.vx = 680 + pull * 420;
+      ballarooState.ball.vy = -140;
+      ballarooState.plungerPull = 0;
+      ballarooState.plungerDragging = false;
+      playBallarooSound("plunger");
+      spawnBallarooExplosion(396, 656, "#38bdf8", 38, "🚀 LAUNCH!");
+      updateBallarooHudUI();
+    }
+
+    function ballarooTriggerNudge() {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      if (ballarooState.phase !== "playing" || ballarooState.tilted) return;
+      if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+      if (ballarooState.nudgeCooldown > 0) return;
+      ballarooState.nudgeCooldown = 0.22;
+      ballarooState.tiltMeter += 1;
+      ballarooState.shakeAmt = 9;
+      ballarooState.ball.vx += (Math.random() - 0.5) * 210;
+      ballarooState.ball.vy -= 145;
+      if (ballarooState.tiltMeter >= 5) {
+        ballarooState.tilted = true;
+        ballarooState.leftFlipHeld = false;
+        ballarooState.rightFlipHeld = false;
+        setBallarooFlipperVisual("left", false);
+        setBallarooFlipperVisual("right", false);
+        playBallarooSound("tilt");
+        spawnBallarooExplosion(BALLAROO_CW / 2, BALLAROO_CH / 2, "#ef4444", 95, "⚠️ TILT!");
+      } else {
+        playBallarooSound("bumper");
+        ballarooState.popups.push({ x: BALLAROO_CW / 2, y: 470, text: "📳 NUDGE! (" + ballarooState.tiltMeter + "/5)", color: "#fbbf24", life: 0.75, vy: -35 });
+      }
+      updateBallarooHudUI();
+    }
+
+    function finishBallarooTurnOrRound() {
+      if (!gameState.enabled) {
+        if (typeof saveChillProgress === "function") saveChillProgress();
+        resetBallarooBallForTurn();
+        updateBallarooHudUI();
+        return;
+      }
+      var curP = ballarooState.players[ballarooState.currentTurnIdx];
+      var earned = Number(ballarooState.turnScore) || 0;
+      if (curP && earned > 0 && Array.isArray(sessionScores)) {
+        var found = sessionScores.find(function(sp) {
+          return sp && ((curP.uid && sp.uid === curP.uid) || String(sp.name || "").trim().toLowerCase() === String(curP.name || "").trim().toLowerCase());
+        });
+        if (found) found.points = (parseInt(found.points) || 0) + earned;
+        try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+        if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+      }
+      if (ballarooState.currentTurnIdx + 1 < ballarooState.players.length) {
+        ballarooState.currentTurnIdx += 1;
+        resetBallarooBallForTurn();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooNextTurn");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+          openUniversalPassPlayModal("ballaroo");
+        }
+      } else {
+        ballarooState.phase = "round_done";
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooRoundDone");
+        if (typeof completeCurrentRound === "function") completeCurrentRound();
+      }
+    }
+
+    function stepBallarooPhysics(dt) {
+      ballarooState.animTime += dt;
+      if (ballarooState.shakeAmt > 0) ballarooState.shakeAmt = Math.max(0, ballarooState.shakeAmt - dt * 28);
+      if (ballarooState.nudgeCooldown > 0) ballarooState.nudgeCooldown = Math.max(0, ballarooState.nudgeCooldown - dt);
+      if (ballarooState.tiltMeter > 0 && !ballarooState.tilted) {
+        ballarooState.tiltMeter = Math.max(0, ballarooState.tiltMeter - dt * 0.55);
+      }
+      if (ballarooState.comboTimer > 0) {
+        ballarooState.comboTimer -= dt;
+        if (ballarooState.comboTimer <= 0) {
+          ballarooState.comboCount = 0;
+          ballarooState.multiplier = 1;
+        }
+      }
+
+      // Update particles, explosions, popups
+      for (var pi = ballarooState.particles.length - 1; pi >= 0; pi--) {
+        var pt = ballarooState.particles[pi];
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        pt.vy += 260 * dt;
+        pt.life -= dt;
+        if (pt.life <= 0) ballarooState.particles.splice(pi, 1);
+      }
+      for (var ei = ballarooState.explosions.length - 1; ei >= 0; ei--) {
+        var ex = ballarooState.explosions[ei];
+        ex.r += (ex.maxR - ex.r) * Math.min(1, dt * 11);
+        ex.alpha -= dt * 2.2;
+        if (ex.alpha <= 0) ballarooState.explosions.splice(ei, 1);
+      }
+      for (var pui = ballarooState.popups.length - 1; pui >= 0; pui--) {
+        var pu = ballarooState.popups[pui];
+        pu.y += pu.vy * dt;
+        pu.life -= dt;
+        if (pu.life <= 0) ballarooState.popups.splice(pui, 1);
+      }
+
+      // Animate bumpers & walls pulse
+      ballarooState.bumpers.forEach(function(b) { if (b.pulse > 0) b.pulse = Math.max(0, b.pulse - dt * 5); });
+      ballarooState.bouncyWalls.forEach(function(w) { if (w.pulse > 0) w.pulse = Math.max(0, w.pulse - dt * 5); });
+
+      // Update flippers angle
+      ballarooState.flippers.forEach(function(fl) {
+        fl.prevAngle = fl.angle;
+        var held = !ballarooState.tilted && ((fl.side === "left") ? ballarooState.leftFlipHeld : ballarooState.rightFlipHeld);
+        var target = held ? fl.activeAngle : fl.restAngle;
+        fl.angle += (target - fl.angle) * Math.min(1, dt * 24);
+      });
+
+      if (ballarooState.phase === "drained") {
+        ballarooState.drainTimer -= dt;
+        if (ballarooState.drainTimer <= 0) {
+          finishBallarooTurnOrRound();
+        }
+        return;
+      }
+      if (ballarooState.phase !== "playing") return;
+
+      // Turn safety clock in Game Mode
+      if (gameState.enabled) {
+        ballarooState.turnTimeLeft = Math.max(0, ballarooState.turnTimeLeft - dt);
+        if (ballarooState.turnTimeLeft <= 0) {
+          ballarooState.phase = "drained";
+          ballarooState.drainTimer = 0.7;
+          playBallarooSound("drain");
+          return;
+        }
+      }
+
+      var b = ballarooState.ball;
+      if (!b) return;
+      if (ballarooState.stacyPortal) {
+        if (ballarooState.stacyPortal.cooldown > 0) {
+          ballarooState.stacyPortal.cooldown = Math.max(0, ballarooState.stacyPortal.cooldown - dt);
+        }
+        if (ballarooState.stacyPortal.holding) {
+          ballarooState.stacyPortal.holdTimer -= dt;
+          var spOrb = ballarooState.stacyPortal;
+          var swirlAng = ballarooState.animTime * 14;
+          b.x = spOrb.x + Math.cos(swirlAng) * 5;
+          b.y = spOrb.y + Math.sin(swirlAng) * 5;
+          b.vx = 0;
+          b.vy = 0;
+          if (ballarooState.stacyPortal.holdTimer <= 0) {
+            spOrb.holding = false;
+            spOrb.cooldown = 2.6;
+            b.vx = (spOrb.side === "left" ? 330 : -330);
+            b.vy = -190;
+            playBallarooSound("plunger");
+            spawnBallarooExplosion(spOrb.x, spOrb.y, "#c084fc", 54, "⚡ EJECTED!");
+          }
+          return;
+        }
+      }
+
+      var steps = 3;
+      var subDt = dt / steps;
+      var gravity = 760;
+      for (var s = 0; s < steps; s++) {
+        b.vy += gravity * subDt;
+        b.vx *= 0.9985;
+        b.vy *= 0.9985;
+        b.x += b.vx * subDt;
+        b.y += b.vy * subDt;
+        b.rot += (b.vx * 0.04) * subDt;
+
+        // Curved outer shooter channel (bottom-right -> right wall -> visible top arch -> enters playfield!)
+        if (b.inShooterLane) {
+          if (b.y >= 196) {
+            if (b.x >= 412 && b.vx > 0) {
+              b.x = 418;
+              b.vy = -Math.max(Math.abs(b.vy), 760 + Math.abs(b.vx) * 0.45);
+              b.vx = 0;
+            }
+            if (b.x < 410 && b.y < 630) b.x = 410;
+            if (b.x > 422) b.x = 422;
+            b.vy -= (gravity * 0.55) * subDt;
+            if (b.y > 660 && b.vy > 0) {
+              b.y = 656;
+              b.x = 378;
+              b.vx = 0;
+              b.vy = 0;
+              ballarooState.phase = "plunger";
+              break;
+            }
+          } else {
+            // Visible elliptical top arch guiding ball counterclockwise from right into main playfield (x < 318)
+            var acx = 226, acy = 196, arx = 192, ary = 160;
+            var dx = (b.x - acx) / arx, dy = (b.y - acy) / ary;
+            var theta = Math.atan2(dy, dx);
+            var speedMag = Math.max(540, Math.hypot(b.vx, b.vy));
+            b.x = acx + Math.cos(theta) * arx;
+            b.y = acy + Math.sin(theta) * ary;
+            var tx = -Math.sin(theta) * (-arx);
+            var ty = Math.cos(theta) * (-ary);
+            var tLen = Math.hypot(tx, ty) || 1;
+            b.vx = (tx / tLen) * speedMag;
+            b.vy = (ty / tLen) * speedMag;
+            if (b.x < 318) {
+              b.inShooterLane = false;
+              b.vx = -Math.max(260, Math.abs(b.vx) * 0.72);
+              b.vy = 95;
+            }
+          }
+          continue;
+        }
+
+        // Main playfield outer bounds + visible top arch
+        if (b.y < 196) {
+          var mcx = 212, mcy = 196, mrx = 186, mry = 158;
+          var mdx = (b.x - mcx) / (mrx - BALLAROO_BALL_R);
+          var mdy = (b.y - mcy) / (mry - BALLAROO_BALL_R);
+          var mdist = Math.hypot(mdx, mdy) || 1;
+          if (mdist > 1) {
+            var mnx = mdx / mdist, mny = mdy / mdist;
+            b.x = mcx + mnx * (mrx - BALLAROO_BALL_R);
+            b.y = mcy + mny * (mry - BALLAROO_BALL_R);
+            var mdot = b.vx * mnx + b.vy * mny;
+            if (mdot > 0) {
+              b.vx -= 1.85 * mdot * mnx;
+              b.vy -= 1.85 * mdot * mny;
+            }
+          }
+        }
+        if (b.x < 26 + BALLAROO_BALL_R) { b.x = 26 + BALLAROO_BALL_R; b.vx = Math.abs(b.vx) * 0.85; }
+        if (b.x > 400 - BALLAROO_BALL_R) { b.x = 400 - BALLAROO_BALL_R; b.vx = -Math.abs(b.vx) * 0.85; }
+
+        // Bouncy walls & slingshots
+        for (var wi = 0; wi < ballarooState.bouncyWalls.length; wi++) {
+          var w = ballarooState.bouncyWalls[wi];
+          var wx = w.x2 - w.x1, wy = w.y2 - w.y1;
+          var wLenSq = wx * wx + wy * wy || 1;
+          var proj = Math.max(0, Math.min(1, ((b.x - w.x1) * wx + (b.y - w.y1) * wy) / wLenSq));
+          var cx = w.x1 + proj * wx, cy = w.y1 + proj * wy;
+          var ddx = b.x - cx, ddy = b.y - cy;
+          var d = Math.hypot(ddx, ddy);
+          if (d < BALLAROO_BALL_R + 5 && d > 0.001) {
+            var wnx = ddx / d, wny = ddy / d;
+            b.x = cx + wnx * (BALLAROO_BALL_R + 5);
+            b.y = cy + wny * (BALLAROO_BALL_R + 5);
+            var vdot = b.vx * wnx + b.vy * wny;
+            if (vdot < 0) {
+              b.vx -= (1 + 0.88) * vdot * wnx;
+              b.vy -= (1 + 0.88) * vdot * wny;
+              b.vx *= w.bounce;
+              b.vy *= w.bounce;
+              w.pulse = 1;
+              if (w.pts >= 300) {
+                playBallarooSound("bumper");
+                addBallarooPoints(w.pts, cx, cy, w.color, "⚡");
+              }
+            }
+          }
+        }
+
+        // Pop Bumpers
+        for (var bi = 0; bi < ballarooState.bumpers.length; bi++) {
+          var bm = ballarooState.bumpers[bi];
+          var bdx = b.x - bm.x, bdy = b.y - bm.y;
+          var bd = Math.hypot(bdx, bdy);
+          if (bd < bm.r + BALLAROO_BALL_R && bd > 0.001) {
+            var bnx = bdx / bd, bny = bdy / bd;
+            b.x = bm.x + bnx * (bm.r + BALLAROO_BALL_R + 1);
+            b.y = bm.y + bny * (bm.r + BALLAROO_BALL_R + 1);
+            var kick = 520 + (bm.pts >= 1500 ? 120 : 0);
+            b.vx = bnx * kick;
+            b.vy = bny * kick;
+            bm.pulse = 1;
+            playBallarooSound(bm.pts >= 1500 ? "explosion" : "bumper");
+            addBallarooPoints(bm.pts, bm.x, bm.y, bm.color, bm.pts >= 1500 ? "💥" : "");
+            if (bm.pts >= 1000) spawnBallarooExplosion(bm.x, bm.y, bm.color, 52);
+          }
+        }
+
+        // Drop Targets & Portal Jackpot + Stacy Cameo + Fire/Ice Rings
+        for (var ti = 0; ti < ballarooState.targets.length; ti++) {
+          var tg = ballarooState.targets[ti];
+          var td = Math.hypot(b.x - tg.x, b.y - tg.y);
+          if (td < tg.r + BALLAROO_BALL_R) {
+            if (!tg.hit) {
+              tg.hit = true;
+              playBallarooSound(tg.isPortal || tg.kind === "stacy" ? "jackpot" : "explosion");
+              var bonusAmt = (tg.kind === "stacy") ? 5000 : tg.pts;
+              addBallarooPoints(bonusAmt, tg.x, tg.y, tg.color, tg.label || tg.icon);
+              spawnBallarooExplosion(tg.x, tg.y, tg.color, tg.isPortal ? 92 : 68, tg.label || null);
+              ballarooState.fanfareBanner = { text: tg.label || "💥 SUPER HIT!", sub: "+" + (bonusAmt * (ballarooState.multiplier || 1)).toLocaleString() + " PTS!", color: tg.color, timer: 1.65 };
+              if (tg.kind === "stacy") {
+                ballarooState.stacyCameo = { active: true, timer: 2.4, x: tg.x - 18, y: tg.y - 24, text: "💼 STACY +5,000!" };
+                spawnBallarooExplosion(tg.x, tg.y, "#fde047", 86, "💵 CASH RAIN!");
+              }
+              if (tg.isPortal) {
+                b.vx = (Math.random() - 0.5) * 440;
+                b.vy = -600;
+              }
+              var allHit = ballarooState.targets.every(function(x) { return x.hit; });
+              if (allHit) {
+                addBallarooPoints(5000, BALLAROO_CW / 2, 220, "#fde047", "🔥 ALL TARGETS!");
+                spawnBallarooExplosion(BALLAROO_CW / 2, 240, "#fde047", 120, "🎆 5,000!");
+                ballarooState.fanfareBanner = { text: "🎆 ALL TARGETS CLEARED!", sub: "+5,000 GRAND BONUS!", color: "#fde047", timer: 2.1 };
+                ballarooState.targets.forEach(function(x) { x.hit = false; });
+              }
+            }
+          }
+        }
+
+        // Flaming Flippers collision
+        for (var fi = 0; fi < ballarooState.flippers.length; fi++) {
+          var fl = ballarooState.flippers[fi];
+          var fx2 = fl.px + Math.cos(fl.angle) * fl.len;
+          var fy2 = fl.py + Math.sin(fl.angle) * fl.len;
+          var fdx = fx2 - fl.px, fdy = fy2 - fl.py;
+          var fLenSq = fdx * fdx + fdy * fdy || 1;
+          var fProj = Math.max(0, Math.min(1, ((b.x - fl.px) * fdx + (b.y - fl.py) * fdy) / fLenSq));
+          var fcx = fl.px + fProj * fdx, fcy = fl.py + fProj * fdy;
+          var fddx = b.x - fcx, fddy = b.y - fcy;
+          var fd = Math.hypot(fddx, fddy);
+          var flipRad = 7;
+          if (fd < BALLAROO_BALL_R + flipRad && fd > 0.001) {
+            var fnx = fddx / fd, fny = fddy / fd;
+            b.x = fcx + fnx * (BALLAROO_BALL_R + flipRad + 1);
+            b.y = fcy + fny * (BALLAROO_BALL_R + flipRad + 1);
+            var angVel = (fl.angle - fl.prevAngle) / Math.max(0.001, subDt);
+            var tipSpeed = Math.abs(angVel) * (fProj * fl.len);
+            var fdot = b.vx * fnx + b.vy * fny;
+            if (fdot < 0) {
+              b.vx -= 1.65 * fdot * fnx;
+              b.vy -= 1.65 * fdot * fny;
+            }
+            if (tipSpeed > 60 && !ballarooState.tilted) {
+              b.vx += fnx * Math.min(540, tipSpeed * 0.85);
+              b.vy += fny * Math.min(720, tipSpeed * 1.15) - 180;
+              spawnBallarooExplosion(fcx, fcy, "#f97316", 30);
+            }
+          }
+        }
+
+        // Clamp max speed
+        var spd = Math.hypot(b.vx, b.vy);
+        if (spd > 1150) {
+          b.vx = (b.vx / spd) * 1150;
+          b.vy = (b.vy / spd) * 1150;
+        }
+
+        // Stacy Head Side-Channel Portal capture (1.5s hold + point drain)
+        if (ballarooState.stacyPortal && !ballarooState.stacyPortal.holding && ballarooState.stacyPortal.cooldown <= 0) {
+          var spP = ballarooState.stacyPortal;
+          if (Math.hypot(b.x - spP.x, b.y - spP.y) < spP.r + BALLAROO_BALL_R - 2) {
+            spP.holding = true;
+            spP.holdTimer = 1.5;
+            var stolenPts = Math.min(ballarooState.turnScore, Math.max(500, Math.round(ballarooState.turnScore * 0.25)));
+            if (ballarooState.turnScore > 0 && stolenPts > 0) {
+              ballarooState.turnScore = Math.max(0, ballarooState.turnScore - stolenPts);
+              updateBallarooHudUI();
+            } else {
+              stolenPts = 0;
+            }
+            playBallarooSound("tilt");
+            spawnBallarooExplosion(spP.x, spP.y, "#c084fc", 64, stolenPts > 0 ? ("💼 -" + stolenPts.toLocaleString() + " PTS!") : "💼 STACY TRAP!");
+            ballarooState.fanfareBanner = { text: "💼 STACY SIDE PORTAL!", sub: stolenPts > 0 ? ("Held 1.5s • Stole -" + stolenPts.toLocaleString() + " PTS!") : "Held 1.5s • Watch Your Cash!", color: "#e879f9", timer: 1.6 };
+            break;
+          }
+        }
+
+        // Drain check
+        if (b.y > BALLAROO_CH + 14) {
+          ballarooState.phase = "drained";
+          ballarooState.drainTimer = 0.85;
+          playBallarooSound("drain");
+          ballarooState.popups.push({ x: b.x, y: BALLAROO_CH - 40, text: "⬇️ DRAINED!", color: "#fb7185", life: 0.95, vy: -30 });
+          break;
+        }
+      }
+
+      // Motion trail + Flowy Fire & Ice Particle Ribbons
+      ballarooState.trail.push({ x: b.x, y: b.y, alpha: 0.85 });
+      if (ballarooState.trail.length > 18) ballarooState.trail.shift();
+      ballarooState.trail.forEach(function(tr) { tr.alpha *= 0.88; });
+
+      var bSpd = Math.hypot(b.vx, b.vy);
+      if (bSpd > 85 && ballarooState.phase === "playing") {
+        if (!Array.isArray(ballarooState.trailParticles)) ballarooState.trailParticles = [];
+        var isFire = (Math.random() < 0.5);
+        ballarooState.trailParticles.push({
+          x: b.x + (Math.random() - 0.5) * 8,
+          y: b.y + (Math.random() - 0.5) * 8,
+          vx: -b.vx * 0.08 + (Math.random() - 0.5) * 28,
+          vy: -b.vy * 0.08 - (isFire ? 26 : -12),
+          r: 2.5 + Math.random() * 4.5,
+          life: 0.42 + Math.random() * 0.25,
+          maxLife: 0.67,
+          color: isFire ? (Math.random() < 0.5 ? "#f97316" : "#fde047") : (Math.random() < 0.5 ? "#38bdf8" : "#a5f3fc")
+        });
+        if (ballarooState.trailParticles.length > 48) ballarooState.trailParticles.shift();
+      }
+      if (Array.isArray(ballarooState.trailParticles)) {
+        for (var tpi = ballarooState.trailParticles.length - 1; tpi >= 0; tpi--) {
+          var tp = ballarooState.trailParticles[tpi];
+          tp.x += tp.vx * dt;
+          tp.y += tp.vy * dt;
+          tp.life -= dt;
+          if (tp.life <= 0) ballarooState.trailParticles.splice(tpi, 1);
+        }
+      }
+      if (ballarooState.stacyCameo && ballarooState.stacyCameo.active) {
+        ballarooState.stacyCameo.timer -= dt;
+        if (ballarooState.stacyCameo.timer <= 0) ballarooState.stacyCameo.active = false;
+      }
+      if (ballarooState.fanfareBanner) {
+        ballarooState.fanfareBanner.timer -= dt;
+        if (ballarooState.fanfareBanner.timer <= 0) ballarooState.fanfareBanner = null;
+      }
+    }
+
+    function drawBallarooCanvas() {
+      var canvas = document.getElementById("ballaroo-canvas-0");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      ctx.save();
+      if (ballarooState.shakeAmt > 0.2) {
+        ctx.translate((Math.random() - 0.5) * ballarooState.shakeAmt, (Math.random() - 0.5) * ballarooState.shakeAmt);
+      }
+
+      // 1. Deep 3D Neon Space Cabinet Background
+      var bgGrad = ctx.createLinearGradient(0, 0, 0, BALLAROO_CH);
+      bgGrad.addColorStop(0, "#030712");
+      bgGrad.addColorStop(0.5, "#0f172a");
+      bgGrad.addColorStop(1, "#1e1b4b");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, BALLAROO_CW, BALLAROO_CH);
+
+      // Nebula glow & stars
+      var neb = ctx.createRadialGradient(213, 240, 20, 213, 240, 230);
+      neb.addColorStop(0, "rgba(139, 92, 246, 0.22)");
+      neb.addColorStop(0.6, "rgba(56, 189, 248, 0.10)");
+      neb.addColorStop(1, "rgba(2, 6, 23, 0)");
+      ctx.fillStyle = neb;
+      ctx.fillRect(0, 0, BALLAROO_CW, BALLAROO_CH);
+
+      ballarooState.stars.forEach(function(st) {
+        var al = 0.4 + 0.5 * Math.sin(ballarooState.animTime * 2.4 + st.tw);
+        ctx.fillStyle = st.c;
+        ctx.globalAlpha = al;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      // Raised 3D Cabinet Walls & Curved Top Arch (layered vertical bevels + inner playfield reflections)
+      ctx.save();
+      var leftWallGrad = ctx.createLinearGradient(0, 0, 24, 0);
+      leftWallGrad.addColorStop(0, "#1e293b");
+      leftWallGrad.addColorStop(0.5, "#64748b");
+      leftWallGrad.addColorStop(1, "#0f172a");
+      ctx.fillStyle = leftWallGrad;
+      ctx.beginPath();
+      ctx.moveTo(2, 190);
+      ctx.lineTo(22, 196);
+      ctx.lineTo(22, 674);
+      ctx.lineTo(4, 688);
+      ctx.closePath();
+      ctx.fill();
+
+      var rightWallGrad = ctx.createLinearGradient(430, 0, 458, 0);
+      rightWallGrad.addColorStop(0, "#0f172a");
+      rightWallGrad.addColorStop(0.5, "#64748b");
+      rightWallGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = rightWallGrad;
+      ctx.beginPath();
+      ctx.moveTo(430, 196);
+      ctx.lineTo(456, 190);
+      ctx.lineTo(454, 688);
+      ctx.lineTo(430, 674);
+      ctx.closePath();
+      ctx.fill();
+
+      // Inner drop-shadow & subtle neon wall reflection cast onto playfield floor
+      var floorRefL = ctx.createLinearGradient(22, 0, 42, 0);
+      floorRefL.addColorStop(0, "rgba(56, 189, 248, 0.22)");
+      floorRefL.addColorStop(1, "rgba(2, 6, 23, 0)");
+      ctx.fillStyle = floorRefL;
+      ctx.fillRect(22, 196, 20, 446);
+      var floorRefR = ctx.createLinearGradient(402, 0, 382, 0);
+      floorRefR.addColorStop(0, "rgba(244, 114, 182, 0.16)");
+      floorRefR.addColorStop(1, "rgba(2, 6, 23, 0)");
+      ctx.fillStyle = floorRefR;
+      ctx.fillRect(382, 196, 20, 446);
+      ctx.restore();
+
+      // Layered 3D Beveled Cabinet Border + Full Visible Curved Top Arch (yTop = 22px!)
+      ctx.save();
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 13;
+      ctx.beginPath();
+      ctx.ellipse(226, 196, 204, 174, 0, Math.PI, 0);
+      ctx.lineTo(430, 676);
+      ctx.lineTo(22, 676);
+      ctx.lineTo(22, 196);
+      ctx.stroke();
+      ctx.shadowColor = "#38bdf8";
+      ctx.shadowBlur = 16;
+      ctx.strokeStyle = "#fbbf24";
+      ctx.lineWidth = 6.5;
+      ctx.stroke();
+      ctx.strokeStyle = "#7dd3fc";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Raised 3D Shooter Lane Divider Wall (with vertical extrusion & neon edge)
+      ctx.save();
+      ctx.fillStyle = "rgba(2, 6, 23, 0.55)";
+      ctx.fillRect(399, 172, 8, 458);
+      ctx.strokeStyle = "#831843";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(402, 168);
+      ctx.lineTo(402, 628);
+      ctx.stroke();
+      ctx.strokeStyle = "#f472b6";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+
+      // Upper-Arch Pinball Backglass Design: Chasing Marquee Bulbs + Animated Clockomizer & Character Cameos!
+      ctx.save();
+      for (var mi = 0; mi < 15; mi++) {
+        var mAng = Math.PI + (Math.PI * (mi + 0.5)) / 15;
+        var mx = 226 + Math.cos(mAng) * 194;
+        var my = 196 + Math.sin(mAng) * 164;
+        var lit = (Math.floor(ballarooState.animTime * 8) + mi) % 3 === 0;
+        ctx.fillStyle = lit ? (mi % 2 === 0 ? "#fde047" : "#38bdf8") : "rgba(148, 163, 184, 0.32)";
+        if (lit) { ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 10; } else { ctx.shadowBlur = 0; }
+        ctx.beginPath();
+        ctx.arc(mx, my, lit ? 4.2 : 3, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      // Backglass Arcade Crest
+      ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(126, 48, 200, 32, 10);
+      ctx.fill();
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.font = "900 14px system-ui, sans-serif";
+      ctx.fillStyle = "#fde047";
+      ctx.fillText("🕹️ BALLAROO! ARCADE", 226, 69);
+
+      // Animated Pop-In/Out Clockomizer & Crew Characters in Upper Arch
+      var popWave = Math.sin(ballarooState.animTime * 2.4);
+      var clockY = 104 + Math.max(0, popWave) * 10;
+      var charY = 104 + Math.max(0, -popWave) * 10;
+      ctx.font = "900 18px system-ui, sans-serif";
+      ctx.globalAlpha = 0.55 + 0.45 * Math.max(0, popWave);
+      ctx.fillText("⏰", 162, clockY);
+      ctx.globalAlpha = 0.55 + 0.45 * Math.max(0, -popWave);
+      ctx.fillText("😎", 290, charY);
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
+      // Stacy Head Side-Channel Portal
+      if (ballarooState.stacyPortal) {
+        var sp = ballarooState.stacyPortal;
+        ctx.save();
+        var spPulse = 1 + Math.sin(ballarooState.animTime * 6) * 0.1;
+        ctx.shadowColor = "#e879f9";
+        ctx.shadowBlur = sp.holding ? 24 : 14;
+        var spGrad = ctx.createRadialGradient(sp.x, sp.y, 3, sp.x, sp.y, sp.r * spPulse);
+        spGrad.addColorStop(0, "#fdf4ff");
+        spGrad.addColorStop(0.45, "#a855f7");
+        spGrad.addColorStop(1, "#3b0764");
+        ctx.fillStyle = spGrad;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r * spPulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = sp.holding ? "#fde047" : "#f0abfc";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        // Stacy Head icon & label
+        ctx.shadowBlur = 0;
+        ctx.font = "900 17px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("👩‍💼", sp.x, sp.y - 1);
+        ctx.font = "900 8.5px system-ui, sans-serif";
+        ctx.fillStyle = "#fde047";
+        ctx.fillText(sp.holding ? "HOLDING!" : "STACY", sp.x, sp.y + sp.r + 9);
+        ctx.restore();
+      }
+
+      // Playfield Floor Copyright & Scoreboard Emblem
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = "900 18px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(56, 189, 248, 0.22)";
+      ctx.fillText("BALLAROO! © FLIPCHATPLAY", 213, 352);
+      ctx.font = "800 12px system-ui, sans-serif";
+      ctx.fillStyle = "rgba(251, 191, 36, 0.55)";
+      ctx.fillText((ballarooState.multiplier || 1) + "X COMBO MULTIPLIER", 213, 372);
+      ctx.restore();
+
+      // Beveled 3D Bouncy Neon Slingshots & Deflectors (shadow + dark extrusion + glossy top + specular)
+      ballarooState.bouncyWalls.forEach(function(w) {
+        ctx.save();
+        ctx.lineCap = "round";
+        // Floor drop shadow
+        ctx.strokeStyle = "rgba(2, 6, 23, 0.68)";
+        ctx.lineWidth = w.pulse > 0 ? 12 : 9;
+        ctx.beginPath();
+        ctx.moveTo(w.x1 + 3, w.y1 + 6);
+        ctx.lineTo(w.x2 + 3, w.y2 + 6);
+        ctx.stroke();
+        // Darker 3D base extrusion
+        ctx.strokeStyle = "#1e293b";
+        ctx.lineWidth = w.pulse > 0 ? 11 : 8;
+        ctx.beginPath();
+        ctx.moveTo(w.x1, w.y1 + 3);
+        ctx.lineTo(w.x2, w.y2 + 3);
+        ctx.stroke();
+        // Bright neon top bar
+        ctx.strokeStyle = w.color;
+        ctx.lineWidth = w.pulse > 0 ? 8 : 5.5;
+        ctx.shadowColor = w.color;
+        ctx.shadowBlur = w.pulse > 0 ? 18 : 10;
+        ctx.beginPath();
+        ctx.moveTo(w.x1, w.y1);
+        ctx.lineTo(w.x2, w.y2);
+        ctx.stroke();
+        // Crisp specular highlight line
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(w.x1, w.y1 - 1);
+        ctx.lineTo(w.x2, w.y2 - 1);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 3D Raised Arcade Target Pedestals & Caps
+      ballarooState.targets.forEach(function(tg) {
+        ctx.save();
+        ctx.globalAlpha = tg.hit ? 0.36 : 1;
+        // Soft offset floor shadow
+        ctx.fillStyle = "rgba(2, 6, 23, 0.62)";
+        ctx.beginPath();
+        ctx.ellipse(tg.x + 3, tg.y + 8, tg.r * 1.02, tg.r * 0.88, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Darker metallic base ring / pedestal height
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath();
+        ctx.arc(tg.x, tg.y + 4, tg.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.55)";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        // Bright radial-gradient domed top cap
+        ctx.shadowColor = tg.color;
+        ctx.shadowBlur = tg.hit ? 2 : 14;
+        var tGrad = ctx.createRadialGradient(tg.x - 4, tg.y - 5, 2, tg.x, tg.y, tg.r);
+        tGrad.addColorStop(0, "#ffffff");
+        tGrad.addColorStop(0.35, tg.color);
+        tGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = tGrad;
+        ctx.beginPath();
+        ctx.arc(tg.x, tg.y, tg.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Specular highlight dot
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.beginPath();
+        ctx.ellipse(tg.x - tg.r * 0.34, tg.y - tg.r * 0.38, tg.r * 0.24, tg.r * 0.14, -0.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 2.5;
+        ctx.strokeText(tg.icon, tg.x, tg.y + 1);
+        ctx.fillText(tg.icon, tg.x, tg.y + 1);
+        ctx.restore();
+      });
+
+      // Layered 3D Arcade Pop Bumpers (offset shadow + base ring + domed radial cap + specular highlight)
+      ballarooState.bumpers.forEach(function(bm) {
+        ctx.save();
+        var pr = bm.r + bm.pulse * 6;
+        // 1. Soft offset drop shadow on playfield
+        ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
+        ctx.beginPath();
+        ctx.ellipse(bm.x + 4, bm.y + 10, pr * 1.04, pr * 0.9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // 2. Darker metallic/translucent base ring for height
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(bm.x, bm.y + 5, pr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = bm.color;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // 3. Bright radial-gradient domed top cap + neon rim glow
+        ctx.shadowColor = bm.color;
+        ctx.shadowBlur = 18 + bm.pulse * 12;
+        var bg = ctx.createRadialGradient(bm.x - 5, bm.y - 6, 2.5, bm.x, bm.y, pr);
+        bg.addColorStop(0, "#ffffff");
+        bg.addColorStop(0.32, bm.color);
+        bg.addColorStop(0.85, "#1e1b4b");
+        bg.addColorStop(1, "#0f172a");
+        ctx.fillStyle = bg;
+        ctx.beginPath();
+        ctx.arc(bm.x, bm.y, pr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = bm.ring;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        // 4. Crisp specular highlight dot
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.78)";
+        ctx.beginPath();
+        ctx.ellipse(bm.x - pr * 0.34, bm.y - pr * 0.38, pr * 0.25, pr * 0.13, -0.45, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 10.5px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 2.6;
+        ctx.strokeText(bm.label, bm.x, bm.y);
+        ctx.fillText(bm.label, bm.x, bm.y);
+        ctx.restore();
+      });
+
+      // Beveled 3D Flaming Flippers!
+      ballarooState.flippers.forEach(function(fl) {
+        ctx.save();
+        ctx.translate(fl.px, fl.py);
+        ctx.rotate(fl.angle);
+        // Animated flame aura
+        var flicker = Math.sin(ballarooState.animTime * 28 + fl.px) * 3;
+        ctx.fillStyle = "rgba(249, 115, 22, 0.42)";
+        ctx.beginPath();
+        ctx.moveTo(-4, -10 - flicker);
+        ctx.quadraticCurveTo(fl.len * 0.5, -18 - flicker, fl.len + 10, 0);
+        ctx.quadraticCurveTo(fl.len * 0.5, 14 + flicker, -4, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Offset floor shadow + darker 3D bottom extrusion
+        ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
+        ctx.beginPath();
+        ctx.arc(2, 6, 8.5, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.lineTo(fl.len + 2, 2);
+        ctx.arc(fl.len + 2, 6, 4.5, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#7c2d12";
+        ctx.beginPath();
+        ctx.arc(0, 3, 8, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.lineTo(fl.len, -1);
+        ctx.arc(fl.len, 3, 4, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Glossy 3D Flipper top face
+        var fg = ctx.createLinearGradient(0, -8, fl.len, 8);
+        fg.addColorStop(0, "#ef4444");
+        fg.addColorStop(0.55, "#f97316");
+        fg.addColorStop(1, "#fde047");
+        ctx.shadowColor = "#f97316";
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(0, 0, 8, Math.PI * 0.5, Math.PI * 1.5);
+        ctx.lineTo(fl.len, -4);
+        ctx.arc(fl.len, 0, 4, -Math.PI * 0.5, Math.PI * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = "#fef08a";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        // Metallic pivot screw cap
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.arc(0, 0, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Full-Width Bottom Plunger Chute (x=24 -> open right end x=402) curving into Raised-Wall Shooter Channel!
+      ctx.save();
+      // Recessed chute floor across entire bottom width + curved right elbow
+      ctx.fillStyle = "rgba(2, 6, 23, 0.92)";
+      ctx.beginPath();
+      ctx.moveTo(24, 642);
+      ctx.lineTo(402, 642);
+      ctx.lineTo(402, 616);
+      ctx.lineTo(430, 616);
+      ctx.lineTo(430, 648);
+      ctx.quadraticCurveTo(430, 672, 404, 672);
+      ctx.lineTo(24, 672);
+      ctx.closePath();
+      ctx.fill();
+
+      // Raised 3D curved channel walls (metallic bevel + cyan/gold neon trim)
+      ctx.strokeStyle = "#94a3b8";
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      // Left anchor cap + top chute wall stopping at open right mouth (402)
+      ctx.moveTo(24, 672);
+      ctx.lineTo(24, 642);
+      ctx.lineTo(402, 642);
+      ctx.stroke();
+
+      // Bottom chute wall curving smoothly up into the outer right raised channel wall
+      ctx.beginPath();
+      ctx.moveTo(24, 672);
+      ctx.lineTo(404, 672);
+      ctx.quadraticCurveTo(430, 672, 430, 644);
+      ctx.lineTo(430, 196);
+      ctx.stroke();
+
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(26, 642);
+      ctx.lineTo(402, 642);
+      ctx.moveTo(26, 672);
+      ctx.lineTo(404, 672);
+      ctx.quadraticCurveTo(430, 672, 430, 644);
+      ctx.stroke();
+
+      // Realistic 3D Chrome Rod + Multi-Coil Helical Spring (anchored at x=28)
+      var pullPx = Math.round((ballarooState.plungerPull || 0) * 190);
+      var handleX = 352 - pullPx;
+      // Inner steel guide rod
+      var rodGrad = ctx.createLinearGradient(0, 653, 0, 661);
+      rodGrad.addColorStop(0, "#475569");
+      rodGrad.addColorStop(0.45, "#f8fafc");
+      rodGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = rodGrad;
+      ctx.fillRect(28, 654, Math.max(12, handleX - 28), 6);
+
+      // 16 shaded helical spring coils
+      var coils = 16;
+      var span = Math.max(18, handleX - 30);
+      for (var ci = 0; ci < coils; ci++) {
+        var cx1 = 30 + (span * ci) / coils;
+        var cx2 = 30 + (span * (ci + 0.5)) / coils;
+        var cx3 = 30 + (span * (ci + 1)) / coils;
+        // Back coil leg (darker steel)
+        ctx.strokeStyle = "#475569";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(cx1, 648);
+        ctx.lineTo(cx2, 666);
+        ctx.stroke();
+        // Front coil leg (bright chrome highlight)
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(cx2, 666);
+        ctx.lineTo(cx3, 648);
+        ctx.stroke();
+      }
+
+      // 3D Cushioned Yellow Plunger End-Cap
+      var hg = ctx.createLinearGradient(handleX - 18, 645, handleX + 8, 669);
+      hg.addColorStop(0, "#fef08a");
+      hg.addColorStop(0.5, "#facc15");
+      hg.addColorStop(1, "#a16207");
+      ctx.fillStyle = hg;
+      ctx.beginPath();
+      ctx.roundRect(handleX - 16, 645, 24, 24, 6);
+      ctx.fill();
+      ctx.strokeStyle = "#fef9c3";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Rubber bumper tip on right face
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(handleX + 4, 647, 5, 20);
+
+      if (ballarooState.phase === "plunger") {
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 10px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("◀ PULL SPRING LEFT & RELEASE TO SHOOT!", 213, 634);
+      }
+      ctx.restore();
+
+      // Flowy Fire & Ice Ball Motion Trail + Particle Ribbons
+      var skinObj = BALLAROO_SKINS.find(function(s) { return s.id === ballarooState.ballSkin; }) || BALLAROO_SKINS[0];
+      if (Array.isArray(ballarooState.trailParticles)) {
+        ballarooState.trailParticles.forEach(function(tp) {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, (tp.life / tp.maxLife) * 0.72);
+          ctx.shadowColor = tp.color;
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = tp.color;
+          ctx.beginPath();
+          ctx.arc(tp.x, tp.y, tp.r * (tp.life / tp.maxLife + 0.3), 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+      }
+      ballarooState.trail.forEach(function(tr, idx) {
+        ctx.save();
+        var frac = idx / Math.max(1, ballarooState.trail.length);
+        ctx.globalAlpha = tr.alpha * 0.55;
+        ctx.fillStyle = (idx % 2 === 0) ? "#f97316" : (skinObj.id === "chrome" ? "#38bdf8" : skinObj.glow);
+        ctx.beginPath();
+        ctx.arc(tr.x, tr.y, BALLAROO_BALL_R * (0.3 + 0.65 * frac), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Mazaroo-style Floor Shadow + Shiny 3D Realistic Pinball
+      var b = ballarooState.ball;
+      ctx.save();
+      ctx.fillStyle = "rgba(2, 6, 23, 0.55)";
+      ctx.beginPath();
+      ctx.ellipse(b.x + 5, b.y + 7, BALLAROO_BALL_R * 0.95, BALLAROO_BALL_R * 0.72, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.shadowColor = skinObj.glow;
+      ctx.shadowBlur = 16;
+      var ballGrad = ctx.createRadialGradient(b.x - 4, b.y - 4, 1.5, b.x, b.y, BALLAROO_BALL_R);
+      ballGrad.addColorStop(0, skinObj.primary);
+      ballGrad.addColorStop(0.5, skinObj.mid);
+      ballGrad.addColorStop(1, skinObj.dark);
+      ctx.fillStyle = ballGrad;
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, BALLAROO_BALL_R, 0, Math.PI * 2);
+      ctx.fill();
+      // Crisp chrome specular arc
+      ctx.strokeStyle = "rgba(255,255,255,0.92)";
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, BALLAROO_BALL_R - 3.5, Math.PI * 1.1, Math.PI * 1.55);
+      ctx.stroke();
+      ctx.restore();
+
+      // Stacy Cameo Pop-Out & Big Fanfare Banner
+      if (ballarooState.stacyCameo && ballarooState.stacyCameo.active) {
+        var sc = ballarooState.stacyCameo;
+        ctx.save();
+        var bobY = Math.sin(ballarooState.animTime * 10) * 4;
+        ctx.fillStyle = "#4c1d95";
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(sc.x - 56, sc.y - 24 + bobY, 130, 38, 12);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "900 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(sc.text, sc.x + 9, sc.y - 1 + bobY);
+        ctx.restore();
+      }
+      if (ballarooState.fanfareBanner) {
+        var fb = ballarooState.fanfareBanner;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, fb.timer * 1.4);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+        ctx.strokeStyle = fb.color || "#fde047";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = fb.color || "#fde047";
+        ctx.shadowBlur = 18;
+        ctx.beginPath();
+        ctx.roundRect(67, 68, 292, 46, 14);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 14px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(fb.text, 213, 88);
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 11.5px system-ui, sans-serif";
+        ctx.fillText(fb.sub, 213, 105);
+        ctx.restore();
+      }
+
+      // Explosions, Particles, Popups
+      ballarooState.explosions.forEach(function(ex) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, ex.alpha);
+        ctx.strokeStyle = ex.color;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(ex.x, ex.y, ex.r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+      ballarooState.particles.forEach(function(pt) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      ballarooState.popups.forEach(function(pu) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pu.life * 1.5);
+        ctx.font = "900 15px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 4;
+        ctx.strokeText(pu.text, pu.x, pu.y);
+        ctx.fillStyle = pu.color;
+        ctx.fillText(pu.text, pu.x, pu.y);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function updateBallarooHudUI() {
+      var turnEl = document.getElementById("ballaroo-turn-badge");
+      var scoreEl = document.getElementById("ballaroo-score-badge");
+      var bestEl = document.getElementById("ballaroo-best-badge");
+      var curP = (Array.isArray(ballarooState.players) && ballarooState.players.length > 0)
+        ? ballarooState.players[ballarooState.currentTurnIdx % ballarooState.players.length]
+        : { name: "Player 1" };
+      if (turnEl) {
+        var timerStr = gameState.enabled ? (" • " + Math.ceil(ballarooState.turnTimeLeft || 0) + "s") : "";
+        turnEl.textContent = (ballarooState.tilted ? "⚠️ TILT! • " : "🕹️ ") + (curP.name || "Player 1") + timerStr;
+      }
+      if (scoreEl) scoreEl.textContent = (Number(ballarooState.turnScore) || 0).toLocaleString() + " PTS";
+      if (bestEl) bestEl.textContent = "🏆 " + (Number(ballarooState.highScore) || 0).toLocaleString();
+    }
+
+    function updateBallarooControlsUI() {
+      updateBallarooHudUI();
+      updateBallarooPortraitTipUI();
+    }
+
+    function startBallarooLoop() {
+      if (ballarooState.rafId) return;
+      ballarooState.lastTs = performance.now();
+      function tick(ts) {
+        if (typeof isBallarooActive !== "function" || !isBallarooActive()) {
+          ballarooState.rafId = null;
+          return;
+        }
+        var dt = Math.min(0.033, Math.max(0.001, (ts - ballarooState.lastTs) / 1000));
+        ballarooState.lastTs = ts;
+        stepBallarooPhysics(dt);
+        drawBallarooCanvas();
+        if (gameState.enabled && ballarooState.phase === "playing") updateBallarooHudUI();
+        ballarooState.rafId = requestAnimationFrame(tick);
+      }
+      ballarooState.rafId = requestAnimationFrame(tick);
+    }
+
+    function stopBallarooLoop() {
+      if (ballarooState.rafId) {
+        cancelAnimationFrame(ballarooState.rafId);
+        ballarooState.rafId = null;
+      }
+    }
+
+    var ballarooLastSlideSoundTs = 0;
+    var ballarooLastSlidePull = 0;
+
+    function setBallarooFlipperVisual(side, held) {
+      var id = (side === "left") ? "ballaroo-left-flipper-btn" : "ballaroo-right-flipper-btn";
+      var btn = document.getElementById(id);
+      if (!btn) return;
+      if (held) btn.classList.remove("is-intro-flash");
+      btn.classList.toggle("is-pressed", Boolean(held));
+    }
+
+    function bindBallarooCanvasInput() {
+      var canvas = document.getElementById("ballaroo-canvas-0");
+      if (!canvas) return;
+      if (canvas.dataset.ballarooBound !== "1") {
+        canvas.dataset.ballarooBound = "1";
+        function getCanvasCoords(ev) {
+          var rect = canvas.getBoundingClientRect();
+          var clientX = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
+          var clientY = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
+          return {
+            x: ((clientX - rect.left) / Math.max(1, rect.width)) * BALLAROO_CW,
+            y: ((clientY - rect.top) / Math.max(1, rect.height)) * BALLAROO_CH
+          };
+        }
+        function onDown(ev) {
+          if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+          var pt = getCanvasCoords(ev);
+          if (ballarooState.phase === "plunger" && pt.y >= 595) {
+            ballarooState.plungerDragging = true;
+            ballarooState.plungerDragStartX = pt.x;
+            ballarooState.plungerPull = 0.25;
+            ballarooLastSlidePull = 0.25;
+            playBallarooSound("plungerSlide", 0.25);
+            ev.preventDefault();
+            return;
+          }
+          if (pt.x < BALLAROO_CW * 0.5) {
+            ballarooState.leftFlipHeld = true;
+            setBallarooFlipperVisual("left", true);
+            playBallarooSound("flipper");
+          } else {
+            ballarooState.rightFlipHeld = true;
+            setBallarooFlipperVisual("right", true);
+            playBallarooSound("flipper");
+          }
+          ev.preventDefault();
+        }
+        function onMove(ev) {
+          if (!ballarooState.plungerDragging || ballarooState.phase !== "plunger") return;
+          var pt = getCanvasCoords(ev);
+          var pullDelta = Math.max(0, ballarooState.plungerDragStartX - pt.x);
+          var nextPull = Math.max(0.2, Math.min(1, 0.2 + pullDelta / 180));
+          ballarooState.plungerPull = nextPull;
+          var nowMs = performance.now();
+          if (Math.abs(nextPull - ballarooLastSlidePull) >= 0.045 && (nowMs - ballarooLastSlideSoundTs) >= 65) {
+            ballarooLastSlideSoundTs = nowMs;
+            ballarooLastSlidePull = nextPull;
+            playBallarooSound("plungerSlide", nextPull);
+          }
+          ev.preventDefault();
+        }
+        function onUp() {
+          if (ballarooState.plungerDragging && ballarooState.phase === "plunger") {
+            launchBallarooFromPlunger();
+          }
+          ballarooState.leftFlipHeld = false;
+          ballarooState.rightFlipHeld = false;
+          setBallarooFlipperVisual("left", false);
+          setBallarooFlipperVisual("right", false);
+        }
+        canvas.addEventListener("pointerdown", onDown);
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+        window.addEventListener("pointercancel", onUp);
+      }
+      if (!ballarooKeyBound) {
+        ballarooKeyBound = true;
+        window.addEventListener("keydown", function(e) {
+          if (typeof isBallarooActive !== "function" || !isBallarooActive()) return;
+          if (typeof isEditableInputFocused === "function" && isEditableInputFocused()) return;
+          if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A" || e.key === "z" || e.key === "Z") {
+            if (e.key === "ArrowLeft") e.preventDefault();
+            if (!ballarooState.leftFlipHeld) playBallarooSound("flipper");
+            ballarooState.leftFlipHeld = true;
+            setBallarooFlipperVisual("left", true);
+          } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D" || e.key === "/") {
+            if (e.key === "ArrowRight") e.preventDefault();
+            if (!ballarooState.rightFlipHeld) playBallarooSound("flipper");
+            ballarooState.rightFlipHeld = true;
+            setBallarooFlipperVisual("right", true);
+          } else if (e.key === " " || e.key === "ArrowDown") {
+            if (ballarooState.phase === "plunger") {
+              ballarooState.plungerPull = Math.min(1, (ballarooState.plungerPull || 0.25) + 0.14);
+              playBallarooSound("plungerSlide", ballarooState.plungerPull);
+              e.preventDefault();
+            }
+          } else if (e.key === "Shift" || e.key === "ArrowUp") {
+            if (e.key === "ArrowUp") e.preventDefault();
+            ballarooTriggerNudge();
+          }
+        });
+        window.addEventListener("keyup", function(e) {
+          if (typeof isBallarooActive !== "function" || !isBallarooActive()) return;
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A" || e.key === "z" || e.key === "Z") {
+            ballarooState.leftFlipHeld = false;
+            setBallarooFlipperVisual("left", false);
+          } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D" || e.key === "/") {
+            ballarooState.rightFlipHeld = false;
+            setBallarooFlipperVisual("right", false);
+          } else if ((e.key === " " || e.key === "ArrowDown") && ballarooState.phase === "plunger") {
+            launchBallarooFromPlunger();
+          }
+        });
+      }
+    }
+
+    function renderBallarooCardSurface(index) {
+      return '<div class="ballaroo-card-frame w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 border-2 border-cyan-400/50 shadow-[0_18px_48px_rgba(2,6,23,0.85)] p-2 sm:p-3 flex flex-col gap-2 text-white">' +
+        '<div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 px-1">' +
+          '<div class="flex items-center gap-1.5">' +
+            '<span id="ballaroo-turn-badge" class="px-2.5 py-1 rounded-full bg-indigo-900/90 border border-cyan-400/50 text-[11px] font-black text-cyan-200">🕹️ Player 1</span>' +
+            '<span id="ballaroo-score-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-[11px] font-black text-amber-300">0 PTS</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5">' +
+            '<span id="ballaroo-best-badge" class="px-2 py-1 rounded-full bg-slate-900/90 border border-slate-700 text-[10px] font-extrabold text-slate-300">🏆 0</span>' +
+            '<button type="button" onclick="openBallarooSkinModal()" class="px-2.5 py-1 rounded-full bg-fuchsia-600 hover:bg-fuchsia-500 text-white text-[10px] font-black shadow cursor-pointer">🎨 Skin</button>' +
+            '<button type="button" id="ballaroo-nudge-btn" onclick="ballarooTriggerNudge()" class="px-2.5 py-1 rounded-full bg-amber-600 hover:bg-amber-500 text-white text-[10px] font-black shadow cursor-pointer">📳 Nudge</button>' +
+            '<button type="button" id="ballaroo-guide-btn" onclick="startZiparooTour(\'game\', true)" class="px-2 py-1 rounded-full bg-cyan-600 hover:bg-cyan-500 text-white text-[10px] font-black shadow cursor-pointer" title="Controls Guide">⚡ Guide</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="ballaroo-cabinet-stage w-full flex items-center justify-center">' +
+          '<div class="ballaroo-cabinet-tilt">' +
+            '<canvas id="ballaroo-canvas-0" width="' + BALLAROO_CW + '" height="' + BALLAROO_CH + '" class="ballaroo-canvas-el w-full max-w-[390px] h-auto rounded-2xl border-2 border-indigo-500/50 shadow-inner bg-slate-950 touch-none select-none cursor-pointer"></canvas>' +
+            '<div class="ballaroo-glass-glare" aria-hidden="true"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="grid grid-cols-2 gap-2 px-1">' +
+          '<button type="button" id="ballaroo-left-flipper-btn" onpointerdown="ballarooState.leftFlipHeld=true; setBallarooFlipperVisual(\'left\', true); playBallarooSound(\'flipper\');" onpointerup="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" onpointerleave="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" onpointercancel="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" class="ballaroo-flip-btn is-intro-flash btn-3d-metallic-blue py-2.5 rounded-2xl text-white font-black text-xs tracking-wide cursor-pointer select-none transition-all">🔥 LEFT FLIPPER</button>' +
+          '<button type="button" id="ballaroo-right-flipper-btn" onpointerdown="ballarooState.rightFlipHeld=true; setBallarooFlipperVisual(\'right\', true); playBallarooSound(\'flipper\');" onpointerup="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" onpointerleave="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" onpointercancel="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" class="ballaroo-flip-btn is-intro-flash btn-3d-metallic-blue py-2.5 rounded-2xl text-white font-black text-xs tracking-wide cursor-pointer select-none transition-all">RIGHT FLIPPER 🔥</button>' +
+        '</div>' +
+      '</div>';
     }
 
     // ==================== BASKAROO! 3D STADIUM BANK-SHOT MINI-GOLF BASKETBALL ====================
@@ -35431,16 +37463,27 @@
           { sel: "#setup-rounds-qpr-section", textKey: "ziparooDetRounds" },
           { sel: "#detail-baskaroo-shotclock-section", textKey: "ziparooDetExtra" },
           { sel: "#detail-truearoo-pot-section", textKey: "ziparooDetExtra" },
-          { sel: "#setup-card-count-section", textKey: "ziparooDetExtra" },
           { sel: "#detail-lingo-section", textKey: "ziparooDetExtra" },
           { sel: "#setup-mazaroo-tilt-section", textKey: "ziparooDetExtra" },
           { sel: "#setup-presets-cats-section", textKey: "ziparooDetCats" },
           { sel: "#game-mode-stacy-toggle", textKey: "ziparooDetStacy" },
           { sel: "#setup-player-setup-btn", textKey: "ziparooDetPlayers" },
-          { sel: "#scores-save-btn", textKey: "ziparooDetStart" }
+          { sel: "#scores-save-btn", textKey: "ziparooDetStart" },
+          { sel: "#detail-parade-stage", textKey: "ziparooDetParade" }
         ];
       }
       var gk = getActiveZiparooGameKey();
+      if (gk === "ballaroo") {
+        return [
+          { sel: "#ballaroo-canvas-0", textKey: "ziparooGameBallaroo" },
+          { sel: "#ballaroo-left-flipper-btn", textKey: "ziparooGameBallarooFlip" }
+        ];
+      }
+      if (gk === "spinaroo") {
+        return [
+          { sel: "#topics-grid", textKey: "ziparooGameSpinaroo" }
+        ];
+      }
       if (gk === "bouncaroo") {
         return [
           { sel: "#bouncaroo-canvas-0", textKey: "ziparooGameBouncarooDrag" },
@@ -35725,7 +37768,9 @@
 
     function getActiveZiparooGameKey() {
       if (typeof gameState === "object" && gameState) {
+        if (gameState.ballarooMode) return "ballaroo";
         if (gameState.baskarooMode) return "baskaroo";
+        if (gameState.spinarooMode) return "spinaroo";
         if (gameState.truearooMode) return "truearoo";
         if (gameState.bouncarooMode) return "bouncaroo";
         if (gameState.knockarooMode) return "knockaroo";
@@ -35742,7 +37787,17 @@
       return "nellieb_ziparoo_game_seen_" + getActiveZiparooGameKey();
     }
 
+    function isPassPlayModalCurrentlyOpen() {
+      var passIds = ["universal-pass-play-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal"];
+      for (var i = 0; i < passIds.length; i++) {
+        var el = document.getElementById(passIds[i]);
+        if (el && !el.classList.contains("hidden")) return true;
+      }
+      return false;
+    }
+
     function maybeAutoStartZiparoo(ctx) {
+      if (ctx === "game" && isPassPlayModalCurrentlyOpen()) return;
       var key = getZiparooStorageKey(ctx);
       try {
         if (localStorage.getItem(key) === "1") return;
@@ -36425,11 +38480,36 @@
       }
     }
 
+    function returnFromKnockarooBonusRound() {
+      if (typeof isBlockedByOnlineNonHostModalLock === "function" && isBlockedByOnlineNonHostModalLock()) {
+        if (typeof showToast === "function") showToast("Only the Host can return to the main game.", "info");
+        return;
+      }
+      var backKey = knockarooReturnGameKey || "topicaroo";
+      knockarooReturnGameKey = "";
+      returnFromKnockarooToOriginGame(backKey);
+    }
+
     function renderKnockarooTurnBanner() {
       var roundPill = document.getElementById("knockaroo-banner-round-pill");
       var promptEl = document.getElementById("knockaroo-turn-prompt-text");
       var orderEl = document.getElementById("knockaroo-turn-order-pills");
+      var backOriginBtn = document.getElementById("knockaroo-back-origin-btn");
+      var backOriginLbl = document.getElementById("knockaroo-back-origin-label");
       var totalDoors = knockarooState.doors.length;
+
+      if (backOriginBtn) {
+        var hasReturnGame = Boolean(typeof knockarooReturnGameKey === "string" && knockarooReturnGameKey && knockarooReturnGameKey !== "knockaroo");
+        backOriginBtn.classList.toggle("hidden", !hasReturnGame);
+        if (hasReturnGame && backOriginLbl) {
+          var nameMap = {
+            ballaroo: "Ballaroo!", baskaroo: "Baskaroo!", spinaroo: "Spinaroo!",
+            truearoo: "Truearoo!", mazaroo: "Mazaroo!", bouncaroo: "Bouncaroo!",
+            puzzlaroo: "Puzzlaroo!", lingo: "Langafun", langafun: "Langafun", topicaroo: "Topicaroo"
+          };
+          backOriginLbl.innerText = "Back to " + (nameMap[knockarooReturnGameKey] || "Game");
+        }
+      }
 
       if (roundPill) {
         roundPill.innerText = tFmt("knockBannerRound", { cur: gameState.currentRound, tot: gameState.totalRounds });
@@ -37225,6 +39305,12 @@
         autoCelebrateRoundWinnerByPoints("Truearoo! Round " + gameState.currentRound + " 🎪", false);
         return;
       }
+      if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof stopBallarooLoop === "function") stopBallarooLoop();
+        autoCelebrateRoundWinnerByPoints("Ballaroo! Round " + gameState.currentRound + " 🕹️", false);
+        return;
+      }
+
       if (isBaskarooActive()) {
         if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
         autoCelebrateRoundWinnerByPoints("Baskaroo! Round " + gameState.currentRound + " 🏀", false);
@@ -37324,6 +39410,7 @@
       var hasAnyGamePoints = Array.isArray(sessionScores) && sessionScores.some(function(p) { return (parseInt(p && p.points, 10) || 0) > 0; });
       var isAutoScoredGame = Boolean(
         isTruearooActive() || isBaskarooActive() ||
+        (typeof isBallarooActive === "function" && isBallarooActive()) ||
         (typeof isSpinarooActive === "function" && isSpinarooActive()) ||
         isKnockarooActive() || isMazarooActive() || isBouncarooActive()
       );
@@ -37626,12 +39713,12 @@
           if (isFinal) fanfareStrip.classList.remove("hidden");
           else fanfareStrip.classList.add("hidden");
         }
-        if (mainLayout) mainLayout.className = "relative z-10 flex flex-col md:flex-row items-center justify-between gap-4 w-full";
-        if (trophyBox) trophyBox.className = "trophy-3d-spinning w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-600 p-1 border-2 border-white/80 flex items-center justify-center";
-        if (trophyIcon) trophyIcon.className = "fa-solid fa-trophy text-2xl sm:text-3xl text-slate-950 drop-shadow-[0_2px_2px_rgba(255,255,255,0.75)]";
-        if (identityWrap) identityWrap.className = "flex flex-col items-center md:items-start gap-2 min-w-0 flex-1 max-w-full";
-        if (identityTop) identityTop.className = "flex items-center justify-center md:justify-start gap-3 min-w-0 max-w-full";
-        if (pillsRow) pillsRow.className = "flex flex-wrap items-center justify-center md:justify-start gap-2 max-w-full";
+        if (mainLayout) mainLayout.className = "relative z-10 flex flex-col items-center justify-center gap-3 w-full";
+        if (trophyBox) trophyBox.className = "trophy-3d-spinning w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-yellow-200 via-amber-400 to-orange-600 p-1 border-2 border-white/80 flex items-center justify-center";
+        if (trophyIcon) trophyIcon.className = "fa-solid fa-trophy text-xl sm:text-2xl text-slate-950 drop-shadow-[0_2px_2px_rgba(255,255,255,0.75)]";
+        if (identityWrap) identityWrap.className = "flex flex-col items-center gap-1.5 min-w-0 w-full max-w-full";
+        if (identityTop) identityTop.className = "flex items-center justify-center gap-3 min-w-0 max-w-full px-2";
+        if (pillsRow) pillsRow.className = "flex flex-wrap items-center justify-center gap-2 max-w-full";
         if (avatarRing) avatarRing.className = "w-12 h-12 sm:w-14 sm:h-14 rounded-full p-1 bg-gradient-to-tr from-pink-500 via-cyan-400 to-yellow-300 shadow-lg anim-grow-shrink shrink-0";
         if (badgeEl) {
           badgeEl.innerText = isFinal
@@ -37642,9 +39729,9 @@
           congratsEl.className = "text-[10px] font-black uppercase tracking-widest text-cyan-300 whitespace-nowrap";
           congratsEl.innerText = isFinal ? t("finalRoundWinner") : t("congratsWord");
         }
-        if (nameEl) nameEl.className = "text-xl sm:text-3xl font-black podium-name-1 tracking-tight leading-tight max-w-full";
+        if (nameEl) nameEl.className = "text-xl sm:text-3xl font-black podium-name-1 tracking-tight leading-tight max-w-full break-words";
         if (ptsEl) ptsEl.className = "px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 font-black text-[11px] sm:text-xs whitespace-nowrap shrink-0";
-        if (actionsWrap) actionsWrap.className = "w-full md:w-auto flex flex-col sm:flex-row sm:flex-wrap items-center justify-center md:justify-end gap-2.5 shrink-0 max-w-full pb-1";
+        if (actionsWrap) actionsWrap.className = "w-full flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-2.5 shrink-0 max-w-full pt-0.5 pb-1";
         if (hostSpeechEl) hostSpeechEl.innerText = hostGoodJobText;
         if (isFinal) {
           if (continueBtn) continueBtn.classList.add("hidden");
@@ -40283,11 +42370,22 @@
         if (typeof openBouncarooPassPlayModal === "function") openBouncarooPassPlayModal();
       } else if (!skipKnockarooPrompt && !wasFinal && typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
         if (isTruearooActive()) openUniversalPassPlayModal("truearoo");
+        else if (typeof isBallarooActive === "function" && isBallarooActive()) {
+          if (typeof initBallarooRound === "function") initBallarooRound(true);
+          renderTopicCards();
+          openUniversalPassPlayModal("ballaroo");
+        }
         else if (isBaskarooActive()) openUniversalPassPlayModal("baskaroo");
         else if (typeof isSpinarooActive === "function" && isSpinarooActive()) { initSpinarooRound(true); renderTopicCards(); openUniversalPassPlayModal("spinaroo"); }
         else if (isPuzzlarooActive()) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("puzzlaroo"); }
         else if (lingoState && lingoState.enabled) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("lingo"); }
         else { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("topicaroo"); }
+      } else if (!skipKnockarooPrompt && !wasFinal && typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof initBallarooRound === "function") initBallarooRound(true);
+        renderTopicCards();
+      } else if (!skipKnockarooPrompt && !wasFinal && isBaskarooActive()) {
+        if (typeof initBaskarooRound === "function") initBaskarooRound(true);
+        renderTopicCards();
       }
       if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
       if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
@@ -40322,6 +42420,10 @@
         gameState.bouncarooMode = false;
         if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
       }
+      if (gameState.ballarooMode) {
+        gameState.ballarooMode = false;
+        if (typeof stopBallarooLoop === "function") stopBallarooLoop();
+      }
       if (gameState.truearooMode) {
         gameState.truearooMode = false;
         if (typeof stopTruearooLoop === "function") stopTruearooLoop();
@@ -40352,6 +42454,7 @@
       updateGameModeUI();
       updateLingoControlsUI();
       renderTopicCards();
+      if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
       if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("knockarooLevelUp");
       showToast("🚪 Knockaboom! Pick a door to level up your points!", "success");
     }
@@ -40365,6 +42468,7 @@
       gameState.bouncarooMode = (rk === "bouncaroo");
       gameState.truearooMode = (rk === "truearoo");
       gameState.baskarooMode = (rk === "baskaroo");
+      gameState.ballarooMode = (rk === "ballaroo");
       gameState.rickarooMode = false;
       lingoState.enabled = (rk === "lingo" || rk === "langafun");
       saveLingoState();
@@ -40382,6 +42486,7 @@
       if (typeof updateBouncarooModeCheckboxUI === "function") updateBouncarooModeCheckboxUI();
       if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
       if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
+      if (typeof updateBallarooModeCheckboxUI === "function") updateBallarooModeCheckboxUI();
 
       if (rk === "truearoo" && typeof initTruearooRound === "function") {
         initTruearooRound(true, false);
@@ -40389,6 +42494,8 @@
         initSpinarooRound(true);
       } else if (rk === "baskaroo" && typeof initBaskarooRound === "function") {
         initBaskarooRound(false);
+      } else if (rk === "ballaroo" && typeof initBallarooRound === "function") {
+        initBallarooRound(false);
       } else if (rk === "mazaroo") {
         if (typeof initMazarooRoundTurnState === "function") initMazarooRoundTurnState();
         if (typeof initMazarooMazeDeal === "function") initMazarooMazeDeal(true);
@@ -40404,6 +42511,7 @@
       updateGameModeUI();
       updateLingoControlsUI();
       renderTopicCards();
+      if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
       if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("returnFromKnockaroo");
       if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
         if (rk === "mazaroo" && typeof openMazarooPassPlayModal === "function") openMazarooPassPlayModal();
@@ -40516,6 +42624,22 @@
         }
         return;
       }
+      if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        cardCountView = 1;
+        updateGameModeUI();
+        closeWinnerCelebrationModal(true);
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        if (typeof initBallarooRound === "function") initBallarooRound(true);
+        renderTopicCards();
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("ballaroo");
+        } else {
+          showToast("🕹️ Ballaroo! Round 1 started!", "success");
+        }
+        return;
+      }
+
       if (isBaskarooActive()) {
         cardCountView = 1;
         updateGameModeUI();
@@ -41229,12 +43353,12 @@
       if (!stage || typeof HUB_CAROUSEL_KEYS === "undefined") return;
       var activeKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
       var gameNames = {
-        baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", knockaroo: "Knockaboom!",
+        ballaroo: "Ballaroo!", baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", knockaroo: "Knockaboom!",
         lingo: "Langafun", mazaroo: "Mazaroo!", puzzlaroo: "Puzzlaroo!",
         rickaroo: "Rickaroo", spinaroo: "Spinaroo!", topicaroo: "Topicaroo", truearoo: "Truearoo!"
       };
       var summaryKeys = {
-        baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", knockaroo: "cardSummaryKnockaroo",
+        ballaroo: "cardSummaryBallaroo", baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", knockaroo: "cardSummaryKnockaroo",
         lingo: "cardSummaryLingo", mazaroo: "cardSummaryMazaroo", puzzlaroo: "cardSummaryPuzzlaroo",
         rickaroo: "cardSummaryRickaroo", spinaroo: "cardSummarySpinaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
       };
@@ -41332,33 +43456,46 @@
     function layoutWelcomeGameCarousel() {
       var stage = document.getElementById("welcome-game-carousel-stage");
       if (!stage) return;
+      ensureCarouselChrome(stage);
       var cards = stage.querySelectorAll(".welcome-game-flip-card");
       var n = cards.length;
       if (!n) return;
       var stageW = stage.clientWidth || 520;
-      var pairCenter = welcomeGameCarouselIdx + 0.5;
-      var rx = Math.min(420, Math.max(205, stageW * 0.62));
-      var rz = Math.min(220, Math.max(105, stageW * 0.32));
+      var centerIdx = ((welcomeGameCarouselIdx % n) + n) % n;
+      var stepDeg = 360 / n;
+      var targetCardW = (stageW < 420) ? 128 : ((stageW < 640) ? 144 : Math.min(200, Math.max(170, Math.round(stageW * 0.28))));
+      stage.style.setProperty("--card-w", targetCardW + "px");
+      stage.style.setProperty("--ring-h", (stageW < 640 ? 20 : 26) + "px");
+      var cardW = targetCardW;
+      var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
+      var radius = Math.max(210, Math.round((cardW * 1.06) / (2 * tanHalf)));
+      stage.style.setProperty("--drum-radius", radius + "px");
+      stage.style.setProperty("--fliposel-ring-w", Math.min(stageW - 6, Math.round(radius * 2)) + "px");
       for (var i = 0; i < n; i++) {
-        var diff = i - pairCenter;
+        var diff = i - centerIdx;
         if (diff > n / 2) diff -= n;
         if (diff < -n / 2) diff += n;
-        var theta = diff * ((Math.PI * 2) / n);
-        var tx = Math.sin(theta) * rx;
-        var tz = (Math.cos(theta) - 1) * rz;
-        var ry = Math.sin(theta) * 20;
-        var cosFactor = (Math.cos(theta) + 1) * 0.5;
-        var isCenter = Math.abs(diff) <= 0.55;
-        var scale = isCenter ? 1 : (0.64 + 0.32 * cosFactor);
-        var opacity = isCenter ? 1 : Math.max(0.18, 0.16 + 0.68 * Math.pow(cosFactor, 1.45));
-        cards[i].style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), -50%, " + Math.round(tz) + "px) rotateY(" + ry.toFixed(1) + "deg) scale(" + scale.toFixed(3) + ")";
-        cards[i].style.opacity = opacity.toFixed(2);
-        cards[i].style.zIndex = String(isCenter ? 30 : Math.round(16 + Math.cos(theta) * 10));
+        var angleDeg = diff * stepDeg;
+        var rad = (angleDeg * Math.PI) / 180;
+        var cosRad = Math.cos(rad);
+        var sinRad = Math.sin(rad);
+        var cosFactor = (cosRad + 1) * 0.5;
+        var tx = sinRad * radius;
+        var tz = (cosRad - 1) * radius;
+        var tyOff = (cosRad - 1) * 2;
+        var isCenter = (i === centerIdx);
+        var isFrontVisible = cosRad > 0.12;
+        if (!isCenter && cards[i].classList.contains("is-flipped")) {
+          cards[i].classList.remove("is-flipped");
+        }
+        cards[i].style.transition = (Math.abs(diff) > n * 0.38) ? "none" : "";
+        cards[i].style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), calc(-50% + " + Math.round(tyOff) + "px), " + Math.round(tz) + "px) rotateY(" + (isCenter ? 0 : angleDeg).toFixed(2) + "deg)";
+        cards[i].style.opacity = isCenter ? "1" : Math.max(0.28, 0.26 + 0.68 * Math.pow(cosFactor, 1.1)).toFixed(2);
+        cards[i].style.pointerEvents = isFrontVisible ? "auto" : "none";
+        cards[i].style.zIndex = String(isCenter ? 30 : Math.round(16 + cosRad * 12));
         cards[i].dataset.carouselCenter = isCenter ? "1" : "0";
       }
-      var idxA = welcomeGameCarouselIdx;
-      var idxB = (welcomeGameCarouselIdx + 1) % n;
-      var posStr = (idxA + 1) + "-" + (idxB + 1) + " " + t("carouselOfWord") + " " + n;
+      var posStr = (centerIdx + 1) + " " + t("carouselOfWord") + " " + n;
       var g1 = document.getElementById("welcome-game-prev-pos");
       var g2 = document.getElementById("welcome-game-next-pos");
       var g3 = document.getElementById("welcome-game-pos-pill");
@@ -42490,7 +44627,11 @@
       { mode: "truearoo", trackStep: 1, trackTotal: 2, targets: ["#truearoo-control-bar", "#main-setup-cta-btn", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "truearoo", trackStep: 2, trackTotal: 2, requireMode: "truearoo", targets: ["#topics-grid", "#truearoo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "baskaroo", trackStep: 1, trackTotal: 2, targets: ["#baskaroo-control-bar", "#main-setup-cta-btn", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
-      { mode: "baskaroo", trackStep: 2, trackTotal: 2, requireMode: "baskaroo", targets: ["#topics-grid", "#baskaroo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] }
+      { mode: "baskaroo", trackStep: 2, trackTotal: 2, requireMode: "baskaroo", targets: ["#topics-grid", "#baskaroo-control-bar"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "ballaroo", trackStep: 1, trackTotal: 2, targets: ["#ballaroo-canvas-0", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "ballaroo", trackStep: 2, trackTotal: 2, requireMode: "ballaroo", targets: ["#topics-grid", "#ballaroo-turn-badge"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "spinaroo", trackStep: 1, trackTotal: 2, targets: ["#topics-grid", "#main-setup-cta-btn"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "spinaroo", trackStep: 2, trackTotal: 2, requireMode: "spinaroo", targets: ["#topics-grid", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] }
     ];
 
     var TUTORIAL_SPOTLIGHT_DATA = {
@@ -42713,6 +44854,46 @@
             "Sink the basketball into the hoop to win the <strong>3D Backboard Round Points</strong>!",
             "After each shot, the Jumbotron reacts to the prior attempt and calls up the next player!",
             "Anyone who drains it scores the round points—after all players shoot, celebrate the Round & Final Winner!"
+          ]
+        },
+        {
+          modeLabel: "Ballaroo!",
+          pointerLabel: "Pull Plunger LEFT & Fire Flaming Flippers!",
+          title: "1 - Ballaroo! 3D Neon Pinball",
+          steps: [
+            "Drag the <strong>bottom plunger LEFT</strong> and release to rocket the shiny 3D pinball through the curved right-to-top arch!",
+            "Tap Left/Right (or use <strong>A / D</strong> / <strong>Arrow Keys</strong>) to fire your <strong>Flaming Flippers</strong>—plus bonus upper flippers on Round 2+!",
+            "Tap <strong>🎨 Skin</strong> anytime to swap your ball style (Chrome, Fire, Ice, Neon, Gold, Galaxy)!"
+          ]
+        },
+        {
+          modeLabel: "Ballaroo!",
+          pointerLabel: "Hit Bumpers, Targets & Nudge Carefully!",
+          title: "2 - Explosions, Combos & TILT",
+          steps: [
+            "Smash <strong>Neon Bumpers</strong>, <strong>Drop Targets</strong>, and the <strong>🌀 Portal Jackpot</strong> for massive explosions and up to <strong>5× Combos</strong>!",
+            "Tap <strong>📳 Nudge</strong> (or <strong>Shift / Up Arrow</strong>) to bump the table—just don't hit 4 nudges or you'll trigger <strong>⚠️ TILT</strong>!",
+            "In Game Mode, each player gets a turn to rack up points before the Round Winner celebrates!"
+          ]
+        },
+        {
+          modeLabel: "Spinaroo!",
+          pointerLabel: "Spin Silver Tiles & Claim 4 in a Row!",
+          title: "1 - Spinaroo! 4×4 Trivia Grid",
+          steps: [
+            "Pick any category card on the <strong>4×4 Silver Frame</strong> to spin it around and reveal a trivia challenge!",
+            "Answer correctly to claim the tile in your player color—other players can watch live until it's their turn!",
+            "Get <strong>4 in a row</strong> (or your chosen win pattern) to win the round points!"
+          ]
+        },
+        {
+          modeLabel: "Spinaroo!",
+          pointerLabel: "Watch Live & Cycle Through All Players",
+          title: "2 - Turns, Patterns & Grand Champion",
+          steps: [
+            "Each turn passes cleanly to the next player until someone completes the winning line!",
+            "Track everyone's claimed tiles and scores right on the live board and ticker.",
+            "After the Final Round, watch the <strong>Grand Champion</strong> parade!"
           ]
         }
       ],
@@ -44276,10 +46457,17 @@
 
     function getActiveTutorialSteps() {
       var code = normalizeLangCode(currentLanguage);
-      return TUTORIAL_SPOTLIGHT_DATA[code] || TUTORIAL_SPOTLIGHT_DATA.en;
+      var loc = TUTORIAL_SPOTLIGHT_DATA[code];
+      var en = TUTORIAL_SPOTLIGHT_DATA.en;
+      if (!loc) return en;
+      if (loc.length >= en.length) return loc;
+      return en.map(function(item, idx) { return loc[idx] || item; });
     }
 
     function getCurrentActiveTutorialMode() {
+      if (typeof isBallarooActive === "function" && isBallarooActive()) return "ballaroo";
+      if (typeof isBaskarooActive === "function" && isBaskarooActive()) return "baskaroo";
+      if (typeof isSpinarooActive === "function" && isSpinarooActive()) return "spinaroo";
       if (typeof isKnockarooActive === "function" && isKnockarooActive()) return "knock";
       if (typeof isMazarooActive === "function" && isMazarooActive()) return "maze";
       if (typeof isBouncarooActive === "function" && isBouncarooActive()) return "bouncaroo";
@@ -44452,6 +46640,7 @@
     var tutorialReturnToDetailKey = null;
     var tutorialSingleGameKey = null;
     var tutorialSingleGameEnabled = true;
+    var tutorialSavedBackgroundState = null;
 
     function getDetailTutorialTrackMode(key, enabled) {
       if (key === "knockaroo") return "knock";
@@ -44461,7 +46650,92 @@
       if (key === "bouncaroo") return "bouncaroo";
       if (key === "truearoo") return "truearoo";
       if (key === "baskaroo") return "baskaroo";
+      if (key === "ballaroo") return "ballaroo";
+      if (key === "spinaroo") return "spinaroo";
       return enabled ? "game" : "party";
+    }
+
+    function applyTutorialBackgroundPreview(key, enabledFlag) {
+      var k = String(key || "topicaroo").toLowerCase();
+      tutorialSavedBackgroundState = {
+        enabled: Boolean(gameState.enabled),
+        knockarooMode: Boolean(gameState.knockarooMode),
+        spinarooMode: Boolean(gameState.spinarooMode),
+        puzzlarooMode: Boolean(gameState.puzzlarooMode),
+        mazarooMode: Boolean(gameState.mazarooMode),
+        bouncarooMode: Boolean(gameState.bouncarooMode),
+        truearooMode: Boolean(gameState.truearooMode),
+        baskarooMode: Boolean(gameState.baskarooMode),
+        ballarooMode: Boolean(gameState.ballarooMode),
+        rickarooMode: Boolean(gameState.rickarooMode),
+        lingoEnabled: Boolean(typeof lingoState === "object" && lingoState && lingoState.enabled),
+        cardCountView: cardCountView
+      };
+      gameState.knockarooMode = (k === "knockaroo");
+      gameState.spinarooMode = (k === "spinaroo");
+      gameState.puzzlarooMode = (k === "puzzlaroo");
+      gameState.mazarooMode = (k === "mazaroo");
+      gameState.bouncarooMode = (k === "bouncaroo");
+      gameState.truearooMode = (k === "truearoo");
+      gameState.baskarooMode = (k === "baskaroo");
+      gameState.ballarooMode = (k === "ballaroo");
+      gameState.rickarooMode = false;
+      if (typeof lingoState === "object" && lingoState) {
+        lingoState.enabled = (k === "lingo");
+      }
+      gameState.enabled = (k === "knockaroo") ? true : Boolean(enabledFlag);
+      if (k !== "topicaroo" && k !== "lingo" && k !== "puzzlaroo") {
+        cardCountView = 1;
+      }
+      if (k === "spinaroo" && typeof initSpinarooRound === "function" && (!spinarooState.cells || spinarooState.cells.length !== 16)) {
+        initSpinarooRound(true);
+      } else if (k === "knockaroo" && typeof initKnockarooRound === "function" && (!knockarooState.doors || knockarooState.doors.length === 0)) {
+        initKnockarooRound(true);
+      }
+      if (typeof updateToggleUI === "function") updateToggleUI();
+      if (typeof updateGameModeUI === "function") updateGameModeUI();
+      if (typeof updateBaskarooControlsUI === "function") updateBaskarooControlsUI();
+      if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
+      if (typeof updateMazarooControlsUI === "function") updateMazarooControlsUI();
+      if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
+      if (typeof updateBallarooControlsUI === "function") updateBallarooControlsUI();
+      if (typeof updateLingoControlsUI === "function") updateLingoControlsUI();
+      if (typeof renderTopicCards === "function") renderTopicCards();
+      if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
+    }
+
+    function restoreTutorialBackgroundPreview() {
+      if (!tutorialSavedBackgroundState) return;
+      var s = tutorialSavedBackgroundState;
+      tutorialSavedBackgroundState = null;
+      if (typeof stopBallarooLoop === "function" && !s.ballarooMode) stopBallarooLoop();
+      if (typeof stopBaskarooLoop === "function" && !s.baskarooMode) stopBaskarooLoop();
+      if (typeof stopTruearooLoop === "function" && !s.truearooMode) stopTruearooLoop();
+      if (typeof stopBouncarooLoop === "function" && !s.bouncarooMode) stopBouncarooLoop();
+      gameState.enabled = s.enabled;
+      gameState.knockarooMode = s.knockarooMode;
+      gameState.spinarooMode = s.spinarooMode;
+      gameState.puzzlarooMode = s.puzzlarooMode;
+      gameState.mazarooMode = s.mazarooMode;
+      gameState.bouncarooMode = s.bouncarooMode;
+      gameState.truearooMode = s.truearooMode;
+      gameState.baskarooMode = s.baskarooMode;
+      gameState.ballarooMode = s.ballarooMode;
+      gameState.rickarooMode = s.rickarooMode;
+      if (typeof lingoState === "object" && lingoState) {
+        lingoState.enabled = s.lingoEnabled;
+      }
+      cardCountView = s.cardCountView;
+      if (typeof updateToggleUI === "function") updateToggleUI();
+      if (typeof updateGameModeUI === "function") updateGameModeUI();
+      if (typeof updateBaskarooControlsUI === "function") updateBaskarooControlsUI();
+      if (typeof updateTruearooControlsUI === "function") updateTruearooControlsUI();
+      if (typeof updateMazarooControlsUI === "function") updateMazarooControlsUI();
+      if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
+      if (typeof updateBallarooControlsUI === "function") updateBallarooControlsUI();
+      if (typeof updateLingoControlsUI === "function") updateLingoControlsUI();
+      if (typeof renderTopicCards === "function") renderTopicCards();
+      if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
     }
 
     function openDetailGameTutorial() {
@@ -44474,6 +46748,7 @@
       tutorialSingleGameKey = key;
       tutorialSingleGameEnabled = Boolean(detailDraft && detailDraft.enabled);
       if (detailModal) detailModal.classList.add("hidden");
+      applyTutorialBackgroundPreview(key, tutorialSingleGameEnabled);
       if (!tutorialListenersBound) {
         tutorialListenersBound = true;
         window.addEventListener("resize", handleTutorialWindowUpdate);
@@ -44527,6 +46802,7 @@
         var retKey = tutorialReturnToDetailKey;
         tutorialReturnToDetailKey = null;
         tutorialSingleGameKey = null;
+        restoreTutorialBackgroundPreview();
         if (retKey && typeof openGameDetailModal === "function") {
           openGameDetailModal(retKey, true);
         } else {
@@ -47412,6 +49688,7 @@
     }
 
     function setLayoutView(count) {
+      count = 1;
       if (typeof isRickarooActive === "function" && isRickarooActive()) {
         exitRickarooMode(false);
       }
@@ -47633,6 +49910,7 @@
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
       var bkActive = isBaskarooActive();
+      var blActive = typeof isBallarooActive === "function" && isBallarooActive();
 
       if (rActive) {
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-4 flex-grow w-full flex flex-col justify-center";
@@ -47640,7 +49918,7 @@
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
-      } else if (bkActive) {
+      } else if (bkActive || blActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
@@ -48970,6 +51248,20 @@
         return;
       }
 
+      if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        grid.className = "w-full max-w-md py-1 flex-grow flex items-center justify-center mx-auto";
+        if (!ballarooState.players || ballarooState.players.length === 0) {
+          initBallarooRound(false);
+        }
+        grid.innerHTML = renderBallarooCardSurface(0);
+        bindBallarooCanvasInput();
+        updateBallarooHudUI();
+        drawBallarooCanvas();
+        startBallarooLoop();
+        updateBallarooControlsUI();
+        return;
+      }
+
       if (isBaskarooActive()) {
         grid.className = "w-full max-w-4xl py-1 flex-grow flex items-center justify-center mx-auto";
         if (!baskarooState.players || baskarooState.players.length === 0) {
@@ -49163,6 +51455,12 @@
       hideScoreCharHoverZoom();
       if (open) {
         openScoresModal(false);
+        requestAnimationFrame(function() {
+          var cardsSec = document.getElementById("setup-game-cards-section");
+          if (cardsSec && typeof cardsSec.scrollIntoView === "function") {
+            cardsSec.scrollIntoView({ behavior: "smooth", block: "end" });
+          }
+        });
       } else {
         if (typeof dismissZiparooTour === "function") dismissZiparooTour(true);
         stopSetupEasterEggLoop();
@@ -49173,6 +51471,7 @@
         if (typeof resumeTruearooAfterSetup === "function") resumeTruearooAfterSetup();
         if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
         if (typeof updateTruearooPortraitTipUI === "function") updateTruearooPortraitTipUI();
+        if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
       }
     }
 
@@ -49760,6 +52059,12 @@
         } else {
           showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
         }
+      } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("ballaroo");
+        } else {
+          showToast("🕹️ Ballaroo! Pull bottom plunger LEFT & release! Fire Flaming Flippers!", "success", 3400);
+        }
       } else if (bkActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("baskaroo");
@@ -50285,6 +52590,7 @@
         knockaroo: { label: "🚪 Knockaboom!", title: "Knockaboom! on FlipChatPlay", msg: "🚪 I'm opening Mystery Doors and dodging Clockomizer in Knockaboom! on FlipChatPlay! Come play with us!" },
         spinaroo: { label: "🪩 Spinaroo!", title: "Spinaroo! on FlipChatPlay", msg: "🪩 Spinning trivia tiles for 4-in-a-row in Spinaroo! on FlipChatPlay! Come play free!" },
         baskaroo: { label: "🏀 Baskaroo!", title: "Baskaroo! on FlipChatPlay", msg: "🏀 Shooting hoops off bouncy trampolines in Baskaroo! on FlipChatPlay! Come play free!" },
+        ballaroo: { label: "🕹️ Ballaroo!", title: "Ballaroo! on FlipChatPlay", msg: "🕹️ Flipping flaming flippers in 3D neon space pinball Ballaroo! on FlipChatPlay! Come play free!" },
         lingo: { label: "🗣️ Langafun", title: "Langafun on FlipChatPlay", msg: "🗣️ I'm learning new languages with interactive flashcards in Langafun on FlipChatPlay! Try it free!" },
         rickaroo: { label: "🕺 Rickaroo", title: "FlipChatPlay VIP Stage", msg: "🕺 Come check out the games and VIP surprises on FlipChatPlay!" },
         topicaroo: { label: "💬 Topicaroo", title: "Topicaroo on FlipChatPlay", msg: "💬 Playing Topicaroo on FlipChatPlay for fun conversations, laughs & party rounds! Come play free!" },
@@ -50960,6 +53266,8 @@
         "mazaroo-portrait-modal",
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
+        "ballaroo-portrait-modal",
+        "ballaroo-skin-modal",
         "puzzlaroo-landscape-modal"
       ];
     }
@@ -51184,6 +53492,7 @@
           var bActive = typeof isBouncarooActive === "function" && isBouncarooActive();
           var tActive = typeof isTruearooActive === "function" && isTruearooActive();
           var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
+          var blActive = typeof isBallarooActive === "function" && isBallarooActive();
           pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
           var kDoorCount = (kActive && typeof knockarooState !== "undefined" && knockarooState.doors) ? knockarooState.doors.length : 0;
           var kCols3 = Boolean(isMobileLandscape && kActive && kDoorCount === 3);
@@ -51200,6 +53509,7 @@
           root.classList.toggle("vp-bouncaroo-active", Boolean(bActive));
           root.classList.toggle("vp-truearoo-active", Boolean(tActive));
           root.classList.toggle("vp-baskaroo-active", Boolean(bkActive));
+          root.classList.toggle("vp-ballaroo-active", Boolean(blActive));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
           root.classList.toggle("vp-spinaroo-active", Boolean(spActive));
@@ -51216,6 +53526,7 @@
       updateMazarooPortraitTipUI();
       updateTruearooPortraitTipUI();
       updateBaskarooPortraitTipUI();
+      if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
       updatePuzzlarooLandscapeTipUI();
       if (mActive && typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
@@ -51442,6 +53753,9 @@
       if (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && Array.isArray(truearooState.players) && truearooState.players.length > 0) {
         return truearooState.players[(truearooState.currentTurnIdx || 0) % truearooState.players.length] || null;
       }
+      if (typeof isBallarooActive === "function" && isBallarooActive() && typeof ballarooState === "object" && Array.isArray(ballarooState.players) && ballarooState.players.length > 0) {
+        return ballarooState.players[(ballarooState.currentTurnIdx || 0) % ballarooState.players.length] || null;
+      }
       if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && Array.isArray(baskarooState.players) && baskarooState.players.length > 0) {
         return baskarooState.players[(baskarooState.currentTurnIdx || 0) % baskarooState.players.length] || null;
       }
@@ -51464,6 +53778,9 @@
       var st = getOnlineRoomState();
       if (!st || !st.active) return true;
       if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && baskarooState.phase === "round_done") {
+        return Boolean(st.isHost);
+      }
+      if (typeof isBallarooActive === "function" && isBallarooActive() && typeof ballarooState === "object" && ballarooState.phase === "round_done") {
         return Boolean(st.isHost);
       }
       var turnP = getActiveTurnPlayerInfo();
@@ -51882,7 +54199,9 @@
         : ((typeof welcomeSelectedCharIdx === "number" && welcomeSelectedCharIdx >= 0) ? welcomeSelectedCharIdx : 0);
       var outfitId = (matched && matched.outfitId) ? String(matched.outfitId) : "casual";
       var rawName = String(overrideName || "").trim();
-      var name = rawName || (matched && matched.name && String(matched.name).trim()) || "Player 1";
+      var savedSelfName = "";
+      try { savedSelfName = String(localStorage.getItem("nellieb_online_self_name") || "").trim(); } catch (e) {}
+      var name = rawName || savedSelfName || (matched && matched.name && String(matched.name).trim()) || "Player 1";
       return {
         name: name.slice(0, 24),
         characterIdx: Number(charIdx) || 0,
@@ -51901,7 +54220,11 @@
       setOnlineAuthModeUI(isGoogleActive ? "google" : "guest");
       var nickInput = document.getElementById("online-nickname-input");
       if (nickInput && !nickInput.value.trim()) {
-        nickInput.value = getLocalOnlineSelfIdentity("").name;
+        var ownSaved = "";
+        try { ownSaved = String(localStorage.getItem("nellieb_online_self_name") || "").trim(); } catch (e) {}
+        if (ownSaved) {
+          nickInput.value = ownSaved;
+        }
       }
       updateOnlineRoomUI(null);
       modal.classList.remove("hidden");
@@ -52185,6 +54508,10 @@
       var rwModalOpen = Boolean(rwModalEl && !rwModalEl.classList.contains("hidden"));
 
       var turnSyncPayload = {
+        ballarooTurnIdx: (typeof ballarooState === "object") ? (Number(ballarooState.currentTurnIdx) || 0) : 0,
+        ballarooPhase: (typeof ballarooState === "object" && ballarooState.phase) ? String(ballarooState.phase) : "plunger",
+        ballarooBallSkin: (typeof ballarooState === "object" && ballarooState.ballSkin) ? String(ballarooState.ballSkin) : "chrome",
+        ballarooScore: (typeof ballarooState === "object") ? (Number(ballarooState.turnScore) || 0) : 0,
         baskarooTurnIdx: (typeof baskarooState === "object") ? (Number(baskarooState.currentTurnIdx) || 0) : 0,
         baskarooPhase: (typeof baskarooState === "object" && baskarooState.phase) ? String(baskarooState.phase) : "ready",
         baskarooCourseIdx: (typeof baskarooState === "object") ? (Number(baskarooState.courseIdx) || 0) : 0,
@@ -52342,6 +54669,22 @@
     function handleOnlineRoomRemoteUpdate(roomData, roomCode) {
       var state = getOnlineRoomState();
       if (!roomData || !state.active) return;
+      if (roomData.hostUid && state.uid) {
+        var shouldBeHost = (String(roomData.hostUid) === String(state.uid));
+        if (state.isHost !== shouldBeHost) {
+          state.isHost = shouldBeHost;
+          if (window.FCPFirebase && typeof window.FCPFirebase.setHostStatus === "function") {
+            window.FCPFirebase.setHostStatus(shouldBeHost);
+          }
+          if (shouldBeHost && typeof showToast === "function") {
+            showToast("👑 Previous host left — you are now the Room Host!", "success");
+          }
+        }
+      } else if (!state.isHost && roomData.members && typeof roomData.members === "object" && roomData.hostUid && !roomData.members[roomData.hostUid]) {
+        if (window.FCPFirebase && typeof window.FCPFirebase.claimHostIfEligible === "function") {
+          window.FCPFirebase.claimHostIfEligible(roomCode || state.roomCode);
+        }
+      }
       if (!state.isHost && state.uid) {
         var wasKicked = Boolean(roomData.kicked && roomData.kicked[state.uid]);
         var missingFromPlayers = Boolean(
@@ -52465,6 +54808,7 @@
           gameState.bouncarooMode = (rk === "bouncaroo");
           gameState.truearooMode = (rk === "truearoo");
           gameState.baskarooMode = (rk === "baskaroo");
+          gameState.ballarooMode = (rk === "ballaroo");
           gameState.rickarooMode = (rk === "rickaroo");
           if (typeof lingoState === "object" && lingoState) {
             lingoState.enabled = (rk === "langafun");
@@ -52492,7 +54836,9 @@
           });
           if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
           var switchedKey = roomData.activeGameKey;
-          if (switchedKey === "baskaroo" && typeof initBaskarooRound === "function") {
+          if (switchedKey === "ballaroo" && typeof initBallarooRound === "function") {
+            initBallarooRound(false);
+          } else if (switchedKey === "baskaroo" && typeof initBaskarooRound === "function") {
             initBaskarooRound(false);
           } else if (switchedKey === "truearoo" && typeof initTruearooRound === "function") {
             initTruearooRound(true, false);
@@ -52513,6 +54859,25 @@
         }
         if (roomData.turnSync && typeof roomData.turnSync === "object") {
           var ts = roomData.turnSync;
+          if (typeof isBallarooActive === "function" && isBallarooActive() && typeof ballarooState === "object") {
+            if (typeof buildBallarooPlayersRoster === "function") {
+              ballarooState.players = buildBallarooPlayersRoster();
+            }
+            var prevBallTurn = Number(ballarooState.currentTurnIdx) || 0;
+            if (ts.ballarooBallSkin && ballarooState.ballSkin !== ts.ballarooBallSkin) {
+              ballarooState.ballSkin = String(ts.ballarooBallSkin);
+            }
+            if (typeof ts.ballarooTurnIdx === "number") {
+              ballarooState.currentTurnIdx = Math.max(0, Math.min(Math.max(0, ballarooState.players.length - 1), ts.ballarooTurnIdx));
+            }
+            if (ts.ballarooPhase) ballarooState.phase = String(ts.ballarooPhase);
+            if (prevBallTurn !== ballarooState.currentTurnIdx && typeof resetBallarooBallForTurn === "function") {
+              resetBallarooBallForTurn();
+            }
+            if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
+            if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
+            if (typeof drawBallarooCanvas === "function") drawBallarooCanvas();
+          }
           if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object") {
             if (typeof buildBaskarooPlayersRoster === "function") {
               baskarooState.players = buildBaskarooPlayersRoster();
@@ -52860,7 +55225,11 @@
         return;
       }
       var nickInput = document.getElementById("online-nickname-input");
-      var selfIdentity = getLocalOnlineSelfIdentity(nickInput ? nickInput.value : "");
+      var typedHostNick = nickInput ? nickInput.value.trim() : "";
+      if (typedHostNick) {
+        try { localStorage.setItem("nellieb_online_self_name", typedHostNick.slice(0, 24)); } catch (e) {}
+      }
+      var selfIdentity = getLocalOnlineSelfIdentity(typedHostNick);
       var nickname = selfIdentity.name;
       var hostBtn = document.getElementById("online-host-btn");
       if (hostBtn) hostBtn.disabled = true;
@@ -52937,7 +55306,11 @@
       }
       var nickInput = document.getElementById("online-nickname-input");
       var codeInput = document.getElementById("online-join-code-input");
-      var selfIdentity = getLocalOnlineSelfIdentity((nickInput && nickInput.value.trim()) || "Guest");
+      var typedJoinNick = nickInput ? nickInput.value.trim() : "";
+      if (typedJoinNick) {
+        try { localStorage.setItem("nellieb_online_self_name", typedJoinNick.slice(0, 24)); } catch (e) {}
+      }
+      var selfIdentity = getLocalOnlineSelfIdentity(typedJoinNick || "Guest");
       var nickname = selfIdentity.name;
       var code = (codeInput && codeInput.value.trim().toUpperCase()) || "";
       var joinBtn = document.getElementById("online-join-btn");
