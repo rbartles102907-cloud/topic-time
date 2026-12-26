@@ -2440,6 +2440,54 @@
       0%, 100% { transform: rotate(22deg); }
       50% { transform: rotate(-24deg); }
     }
+    @keyframes proBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.06); }
+    }
+    .pro-eye-blink {
+      animation: proBlink 3.8s ease-in-out infinite;
+      transform-origin: 32px 24.5px;
+    }
+    @keyframes char4DBreathe {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-1.25px) scaleY(1.018); }
+    }
+    @keyframes char4DHead {
+      0%, 100% { transform: rotate(-2deg) translateY(0px); }
+      50% { transform: rotate(2.2deg) translateY(-1.1px); }
+    }
+    @keyframes char4DArmL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-10deg); }
+    }
+    @keyframes char4DArmR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(11deg); }
+    }
+    @keyframes char4DShadow {
+      0%, 100% { transform: scaleX(1); opacity: 0.42; }
+      50% { transform: scaleX(0.88); opacity: 0.28; }
+    }
+    .char-4d-breathe {
+      animation: char4DBreathe 2.6s ease-in-out infinite;
+      transform-origin: 32px 62px;
+    }
+    .char-4d-head {
+      animation: char4DHead 3.2s ease-in-out infinite;
+      transform-origin: 32px 34px;
+    }
+    .char-4d-arm-l {
+      animation: char4DArmL 1.85s ease-in-out infinite;
+      transform-origin: 20px 40px;
+    }
+    .char-4d-arm-r {
+      animation: char4DArmR 1.65s ease-in-out infinite;
+      transform-origin: 44px 40px;
+    }
+    .char-4d-shadow {
+      animation: char4DShadow 2.6s ease-in-out infinite;
+      transform-origin: 32px 80.5px;
+    }
 
     .host-arm-mic {
       transform-origin: 54px 46.5px;
@@ -5852,41 +5900,92 @@
       will-change: transform;
     }
 
-    @keyframes welcomeCardSpin3D {
-      0% { transform: rotateY(0deg); }
-      100% { transform: rotateY(360deg); }
+    @keyframes welcomeCard4DSway {
+      0%, 100% {
+        transform: translateZ(16px) rotateY(-18deg) rotateX(4deg) translateY(0px);
+        filter: drop-shadow(-4px 8px 9px rgba(2, 6, 23, 0.72)) drop-shadow(0 0 8px rgba(56, 189, 248, 0.25));
+      }
+      50% {
+        transform: translateZ(24px) rotateY(18deg) rotateX(-4deg) translateY(-2.5px);
+        filter: drop-shadow(4px 10px 11px rgba(2, 6, 23, 0.78)) drop-shadow(0 0 11px rgba(250, 204, 21, 0.34));
+      }
+    }
+
+    @keyframes welcomeCard4DSheen {
+      0%, 100% { background-position: 0% 50%; opacity: 0.38; }
+      50% { background-position: 100% 50%; opacity: 0.68; }
     }
 
     .welcome-char-card {
       perspective: 680px;
-      background: linear-gradient(180deg, #334155 0%, #1e293b 52%, #0f172a 100%);
-      border-top: 1.5px solid rgba(255, 255, 255, 0.42);
-      border-left: 1px solid rgba(255, 255, 255, 0.18);
-      border-right: 1px solid rgba(2, 6, 23, 0.7);
+      transform-style: preserve-3d;
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 28%), rgba(56, 189, 248, 0.32) 0%, rgba(124, 58, 237, 0.16) 44%, transparent 74%),
+        linear-gradient(180deg, #334155 0%, #1e293b 52%, #0f172a 100%);
+      border-top: 1.5px solid rgba(255, 255, 255, 0.48);
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: 1px solid rgba(2, 6, 23, 0.72);
       border-bottom: 4px solid #020617;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 22px rgba(2, 6, 23, 0.55);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.2s ease;
+    }
+
+    .welcome-char-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(118deg, transparent 22%, rgba(255, 255, 255, 0.18) 46%, rgba(56, 189, 248, 0.22) 52%, transparent 74%);
+      background-size: 220% 220%;
+      animation: welcomeCard4DSheen 4.4s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .welcome-char-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 255, 255, 0.26) 0%, rgba(254, 240, 138, 0.12) 28%, transparent 62%);
+      opacity: var(--glare-op, 0.35);
+      transition: opacity 0.2s ease;
+      z-index: 2;
     }
 
     .welcome-char-card:hover {
-      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 28px rgba(2, 6, 23, 0.7), 0 0 16px rgba(56, 189, 248, 0.35);
     }
 
     .welcome-char-card-picked {
-      background: linear-gradient(180deg, #059669 0%, #047857 52%, #064e3b 100%);
-      border-top: 1.5px solid rgba(254, 240, 138, 0.85);
-      border-left: 1px solid rgba(167, 243, 208, 0.55);
+      background:
+        radial-gradient(circle at var(--mx, 50%) var(--my, 28%), rgba(254, 240, 138, 0.34) 0%, rgba(16, 185, 129, 0.24) 44%, transparent 74%),
+        linear-gradient(180deg, #059669 0%, #047857 52%, #064e3b 100%);
+      border-top: 1.5px solid rgba(254, 240, 138, 0.9);
+      border-left: 1px solid rgba(167, 243, 208, 0.62);
       border-right: 1px solid rgba(6, 78, 59, 0.9);
       border-bottom: 4px solid #022c22;
+      box-shadow: inset 0 1px 0 rgba(254, 240, 138, 0.48), 0 14px 30px rgba(2, 6, 23, 0.72), 0 0 20px rgba(250, 204, 21, 0.32);
     }
 
     .welcome-char-card-spin {
+      position: relative;
+      z-index: 6;
       transform-style: preserve-3d;
-      animation: welcomeCardSpin3D 4.8s linear infinite;
-      will-change: transform;
+      animation: welcomeCard4DSway 4.2s ease-in-out infinite;
+      will-change: transform, filter;
+      transition: transform 0.14s ease-out, filter 0.14s ease-out;
     }
 
-    .welcome-char-card:hover .welcome-char-card-spin {
-      animation-duration: 2.1s;
+    .welcome-char-card[data-4d-active="1"] .welcome-char-card-spin {
+      animation: none;
+      transform: translateZ(26px) rotateX(var(--char-rx, 0deg)) rotateY(var(--char-ry, 0deg)) scale(1.06);
+      filter: drop-shadow(var(--char-sx, 0px) var(--char-sy, 10px) 10px rgba(2, 6, 23, 0.8)) drop-shadow(0 0 12px rgba(254, 240, 138, 0.42));
+    }
+
+    .welcome-char-card .welcome-bubble-pop {
+      transform: translateX(-50%) translateZ(28px);
     }
 
     /* Puzzlaroo Raised 3D Jigsaw Styles (No Glow) */
@@ -40876,17 +40975,63 @@
       return Math.abs(Number(fallbackIdx) || 0) % HUMAN_STYLE_COUNT;
     }
 
+    var v3dUidSeq = 0;
+
     function buildParadeHeadMarkup(palette) {
+      var px = "vh" + (++v3dUidSeq);
+      var volDefs =
+        '<defs>' +
+          '<radialGradient id="' + px + 'Sphere" cx="36%" cy="30%" r="68%">' +
+            '<stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>' +
+            '<stop offset="45%" stop-color="#FFFFFF" stop-opacity="0"/>' +
+            '<stop offset="82%" stop-color="#7C2D12" stop-opacity="0.16"/>' +
+            '<stop offset="100%" stop-color="#0F172A" stop-opacity="0.34"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="' + px + 'Blush" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="0%" stop-color="#FB7185" stop-opacity="0.58"/>' +
+            '<stop offset="100%" stop-color="#FB7185" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<radialGradient id="' + px + 'Iris" cx="44%" cy="38%" r="56%">' +
+            '<stop offset="0%" stop-color="#38BDF8"/>' +
+            '<stop offset="55%" stop-color="#0284C7"/>' +
+            '<stop offset="92%" stop-color="#0C4A6E"/>' +
+            '<stop offset="100%" stop-color="#082F49"/>' +
+          '</radialGradient>' +
+        '</defs>';
+      var earBase = (palette.gag === "dj_headphones" || palette.gag === "space_bubble")
+        ? ''
+        : '<ellipse cx="18.5" cy="25.2" rx="2.3" ry="3.2" fill="' + palette.skin + '"/>' +
+          '<ellipse cx="18.8" cy="25.4" rx="1.05" ry="1.8" fill="#7C2D12" opacity="0.32"/>' +
+          '<ellipse cx="45.5" cy="25.2" rx="2.3" ry="3.2" fill="' + palette.skin + '"/>' +
+          '<ellipse cx="45.2" cy="25.4" rx="1.05" ry="1.8" fill="#7C2D12" opacity="0.32"/>';
+      var faceVolOverlay =
+        '<circle cx="32" cy="24.5" r="' + (palette.gag === "space_bubble" ? '12.5' : '13.5') + '" fill="url(#' + px + 'Sphere)"/>' +
+        '<path d="M21 17.5 C24.5 13.2, 39.5 13.2, 43 17.5" stroke="#FFFBEB" stroke-width="1.25" stroke-linecap="round" opacity="0.32" fill="none"/>' +
+        '<ellipse cx="29.5" cy="16.8" rx="4.6" ry="1.7" fill="#FFF7ED" opacity="0.32"/>' +
+        '<ellipse cx="32" cy="27.2" rx="1.15" ry="0.68" fill="#FFF7ED" opacity="0.72"/>';
       var cuteEyes =
-        '<path d="M23.5 21.5 Q26.2 19.5 28.8 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
-        '<path d="M35.2 21.5 Q37.8 19.5 40.5 21.5" stroke="#1E293B" stroke-width="1.3" stroke-linecap="round" fill="none"/>' +
-        '<ellipse cx="26.2" cy="24.5" rx="2.1" ry="2.4" fill="#0F172A"/>' +
-        '<ellipse cx="37.8" cy="24.5" rx="2.1" ry="2.4" fill="#0F172A"/>' +
-        '<circle cx="26.9" cy="23.6" r="0.85" fill="#FFFFFF"/>' +
-        '<circle cx="38.5" cy="23.6" r="0.85" fill="#FFFFFF"/>' +
-        '<ellipse cx="21.5" cy="27.5" rx="2.3" ry="1.3" fill="#FB7185" opacity="0.4"/>' +
-        '<ellipse cx="42.5" cy="27.5" rx="2.3" ry="1.3" fill="#FB7185" opacity="0.4"/>' +
-        '<path d="M27.5 30 Q32 33.8 36.5 30" stroke="#BE123C" stroke-width="1.7" stroke-linecap="round" fill="none"/>';
+        '<ellipse cx="22.2" cy="28" rx="3.4" ry="2.1" fill="url(#' + px + 'Blush)"/>' +
+        '<ellipse cx="41.8" cy="28" rx="3.4" ry="2.1" fill="url(#' + px + 'Blush)"/>' +
+        '<g class="pro-eye-blink">' +
+          '<path d="M23.2 21 Q26.2 18.8 29.2 21" stroke="#1E293B" stroke-width="1.35" stroke-linecap="round" fill="none"/>' +
+          '<path d="M34.8 21 Q37.8 18.8 40.8 21" stroke="#1E293B" stroke-width="1.35" stroke-linecap="round" fill="none"/>' +
+          '<ellipse cx="26.2" cy="24.4" rx="2.7" ry="3.1" fill="#FFFFFF"/>' +
+          '<ellipse cx="26.2" cy="22.1" rx="2.6" ry="1.1" fill="#94A3B8" opacity="0.35"/>' +
+          '<circle cx="26.4" cy="24.6" r="2.0" fill="url(#' + px + 'Iris)"/>' +
+          '<circle cx="26.4" cy="24.6" r="0.98" fill="#090D16"/>' +
+          '<circle cx="27.2" cy="23.6" r="0.78" fill="#FFFFFF"/>' +
+          '<circle cx="25.6" cy="25.4" r="0.35" fill="#FFFFFF" opacity="0.8"/>' +
+          '<path d="M23.3 23.1 Q26.2 20.5 29.1 23.1" stroke="#1E293B" stroke-width="1.15" stroke-linecap="round" fill="none"/>' +
+          '<ellipse cx="37.8" cy="24.4" rx="2.7" ry="3.1" fill="#FFFFFF"/>' +
+          '<ellipse cx="37.8" cy="22.1" rx="2.6" ry="1.1" fill="#94A3B8" opacity="0.35"/>' +
+          '<circle cx="37.6" cy="24.6" r="2.0" fill="url(#' + px + 'Iris)"/>' +
+          '<circle cx="37.6" cy="24.6" r="0.98" fill="#090D16"/>' +
+          '<circle cx="38.4" cy="23.6" r="0.78" fill="#FFFFFF"/>' +
+          '<circle cx="36.8" cy="25.4" r="0.35" fill="#FFFFFF" opacity="0.8"/>' +
+          '<path d="M34.9 23.1 Q37.8 20.5 40.7 23.1" stroke="#1E293B" stroke-width="1.15" stroke-linecap="round" fill="none"/>' +
+        '</g>' +
+        '<path d="M27.5 30.2 Q32 34 36.5 30.2" stroke="#9F1239" stroke-width="1.75" stroke-linecap="round" fill="none"/>' +
+        '<path d="M28.8 30.6 Q32 33 35.2 30.6" stroke="#FDA4AF" stroke-width="0.75" stroke-linecap="round" opacity="0.7" fill="none"/>';
 
       var headMarkup = "";
 
@@ -41000,7 +41145,7 @@
           '<path d="M21 15 Q26 10 34 11" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.7" fill="none"/>';
       }
 
-      return headMarkup;
+      return volDefs + earBase + headMarkup + faceVolOverlay;
     }
 
     var petSvgUidSeq = 0;
@@ -41654,7 +41799,9 @@
             '<ellipse cx="43.5" cy="77.8" rx="5.6" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
           '</g>' +
           '<rect x="27" y="31" width="10" height="7" fill="' + palette.skin + '"/>' +
+          '<ellipse cx="32" cy="34.2" rx="5.2" ry="2.1" fill="#7C2D12" opacity="0.28"/>' +
           bodyParts.torsoMarkup +
+          '<path d="M22.5 38.5 C21.8 45, 22 50, 22.8 53" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" opacity="0.32"/>' +
           bodyParts.extraDetail +
           harnessExtra +
           (bodyParts.hideBelt ? '' : '<rect x="20.5" y="52" width="23" height="3.2" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.7"/>') +
@@ -41700,10 +41847,10 @@
       return '<svg class="host-3d-rig" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
         '<defs>' +
           '<radialGradient id="' + px + 'Skin3D" cx="38%" cy="32%" r="68%">' +
-            '<stop offset="0%" stop-color="#FFE3C6"/><stop offset="55%" stop-color="#F7B787"/><stop offset="100%" stop-color="#C97344"/>' +
+            '<stop offset="0%" stop-color="#FFF0E3"/><stop offset="45%" stop-color="#F7B787"/><stop offset="82%" stop-color="#D98254"/><stop offset="100%" stop-color="#9A4E2A"/>' +
           '</radialGradient>' +
           '<linearGradient id="' + px + 'Suit" x1="12%" y1="0%" x2="88%" y2="100%">' +
-            '<stop offset="0%" stop-color="' + nc.s1 + '"/><stop offset="50%" stop-color="' + nc.s2 + '"/><stop offset="100%" stop-color="' + nc.s3 + '"/>' +
+            '<stop offset="0%" stop-color="' + nc.s1 + '"/><stop offset="45%" stop-color="' + nc.s2 + '"/><stop offset="88%" stop-color="' + nc.s3 + '"/><stop offset="100%" stop-color="' + nc.p3 + '"/>' +
           '</linearGradient>' +
           '<linearGradient id="' + px + 'Pant" x1="20%" y1="0%" x2="80%" y2="100%">' +
             '<stop offset="0%" stop-color="' + nc.p1 + '"/><stop offset="55%" stop-color="' + nc.p2 + '"/><stop offset="100%" stop-color="' + nc.p3 + '"/>' +
@@ -41752,6 +41899,7 @@
           '<circle cx="68.8" cy="35.8" r="3.6" fill="url(#' + px + 'Skin3D)"/>' +
           '<rect x="68" y="25.5" width="3.6" height="10.5" rx="1.5" transform="rotate(15 69 30.5)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.8"/>' +
           '<circle cx="72.4" cy="22.4" r="5.2" fill="url(#' + px + 'Mic)" stroke="#FFFBEB" stroke-width="1.1"/>' +
+          '<ellipse cx="70.9" cy="20.7" rx="1.8" ry="1.05" transform="rotate(-25 70.9 20.7)" fill="#FFFFFF" opacity="0.82"/>' +
         '</g>' +
         shovelMarkup +
       '</svg>';
@@ -41761,8 +41909,8 @@
       var px = idPrefix || "stcp";
       return '<svg class="stacy-3d-rig overflow-visible" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">' +
         '<defs>' +
-          '<radialGradient id="' + px + 'Skin" cx="40%" cy="32%" r="68%">' +
-            '<stop offset="0%" stop-color="#FFE4CC"/><stop offset="60%" stop-color="#F6BA8E"/><stop offset="100%" stop-color="#C97C4E"/>' +
+          '<radialGradient id="' + px + 'Skin" cx="38%" cy="32%" r="68%">' +
+            '<stop offset="0%" stop-color="#FFF0E3"/><stop offset="45%" stop-color="#F6BA8E"/><stop offset="82%" stop-color="#D98254"/><stop offset="100%" stop-color="#9A4E2A"/>' +
           '</radialGradient>' +
           '<linearGradient id="' + px + 'Hair" x1="0%" y1="0%" x2="100%" y2="100%">' +
             '<stop offset="0%" stop-color="#FEF9C3"/><stop offset="45%" stop-color="#FACC15"/><stop offset="100%" stop-color="#B45309"/>' +
@@ -41813,7 +41961,11 @@
             '<path d="M34 17 L20 12 L25 18 L18 22 L33 20 Z" fill="#EC4899" stroke="#FDE047" stroke-width="0.65" stroke-linejoin="round"/>' +
           '</g>' +
           '<rect x="44.5" y="38" width="7" height="8" fill="url(#' + px + 'Skin)"/>' +
+          '<ellipse cx="48" cy="40" rx="4.8" ry="2.1" fill="#7C2D12" opacity="0.3"/>' +
           '<circle cx="48" cy="27" r="11.8" fill="url(#' + px + 'Skin)"/>' +
+          '<ellipse cx="45.5" cy="19.5" rx="4.5" ry="1.9" fill="#FFF7ED" opacity="0.34"/>' +
+          '<ellipse cx="41" cy="30" rx="2.8" ry="1.7" fill="#FB7185" opacity="0.42"/>' +
+          '<ellipse cx="55" cy="30" rx="2.8" ry="1.7" fill="#FB7185" opacity="0.42"/>' +
           '<g class="stacy-hair-crown">' +
             '<path d="M33 26 C27 20, 26 11, 33 7 C35 3, 41 2, 46 5 C51 2, 57 4, 59 9 C64 11, 65 17, 61 21 C59 17, 54 15, 48 16 C42 15, 37 19, 36 27 Z" fill="url(#' + px + 'Hair)" stroke="#92400E" stroke-width="0.7" stroke-linejoin="round"/>' +
             '<path d="M32 16 L24 12 L31 11 L26 6 L36 8 L39 3 L45 7 L51 3 L54 8 L62 7 L58 13 L65 14 L58 18" fill="url(#' + px + 'Hair)" stroke="#A16207" stroke-width="0.6" stroke-linejoin="round"/>' +
@@ -43794,33 +43946,52 @@
       var bodyParts = buildHumanOutfitBodyMarkup(palette, outfit);
       var propMarkup = bodyParts.propOverride || (palette.prop === "mic"
         ? '<rect x="52" y="29" width="3" height="9" rx="1.2" transform="rotate(14 53 33)" fill="#1E293B" stroke="#CBD5E1" stroke-width="0.7"/>' +
-          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>'
+          '<circle cx="55.2" cy="26.2" r="3.8" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.9"/>' +
+          '<ellipse cx="54.1" cy="25" rx="1.35" ry="0.8" transform="rotate(-24 54.1 25)" fill="#FFFFFF" opacity="0.85"/>'
         : '<line x1="53" y1="36" x2="57" y2="23" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>' +
-          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>');
+          '<polygon points="57.2,17.5 58.6,21.2 62.5,21.2 59.4,23.5 60.5,27.2 57.2,24.9 53.9,27.2 55,23.5 51.9,21.2 55.8,21.2" fill="#FACC15" stroke="#FFFBEB" stroke-width="0.8"/>' +
+          '<circle cx="56.5" cy="21.5" r="1.1" fill="#FFFFFF" opacity="0.85"/>');
       var badgeSvg = (!outfit.outfitId && outfit.chestBadge)
         ? '<text x="32" y="48.5" text-anchor="middle" fill="' + outfit.stripeColor + '" font-size="6.4" font-weight="900" font-family="sans-serif">' + outfit.chestBadge + '</text>'
         : '';
       return '<svg class="' + (sizeClass || "w-10 h-14 sm:w-11 sm:h-14 overflow-visible mx-auto") + '" viewBox="0 0 64 84" fill="none" xmlns="http://www.w3.org/2000/svg">' +
-        bodyParts.capeBack +
-        '<path d="M26 57 L22 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
-        bodyParts.legBackExtra +
-        '<ellipse cx="23.5" cy="77.8" rx="5.5" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
-        '<path d="M37 57 L41 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
-        bodyParts.legFrontExtra +
-        '<ellipse cx="43.5" cy="77.8" rx="5.6" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
-        '<rect x="27" y="31" width="10" height="7" fill="' + palette.skin + '"/>' +
-        bodyParts.torsoMarkup +
-        bodyParts.extraDetail +
-        badgeSvg +
-        (bodyParts.hideBelt ? '' : '<rect x="20.5" y="52" width="23" height="3.2" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.7"/>') +
-        (bodyParts.hideBelt ? '' : '<rect x="29.5" y="51.2" width="5" height="4.8" rx="1" fill="' + outfit.gem + '" stroke="#FFFFFF" stroke-width="0.8"/>') +
-        '<path d="M20 40 C15.5 42.5, 13.5 39.5, 12 36" stroke="' + bodyParts.armStrokeL + '" stroke-width="5.4" stroke-linecap="round"/>' +
-        '<circle cx="11.5" cy="35" r="3.1" fill="' + palette.skin + '"/>' +
-        '<path d="M44 40 C48.5 41.5, 51.5 38.5, 53.5 34.5" stroke="' + bodyParts.armStrokeR + '" stroke-width="5.4" stroke-linecap="round"/>' +
-        '<circle cx="54" cy="34" r="3.2" fill="' + palette.skin + '"/>' +
-        propMarkup +
-        '<g transform="translate(32, 23) scale(1.14) translate(-32, -26)">' +
-          headMarkup +
+        '<ellipse class="char-4d-shadow" cx="32" cy="80.8" rx="17" ry="3.2" fill="#020617"/>' +
+        '<g class="char-4d-breathe">' +
+          bodyParts.capeBack +
+          '<path d="M26 57 L22 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
+          '<path d="M25.4 57 L21.7 75.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/>' +
+          bodyParts.legBackExtra +
+          '<ellipse cx="23.5" cy="77.8" rx="5.5" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
+          '<ellipse cx="22.4" cy="76.9" rx="2.2" ry="0.9" fill="#FFFFFF" opacity="0.45"/>' +
+          '<path d="M37 57 L41 76" stroke="' + bodyParts.legLowerStroke + '" stroke-width="6.2" stroke-linecap="round"/>' +
+          '<path d="M36.5 57 L40.2 75.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/>' +
+          bodyParts.legFrontExtra +
+          '<ellipse cx="43.5" cy="77.8" rx="5.6" ry="2.8" fill="' + outfit.shoe + '" stroke="#FFFBEB" stroke-width="0.8"/>' +
+          '<ellipse cx="42.4" cy="76.9" rx="2.2" ry="0.9" fill="#FFFFFF" opacity="0.45"/>' +
+          '<rect x="27" y="31" width="10" height="7" fill="' + palette.skin + '"/>' +
+          '<ellipse cx="32" cy="34.2" rx="5.4" ry="2.2" fill="#7C2D12" opacity="0.32"/>' +
+          bodyParts.torsoMarkup +
+          '<path d="M22.2 38.5 C21.5 45, 21.8 50, 22.6 53" stroke="#FEF08A" stroke-width="1.15" stroke-linecap="round" opacity="0.38"/>' +
+          bodyParts.extraDetail +
+          badgeSvg +
+          (bodyParts.hideBelt ? '' : '<rect x="20.5" y="52" width="23" height="3.2" rx="1.2" fill="' + outfit.beltColor + '" stroke="#FFFBEB" stroke-width="0.7"/>') +
+          (bodyParts.hideBelt ? '' : '<rect x="29.5" y="51.2" width="5" height="4.8" rx="1" fill="' + outfit.gem + '" stroke="#FFFFFF" stroke-width="0.8"/>') +
+          '<g class="char-4d-arm-l">' +
+            '<path d="M20 40 C15.5 42.5, 13.5 39.5, 12 36" stroke="' + bodyParts.armStrokeL + '" stroke-width="5.4" stroke-linecap="round"/>' +
+            '<circle cx="11.5" cy="35" r="3.1" fill="' + palette.skin + '"/>' +
+            '<ellipse cx="10.8" cy="34.2" rx="1.1" ry="0.75" fill="#FFF7ED" opacity="0.58"/>' +
+          '</g>' +
+          '<g class="char-4d-arm-r">' +
+            '<path d="M44 40 C48.5 41.5, 51.5 38.5, 53.5 34.5" stroke="' + bodyParts.armStrokeR + '" stroke-width="5.4" stroke-linecap="round"/>' +
+            '<circle cx="54" cy="34" r="3.2" fill="' + palette.skin + '"/>' +
+            '<ellipse cx="53.3" cy="33.2" rx="1.1" ry="0.75" fill="#FFF7ED" opacity="0.58"/>' +
+            propMarkup +
+          '</g>' +
+          '<g class="char-4d-head">' +
+            '<g transform="translate(32, 23) scale(1.14) translate(-32, -26)">' +
+              headMarkup +
+            '</g>' +
+          '</g>' +
         '</g>' +
       '</svg>';
     }
@@ -44243,6 +44414,55 @@
         var dx = e.changedTouches[0].clientX - sx;
         sx = null;
         if (Math.abs(dx) > 30) stepWelcomeCharCarousel(dx < 0 ? 1 : -1);
+      }, { passive: true });
+
+      // 4D Interactive Pointer Parallax & Reactive Stage Spotlight
+      var activeCard = null;
+      function resetCard4D(card) {
+        if (!card) return;
+        card.removeAttribute("data-4d-active");
+        card.style.removeProperty("--mx");
+        card.style.removeProperty("--my");
+        card.style.removeProperty("--char-rx");
+        card.style.removeProperty("--char-ry");
+        card.style.removeProperty("--char-sx");
+        card.style.removeProperty("--char-sy");
+        card.style.removeProperty("--glare-op");
+      }
+      stage.addEventListener("pointermove", function(e) {
+        if (e.pointerType === "touch") return;
+        var card = e.target && e.target.closest ? e.target.closest(".welcome-char-card") : null;
+        if (activeCard && activeCard !== card) resetCard4D(activeCard);
+        activeCard = card;
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        var nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        var ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        var rx = ((0.5 - ny) * 24).toFixed(1) + "deg";
+        var ry = ((nx - 0.5) * 32).toFixed(1) + "deg";
+        var sxOff = ((0.5 - nx) * 14).toFixed(1) + "px";
+        var syOff = (8 + (0.5 - ny) * 8).toFixed(1) + "px";
+        card.setAttribute("data-4d-active", "1");
+        card.style.setProperty("--mx", (nx * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (ny * 100).toFixed(1) + "%");
+        card.style.setProperty("--char-rx", rx);
+        card.style.setProperty("--char-ry", ry);
+        card.style.setProperty("--char-sx", sxOff);
+        card.style.setProperty("--char-sy", syOff);
+        card.style.setProperty("--glare-op", "0.85");
+      }, { passive: true });
+      stage.addEventListener("pointerleave", function() {
+        if (activeCard) {
+          resetCard4D(activeCard);
+          activeCard = null;
+        }
+      }, { passive: true });
+      stage.addEventListener("pointercancel", function() {
+        if (activeCard) {
+          resetCard4D(activeCard);
+          activeCard = null;
+        }
       }, { passive: true });
     }
 
