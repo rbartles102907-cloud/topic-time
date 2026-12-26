@@ -11491,7 +11491,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-amber-400/25">
-        <button type="button" onclick="closeMazarooPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
+        <button type="button" onclick="closeMazarooPassPlayModal(); if(typeof openGameDetailModal==='function')openGameDetailModal('mazaroo', false);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
           <i class="fa-solid fa-users"></i> <span id="mazaroo-pass-players-label">Players &amp; Setup</span>
         </button>
         <button type="button" onclick="resetMazarooFullGame()" class="btn-3d-metallic-red min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
@@ -11561,7 +11561,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cyan-400/25">
-        <button type="button" onclick="closeBouncarooPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
+        <button type="button" onclick="closeBouncarooPassPlayModal(); if(typeof openGameDetailModal==='function')openGameDetailModal('bouncaroo', false);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
           <i class="fa-solid fa-users"></i> <span id="bouncaroo-pass-players-label">Players &amp; Setup</span>
         </button>
         <button type="button" onclick="closeBouncarooPassPlayModal()" class="btn-3d-metallic-slate min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation">
@@ -11628,7 +11628,7 @@
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-cyan-400/25">
-        <button type="button" onclick="closeUniversalPassPlayModal(); openScoresModal(true);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
+        <button type="button" onclick="var _ugk=(typeof universalPassActiveGame!=='undefined' && universalPassActiveGame) ? universalPassActiveGame : 'topicaroo'; closeUniversalPassPlayModal(); if(typeof openGameDetailModal==='function')openGameDetailModal(_ugk, false);" class="btn-3d-metallic-blue min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation flex items-center gap-1.5">
           <i class="fa-solid fa-users"></i> <span id="universal-pass-players-label">Players &amp; Setup</span>
         </button>
         <button type="button" onclick="closeUniversalPassPlayModal()" class="btn-3d-metallic-slate min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-black cursor-pointer select-none touch-manipulation">
@@ -11996,6 +11996,11 @@
           <button id="celebration-knockaroo-btn" type="button" onclick="handleWinnerModalPlayKnockaroo()" class="btn-3d-metallic-amber w-full sm:w-auto py-2 px-3.5 rounded-xl font-black text-xs cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 select-none">
             <span>🚪</span>
             <span id="celebration-knockaroo-label">Play Knockaboom! (Level Up)</span>
+          </button>
+
+          <button id="celebration-back-origin-btn" type="button" onclick="closeWinnerCelebrationModal(true); returnFromKnockarooBonusRound();" class="hidden btn-3d-metallic-blue w-full sm:w-auto py-2 px-4 rounded-xl font-black text-xs cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 select-none ring-2 ring-cyan-300/70">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span id="celebration-back-origin-label">Back to Game</span>
           </button>
 
           <button id="celebration-share-btn" type="button" onclick="shareFlipChatPlay()" class="btn-3d-metallic-purple w-full sm:w-auto py-2 px-4 rounded-xl font-black text-xs cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 select-none">
@@ -33559,11 +33564,11 @@
       if (Array.isArray(tSource) && tSource.length > 0) {
         roster = tSource.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
           var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : (idx % 15);
-          return { name: String(p.name || ("Player " + (idx + 1))), uid: p.uid || "", characterIdx: cIdx, outfitId: p.outfitId || "casual", lives: 3 };
+          return { name: String(p.name || ("Player " + (idx + 1))), uid: p.uid || "", characterIdx: cIdx, outfitId: p.outfitId || "casual", lives: 3, round: 1, done: false };
         });
       }
       if (roster.length === 0) {
-        roster = [{ name: "Player 1", uid: "", characterIdx: (typeof chillPlayerCharacterIdx === "number" ? chillPlayerCharacterIdx : 0), outfitId: "casual", lives: 3 }];
+        roster = [{ name: "Player 1", uid: "", characterIdx: (typeof chillPlayerCharacterIdx === "number" ? chillPlayerCharacterIdx : 0), outfitId: "casual", lives: 3, round: 1, done: false }];
       }
       return roster;
     }
@@ -33895,6 +33900,7 @@
       if (fromNewGame) {
         droparooState.currentTurnIdx = 0;
         droparooState.lives = 3;
+        droparooState.players.forEach(function(pl) { pl.lives = 3; pl.round = 1; pl.done = false; });
         if (!gameState.enabled) {
           droparooState.chillRound = 1;
         }
@@ -33903,7 +33909,8 @@
       }
       var activeR = droparooState.players[droparooState.currentTurnIdx];
       if (activeR) {
-        if (fromNewGame || typeof activeR.lives !== "number" || activeR.lives <= 0) activeR.lives = 3;
+        if (fromNewGame || typeof activeR.lives !== "number") activeR.lives = 3;
+        if (typeof activeR.round !== "number" || activeR.round < 1) activeR.round = 1;
         droparooState.lives = activeR.lives;
       }
       if (fromNewGame || !gameState.enabled) {
@@ -33911,7 +33918,7 @@
       } else {
         droparooState.turnScore = 0;
       }
-      var rNum = gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1);
+      var rNum = gameState.enabled ? (activeR ? activeR.round : (gameState.currentRound || 1)) : (droparooState.chillRound || 1);
       buildDroparooRound(rNum);
       updateDroparooHudUI();
       drawDroparooCanvas();
@@ -33948,8 +33955,8 @@
       var scoreEl = document.getElementById("droparoo-score-badge");
       var statsEl = document.getElementById("droparoo-stats-badge");
       var pwrEl = document.getElementById("droparoo-power-badge");
-      var curP = droparooState.players[droparooState.currentTurnIdx] || { name: "Player 1" };
-      var rNum = gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1);
+      var curP = droparooState.players[droparooState.currentTurnIdx] || { name: "Player 1", round: 1 };
+      var rNum = gameState.enabled ? (curP.round || gameState.currentRound || 1) : (droparooState.chillRound || 1);
       var rMax = gameState.enabled ? (gameState.totalRounds || 100) : 100;
       if (turnEl) turnEl.textContent = "🏃 " + curP.name;
       if (roundEl) roundEl.textContent = "R" + rNum + "/" + rMax;
@@ -33983,9 +33990,10 @@
     }
 
     function finishDroparooAttempt(rescued) {
-      var rNum = gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1);
-      var rescueBonus = rescued ? (10000 + (rNum - 1) * 5000) : 0;
       var curP = droparooState.players[droparooState.currentTurnIdx];
+      var rMax = gameState.enabled ? (gameState.totalRounds || 100) : 100;
+      var rNum = gameState.enabled ? (curP ? (curP.round || 1) : (gameState.currentRound || 1)) : (droparooState.chillRound || 1);
+      var rescueBonus = rescued ? (10000 + (rNum - 1) * 5000) : 0;
       if (rescued) {
         droparooState.turnScore += rescueBonus;
         droparooState.lives = (Number(droparooState.lives) || 0) + 1;
@@ -33997,16 +34005,14 @@
       saveDroparooStats(droparooState.distanceMeters, droparooState.turnScore);
       updateDroparooHudUI();
 
-      // If player fell/lost a life but still has lives remaining, respawn on current round!
-      if (!rescued && droparooState.lives > 0) {
-        buildDroparooRound(rNum);
-        droparooState.popups.push({ x: DROPAROO_CW / 2, y: 340, text: "❤️ " + droparooState.lives + " " + (droparooState.lives === 1 ? "LIFE" : "LIVES") + " LEFT!", color: "#fda4af", life: 1.6, vy: -26 });
-        updateDroparooHudUI();
-        return;
-      }
-
       if (!gameState.enabled) {
-        // Chill Mode: if rescued, pause and offer Continue or Leave Game; if out of lives (0), reset to Round 1 with 3 lives remembering stats!
+        // Chill Mode: respawn on current round if lives > 0; pause on rescued; reset to R1 on 0 lives
+        if (!rescued && droparooState.lives > 0) {
+          buildDroparooRound(rNum);
+          droparooState.popups.push({ x: DROPAROO_CW / 2, y: 340, text: "❤️ " + droparooState.lives + " " + (droparooState.lives === 1 ? "LIFE" : "LIVES") + " LEFT!", color: "#fda4af", life: 1.6, vy: -26 });
+          updateDroparooHudUI();
+          return;
+        }
         if (rescued) {
           droparooState.phase = "paused_win";
           stopDroparooLoop();
@@ -34039,8 +34045,10 @@
         return;
       }
 
-      // Game Mode / Online Mode: award turn points to current player and advance turn or round!
+      // Game Mode / Online Mode: Classic Arcade Life-Based Turn Logic!
+      // Bank points earned on this attempt
       var earned = Math.round(Number(droparooState.turnScore) || 0);
+      droparooState.turnScore = 0;
       if (curP && earned > 0 && Array.isArray(sessionScores)) {
         var found = sessionScores.find(function(sp) {
           return sp && ((curP.uid && sp.uid === curP.uid) || String(sp.name || "").trim().toLowerCase() === String(curP.name || "").trim().toLowerCase());
@@ -34049,24 +34057,65 @@
         try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
         if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
       }
-      if (droparooState.currentTurnIdx + 1 < droparooState.players.length) {
-        droparooState.currentTurnIdx += 1;
-        var nextP = droparooState.players[droparooState.currentTurnIdx];
-        if (nextP && (typeof nextP.lives !== "number" || nextP.lives <= 0)) nextP.lives = 3;
-        droparooState.lives = nextP ? nextP.lives : 3;
-        droparooState.turnScore = 0;
-        buildDroparooRound(gameState.currentRound || 1);
+
+      // If current player cleared their level, they stay active and advance straight to their next level!
+      if (rescued) {
+        if (curP) curP.round = (curP.round || 1) + 1;
+        if (!curP || curP.round <= rMax) {
+          var nextLvl = curP ? curP.round : (rNum + 1);
+          buildDroparooRound(nextLvl);
+          droparooState.popups.push({ x: DROPAROO_CW / 2, y: 340, text: "❤️ +1 LIFE! LEVEL " + nextLvl, color: "#34d399", life: 1.8, vy: -26 });
+          updateDroparooHudUI();
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooNextLevel");
+          return;
+        }
+        if (curP) curP.done = true;
+      } else {
+        // Player died -> if 0 lives left, mark done!
+        if (curP && curP.lives <= 0) curP.done = true;
+      }
+
+      // Find next player with remaining lives (wrapping around roster)
+      var pLen = droparooState.players.length;
+      var nextIdx = -1;
+      for (var off = 1; off <= pLen; off++) {
+        var candIdx = (droparooState.currentTurnIdx + off) % pLen;
+        var candP = droparooState.players[candIdx];
+        if (candP && !candP.done && candP.lives > 0 && (candP.round || 1) <= rMax) {
+          nextIdx = candIdx;
+          break;
+        }
+      }
+
+      if (nextIdx === -1) {
+        // All players have used up their lives or finished all rounds -> end match & show winner!
+        droparooState.phase = "round_done";
+        stopDroparooLoop();
+        if (gameState.enabled) gameState.currentRound = gameState.totalRounds || 1;
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooRoundDone");
+        if (typeof completeCurrentRound === "function") completeCurrentRound();
+        return;
+      }
+
+      if (nextIdx === droparooState.currentTurnIdx) {
+        // All other players already ran out of lives -> solo survivor continues directly without Pass-and-Play modal!
+        var stayRound = curP ? (curP.round || 1) : rNum;
+        buildDroparooRound(stayRound);
+        droparooState.popups.push({ x: DROPAROO_CW / 2, y: 340, text: "❤️ " + droparooState.lives + " " + (droparooState.lives === 1 ? "LIFE" : "LIVES") + " LEFT!", color: "#fda4af", life: 1.6, vy: -26 });
+        updateDroparooHudUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooContinueSolo");
+      } else {
+        // Pass turn to the next living player!
+        droparooState.currentTurnIdx = nextIdx;
+        var nextP = droparooState.players[nextIdx];
+        droparooState.lives = nextP.lives;
+        buildDroparooRound(nextP.round || 1);
         updateDroparooHudUI();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooNextTurn");
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
           openUniversalPassPlayModal("droparoo");
         }
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
-      } else {
-        droparooState.phase = "round_done";
-        stopDroparooLoop();
-        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooRoundDone");
-        if (typeof completeCurrentRound === "function") completeCurrentRound();
       }
     }
 
@@ -35654,42 +35703,127 @@
         ctx.restore();
       });
 
-      // 11. Theme Creatures & Pit Below (Volcano Fire / Beach Ocean + Shark / Arctic Ice + Polar Bear / Jungle / Cyber / Candy)
+      // 11. Theme Creatures & Pit Below (Full Leaping Shark, Polar Bear, Swamp Croc, Cyber Drone, Gummy Monster)
       droparooState.themeHazards.forEach(function(hz) {
         var hyScreen = (hz.type === "drone") ? (hz.y + sy) : hz.y;
         ctx.save();
         ctx.translate(hz.x, hyScreen);
         ctx.scale(hz.vx >= 0 ? 1 : -1, 1);
+        if (hz.jumping && hz.type !== "drone") {
+          var arcTilt = Math.max(-0.85, Math.min(0.85, Math.atan2(hz.vy, Math.max(40, Math.abs(hz.vx))) * 0.65));
+          ctx.rotate(arcTilt);
+        }
         if (hz.type === "shark") {
-          // Shark dorsal fin + body when jumping!
-          ctx.fillStyle = "#475569";
-          ctx.strokeStyle = "#cbd5e1";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(-16, 4); ctx.quadraticCurveTo(0, -14, 18, 2); ctx.quadraticCurveTo(0, 14, -16, 4);
-          ctx.fill(); ctx.stroke();
-          // Dorsal fin
-          ctx.fillStyle = "#334155";
-          ctx.beginPath();
-          ctx.moveTo(-4, -5); ctx.lineTo(-9, -18); ctx.lineTo(4, -6); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          // Jaws & eye
-          ctx.fillStyle = "#ffffff";
-          ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(15, 0); ctx.lineTo(11, 6); ctx.closePath(); ctx.fill();
-          ctx.fillStyle = "#0f172a"; ctx.fillRect(9, -3, 2.5, 2.5);
+          if (!hz.jumping) {
+            // Cruising dorsal fin above water surface
+            ctx.fillStyle = "#334155";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-10, 6); ctx.quadraticCurveTo(-4, -14, 2, -18); ctx.quadraticCurveTo(5, -4, 12, 6); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+          } else {
+            // Full jumping 3D-shaded Shark!
+            // Forked tail fin
+            ctx.fillStyle = "#334155";
+            ctx.strokeStyle = "#cbd5e1";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(-22, 0); ctx.lineTo(-34, -13); ctx.lineTo(-28, 0); ctx.lineTo(-34, 12); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Dorsal fin
+            ctx.beginPath();
+            ctx.moveTo(-4, -9); ctx.quadraticCurveTo(-10, -24, -14, -22); ctx.quadraticCurveTo(-8, -11, 5, -9); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Streamlined shark body (slate back + white belly)
+            var shGrad = ctx.createLinearGradient(0, -14, 0, 14);
+            shGrad.addColorStop(0, "#334155");
+            shGrad.addColorStop(0.55, "#64748b");
+            shGrad.addColorStop(0.65, "#f8fafc");
+            shGrad.addColorStop(1, "#e2e8f0");
+            ctx.fillStyle = shGrad;
+            ctx.beginPath();
+            ctx.moveTo(-24, 0);
+            ctx.quadraticCurveTo(-4, -17, 26, -2);
+            ctx.lineTo(15, 3);
+            ctx.lineTo(23, 8);
+            ctx.quadraticCurveTo(-2, 16, -24, 0);
+            ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Pectoral fin
+            ctx.fillStyle = "#475569";
+            ctx.beginPath();
+            ctx.moveTo(-2, 5); ctx.lineTo(-12, 16); ctx.lineTo(4, 9); ctx.closePath();
+            ctx.fill(); ctx.stroke();
+            // Open toothy jaws + gills + fierce eye
+            ctx.fillStyle = "#991b1b";
+            ctx.beginPath();
+            ctx.moveTo(14, 3); ctx.lineTo(25, -1); ctx.lineTo(22, 7); ctx.closePath();
+            ctx.fill();
+            ctx.fillStyle = "#ffffff";
+            for (var ti = 0; ti < 3; ti++) {
+              ctx.beginPath();
+              ctx.moveTo(16 + ti * 3, 2); ctx.lineTo(17.5 + ti * 3, 5); ctx.lineTo(19 + ti * 3, 2);
+              ctx.fill();
+            }
+            ctx.strokeStyle = "#1e293b";
+            ctx.lineWidth = 1.2;
+            for (var gi = 0; gi < 3; gi++) {
+              ctx.beginPath(); ctx.moveTo(4 - gi * 3, -3); ctx.lineTo(3 - gi * 3, 3); ctx.stroke();
+            }
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath(); ctx.arc(15, -4, 2.2, 0, Math.PI * 2); ctx.fill();
+          }
         } else if (hz.type === "polar_bear") {
-          ctx.fillStyle = "#f8fafc";
-          ctx.strokeStyle = "#bae6fd";
+          // Full sculpted Polar Bear with ears, snout & leaping paws!
+          var pbGrad = ctx.createLinearGradient(0, -16, 0, 16);
+          pbGrad.addColorStop(0, "#ffffff");
+          pbGrad.addColorStop(1, "#cbd5e1");
+          ctx.fillStyle = pbGrad;
+          ctx.strokeStyle = "#7dd3fc";
           ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.roundRect(-14, -10, 26, 18, 8); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(12, -5, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#0f172a"; ctx.fillRect(14, -7, 2.5, 2.5); ctx.fillRect(18, -4, 3, 2.5);
+          // Back & front legs/paws
+          ctx.beginPath(); ctx.roundRect(-18, 4, 9, 13, 4); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(7, 4, 9, 13, 4); ctx.fill(); ctx.stroke();
+          // Torso
+          ctx.beginPath(); ctx.roundRect(-20, -12, 34, 22, 10); ctx.fill(); ctx.stroke();
+          // Tail
+          ctx.beginPath(); ctx.arc(-21, -4, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          // Head, round ears & snout
+          ctx.beginPath(); ctx.arc(15, -7, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(10, -16, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(19, -8, 9, 7, 3); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(17, -10, 2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(27, -6, 2.2, 0, Math.PI * 2); ctx.fill();
         } else if (hz.type === "croc") {
-          ctx.fillStyle = "#16a34a";
+          // Full Swamp Crocodile with ridged tail, clawed legs & snapping toothy jaws!
+          ctx.fillStyle = "#15803d";
           ctx.strokeStyle = "#bef264";
           ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.roundRect(-16, -6, 32, 12, 5); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#fde047"; ctx.fillRect(9, -4, 2.5, 2.5);
+          // Ridged tail
+          ctx.beginPath();
+          ctx.moveTo(-16, 0); ctx.lineTo(-34, -4); ctx.lineTo(-28, 5); ctx.lineTo(-16, 6); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          // Clawed legs
+          ctx.beginPath(); ctx.roundRect(-13, 5, 7, 10, 3); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(5, 5, 7, 10, 3); ctx.fill(); ctx.stroke();
+          // Body + scutes
+          ctx.beginPath(); ctx.roundRect(-18, -7, 32, 15, 6); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#365314";
+          for (var sci = -14; sci <= 8; sci += 7) {
+            ctx.beginPath(); ctx.moveTo(sci, -7); ctx.lineTo(sci + 3, -12); ctx.lineTo(sci + 6, -7); ctx.fill();
+          }
+          // Open snapping jaws + teeth + yellow eye
+          ctx.fillStyle = "#16a34a";
+          ctx.beginPath(); ctx.roundRect(10, -8, 18, 7, 3); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(10, 1, 16, 6, 3); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          for (var cti = 13; cti <= 23; cti += 4) {
+            ctx.fillRect(cti, -1, 2, 3);
+          }
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath(); ctx.arc(13, -7, 2.4, 0, Math.PI * 2); ctx.fill();
         } else if (hz.type === "drone") {
           ctx.fillStyle = "#e879f9";
           ctx.strokeStyle = "#38bdf8";
@@ -35697,10 +35831,23 @@
           ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
         } else {
-          ctx.fillStyle = "#f43f5e";
+          // Full Bouncing Candy Gummy Bear/Monster!
+          var gmGrad = ctx.createRadialGradient(-4, -6, 2, 0, 0, 18);
+          gmGrad.addColorStop(0, "#fda4af");
+          gmGrad.addColorStop(0.55, "#f43f5e");
+          gmGrad.addColorStop(1, "#9f1239");
+          ctx.fillStyle = gmGrad;
           ctx.strokeStyle = "#fbcfe8";
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(-7, -14, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(7, -14, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(-12, -13, 24, 26, 10); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.arc(-4, -5, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(4, -5, 2.5, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(-3.5, -5, 1.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(4.5, -5, 1.2, 0, Math.PI * 2); ctx.fill();
         }
         ctx.restore();
       });
@@ -35844,38 +35991,56 @@
     }
 
     function droparooJoystickPointer(evt, mode) {
+      if (evt && evt.preventDefault) {
+        try { evt.preventDefault(); } catch (e) {}
+      }
       var pad = document.getElementById("droparoo-joystick-pad");
       var knob = document.getElementById("droparoo-joystick-knob");
       if (mode === "end") {
+        droparooState.joystickActive = false;
         droparooState.joystickX = 0;
         droparooState.joystickUpLatched = false;
-        if (knob) knob.style.transform = "translate(0px, 0px)";
+        if (knob) {
+          knob.style.transition = "transform 100ms ease-out";
+          knob.style.transform = "translate(0px, 0px)";
+        }
         return;
       }
-      if (!pad) return;
-      if (mode === "down" && evt.pointerId !== undefined && pad.setPointerCapture) {
-        try { pad.setPointerCapture(evt.pointerId); } catch (e) {}
+      if (mode === "move" && !droparooState.joystickActive) return;
+      if (mode === "down") {
+        droparooState.joystickActive = true;
+        if (pad && evt && evt.pointerId !== undefined && pad.setPointerCapture) {
+          try { pad.setPointerCapture(evt.pointerId); } catch (e) {}
+        }
+        if (knob) knob.style.transition = "none";
       }
+      if (!pad) return;
+      var pt = (evt && evt.touches && evt.touches.length > 0) ? evt.touches[0] : ((evt && evt.changedTouches && evt.changedTouches.length > 0) ? evt.changedTouches[0] : evt);
+      if (!pt || typeof pt.clientX !== "number") return;
       var rect = pad.getBoundingClientRect();
       var cx = rect.left + rect.width * 0.5;
       var cy = rect.top + rect.height * 0.5;
-      var maxX = Math.max(24, rect.width * 0.36);
-      var maxY = Math.max(18, rect.height * 0.32);
-      var rawDx = (evt.clientX - cx) / maxX;
-      var rawDy = (evt.clientY - cy) / maxY;
-      var mag = Math.hypot(rawDx, rawDy);
-      if (mag > 1) { rawDx /= mag; rawDy /= mag; }
-      droparooState.joystickX = (Math.abs(rawDx) > 0.14) ? rawDx : 0;
-      if (rawDy < -0.52) {
+      // Snappy 30px thumb throw for 100% speed, while knob visually glides across the pad
+      var steerMaxX = 30;
+      var steerMaxY = 22;
+      var rawDx = Math.max(-1, Math.min(1, (pt.clientX - cx) / steerMaxX));
+      var rawDy = Math.max(-1, Math.min(1, (pt.clientY - cy) / steerMaxY));
+      var absDx = Math.abs(rawDx);
+      droparooState.joystickX = (absDx > 0.08) ? ((rawDx > 0 ? 1 : -1) * Math.min(1, Math.pow(absDx, 0.72) * 1.1)) : 0;
+      if (rawDy < -0.45) {
         if (!droparooState.joystickUpLatched) {
           droparooState.jumpBuffer = 0.14;
           droparooState.joystickUpLatched = true;
         }
-      } else if (rawDy > -0.25) {
+      } else if (rawDy > -0.2) {
         droparooState.joystickUpLatched = false;
       }
       if (knob) {
-        knob.style.transform = "translate(" + Math.round(rawDx * maxX) + "px, " + Math.round(rawDy * maxY) + "px)";
+        var visMaxX = Math.max(32, rect.width * 0.34);
+        var visMaxY = 18;
+        var kx = Math.max(-visMaxX, Math.min(visMaxX, pt.clientX - cx));
+        var ky = Math.max(-visMaxY, Math.min(visMaxY, pt.clientY - cy));
+        knob.style.transform = "translate(" + Math.round(kx) + "px, " + Math.round(ky) + "px)";
       }
     }
 
@@ -35912,15 +36077,15 @@
         '<div class="w-full flex items-center justify-center">' +
           '<canvas id="droparoo-canvas-0" width="' + DROPAROO_CW + '" height="' + DROPAROO_CH + '" class="ballaroo-canvas-el w-full max-w-[390px] h-auto rounded-2xl border-2 border-indigo-500/50 shadow-inner bg-slate-950 touch-none select-none"></canvas>' +
         '</div>' +
-        '<div id="droparoo-controls-row" style="width:100%;max-width:390px;margin:0 auto;display:flex;align-items:stretch;gap:8px;flex-direction:' + rowFlexDir + ';" class="px-1">' +
-          '<div id="droparoo-joystick-pad" style="flex:2 1 0%;min-height:72px;height:72px;" onpointerdown="droparooJoystickPointer(event,\'down\');" onpointermove="if(event.buttons>0||event.pointerType===\'touch\')droparooJoystickPointer(event,\'move\');" onpointerup="droparooJoystickPointer(event,\'end\');" onpointercancel="droparooJoystickPointer(event,\'end\');" onlostpointercapture="droparooJoystickPointer(event,\'end\');" class="relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center touch-none select-none cursor-grab active:cursor-grabbing overflow-hidden">' +
+        '<div id="droparoo-controls-row" style="width:100%;max-width:390px;margin:0 auto;display:flex;align-items:stretch;gap:8px;touch-action:none;flex-direction:' + rowFlexDir + ';" class="px-1">' +
+          '<div id="droparoo-joystick-pad" style="flex:2 1 0%;min-height:72px;height:72px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" ontouchstart="droparooJoystickPointer(event,\'down\');" ontouchmove="droparooJoystickPointer(event,\'move\');" ontouchend="droparooJoystickPointer(event,\'end\');" ontouchcancel="droparooJoystickPointer(event,\'end\');" onpointerdown="droparooJoystickPointer(event,\'down\');" onpointermove="droparooJoystickPointer(event,\'move\');" onpointerup="droparooJoystickPointer(event,\'end\');" onpointercancel="droparooJoystickPointer(event,\'end\');" onlostpointercapture="droparooJoystickPointer(event,\'end\');" class="relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden">' +
             '<span class="absolute left-3 text-cyan-300/60 text-xs font-black pointer-events-none">◀</span>' +
             '<span class="absolute top-1 text-cyan-300/55 text-[10px] font-black pointer-events-none">▲ JUMP</span>' +
             '<span class="absolute right-3 text-cyan-300/60 text-xs font-black pointer-events-none">▶</span>' +
-            '<div id="droparoo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none transition-transform duration-75"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
+            '<div id="droparoo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
           '</div>' +
-          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;min-height:72px;height:72px;" onpointerdown="droparooState.jumpBuffer=0.14;" class="btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">⬆️ JUMP</button>' +
-          '<button type="button" id="droparoo-hand-swap-btn" style="width:38px;flex:0 0 38px;min-height:72px;height:72px;" onclick="toggleDroparooHandedness();" title="Swap Left/Right Handed Controls" class="rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none touch-manipulation flex items-center justify-center">⇄</button>' +
+          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;min-height:72px;height:72px;touch-action:manipulation;" ontouchstart="event.preventDefault();droparooState.jumpBuffer=0.14;" onpointerdown="droparooState.jumpBuffer=0.14;" class="btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">⬆️ JUMP</button>' +
+          '<button type="button" id="droparoo-hand-swap-btn" style="width:38px;flex:0 0 38px;min-height:72px;height:72px;touch-action:manipulation;" onclick="toggleDroparooHandedness();" title="Swap Left/Right Handed Controls" class="rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">⇄</button>' +
         '</div>' +
       '</div>';
     }
@@ -42186,7 +42351,7 @@
         backOriginBtn.classList.toggle("hidden", !hasReturnGame);
         if (hasReturnGame && backOriginLbl) {
           var nameMap = {
-            ballaroo: "Ballaroo!", baskaroo: "Baskaroo!", spinaroo: "Spinaroo!",
+            ballaroo: "Ballaroo!", droparoo: "Droparoo!", baskaroo: "Baskaroo!", spinaroo: "Spinaroo!",
             truearoo: "Truearoo!", mazaroo: "Mazaroo!", bouncaroo: "Bouncaroo!",
             puzzlaroo: "Puzzlaroo!", lingo: "Langafun", langafun: "Langafun", topicaroo: "Topicaroo"
           };
@@ -43391,6 +43556,20 @@
       if (knockarooBtn) {
         if (knockarooPlaying) knockarooBtn.classList.add("hidden");
         else knockarooBtn.classList.remove("hidden");
+      }
+      var backOriginModalBtn = document.getElementById("celebration-back-origin-btn");
+      var backOriginModalLbl = document.getElementById("celebration-back-origin-label");
+      if (backOriginModalBtn) {
+        var canReturnOrigin = Boolean(knockarooPlaying && typeof knockarooReturnGameKey === "string" && knockarooReturnGameKey && knockarooReturnGameKey !== "knockaroo");
+        backOriginModalBtn.classList.toggle("hidden", !canReturnOrigin);
+        if (canReturnOrigin && backOriginModalLbl) {
+          var originNames = {
+            ballaroo: "Ballaroo!", droparoo: "Droparoo!", baskaroo: "Baskaroo!", spinaroo: "Spinaroo!",
+            truearoo: "Truearoo!", mazaroo: "Mazaroo!", bouncaroo: "Bouncaroo!",
+            puzzlaroo: "Puzzlaroo!", lingo: "Langafun", langafun: "Langafun", topicaroo: "Topicaroo"
+          };
+          backOriginModalLbl.innerText = "Back to " + (originNames[knockarooReturnGameKey] || "Game");
+        }
       }
 
       if (useWideCompactLayout) {
@@ -46154,12 +46333,25 @@
     var knockarooReturnGameKey = "";
 
     function handleWinnerModalPlayKnockaroo() {
-      var originGameKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
+      var originGameKey = gameState.ballarooMode ? "ballaroo"
+        : (gameState.droparooMode ? "droparoo"
+        : (gameState.baskarooMode ? "baskaroo"
+        : (gameState.spinarooMode ? "spinaroo"
+        : (gameState.truearooMode ? "truearoo"
+        : (gameState.mazarooMode ? "mazaroo"
+        : (gameState.bouncarooMode ? "bouncaroo"
+        : (gameState.puzzlarooMode ? "puzzlaroo"
+        : (lingoState.enabled ? "lingo"
+        : ((typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo")))))))));
       if (originGameKey && originGameKey !== "knockaroo") {
         knockarooReturnGameKey = originGameKey;
       }
       var wasFinal = Boolean(pendingWinnerCelebrationData && pendingWinnerCelebrationData.isFinalRound);
       closeWinnerCelebrationModal(true);
+      if (gameState.droparooMode) {
+        gameState.droparooMode = false;
+        if (typeof stopDroparooLoop === "function") stopDroparooLoop();
+      }
       if (gameState.spinarooMode) {
         gameState.spinarooMode = false;
       }
@@ -46224,6 +46416,7 @@
       gameState.truearooMode = (rk === "truearoo");
       gameState.baskarooMode = (rk === "baskaroo");
       gameState.ballarooMode = (rk === "ballaroo");
+      gameState.droparooMode = (rk === "droparoo");
       gameState.rickarooMode = false;
       lingoState.enabled = (rk === "lingo" || rk === "langafun");
       saveLingoState();
@@ -46242,6 +46435,7 @@
       if (typeof updateTruearooModeCheckboxUI === "function") updateTruearooModeCheckboxUI();
       if (typeof updateBaskarooModeCheckboxUI === "function") updateBaskarooModeCheckboxUI();
       if (typeof updateBallarooModeCheckboxUI === "function") updateBallarooModeCheckboxUI();
+      if (typeof updateDroparooModeCheckboxUI === "function") updateDroparooModeCheckboxUI();
 
       if (rk === "truearoo" && typeof initTruearooRound === "function") {
         initTruearooRound(true, false);
@@ -46250,7 +46444,9 @@
       } else if (rk === "baskaroo" && typeof initBaskarooRound === "function") {
         initBaskarooRound(false);
       } else if (rk === "ballaroo" && typeof initBallarooRound === "function") {
-        initBallarooRound(false);
+        initBallarooRound(true);
+      } else if (rk === "droparoo" && typeof initDroparooRound === "function") {
+        initDroparooRound(true);
       } else if (rk === "mazaroo") {
         if (typeof initMazarooRoundTurnState === "function") initMazarooRoundTurnState();
         if (typeof initMazarooMazeDeal === "function") initMazarooMazeDeal(true);
