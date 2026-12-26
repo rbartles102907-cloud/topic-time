@@ -4021,6 +4021,15 @@
         font-size: 11px !important;
         line-height: 1.22 !important;
       }
+      .setup-card-parade-window {
+        height: 70px;
+      }
+      .setup-card-themed-wordmark {
+        min-height: 36px;
+      }
+      .setup-card-themed-wordmark svg {
+        max-height: 40px;
+      }
       .setup-card-activate-btn {
         min-height: 34px;
         padding: 0.3rem 0.45rem;
@@ -4051,6 +4060,15 @@
       flex-shrink: 0;
     }
     @media (min-width: 768px) and (min-height: 461px) {
+      .setup-card-parade-window {
+        height: 70px;
+      }
+      .setup-card-themed-wordmark {
+        min-height: 36px;
+      }
+      .setup-card-themed-wordmark svg {
+        max-height: 40px;
+      }
       .setup-card-activate-btn {
         min-height: 46px;
         padding: 0.5rem 0.65rem;
@@ -4471,7 +4489,7 @@
       position: relative;
       flex: 1 1 auto;
       min-width: 0;
-      height: 284px;
+      height: 292px;
       perspective: 1200px;
       -webkit-perspective: 1200px;
       transform-style: preserve-3d;
@@ -4515,21 +4533,29 @@
       position: absolute;
       left: 50%;
       width: var(--fliposel-ring-w, calc(var(--drum-radius, 260px) * 2));
-      height: var(--ring-h, 48px);
+      height: 48px;
       transform: translate3d(-50%, 0, 0);
       pointer-events: none;
     }
     @media (max-width: 767px) {
       .fliposel-ring-top,
       .fliposel-ring-bottom {
-        height: var(--ring-h, 32px);
+        height: 32px;
       }
+    }
+    html.vp-mobile-portrait .fliposel-ring-top,
+    html.vp-mobile-portrait .fliposel-ring-bottom {
+      height: 32px;
     }
     @media (max-height: 460px) and (orientation: landscape) {
       .fliposel-ring-top,
       .fliposel-ring-bottom {
-        height: var(--ring-h, 28px);
+        height: 28px;
       }
+    }
+    html.vp-mobile-landscape .fliposel-ring-top,
+    html.vp-mobile-landscape .fliposel-ring-bottom {
+      height: 28px;
     }
     .fliposel-ring-top {
       top: 2px;
@@ -4552,7 +4578,7 @@
       left: 50%;
       top: 50%;
       width: var(--card-w, min(146px, calc(46% - 8px))) !important;
-      height: 224px !important;
+      height: 248px !important;
       min-height: 0 !important;
       perspective: 1100px;
       -webkit-perspective: 1100px;
@@ -4587,10 +4613,19 @@
     }
     @media (min-width: 768px) {
       .welcome-game-fliposel-stage {
-        height: 318px;
+        height: 396px;
       }
       .welcome-game-flip-card {
-        height: 278px !important;
+        height: 356px !important;
+        min-height: 0 !important;
+      }
+    }
+    @media (max-height: 460px) and (orientation: landscape) {
+      .welcome-game-fliposel-stage {
+        height: 280px;
+      }
+      .welcome-game-flip-card {
+        height: 244px !important;
         min-height: 0 !important;
       }
     }
@@ -9397,7 +9432,63 @@
         </div>
       </div>
 
-      <!-- Moved Up: 3D Character Fliposel + Player Name Assignment (Right Under Trailer) -->
+      <!-- Welcome Game Fliposel Carousel (Directly Below Trailer & Above Character Selection) -->
+      <div id="welcome-game-fliposel-section" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/15 to-pink-500/10 border border-cyan-400/45 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span id="welcome-game-fliposel-title" class="text-[11px] font-black uppercase tracking-wider text-amber-200 flex items-center gap-1.5 text-left">
+            <i class="fa-solid fa-gamepad text-emerald-300 shrink-0"></i>
+            <span>Pick a Game to Play!</span>
+          </span>
+          <span id="welcome-game-pos-pill" class="px-2 py-0.5 rounded-full bg-indigo-600/90 border border-cyan-300/45 text-white text-[9.5px] font-black uppercase tracking-wider shrink-0">
+            1-2 of 9
+          </span>
+        </div>
+
+        <div class="setup-carousel-shell items-stretch">
+          <button type="button" id="welcome-game-prev-btn" onclick="stepWelcomeGameCarousel(-1)" aria-label="Scroll Games Left" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-chevron-left text-base text-amber-300"></i>
+            <span class="hub-mob-left-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Left</span>
+            <span id="welcome-game-prev-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1-2 of 9</span>
+            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
+          </button>
+          <div id="welcome-game-carousel-stage" class="welcome-game-fliposel-stage"></div>
+          <button type="button" id="welcome-game-next-btn" onclick="stepWelcomeGameCarousel(1)" aria-label="Scroll Games Right" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
+            <i class="fa-solid fa-chevron-right text-base text-amber-300"></i>
+            <span class="hub-mob-right-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Right</span>
+            <span id="welcome-game-next-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1-2 of 9</span>
+            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
+          </button>
+        </div>
+
+        <div class="flex sm:hidden items-center justify-between gap-2">
+          <button type="button" id="welcome-game-mob-prev" onclick="stepWelcomeGameCarousel(-1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
+            <i class="fa-solid fa-chevron-left text-amber-300"></i>
+            <span class="hub-mob-left-lbl">Scroll Left</span>
+          </button>
+          <span class="text-[8.5px] font-bold text-cyan-200/80 uppercase tracking-wider">Fliposel&copy;</span>
+          <button type="button" id="welcome-game-mob-next" onclick="stepWelcomeGameCarousel(1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
+            <span class="hub-mob-right-lbl">Scroll Right</span>
+            <i class="fa-solid fa-chevron-right text-amber-300"></i>
+          </button>
+        </div>
+
+        <div id="welcome-guest-prompt-box" class="hidden p-2.5 rounded-xl bg-amber-500/15 border-2 border-amber-300/85 text-left space-y-2 shadow-lg">
+          <p id="welcome-guest-prompt-text" class="text-[11px] font-extrabold text-amber-100 leading-snug">
+            <i class="fa-solid fa-user-astronaut text-amber-300 mr-1"></i>
+            Assign a character below first, or jump right in as <strong>Guestaroo 1</strong>!
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="focusWelcomeAssignFromPrompt()" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer select-none">
+              <i class="fa-solid fa-user-pen mr-1"></i><span id="welcome-guest-assign-btn-lbl">Assign Character</span>
+            </button>
+            <button type="button" onclick="playAsGuestarooFromWelcome()" class="btn-3d-metallic-emerald px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer select-none">
+              <i class="fa-solid fa-play mr-1"></i><span id="welcome-guest-play-btn-lbl">Play as Guestaroo 1</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Character Fliposel + Player Name Assignment -->
       <div id="welcome-char-section" class="p-2.5 sm:p-3 rounded-2xl bg-slate-950/75 border border-indigo-400/45 shadow-inner space-y-2">
         <div class="relative flex items-center justify-center gap-2 min-h-[24px]">
           <span id="welcome-pick-char-label" class="setup-card-3d-title !w-auto !text-xs sm:!text-sm uppercase tracking-wider flex items-center justify-center gap-1.5 text-center">
@@ -9464,62 +9555,6 @@
         </div>
         <div id="welcome-char-picked-note" class="text-[11px] font-bold text-emerald-300 min-h-[18px]">
           Player 1 Character Ready!
-        </div>
-      </div>
-
-      <!-- New: Welcome Game Fliposel Carousel Under Character Selection -->
-      <div id="welcome-game-fliposel-section" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-indigo-500/15 to-pink-500/10 border border-cyan-400/45 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span id="welcome-game-fliposel-title" class="text-[11px] font-black uppercase tracking-wider text-amber-200 flex items-center gap-1.5 text-left">
-            <i class="fa-solid fa-gamepad text-emerald-300 shrink-0"></i>
-            <span>Pick a Game to Play!</span>
-          </span>
-          <span id="welcome-game-pos-pill" class="px-2 py-0.5 rounded-full bg-indigo-600/90 border border-cyan-300/45 text-white text-[9.5px] font-black uppercase tracking-wider shrink-0">
-            1-2 of 9
-          </span>
-        </div>
-
-        <div class="setup-carousel-shell items-center">
-          <button type="button" id="welcome-game-prev-btn" onclick="stepWelcomeGameCarousel(-1)" aria-label="Scroll Games Left" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
-            <i class="fa-solid fa-chevron-left text-base text-amber-300"></i>
-            <span class="hub-mob-left-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Left</span>
-            <span id="welcome-game-prev-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1-2 of 9</span>
-            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
-          </button>
-          <div id="welcome-game-carousel-stage" class="welcome-game-fliposel-stage"></div>
-          <button type="button" id="welcome-game-next-btn" onclick="stepWelcomeGameCarousel(1)" aria-label="Scroll Games Right" class="hidden sm:flex btn-3d-metallic-blue w-16 shrink-0 rounded-2xl px-1 py-2.5 flex-col items-center justify-center gap-1 cursor-pointer select-none touch-manipulation">
-            <i class="fa-solid fa-chevron-right text-base text-amber-300"></i>
-            <span class="hub-mob-right-lbl text-[9.5px] font-black uppercase tracking-wider text-center leading-tight">Scroll Right</span>
-            <span id="welcome-game-next-pos" class="px-1.5 py-0.5 rounded-full bg-slate-950/60 border border-cyan-300/50 text-[9px] font-black text-cyan-200 whitespace-nowrap">1-2 of 9</span>
-            <span class="text-[7px] font-bold tracking-wider text-cyan-200/75 uppercase">Fliposel&copy;</span>
-          </button>
-        </div>
-
-        <div class="flex sm:hidden items-center justify-between gap-2">
-          <button type="button" id="welcome-game-mob-prev" onclick="stepWelcomeGameCarousel(-1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
-            <i class="fa-solid fa-chevron-left text-amber-300"></i>
-            <span class="hub-mob-left-lbl">Scroll Left</span>
-          </button>
-          <span class="text-[8.5px] font-bold text-cyan-200/80 uppercase tracking-wider">Fliposel&copy;</span>
-          <button type="button" id="welcome-game-mob-next" onclick="stepWelcomeGameCarousel(1)" class="btn-3d-metallic-blue px-2.5 py-1 rounded-xl text-[10px] font-black flex items-center gap-1 cursor-pointer select-none">
-            <span class="hub-mob-right-lbl">Scroll Right</span>
-            <i class="fa-solid fa-chevron-right text-amber-300"></i>
-          </button>
-        </div>
-
-        <div id="welcome-guest-prompt-box" class="hidden p-2.5 rounded-xl bg-amber-500/15 border-2 border-amber-300/85 text-left space-y-2 shadow-lg">
-          <p id="welcome-guest-prompt-text" class="text-[11px] font-extrabold text-amber-100 leading-snug">
-            <i class="fa-solid fa-user-astronaut text-amber-300 mr-1"></i>
-            Assign a character above first, or jump right in as <strong>Guestaroo 1</strong>!
-          </p>
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="focusWelcomeAssignFromPrompt()" class="btn-3d-metallic-amber px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer select-none">
-              <i class="fa-solid fa-user-pen mr-1"></i><span id="welcome-guest-assign-btn-lbl">Assign Character</span>
-            </button>
-            <button type="button" onclick="playAsGuestarooFromWelcome()" class="btn-3d-metallic-emerald px-3 py-1.5 rounded-xl text-[11px] font-black cursor-pointer select-none">
-              <i class="fa-solid fa-play mr-1"></i><span id="welcome-guest-play-btn-lbl">Play as Guestaroo 1</span>
-            </button>
-          </div>
         </div>
       </div>
 
@@ -20429,7 +20464,6 @@
       var firstCard = document.getElementById(SETUP_GAME_CARD_MAP[HUB_CAROUSEL_KEYS[0]]);
       var targetCardW = (stageW < 420) ? 132 : ((stageW < 640) ? 148 : Math.min(220, Math.max(185, Math.round(stageW * 0.25))));
       stage.style.setProperty("--card-w", targetCardW + "px");
-      stage.style.setProperty("--ring-h", (window.innerHeight <= 460 ? 28 : (window.innerWidth < 768 ? 32 : 48)) + "px");
       var cardW = targetCardW;
       var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
       var radius = Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf)));
@@ -20504,6 +20538,7 @@
 
     window.addEventListener("resize", function() {
       if (typeof layoutHubGameCarousel === "function") layoutHubGameCarousel();
+      if (typeof layoutWelcomeGameCarousel === "function") layoutWelcomeGameCarousel();
     });
 
     function startSetupCardSpinLoop() {
@@ -35628,6 +35663,7 @@
             '<button type="button" onclick="openBallarooSkinModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-fuchsia-500 to-fuchsia-700 hover:from-fuchsia-400 hover:to-fuchsia-600 border border-fuchsia-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer">🎨 Skin</button>' +
             '<button type="button" id="ballaroo-nudge-btn" onclick="ballarooTriggerNudge()" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-600 border border-amber-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer">📳 Nudge</button>' +
             '<button type="button" id="ballaroo-guide-btn" onclick="startZiparooTour(\'game\', true)" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-cyan-500 to-cyan-700 hover:from-cyan-400 hover:to-cyan-600 border border-cyan-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer" title="Controls Guide">⚡ Guide</button>' +
+            '<button type="button" id="ballaroo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'ballaroo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-400 hover:to-blue-600 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer" title="Ballaroo! Setup">⚙️ Setup</button>' +
           '</div>' +
         '</div>' +
         '<div class="ballaroo-cabinet-stage w-full flex items-center justify-center">' +
@@ -35637,8 +35673,8 @@
           '</div>' +
         '</div>' +
         '<div class="grid grid-cols-2 gap-2 px-1">' +
-          '<button type="button" id="ballaroo-left-flipper-btn" onpointerdown="ballarooState.leftFlipHeld=true; setBallarooFlipperVisual(\'left\', true); playBallarooSound(\'flipper\');" onpointerup="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" onpointerleave="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" onpointercancel="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" class="ballaroo-flip-btn is-intro-flash btn-3d-metallic-blue py-2.5 rounded-2xl text-white font-black text-xs tracking-wide cursor-pointer select-none transition-all">🔥 LEFT FLIPPER</button>' +
-          '<button type="button" id="ballaroo-right-flipper-btn" onpointerdown="ballarooState.rightFlipHeld=true; setBallarooFlipperVisual(\'right\', true); playBallarooSound(\'flipper\');" onpointerup="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" onpointerleave="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" onpointercancel="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" class="ballaroo-flip-btn is-intro-flash btn-3d-metallic-blue py-2.5 rounded-2xl text-white font-black text-xs tracking-wide cursor-pointer select-none transition-all">RIGHT FLIPPER 🔥</button>' +
+          '<button type="button" id="ballaroo-left-flipper-btn" onpointerdown="ballarooState.leftFlipHeld=true; setBallarooFlipperVisual(\'left\', true); playBallarooSound(\'flipper\');" onpointerup="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" onpointerleave="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" onpointercancel="ballarooState.leftFlipHeld=false; setBallarooFlipperVisual(\'left\', false);" class="ballaroo-flip-btn is-intro-flash btn-3d-metallic-blue min-h-[60px] py-4 rounded-2xl text-white font-black text-xs sm:text-sm tracking-wide cursor-pointer select-none transition-all">🔥 LEFT FLIPPER</button>' +
+          '<button type="button" id="ballaroo-right-flipper-btn" onpointerdown="ballarooState.rightFlipHeld=true; setBallarooFlipperVisual(\'right\', true); playBallarooSound(\'flipper\');" onpointerup="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" onpointerleave="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" onpointercancel="ballarooState.rightFlipHeld=false; setBallarooFlipperVisual(\'right\', false);" class="ballaroo-flip-btn is-intro-flash btn-3d-metallic-blue min-h-[60px] py-4 rounded-2xl text-white font-black text-xs sm:text-sm tracking-wide cursor-pointer select-none transition-all">RIGHT FLIPPER 🔥</button>' +
         '</div>' +
       '</div>';
     }
@@ -44287,7 +44323,7 @@
         var k = HUB_CAROUSEL_KEYS[i];
         var gTitle = gameNames[k] || k;
         var isOn = (k === activeKey);
-        var btnCls = isOn ? "setup-card-activate-btn is-active !min-h-[38px] !py-1.5 !text-[11px]" : "setup-card-activate-btn !min-h-[38px] !py-1.5 !text-[11px]";
+        var btnCls = isOn ? "setup-card-activate-btn is-active" : "setup-card-activate-btn";
         var btnIcon = isOn ? '<i class="fa-solid fa-check"></i> ' : '<i class="fa-solid fa-play"></i> ';
         var badgeCls = isOn
           ? "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm"
@@ -44295,30 +44331,31 @@
         html +=
           '<div data-game-key="' + escapeHtml(k) + '" role="switch" aria-checked="' + (isOn ? 'true' : 'false') + '" tabindex="0" onclick="toggleWelcomeGameCardFlip(\'' + escapeHtml(k) + '\')" class="welcome-game-flip-card setup-game-card-perspective' + (isOn ? ' is-active-game' : '') + ' text-left cursor-pointer select-none focus:outline-none">' +
             '<div class="setup-game-card-inner">' +
-              '<div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2 flex flex-col justify-between gap-1 text-white shadow-lg">' +
+              '<div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">' +
                 '<div class="w-full flex items-center justify-center shrink-0 pt-0.5">' +
-                  '<span class="setup-card-3d-title !text-xs sm:!text-sm">' + escapeHtml(gTitle) + '<sup class="fcp-c-mark">&copy;</sup></span>' +
+                  '<span class="setup-card-3d-title">' + escapeHtml(gTitle) + '<sup class="fcp-c-mark">&copy;</sup></span>' +
                 '</div>' +
-                '<div class="flex-1 min-h-0 flex items-center justify-center overflow-hidden px-0.5">' +
-                  buildSetupCardThemedWordmarkSvg(k) +
-                '</div>' +
+                '<div id="welcome-card-parade-' + i + '" class="setup-card-parade-window w-full" aria-hidden="true"></div>' +
                 '<div class="setup-card-flip-cta">' +
                   '<span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> ' + escapeHtml(flipTxt) + '</span>' +
+                '</div>' +
+                '<div class="setup-card-themed-wordmark">' +
+                  buildSetupCardThemedWordmarkSvg(k) +
                 '</div>' +
                 '<button type="button" onclick="event.stopPropagation(); handleWelcomeGameCardPlay(\'' + escapeHtml(k) + '\');" class="' + btnCls + '">' +
                   btnIcon + escapeHtml(playTxt) +
                 '</button>' +
               '</div>' +
-              '<div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2 flex flex-col justify-between gap-1 text-white shadow-xl">' +
+              '<div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">' +
                 '<div class="w-full flex items-center justify-between gap-1 shrink-0">' +
-                  '<span class="setup-card-back-flip-label text-[9px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> ' + escapeHtml(flipWordTxt) + '</span>' +
+                  '<span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> ' + escapeHtml(flipWordTxt) + '</span>' +
                   '<span class="' + badgeCls + '">' + escapeHtml(isOn ? t("activeWord") : t("offWord")) + '</span>' +
                 '</div>' +
                 '<div class="w-full flex items-center justify-center shrink-0">' +
-                  '<span class="setup-card-3d-title !text-xs sm:!text-sm">' + escapeHtml(gTitle) + '<sup class="fcp-c-mark">&copy;</sup></span>' +
+                  '<span class="setup-card-3d-title">' + escapeHtml(gTitle) + '<sup class="fcp-c-mark">&copy;</sup></span>' +
                 '</div>' +
                 '<div class="setup-card-summary-box">' +
-                  '<p class="!text-[11px] sm:!text-[12.5px] font-bold text-white leading-tight">' + escapeHtml(t(summaryKeys[k] || "cardSummaryTopicaroo")) + '</p>' +
+                  '<p class="text-[10px] font-bold text-white leading-tight">' + escapeHtml(t(summaryKeys[k] || "cardSummaryTopicaroo")) + '</p>' +
                 '</div>' +
                 '<button type="button" onclick="event.stopPropagation(); handleWelcomeGameCardPlay(\'' + escapeHtml(k) + '\');" class="' + btnCls + '">' +
                   btnIcon + escapeHtml(playTxt) +
@@ -44328,6 +44365,43 @@
           '</div>';
       }
       stage.innerHTML = html;
+      if (typeof renderSetupCardParades === "function") {
+        // Populate welcome parade windows with the exact same animated cast as the Game Selector
+        var wWins = stage.querySelectorAll(".setup-card-parade-window");
+        if (wWins.length > 0 && typeof buildParadePlayerCharacterMarkup === "function") {
+          var wCast = [
+            { type: "nellie", name: "Nellie" },
+            { type: "stacy", name: "Stacy" },
+            { type: "player", name: "Spark", slot: 0 },
+            { type: "player", name: "Crown", slot: 2 },
+            { type: "player", name: "Disco", slot: 6 },
+            { type: "player", name: "Comet", slot: 11 }
+          ];
+          var wLoopSec = 16;
+          for (var wi = 0; wi < wWins.length; wi++) {
+            var wHtml = "";
+            for (var wk = 0; wk < wCast.length; wk++) {
+              var wActor = wCast[wk];
+              var wPhase = (wi * 3.1 + wk * (wLoopSec / wCast.length)) % wLoopSec;
+              var wDelay = -((wLoopSec - wPhase) % wLoopSec);
+              var wStatic = (wk === (wi % wCast.length)) ? " is-static-fallback" : "";
+              var wRole = "";
+              var wChar = "";
+              if (wActor.type === "nellie" && typeof buildHostNellieSvg === "function") {
+                wRole = " is-nellie-walker";
+                wChar = buildHostNellieSvg("flipchatplay_bus", "welpnh" + wi + "k" + wk, false);
+              } else if (wActor.type === "stacy" && typeof buildHostStacySvg === "function") {
+                wRole = " is-stacy-walker";
+                wChar = buildHostStacySvg("welpst" + wi + "k" + wk);
+              } else {
+                wChar = buildParadePlayerCharacterMarkup(wActor.name, wi * wCast.length + wk, wActor.slot, "flipchatplay_bus");
+              }
+              wHtml += '<div class="setup-card-parade-walker' + wRole + wStatic + '" style="animation-delay: ' + wDelay.toFixed(2) + 's;">' + wChar + '</div>';
+            }
+            wWins[wi].innerHTML = wHtml;
+          }
+        }
+      }
       bindWelcomeGameSwipe();
       layoutWelcomeGameCarousel();
     }
@@ -44380,12 +44454,11 @@
       var stageW = stage.clientWidth || 520;
       var centerIdx = ((welcomeGameCarouselIdx % n) + n) % n;
       var stepDeg = 360 / n;
-      var targetCardW = (stageW < 420) ? 128 : ((stageW < 640) ? 144 : Math.min(200, Math.max(170, Math.round(stageW * 0.28))));
+      var targetCardW = (stageW < 420) ? 132 : ((stageW < 640) ? 148 : Math.min(220, Math.max(185, Math.round(stageW * 0.25))));
       stage.style.setProperty("--card-w", targetCardW + "px");
-      stage.style.setProperty("--ring-h", (window.innerHeight <= 460 ? 28 : (window.innerWidth < 768 ? 32 : 48)) + "px");
       var cardW = targetCardW;
       var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
-      var radius = Math.max(210, Math.round((cardW * 1.06) / (2 * tanHalf)));
+      var radius = Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf)));
       stage.style.setProperty("--drum-radius", radius + "px");
       stage.style.setProperty("--fliposel-ring-w", Math.min(stageW - 6, Math.round(radius * 2)) + "px");
       for (var i = 0; i < n; i++) {
@@ -50852,7 +50925,7 @@
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) globalTicker.classList.add("hidden");
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
-        if (floatingTicker) floatingTicker.classList.remove("hidden");
+        if (floatingTicker) floatingTicker.classList.toggle("hidden", blActive);
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-1 mx-auto flex-grow flex items-center justify-center";
       } else if (kActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
