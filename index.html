@@ -4592,50 +4592,24 @@
     .welcome-game-flip-card[data-carousel-center="1"]::after {
       bottom: -14px;
     }
-    .fliposel-ring-top,
-    .fliposel-ring-bottom {
+    .fliposel-rails-wrap {
       position: absolute;
       left: 50%;
+      top: 50%;
       width: var(--fliposel-ring-w, calc(var(--drum-radius, 260px) * 2));
-      height: 48px;
-      transform: translate3d(-50%, 0, 0);
+      max-width: 104%;
+      height: 100%;
+      transform: translate3d(-50%, -50%, 0);
       pointer-events: none;
+      overflow: visible;
+      z-index: 4;
     }
-    @media (max-width: 767px) {
-      .fliposel-ring-top,
-      .fliposel-ring-bottom {
-        height: 32px;
-      }
-    }
-    html.vp-mobile-portrait .fliposel-ring-top,
-    html.vp-mobile-portrait .fliposel-ring-bottom {
-      height: 32px;
-    }
-    @media (max-height: 460px) and (orientation: landscape) {
-      .fliposel-ring-top,
-      .fliposel-ring-bottom {
-        height: 28px;
-      }
-    }
-    html.vp-mobile-landscape .fliposel-ring-top,
-    html.vp-mobile-landscape .fliposel-ring-bottom {
-      height: 28px;
-    }
-    .fliposel-ring-top {
-      top: 2px;
-      z-index: 8;
-      border-radius: 50% 50% 14px 14px / 100% 100% 6px 6px;
-      background: linear-gradient(180deg, rgba(226, 232, 240, 0.82) 0%, rgba(15, 23, 42, 0.94) 100%);
-      border: 2.5px solid rgba(56, 189, 248, 0.95);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 10px rgba(251, 191, 36, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.7);
-    }
-    .fliposel-ring-bottom {
-      bottom: 2px;
-      z-index: 8;
-      border-radius: 14px 14px 50% 50% / 6px 6px 100% 100%;
-      background: linear-gradient(0deg, rgba(226, 232, 240, 0.82) 0%, rgba(15, 23, 42, 0.94) 100%);
-      border: 2.5px solid rgba(56, 189, 248, 0.95);
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 10px rgba(251, 191, 36, 0.5), inset 0 -2px 5px rgba(255, 255, 255, 0.7);
+    .fliposel-rails {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+      pointer-events: none;
     }
     .welcome-game-flip-card {
       position: absolute;
@@ -20667,20 +20641,46 @@
 
     function ensureCarouselChrome(stage) {
       if (!stage) return;
-      if (!stage.querySelector(".fliposel-ring-top")) {
-        var topRing = document.createElement("div");
-        topRing.className = "fliposel-ring-top";
-        topRing.setAttribute("aria-hidden", "true");
-        stage.appendChild(topRing);
-      }
-      if (!stage.querySelector(".fliposel-ring-bottom")) {
-        var botRing = document.createElement("div");
-        botRing.className = "fliposel-ring-bottom";
-        botRing.setAttribute("aria-hidden", "true");
-        stage.appendChild(botRing);
-      }
+      var oldTop = stage.querySelector(".fliposel-ring-top");
+      if (oldTop) oldTop.remove();
+      var oldBot = stage.querySelector(".fliposel-ring-bottom");
+      if (oldBot) oldBot.remove();
       var oldWalkers = stage.querySelector(".fliposel-walkers");
       if (oldWalkers) oldWalkers.remove();
+      if (!stage.querySelector(".fliposel-rails-wrap")) {
+        var uid = (stage.id || "hub").replace(/[^a-zA-Z0-9_-]/g, "");
+        var gradId = (uid === "setup-carousel-stage") ? "steelOuter" : ("steelOuter_" + uid);
+        var filtId = (uid === "setup-carousel-stage") ? "steelGlow" : ("steelGlow_" + uid);
+        var railsWrap = document.createElement("div");
+        railsWrap.className = "fliposel-rails-wrap";
+        railsWrap.setAttribute("aria-hidden", "true");
+        railsWrap.innerHTML =
+          '<svg class="fliposel-rails" viewBox="0 0 920 480" preserveAspectRatio="none" aria-hidden="true">' +
+            '<defs>' +
+              '<linearGradient id="' + gradId + '" x1="0%" y1="0%" x2="100%" y2="0%">' +
+                '<stop offset="0%" stop-color="#0b1726" />' +
+                '<stop offset="16%" stop-color="#3b5978" />' +
+                '<stop offset="35%" stop-color="#7dd3fc" />' +
+                '<stop offset="50%" stop-color="#e0f7ff" />' +
+                '<stop offset="65%" stop-color="#38bdf8" />' +
+                '<stop offset="84%" stop-color="#1e3a5f" />' +
+                '<stop offset="100%" stop-color="#0b1726" />' +
+              '</linearGradient>' +
+              '<filter id="' + filtId + '" x="-15%" y="-35%" width="130%" height="170%">' +
+                '<feGaussianBlur stdDeviation="5" result="blur" />' +
+                '<feMerge>' +
+                  '<feMergeNode in="blur" />' +
+                  '<feMergeNode in="SourceGraphic" />' +
+                '</feMerge>' +
+              '</filter>' +
+            '</defs>' +
+            '<g filter="url(#' + filtId + ')">' +
+              '<ellipse cx="460" cy="64" rx="422" ry="44" fill="none" stroke="url(#' + gradId + ')" stroke-width="20" />' +
+              '<ellipse cx="460" cy="416" rx="422" ry="44" fill="none" stroke="url(#' + gradId + ')" stroke-width="20" />' +
+            '</g>' +
+          '</svg>';
+        stage.appendChild(railsWrap);
+      }
     }
 
     function layoutHubGameCarousel() {
@@ -33513,6 +33513,7 @@
       joystickX: 0,
       joystickUpLatched: false,
       joystickRightHanded: (function() { try { return localStorage.getItem("nellieb_droparoo_handed") === "right"; } catch (e) { return false; } })(),
+      muted: (function() { try { return localStorage.getItem("nellieb_droparoo_muted") === "1"; } catch (e) { return false; } })(),
       jumpBuffer: 0,
       coyoteTimer: 0,
       doubleJumpUsed: false,
@@ -33575,20 +33576,23 @@
 
     function playDroparooSound(kind) {
       try {
-        if (typeof globalMusicMuted !== "undefined" && globalMusicMuted) return;
+        if (droparooState.muted || (typeof globalMusicMuted !== "undefined" && globalMusicMuted)) return;
         var ctx = ensureAudioContext();
-        if (!ctx || ctx.state !== "running") return;
+        if (!ctx) return;
+        if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+          ctx.resume().catch(function() {});
+        }
         var now = ctx.currentTime;
         var o = ctx.createOscillator();
         var g = ctx.createGain();
         if (kind === "jump") {
           o.type = "triangle";
-          o.frequency.setValueAtTime(280, now);
-          o.frequency.exponentialRampToValueAtTime(580, now + 0.11);
-          g.gain.setValueAtTime(0.09, now);
-          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          o.frequency.setValueAtTime(310, now);
+          o.frequency.exponentialRampToValueAtTime(690, now + 0.12);
+          g.gain.setValueAtTime(0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
           o.connect(g); g.connect(ctx.destination);
-          o.start(now); o.stop(now + 0.13);
+          o.start(now); o.stop(now + 0.14);
         } else if (kind === "pickup" || kind === "drink") {
           o.type = "sine";
           o.frequency.setValueAtTime(kind === "drink" ? 520 : 660, now);
@@ -35980,6 +35984,10 @@
             droparooState.keys.right = true;
           } else if (e.key === " " || e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
             e.preventDefault();
+            try {
+              var ac = (typeof ensureAudioContext === "function") ? ensureAudioContext() : null;
+              if (ac && ac.state === "suspended" && typeof ac.resume === "function") ac.resume().catch(function() {});
+            } catch (err) {}
             droparooState.jumpBuffer = 0.14;
           }
         });
@@ -36053,11 +36061,23 @@
       }
     }
 
+    function toggleDroparooMute() {
+      droparooState.muted = !droparooState.muted;
+      try { localStorage.setItem("nellieb_droparoo_muted", droparooState.muted ? "1" : "0"); } catch (e) {}
+      var btn = document.getElementById("droparoo-mute-btn");
+      if (btn) {
+        btn.textContent = droparooState.muted ? "🔇" : "🔊";
+        btn.title = droparooState.muted ? "Unmute Droparoo! Sounds" : "Mute Droparoo! Sounds";
+      }
+    }
+
     function renderDroparooCardSurface() {
       var droparooWordmark = (typeof buildSetupCardThemedWordmarkSvg === "function")
         ? buildSetupCardThemedWordmarkSvg("droparoo").replace("<svg ", '<svg class="w-full h-full block" width="126" height="30" ')
         : '<span class="text-xs font-black text-amber-300">DROPAROO!</span>';
       var rowFlexDir = droparooState.joystickRightHanded ? "row-reverse" : "row";
+      var muteIcon = droparooState.muted ? "🔇" : "🔊";
+      var muteTitle = droparooState.muted ? "Unmute Droparoo! Sounds" : "Mute Droparoo! Sounds";
       return '<div class="ballaroo-card-frame w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 border-2 border-cyan-400/50 shadow-[0_18px_48px_rgba(2,6,23,0.85)] p-2 sm:p-3 flex flex-col gap-2 text-white">' +
         '<div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 px-1">' +
           '<div class="flex items-center gap-1.5 flex-wrap">' +
@@ -36069,6 +36089,7 @@
           '</div>' +
           '<div class="flex items-center gap-1.5 flex-wrap">' +
             '<span id="droparoo-power-badge" class="px-2 py-1 rounded-xl bg-slate-900/85 border border-cyan-400/40 text-[10px] font-black text-cyan-200">Jump off START!</span>' +
+            '<button type="button" id="droparoo-mute-btn" onclick="toggleDroparooMute();" title="' + muteTitle + '" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer select-none">' + muteIcon + '</button>' +
             '<button type="button" id="droparoo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'droparoo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer">⚙️ Setup</button>' +
             '<div id="droparoo-header-wordmark" style="width:126px;height:30px;" class="flex items-center justify-center shrink-0 pointer-events-none select-none overflow-hidden">' + droparooWordmark + '</div>' +
           '</div>' +
