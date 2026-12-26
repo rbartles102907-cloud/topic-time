@@ -4515,24 +4515,37 @@
       position: absolute;
       left: 50%;
       width: var(--fliposel-ring-w, calc(var(--drum-radius, 260px) * 2));
-      height: var(--ring-h, 24px);
+      height: var(--ring-h, 48px);
       transform: translate3d(-50%, 0, 0);
-      border-radius: 50%;
       pointer-events: none;
+    }
+    @media (max-width: 767px) {
+      .fliposel-ring-top,
+      .fliposel-ring-bottom {
+        height: var(--ring-h, 32px);
+      }
+    }
+    @media (max-height: 460px) and (orientation: landscape) {
+      .fliposel-ring-top,
+      .fliposel-ring-bottom {
+        height: var(--ring-h, 28px);
+      }
     }
     .fliposel-ring-top {
       top: 2px;
       z-index: 8;
-      background: linear-gradient(180deg, rgba(226, 232, 240, 0.72) 0%, rgba(15, 23, 42, 0.94) 100%);
-      border: 3px solid rgba(56, 189, 248, 0.95);
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.78), 0 0 12px rgba(251, 191, 36, 0.52), inset 0 3px 6px rgba(255, 255, 255, 0.65);
+      border-radius: 50% 50% 14px 14px / 100% 100% 6px 6px;
+      background: linear-gradient(180deg, rgba(226, 232, 240, 0.82) 0%, rgba(15, 23, 42, 0.94) 100%);
+      border: 2.5px solid rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 10px rgba(251, 191, 36, 0.5), inset 0 2px 5px rgba(255, 255, 255, 0.7);
     }
     .fliposel-ring-bottom {
       bottom: 2px;
       z-index: 8;
-      background: linear-gradient(0deg, rgba(226, 232, 240, 0.72) 0%, rgba(15, 23, 42, 0.94) 100%);
-      border: 3px solid rgba(56, 189, 248, 0.95);
-      box-shadow: 0 0 26px rgba(56, 189, 248, 0.78), 0 0 12px rgba(251, 191, 36, 0.52), inset 0 -3px 6px rgba(255, 255, 255, 0.65);
+      border-radius: 14px 14px 50% 50% / 6px 6px 100% 100%;
+      background: linear-gradient(0deg, rgba(226, 232, 240, 0.82) 0%, rgba(15, 23, 42, 0.94) 100%);
+      border: 2.5px solid rgba(56, 189, 248, 0.95);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.8), 0 0 10px rgba(251, 191, 36, 0.5), inset 0 -2px 5px rgba(255, 255, 255, 0.7);
     }
     .welcome-game-flip-card {
       position: absolute;
@@ -20416,7 +20429,7 @@
       var firstCard = document.getElementById(SETUP_GAME_CARD_MAP[HUB_CAROUSEL_KEYS[0]]);
       var targetCardW = (stageW < 420) ? 132 : ((stageW < 640) ? 148 : Math.min(220, Math.max(185, Math.round(stageW * 0.25))));
       stage.style.setProperty("--card-w", targetCardW + "px");
-      stage.style.setProperty("--ring-h", (stageW < 640 ? 20 : 26) + "px");
+      stage.style.setProperty("--ring-h", (window.innerHeight <= 460 ? 28 : (window.innerWidth < 768 ? 32 : 48)) + "px");
       var cardW = targetCardW;
       var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
       var radius = Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf)));
@@ -35332,7 +35345,7 @@
               }
             }
           }
-          if (ballarooState.phase === "plunger" && pt.y >= 628) {
+          if (ballarooState.phase === "plunger" && (pt.y >= 622 || (pt.x >= 325 && pt.y >= 592))) {
             ballarooState.plungerDragging = true;
             ballarooState.plungerDragStartX = pt.x;
             ballarooState.plungerPull = 0.25;
@@ -43281,6 +43294,9 @@
       } else if (!skipKnockarooPrompt && !wasFinal && typeof isBallarooActive === "function" && isBallarooActive()) {
         if (typeof initBallarooRound === "function") initBallarooRound(true);
         renderTopicCards();
+      } else if (!skipKnockarooPrompt && wasFinal && typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof initBallarooRound === "function") initBallarooRound(true);
+        renderTopicCards();
       } else if (!skipKnockarooPrompt && !wasFinal && isBaskarooActive()) {
         if (typeof initBaskarooRound === "function") initBaskarooRound(true);
         renderTopicCards();
@@ -43530,11 +43546,14 @@
         gameState.pointsPerRound = cardPointValues[0];
         if (typeof initBallarooRound === "function") initBallarooRound(true);
         renderTopicCards();
+        if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("ballaroo");
         } else {
           showToast("🕹️ Ballaroo! Round 1 started!", "success");
         }
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("finalNewRound");
         return;
       }
 
@@ -44363,7 +44382,7 @@
       var stepDeg = 360 / n;
       var targetCardW = (stageW < 420) ? 128 : ((stageW < 640) ? 144 : Math.min(200, Math.max(170, Math.round(stageW * 0.28))));
       stage.style.setProperty("--card-w", targetCardW + "px");
-      stage.style.setProperty("--ring-h", (stageW < 640 ? 20 : 26) + "px");
+      stage.style.setProperty("--ring-h", (window.innerHeight <= 460 ? 28 : (window.innerWidth < 768 ? 32 : 48)) + "px");
       var cardW = targetCardW;
       var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
       var radius = Math.max(210, Math.round((cardW * 1.06) / (2 * tanHalf)));
