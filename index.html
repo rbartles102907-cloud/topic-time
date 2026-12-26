@@ -3954,17 +3954,15 @@
       background: rgba(2, 6, 23, 0.88);
       border: 1px solid rgba(125, 211, 252, 0.55);
       box-shadow: inset 0 2px 10px rgba(2, 6, 23, 0.75);
-      padding: 0.5rem 0.65rem;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
+      padding: 0.4rem 0.55rem;
+      display: block;
       text-align: center;
     }
     .setup-card-summary-box > p {
-      margin: auto 0;
+      margin: 0;
       width: 100%;
-      font-size: clamp(12.5px, 3.3vw, 15px) !important;
-      line-height: 1.3 !important;
+      font-size: clamp(10.5px, 2.5vw, 12.5px) !important;
+      line-height: 1.24 !important;
       font-weight: 700;
       color: #f8fafc;
       text-shadow: 0 1px 3px rgba(2, 6, 23, 0.9);
@@ -4020,19 +4018,25 @@
         min-height: 244px;
       }
       .setup-card-summary-box > p {
-        font-size: 14.5px !important;
-        line-height: 1.28 !important;
+        font-size: 11px !important;
+        line-height: 1.22 !important;
+      }
+      .setup-card-activate-btn {
+        min-height: 34px;
+        padding: 0.3rem 0.45rem;
+        font-size: 11px;
       }
     }
     .setup-card-activate-btn {
       width: 100%;
-      min-height: 46px;
-      padding: 0.5rem 0.65rem;
-      border-radius: 0.85rem;
-      font-size: 13px;
+      min-height: 34px;
+      padding: 0.3rem 0.45rem;
+      border-radius: 0.72rem;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
+      white-space: nowrap;
       color: #ffffff;
       background: linear-gradient(180deg, rgba(14, 116, 144, 0.98) 0%, rgba(30, 58, 138, 0.98) 100%);
       border: 2px solid rgba(103, 232, 249, 0.85);
@@ -4041,10 +4045,20 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.3rem;
       transition: transform 0.12s ease, filter 0.15s ease;
       touch-action: manipulation;
       flex-shrink: 0;
+    }
+    @media (min-width: 768px) and (min-height: 461px) {
+      .setup-card-activate-btn {
+        min-height: 46px;
+        padding: 0.5rem 0.65rem;
+        border-radius: 0.85rem;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+        gap: 0.4rem;
+      }
     }
     .setup-card-activate-btn:hover {
       filter: brightness(1.12);
@@ -8080,6 +8094,14 @@
       user-select: none;
       -webkit-user-select: none;
     }
+    #global-ticker-container,
+    #global-ticker-container *,
+    #single-card-floating-ticker,
+    #single-card-floating-ticker * {
+      pointer-events: none !important;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+    }
     @keyframes ballarooBtnFlash {
       0%, 100% { box-shadow: 0 0 8px rgba(56, 189, 248, 0.45), 0 0 0 0 rgba(125, 211, 252, 0.35); filter: brightness(1); }
       50% { box-shadow: 0 0 22px rgba(56, 189, 248, 0.95), 0 0 12px 2px rgba(186, 230, 253, 0.8); filter: brightness(1.22); }
@@ -8478,7 +8500,7 @@
   </header>
 
   <!-- Global Scrolling Leaderboard Ticker (All Players Up to 10) -->
-  <div id="global-ticker-container" class="relative z-30 w-full bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-indigo-500/30 overflow-hidden py-1.5 shadow-sm transition-colors">
+  <div id="global-ticker-container" class="relative z-30 w-full bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-indigo-500/30 overflow-hidden py-1.5 shadow-sm transition-colors pointer-events-none select-none">
     <div class="overflow-hidden whitespace-nowrap w-full relative">
       <div id="leaderboard-ticker" class="animate-marquee flex items-center gap-5 text-xs font-bold"></div>
     </div>
@@ -9246,7 +9268,7 @@
         </aside>
       </div>
 
-      <div id="single-card-floating-ticker" class="hidden w-full max-w-3xl mx-auto mt-2">
+      <div id="single-card-floating-ticker" class="hidden w-full max-w-3xl mx-auto mt-2 pointer-events-none select-none">
         <div class="floating-ticker-card bg-white/95 dark:bg-slate-950/95 border border-slate-300 dark:border-amber-500/40 rounded-2xl overflow-hidden py-2 px-1.5 shadow-xl dark:shadow-2xl backdrop-blur-md transition-colors">
           <div class="flex items-center">
             <div class="bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 text-slate-950 text-[10px] font-black uppercase tracking-wider px-2.5 py-1.5 rounded-xl z-10 shrink-0 flex items-center gap-1 shadow-md">
@@ -9260,7 +9282,7 @@
       </div>
     </div>
 
-    <div id="bottom-ad-slot" class="shrink-0 w-full min-h-[76px] sm:min-h-[90px] pt-2 pb-1 flex items-center justify-center" aria-hidden="true"></div>
+    <div id="bottom-ad-slot" class="shrink-0 w-full min-h-[76px] sm:min-h-[90px] pt-2 pb-1 flex items-center justify-center pointer-events-none select-none" aria-hidden="true"></div>
   </main>
 
   <footer class="relative z-30 w-full py-2 px-3 border-t border-slate-200/50 dark:border-slate-800/50 text-center text-[10px] leading-snug text-slate-400 dark:text-slate-500 shrink-0 space-y-1">
@@ -19968,7 +19990,7 @@
       var msg = callouts[key] || "Let's Play!";
       var gId = "_" + String(key || "card");
       var zipSvg =
-        '<svg class="fcp-zipper-body" style="width:68px;height:80px;" viewBox="0 0 200 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ziparoo">' +
+        '<svg class="fcp-zipper-body" style="width:clamp(44px, 7vw, 62px);height:clamp(52px, 8vw, 72px);flex-shrink:0;" viewBox="0 0 200 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ziparoo">' +
           '<defs>' +
             '<linearGradient id="zCardDenimMain' + gId + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#84b4e8"/><stop offset="50%" stop-color="#588ec9"/><stop offset="100%" stop-color="#38689c"/></linearGradient>' +
             '<linearGradient id="zCardDenimLapel' + gId + '" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#9dc7f5"/><stop offset="100%" stop-color="#4e80b8"/></linearGradient>' +
@@ -19999,10 +20021,10 @@
           '<g><rect x="90" y="110" width="20" height="20" rx="5" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1.8"/><path d="M91 128 L109 128 L112 156 C112 160, 88 160, 88 156 Z" fill="url(#zCardBrassGold' + gId + ')" stroke="#713f12" stroke-width="1.8"/><rect x="95" y="142" width="10" height="9" rx="2.5" fill="#1e3a8a" stroke="#713f12" stroke-width="1.2"/></g>' +
         '</svg>';
       return (
-        '<div class="mini-prev-stage" style="flex-direction:column;justify-content:center;align-items:center;padding:6px 8px 2px;gap:6px;background:#131c31;border:1.5px solid #38bdf8;">' +
-          '<div style="position:relative;max-width:96%;background:#ffffff;color:#0f172a;border:2px solid #fde047;border-radius:12px;padding:5px 10px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.45);">' +
-            '<div style="font-size:clamp(18px, 2.3vw, 25px);line-height:1.12;font-weight:900;word-break:break-word;">' + escapeHtml(msg) + '</div>' +
-            '<div style="position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:#ffffff;border-right:2px solid #fde047;border-bottom:2px solid #fde047;"></div>' +
+        '<div class="mini-prev-stage" style="flex-direction:column;justify-content:flex-end;align-items:center;padding:4px 6px 2px;gap:4px;background:#131c31;border:1.5px solid #38bdf8;">' +
+          '<div style="position:relative;max-width:96%;background:#ffffff;color:#0f172a;border:2px solid #fde047;border-radius:10px;padding:4px 8px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.45);flex-shrink:1;min-height:0;">' +
+            '<div style="font-size:clamp(11px, 1.6vw, 15px);line-height:1.18;font-weight:900;overflow-wrap:break-word;hyphens:none;">' + escapeHtml(msg) + '</div>' +
+            '<div style="position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:9px;height:9px;background:#ffffff;border-right:2px solid #fde047;border-bottom:2px solid #fde047;"></div>' +
           '</div>' +
           zipSvg +
         '</div>'
@@ -20182,8 +20204,8 @@
         wrap.className = "setup-card-mini-preview";
         wrap.innerHTML =
           '<div class="flex items-center justify-between w-full gap-1">' +
-            '<span class="text-[11px] font-black text-amber-300 truncate">' + escapeHtml(titleTxt) + '</span>' +
-            '<span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200">ZIPAROO!</span>' +
+            '<span class="text-[10px] sm:text-[11px] font-black text-amber-300 truncate">' + escapeHtml(titleTxt) + '</span>' +
+            '<span class="text-[7.5px] sm:text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 shrink-0">ZIPAROO!</span>' +
           '</div>' +
           getMiniPreviewStageHtml(k) +
           '<button type="button" id="setup-card-activate-ziparoo-' + escapeHtml(k) + '" data-ziparoo-key="' + escapeHtml(k) + '" onclick="event.stopPropagation(); activateSetupGameCard(\'' + escapeHtml(k) + '\');" class="setup-card-activate-btn setup-card-activate-ziparoo-btn' + (isOn ? ' is-active' : '') + '" aria-pressed="' + (isOn ? 'true' : 'false') + '">' +
@@ -31291,10 +31313,47 @@
     }
 
     var welcomeTrailerUserMuted = false;
+    var pageAudioSuspendedForBackground = false;
+
+    function stopAllAudioAndMusicOnLeave(isUnloading) {
+      pageAudioSuspendedForBackground = true;
+      introPlayingFirstEntryCue = false;
+      try {
+        if (typeof globalIntroMusicEl === "object" && globalIntroMusicEl) {
+          globalIntroMusicEl.pause();
+          if (isUnloading) {
+            globalIntroMusicEl.currentTime = 0;
+          }
+        }
+      } catch (e) {}
+      try {
+        if (typeof stopTruearooDramaticMusic === "function") {
+          stopTruearooDramaticMusic();
+        }
+      } catch (e) {}
+      try {
+        var mediaEls = document.querySelectorAll("audio, video");
+        for (var mi = 0; mi < mediaEls.length; mi++) {
+          if (mediaEls[mi] && !mediaEls[mi].paused) {
+            mediaEls[mi].pause();
+          }
+        }
+      } catch (e) {}
+      try {
+        if (typeof audioCtx === "object" && audioCtx && audioCtx.state === "running" && typeof audioCtx.suspend === "function") {
+          audioCtx.suspend();
+        }
+      } catch (e) {}
+    }
 
     function syncGlobalIntroMusicPlayback() {
       var el = ensureIntroMusicElement();
       if (!el) return;
+      if (pageAudioSuspendedForBackground || document.hidden || document.visibilityState === "hidden") {
+        introPlayingFirstEntryCue = false;
+        if (!el.paused) el.pause();
+        return;
+      }
       el.muted = Boolean(globalMusicMuted);
       if (globalMusicMuted) {
         introPlayingFirstEntryCue = false;
@@ -31362,8 +31421,22 @@
     }
 
     window.addEventListener("pointerdown", function() {
+      pageAudioSuspendedForBackground = false;
       syncGlobalIntroMusicPlayback();
     }, { passive: true });
+    window.addEventListener("pagehide", function() {
+      stopAllAudioAndMusicOnLeave(true);
+    });
+    window.addEventListener("beforeunload", function() {
+      stopAllAudioAndMusicOnLeave(true);
+    });
+    window.addEventListener("freeze", function() {
+      stopAllAudioAndMusicOnLeave(true);
+    });
+    window.addEventListener("pageshow", function() {
+      pageAudioSuspendedForBackground = false;
+      syncGlobalIntroMusicPlayback();
+    });
 
     setInterval(syncGlobalIntroMusicPlayback, 500);
     if (document.readyState === "loading") {
@@ -33114,6 +33187,11 @@
       multiplier: 1,
       comboCount: 0,
       comboTimer: 0,
+      meterLevel: 0,
+      meterTarget: 0,
+      meterPeak: 0,
+      bombClickCooldown: 45,
+      bonusSkinnyCount: 0,
       ballSkin: (function() { try { return localStorage.getItem("nellieb_ballaroo_skin") || "chrome"; } catch (e) { return "chrome"; } })(),
       ball: { x: 406, y: 656, vx: 0, vy: 0, rot: 0, inShooterLane: true, spin: 0 },
       trail: [],
@@ -33345,36 +33423,36 @@
         ballarooState.bumpers = [
           { x: 138, y: 214, r: 23, pts: 600, color: "#f43f5e", ring: "#fde047", pulse: 0, label: "600" },
           { x: 288, y: 214, r: 23, pts: 600, color: "#38bdf8", ring: "#e0f2fe", pulse: 0, label: "600" },
-          { x: 213, y: 256, r: 27, pts: 1500, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" },
-          { x: 213, y: 332, r: 21, pts: 1800, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" }
+          { x: 213, y: 256, r: 27, pts: 1500, color: "#eab308", ring: "#fef08a", pulse: 0, label: "1500" },
+          { x: 213, y: 332, r: 22, pts: 1800, color: "#f97316", ring: "#fef08a", pulse: 0, isBomb: true, explodedTimer: 0, label: "1800" }
         ];
       } else if (layoutVar === 2) {
         ballarooState.bumpers = [
-          { x: 213, y: 162, r: 22, pts: 1500, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" },
+          { x: 213, y: 162, r: 22, pts: 1500, color: "#f97316", ring: "#fef08a", pulse: 0, isBomb: true, explodedTimer: 0, label: "1500" },
           { x: 146, y: 242, r: 24, pts: 800, color: "#a855f7", ring: "#f0abfc", pulse: 0, label: "800" },
           { x: 280, y: 242, r: 24, pts: 800, color: "#22d3ee", ring: "#e0f2fe", pulse: 0, label: "800" },
-          { x: 213, y: 306, r: 28, pts: 1400, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" }
+          { x: 213, y: 306, r: 28, pts: 1400, color: "#eab308", ring: "#fef08a", pulse: 0, label: "1400" }
         ];
       } else if (layoutVar === 3) {
         ballarooState.bumpers = [
           { x: 168, y: 188, r: 23, pts: 900, color: "#ec4899", ring: "#fef08a", pulse: 0, label: "900" },
           { x: 258, y: 188, r: 23, pts: 900, color: "#10b981", ring: "#d1fae5", pulse: 0, label: "900" },
-          { x: 213, y: 262, r: 28, pts: 1600, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" },
-          { x: 156, y: 330, r: 20, pts: 2000, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" }
+          { x: 213, y: 262, r: 28, pts: 1600, color: "#eab308", ring: "#fef08a", pulse: 0, label: "1600" },
+          { x: 156, y: 330, r: 21, pts: 2000, color: "#f97316", ring: "#fef08a", pulse: 0, isBomb: true, explodedTimer: 0, label: "2000" }
         ];
       } else {
         ballarooState.bumpers = [
           { x: 158, y: 222, r: 24, pts: 500, color: "#f43f5e", ring: "#fde047", pulse: 0, label: "500" },
           { x: 268, y: 222, r: 24, pts: 500, color: "#38bdf8", ring: "#e0f2fe", pulse: 0, label: "500" },
-          { x: 213, y: 288, r: 28, pts: 1200, color: "#eab308", ring: "#fef08a", pulse: 0, label: "☥ ANKH" },
-          { x: 213, y: 154, r: 21, pts: 1500, color: "#f97316", ring: "#fef08a", pulse: 0, label: "💥BOOM" }
+          { x: 213, y: 288, r: 28, pts: 1200, color: "#eab308", ring: "#fef08a", pulse: 0, label: "1200" },
+          { x: 213, y: 154, r: 22, pts: 1500, color: "#f97316", ring: "#fef08a", pulse: 0, isBomb: true, explodedTimer: 0, label: "1500" }
         ];
       }
 
       // Stacy Head Side-Channel Portal (alternates left/right side channel by round; holds 1.5s & steals points!)
       ballarooState.stacyPortal = {
         x: (r % 2 === 1) ? 48 : 374,
-        y: (r % 2 === 1) ? 314 : 336,
+        y: 388,
         side: (r % 2 === 1) ? "left" : "right",
         r: 20,
         holding: false,
@@ -33388,16 +33466,16 @@
         { x: 354, y: 226, r: 17, pts: 2000, hit: false, color: "#38bdf8", icon: "❄️", kind: "iceRing", label: "❄️ ICE RING!" },
         { x: 112, y: 156, r: 15, pts: 1500, hit: false, color: "#10b981", icon: "T", kind: "trueStar", label: "🎪 TRUE STAR!" },
         { x: 316, y: 156, r: 15, pts: 1500, hit: false, color: "#ef4444", icon: "F", kind: "falseStar", label: "🎪 FALSE STAR!" },
-        { x: 64, y: 420, r: 15, pts: 1800, hit: false, color: "#fbbf24", icon: "🚪", kind: "knockDoor", label: "🚪 KNOCKABOOM!" },
-        { x: 362, y: 420, r: 15, pts: 1800, hit: false, color: "#a855f7", icon: "💼", kind: "stacy", label: "💼 STACY HEIST!" },
+        { x: 78, y: 432, r: 15, pts: 1800, hit: false, color: "#fbbf24", icon: "🚪", kind: "knockDoor", label: "🚪 KNOCKABOOM!" },
+        { x: 354, y: 432, r: 15, pts: 1800, hit: false, color: "#a855f7", icon: "💼", kind: "stacy", label: "💼 STACY HEIST!" },
         { x: 213, y: 405, r: 19, pts: 3000, hit: false, color: "#e879f9", icon: "🌀", isPortal: true, label: "🌀 PORTAL JACKPOT!" }
       ];
 
       // Bouncy Neon Walls (rubber-band style deflectors + slingshots)
       ballarooState.bouncyWalls = [
-        // Left & right slingshots above main flippers
-        { x1: 68, y1: 492, x2: 110, y2: 562, bounce: 1.48, color: "#f472b6", pts: 300, pulse: 0 },
-        { x1: 356, y1: 492, x2: 314, y2: 562, bounce: 1.48, color: "#38bdf8", pts: 300, pulse: 0 },
+        // Left & right slingshots above main flippers (generous inlane gap so 24px ball rolls smoothly to flippers)
+        { x1: 72, y1: 472, x2: 114, y2: 536, bounce: 1.48, color: "#f472b6", pts: 300, pulse: 0 },
+        { x1: 352, y1: 472, x2: 310, y2: 536, bounce: 1.48, color: "#38bdf8", pts: 300, pulse: 0 },
         // Bottom drain funnels guiding to flippers
         { x1: 30, y1: 552, x2: 120, y2: 598, bounce: 1.05, color: "#6366f1", pts: 50, pulse: 0 },
         { x1: 392, y1: 552, x2: 304, y2: 598, bounce: 1.05, color: "#6366f1", pts: 50, pulse: 0 },
@@ -33405,6 +33483,8 @@
         { x1: 36, y1: 270, x2: 72, y2: 316, bounce: 1.42, color: "#22d3ee", pts: 400, pulse: 0 },
         { x1: 386, y1: 250, x2: 352, y2: 292, bounce: 1.42, color: "#fb923c", pts: 400, pulse: 0 }
       ];
+      ballarooState.bombClickCooldown = 45;
+      ballarooState.bonusSkinnyCount = 0;
     }
 
     function resetBallarooBallForTurn(keepScore) {
@@ -33533,8 +33613,54 @@
       ballarooState.shakeAmt = Math.min(12, ballarooState.shakeAmt + 5);
     }
 
+    function pulseBallarooMeter(amt) {
+      var v = Math.max(0.15, Math.min(1, Number(amt) || 0.5));
+      if (v > (ballarooState.meterTarget || 0)) {
+        ballarooState.meterTarget = v;
+      } else {
+        ballarooState.meterTarget = Math.min(1, (ballarooState.meterTarget || 0) + v * 0.25);
+      }
+      if (ballarooState.meterTarget > (ballarooState.meterPeak || 0)) {
+        ballarooState.meterPeak = ballarooState.meterTarget;
+      }
+    }
+
+    function triggerBallarooBombClick(bm) {
+      if (!bm || !bm.isBomb || !bm.clickMeActive) return;
+      bm.clickMeActive = false;
+      bm.explodedTimer = 1.65;
+      bm.pulse = 1;
+      ballarooState.bombClickCooldown = 45;
+      playBallarooSound("explosion");
+      addBallarooPoints(bm.pts, bm.x, bm.y, "#f97316", "💣 CLICK BOOM!");
+      spawnBallarooExplosion(bm.x, bm.y, "#f97316", 84);
+      pulseBallarooMeter(1.0);
+      var pairs = [
+        [
+          { x1: 92, y1: 318, x2: 118, y2: 350, bounce: 1.45, color: "#a855f7", pts: 450, pulse: 1, isBonusSkinny: true },
+          { x1: 334, y1: 356, x2: 306, y2: 386, bounce: 1.45, color: "#f43f5e", pts: 450, pulse: 1, isBonusSkinny: true }
+        ],
+        [
+          { x1: 118, y1: 422, x2: 148, y2: 448, bounce: 1.45, color: "#10b981", pts: 500, pulse: 1, isBonusSkinny: true },
+          { x1: 308, y1: 422, x2: 278, y2: 448, bounce: 1.45, color: "#eab308", pts: 500, pulse: 1, isBonusSkinny: true }
+        ],
+        [
+          { x1: 98, y1: 170, x2: 122, y2: 196, bounce: 1.45, color: "#38bdf8", pts: 550, pulse: 1, isBonusSkinny: true },
+          { x1: 328, y1: 170, x2: 304, y2: 196, bounce: 1.45, color: "#f97316", pts: 550, pulse: 1, isBonusSkinny: true }
+        ]
+      ];
+      var pairIdx = Number(ballarooState.bonusSkinnyCount) || 0;
+      if (pairIdx < pairs.length && Array.isArray(ballarooState.bouncyWalls)) {
+        ballarooState.bouncyWalls.push(pairs[pairIdx][0], pairs[pairIdx][1]);
+        ballarooState.bonusSkinnyCount = pairIdx + 1;
+        ballarooState.popups.push({ x: BALLAROO_CW / 2, y: 124, text: "✨ +2 SKINNY BUMPERS!", color: "#38bdf8", life: 1.4, vy: -28 });
+      }
+      drawBallarooCanvas();
+    }
+
     function addBallarooPoints(rawPts, x, y, color, label) {
       var pts = Math.round((Number(rawPts) || 0) * (ballarooState.multiplier || 1));
+      pulseBallarooMeter((Number(rawPts) || 0) >= 1000 ? 0.96 : 0.7);
       ballarooState.turnScore += pts;
       ballarooState.comboCount += 1;
       ballarooState.comboTimer = 2.6;
@@ -33666,6 +33792,22 @@
 
     function stepBallarooPhysics(dt) {
       ballarooState.animTime += dt;
+      if (ballarooState.phase === "plunger") {
+        ballarooState.meterTarget = Math.max(0, Math.min(1, ballarooState.plungerPull || 0));
+        ballarooState.meterLevel += (ballarooState.meterTarget - ballarooState.meterLevel) * Math.min(1, dt * 22);
+      } else if (ballarooState.phase === "playing") {
+        ballarooState.meterTarget = Math.max(0.06, (ballarooState.meterTarget || 0) - dt * 1.85);
+        var waveTarget = Math.max(0, Math.min(1, ballarooState.meterTarget + Math.sin(ballarooState.animTime * 40) * 0.06 * ballarooState.meterTarget));
+        ballarooState.meterLevel += (waveTarget - ballarooState.meterLevel) * Math.min(1, dt * 20);
+      } else {
+        ballarooState.meterTarget = 0;
+        ballarooState.meterLevel = Math.max(0, (ballarooState.meterLevel || 0) - dt * 3);
+      }
+      if (ballarooState.meterLevel >= (ballarooState.meterPeak || 0)) {
+        ballarooState.meterPeak = ballarooState.meterLevel;
+      } else {
+        ballarooState.meterPeak = Math.max(ballarooState.meterLevel, (ballarooState.meterPeak || 0) - dt * 0.55);
+      }
       if (ballarooState.shakeAmt > 0) ballarooState.shakeAmt = Math.max(0, ballarooState.shakeAmt - dt * 28);
       if (ballarooState.nudgeCooldown > 0) ballarooState.nudgeCooldown = Math.max(0, ballarooState.nudgeCooldown - dt);
       if (ballarooState.tiltMeter > 0 && !ballarooState.tilted) {
@@ -33701,17 +33843,35 @@
         if (pu.life <= 0) ballarooState.popups.splice(pui, 1);
       }
 
-      // Animate bumpers & walls pulse
-      ballarooState.bumpers.forEach(function(b) { if (b.pulse > 0) b.pulse = Math.max(0, b.pulse - dt * 5); });
+      // Animate bumpers & walls pulse + bomb reform timers + 45s Click-Me bomb prompt
+      var hasWaitingClickBomb = false;
+      ballarooState.bumpers.forEach(function(b) {
+        if (b.pulse > 0) b.pulse = Math.max(0, b.pulse - dt * 5);
+        if (b.explodedTimer > 0) b.explodedTimer = Math.max(0, b.explodedTimer - dt);
+        if (b.isBomb && b.clickMeActive) hasWaitingClickBomb = true;
+      });
+      if ((ballarooState.phase === "playing" || ballarooState.phase === "plunger") && !hasWaitingClickBomb) {
+        ballarooState.bombClickCooldown = Math.max(0, (Number(ballarooState.bombClickCooldown) || 0) - dt);
+        if (ballarooState.bombClickCooldown <= 0) {
+          for (var cbi = 0; cbi < ballarooState.bumpers.length; cbi++) {
+            if (ballarooState.bumpers[cbi].isBomb && !(ballarooState.bumpers[cbi].explodedTimer > 0.45)) {
+              ballarooState.bumpers[cbi].clickMeActive = true;
+              break;
+            }
+          }
+        }
+      }
       ballarooState.bouncyWalls.forEach(function(w) { if (w.pulse > 0) w.pulse = Math.max(0, w.pulse - dt * 5); });
 
-      // Update flippers angle
-      ballarooState.flippers.forEach(function(fl) {
-        fl.prevAngle = fl.angle;
-        var held = !ballarooState.tilted && ((fl.side === "left") ? ballarooState.leftFlipHeld : ballarooState.rightFlipHeld);
-        var target = held ? fl.activeAngle : fl.restAngle;
-        fl.angle += (target - fl.angle) * Math.min(1, dt * 24);
-      });
+      // Update flippers angle visually when not actively stepping substeps
+      if (ballarooState.phase !== "playing") {
+        ballarooState.flippers.forEach(function(fl) {
+          fl.prevAngle = fl.angle;
+          var held = !ballarooState.tilted && ((fl.side === "left") ? ballarooState.leftFlipHeld : ballarooState.rightFlipHeld);
+          var target = held ? fl.activeAngle : fl.restAngle;
+          fl.angle += (target - fl.angle) * Math.min(1, dt * 24);
+        });
+      }
 
       if (ballarooState.phase === "drained") {
         ballarooState.drainTimer -= dt;
@@ -33759,10 +33919,18 @@
         }
       }
 
-      var steps = 3;
+      var steps = 8;
       var subDt = dt / steps;
       var gravity = 760;
       for (var s = 0; s < steps; s++) {
+        // Sweep flippers smoothly per substep so fast swings never tunnel past the ball
+        for (var ufi = 0; ufi < ballarooState.flippers.length; ufi++) {
+          var ufl = ballarooState.flippers[ufi];
+          ufl.prevAngle = ufl.angle;
+          var uHeld = !ballarooState.tilted && ((ufl.side === "left") ? ballarooState.leftFlipHeld : ballarooState.rightFlipHeld);
+          var uTarget = uHeld ? ufl.activeAngle : ufl.restAngle;
+          ufl.angle += (uTarget - ufl.angle) * Math.min(1, subDt * 24);
+        }
         b.vy += gravity * subDt;
         b.vx *= 0.9985;
         b.vy *= 0.9985;
@@ -33825,11 +33993,12 @@
             if (mdot > 0) {
               b.vx -= 1.85 * mdot * mnx;
               b.vy -= 1.85 * mdot * mny;
+              pulseBallarooMeter(Math.min(0.75, Math.max(0.28, mdot / 900)));
             }
           }
         }
-        if (b.x < 26 + BALLAROO_BALL_R) { b.x = 26 + BALLAROO_BALL_R; b.vx = Math.abs(b.vx) * 0.85; }
-        if (b.x > 400 - BALLAROO_BALL_R) { b.x = 400 - BALLAROO_BALL_R; b.vx = -Math.abs(b.vx) * 0.85; }
+        if (b.x < 26 + BALLAROO_BALL_R) { b.x = 26 + BALLAROO_BALL_R; b.vx = Math.abs(b.vx) * 0.85; pulseBallarooMeter(0.38); }
+        if (b.x > 400 - BALLAROO_BALL_R) { b.x = 400 - BALLAROO_BALL_R; b.vx = -Math.abs(b.vx) * 0.85; pulseBallarooMeter(0.38); }
 
         // Bouncy walls & slingshots
         for (var wi = 0; wi < ballarooState.bouncyWalls.length; wi++) {
@@ -33862,6 +34031,7 @@
         // Pop Bumpers
         for (var bi = 0; bi < ballarooState.bumpers.length; bi++) {
           var bm = ballarooState.bumpers[bi];
+          if (bm.isBomb && bm.explodedTimer > 0.45) continue;
           var bdx = b.x - bm.x, bdy = b.y - bm.y;
           var bd = Math.hypot(bdx, bdy);
           if (bd < bm.r + BALLAROO_BALL_R && bd > 0.001) {
@@ -33873,8 +34043,14 @@
             b.vy = bny * kick;
             bm.pulse = 1;
             playBallarooSound(bm.pts >= 1500 ? "explosion" : "bumper");
-            addBallarooPoints(bm.pts, bm.x, bm.y, bm.color, bm.pts >= 1500 ? "💥" : "");
-            if (bm.pts >= 1000) spawnBallarooExplosion(bm.x, bm.y, bm.color, 52);
+            if (bm.isBomb) {
+              bm.explodedTimer = 1.65;
+              addBallarooPoints(bm.pts, bm.x, bm.y, "#f97316", "💣 BOOM!");
+              spawnBallarooExplosion(bm.x, bm.y, "#f97316", 68);
+            } else {
+              addBallarooPoints(bm.pts, bm.x, bm.y, bm.color, bm.pts >= 1500 ? "💥" : "");
+              if (bm.pts >= 1000) spawnBallarooExplosion(bm.x, bm.y, bm.color, 52);
+            }
           }
         }
 
@@ -33909,7 +34085,7 @@
           }
         }
 
-        // Flaming Flippers collision
+        // Flaming Flippers collision (solid tapered capsule, swept per substep)
         for (var fi = 0; fi < ballarooState.flippers.length; fi++) {
           var fl = ballarooState.flippers[fi];
           var fx2 = fl.px + Math.cos(fl.angle) * fl.len;
@@ -33920,22 +34096,38 @@
           var fcx = fl.px + fProj * fdx, fcy = fl.py + fProj * fdy;
           var fddx = b.x - fcx, fddy = b.y - fcy;
           var fd = Math.hypot(fddx, fddy);
-          var flipRad = 7;
-          if (fd < BALLAROO_BALL_R + flipRad && fd > 0.001) {
-            var fnx = fddx / fd, fny = fddy / fd;
+          var flipRad = 9.5 - fProj * 2.5;
+          if (fd < BALLAROO_BALL_R + flipRad) {
+            var fnx = fd > 0.001 ? (fddx / fd) : 0;
+            var fny = fd > 0.001 ? (fddy / fd) : -1;
+            var angVel = (fl.angle - fl.prevAngle) / Math.max(0.0005, subDt);
+            var swingingUp = (fl.side === "left" && angVel < -0.5) || (fl.side === "right" && angVel > 0.5);
+            if (swingingUp && fny > 0) {
+              fny = -Math.abs(fny);
+              fnx = (fl.side === "left" ? 0.25 : -0.25);
+              var nNorm = Math.hypot(fnx, fny) || 1;
+              fnx /= nNorm;
+              fny /= nNorm;
+            }
             b.x = fcx + fnx * (BALLAROO_BALL_R + flipRad + 1);
             b.y = fcy + fny * (BALLAROO_BALL_R + flipRad + 1);
-            var angVel = (fl.angle - fl.prevAngle) / Math.max(0.001, subDt);
             var tipSpeed = Math.abs(angVel) * (fProj * fl.len);
             var fdot = b.vx * fnx + b.vy * fny;
             if (fdot < 0) {
-              b.vx -= 1.65 * fdot * fnx;
-              b.vy -= 1.65 * fdot * fny;
+              var flipRest = (tipSpeed > 60) ? 1.65 : ((Math.abs(fdot) > 130) ? 1.16 : 1.02);
+              b.vx -= flipRest * fdot * fnx;
+              b.vy -= flipRest * fdot * fny;
+              if (tipSpeed <= 60 && Math.abs(fdot) <= 130) {
+                b.vx *= 0.94;
+              }
             }
             if (tipSpeed > 60 && !ballarooState.tilted) {
               b.vx += fnx * Math.min(540, tipSpeed * 0.85);
               b.vy += fny * Math.min(720, tipSpeed * 1.15) - 180;
               spawnBallarooExplosion(fcx, fcy, "#f97316", 30);
+              pulseBallarooMeter(0.82);
+            } else if (fdot < -60) {
+              pulseBallarooMeter(0.32);
             }
           }
         }
@@ -34145,28 +34337,115 @@
         ctx.fill();
       }
       ctx.shadowBlur = 0;
-      // Curved Neon-Styled "BALLAROO!" Reading Left-to-Right Along Outer Top Arch
-      var arcLetters = ["B","A","L","L","A","R","O","O","!"];
-      var arcStart = Math.PI + 0.36;
-      var arcEnd = Math.PI * 2 - 0.36;
+      // Preload Nellie Head Image + Draw in Both Upper Corners
+      if (!window._ballarooNellieHeadImg) {
+        var nImg = new Image();
+        nImg.onload = function() { window._ballarooNellieHeadLoaded = true; };
+        nImg.src = "https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png";
+        window._ballarooNellieHeadImg = nImg;
+      }
+      var cornerPositions = [{ x: 35, y: 35 }, { x: 399, y: 34 }];
+      for (var ci = 0; ci < cornerPositions.length; ci++) {
+        var cp = cornerPositions[ci];
+        var cr = 22;
+        ctx.save();
+        ctx.shadowColor = (ci === 0) ? "#38bdf8" : "#fbbf24";
+        ctx.shadowBlur = 10;
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(cp.x, cp.y, cr, 0, Math.PI * 2);
+        ctx.fill();
+        if (window._ballarooNellieHeadLoaded && window._ballarooNellieHeadImg) {
+          ctx.save();
+          ctx.shadowBlur = 0;
+          ctx.beginPath();
+          ctx.arc(cp.x, cp.y, cr - 1.5, 0, Math.PI * 2);
+          ctx.clip();
+          ctx.drawImage(window._ballarooNellieHeadImg, cp.x - (cr - 1.5), cp.y - (cr - 1.5), (cr - 1.5) * 2, (cr - 1.5) * 2);
+          ctx.restore();
+        }
+        ctx.strokeStyle = (ci === 0) ? "#7dd3fc" : "#fde047";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cp.x, cp.y, cr, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Upper-Right Plunger Power & Bounce Sound-Wave LED Meter
+      (function drawPowerSoundMeter() {
+        var mx = 439, my = 14, mw = 17, mh = 170;
+        var level = Math.max(0, Math.min(1, ballarooState.meterLevel || 0));
+        var peak = Math.max(level, Math.min(1, ballarooState.meterPeak || 0));
+        var segs = 16;
+        var litCount = Math.round(level * segs);
+        var peakSeg = peak > 0.04 ? Math.min(segs - 1, Math.floor(peak * segs)) : -1;
+        ctx.save();
+        ctx.fillStyle = "rgba(2, 6, 23, 0.88)";
+        ctx.strokeStyle = level > 0.7 ? "rgba(249, 115, 22, 0.85)" : "rgba(56, 189, 248, 0.6)";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(mx, my, mw, mh, 5);
+        ctx.fill();
+        ctx.stroke();
+        var segH = 7.5;
+        var segGap = 2.6;
+        var startY = my + mh - 5 - segH;
+        for (var si = 0; si < segs; si++) {
+          var sy = startY - si * (segH + segGap);
+          var isLit = si < litCount;
+          var isPeak = (si === peakSeg && !isLit);
+          var segCol = (si < 5) ? "#22d3ee" : ((si < 10) ? "#10b981" : ((si < 13) ? "#fbbf24" : "#f97316"));
+          if (isLit) {
+            ctx.shadowColor = segCol;
+            ctx.shadowBlur = 7;
+            ctx.fillStyle = segCol;
+          } else if (isPeak) {
+            ctx.shadowColor = "#ffffff";
+            ctx.shadowBlur = 6;
+            ctx.fillStyle = "#f8fafc";
+          } else {
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "rgba(51, 65, 85, 0.45)";
+          }
+          ctx.beginPath();
+          ctx.roundRect(mx + 2.2, sy, mw - 4.4, segH, 1.5);
+          ctx.fill();
+        }
+        ctx.restore();
+      })();
+
+      // Centered Curved Neon-Styled "BALLAROO" with Subtle Right-to-Left & Left-to-Right Light Wave
+      var arcLetters = ["B","A","L","L","A","R","O","O"];
+      var arcStart = Math.PI + 0.42;
+      var arcEnd = Math.PI * 2 - 0.42;
+      var waveCycle = (ballarooState.animTime * 0.9) % 2;
+      var wavePing = (waveCycle <= 1) ? (1 - waveCycle) : (waveCycle - 1);
+      var waveIdx = wavePing * (arcLetters.length - 1);
       for (var li = 0; li < arcLetters.length; li++) {
         var frac = li / (arcLetters.length - 1);
         var ang = arcStart + (arcEnd - arcStart) * frac;
         var lx = 226 + Math.cos(ang) * 214;
         var ly = 196 + Math.sin(ang) * 183;
         var rotAng = Math.atan2(Math.cos(ang) * 183, -Math.sin(ang) * 214);
+        var waveDist = Math.abs(li - waveIdx);
+        var waveGlow = Math.max(0, 1 - waveDist / 1.8);
         ctx.save();
         ctx.translate(lx, ly);
         ctx.rotate(rotAng);
+        if (waveGlow > 0.01) {
+          var s = 1 + waveGlow * 0.07;
+          ctx.scale(s, s);
+        }
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
         ctx.font = "900 18px 'Orbitron', system-ui, sans-serif";
-        ctx.shadowColor = (li % 2 === 0) ? "#38bdf8" : "#fbbf24";
-        ctx.shadowBlur = 10;
+        ctx.shadowColor = (waveGlow > 0.35) ? "#fef9c3" : ((li % 2 === 0) ? "#38bdf8" : "#fbbf24");
+        ctx.shadowBlur = 7 + waveGlow * 10;
         ctx.strokeStyle = "#020617";
         ctx.lineWidth = 4;
         ctx.strokeText(arcLetters[li], 0, 0);
-        ctx.fillStyle = (li % 2 === 0) ? "#fde047" : "#7dd3fc";
+        ctx.fillStyle = (waveGlow > 0.55) ? "#ffffff" : ((li % 2 === 0) ? "#fde047" : "#7dd3fc");
         ctx.fillText(arcLetters[li], 0, 0);
         ctx.restore();
       }
@@ -34244,7 +34523,7 @@
         ctx.stroke();
         // Bright neon top bar
         ctx.strokeStyle = w.color;
-        ctx.lineWidth = w.pulse > 0 ? 8 : 5.5;
+        ctx.lineWidth = w.isBonusSkinny ? (w.pulse > 0 ? 5.5 : 3.5) : (w.pulse > 0 ? 8 : 5.5);
         ctx.shadowColor = w.color;
         ctx.shadowBlur = w.pulse > 0 ? 18 : 10;
         ctx.beginPath();
@@ -34313,7 +34592,105 @@
       // Layered 3D Arcade Pop Bumpers (offset shadow + base ring + domed radial cap + specular highlight)
       ballarooState.bumpers.forEach(function(bm) {
         ctx.save();
-        var pr = bm.r + bm.pulse * 6;
+        if (bm.isBomb && bm.explodedTimer > 0.45) {
+          // Exploded -> reforming glow ring
+          var reformProg = 1 - (bm.explodedTimer - 0.45) / 1.2;
+          ctx.globalAlpha = 0.3 + 0.45 * reformProg;
+          ctx.strokeStyle = "#fb923c";
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.arc(bm.x, bm.y, bm.r * (0.55 + 0.45 * reformProg), 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.restore();
+          return;
+        }
+        var popScale = (bm.isBomb && bm.explodedTimer > 0) ? (0.4 + 0.6 * (1 - bm.explodedTimer / 0.45)) : 1;
+        var pr = (bm.r + bm.pulse * 6) * popScale;
+        if (bm.isBomb) {
+          // 1. Soft offset drop shadow on playfield
+          ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+          ctx.beginPath();
+          ctx.ellipse(bm.x + 4, bm.y + 10, pr * 1.04, pr * 0.9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // 2. Bomb fuse collar + curved fuse cord + flickering spark
+          ctx.fillStyle = "#64748b";
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(bm.x - 5, bm.y - pr - 4, 10, 6, 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = "#d97706";
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(bm.x, bm.y - pr - 4);
+          ctx.quadraticCurveTo(bm.x + 8, bm.y - pr - 13, bm.x + 13, bm.y - pr - 9);
+          ctx.stroke();
+          var sparkPulse = 3.2 + Math.sin(ballarooState.animTime * 28) * 1.6;
+          ctx.shadowColor = "#fbbf24";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.arc(bm.x + 13, bm.y - pr - 9, sparkPulse, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#f97316";
+          ctx.beginPath();
+          ctx.arc(bm.x + 13, bm.y - pr - 9, sparkPulse * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+          // 3. Dark glossy 3D bomb body + fiery rim
+          ctx.shadowColor = "#f97316";
+          ctx.shadowBlur = 16 + bm.pulse * 12;
+          var bbg = ctx.createRadialGradient(bm.x - 6, bm.y - 7, 2, bm.x, bm.y, pr);
+          bbg.addColorStop(0, "#64748b");
+          bbg.addColorStop(0.32, "#1e293b");
+          bbg.addColorStop(0.85, "#090d16");
+          bbg.addColorStop(1, "#020617");
+          ctx.fillStyle = bbg;
+          ctx.beginPath();
+          ctx.arc(bm.x, bm.y, pr, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#f97316";
+          ctx.lineWidth = 2.6;
+          ctx.stroke();
+          // Specular highlight
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "rgba(255, 255, 255, 0.72)";
+          ctx.beginPath();
+          ctx.ellipse(bm.x - pr * 0.34, bm.y - pr * 0.36, pr * 0.24, pr * 0.12, -0.45, 0, Math.PI * 2);
+          ctx.fill();
+          // Points centered inside bomb
+          ctx.fillStyle = "#fef08a";
+          ctx.font = "900 10.5px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.strokeStyle = "#020617";
+          ctx.lineWidth = 2.5;
+          ctx.strokeText(bm.label, bm.x, bm.y + 1);
+          ctx.fillText(bm.label, bm.x, bm.y + 1);
+          if (bm.clickMeActive) {
+            var cmBob = Math.sin(ballarooState.animTime * 8) * 2.5;
+            ctx.save();
+            ctx.fillStyle = "#0f172a";
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2;
+            ctx.shadowColor = "#f97316";
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.roundRect(bm.x - 38, bm.y - pr - 31 + cmBob, 76, 18, 9);
+            ctx.fill();
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = "#fef08a";
+            ctx.font = "900 9.5px system-ui, sans-serif";
+            ctx.fillText("👆 CLICK ME!", bm.x, bm.y - pr - 22 + cmBob);
+            ctx.restore();
+          }
+          ctx.restore();
+          return;
+        }
         // 1. Soft offset drop shadow on playfield
         ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
         ctx.beginPath();
@@ -34512,10 +34889,20 @@
       ctx.fillRect(handleX + 4, 647, 5, 20);
 
       if (ballarooState.phase === "plunger") {
+        ctx.save();
+        ctx.fillStyle = "rgba(2, 6, 23, 0.94)";
+        ctx.strokeStyle = "rgba(250, 204, 21, 0.85)";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.roundRect(78, 670, 296, 14, 7);
+        ctx.fill();
+        ctx.stroke();
         ctx.fillStyle = "#fde047";
-        ctx.font = "900 10px system-ui, sans-serif";
+        ctx.font = "900 9.5px system-ui, sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("◀ PULL SPRING LEFT & RELEASE TO SHOOT!", 213, 634);
+        ctx.textBaseline = "middle";
+        ctx.fillText("◀ PULL SPRING LEFT & RELEASE TO SHOOT!", 226, 677.5);
+        ctx.restore();
       }
       ctx.restore();
 
@@ -34729,43 +35116,218 @@
     function bindBallarooCanvasInput() {
       var canvas = document.getElementById("ballaroo-canvas-0");
       if (!canvas) return;
+      function getCanvasCoords(targetCanvas, ev) {
+        var rect = targetCanvas.getBoundingClientRect();
+        var clientX = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
+        var clientY = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
+        return {
+          x: ((clientX - rect.left) / Math.max(1, rect.width)) * BALLAROO_CW,
+          y: ((clientY - rect.top) / Math.max(1, rect.height)) * BALLAROO_CH
+        };
+      }
       if (canvas.dataset.ballarooBound !== "1") {
         canvas.dataset.ballarooBound = "1";
-        function getCanvasCoords(ev) {
-          var rect = canvas.getBoundingClientRect();
-          var clientX = (ev.touches && ev.touches[0]) ? ev.touches[0].clientX : ev.clientX;
-          var clientY = (ev.touches && ev.touches[0]) ? ev.touches[0].clientY : ev.clientY;
-          return {
-            x: ((clientX - rect.left) / Math.max(1, rect.width)) * BALLAROO_CW,
-            y: ((clientY - rect.top) / Math.max(1, rect.height)) * BALLAROO_CH
-          };
-        }
-        function onDown(ev) {
+        canvas.addEventListener("pointerdown", function(ev) {
+          if (document.activeElement && document.activeElement !== document.body && typeof document.activeElement.blur === "function") {
+            document.activeElement.blur();
+          }
           if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
-          var pt = getCanvasCoords(ev);
-          if (ballarooState.phase === "plunger" && pt.y >= 595) {
+          var pt = getCanvasCoords(canvas, ev);
+          if (Array.isArray(ballarooState.bumpers)) {
+            for (var cki = 0; cki < ballarooState.bumpers.length; cki++) {
+              var cbm = ballarooState.bumpers[cki];
+              if (cbm && cbm.isBomb && cbm.clickMeActive && !(cbm.explodedTimer > 0.45)) {
+                if (Math.hypot(pt.x - cbm.x, pt.y - cbm.y) <= cbm.r + 18) {
+                  triggerBallarooBombClick(cbm);
+                  ev.preventDefault();
+                  return;
+                }
+              }
+            }
+          }
+          if (ballarooState.phase === "plunger" && pt.y >= 628) {
             ballarooState.plungerDragging = true;
             ballarooState.plungerDragStartX = pt.x;
             ballarooState.plungerPull = 0.25;
             ballarooLastSlidePull = 0.25;
+            try {
+              if (ev.pointerId != null && typeof canvas.setPointerCapture === "function") {
+                canvas.setPointerCapture(ev.pointerId);
+              }
+            } catch (e) {}
             playBallarooSound("plungerSlide", 0.25);
             ev.preventDefault();
             return;
           }
-          if (pt.x < BALLAROO_CW * 0.5) {
-            ballarooState.leftFlipHeld = true;
-            setBallarooFlipperVisual("left", true);
+          function awardCanvasClickPoints(delta, px, py, col, labelTxt) {
+            ballarooState.turnScore = Math.max(0, (Number(ballarooState.turnScore) || 0) + delta);
+            if (ballarooState.turnScore > ballarooState.highScore) {
+              ballarooState.highScore = ballarooState.turnScore;
+              try { localStorage.setItem("nellieb_ballaroo_high", String(ballarooState.highScore)); } catch (e) {}
+            }
+            ballarooState.popups.push({
+              x: Math.max(46, Math.min(BALLAROO_CW - 46, px)),
+              y: Math.max(28, py - 10),
+              text: labelTxt,
+              color: col,
+              life: 0.95,
+              vy: -40
+            });
+            updateBallarooHudUI();
+            drawBallarooCanvas();
+          }
+          function distPointToSeg(px, py, x1, y1, x2, y2) {
+            var dx = x2 - x1, dy = y2 - y1;
+            var lenSq = dx * dx + dy * dy || 1;
+            var t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / lenSq));
+            return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+          }
+          // 1. Check Stacy Side-Channel Portal first so upper-left flipper never steals its click
+          if (ballarooState.stacyPortal) {
+            var stP = ballarooState.stacyPortal;
+            if (Math.hypot(pt.x - stP.x, pt.y - stP.y) <= (stP.r || 20) + 16) {
+              playBallarooSound("tilt");
+              spawnBallarooExplosion(stP.x, stP.y, "#a855f7", 44);
+              awardCanvasClickPoints(-10000, stP.x, stP.y, "#ef4444", "💼 -10,000");
+              ev.preventDefault();
+              return;
+            }
+          }
+          // 2. Check Flippers so flipper clicks always keep flipper behavior
+          var nearFlipper = null;
+          if (Array.isArray(ballarooState.flippers)) {
+            for (var fli = 0; fli < ballarooState.flippers.length; fli++) {
+              var fObj = ballarooState.flippers[fli];
+              var fx2 = fObj.px + Math.cos(fObj.angle) * fObj.len;
+              var fy2 = fObj.py + Math.sin(fObj.angle) * fObj.len;
+              if (distPointToSeg(pt.x, pt.y, fObj.px, fObj.py, fx2, fy2) <= 36) {
+                nearFlipper = fObj;
+                break;
+              }
+            }
+          }
+          if (nearFlipper) {
+            if (nearFlipper.side === "left") {
+              ballarooState.leftFlipHeld = true;
+              setBallarooFlipperVisual("left", true);
+            } else {
+              ballarooState.rightFlipHeld = true;
+              setBallarooFlipperVisual("right", true);
+            }
             playBallarooSound("flipper");
-          } else {
-            ballarooState.rightFlipHeld = true;
-            setBallarooFlipperVisual("right", true);
+            ev.preventDefault();
+            return;
+          }
+          // 3. Check Stacy Briefcase & Other Targets (-10,000 PTS for Stacy, +1,000 PTS for others)
+          if (Array.isArray(ballarooState.targets)) {
+            for (var tci = 0; tci < ballarooState.targets.length; tci++) {
+              var tObj = ballarooState.targets[tci];
+              if (Math.hypot(pt.x - tObj.x, pt.y - tObj.y) <= (tObj.r || 16) + 12) {
+                if (tObj.kind === "stacy") {
+                  playBallarooSound("tilt");
+                  spawnBallarooExplosion(tObj.x, tObj.y, "#a855f7", 44);
+                  awardCanvasClickPoints(-10000, tObj.x, tObj.y, "#ef4444", "💼 -10,000");
+                } else {
+                  playBallarooSound("target");
+                  spawnBallarooExplosion(tObj.x, tObj.y, tObj.color || "#38bdf8", 34);
+                  pulseBallarooMeter(0.65);
+                  awardCanvasClickPoints(1000, tObj.x, tObj.y, "#fde047", "+1,000");
+                }
+                ev.preventDefault();
+                return;
+              }
+            }
+          }
+          // 3. Check Pop Bumpers (+1,000 PTS)
+          if (Array.isArray(ballarooState.bumpers)) {
+            for (var bci = 0; bci < ballarooState.bumpers.length; bci++) {
+              var bObj = ballarooState.bumpers[bci];
+              if (bObj.isBomb && bObj.explodedTimer > 0.45) continue;
+              if (Math.hypot(pt.x - bObj.x, pt.y - bObj.y) <= (bObj.r || 22) + 14) {
+                bObj.pulse = 1;
+                playBallarooSound("bumper");
+                spawnBallarooExplosion(bObj.x, bObj.y, bObj.color || "#38bdf8", 36);
+                pulseBallarooMeter(0.65);
+                awardCanvasClickPoints(1000, bObj.x, bObj.y, "#fde047", "+1,000");
+                ev.preventDefault();
+                return;
+              }
+            }
+          }
+          // 4. Check Bouncy Walls / Slingshots / Skinny Bumpers (+1,000 PTS)
+          if (Array.isArray(ballarooState.bouncyWalls)) {
+            for (var wci = 0; wci < ballarooState.bouncyWalls.length; wci++) {
+              var wObj = ballarooState.bouncyWalls[wci];
+              if (distPointToSeg(pt.x, pt.y, wObj.x1, wObj.y1, wObj.x2, wObj.y2) <= 16) {
+                wObj.pulse = 1;
+                playBallarooSound("bumper");
+                spawnBallarooExplosion(pt.x, pt.y, wObj.color || "#38bdf8", 30);
+                pulseBallarooMeter(0.65);
+                awardCanvasClickPoints(1000, pt.x, pt.y, "#fde047", "+1,000");
+                ev.preventDefault();
+                return;
+              }
+            }
+          }
+          // 5. Check Upper-Corner Nellie Heads (+1,000 PTS)
+          var nCorners = [{ x: 35, y: 35, c: "#38bdf8" }, { x: 399, y: 34, c: "#fde047" }];
+          for (var nci = 0; nci < nCorners.length; nci++) {
+            var nPt = nCorners[nci];
+            if (Math.hypot(pt.x - nPt.x, pt.y - nPt.y) <= 26) {
+              playBallarooSound("bumper");
+              spawnBallarooExplosion(nPt.x, nPt.y, nPt.c, 36);
+              pulseBallarooMeter(0.65);
+              awardCanvasClickPoints(1000, nPt.x, nPt.y + 18, "#fde047", "+1,000");
+              ev.preventDefault();
+              return;
+            }
+          }
+          // 6. Check Curved "BALLAROO" Arch Letters (+1,000 PTS)
+          var arcStartChk = Math.PI + 0.42;
+          var arcEndChk = Math.PI * 2 - 0.42;
+          for (var lci = 0; lci < 8; lci++) {
+            var lAng = arcStartChk + (arcEndChk - arcStartChk) * (lci / 7);
+            var lxChk = 226 + Math.cos(lAng) * 214;
+            var lyChk = 196 + Math.sin(lAng) * 183;
+            if (Math.hypot(pt.x - lxChk, pt.y - lyChk) <= 20) {
+              playBallarooSound("bumper");
+              spawnBallarooExplosion(lxChk, lyChk, "#fde047", 28);
+              pulseBallarooMeter(0.65);
+              awardCanvasClickPoints(1000, lxChk, lyChk + 12, "#fde047", "+1,000");
+              ev.preventDefault();
+              return;
+            }
+          }
+          // 7. Check Upper Arch Cameos & Power LED Meter (+1,000 PTS)
+          if (Math.hypot(pt.x - 162, pt.y - 104) <= 20 || Math.hypot(pt.x - 290, pt.y - 104) <= 20 || (pt.x >= 435 && pt.x <= 460 && pt.y >= 12 && pt.y <= 188)) {
+            playBallarooSound("bumper");
+            spawnBallarooExplosion(pt.x, pt.y, "#38bdf8", 30);
+            pulseBallarooMeter(0.7);
+            awardCanvasClickPoints(1000, pt.x, pt.y + 12, "#fde047", "+1,000");
+            ev.preventDefault();
+            return;
+          }
+          // 8. Bottom flipper zone fallback (during active play)
+          if (ballarooState.phase !== "plunger" && pt.y >= 565) {
+            if (pt.x < BALLAROO_CW * 0.5) {
+              ballarooState.leftFlipHeld = true;
+              setBallarooFlipperVisual("left", true);
+            } else {
+              ballarooState.rightFlipHeld = true;
+              setBallarooFlipperVisual("right", true);
+            }
             playBallarooSound("flipper");
           }
           ev.preventDefault();
-        }
-        function onMove(ev) {
+        });
+      }
+      if (!ballarooKeyBound) {
+        ballarooKeyBound = true;
+        window.addEventListener("pointermove", function(ev) {
           if (!ballarooState.plungerDragging || ballarooState.phase !== "plunger") return;
-          var pt = getCanvasCoords(ev);
+          var activeCanvas = document.getElementById("ballaroo-canvas-0");
+          if (!activeCanvas) return;
+          var pt = getCanvasCoords(activeCanvas, ev);
           var pullDelta = Math.max(0, ballarooState.plungerDragStartX - pt.x);
           var nextPull = Math.max(0.2, Math.min(1, 0.2 + pullDelta / 180));
           ballarooState.plungerPull = nextPull;
@@ -34776,23 +35338,28 @@
             playBallarooSound("plungerSlide", nextPull);
           }
           ev.preventDefault();
-        }
-        function onUp() {
+        });
+        function releaseBallarooPointer(ev) {
+          var activeCanvas = document.getElementById("ballaroo-canvas-0");
+          if (activeCanvas && ev && ev.pointerId != null) {
+            try {
+              if (typeof activeCanvas.releasePointerCapture === "function") {
+                activeCanvas.releasePointerCapture(ev.pointerId);
+              }
+            } catch (e) {}
+          }
           if (ballarooState.plungerDragging && ballarooState.phase === "plunger") {
             launchBallarooFromPlunger();
           }
+          ballarooState.plungerDragging = false;
           ballarooState.leftFlipHeld = false;
           ballarooState.rightFlipHeld = false;
           setBallarooFlipperVisual("left", false);
           setBallarooFlipperVisual("right", false);
         }
-        canvas.addEventListener("pointerdown", onDown);
-        window.addEventListener("pointermove", onMove);
-        window.addEventListener("pointerup", onUp);
-        window.addEventListener("pointercancel", onUp);
-      }
-      if (!ballarooKeyBound) {
-        ballarooKeyBound = true;
+        window.addEventListener("pointerup", releaseBallarooPointer);
+        window.addEventListener("pointercancel", releaseBallarooPointer);
+        window.addEventListener("blur", function() { releaseBallarooPointer(null); });
         window.addEventListener("keydown", function(e) {
           if (typeof isBallarooActive !== "function" || !isBallarooActive()) return;
           if (typeof isEditableInputFocused === "function" && isEditableInputFocused()) return;
@@ -47348,8 +47915,19 @@
       document.addEventListener(evtName, unlockAudioOnGesture, { capture: true, passive: true });
     });
     document.addEventListener("visibilitychange", function() {
-      if (document.visibilityState === "visible" && audioCtx && audioCtx.state === "suspended") {
+      if (document.visibilityState === "hidden" || document.hidden) {
+        stopAllAudioAndMusicOnLeave(false);
+        return;
+      }
+      pageAudioSuspendedForBackground = false;
+      if (audioCtx && audioCtx.state === "suspended") {
         ensureAudioContext();
+      }
+      if (typeof syncGlobalIntroMusicPlayback === "function") {
+        syncGlobalIntroMusicPlayback();
+      }
+      if (!globalMusicMuted && typeof isTruearooActive === "function" && isTruearooActive() && typeof startTruearooDramaticMusic === "function") {
+        startTruearooDramaticMusic();
       }
     });
 
