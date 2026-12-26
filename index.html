@@ -33505,6 +33505,9 @@
       animTime: 0,
       started: false,
       keys: { left: false, right: false, jump: false },
+      joystickX: 0,
+      joystickUpLatched: false,
+      joystickRightHanded: (function() { try { return localStorage.getItem("nellieb_droparoo_handed") === "right"; } catch (e) { return false; } })(),
       jumpBuffer: 0,
       coyoteTimer: 0,
       doubleJumpUsed: false,
@@ -34169,22 +34172,25 @@
         }
       }
 
-      // Horizontal movement (slippery momentum on ice!)
+      // Horizontal movement (slippery momentum on ice! + analog thumb joystick steering)
       var moveSpeed = pw.speed > 0 ? 315 : 225;
       var moveDir = (droparooState.keys.right ? 1 : 0) - (droparooState.keys.left ? 1 : 0);
+      if (moveDir === 0 && Math.abs(droparooState.joystickX || 0) > 0.14) {
+        moveDir = Math.max(-1, Math.min(1, droparooState.joystickX));
+      }
       if (p.onIce) {
-        if (moveDir !== 0) {
+        if (Math.abs(moveDir) > 0.05) {
           p.vx += moveDir * 720 * dt;
-          if (Math.abs(p.vx) > moveSpeed * 1.25) p.vx = moveDir * moveSpeed * 1.25;
-          p.facing = moveDir;
+          if (Math.abs(p.vx) > moveSpeed * 1.25) p.vx = (moveDir > 0 ? 1 : -1) * moveSpeed * 1.25;
+          p.facing = moveDir > 0 ? 1 : -1;
         } else {
           p.vx *= Math.pow(0.28, dt); // slippery slide!
         }
         p.runAnim += dt * 18;
       } else {
         p.vx = moveDir * moveSpeed;
-        if (moveDir !== 0) {
-          p.facing = moveDir;
+        if (Math.abs(moveDir) > 0.05) {
+          p.facing = moveDir > 0 ? 1 : -1;
           p.runAnim += dt * 14;
         }
       }
@@ -35837,7 +35843,56 @@
       }
     }
 
+    function droparooJoystickPointer(evt, mode) {
+      var pad = document.getElementById("droparoo-joystick-pad");
+      var knob = document.getElementById("droparoo-joystick-knob");
+      if (mode === "end") {
+        droparooState.joystickX = 0;
+        droparooState.joystickUpLatched = false;
+        if (knob) knob.style.transform = "translate(0px, 0px)";
+        return;
+      }
+      if (!pad) return;
+      if (mode === "down" && evt.pointerId !== undefined && pad.setPointerCapture) {
+        try { pad.setPointerCapture(evt.pointerId); } catch (e) {}
+      }
+      var rect = pad.getBoundingClientRect();
+      var cx = rect.left + rect.width * 0.5;
+      var cy = rect.top + rect.height * 0.5;
+      var maxX = Math.max(24, rect.width * 0.36);
+      var maxY = Math.max(18, rect.height * 0.32);
+      var rawDx = (evt.clientX - cx) / maxX;
+      var rawDy = (evt.clientY - cy) / maxY;
+      var mag = Math.hypot(rawDx, rawDy);
+      if (mag > 1) { rawDx /= mag; rawDy /= mag; }
+      droparooState.joystickX = (Math.abs(rawDx) > 0.14) ? rawDx : 0;
+      if (rawDy < -0.52) {
+        if (!droparooState.joystickUpLatched) {
+          droparooState.jumpBuffer = 0.14;
+          droparooState.joystickUpLatched = true;
+        }
+      } else if (rawDy > -0.25) {
+        droparooState.joystickUpLatched = false;
+      }
+      if (knob) {
+        knob.style.transform = "translate(" + Math.round(rawDx * maxX) + "px, " + Math.round(rawDy * maxY) + "px)";
+      }
+    }
+
+    function toggleDroparooHandedness() {
+      droparooState.joystickRightHanded = !droparooState.joystickRightHanded;
+      try { localStorage.setItem("nellieb_droparoo_handed", droparooState.joystickRightHanded ? "right" : "left"); } catch (e) {}
+      var row = document.getElementById("droparoo-controls-row");
+      if (row) {
+        row.style.flexDirection = droparooState.joystickRightHanded ? "row-reverse" : "row";
+      }
+    }
+
     function renderDroparooCardSurface() {
+      var droparooWordmark = (typeof buildSetupCardThemedWordmarkSvg === "function")
+        ? buildSetupCardThemedWordmarkSvg("droparoo").replace("<svg ", '<svg class="w-full h-full block" width="126" height="30" ')
+        : '<span class="text-xs font-black text-amber-300">DROPAROO!</span>';
+      var rowFlexDir = droparooState.joystickRightHanded ? "row-reverse" : "row";
       return '<div class="ballaroo-card-frame w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 border-2 border-cyan-400/50 shadow-[0_18px_48px_rgba(2,6,23,0.85)] p-2 sm:p-3 flex flex-col gap-2 text-white">' +
         '<div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 px-1">' +
           '<div class="flex items-center gap-1.5 flex-wrap">' +
@@ -35850,16 +35905,22 @@
           '<div class="flex items-center gap-1.5 flex-wrap">' +
             '<span id="droparoo-power-badge" class="px-2 py-1 rounded-xl bg-slate-900/85 border border-cyan-400/40 text-[10px] font-black text-cyan-200">Jump off START!</span>' +
             '<button type="button" id="droparoo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'droparoo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer">⚙️ Setup</button>' +
+            '<div id="droparoo-header-wordmark" style="width:126px;height:30px;" class="flex items-center justify-center shrink-0 pointer-events-none select-none overflow-hidden">' + droparooWordmark + '</div>' +
           '</div>' +
         '</div>' +
         '<div id="droparoo-stats-badge" class="hidden mx-1 px-2.5 py-1 rounded-xl bg-slate-900/90 border border-amber-400/40 text-[10.5px] font-black text-amber-200 text-center"></div>' +
         '<div class="w-full flex items-center justify-center">' +
           '<canvas id="droparoo-canvas-0" width="' + DROPAROO_CW + '" height="' + DROPAROO_CH + '" class="ballaroo-canvas-el w-full max-w-[390px] h-auto rounded-2xl border-2 border-indigo-500/50 shadow-inner bg-slate-950 touch-none select-none"></canvas>' +
         '</div>' +
-        '<div class="grid grid-cols-3 gap-2 px-1">' +
-          '<button type="button" id="droparoo-left-btn" onpointerdown="droparooState.keys.left=true;" onpointerup="droparooState.keys.left=false;" onpointerleave="droparooState.keys.left=false;" onpointercancel="droparooState.keys.left=false;" class="btn-3d-metallic-blue min-h-[54px] py-3 rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">◀ LEFT</button>' +
-          '<button type="button" id="droparoo-jump-btn" onpointerdown="droparooState.jumpBuffer=0.14;" class="btn-3d-metallic-emerald min-h-[54px] py-3 rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">⬆️ JUMP</button>' +
-          '<button type="button" id="droparoo-right-btn" onpointerdown="droparooState.keys.right=true;" onpointerup="droparooState.keys.right=false;" onpointerleave="droparooState.keys.right=false;" onpointercancel="droparooState.keys.right=false;" class="btn-3d-metallic-blue min-h-[54px] py-3 rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">RIGHT ▶</button>' +
+        '<div id="droparoo-controls-row" style="width:100%;max-width:390px;margin:0 auto;display:flex;align-items:stretch;gap:8px;flex-direction:' + rowFlexDir + ';" class="px-1">' +
+          '<div id="droparoo-joystick-pad" style="flex:2 1 0%;min-height:72px;height:72px;" onpointerdown="droparooJoystickPointer(event,\'down\');" onpointermove="if(event.buttons>0||event.pointerType===\'touch\')droparooJoystickPointer(event,\'move\');" onpointerup="droparooJoystickPointer(event,\'end\');" onpointercancel="droparooJoystickPointer(event,\'end\');" onlostpointercapture="droparooJoystickPointer(event,\'end\');" class="relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center touch-none select-none cursor-grab active:cursor-grabbing overflow-hidden">' +
+            '<span class="absolute left-3 text-cyan-300/60 text-xs font-black pointer-events-none">◀</span>' +
+            '<span class="absolute top-1 text-cyan-300/55 text-[10px] font-black pointer-events-none">▲ JUMP</span>' +
+            '<span class="absolute right-3 text-cyan-300/60 text-xs font-black pointer-events-none">▶</span>' +
+            '<div id="droparoo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none transition-transform duration-75"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
+          '</div>' +
+          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;min-height:72px;height:72px;" onpointerdown="droparooState.jumpBuffer=0.14;" class="btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">⬆️ JUMP</button>' +
+          '<button type="button" id="droparoo-hand-swap-btn" style="width:38px;flex:0 0 38px;min-height:72px;height:72px;" onclick="toggleDroparooHandedness();" title="Swap Left/Right Handed Controls" class="rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none touch-manipulation flex items-center justify-center">⇄</button>' +
         '</div>' +
       '</div>';
     }
