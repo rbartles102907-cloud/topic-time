@@ -3928,7 +3928,7 @@
     .setup-card-parade-window {
       position: relative;
       width: 100%;
-      height: 92px;
+      height: 104px;
       flex-shrink: 0;
       border-radius: 0.75rem;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.56) 76%, rgba(30, 41, 59, 0.88) 76%, rgba(2, 6, 23, 0.92) 100%);
@@ -4070,7 +4070,23 @@
         line-height: 1.22 !important;
       }
       .setup-card-parade-window {
-        height: 70px;
+        height: 86px;
+      }
+      .setup-card-parade-walker.is-nellie-walker {
+        width: 64px;
+        height: 76px;
+      }
+      .setup-card-parade-window .host-3d-rig {
+        width: 74px;
+        height: 74px;
+      }
+      .setup-card-parade-walker.is-stacy-walker {
+        width: 60px;
+        height: 80px;
+      }
+      .setup-card-parade-window .stacy-3d-rig {
+        width: 54px;
+        height: 52px;
       }
       .setup-card-themed-wordmark {
         min-height: 36px;
@@ -4109,13 +4125,13 @@
     }
     @media (min-width: 768px) and (min-height: 461px) {
       .setup-card-parade-window {
-        height: 70px;
+        height: 128px;
       }
       .setup-card-themed-wordmark {
-        min-height: 36px;
+        min-height: 40px;
       }
       .setup-card-themed-wordmark svg {
-        max-height: 40px;
+        max-height: 58px;
       }
       .setup-card-activate-btn {
         min-height: 46px;
@@ -4638,6 +4654,22 @@
     .welcome-game-flip-card .setup-game-card-inner {
       min-height: 0 !important;
       height: 100% !important;
+    }
+    .setup-game-card-perspective[data-carousel-center="1"],
+    .welcome-game-flip-card[data-carousel-center="1"] {
+      opacity: 1 !important;
+    }
+    .setup-game-card-perspective[data-carousel-center="1"] .setup-game-card-surface,
+    .welcome-game-flip-card[data-carousel-center="1"] .setup-game-card-surface {
+      background:
+        radial-gradient(circle at 50% 42%, rgba(125, 211, 252, 0.24), transparent 58%),
+        repeating-linear-gradient(-45deg, rgba(199, 210, 254, 0.14) 0px, rgba(199, 210, 254, 0.14) 8px, transparent 8px, transparent 16px),
+        linear-gradient(135deg, #334155 0%, #4338ca 45%, #1d4ed8 78%, #7e22ce 100%) !important;
+      background-size: 100% 100%, 128px 128px, 180% 180% !important;
+    }
+    .setup-game-card-perspective[data-carousel-center="1"] .setup-card-parade-window,
+    .welcome-game-flip-card[data-carousel-center="1"] .setup-card-parade-window {
+      background: linear-gradient(180deg, #0f172a 0%, #172033 76%, #1e293b 76%, #020617 100%) !important;
     }
     .welcome-game-flip-card[data-carousel-center="1"]:not(.is-flipped) .setup-game-card-surface {
       border: 2px solid #7dd3fc !important;
@@ -10322,7 +10354,42 @@
             </div>
           </div>
 
-          <!-- Card 2: Knockaboom! -->
+          <!-- Card 3: Droparoo! (Alphabetical) -->
+          <div id="game-mode-droparoo-toggle" role="switch" aria-checked="false" aria-label="Droparoo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('droparoo')" onkeydown="handleSetupCardKeydown(event, 'droparoo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Droparoo!</span>
+                </div>
+                <div id="setup-card-parade-11" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-droparoo" onclick="event.stopPropagation(); activateSetupGameCard('droparoo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="droparoo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Droparoo!</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-droparoo" class="text-[10px] font-bold text-white leading-tight">
+                    3D/4D Card-Drop Dash! Run across timed falling cards, dodge fire &amp; bombs, stomp Stacy, grab boost drinks &amp; break the California house bars to rescue your crew across 100 rounds!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-droparoo" onclick="event.stopPropagation(); activateSetupGameCard('droparoo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Knockaboom! -->
           <div id="game-mode-knockaroo-toggle" role="switch" aria-checked="false" aria-label="Knockaboom! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('knockaroo')" onkeydown="handleSetupCardKeydown(event, 'knockaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
               <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
@@ -11156,6 +11223,46 @@
         <i class="fa-solid fa-check"></i>
         <span>Got It, Play Anyway</span>
       </button>
+    </div>
+  </div>
+
+  <!-- Droparoo! Round Complete Rest / Continue or Leave Game Modal -->
+  <div id="droparoo-round-pause-modal" style="z-index: 76;" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+    <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-md"></div>
+    <div style="max-height: 88dvh;" class="relative w-full max-w-md bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 shadow-[0_0_50px_rgba(251,191,36,0.35)] z-10 text-center text-white space-y-4 overflow-y-auto custom-scroll">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/60 text-emerald-200 text-[11px] font-black uppercase tracking-widest">
+        <span>🏡 Crew Rescued!</span>
+      </div>
+      <h3 id="droparoo-pause-title" class="text-xl sm:text-2xl font-black tracking-tight text-amber-300">
+        Round 1 Complete!
+      </h3>
+      <p id="droparoo-pause-sub" class="text-xs sm:text-sm font-bold text-cyan-100 leading-snug">
+        Take a breather! Your hands &amp; mind can rest here until you decide to continue or leave.
+      </p>
+      <div class="grid grid-cols-3 gap-2 p-3 rounded-2xl bg-slate-950/80 border border-cyan-400/40 text-center">
+        <div>
+          <div class="text-[10px] font-black uppercase text-slate-400">Distance</div>
+          <div id="droparoo-pause-dist" class="text-sm sm:text-base font-black text-cyan-300">0 m</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-black uppercase text-slate-400">Rescue Bonus</div>
+          <div id="droparoo-pause-bonus" class="text-sm sm:text-base font-black text-emerald-300">+10,000</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-black uppercase text-slate-400">Total Points</div>
+          <div id="droparoo-pause-pts" class="text-sm sm:text-base font-black text-amber-300">0</div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button type="button" id="droparoo-continue-btn" onclick="continueDroparooNextRound()" class="btn-3d-metallic-emerald flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+          <i class="fa-solid fa-forward-step"></i>
+          <span id="droparoo-continue-label">Continue to Round 2</span>
+        </button>
+        <button type="button" id="droparoo-leave-btn" onclick="leaveDroparooChillGame()" class="btn-3d-metallic-red flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+          <i class="fa-solid fa-door-open"></i>
+          <span>Leave Game</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -13015,6 +13122,7 @@
     gameState.truearooMode = Boolean(gameState.truearooMode);
     gameState.baskarooMode = Boolean(gameState.baskarooMode);
     gameState.ballarooMode = Boolean(gameState.ballarooMode);
+    gameState.droparooMode = Boolean(gameState.droparooMode);
     gameState.spinarooMode = Boolean(gameState.spinarooMode);
     gameState.spinarooPattern = (gameState.spinarooPattern === "zigzag") ? "zigzag" : "row4";
     gameState.truearooRoundPot = Math.max(1000, Math.min(1000000, parseInt(gameState.truearooRoundPot, 10) || 20000));
@@ -13125,11 +13233,15 @@
     }
 
     function isSpinarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.spinarooMode && !gameState.baskarooMode && !gameState.ballarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.spinarooMode && !gameState.baskarooMode && !gameState.ballarooMode && !gameState.droparooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function isBallarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.ballarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.ballarooMode && !gameState.droparooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+    }
+
+    function isDroparooActive() {
+      return Boolean(!gameState.rickarooMode && gameState.droparooMode && !gameState.ballarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
@@ -13928,6 +14040,7 @@
         cardSummaryMazaroo: "Tilt or drag to roll the steel ball! Dodge quicksand, blast blocks & grab the Golden Ankh!",
         cardSummaryBaskaroo: "3D Stadium Mini-Golf Basketball! Suit up in your team jersey, beat the shot clock & bank shots off wild obstacles to sink the 3D backboard points!",
         cardSummaryBallaroo: "3D Neon Arcade Pinball! Pull the bottom plunger LEFT to launch through the curved loop, fire Flaming Flippers, nudge carefully without TILT & rack up combos!",
+        cardSummaryDroparoo: "3D/4D Card-Drop Dash! Run across timed falling cards, dodge fire & bombs, stomp Stacy, grab boost drinks & break the California house bars to rescue your crew across 100 rounds!",
         cardSummarySpinaroo: "4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
         cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
@@ -14076,6 +14189,7 @@
         univPassPrevKnockWinFmt: "🚪 {name} won +{pts} {unit}!",
         univPassPrevKnockTrapFmt: "💣 {name} hit Clockomizer! (0 {unit})",
         univPassInstrBallaroo: "Pull the bottom spring left & release to launch, then use the flaming flippers to rack up combos before the timer ends!",
+        univPassInstrDroparoo: "Jump off the Start platform to race across falling 3D cards, stomp Stacy, grab boost drinks & break the house bars to save your crew!",
         univPassInstrBaskaroo: "Pull back on the ball, aim for the 3D backboard & release before the Shot Clock expires!",
         univPassInstrSpinaroo: "Pick a category card on the 4x4 silver frame, spin it open & answer to claim 4 in a row!",
         univPassInstrTruearoo: "Read the arena question and step onto the green TRUE or red FALSE trapeze!",
@@ -19699,6 +19813,7 @@
       if (isTruearooActive()) return "truearoo";
       if (isBaskarooActive()) return "baskaroo";
       if (typeof isBallarooActive === "function" && isBallarooActive()) return "ballaroo";
+      if (typeof isDroparooActive === "function" && isDroparooActive()) return "droparoo";
       if (typeof isSpinarooActive === "function" && isSpinarooActive()) return "spinaroo";
       if (isPuzzlarooActive()) return "puzzlaroo";
       if (isLingoModeActive()) return "lingo";
@@ -19772,7 +19887,7 @@
         { type: "player", name: "Comet", slot: 11 }
       ];
       var loopSec = 16;
-      for (var c = 0; c < 11; c++) {
+      for (var c = 0; c < 12; c++) {
         var win = document.getElementById("setup-card-parade-" + c);
         if (!win) continue;
         var html = "";
@@ -20092,6 +20207,7 @@
       ballaroo: "game-mode-ballaroo-toggle",
       baskaroo: "game-mode-baskaroo-toggle",
       bouncaroo: "game-mode-bouncaroo-toggle",
+      droparoo: "game-mode-droparoo-toggle",
       knockaroo: "game-mode-knockaroo-toggle",
       lingo: "game-mode-lingo-toggle",
       mazaroo: "game-mode-mazaroo-toggle",
@@ -20206,6 +20322,16 @@
           '<path d="M21 20 Q26 17 31 20" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none"/>' +
           '<path d="M44 37 L56 18 L60 25 L48 39 Z" fill="#f97316" stroke="#fde047" stroke-width="1.2"/>' +
           '<text x="144" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" letter-spacing="1.2" fill="url(#wmBallaroo)" stroke="#020617" stroke-width="1.4" paint-order="stroke">BALLAROO!</text>' +
+        '</svg>';
+      }
+      if (k === "droparoo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs><linearGradient id="wmDroparoo" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#fde047"/><stop offset="100%" stop-color="#f97316"/></linearGradient></defs>' +
+          '<rect x="6" y="7" width="228" height="40" rx="11" fill="#1e1b4b" stroke="#f97316" stroke-width="2.2"/>' +
+          '<rect x="16" y="31" width="16" height="8" rx="2" fill="#38bdf8" stroke="#0f172a" stroke-width="1.2"/>' +
+          '<rect x="30" y="21" width="16" height="8" rx="2" fill="#fde047" stroke="#0f172a" stroke-width="1.2"/>' +
+          '<rect x="208" y="15" width="16" height="24" rx="3" fill="#f97316" stroke="#fef08a" stroke-width="1.2"/>' +
+          '<text x="132" y="35" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="22" letter-spacing="1.2" fill="url(#wmDroparoo)" stroke="#020617" stroke-width="1.4" paint-order="stroke">DROPAROO!</text>' +
         '</svg>';
       }
       if (k === "baskaroo") {
@@ -20500,7 +20626,7 @@
       }, 7100);
     }
 
-    var HUB_CAROUSEL_KEYS = ["ballaroo", "baskaroo", "bouncaroo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
+    var HUB_CAROUSEL_KEYS = ["ballaroo", "baskaroo", "bouncaroo", "droparoo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
     var hubCarouselIdx = 7;
 
     function centerHubCarouselOnKey(key) {
@@ -20771,6 +20897,7 @@
       var playText = t("playGame");
       var cards = [
         { key: "ballaroo", id: "game-mode-ballaroo-toggle", badgeId: "ballaroo-mode-status-badge", name: "Ballaroo!", summaryKey: "cardSummaryBallaroo" },
+      { key: "droparoo", id: "game-mode-droparoo-toggle", badgeId: "droparoo-mode-status-badge", name: "Droparoo!", summaryKey: "cardSummaryDroparoo" },
         { key: "baskaroo", id: "game-mode-baskaroo-toggle", badgeId: "baskaroo-mode-status-badge", name: "Baskaroo!", summaryKey: "cardSummaryBaskaroo" },
         { key: "bouncaroo", id: "game-mode-bouncaroo-toggle", badgeId: "bouncaroo-mode-status-badge", name: "Bouncaroo!", summaryKey: "cardSummaryBouncaroo" },
         { key: "knockaroo", id: "game-mode-knockaroo-toggle", badgeId: "knockaroo-mode-status-badge", name: "Knockaboom!", summaryKey: "cardSummaryKnockaroo" },
@@ -21003,6 +21130,7 @@
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
         "ballaroo-portrait-modal",
+        "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
         "puzzlaroo-landscape-modal"
       ];
@@ -21055,6 +21183,25 @@
         bannerSpeech: "🔥 Ballaroo! \u2022 FlipChatPlay.com!",
         overviewKey: "detailOverviewBallaroo",
         overview: "3D Neon Arcade Pinball! Pull the bottom plunger LEFT to shoot through the curved loop, fire Flaming Flippers, nudge carefully without TILT & rack up high scores!",
+        hasChillMode: true,
+        hasQpr: false,
+        hasCardCount: false,
+        hasPresetsCats: false,
+        hasLingoLangs: false,
+        hasMazarooTilt: false,
+        fixedLingoPts: false,
+        tutorialStepGame: 22,
+        tutorialStepChill: 22
+      },
+      droparoo: {
+        key: "droparoo",
+        name: "Droparoo!",
+        icon: "🏃",
+        themeClass: "detail-theme-baskaroo",
+        badgeGrad: "linear-gradient(135deg, #38bdf8 0%, #f97316 55%, #ec4899 100%)",
+        bannerSpeech: "🏃 Droparoo! \u2022 Save the Crew!",
+        overviewKey: "detailOverviewDroparoo",
+        overview: "3D/4D Card-Drop Dash! Jump off Start, sprint across timed falling cards, stomp Stacy, grab boost drinks & break the California house bars to rescue your crew across 100 rounds!",
         hasChillMode: true,
         hasQpr: false,
         hasCardCount: false,
@@ -21813,6 +21960,7 @@
       gameState.truearooMode = (key === "truearoo");
       gameState.baskarooMode = (key === "baskaroo");
       gameState.ballarooMode = (key === "ballaroo");
+      gameState.droparooMode = (key === "droparoo");
       gameState.spinarooMode = (key === "spinaroo");
       gameState.spinarooPattern = (detailDraft.spinarooPattern === "zigzag") ? "zigzag" : "row4";
       lingoState.enabled = (key === "lingo");
@@ -21828,7 +21976,7 @@
       var qprInput = document.getElementById("game-qpr-input");
       var roundsVal = roundsInput ? (parseInt(roundsInput.value, 10) || detailDraft.rounds || 5) : (detailDraft.rounds || 5);
       var qprVal = qprInput ? (parseInt(qprInput.value, 10) || detailDraft.qpr || 1) : (detailDraft.qpr || 1);
-      gameState.totalRounds = Math.max(1, Math.min(99, roundsVal));
+      gameState.totalRounds = Math.max(1, Math.min(100, roundsVal));
       gameState.questionsPerRound = cfg.hasQpr ? Math.max(1, Math.min(25, qprVal)) : 1;
 
       var appliedRange = normalizePointsRange(detailDraft.pointsMin, detailDraft.pointsMax);
@@ -21982,6 +22130,13 @@
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
         if (typeof initBallarooRound === "function") initBallarooRound(true);
+      } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        cardCountView = 1;
+        pauseBombTimerSilently();
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        cardRevealedStates[0] = true;
+        if (typeof initDroparooRound === "function") initDroparooRound(true);
       } else if (bkActive) {
         cardCountView = 1;
         pauseBombTimerSilently();
@@ -22111,6 +22266,10 @@
           openUniversalPassPlayModal("ballaroo");
         } else if (gameState.enabled && typeof triggerBallarooCardFlip === "function") {
           triggerBallarooCardFlip();
+        }
+      } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("droparoo");
         }
       } else if (bkActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -27412,6 +27571,7 @@
       var k = String(gameKey || "topicaroo").toLowerCase();
       var map = {
         ballaroo: { emoji: "🕹️", name: "Ballaroo!", instrKey: "univPassInstrBallaroo" },
+        droparoo: { emoji: "🏃", name: "Droparoo!", instrKey: "univPassInstrDroparoo" },
         baskaroo: { emoji: "🏀", name: "Baskaroo!", instrKey: "univPassInstrBaskaroo" },
         spinaroo: { emoji: "🪩", name: "Spinaroo!", instrKey: "univPassInstrSpinaroo" },
         truearoo: { emoji: "🎪", name: "Truearoo!", instrKey: "univPassInstrTruearoo" },
@@ -27454,6 +27614,12 @@
         playerObj = ballarooState.players[turnIdx] || roster[turnIdx];
         potPts = ballarooState.roundPoints || potPts;
         timerSec = ballarooState.turnTimeLimit || 45;
+      } else if (k === "droparoo" && typeof droparooState === "object" && droparooState) {
+        totalTurns = Math.max(1, droparooState.players.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, droparooState.currentTurnIdx || 0));
+        playerObj = droparooState.players[turnIdx] || roster[turnIdx];
+        potPts = 10000 + ((gameState.currentRound || 1) - 1) * 5000;
+        timerSec = 0;
       } else if (k === "baskaroo" && typeof baskarooState === "object" && baskarooState) {
         totalTurns = Math.max(1, baskarooState.players.length || roster.length);
         turnIdx = Math.max(0, Math.min(totalTurns - 1, baskarooState.currentTurnIdx || 0));
@@ -33289,6 +33455,2415 @@
       updateTruearooMusicButtonUI();
     }
 
+    // ==================== DROPAROO! 3D/4D CARD-DROP DASH & CALIFORNIA HOUSE RESCUE ====================
+    var DROPAROO_CW = 430;
+    var DROPAROO_CH = 640;
+    var DROPAROO_FIRE_Y = 602;
+    var DROPAROO_STATS_KEY = "nellieb_droparoo_stats";
+
+    function loadDroparooStats() {
+      try {
+        var raw = localStorage.getItem(DROPAROO_STATS_KEY);
+        if (raw) {
+          var p = JSON.parse(raw);
+          return {
+            lastDist: Number(p.lastDist) || 0,
+            lastPts: Number(p.lastPts) || 0,
+            bestDist: Number(p.bestDist) || 0,
+            bestPts: Number(p.bestPts) || 0
+          };
+        }
+      } catch (e) {}
+      return { lastDist: 0, lastPts: 0, bestDist: 0, bestPts: 0 };
+    }
+
+    function saveDroparooStats(dist, pts) {
+      var cur = loadDroparooStats();
+      var d = Math.max(0, Math.round(Number(dist) || 0));
+      var p = Math.max(0, Math.round(Number(pts) || 0));
+      var next = {
+        lastDist: d,
+        lastPts: p,
+        bestDist: Math.max(cur.bestDist || 0, d),
+        bestPts: Math.max(cur.bestPts || 0, p)
+      };
+      try { localStorage.setItem(DROPAROO_STATS_KEY, JSON.stringify(next)); } catch (e) {}
+      droparooState.stats = next;
+      return next;
+    }
+
+    var droparooState = {
+      phase: "ready", // "ready" | "playing" | "paused_win" | "fell" | "round_done"
+      chillRound: 1,
+      players: [],
+      currentTurnIdx: 0,
+      turnScore: 0,
+      lives: 3,
+      distanceMeters: 0,
+      scrollY: 0,
+      scrollSpeed: 24,
+      animTime: 0,
+      started: false,
+      keys: { left: false, right: false, jump: false },
+      jumpBuffer: 0,
+      coyoteTimer: 0,
+      doubleJumpUsed: false,
+      player: { x: 58, y: 496, vx: 0, vy: 0, w: 26, h: 32, onGround: true, facing: 1, runAnim: 0, burnTimer: 0, burnTick: 0, onIce: false, standingCard: null },
+      powerups: { speed: 0, shield: 0, rocket: 0, freeze: 0, magnet: 0, freezeGun: 0, freezeGunCooldown: 0 },
+      theme: "volcano",
+      pitReactTimer: 0,
+      startJumpHint: null,
+      frostBalls: [],
+      themeHazards: [],
+      cards: [],
+      solidLedges: [],
+      collectibles: [],
+      bombs: [],
+      stacy: null,
+      stacyNextSpawnDist: 38,
+      house: null,
+      particles: [],
+      popups: [],
+      fallingCards: [],
+      stats: loadDroparooStats()
+    };
+    var droparooRafId = null;
+    var droparooLastTs = 0;
+    var droparooKeyBound = false;
+
+    function updateDroparooModeCheckboxUI() {
+      var dToggle = document.getElementById("game-mode-droparoo-toggle");
+      var badge = document.getElementById("droparoo-mode-status-badge");
+      var isActive = Boolean(typeof isDroparooActive === "function" && isDroparooActive());
+      if (dToggle) {
+        dToggle.setAttribute("aria-checked", isActive ? "true" : "false");
+        dToggle.classList.toggle("is-active-game", isActive);
+      }
+      if (badge) {
+        if (isActive) {
+          badge.innerText = t("activeWord");
+          badge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-emerald-300 text-slate-950 uppercase tracking-wider shadow-sm";
+        } else {
+          badge.innerText = t("offWord");
+          badge.className = "text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider shadow-inner";
+        }
+      }
+    }
+
+    function buildDroparooPlayersRoster() {
+      var roster = [];
+      var tSource = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+      if (Array.isArray(tSource) && tSource.length > 0) {
+        roster = tSource.slice(0, MAX_GAME_PLAYERS).map(function(p, idx) {
+          var cIdx = (typeof getEffectivePlayerCharacterIdx === "function") ? getEffectivePlayerCharacterIdx(p, idx) : (idx % 15);
+          return { name: String(p.name || ("Player " + (idx + 1))), uid: p.uid || "", characterIdx: cIdx, outfitId: p.outfitId || "casual", lives: 3 };
+        });
+      }
+      if (roster.length === 0) {
+        roster = [{ name: "Player 1", uid: "", characterIdx: (typeof chillPlayerCharacterIdx === "number" ? chillPlayerCharacterIdx : 0), outfitId: "casual", lives: 3 }];
+      }
+      return roster;
+    }
+
+    function playDroparooSound(kind) {
+      try {
+        if (typeof globalMusicMuted !== "undefined" && globalMusicMuted) return;
+        var ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== "running") return;
+        var now = ctx.currentTime;
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        if (kind === "jump") {
+          o.type = "triangle";
+          o.frequency.setValueAtTime(280, now);
+          o.frequency.exponentialRampToValueAtTime(580, now + 0.11);
+          g.gain.setValueAtTime(0.09, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.13);
+        } else if (kind === "pickup" || kind === "drink") {
+          o.type = "sine";
+          o.frequency.setValueAtTime(kind === "drink" ? 520 : 660, now);
+          o.frequency.exponentialRampToValueAtTime(kind === "drink" ? 980 : 1080, now + 0.14);
+          g.gain.setValueAtTime(0.09, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.16);
+        } else if (kind === "stomp" || kind === "bar") {
+          o.type = "square";
+          o.frequency.setValueAtTime(kind === "bar" ? 320 : 420, now);
+          o.frequency.exponentialRampToValueAtTime(kind === "bar" ? 860 : 180, now + 0.16);
+          g.gain.setValueAtTime(0.11, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.18);
+        } else if (kind === "rescue") {
+          [523.25, 659.25, 783.99, 1046.5].forEach(function(freq, idx) {
+            var osc = ctx.createOscillator();
+            var gn = ctx.createGain();
+            osc.type = "triangle";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gn.gain.setValueAtTime(0.1, now + idx * 0.08);
+            gn.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            osc.connect(gn); gn.connect(ctx.destination);
+            osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.26);
+          });
+        } else if (kind === "explosion") {
+          var bufSize = Math.floor(ctx.sampleRate * 0.38);
+          var noiseBuf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+          var data = noiseBuf.getChannelData(0);
+          for (var ni = 0; ni < bufSize; ni++) data[ni] = (Math.random() * 2 - 1) * Math.pow(1 - ni / bufSize, 1.5);
+          var src = ctx.createBufferSource();
+          src.buffer = noiseBuf;
+          var filt = ctx.createBiquadFilter();
+          filt.type = "lowpass";
+          filt.frequency.setValueAtTime(520, now);
+          filt.frequency.exponentialRampToValueAtTime(90, now + 0.35);
+          var ng = ctx.createGain();
+          ng.gain.setValueAtTime(0.28, now);
+          ng.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          src.connect(filt); filt.connect(ng); ng.connect(ctx.destination);
+          src.start(now);
+          o.type = "sine";
+          o.frequency.setValueAtTime(130, now);
+          o.frequency.exponentialRampToValueAtTime(34, now + 0.34);
+          g.gain.setValueAtTime(0.22, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.37);
+        } else {
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(220, now);
+          o.frequency.exponentialRampToValueAtTime(75, now + 0.28);
+          g.gain.setValueAtTime(0.12, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.31);
+        }
+      } catch (e) {}
+    }
+
+    function droparooSeededRng(seed) {
+      var s = (Number(seed) || 1) >>> 0;
+      return function() {
+        s = (s * 1664525 + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function buildDroparooRound(roundNum) {
+      var r = Math.max(1, Math.min(100, Number(roundNum) || 1));
+      var rng = droparooSeededRng(r * 9973 + 1337);
+      var diff = (r - 1) / 99; // 0.0 at R1 -> 1.0 at R100
+      var DROPAROO_THEMES = ["volcano", "beach", "arctic", "jungle", "cyber", "candy"];
+      droparooState.theme = DROPAROO_THEMES[(r - 1) % DROPAROO_THEMES.length];
+
+      droparooState.cards = [];
+      droparooState.solidLedges = [];
+      droparooState.collectibles = [];
+      droparooState.bombs = [];
+      droparooState.frostBalls = [];
+      droparooState.themeHazards = [];
+      droparooState.fallingCards = [];
+      droparooState.particles = [];
+      droparooState.popups = [];
+      droparooState.scrollY = 0;
+      droparooState.distanceMeters = 0;
+      droparooState.started = false;
+      droparooState.phase = "ready";
+      droparooState.pitReactTimer = 0;
+      droparooState.scrollSpeed = 22 + diff * 34; // gradual speed increase across 100 rounds
+      droparooState.powerups = { speed: 0, shield: 0, rocket: 0, freeze: 0, magnet: 0, freezeGun: 0, freezeGunCooldown: 0 };
+      droparooState.stacy = null;
+      droparooState.stacyNextSpawnDist = Math.max(22, 42 - Math.round(diff * 18));
+
+      // Vary START platform across levels (Left, Middle, Right) with a clear 1-block jump gap!
+      var startPosMode = (r - 1) % 3; // 0: Left, 1: Middle, 2: Right
+      var startX = (startPosMode === 0) ? 16 : (startPosMode === 1 ? 172 : (DROPAROO_CW - 102));
+      var startW = 86;
+      droparooState.solidLedges.push({
+        x: startX, y: 528, w: startW, h: 18, isStart: true, label: "START"
+      });
+      droparooState.player = {
+        x: startX + startW / 2 - 13, y: 496, vx: 0, vy: 0, w: 26, h: 32, onGround: true,
+        facing: (startPosMode === 2 ? -1 : 1), runAnim: 0,
+        burnTimer: 0, burnTick: 0, onIce: false, standingCard: null
+      };
+      droparooState.startJumpHint = {
+        fromX: startX + (startPosMode === 2 ? 4 : startW - 4),
+        toX: (startPosMode === 0) ? 174 : (startPosMode === 1 ? 324 : 254),
+        y: 514,
+        dir: (startPosMode === 2) ? -1 : 1
+      };
+      droparooState.jumpBuffer = 0;
+      droparooState.coyoteTimer = 0;
+      droparooState.doubleJumpUsed = false;
+
+      // Switchback tiers climbing upward (deterministic pattern per round, single non-overlapping cards per row!)
+      var tierCount = 9 + Math.min(8, Math.floor((r - 1) / 12));
+      var tierStepY = 92;
+      var cardStepDelay = Math.max(0.45, 0.95 - diff * 0.42);
+      var rowHeadStart = Math.max(2.8, 5.4 - diff * 2.1);
+      var breakableTier = 1 + Math.floor(rng() * Math.max(1, tierCount - 2));
+      var breakableCol = 1 + Math.floor(rng() * 3);
+
+      for (var t = 0; t < tierCount; t++) {
+        var dir = (t % 2 === 0) ? ((startPosMode === 2) ? -1 : 1) : ((startPosMode === 2) ? 1 : -1);
+        var tierY = 510 - t * tierStepY;
+        var cardCount = (t === 0 && startPosMode !== 1) ? 4 : 5;
+        var slotW = 52;
+        var slotGap = 15;
+        // Tier 0 leaves a full 1-block gap (~54px) from START so player must jump to begin!
+        var rowLeftX = (t === 0)
+          ? (startPosMode === 0 ? 156 : (startPosMode === 2 ? 16 : 22))
+          : (dir === 1 ? 88 : 22);
+        var tierProg = t / Math.max(1, tierCount - 1);
+        var tierBaseTimer = 2.6 + t * (rowHeadStart - tierProg * 0.4);
+
+        for (var ci = 0; ci < cardCount; ci++) {
+          var slotIdx = (dir === 1) ? ci : (cardCount - 1 - ci);
+          var slotX = rowLeftX + slotIdx * (slotW + slotGap);
+          // When START is in the middle (172..258), leave clear 1-block jump gaps on both sides!
+          if (t === 0 && startPosMode === 1) {
+            if (slotIdx === 2) continue;
+            if (slotIdx === 3) slotX = 312;
+            if (slotIdx === 4) slotX = 374;
+          }
+          // Half-width cards centered in their slot on select positions for wider, accurate jumps
+          var isHalfWidth = (t > 0 && ci > 0 && ci < cardCount - 1 && rng() < (0.28 + diff * 0.16));
+          var cardW = isHalfWidth ? 28 : slotW;
+          var cx = slotX + (slotW - cardW) / 2;
+
+          var roll = rng();
+          var kind = "normal";
+          if (t >= 1 && ci > 0 && ci < cardCount - 1) {
+            if (roll < 0.12 + diff * 0.14) kind = "fire";
+            else if (roll < 0.24 + diff * 0.16) kind = "ice";
+          }
+          if (ci === cardCount - 1 && (t % 2 === 1)) kind = "wall";
+          var isBreakable = (t === breakableTier && ci === breakableCol);
+          if (isBreakable) {
+            kind = "normal";
+            cardW = slotW;
+            cx = slotX;
+          }
+
+          // Random vertical moving card (+/- 1 level) with danger spikes on bottom!
+          var isMover = (!isBreakable && t >= 1 && t < tierCount - 1 && ci === 2 && rng() < 0.36);
+          var baseY = tierY - ci * 2.2;
+          var cTimer = tierBaseTimer + ci * cardStepDelay;
+          if (kind === "fire") cTimer = Math.max(1.9, cTimer * 0.85);
+          var tiltAng = (kind === "wall") ? (dir * 0.08) : ((ci % 2 === 0 ? -1 : 1) * 0.03);
+
+          droparooState.cards.push({
+            id: "c_" + t + "_" + ci,
+            tier: t,
+            idxInTier: ci,
+            dir: dir,
+            x: cx,
+            y: baseY,
+            baseY: baseY,
+            prevY: baseY,
+            w: cardW,
+            h: 36,
+            tilt: tiltAng,
+            kind: kind,
+            breakable: isBreakable,
+            broken: false,
+            dangerBottom: isMover,
+            bobAmp: isMover ? (tierStepY * 0.92) : 0,
+            bobSpeed: isMover ? (1.45 + rng() * 0.55) : 0,
+            bobPhase: rng() * Math.PI * 2,
+            timer: cTimer,
+            maxTimer: cTimer,
+            fallen: false,
+            steppedOn: false,
+            warning: false
+          });
+
+          // Collectibles, Freeze Gun & Boost Drinks
+          if (!isMover && (ci === 1 || ci === 3 || rng() < 0.24)) {
+            var pRoll = rng();
+            var cType = "coin";
+            var ptsVal = 300;
+            if ((t === 1 && ci === 1) || (t > 2 && pRoll < 0.08)) {
+              cType = "freeze_gun";
+              ptsVal = 800;
+            } else if (pRoll < 0.16) {
+              var drinkTypes = ["speed", "shield", "rocket", "freeze", "magnet"];
+              cType = "drink_" + drinkTypes[Math.floor(rng() * drinkTypes.length)];
+              ptsVal = 600;
+            } else if (pRoll < 0.36) {
+              cType = "gem";
+              ptsVal = 750;
+            }
+            droparooState.collectibles.push({
+              x: cx + cardW * 0.5,
+              y: baseY - 24,
+              type: cType,
+              pts: ptsVal,
+              collected: false,
+              bob: rng() * Math.PI * 2
+            });
+          }
+
+          // Occasional Growing/Shrinking Bomb hazard
+          if (!isMover && !isBreakable && t >= 2 && ci === 2 && rng() < (0.22 + diff * 0.28)) {
+            droparooState.bombs.push({
+              x: cx + cardW * 0.5,
+              y: baseY - 17,
+              r: 12,
+              detonated: false,
+              bob: rng() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      // Theme-specific creatures / dimensional hazards (Shark, Polar Bear, Croc, Cyber Drone, Gummy Meteor)
+      if (droparooState.theme === "beach") {
+        droparooState.themeHazards.push({
+          type: "shark", x: 140, y: DROPAROO_FIRE_Y - 6, vx: 78, vy: 0,
+          jumpTimer: 2.2, jumping: false, baseY: DROPAROO_FIRE_Y - 6, phase: 0
+        });
+      } else if (droparooState.theme === "arctic") {
+        droparooState.themeHazards.push({
+          type: "polar_bear", x: 260, y: DROPAROO_FIRE_Y - 16, vx: -68, vy: 0,
+          jumpTimer: 2.6, jumping: false, baseY: DROPAROO_FIRE_Y - 16, phase: 0
+        });
+      } else if (droparooState.theme === "jungle") {
+        droparooState.themeHazards.push({
+          type: "croc", x: 210, y: DROPAROO_FIRE_Y - 8, vx: 72, vy: 0,
+          jumpTimer: 2.4, jumping: false, baseY: DROPAROO_FIRE_Y - 8, phase: 0
+        });
+      } else if (droparooState.theme === "cyber") {
+        droparooState.themeHazards.push({
+          type: "drone", x: 90, y: 260, vx: 115, vy: 0,
+          jumpTimer: 0, jumping: false, baseY: 260, phase: 0
+        });
+      } else if (droparooState.theme === "candy") {
+        droparooState.themeHazards.push({
+          type: "gummy", x: 310, y: DROPAROO_FIRE_Y - 12, vx: -84, vy: 0,
+          jumpTimer: 2.0, jumping: false, baseY: DROPAROO_FIRE_Y - 12, phase: 0
+        });
+      }
+
+      // California-Style Rescue House at the top! (Jump onto deck -> balcony -> roof -> break through weak roof -> climb out & celebrate 3.5s!)
+      var topTierY = 510 - tierCount * tierStepY;
+      var houseY = topTierY - 12;
+      droparooState.solidLedges.push({
+        x: 34, y: houseY + 12, w: DROPAROO_CW - 68, h: 20, isStart: false, isHouseDeck: true, label: "CALIFORNIA HOUSE"
+      });
+      droparooState.solidLedges.push({
+        x: 52, y: houseY - 44, w: 56, h: 12, isStart: false, isHouseDeck: true, label: "BALCONY"
+      });
+      droparooState.solidLedges.push({
+        x: DROPAROO_CW - 108, y: houseY - 44, w: 56, h: 12, isStart: false, isHouseDeck: true, label: "BALCONY"
+      });
+      droparooState.house = {
+        x: 84,
+        y: houseY - 118,
+        w: 262,
+        h: 130,
+        roofY: houseY - 94,
+        roofLedgeX: 112,
+        roofLedgeW: 206,
+        weakX: 185,
+        weakW: 60,
+        roofBroken: false,
+        winX: 158,
+        winY: houseY - 76,
+        winW: 114,
+        winH: 50,
+        rescued: false,
+        celebrateTimer: 0,
+        captives: [
+          { name: "Nellie", charIdx: 0, offset: -36 },
+          { name: "Crew", charIdx: ((r + 2) % 14) + 1, offset: 0 },
+          { name: "Pal", charIdx: ((r + 5) % 14) + 1, offset: 36 }
+        ]
+      };
+    }
+
+    function initDroparooRound(fromNewGame) {
+      if (fromNewGame || !Array.isArray(droparooState.players) || droparooState.players.length === 0) {
+        droparooState.players = buildDroparooPlayersRoster();
+      }
+      if (fromNewGame) {
+        droparooState.currentTurnIdx = 0;
+        droparooState.lives = 3;
+        if (!gameState.enabled) {
+          droparooState.chillRound = 1;
+        }
+      } else if (droparooState.currentTurnIdx >= droparooState.players.length) {
+        droparooState.currentTurnIdx = 0;
+      }
+      var activeR = droparooState.players[droparooState.currentTurnIdx];
+      if (activeR) {
+        if (fromNewGame || typeof activeR.lives !== "number" || activeR.lives <= 0) activeR.lives = 3;
+        droparooState.lives = activeR.lives;
+      }
+      if (fromNewGame || !gameState.enabled) {
+        if (fromNewGame) droparooState.turnScore = 0;
+      } else {
+        droparooState.turnScore = 0;
+      }
+      var rNum = gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1);
+      buildDroparooRound(rNum);
+      updateDroparooHudUI();
+      drawDroparooCanvas();
+    }
+
+    function continueDroparooNextRound() {
+      var modal = document.getElementById("droparoo-round-pause-modal");
+      if (modal) modal.classList.add("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      droparooState.chillRound = Math.min(100, (Number(droparooState.chillRound) || 1) + 1);
+      buildDroparooRound(droparooState.chillRound);
+      updateDroparooHudUI();
+      drawDroparooCanvas();
+      startDroparooLoop();
+    }
+
+    function leaveDroparooChillGame() {
+      var modal = document.getElementById("droparoo-round-pause-modal");
+      if (modal) modal.classList.add("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+      saveDroparooStats(droparooState.distanceMeters, droparooState.turnScore);
+      droparooState.chillRound = 1;
+      droparooState.turnScore = 0;
+      stopDroparooLoop();
+      if (typeof openScoresModal === "function") {
+        openScoresModal(false);
+      }
+    }
+
+    function updateDroparooHudUI() {
+      var turnEl = document.getElementById("droparoo-turn-badge");
+      var roundEl = document.getElementById("droparoo-round-badge");
+      var distEl = document.getElementById("droparoo-dist-badge");
+      var scoreEl = document.getElementById("droparoo-score-badge");
+      var statsEl = document.getElementById("droparoo-stats-badge");
+      var pwrEl = document.getElementById("droparoo-power-badge");
+      var curP = droparooState.players[droparooState.currentTurnIdx] || { name: "Player 1" };
+      var rNum = gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1);
+      var rMax = gameState.enabled ? (gameState.totalRounds || 100) : 100;
+      if (turnEl) turnEl.textContent = "🏃 " + curP.name;
+      if (roundEl) roundEl.textContent = "R" + rNum + "/" + rMax;
+      var livesEl = document.getElementById("droparoo-lives-badge");
+      if (livesEl) {
+        var lv = Math.max(0, Number(droparooState.lives) || 0);
+        livesEl.textContent = lv > 0 ? ("❤️".repeat(Math.min(5, lv)) + (lv > 5 ? "+" : "") + " " + lv) : "💔 0";
+      }
+      if (distEl) distEl.textContent = Math.round(droparooState.distanceMeters || 0) + " m";
+      if (scoreEl) scoreEl.textContent = Math.round(droparooState.turnScore || 0).toLocaleString() + " PTS";
+      if (statsEl) {
+        var st = droparooState.stats || loadDroparooStats();
+        if (!gameState.enabled && (st.bestPts > 0 || st.lastPts > 0)) {
+          statsEl.classList.remove("hidden");
+          statsEl.textContent = "Last: " + st.lastDist + "m • " + st.lastPts.toLocaleString() + " | Best: " + st.bestDist + "m • " + st.bestPts.toLocaleString();
+        } else {
+          statsEl.classList.add("hidden");
+        }
+      }
+      if (pwrEl) {
+        var pwrTags = [];
+        var pw = droparooState.powerups || {};
+        if (pw.freezeGun > 0) pwrTags.push("❄️🔫" + Math.ceil(pw.freezeGun) + "s");
+        if (pw.speed > 0) pwrTags.push("🥤" + Math.ceil(pw.speed) + "s");
+        if (pw.shield > 0) pwrTags.push("🧊" + Math.ceil(pw.shield) + "s");
+        if (pw.rocket > 0) pwrTags.push("🚀" + Math.ceil(pw.rocket) + "s");
+        if (pw.freeze > 0) pwrTags.push("⏱️" + Math.ceil(pw.freeze) + "s");
+        if (pw.magnet > 0) pwrTags.push("⭐2X");
+        pwrEl.textContent = pwrTags.length ? pwrTags.join(" ") : (droparooState.started ? "Climbing!" : "Jump off START!");
+      }
+    }
+
+    function finishDroparooAttempt(rescued) {
+      var rNum = gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1);
+      var rescueBonus = rescued ? (10000 + (rNum - 1) * 5000) : 0;
+      var curP = droparooState.players[droparooState.currentTurnIdx];
+      if (rescued) {
+        droparooState.turnScore += rescueBonus;
+        droparooState.lives = (Number(droparooState.lives) || 0) + 1;
+        if (curP) curP.lives = droparooState.lives;
+      } else {
+        droparooState.lives = Math.max(0, (Number(droparooState.lives) || 0) - 1);
+        if (curP) curP.lives = droparooState.lives;
+      }
+      saveDroparooStats(droparooState.distanceMeters, droparooState.turnScore);
+      updateDroparooHudUI();
+
+      // If player fell/lost a life but still has lives remaining, respawn on current round!
+      if (!rescued && droparooState.lives > 0) {
+        buildDroparooRound(rNum);
+        droparooState.popups.push({ x: DROPAROO_CW / 2, y: 340, text: "❤️ " + droparooState.lives + " " + (droparooState.lives === 1 ? "LIFE" : "LIVES") + " LEFT!", color: "#fda4af", life: 1.6, vy: -26 });
+        updateDroparooHudUI();
+        return;
+      }
+
+      if (!gameState.enabled) {
+        // Chill Mode: if rescued, pause and offer Continue or Leave Game; if out of lives (0), reset to Round 1 with 3 lives remembering stats!
+        if (rescued) {
+          droparooState.phase = "paused_win";
+          stopDroparooLoop();
+          var modal = document.getElementById("droparoo-round-pause-modal");
+          var titleEl = document.getElementById("droparoo-pause-title");
+          var distEl = document.getElementById("droparoo-pause-dist");
+          var bonusEl = document.getElementById("droparoo-pause-bonus");
+          var ptsEl = document.getElementById("droparoo-pause-pts");
+          var contLbl = document.getElementById("droparoo-continue-label");
+          if (titleEl) titleEl.textContent = (rNum >= 100) ? "🏆 All 100 Rounds Cleared!" : ("Round " + rNum + " Complete!");
+          if (distEl) distEl.textContent = Math.round(droparooState.distanceMeters || 0) + " m";
+          if (bonusEl) bonusEl.textContent = "+" + rescueBonus.toLocaleString() + " • ❤️ +1 LIFE";
+          if (ptsEl) ptsEl.textContent = Math.round(droparooState.turnScore || 0).toLocaleString();
+          if (contLbl) contLbl.textContent = (rNum >= 100) ? "Play Again (Round 1)" : ("Continue to Round " + (rNum + 1));
+          if (rNum >= 100) {
+            droparooState.chillRound = 0;
+            droparooState.lives = 3;
+          }
+          if (modal) modal.classList.remove("hidden");
+          if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+        } else {
+          droparooState.chillRound = 1;
+          droparooState.turnScore = 0;
+          droparooState.lives = 3;
+          if (curP) curP.lives = 3;
+          buildDroparooRound(1);
+          droparooState.popups.push({ x: DROPAROO_CW / 2, y: 340, text: "💔 OUT OF LIVES! STATS SAVED!", color: "#fb923c", life: 1.8, vy: -26 });
+          updateDroparooHudUI();
+        }
+        return;
+      }
+
+      // Game Mode / Online Mode: award turn points to current player and advance turn or round!
+      var earned = Math.round(Number(droparooState.turnScore) || 0);
+      if (curP && earned > 0 && Array.isArray(sessionScores)) {
+        var found = sessionScores.find(function(sp) {
+          return sp && ((curP.uid && sp.uid === curP.uid) || String(sp.name || "").trim().toLowerCase() === String(curP.name || "").trim().toLowerCase());
+        });
+        if (found) found.points = (parseInt(found.points) || 0) + earned;
+        try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+        if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+      }
+      if (droparooState.currentTurnIdx + 1 < droparooState.players.length) {
+        droparooState.currentTurnIdx += 1;
+        var nextP = droparooState.players[droparooState.currentTurnIdx];
+        if (nextP && (typeof nextP.lives !== "number" || nextP.lives <= 0)) nextP.lives = 3;
+        droparooState.lives = nextP ? nextP.lives : 3;
+        droparooState.turnScore = 0;
+        buildDroparooRound(gameState.currentRound || 1);
+        updateDroparooHudUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooNextTurn");
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+          openUniversalPassPlayModal("droparoo");
+        }
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+      } else {
+        droparooState.phase = "round_done";
+        stopDroparooLoop();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooRoundDone");
+        if (typeof completeCurrentRound === "function") completeCurrentRound();
+      }
+    }
+
+    function stepDroparooPhysics(dt) {
+      droparooState.animTime += dt;
+      if (droparooState.phase === "pit_react") {
+        droparooState.pitReactTimer -= dt;
+        droparooState.player.y += 28 * dt;
+        for (var prpi = droparooState.particles.length - 1; prpi >= 0; prpi--) {
+          var prpt = droparooState.particles[prpi];
+          prpt.x += prpt.vx * dt; prpt.y += prpt.vy * dt; prpt.vy += 320 * dt; prpt.life -= dt;
+          if (prpt.life <= 0) droparooState.particles.splice(prpi, 1);
+        }
+        for (var prui = droparooState.popups.length - 1; prui >= 0; prui--) {
+          var prpop = droparooState.popups[prui];
+          prpop.y += prpop.vy * dt; prpop.life -= dt;
+          if (prpop.life <= 0) droparooState.popups.splice(prui, 1);
+        }
+        if (droparooState.pitReactTimer <= 0) {
+          finishDroparooAttempt(false);
+        }
+        return;
+      }
+      if (droparooState.phase !== "ready" && droparooState.phase !== "playing") return;
+      if (droparooState.house && droparooState.house.rescued) {
+        droparooState.house.celebrateTimer -= dt;
+        if (droparooState.house.celebrateTimer <= 0) {
+          finishDroparooAttempt(true);
+        }
+        return;
+      }
+
+      var p = droparooState.player;
+      var pw = droparooState.powerups;
+      ["speed", "shield", "rocket", "freeze", "magnet", "freezeGun"].forEach(function(k) {
+        if (pw[k] > 0) pw[k] = Math.max(0, pw[k] - dt);
+      });
+
+      // Freeze Gun auto-fire frost balls in player's facing direction!
+      if (pw.freezeGun > 0) {
+        pw.freezeGunCooldown = Math.max(0, (pw.freezeGunCooldown || 0) - dt);
+        if (pw.freezeGunCooldown <= 0) {
+          pw.freezeGunCooldown = 0.62;
+          droparooState.frostBalls.push({
+            x: p.x + p.w * 0.5 + p.facing * 14,
+            y: p.y + p.h * 0.45,
+            vx: p.facing * 430,
+            life: 1.35
+          });
+          playDroparooSound("pickup");
+        }
+      }
+
+      // Update Frost Balls & trailing frost particles + Stacy 3s Freeze check
+      for (var fbi = droparooState.frostBalls.length - 1; fbi >= 0; fbi--) {
+        var fb = droparooState.frostBalls[fbi];
+        fb.x += fb.vx * dt;
+        fb.life -= dt;
+        droparooState.particles.push({
+          x: fb.x - (fb.vx > 0 ? 5 : -5),
+          y: fb.y + (Math.random() - 0.5) * 6,
+          vx: -fb.vx * 0.12,
+          vy: (Math.random() - 0.5) * 30,
+          life: 0.35,
+          maxLife: 0.35,
+          r: 3.2,
+          color: (fbi % 2 === 0) ? "#e0f2fe" : "#38bdf8"
+        });
+        if (droparooState.stacy && droparooState.stacy.frozenTimer <= 0 && droparooState.stacy.flattenedTimer <= 0) {
+          var fst = droparooState.stacy;
+          if (Math.abs(fb.x - (fst.x + fst.w * 0.5)) < 22 && Math.abs(fb.y - (fst.y + fst.h * 0.5)) < 24) {
+            fst.frozenTimer = 3.0;
+            droparooState.turnScore += 1000;
+            playDroparooSound("bar");
+            droparooState.popups.push({ x: fst.x + 14, y: fst.y + droparooState.scrollY - 14, text: "❄️ STACY FROZEN! 3s", color: "#38bdf8", life: 1.5, vy: -30 });
+            droparooState.frostBalls.splice(fbi, 1);
+            continue;
+          }
+        }
+        if (fb.life <= 0 || fb.x < -10 || fb.x > DROPAROO_CW + 10) {
+          droparooState.frostBalls.splice(fbi, 1);
+        }
+      }
+
+      // Particles & popups
+      for (var pi = droparooState.particles.length - 1; pi >= 0; pi--) {
+        var pt = droparooState.particles[pi];
+        pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.vy += 320 * dt; pt.life -= dt;
+        if (pt.life <= 0) droparooState.particles.splice(pi, 1);
+      }
+      for (var pui = droparooState.popups.length - 1; pui >= 0; pui--) {
+        var pop = droparooState.popups[pui];
+        pop.y += pop.vy * dt; pop.life -= dt;
+        if (pop.life <= 0) droparooState.popups.splice(pui, 1);
+      }
+      for (var fci = droparooState.fallingCards.length - 1; fci >= 0; fci--) {
+        var fc = droparooState.fallingCards[fci];
+        fc.vy += 760 * dt;
+        fc.y += fc.vy * dt;
+        fc.rot += fc.vrot * dt;
+        if (fc.y + droparooState.scrollY > DROPAROO_FIRE_Y + 30) {
+          droparooState.fallingCards.splice(fci, 1);
+        }
+      }
+
+      // Horizontal movement (slippery momentum on ice!)
+      var moveSpeed = pw.speed > 0 ? 315 : 225;
+      var moveDir = (droparooState.keys.right ? 1 : 0) - (droparooState.keys.left ? 1 : 0);
+      if (p.onIce) {
+        if (moveDir !== 0) {
+          p.vx += moveDir * 720 * dt;
+          if (Math.abs(p.vx) > moveSpeed * 1.25) p.vx = moveDir * moveSpeed * 1.25;
+          p.facing = moveDir;
+        } else {
+          p.vx *= Math.pow(0.28, dt); // slippery slide!
+        }
+        p.runAnim += dt * 18;
+      } else {
+        p.vx = moveDir * moveSpeed;
+        if (moveDir !== 0) {
+          p.facing = moveDir;
+          p.runAnim += dt * 14;
+        }
+      }
+
+      // Burn timer & funny smoke puffs + point loss
+      if (p.burnTimer > 0) {
+        p.burnTimer = Math.max(0, p.burnTimer - dt);
+        p.burnTick = (p.burnTick || 0) + dt;
+        if (p.burnTick >= 0.14) {
+          p.burnTick = 0;
+          droparooState.particles.push({
+            x: p.x + p.w * 0.5 + (Math.random() - 0.5) * 14,
+            y: p.y + 4,
+            vx: (Math.random() - 0.5) * 35,
+            vy: -55 - Math.random() * 45,
+            life: 0.55,
+            maxLife: 0.55,
+            r: 4 + Math.random() * 3,
+            color: (Math.random() < 0.5) ? "#64748b" : "#f97316"
+          });
+        }
+      }
+
+      // Jump with coyote time & jump buffer + Rocket Boots double jump
+      if (droparooState.jumpBuffer > 0) droparooState.jumpBuffer = Math.max(0, droparooState.jumpBuffer - dt);
+      if (p.onGround) {
+        droparooState.coyoteTimer = 0.11;
+        droparooState.doubleJumpUsed = false;
+      } else {
+        droparooState.coyoteTimer = Math.max(0, droparooState.coyoteTimer - dt);
+      }
+      if (droparooState.jumpBuffer > 0) {
+        var jumpVel = pw.rocket > 0 ? -600 : -525;
+        if (droparooState.coyoteTimer > 0) {
+          p.vy = jumpVel;
+          p.onGround = false;
+          p.onIce = false;
+          droparooState.coyoteTimer = 0;
+          droparooState.jumpBuffer = 0;
+          if (!droparooState.started) {
+            droparooState.started = true;
+            droparooState.phase = "playing";
+          }
+          playDroparooSound("jump");
+        } else if (pw.rocket > 0 && !droparooState.doubleJumpUsed) {
+          p.vy = jumpVel * 0.92;
+          droparooState.doubleJumpUsed = true;
+          droparooState.jumpBuffer = 0;
+          playDroparooSound("jump");
+        }
+      }
+
+      // Update vertical moving cards BEFORE player collision
+      for (var mci = 0; mci < droparooState.cards.length; mci++) {
+        var mc = droparooState.cards[mci];
+        mc.prevY = mc.y;
+        if (!mc.fallen && mc.bobAmp > 0) {
+          mc.y = mc.baseY + Math.sin(droparooState.animTime * mc.bobSpeed + mc.bobPhase) * mc.bobAmp;
+        }
+      }
+      // Carry player vertically if standing on a moving card
+      if (p.onGround && p.standingCard && !p.standingCard.fallen && p.standingCard.bobAmp > 0) {
+        p.y += (p.standingCard.y - p.standingCard.prevY);
+      }
+
+      // Gravity & position update
+      var prevX = p.x;
+      var prevY = p.y;
+      p.vy += 1260 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      if (p.x < 8) { p.x = 8; if (p.onIce) p.vx = 0; }
+      if (p.x + p.w > DROPAROO_CW - 8) { p.x = DROPAROO_CW - 8 - p.w; if (p.onIce) p.vx = 0; }
+
+      // Gradually scroll playfield downward once player jumps off Start platform!
+      if (droparooState.started) {
+        var distBoost = Math.min(18, (droparooState.distanceMeters || 0) * 0.08);
+        var activeScroll = (droparooState.scrollSpeed + distBoost) * (pw.freeze > 0 ? 0.35 : 1);
+        droparooState.scrollY += activeScroll * dt;
+        // Camera follow boost if player climbs near upper third
+        var screenPY = p.y + droparooState.scrollY;
+        if (screenPY < 210) {
+          droparooState.scrollY += (210 - screenPY) * Math.min(1, dt * 6);
+        }
+        var newDist = Math.max(droparooState.distanceMeters, Math.max(0, (496 - p.y) / 11));
+        if (Math.floor(newDist / 5) > Math.floor(droparooState.distanceMeters / 5)) {
+          droparooState.turnScore += 150;
+        }
+        droparooState.distanceMeters = newDist;
+
+        // Card countdowns & timed falling into fire pit
+        for (var ci = 0; ci < droparooState.cards.length; ci++) {
+          var card = droparooState.cards[ci];
+          if (card.fallen) continue;
+          if (pw.freeze <= 0) {
+            var rate = (card.kind === "fire") ? 1.35 : ((card.kind === "ice") ? 0.78 : 1.0);
+            card.timer -= dt * rate;
+          }
+          card.warning = (card.timer <= 1.1);
+          if (card.timer <= 0) {
+            card.fallen = true;
+            droparooState.fallingCards.push({
+              x: card.x, y: card.y, w: card.w, h: card.h, kind: card.kind,
+              vy: 40, rot: card.tilt, vrot: (Math.random() - 0.5) * 4
+            });
+          }
+        }
+
+        // Spawn Stacy occasionally during climb
+        if (!droparooState.stacy && droparooState.distanceMeters >= droparooState.stacyNextSpawnDist) {
+          droparooState.stacyNextSpawnDist += 34;
+          var spawnOnHouse = droparooState.house && (p.y < droparooState.house.y + 180);
+          droparooState.stacy = {
+            x: spawnOnHouse ? 280 : (p.x < DROPAROO_CW / 2 ? DROPAROO_CW - 44 : 20),
+            y: spawnOnHouse ? (droparooState.house.y + 92) : (p.y - 75),
+            w: 28, h: 34,
+            vx: 0, vy: 0,
+            flattenedTimer: 0,
+            frozenTimer: 0,
+            hopTimer: 0.6
+          };
+          droparooState.popups.push({ x: DROPAROO_CW / 2, y: 120, text: "👠 STACY IS CHASING YOU!", color: "#f472b6", life: 1.5, vy: -20 });
+        }
+      }
+
+      // Platform Collisions (Solid top + solid underside on cards except 1 random breakable head-smash block!)
+      var prevStandingCard = p.standingCard;
+      p.onGround = false;
+      p.onIce = false;
+      p.standingCard = null;
+      var activeCards = droparooState.cards.filter(function(c) { return !c.fallen; });
+      // Solid horizontal side walls + downward-moving block crush/spike push so player cannot pass through moving blocks!
+      for (var sci = 0; sci < activeCards.length; sci++) {
+        var sc = activeCards[sci];
+        if (sc.bobAmp > 0 && sc.y > sc.prevY && p.x + p.w - 4 > sc.x && p.x + 4 < sc.x + sc.w) {
+          if (p.y < sc.y + sc.h && p.y + p.h > sc.y + sc.h - 12 && prevY >= sc.prevY + sc.h - 12) {
+            p.y = sc.y + sc.h;
+            p.vy = Math.max(p.vy, 180);
+            if (sc.dangerBottom && pw.shield <= 0) {
+              droparooState.turnScore = Math.max(0, droparooState.turnScore - 500);
+              playDroparooSound("fall");
+              droparooState.popups.push({ x: p.x + p.w / 2, y: p.y + droparooState.scrollY - 8, text: "🔺 SPIKE OUCH! -500", color: "#ef4444", life: 1.0, vy: -32 });
+            }
+          }
+        }
+        if (p.y + p.h > sc.y + 7 && p.y < sc.y + sc.h - 7) {
+          if (prevX + p.w <= sc.x + 5 && p.x + p.w > sc.x) {
+            p.x = sc.x - p.w;
+            p.vx = 0;
+          } else if (prevX >= sc.x + sc.w - 5 && p.x < sc.x + sc.w) {
+            p.x = sc.x + sc.w;
+            p.vx = 0;
+          }
+        }
+      }
+      var allPlats = droparooState.solidLedges.concat(activeCards);
+      if (droparooState.house && !droparooState.house.roofBroken) {
+        allPlats.push({
+          x: droparooState.house.roofLedgeX,
+          y: droparooState.house.roofY,
+          w: droparooState.house.roofLedgeW,
+          h: 14,
+          isHouseRoof: true
+        });
+      }
+
+      if (p.vy >= 0) {
+        var prevFoot = prevY + p.h;
+        var curFoot = p.y + p.h;
+        for (var pli = 0; pli < allPlats.length; pli++) {
+          var pl = allPlats[pli];
+          if (p.x + p.w - 4 > pl.x && p.x + 4 < pl.x + pl.w) {
+            if (prevFoot <= pl.y + 10 && curFoot >= pl.y) {
+              p.y = pl.y - p.h;
+              p.vy = 0;
+              p.onGround = true;
+              if (pl.id) {
+                p.standingCard = pl;
+                pl.steppedOn = true;
+              }
+              if (pl.kind === "ice") {
+                p.onIce = true;
+              }
+              if (pl.kind === "fire") {
+                p.burnTimer = 2.6;
+                var burnLoss = Math.round(110 * dt);
+                if (burnLoss > 0 && droparooState.turnScore > 0) {
+                  droparooState.turnScore = Math.max(0, droparooState.turnScore - burnLoss);
+                }
+                if (Math.random() < dt * 2.5) {
+                  droparooState.popups.push({ x: p.x + p.w / 2, y: p.y + droparooState.scrollY - 12, text: "🔥 HOT! -50", color: "#fb923c", life: 0.7, vy: -30 });
+                  droparooState.turnScore = Math.max(0, droparooState.turnScore - 50);
+                }
+              }
+              break;
+            }
+          }
+        }
+      } else if (p.vy < 0) {
+        // Jumping upward: cannot jump through regular blocks! Only the random breakable block smashes with head!
+        for (var uli = 0; uli < activeCards.length; uli++) {
+          var uc = activeCards[uli];
+          if (p.x + p.w - 5 > uc.x && p.x + 5 < uc.x + uc.w) {
+            if (prevY >= uc.y + uc.h - 10 && p.y <= uc.y + uc.h) {
+              if (uc.breakable && !uc.broken) {
+                uc.broken = true;
+                uc.fallen = true;
+                droparooState.turnScore += 500;
+                playDroparooSound("bar");
+                for (var spi = 0; spi < 12; spi++) {
+                  droparooState.particles.push({
+                    x: uc.x + uc.w * 0.5, y: uc.y + uc.h * 0.5,
+                    vx: (Math.random() - 0.5) * 240, vy: -60 - Math.random() * 140,
+                    life: 0.6, maxLife: 0.6, r: 3.5, color: "#fde047"
+                  });
+                }
+                droparooState.popups.push({ x: uc.x + uc.w * 0.5, y: uc.y + droparooState.scrollY - 10, text: "💥 HEAD SMASH! +500", color: "#fde047", life: 1.1, vy: -36 });
+              } else {
+                p.y = uc.y + uc.h;
+                p.vy = uc.dangerBottom ? 240 : 20;
+                if (uc.dangerBottom) {
+                  if (pw.shield > 0) {
+                    droparooState.popups.push({ x: p.x + p.w / 2, y: p.y + droparooState.scrollY - 8, text: "🧊 SPIKE BLOCKED!", color: "#38bdf8", life: 0.9, vy: -28 });
+                  } else {
+                    droparooState.turnScore = Math.max(0, droparooState.turnScore - 500);
+                    playDroparooSound("fall");
+                    droparooState.popups.push({ x: p.x + p.w / 2, y: p.y + droparooState.scrollY - 8, text: "🔺 SPIKE OUCH! -500", color: "#ef4444", life: 1.0, vy: -32 });
+                  }
+                }
+              }
+              break;
+            }
+          }
+        }
+      }
+
+      // Fall directly behind the player when they step off a card!
+      if (prevStandingCard && prevStandingCard !== p.standingCard && !prevStandingCard.fallen) {
+        prevStandingCard.timer = Math.min(prevStandingCard.timer, 0.14);
+        prevStandingCard.warning = true;
+      }
+
+      // Collectibles & Boost Drinks (player must physically move to collect them!)
+      for (var coi = 0; coi < droparooState.collectibles.length; coi++) {
+        var col = droparooState.collectibles[coi];
+        if (col.collected) continue;
+        if (Math.hypot((p.x + p.w / 2) - col.x, (p.y + p.h / 2) - col.y) < 26) {
+          col.collected = true;
+          var mult = pw.magnet > 0 ? 2 : 1;
+          var gain = col.pts * mult;
+          droparooState.turnScore += gain;
+          var pLabel = "+" + gain.toLocaleString();
+          if (col.type === "freeze_gun") {
+            pw.freezeGun = 9.0;
+            pw.freezeGunCooldown = 0.05;
+            pLabel = "❄️🔫 FREEZE GUN!";
+            playDroparooSound("drink");
+          } else if (col.type.indexOf("drink_") === 0) {
+            var dk = col.type.replace("drink_", "");
+            pw[dk] = (dk === "freeze") ? 4.5 : 7.0;
+            pLabel = dk === "speed" ? "🥤 TURBO SPEED!" : (dk === "shield" ? "🧊 STACY SHIELD!" : (dk === "rocket" ? "🚀 ROCKET BOOTS!" : (dk === "freeze" ? "⏱️ CARD FREEZE!" : "⭐ 2X POINTS!")));
+            playDroparooSound("drink");
+          } else {
+            playDroparooSound("pickup");
+          }
+          droparooState.popups.push({ x: col.x, y: col.y + droparooState.scrollY - 10, text: pLabel, color: "#fde047", life: 1.0, vy: -36 });
+        }
+      }
+
+      // Growing & Shrinking Bombs (only blows up & takes points if touched while BIG!)
+      for (var bi = 0; bi < droparooState.bombs.length; bi++) {
+        var bm = droparooState.bombs[bi];
+        if (bm.detonated) continue;
+        var bPulse = 0.65 + 0.55 * (0.5 + 0.5 * Math.sin(droparooState.animTime * 3.8 + bm.bob));
+        var isBigBomb = bPulse >= 0.95;
+        if (isBigBomb && Math.hypot((p.x + p.w / 2) - bm.x, (p.y + p.h / 2) - bm.y) < bm.r * bPulse + 14) {
+          bm.detonated = true;
+          if (pw.shield > 0) {
+            droparooState.turnScore += 500;
+            droparooState.popups.push({ x: bm.x, y: bm.y + droparooState.scrollY, text: "🧊 BLOCKED +500!", color: "#38bdf8", life: 1.0, vy: -35 });
+          } else {
+            droparooState.turnScore = Math.max(0, droparooState.turnScore - 1000);
+            p.vy = -340;
+            p.vx = (p.x + p.w / 2 < bm.x ? -180 : 180);
+            playDroparooSound("explosion");
+            for (var epi = 0; epi < 16; epi++) {
+              droparooState.particles.push({
+                x: bm.x, y: bm.y,
+                vx: (Math.random() - 0.5) * 280, vy: (Math.random() - 0.5) * 240 - 60,
+                life: 0.65, maxLife: 0.65, r: 4.5, color: (epi % 2 === 0) ? "#f97316" : "#fde047"
+              });
+            }
+            droparooState.popups.push({ x: bm.x, y: bm.y + droparooState.scrollY, text: "💥 BOOM! -1,000", color: "#ef4444", life: 1.2, vy: -40 });
+          }
+        }
+      }
+
+      // Stacy Chase, Frozen 3s & Head-Stomp (flattens for 3 seconds!)
+      if (droparooState.stacy) {
+        var st = droparooState.stacy;
+        if (st.frozenTimer > 0) {
+          st.frozenTimer = Math.max(0, st.frozenTimer - dt);
+          if (st.frozenTimer <= 0) {
+            for (var isi = 0; isi < 10; isi++) {
+              droparooState.particles.push({
+                x: st.x + st.w * 0.5, y: st.y + st.h * 0.5,
+                vx: (Math.random() - 0.5) * 200, vy: -70 - Math.random() * 120,
+                life: 0.55, maxLife: 0.55, r: 3.5, color: "#bae6fd"
+              });
+            }
+            playDroparooSound("bar");
+            droparooState.popups.push({ x: st.x + 14, y: st.y + droparooState.scrollY - 12, text: "💥 STACY BROKE FREE!", color: "#38bdf8", life: 1.2, vy: -28 });
+          }
+        } else if (st.flattenedTimer > 0) {
+          st.flattenedTimer = Math.max(0, st.flattenedTimer - dt);
+          if (st.flattenedTimer <= 0) {
+            droparooState.popups.push({ x: st.x + 14, y: st.y + droparooState.scrollY - 12, text: "👠 STACY POPPED BACK UP!", color: "#f472b6", life: 1.2, vy: -28 });
+          }
+        } else {
+          var sSpeed = 105 + Math.min(60, (gameState.enabled ? gameState.currentRound : droparooState.chillRound) * 0.6);
+          st.x += (p.x > st.x ? 1 : -1) * sSpeed * dt;
+          st.vy += 980 * dt;
+          st.y += st.vy * dt;
+          st.hopTimer -= dt;
+          if (st.hopTimer <= 0 && p.y < st.y - 20) {
+            st.vy = -420;
+            st.hopTimer = 1.35;
+          }
+          // Keep Stacy on solid ledges/cards
+          var sPlats = droparooState.solidLedges.concat(droparooState.cards.filter(function(c) { return !c.fallen; }));
+          for (var spl = 0; spl < sPlats.length; spl++) {
+            var sp = sPlats[spl];
+            if (st.vy >= 0 && st.x + st.w > sp.x && st.x < sp.x + sp.w && st.y + st.h >= sp.y && st.y + st.h <= sp.y + 18) {
+              st.y = sp.y - st.h;
+              st.vy = 0;
+              break;
+            }
+          }
+          // Despawn Stacy if she falls into fire pit
+          if (st.y + droparooState.scrollY > DROPAROO_FIRE_Y + 24) {
+            droparooState.stacy = null;
+          } else if (Math.abs((p.x + p.w / 2) - (st.x + st.w / 2)) < 24 && Math.abs((p.y + p.h / 2) - (st.y + st.h / 2)) < 26) {
+            // Check head stomp!
+            if (p.vy > 0 && (prevY + p.h) <= st.y + 16) {
+              st.flattenedTimer = 3.0;
+              p.vy = -430;
+              droparooState.turnScore += 1500;
+              playDroparooSound("stomp");
+              droparooState.popups.push({ x: st.x + 14, y: st.y + droparooState.scrollY - 12, text: "🥞 STOMP! +1,500 (3s)", color: "#fde047", life: 1.3, vy: -36 });
+            } else if (pw.shield <= 0) {
+              // Stacy grabbed the player -> falls into fire pit!
+              playDroparooSound("fall");
+              droparooState.popups.push({ x: p.x + 13, y: p.y + droparooState.scrollY - 10, text: "👠 STACY GOT YOU!", color: "#ef4444", life: 1.3, vy: -30 });
+              finishDroparooAttempt(false);
+              return;
+            }
+          }
+        }
+      }
+
+      // Theme-Specific Creatures & Hazards (Shark, Polar Bear, Croc, Cyber Drone, Gummy Meteor)
+      for (var thi = 0; thi < droparooState.themeHazards.length; thi++) {
+        var hz = droparooState.themeHazards[thi];
+        hz.phase += dt * 4;
+        if (hz.type === "drone") {
+          hz.x += hz.vx * dt;
+          if (hz.x < 28) { hz.x = 28; hz.vx = Math.abs(hz.vx); }
+          if (hz.x > DROPAROO_CW - 28) { hz.x = DROPAROO_CW - 28; hz.vx = -Math.abs(hz.vx); }
+          hz.y = hz.baseY + Math.sin(hz.phase) * 24;
+          var hScreenY = hz.y + droparooState.scrollY;
+          if (Math.hypot((p.x + p.w * 0.5) - hz.x, (p.y + p.h * 0.5 + droparooState.scrollY) - hScreenY) < 22) {
+            if (pw.shield <= 0) {
+              droparooState.turnScore = Math.max(0, droparooState.turnScore - 500);
+              p.vy = -260;
+              hz.vx = -hz.vx;
+              playDroparooSound("fall");
+              droparooState.popups.push({ x: hz.x, y: hScreenY - 12, text: "🤖 ZAP! -500", color: "#38bdf8", life: 1.0, vy: -30 });
+            }
+          }
+        } else {
+          // Ocean/river-based leaping creature (Shark, Polar Bear, Croc, Gummy)
+          hz.x += hz.vx * dt;
+          if (hz.x < 36) { hz.x = 36; hz.vx = Math.abs(hz.vx); }
+          if (hz.x > DROPAROO_CW - 36) { hz.x = DROPAROO_CW - 36; hz.vx = -Math.abs(hz.vx); }
+          if (!hz.jumping) {
+            hz.y = hz.baseY + Math.sin(hz.phase) * 3;
+            hz.jumpTimer -= dt;
+            if (hz.jumpTimer <= 0 && droparooState.started) {
+              hz.jumping = true;
+              hz.vy = -(430 + Math.random() * 110); // leaps up past a few blocks!
+            }
+          } else {
+            hz.vy += 640 * dt;
+            hz.y += hz.vy * dt;
+            if (hz.y >= hz.baseY) {
+              hz.y = hz.baseY;
+              hz.vy = 0;
+              hz.jumping = false;
+              hz.jumpTimer = 2.2 + Math.random() * 1.4;
+            }
+          }
+          // Screen-space collision with player
+          var pScreenY = p.y + droparooState.scrollY;
+          if (Math.hypot((p.x + p.w * 0.5) - hz.x, (pScreenY + p.h * 0.5) - hz.y) < 24) {
+            if (pw.shield > 0) {
+              hz.vy = 180;
+              droparooState.popups.push({ x: hz.x, y: hz.y - 14, text: "🧊 BLOCKED!", color: "#38bdf8", life: 0.9, vy: -28 });
+            } else {
+              droparooState.turnScore = Math.max(0, droparooState.turnScore - 750);
+              p.vy = -340;
+              hz.vy = 220;
+              playDroparooSound("explosion");
+              droparooState.popups.push({
+                x: hz.x, y: hz.y - 14,
+                text: hz.type === "shark" ? "🦈 CHOMP! -750" : (hz.type === "polar_bear" ? "🐻‍❄️ SWAT! -750" : (hz.type === "croc" ? "🐊 SNAP! -750" : "🍬 BONK! -750")),
+                color: "#ef4444", life: 1.1, vy: -32
+              });
+            }
+          }
+        }
+      }
+
+      // California House Weak Roof Rescue Check! (Jump onto roof -> land on weak roof spot -> fall in & climb out celebrating 3.5s!)
+      if (droparooState.house && !droparooState.house.rescued) {
+        var hs = droparooState.house;
+        var pCenterX = p.x + p.w * 0.5;
+        if (pCenterX >= hs.weakX && pCenterX <= hs.weakX + hs.weakW && p.y + p.h >= hs.roofY - 6 && p.y <= hs.roofY + 28) {
+          hs.roofBroken = true;
+          hs.rescued = true;
+          hs.celebrateTimer = 3.5;
+          p.vy = 140;
+          playDroparooSound("bar");
+          playDroparooSound("rescue");
+          for (var bpi = 0; bpi < 20; bpi++) {
+            droparooState.particles.push({
+              x: hs.weakX + hs.weakW * 0.5, y: hs.roofY + 6,
+              vx: (Math.random() - 0.5) * 280, vy: -100 - Math.random() * 190,
+              life: 0.85, maxLife: 0.85, r: 4, color: (bpi % 2 === 0) ? "#ea580c" : "#fde047"
+            });
+          }
+          droparooState.popups.push({ x: hs.weakX + hs.weakW / 2, y: hs.roofY + droparooState.scrollY - 18, text: "🎉 ROOF CRASH! WE'RE FREE!", color: "#34d399", life: 3.2, vy: -18 });
+        }
+      }
+
+      // Elemental Pit Reaction Check (Lava Ouch, Ocean Splash, Arctic Freeze, Jungle Slime, Cyber Zap, Candy Sploosh!)
+      if (p.y + p.h + droparooState.scrollY >= DROPAROO_FIRE_Y + 6) {
+        var elTheme = droparooState.theme || "volcano";
+        var elMsg = "🔥 OUCH! TOO HOT!";
+        var elCol = "#fde047";
+        var ptColA = "#f97316", ptColB = "#fde047";
+        if (elTheme === "beach") {
+          elMsg = "💦 SPLASH! GLUG!"; elCol = "#38bdf8"; ptColA = "#bae6fd"; ptColB = "#38bdf8";
+        } else if (elTheme === "arctic") {
+          elMsg = "🥶 BRRR! FREEZING!"; elCol = "#bae6fd"; ptColA = "#e0f2fe"; ptColB = "#7dd3fc";
+        } else if (elTheme === "jungle") {
+          elMsg = "🐊 YIKES! SLIME!"; elCol = "#bef264"; ptColA = "#bef264"; ptColB = "#65a30d";
+        } else if (elTheme === "cyber") {
+          elMsg = "⚡ BZZT! ZAPPED!"; elCol = "#e879f9"; ptColA = "#e879f9"; ptColB = "#38bdf8";
+        } else if (elTheme === "candy") {
+          elMsg = "🍓 SPLOOSH! STICKY!"; elCol = "#fbcfe8"; ptColA = "#f472b6"; ptColB = "#fbcfe8";
+        }
+        droparooState.phase = "pit_react";
+        droparooState.pitReactTimer = 0.92;
+        p.vy = 24;
+        p.vx = 0;
+        playDroparooSound("fall");
+        for (var epi2 = 0; epi2 < 16; epi2++) {
+          droparooState.particles.push({
+            x: p.x + p.w * 0.5,
+            y: p.y + p.h * 0.5,
+            vx: (Math.random() - 0.5) * 200,
+            vy: -90 - Math.random() * 140,
+            life: 0.75,
+            maxLife: 0.75,
+            r: 3.5 + Math.random() * 2.5,
+            color: (epi2 % 2 === 0) ? ptColA : ptColB
+          });
+        }
+        droparooState.popups.push({ x: p.x + p.w * 0.5, y: Math.min(DROPAROO_FIRE_Y - 22, p.y + droparooState.scrollY - 14), text: elMsg, color: elCol, life: 0.92, vy: -24 });
+        return;
+      }
+
+      updateDroparooHudUI();
+    }
+
+    function drawDroparooCanvas() {
+      var canvas = document.getElementById("droparoo-canvas-0");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      var sy = droparooState.scrollY || 0;
+      var t = droparooState.animTime || 0;
+      var theme = droparooState.theme || "volcano";
+
+      // 1. Dimensional Theme Backdrop (Volcano, Beach, Arctic, Jungle, Cyber, Candy)
+      var bg = ctx.createLinearGradient(0, 0, 0, DROPAROO_CH);
+      if (theme === "beach") {
+        bg.addColorStop(0, "#0284c7");
+        bg.addColorStop(0.32, "#38bdf8");
+        bg.addColorStop(0.68, "#fb923c");
+        bg.addColorStop(0.9, "#0369a1");
+        bg.addColorStop(1, "#0c4a6e");
+      } else if (theme === "arctic") {
+        bg.addColorStop(0, "#042f2e");
+        bg.addColorStop(0.35, "#0f172a");
+        bg.addColorStop(0.7, "#164e63");
+        bg.addColorStop(1, "#083344");
+      } else if (theme === "jungle") {
+        bg.addColorStop(0, "#052e16");
+        bg.addColorStop(0.4, "#14532d");
+        bg.addColorStop(0.8, "#1e293b");
+        bg.addColorStop(1, "#365314");
+      } else if (theme === "cyber") {
+        bg.addColorStop(0, "#090d16");
+        bg.addColorStop(0.45, "#2e1065");
+        bg.addColorStop(0.82, "#701a75");
+        bg.addColorStop(1, "#0f172a");
+      } else if (theme === "candy") {
+        bg.addColorStop(0, "#3b0764");
+        bg.addColorStop(0.45, "#831843");
+        bg.addColorStop(0.85, "#be185d");
+        bg.addColorStop(1, "#500724");
+      } else {
+        bg.addColorStop(0, "#050816");
+        bg.addColorStop(0.28, "#0f172a");
+        bg.addColorStop(0.62, "#1f122b");
+        bg.addColorStop(0.86, "#4c1118");
+        bg.addColorStop(1, "#7c1d13");
+      }
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, DROPAROO_CW, DROPAROO_CH);
+
+      // Theme-specific dimensional sky details (Sun/Aurora/Grid/Stars)
+      ctx.save();
+      if (theme === "beach") {
+        var sunG = ctx.createRadialGradient(DROPAROO_CW * 0.72, 120, 8, DROPAROO_CW * 0.72, 120, 58);
+        sunG.addColorStop(0, "#fef08a");
+        sunG.addColorStop(0.45, "rgba(251, 146, 60, 0.75)");
+        sunG.addColorStop(1, "rgba(251, 146, 60, 0)");
+        ctx.fillStyle = sunG;
+        ctx.beginPath(); ctx.arc(DROPAROO_CW * 0.72, 120, 58, 0, Math.PI * 2); ctx.fill();
+      } else if (theme === "arctic") {
+        var aurG = ctx.createLinearGradient(0, 40, DROPAROO_CW, 180);
+        aurG.addColorStop(0, "rgba(52, 211, 153, 0.22)");
+        aurG.addColorStop(0.5, "rgba(56, 189, 248, 0.28)");
+        aurG.addColorStop(1, "rgba(168, 85, 247, 0.2)");
+        ctx.fillStyle = aurG;
+        ctx.beginPath();
+        ctx.moveTo(0, 90);
+        ctx.quadraticCurveTo(DROPAROO_CW * 0.35, 35 + Math.sin(t) * 18, DROPAROO_CW, 110);
+        ctx.lineTo(DROPAROO_CW, 175);
+        ctx.quadraticCurveTo(DROPAROO_CW * 0.5, 115 + Math.cos(t) * 14, 0, 155);
+        ctx.closePath(); ctx.fill();
+      } else if (theme === "cyber") {
+        ctx.strokeStyle = "rgba(232, 121, 249, 0.16)";
+        ctx.lineWidth = 1;
+        for (var gy = 40; gy < DROPAROO_CH; gy += 42) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(DROPAROO_CW, gy); ctx.stroke();
+        }
+        for (var gx = 30; gx < DROPAROO_CW; gx += 46) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, DROPAROO_CH); ctx.stroke();
+        }
+      } else {
+        for (var si = 0; si < 24; si++) {
+          var sx = ((si * 73 + 19) % (DROPAROO_CW - 36)) + 18;
+          var syStar = ((si * 47 + 11) % 210) + 12;
+          var alpha = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(t * 2.2 + si * 1.7));
+          ctx.fillStyle = "rgba(226, 232, 240, " + alpha.toFixed(2) + ")";
+          ctx.fillRect(sx, syStar, (si % 3 === 0) ? 2 : 1.5, (si % 3 === 0) ? 2 : 1.5);
+        }
+      }
+      ctx.restore();
+
+      // Rocky Canyon Chasm Walls (Theme-tinted) + 3D Arcade Cabinet Bevel
+      ctx.save();
+      var wallParallax = (sy * 0.22) % 120;
+      var wallOuter = theme === "beach" ? "#78350f" : (theme === "arctic" ? "#0e7490" : (theme === "jungle" ? "#14532d" : (theme === "cyber" ? "#3b0764" : (theme === "candy" ? "#831843" : "#020617"))));
+      var wallInner = theme === "beach" ? "#b45309" : (theme === "arctic" ? "#155e75" : (theme === "jungle" ? "#166534" : (theme === "cyber" ? "#581c87" : (theme === "candy" ? "#9d174d" : "#1e1b2e"))));
+      var leftCliffGrad = ctx.createLinearGradient(0, 0, 62, 0);
+      leftCliffGrad.addColorStop(0, wallOuter);
+      leftCliffGrad.addColorStop(0.6, wallInner);
+      leftCliffGrad.addColorStop(1, "rgba(30, 27, 46, 0)");
+      ctx.fillStyle = leftCliffGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(52, 0);
+      for (var wyL = 40; wyL <= DROPAROO_CH; wyL += 55) {
+        var jagL = 28 + Math.sin((wyL - wallParallax) * 0.045) * 14 + Math.cos((wyL - wallParallax) * 0.11) * 7;
+        ctx.lineTo(jagL, wyL);
+      }
+      ctx.lineTo(0, DROPAROO_CH);
+      ctx.closePath();
+      ctx.fill();
+
+      var rightCliffGrad = ctx.createLinearGradient(DROPAROO_CW, 0, DROPAROO_CW - 62, 0);
+      rightCliffGrad.addColorStop(0, wallOuter);
+      rightCliffGrad.addColorStop(0.6, wallInner);
+      rightCliffGrad.addColorStop(1, "rgba(30, 27, 46, 0)");
+      ctx.fillStyle = rightCliffGrad;
+      ctx.beginPath();
+      ctx.moveTo(DROPAROO_CW, 0);
+      ctx.lineTo(DROPAROO_CW - 52, 0);
+      for (var wyR = 40; wyR <= DROPAROO_CH; wyR += 55) {
+        var jagR = DROPAROO_CW - (28 + Math.cos((wyR - wallParallax) * 0.05) * 14 + Math.sin((wyR - wallParallax) * 0.1) * 7);
+        ctx.lineTo(jagR, wyR);
+      }
+      ctx.lineTo(DROPAROO_CW, DROPAROO_CH);
+      ctx.closePath();
+      ctx.fill();
+
+      // Bottom Pit Under-Glow (Volcanic Magma / Ocean Blue / Arctic Cyan / Cyber Neon)
+      var glowColA = (theme === "beach" || theme === "arctic") ? "rgba(56, 189, 248, 0.35)" : (theme === "cyber" ? "rgba(217, 70, 239, 0.35)" : (theme === "jungle" ? "rgba(132, 204, 22, 0.3)" : "rgba(251, 146, 60, 0.42)"));
+      var magmaGlow = ctx.createRadialGradient(DROPAROO_CW / 2, DROPAROO_CH + 10, 20, DROPAROO_CW / 2, DROPAROO_CH - 40, 270);
+      magmaGlow.addColorStop(0, glowColA);
+      magmaGlow.addColorStop(1, "rgba(15, 23, 42, 0)");
+      ctx.fillStyle = magmaGlow;
+      ctx.fillRect(0, DROPAROO_CH - 300, DROPAROO_CW, 300);
+
+      // Cabinet side inner trim lines
+      ctx.strokeStyle = "rgba(99, 102, 241, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(1.5, 1.5, DROPAROO_CW - 3, DROPAROO_CH - 3);
+      ctx.restore();
+
+      // Visual Jump-To-Start Cue & Gap Indicator before jumping off START!
+      if (!droparooState.started) {
+        ctx.save();
+        ctx.fillStyle = "rgba(224, 242, 254, 0.94)";
+        ctx.font = "900 11px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.shadowColor = "rgba(56, 189, 248, 0.7)";
+        ctx.shadowBlur = 8;
+        ctx.fillText("⬇ WORLD SCROLLS DOWN WHEN YOU JUMP! ⬇", DROPAROO_CW / 2, 22);
+        if (droparooState.startJumpHint) {
+          var jh = droparooState.startJumpHint;
+          var pulseJump = Math.sin(t * 6) * 4;
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2.5;
+          ctx.setLineDash([5, 4]);
+          ctx.beginPath();
+          ctx.moveTo(jh.fromX, jh.y + sy);
+          ctx.quadraticCurveTo((jh.fromX + jh.toX) / 2, jh.y + sy - 42 + pulseJump, jh.toX, jh.y + sy - 10);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = "#fde047";
+          ctx.font = "900 10px system-ui, sans-serif";
+          ctx.fillText(jh.dir > 0 ? "JUMP! ➔" : "⬅ JUMP!", (jh.fromX + jh.toX) / 2, jh.y + sy - 46 + pulseJump);
+        }
+        ctx.restore();
+      }
+
+      // 2. California-Style Cliffside Rescue Mansion at Top
+      if (droparooState.house) {
+        var hs = droparooState.house;
+        var hy = hs.y + sy;
+        if (hy > -200 && hy < DROPAROO_CH + 60) {
+          ctx.save();
+          // Cliff plateau under house
+          var cliffTopY = hy + hs.h - 2;
+          var cliffG = ctx.createLinearGradient(0, cliffTopY, 0, cliffTopY + 75);
+          cliffG.addColorStop(0, "#78350f");
+          cliffG.addColorStop(0.5, "#451a03");
+          cliffG.addColorStop(1, "rgba(28, 25, 23, 0)");
+          ctx.fillStyle = cliffG;
+          ctx.beginPath();
+          ctx.moveTo(hs.x - 54, cliffTopY);
+          ctx.lineTo(hs.x + hs.w + 54, cliffTopY);
+          ctx.lineTo(hs.x + hs.w + 34, cliffTopY + 68);
+          ctx.lineTo(hs.x - 34, cliffTopY + 68);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#15803d";
+          ctx.beginPath();
+          ctx.roundRect(hs.x - 56, cliffTopY - 4, hs.w + 112, 9, 4);
+          ctx.fill();
+
+          // Palm trees on both sides
+          ctx.fillStyle = "#78350f";
+          ctx.fillRect(hs.x - 28, hy + 24, 8, 96);
+          ctx.fillRect(hs.x + hs.w + 20, hy + 24, 8, 96);
+          ctx.fillStyle = "#16a34a";
+          [hs.x - 24, hs.x + hs.w + 24].forEach(function(pBaseX) {
+            for (var li = -2; li <= 2; li++) {
+              ctx.beginPath();
+              ctx.ellipse(pBaseX + li * 10, hy + 20 + Math.abs(li) * 3, 15, 5, li * 0.35, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          });
+
+          // House shadow & 2-story California stucco body
+          ctx.fillStyle = "rgba(2, 6, 23, 0.45)";
+          ctx.beginPath();
+          ctx.roundRect(hs.x + 4, hy + 30, hs.w, hs.h - 26, 8);
+          ctx.fill();
+          var stuccoG = ctx.createLinearGradient(hs.x, hy + 26, hs.x, hy + hs.h);
+          stuccoG.addColorStop(0, "#fef3c7");
+          stuccoG.addColorStop(1, "#fde68a");
+          ctx.fillStyle = stuccoG;
+          ctx.strokeStyle = "#b45309";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(hs.x, hy + 26, hs.w, hs.h - 26, 8);
+          ctx.fill();
+          ctx.stroke();
+
+          // Side balcony rails & cheering crew silhouettes
+          ctx.strokeStyle = "#92400e";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(hs.x - 10, hy + 64, 16, 18);
+          ctx.strokeRect(hs.x + hs.w - 6, hy + 64, 16, 18);
+
+          // Terracotta California tile roof
+          var roofG = ctx.createLinearGradient(0, hy - 12, 0, hy + 32);
+          roofG.addColorStop(0, "#f97316");
+          roofG.addColorStop(1, "#c2410c");
+          ctx.fillStyle = roofG;
+          ctx.strokeStyle = "#7c2d12";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.moveTo(hs.x - 16, hy + 30);
+          ctx.lineTo(hs.x + hs.w / 2, hy - 10);
+          ctx.lineTo(hs.x + hs.w + 16, hy + 30);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Weak roof section (cracked tiles before break, open hole + climbing crew after break!)
+          var weakScreenY = hs.roofY + sy;
+          if (!hs.roofBroken) {
+            ctx.fillStyle = "#78350f";
+            ctx.strokeStyle = "#fde047";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(hs.weakX, weakScreenY - 4, hs.weakW, 12, 3);
+            ctx.fill();
+            ctx.stroke();
+            ctx.strokeStyle = "#fef08a";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(hs.weakX + 10, weakScreenY - 2);
+            ctx.lineTo(hs.weakX + 24, weakScreenY + 4);
+            ctx.lineTo(hs.weakX + 38, weakScreenY - 2);
+            ctx.lineTo(hs.weakX + 50, weakScreenY + 5);
+            ctx.stroke();
+            ctx.fillStyle = "#fde047";
+            ctx.font = "900 9.5px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("⚠️ JUMP ON WEAK ROOF!", hs.weakX + hs.weakW / 2, weakScreenY - 12);
+          } else {
+            // Broken roof hole + rescued crew climbing out on roof celebrating!
+            ctx.fillStyle = "#0f172a";
+            ctx.beginPath();
+            ctx.roundRect(hs.weakX + 2, weakScreenY - 3, hs.weakW - 4, 14, 4);
+            ctx.fill();
+            hs.captives.forEach(function(cap, ci) {
+              var hop = Math.abs(Math.sin(t * 11 + ci * 1.4)) * 10;
+              var cx = hs.weakX + hs.weakW / 2 + cap.offset;
+              var cyCap = weakScreenY - 14 - hop;
+              ctx.fillStyle = ["#fde047", "#38bdf8", "#f472b6"][ci % 3];
+              ctx.beginPath();
+              ctx.arc(cx, cyCap, 9, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.strokeStyle = ctx.fillStyle;
+              ctx.lineWidth = 2.4;
+              ctx.beginPath();
+              ctx.moveTo(cx - 7, cyCap + 2);
+              ctx.lineTo(cx - 13, cyCap - 8 - Math.sin(t * 12 + ci) * 3);
+              ctx.moveTo(cx + 7, cyCap + 2);
+              ctx.lineTo(cx + 13, cyCap - 8 + Math.sin(t * 12 + ci) * 3);
+              ctx.stroke();
+            });
+            ctx.fillStyle = "#34d399";
+            ctx.font = "900 12px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("🎉 WE'RE FREE! CELEBRATING!", hs.weakX + hs.weakW / 2, weakScreenY - 32);
+          }
+
+          // Upstairs window with crew watching
+          var wx = hs.winX, wy = hs.winY + sy;
+          ctx.fillStyle = hs.rescued ? "#34d399" : "#1e293b";
+          ctx.strokeStyle = "#b45309";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(wx, wy, hs.winW, hs.winH, 6);
+          ctx.fill();
+          ctx.stroke();
+
+          if (!hs.rescued) {
+            hs.captives.forEach(function(cap, ci) {
+              var bob = Math.sin(t * 7 + ci) * 2.5;
+              var cx = wx + hs.winW / 2 + cap.offset * 0.72;
+              var cyCap = wy + 26 - Math.abs(bob);
+              ctx.fillStyle = ["#fde047", "#38bdf8", "#f472b6"][ci % 3];
+              ctx.beginPath();
+              ctx.arc(cx, cyCap, 8.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.fillStyle = "#0f172a";
+              ctx.fillRect(cx - 3.5, cyCap - 3, 2, 2);
+              ctx.fillRect(cx + 1.5, cyCap - 3, 2, 2);
+            });
+          }
+          ctx.restore();
+        }
+      }
+
+      // 3. 3D Extruded Solid Ledges (START, SAFE Side Ledges, House Deck)
+      droparooState.solidLedges.forEach(function(pl) {
+        var py = pl.y + sy;
+        if (py < -40 || py > DROPAROO_CH + 30) return;
+        ctx.save();
+        var extrudeH = pl.isHouseDeck ? 10 : 12;
+        // Drop shadow
+        ctx.fillStyle = "rgba(2, 6, 23, 0.65)";
+        ctx.beginPath();
+        ctx.roundRect(pl.x + 2, py + extrudeH + 3, pl.w, pl.h, 5);
+        ctx.fill();
+
+        if (pl.isStart) {
+          // 3D Emerald START block
+          ctx.fillStyle = "#047857";
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py + 6, pl.w, pl.h + extrudeH - 4, 6);
+          ctx.fill();
+          var sg = ctx.createLinearGradient(pl.x, py, pl.x, py + pl.h);
+          sg.addColorStop(0, "#6ee7b7");
+          sg.addColorStop(1, "#10b981");
+          ctx.fillStyle = sg;
+          ctx.strokeStyle = "#a7f3d0";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py, pl.w, pl.h - 1, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 10px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("START", pl.x + pl.w / 2, py + pl.h + 7);
+        } else if (pl.isHouseDeck) {
+          ctx.fillStyle = "#92400e";
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py + 5, pl.w, pl.h + 4, 5);
+          ctx.fill();
+          ctx.fillStyle = "#d97706";
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py, pl.w, pl.h, 5);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          // 3D SAFE ledge: Orange/terracotta extruded front + Emerald green top
+          ctx.fillStyle = "#c2410c";
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py + 5, pl.w, pl.h + extrudeH - 4, 6);
+          ctx.fill();
+          var safeTopG = ctx.createLinearGradient(pl.x, py, pl.x, py + pl.h - 2);
+          safeTopG.addColorStop(0, "#4ade80");
+          safeTopG.addColorStop(1, "#16a34a");
+          ctx.fillStyle = safeTopG;
+          ctx.strokeStyle = "#bbf7d0";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py, pl.w, pl.h - 2, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 9.5px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(pl.label || "SAFE", pl.x + pl.w / 2, py + pl.h + 6);
+        }
+        ctx.restore();
+      });
+
+      // 4. 3D/4D Extruded Beveled Card Platforms (Purple, Cobalt, Frosted Ice w/ Icicles, Fire w/ Flames & Smoke)
+      droparooState.cards.forEach(function(c) {
+        if (c.fallen) return;
+        var cy = c.y + sy;
+        if (cy < -50 || cy > DROPAROO_CH + 30) return;
+        ctx.save();
+        ctx.translate(c.x + c.w / 2, cy + c.h / 2);
+        ctx.rotate(c.tilt + Math.sin(t * 2.5 + c.idxInTier) * 0.015);
+        var wobble = c.warning ? Math.sin(t * 36) * 2.2 : 0;
+        ctx.translate(wobble, 0);
+
+        var hw = c.w / 2;
+        var hh = c.h / 2;
+        var depth = 6;
+        var altPurple = (c.kind === "wall") || ((c.idxInTier + c.tier) % 2 === 1 && c.kind === "normal");
+
+        // 3D Shadow
+        ctx.fillStyle = "rgba(2, 6, 23, 0.72)";
+        ctx.beginPath();
+        ctx.roundRect(-hw + 2, -hh + depth + 4, c.w, c.h, 6);
+        ctx.fill();
+
+        // 3D Extruded Bottom/Side Slab
+        if (c.kind === "fire") {
+          ctx.fillStyle = "#9a3412";
+        } else if (c.kind === "ice") {
+          ctx.fillStyle = "#0369a1";
+        } else if (altPurple) {
+          ctx.fillStyle = "#581c87";
+        } else {
+          ctx.fillStyle = "#1d4ed8";
+        }
+        ctx.beginPath();
+        ctx.roundRect(-hw, -hh + depth, c.w, c.h, 6);
+        ctx.fill();
+
+        // Top Beveled Card Face
+        var cg = ctx.createLinearGradient(-hw, -hh, hw, hh);
+        if (c.kind === "fire") {
+          cg.addColorStop(0, "#fb923c"); cg.addColorStop(1, "#b91c1c");
+        } else if (c.kind === "ice") {
+          cg.addColorStop(0, "#f0f9ff"); cg.addColorStop(0.55, "#bae6fd"); cg.addColorStop(1, "#38bdf8");
+        } else if (altPurple) {
+          cg.addColorStop(0, "#c084fc"); cg.addColorStop(1, "#6b21a8");
+        } else {
+          cg.addColorStop(0, "#60a5fa"); cg.addColorStop(1, "#1e40af");
+        }
+        ctx.fillStyle = cg;
+        ctx.strokeStyle = c.warning ? "#fde047" : (c.kind === "fire" ? "#fde047" : (c.kind === "ice" ? "#e0f2fe" : (altPurple ? "#e9d5ff" : "#93c5fd")));
+        ctx.lineWidth = c.warning ? 2.2 : 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-hw, -hh, c.w, c.h, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        // Subtle diagonal FlipChatPlay stripes on outer card face
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(-hw, -hh, c.w, c.h, 6);
+        ctx.clip();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.08)";
+        ctx.lineWidth = 4;
+        for (var stx = -hw - 20; stx < hw + 25; stx += 12) {
+          ctx.beginPath();
+          ctx.moveTo(stx, -hh);
+          ctx.lineTo(stx - 14, hh);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Recessed Inner Panel (like Fliposel 3D card stage) + Circular Character Parade!
+        var winX = -hw + 4;
+        var winY = -hh + 4;
+        var winW = Math.max(8, c.w - 8);
+        var winH = Math.max(8, c.h - 7);
+        ctx.fillStyle = c.kind === "ice" ? "rgba(255,255,255,0.28)" : "rgba(15, 23, 42, 0.48)";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.24)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(winX, winY, winW, winH, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        // Clipped Circular Parade of FlipChatPlay Characters walking through one card into the next!
+        if (typeof getTruearooCharacterSprite === "function") {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(winX, winY, winW, winH, 3);
+          ctx.clip();
+          var ringLen = 5;
+          var pDir = c.dir || 1;
+          for (var pk = 0; pk < ringLen; pk++) {
+            var posK = pk + t * 0.65 * pDir;
+            var dSlot = ((posK - c.idxInTier) % ringLen + ringLen) % ringLen;
+            if (dSlot > ringLen * 0.5) dSlot -= ringLen;
+            if (Math.abs(dSlot) <= 0.78) {
+              var charIdx = (c.tier * 3 + pk) % 15;
+              var chSprite = getTruearooCharacterSprite(charIdx, "casual", "");
+              if (chSprite && chSprite.loaded) {
+                var charLocalX = dSlot * (c.w + 4);
+                var walkBob = Math.abs(Math.sin(t * 10 + pk * 1.3)) * 1.8;
+                var spH = winH + 1;
+                var spW = spH * ((chSprite.drawW || 56) / Math.max(1, chSprite.drawH || 64));
+                ctx.save();
+                ctx.translate(charLocalX, winY + winH - walkBob);
+                ctx.scale(pDir >= 0 ? 1 : -1, 1);
+                ctx.drawImage(chSprite.img, -spW * 0.5, -spH, spW, spH);
+                ctx.restore();
+              }
+            }
+          }
+          ctx.restore();
+        }
+
+        // Countdown bar along top bevel
+        var frac = Math.max(0, Math.min(1, c.timer / Math.max(0.1, c.maxTimer)));
+        ctx.fillStyle = frac < 0.3 ? "#ef4444" : (frac < 0.6 ? "#fbbf24" : "#34d399");
+        ctx.fillRect(-hw + 4, -hh + 1.5, (c.w - 8) * frac, 2.5);
+
+        // Random Breakable Head-Smash Card visual
+        if (c.breakable) {
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(-8, hh); ctx.lineTo(-2, 0); ctx.lineTo(5, 3); ctx.lineTo(9, -hh + 3);
+          ctx.stroke();
+          ctx.fillStyle = "#fde047";
+          ctx.font = "900 9px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("⬆ SMASH", 0, 3);
+        }
+
+        // Moving card up/down indicator + Bottom Razor Spikes (danger!)
+        if (c.bobAmp > 0) {
+          ctx.fillStyle = "rgba(224, 242, 254, 0.85)";
+          ctx.font = "900 9px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("⇅", 0, 3);
+        }
+        if (c.dangerBottom) {
+          ctx.fillStyle = "#f43f5e";
+          ctx.strokeStyle = "#fecdd3";
+          ctx.lineWidth = 1;
+          for (var spk = 0; spk < 5; spk++) {
+            var sxp = -hw + 7 + spk * ((c.w - 14) / 4);
+            ctx.beginPath();
+            ctx.moveTo(sxp - 3.5, hh + depth - 1);
+            ctx.lineTo(sxp, hh + depth + 8);
+            ctx.lineTo(sxp + 3.5, hh + depth - 1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        // Ice Card Hanging Icicles
+        if (c.kind === "ice") {
+          ctx.fillStyle = "#e0f2fe";
+          ctx.strokeStyle = "#7dd3fc";
+          ctx.lineWidth = 1;
+          for (var ic = 0; ic < 5; ic++) {
+            var ix = -hw + 8 + ic * ((c.w - 16) / 4);
+            var ih = 7 + ((ic % 2 === 0) ? 6 : 3);
+            ctx.beginPath();
+            ctx.moveTo(ix - 3.5, hh + depth - 1);
+            ctx.lineTo(ix, hh + depth + ih);
+            ctx.lineTo(ix + 3.5, hh + depth - 1);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        // Fire Card Blazing 3D Flames + Smoke Puffs
+        if (c.kind === "fire") {
+          // Rising dark smoke puffs
+          for (var sm = 0; sm < 3; sm++) {
+            var smCycle = ((t * 1.4 + sm * 0.33 + c.idxInTier * 0.2) % 1);
+            ctx.fillStyle = "rgba(148, 163, 184, " + (0.28 * (1 - smCycle)).toFixed(2) + ")";
+            ctx.beginPath();
+            ctx.arc(-hw + 14 + sm * ((c.w - 28) / 2), -hh - 14 - smCycle * 22, 6 + smCycle * 5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          // Layered flames along top of card
+          for (var fl = 0; fl < 6; fl++) {
+            var flx = -hw + 7 + fl * ((c.w - 14) / 5);
+            var flh = 11 + Math.sin(t * 14 + fl * 1.7 + c.idxInTier) * 5;
+            ctx.fillStyle = "#f97316";
+            ctx.beginPath();
+            ctx.moveTo(flx - 5.5, -hh + 1);
+            ctx.quadraticCurveTo(flx, -hh - flh, flx + 5.5, -hh + 1);
+            ctx.fill();
+            ctx.fillStyle = "#fde047";
+            ctx.beginPath();
+            ctx.moveTo(flx - 3, -hh + 1);
+            ctx.quadraticCurveTo(flx, -hh - flh * 0.65, flx + 3, -hh + 1);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      });
+
+      // 5. Tumbling / Shattering Falling Cards
+      droparooState.fallingCards.forEach(function(fc) {
+        var fcy = fc.y + sy;
+        ctx.save();
+        ctx.translate(fc.x + fc.w / 2, fcy + fc.h / 2);
+        ctx.rotate(fc.rot);
+        ctx.globalAlpha = 0.88;
+        ctx.fillStyle = fc.kind === "fire" ? "#9a3412" : (fc.kind === "ice" ? "#0369a1" : "#312e81");
+        ctx.beginPath();
+        ctx.roundRect(-fc.w / 2, -fc.h / 2 + 4, fc.w, fc.h, 4);
+        ctx.fill();
+        ctx.fillStyle = fc.kind === "fire" ? "#ea580c" : (fc.kind === "ice" ? "#7dd3fc" : "#6366f1");
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.roundRect(-fc.w / 2, -fc.h / 2, fc.w, fc.h, 4);
+        ctx.fill();
+        ctx.stroke();
+        // Shatter crack line
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-6, -fc.h / 2 + 2);
+        ctx.lineTo(2, 0);
+        ctx.lineTo(-4, fc.h / 2 - 2);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 6. High-Detail 3D Collectibles & Boost Drinks
+      droparooState.collectibles.forEach(function(col) {
+        if (col.collected) return;
+        var cy = col.y + sy + Math.sin(t * 4 + col.bob) * 3;
+        if (cy < -25 || cy > DROPAROO_CH + 15) return;
+        ctx.save();
+        ctx.translate(col.x, cy);
+        if (col.type === "gem") {
+          // 3D Faceted Diamond
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.moveTo(-6, -7); ctx.lineTo(6, -7); ctx.lineTo(10, -2); ctx.lineTo(0, 9); ctx.lineTo(-10, -2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#bae6fd";
+          ctx.beginPath();
+          ctx.moveTo(-4, -7); ctx.lineTo(4, -7); ctx.lineTo(5, -2); ctx.lineTo(-5, -2);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(-10, -2); ctx.lineTo(10, -2);
+          ctx.moveTo(-5, -2); ctx.lineTo(0, 9); ctx.lineTo(5, -2);
+          ctx.stroke();
+        } else if (col.type === "trophy") {
+          // 3D Gold Trophy
+          ctx.shadowColor = "#fde047";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#eab308";
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-7, -8); ctx.lineTo(7, -8); ctx.lineTo(5, 1); ctx.lineTo(-5, 1); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          ctx.fillRect(-2, 1, 4, 5);
+          ctx.fillStyle = "#a16207";
+          ctx.fillRect(-6, 6, 12, 3.5);
+        } else if (col.type === "freeze_gun") {
+          // 3D Freeze Blaster Pickup
+          ctx.shadowColor = "#38bdf8";
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = "#0284c7";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(-10, -5, 16, 7, 3);
+          ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#38bdf8";
+          ctx.fillRect(-6, 1, 5, 7);
+          ctx.fillStyle = "#bae6fd";
+          ctx.beginPath();
+          ctx.arc(8, -1.5, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (col.type === "drink_shield") {
+          // 3D Translucent Ice Cube
+          ctx.shadowColor = "#67e8f9";
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = "rgba(186, 230, 253, 0.85)";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.roundRect(-8, -8, 16, 16, 3);
+          ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = "rgba(255,255,255,0.8)";
+          ctx.beginPath();
+          ctx.moveTo(-4, -5); ctx.lineTo(3, -5);
+          ctx.stroke();
+        } else if (col.type === "drink_speed" || col.type === "drink_rocket" || col.type === "drink_freeze" || col.type === "drink_magnet") {
+          // Striped Boost Soda Cup with Straw
+          ctx.shadowColor = "#f43f5e";
+          ctx.shadowBlur = 10;
+          ctx.strokeStyle = "#ef4444";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(2, -7); ctx.lineTo(4, -12); ctx.lineTo(7, -13);
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.moveTo(-6, -6); ctx.lineTo(6, -6); ctx.lineTo(4.5, 9); ctx.lineTo(-4.5, 9); ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#ef4444";
+          ctx.fillRect(-3, -5, 2.5, 13);
+          ctx.fillRect(1, -5, 2.5, 13);
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillRect(-7, -7.5, 14, 2.5);
+        } else {
+          // 3D Gold Coin
+          ctx.shadowColor = "#fbbf24";
+          ctx.shadowBlur = 10;
+          var cg = ctx.createRadialGradient(-2, -3, 1, 0, 0, 9);
+          cg.addColorStop(0, "#fef9c3");
+          cg.addColorStop(0.6, "#facc15");
+          cg.addColorStop(1, "#b45309");
+          ctx.fillStyle = cg;
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(0, 0, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(180, 83, 9, 0.55)";
+          ctx.beginPath();
+          ctx.arc(0, 0, 5.2, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      // 7. 3D Glossy Fuse Bombs (shrink & grow; blows up if touched while big!)
+      droparooState.bombs.forEach(function(bm) {
+        if (bm.detonated) return;
+        var by = bm.y + sy;
+        if (by < -25 || by > DROPAROO_CH + 15) return;
+        var bPulse = 0.65 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3.8 + bm.bob));
+        var isBig = bPulse >= 0.95;
+        ctx.save();
+        ctx.translate(bm.x, by);
+        if (isBig) {
+          ctx.strokeStyle = "rgba(239, 68, 68, 0.85)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 1, 13 * bPulse, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.scale(bPulse, bPulse);
+        ctx.shadowColor = isBig ? "#ef4444" : "#f59e0b";
+        ctx.shadowBlur = isBig ? 14 : 7;
+        var bgSphere = ctx.createRadialGradient(-3, -3, 2, 0, 0, 10);
+        bgSphere.addColorStop(0, "#94a3b8");
+        bgSphere.addColorStop(0.35, "#1e1b4b");
+        bgSphere.addColorStop(1, "#020617");
+        ctx.fillStyle = bgSphere;
+        ctx.strokeStyle = isBig ? "#ef4444" : "#f43f5e";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(0, 1, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Fuse cap & spark
+        ctx.fillStyle = "#64748b";
+        ctx.fillRect(-3, -10, 6, 3);
+        ctx.strokeStyle = "#fbbf24";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, -10);
+        ctx.quadraticCurveTo(4, -15, 7, -13);
+        ctx.stroke();
+        ctx.fillStyle = (Math.floor(t * 16) % 2 === 0) ? "#fde047" : "#ef4444";
+        ctx.beginPath();
+        ctx.arc(7, -13, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // 8. Stacy Chaser (Frozen Ice Block, Flattened Pancake, or Sculpted 3D Running Sprite)
+      if (droparooState.stacy) {
+        var st = droparooState.stacy;
+        var sty = st.y + sy;
+        ctx.save();
+        if (st.frozenTimer > 0) {
+          // Frozen Stacy inside translucent 3D ice cube!
+          ctx.fillStyle = "#db2777";
+          ctx.beginPath();
+          ctx.roundRect(st.x + 5, sty + 11, st.w - 10, st.h - 12, 4);
+          ctx.fill();
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(st.x + st.w / 2, sty + 8, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "rgba(186, 230, 253, 0.62)";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(st.x - 4, sty - 4, st.w + 8, st.h + 8, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#e0f2fe";
+          ctx.font = "900 10px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("❄️ " + st.frozenTimer.toFixed(1) + "s", st.x + st.w / 2, sty - 9);
+        } else if (st.flattenedTimer > 0) {
+          ctx.fillStyle = "#ec4899";
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(st.x + st.w / 2, sty + st.h - 5, 20, 6, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#fde047";
+          ctx.font = "900 10px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("⭐ " + st.flattenedTimer.toFixed(1) + "s", st.x + st.w / 2, sty + st.h - 15);
+        } else {
+          var stBounce = Math.abs(Math.sin(t * 12)) * 2.5;
+          var stDir = st.vx >= 0 ? 1 : -1;
+          ctx.translate(st.x + st.w / 2, sty + st.h - stBounce);
+          // Ground shadow
+          ctx.fillStyle = "rgba(2, 6, 23, 0.45)";
+          ctx.beginPath();
+          ctx.ellipse(0, stBounce, 11, 3.5, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.scale(stDir, 1);
+          // Flowing hair behind
+          ctx.fillStyle = "#78350f";
+          ctx.beginPath();
+          ctx.ellipse(-6, -24, 9, 6, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+          // Running legs
+          var stLeg = Math.sin(t * 16) * 4;
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(-5 + stLeg * 0.5, -8, 4.5, 8);
+          ctx.fillRect(1 - stLeg * 0.5, -8, 4.5, 8);
+          // Pink jacket torso
+          ctx.fillStyle = "#db2777";
+          ctx.strokeStyle = "#fbcfe8";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(-8, -21, 16, 14, 5);
+          ctx.fill();
+          ctx.stroke();
+          // Head & hair bang
+          ctx.fillStyle = "#fed7aa";
+          ctx.beginPath();
+          ctx.arc(0, -26, 8.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = "#78350f";
+          ctx.beginPath();
+          ctx.arc(0, -28.5, 8.5, Math.PI * 0.9, Math.PI * 2.1);
+          ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.fillRect(2, -27, 2.5, 2.5);
+          ctx.scale(stDir, 1);
+          ctx.fillStyle = "#f472b6";
+          ctx.font = "900 9px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("STACY", 0, -39);
+        }
+        ctx.restore();
+      }
+
+      // 9. Player Character (Chosen FlipChatPlay Character Sprite + Sculpted Fallback)
+      var p = droparooState.player;
+      var py = p.y + sy;
+      ctx.save();
+      if (droparooState.powerups.shield > 0) {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        ctx.arc(p.x + p.w / 2, py + p.h / 2, 23, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+      if (droparooState.powerups.speed > 0) {
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(p.x + p.w / 2, py + p.h / 2, 20, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      var activePlayerObj = (typeof getActivePlayer === "function") ? getActivePlayer() : null;
+      var pSprite = (typeof getTruearooCharacterSprite === "function")
+        ? getTruearooCharacterSprite(
+            activePlayerObj ? (activePlayerObj.characterIdx || 0) : 0,
+            activePlayerObj ? (activePlayerObj.outfitId || "casual") : "casual",
+            activePlayerObj ? activePlayerObj.name : ""
+          )
+        : null;
+      var stepBob = p.onGround ? Math.abs(Math.sin(p.runAnim)) * 2.5 : 0;
+      var footX = p.x + p.w / 2;
+      var footY = py + p.h;
+      ctx.fillStyle = "rgba(2, 6, 23, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(footX, footY, 11, 3.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (pSprite && pSprite.loaded) {
+        var drawW = p.w * 1.45;
+        var drawH = p.h * 1.38;
+        var pitShiver = (droparooState.phase === "pit_react") ? Math.sin(t * 42) * 3 : 0;
+        var pitBob = (droparooState.phase === "pit_react") ? Math.sin(t * 14) * 2.5 : 0;
+        ctx.translate(footX + pitShiver, footY - stepBob + pitBob);
+        if (droparooState.phase === "pit_react") {
+          ctx.globalAlpha = Math.max(0.25, Math.min(1, (droparooState.pitReactTimer || 0) * 1.25));
+          ctx.rotate(Math.sin(t * 16) * 0.28);
+        } else if (p.onIce) {
+          ctx.rotate(Math.sin(t * 22) * 0.22);
+        }
+        ctx.scale(p.facing >= 0 ? 1 : -1, 1);
+        ctx.drawImage(pSprite.img, -drawW / 2, -drawH + 2, drawW, drawH);
+      } else {
+        var legOff = p.onGround ? Math.sin(p.runAnim) * 3 : -2;
+        ctx.fillStyle = droparooState.powerups.speed > 0 ? "#f59e0b" : "#38bdf8";
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(p.x + 3, py + 11, p.w - 6, p.h - 14, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#fef3c7";
+        ctx.beginPath();
+        ctx.arc(p.x + p.w / 2, py + 8, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(p.x + p.w / 2 + (p.facing > 0 ? 2 : -5), py + 6, 3, 3);
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(p.x + 5, py + p.h - 4 + legOff, 6, 5);
+        ctx.fillRect(p.x + p.w - 11, py + p.h - 4 - legOff, 6, 5);
+      }
+      ctx.restore();
+
+      // Funny Fire & Ice Slipping Visuals on Player
+      if (p.burnTimer > 0) {
+        ctx.save();
+        for (var pfi = 0; pfi < 5; pfi++) {
+          var pfx = footX - 10 + pfi * 5;
+          var pfh = 12 + Math.sin(t * 24 + pfi * 2) * 5;
+          ctx.fillStyle = (pfi % 2 === 0) ? "rgba(249, 115, 22, 0.85)" : "rgba(253, 224, 71, 0.9)";
+          ctx.beginPath();
+          ctx.moveTo(pfx - 4, py + 8);
+          ctx.quadraticCurveTo(pfx, py - pfh, pfx + 4, py + 8);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 9.5px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🔥 HOT!", footX, py - 14);
+        ctx.restore();
+      } else if (p.onIce) {
+        ctx.save();
+        ctx.fillStyle = "#bae6fd";
+        ctx.font = "900 9px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("❄️ SLIP!", footX, py - 8);
+        ctx.restore();
+      }
+
+      // 10. Frost Balls (fired by Freeze Gun!)
+      droparooState.frostBalls.forEach(function(fb) {
+        var fby = fb.y + sy;
+        ctx.save();
+        ctx.shadowColor = "#38bdf8";
+        ctx.shadowBlur = 12;
+        ctx.fillStyle = "#e0f2fe";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(fb.x, fby, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // 11. Theme Creatures & Pit Below (Volcano Fire / Beach Ocean + Shark / Arctic Ice + Polar Bear / Jungle / Cyber / Candy)
+      droparooState.themeHazards.forEach(function(hz) {
+        var hyScreen = (hz.type === "drone") ? (hz.y + sy) : hz.y;
+        ctx.save();
+        ctx.translate(hz.x, hyScreen);
+        ctx.scale(hz.vx >= 0 ? 1 : -1, 1);
+        if (hz.type === "shark") {
+          // Shark dorsal fin + body when jumping!
+          ctx.fillStyle = "#475569";
+          ctx.strokeStyle = "#cbd5e1";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(-16, 4); ctx.quadraticCurveTo(0, -14, 18, 2); ctx.quadraticCurveTo(0, 14, -16, 4);
+          ctx.fill(); ctx.stroke();
+          // Dorsal fin
+          ctx.fillStyle = "#334155";
+          ctx.beginPath();
+          ctx.moveTo(-4, -5); ctx.lineTo(-9, -18); ctx.lineTo(4, -6); ctx.closePath();
+          ctx.fill(); ctx.stroke();
+          // Jaws & eye
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath(); ctx.moveTo(8, 2); ctx.lineTo(15, 0); ctx.lineTo(11, 6); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#0f172a"; ctx.fillRect(9, -3, 2.5, 2.5);
+        } else if (hz.type === "polar_bear") {
+          ctx.fillStyle = "#f8fafc";
+          ctx.strokeStyle = "#bae6fd";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-14, -10, 26, 18, 8); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(12, -5, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#0f172a"; ctx.fillRect(14, -7, 2.5, 2.5); ctx.fillRect(18, -4, 3, 2.5);
+        } else if (hz.type === "croc") {
+          ctx.fillStyle = "#16a34a";
+          ctx.strokeStyle = "#bef264";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.roundRect(-16, -6, 32, 12, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#fde047"; ctx.fillRect(9, -4, 2.5, 2.5);
+        } else if (hz.type === "drone") {
+          ctx.fillStyle = "#e879f9";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "#ef4444"; ctx.beginPath(); ctx.arc(0, 0, 4, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = "#f43f5e";
+          ctx.strokeStyle = "#fbcfe8";
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(0, 0, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      });
+
+      ctx.save();
+      if (theme === "beach" || theme === "arctic") {
+        // Rolling 3D Ocean / Arctic Water Waves
+        var wGrad = ctx.createLinearGradient(0, DROPAROO_FIRE_Y - 18, 0, DROPAROO_CH);
+        wGrad.addColorStop(0, theme === "beach" ? "rgba(56, 189, 248, 0)" : "rgba(186, 230, 253, 0)");
+        wGrad.addColorStop(0.45, theme === "beach" ? "rgba(2, 132, 199, 0.88)" : "rgba(14, 116, 144, 0.9)");
+        wGrad.addColorStop(1, "#082f49");
+        ctx.fillStyle = wGrad;
+        ctx.fillRect(0, DROPAROO_FIRE_Y - 18, DROPAROO_CW, DROPAROO_CH - DROPAROO_FIRE_Y + 18);
+        for (var wi = 0; wi < 12; wi++) {
+          var wx = (wi + 0.5) * (DROPAROO_CW / 12);
+          var wh = 10 + Math.sin(t * 6 + wi * 1.2) * 5;
+          ctx.fillStyle = theme === "beach" ? "#38bdf8" : "#bae6fd";
+          ctx.beginPath();
+          ctx.moveTo(wx - 22, DROPAROO_CH);
+          ctx.quadraticCurveTo(wx, DROPAROO_FIRE_Y - wh, wx + 22, DROPAROO_CH);
+          ctx.fill();
+        }
+      } else if (theme === "jungle" || theme === "cyber" || theme === "candy") {
+        var cPitA = theme === "jungle" ? "#65a30d" : (theme === "cyber" ? "#d946ef" : "#ec4899");
+        var cPitB = theme === "jungle" ? "#bef264" : (theme === "cyber" ? "#38bdf8" : "#fbcfe8");
+        var pGrad = ctx.createLinearGradient(0, DROPAROO_FIRE_Y - 18, 0, DROPAROO_CH);
+        pGrad.addColorStop(0, "rgba(15, 23, 42, 0)");
+        pGrad.addColorStop(0.45, cPitA);
+        pGrad.addColorStop(1, "#0f172a");
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(0, DROPAROO_FIRE_Y - 18, DROPAROO_CW, DROPAROO_CH - DROPAROO_FIRE_Y + 18);
+        for (var pi2 = 0; pi2 < 14; pi2++) {
+          var px2 = (pi2 + 0.5) * (DROPAROO_CW / 14);
+          var ph2 = 12 + Math.sin(t * 8 + pi2 * 1.5) * 6;
+          ctx.fillStyle = (pi2 % 2 === 0) ? cPitB : cPitA;
+          ctx.beginPath();
+          ctx.moveTo(px2 - 18, DROPAROO_CH);
+          ctx.quadraticCurveTo(px2, DROPAROO_FIRE_Y - ph2, px2 + 18, DROPAROO_CH);
+          ctx.fill();
+        }
+      } else {
+        // Volcano Roaring Multi-Layered Fire Pit
+        var fireGrad = ctx.createLinearGradient(0, DROPAROO_FIRE_Y - 22, 0, DROPAROO_CH);
+        fireGrad.addColorStop(0, "rgba(249, 115, 22, 0)");
+        fireGrad.addColorStop(0.45, "rgba(239, 68, 68, 0.85)");
+        fireGrad.addColorStop(1, "#7f1d1d");
+        ctx.fillStyle = fireGrad;
+        ctx.fillRect(0, DROPAROO_FIRE_Y - 22, DROPAROO_CW, DROPAROO_CH - DROPAROO_FIRE_Y + 22);
+        for (var fi = 0; fi < 14; fi++) {
+          var fx = (fi + 0.5) * (DROPAROO_CW / 14);
+          var fh = 22 + Math.sin(t * 9 + fi * 1.3) * 10;
+          ctx.fillStyle = "#ea580c";
+          ctx.beginPath();
+          ctx.moveTo(fx - 20, DROPAROO_CH);
+          ctx.quadraticCurveTo(fx, DROPAROO_FIRE_Y - fh, fx + 20, DROPAROO_CH);
+          ctx.fill();
+        }
+        for (var fi2 = 0; fi2 < 18; fi2++) {
+          var fx2 = (fi2 + 0.5) * (DROPAROO_CW / 18);
+          var fh2 = 12 + Math.cos(t * 13 + fi2 * 1.9) * 7;
+          ctx.fillStyle = (fi2 % 2 === 0) ? "#fde047" : "#fb923c";
+          ctx.beginPath();
+          ctx.moveTo(fx2 - 12, DROPAROO_CH);
+          ctx.quadraticCurveTo(fx2, DROPAROO_FIRE_Y + 6 - fh2, fx2 + 12, DROPAROO_CH);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // Particles & Popups
+      droparooState.particles.forEach(function(pt) {
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y + sy, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+      droparooState.popups.forEach(function(pop) {
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, pop.life);
+        ctx.fillStyle = pop.color;
+        ctx.font = "900 12px system-ui, sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 3;
+        ctx.strokeText(pop.text, pop.x, pop.y);
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.restore();
+      });
+    }
+
+    function startDroparooLoop() {
+      if (droparooRafId) return;
+      droparooLastTs = performance.now();
+      function frame(ts) {
+        if (typeof isDroparooActive !== "function" || !isDroparooActive() || droparooState.phase === "paused_win" || droparooState.phase === "round_done") {
+          droparooRafId = null;
+          return;
+        }
+        var dt = Math.min(0.05, Math.max(0.001, (ts - droparooLastTs) / 1000));
+        droparooLastTs = ts;
+        stepDroparooPhysics(dt);
+        drawDroparooCanvas();
+        droparooRafId = requestAnimationFrame(frame);
+      }
+      droparooRafId = requestAnimationFrame(frame);
+    }
+
+    function stopDroparooLoop() {
+      if (droparooRafId) {
+        cancelAnimationFrame(droparooRafId);
+        droparooRafId = null;
+      }
+    }
+
+    function bindDroparooInput() {
+      if (!droparooKeyBound) {
+        droparooKeyBound = true;
+        window.addEventListener("keydown", function(e) {
+          if (typeof isDroparooActive !== "function" || !isDroparooActive()) return;
+          if (typeof isEditableInputFocused === "function" && isEditableInputFocused()) return;
+          if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
+            if (e.key === "ArrowLeft") e.preventDefault();
+            droparooState.keys.left = true;
+          } else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
+            if (e.key === "ArrowRight") e.preventDefault();
+            droparooState.keys.right = true;
+          } else if (e.key === " " || e.key === "ArrowUp" || e.key === "w" || e.key === "W") {
+            e.preventDefault();
+            droparooState.jumpBuffer = 0.14;
+          }
+        });
+        window.addEventListener("keyup", function(e) {
+          if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") droparooState.keys.left = false;
+          if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") droparooState.keys.right = false;
+        });
+      }
+    }
+
+    function renderDroparooCardSurface() {
+      return '<div class="ballaroo-card-frame w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 border-2 border-cyan-400/50 shadow-[0_18px_48px_rgba(2,6,23,0.85)] p-2 sm:p-3 flex flex-col gap-2 text-white">' +
+        '<div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 px-1">' +
+          '<div class="flex items-center gap-1.5 flex-wrap">' +
+            '<span id="droparoo-turn-badge" class="px-2.5 py-1 rounded-full bg-indigo-900/90 border border-cyan-400/50 text-[11px] font-black text-cyan-200">🏃 Player 1</span>' +
+            '<span id="droparoo-round-badge" class="px-2 py-1 rounded-full bg-purple-900/80 border border-purple-300/50 text-[11px] font-black text-purple-200">R1/100</span>' +
+            '<span id="droparoo-lives-badge" class="px-2 py-1 rounded-full bg-rose-500/20 border border-rose-400/60 text-[11px] font-black text-rose-200">❤️❤️❤️ 3</span>' +
+            '<span id="droparoo-dist-badge" class="px-2 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/60 text-[11px] font-black text-cyan-200">0 m</span>' +
+            '<span id="droparoo-score-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-[11px] font-black text-amber-300">0 PTS</span>' +
+          '</div>' +
+          '<div class="flex items-center gap-1.5 flex-wrap">' +
+            '<span id="droparoo-power-badge" class="px-2 py-1 rounded-xl bg-slate-900/85 border border-cyan-400/40 text-[10px] font-black text-cyan-200">Jump off START!</span>' +
+            '<button type="button" id="droparoo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'droparoo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer">⚙️ Setup</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="droparoo-stats-badge" class="hidden mx-1 px-2.5 py-1 rounded-xl bg-slate-900/90 border border-amber-400/40 text-[10.5px] font-black text-amber-200 text-center"></div>' +
+        '<div class="w-full flex items-center justify-center">' +
+          '<canvas id="droparoo-canvas-0" width="' + DROPAROO_CW + '" height="' + DROPAROO_CH + '" class="ballaroo-canvas-el w-full max-w-[390px] h-auto rounded-2xl border-2 border-indigo-500/50 shadow-inner bg-slate-950 touch-none select-none"></canvas>' +
+        '</div>' +
+        '<div class="grid grid-cols-3 gap-2 px-1">' +
+          '<button type="button" id="droparoo-left-btn" onpointerdown="droparooState.keys.left=true;" onpointerup="droparooState.keys.left=false;" onpointerleave="droparooState.keys.left=false;" onpointercancel="droparooState.keys.left=false;" class="btn-3d-metallic-blue min-h-[54px] py-3 rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">◀ LEFT</button>' +
+          '<button type="button" id="droparoo-jump-btn" onpointerdown="droparooState.jumpBuffer=0.14;" class="btn-3d-metallic-emerald min-h-[54px] py-3 rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">⬆️ JUMP</button>' +
+          '<button type="button" id="droparoo-right-btn" onpointerdown="droparooState.keys.right=true;" onpointerup="droparooState.keys.right=false;" onpointerleave="droparooState.keys.right=false;" onpointercancel="droparooState.keys.right=false;" class="btn-3d-metallic-blue min-h-[54px] py-3 rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none touch-manipulation">RIGHT ▶</button>' +
+        '</div>' +
+      '</div>';
+    }
+
     // ==================== BALLAROO! 3D NEON SPACE ARCADE PINBALL ====================
     var BALLAROO_CW = 460;
     var BALLAROO_CH = 700;
@@ -33427,6 +36002,7 @@
       }
       saveGameState();
       updateBallarooModeCheckboxUI();
+      if (typeof updateDroparooModeCheckboxUI === "function") updateDroparooModeCheckboxUI();
       if (typeof updateToggleUI === "function") updateToggleUI();
       if (typeof updateGameModeUI === "function") updateGameModeUI();
       if (typeof renderTopicCards === "function") renderTopicCards();
@@ -40356,6 +42932,11 @@
         autoCelebrateRoundWinnerByPoints("Ballaroo! Round " + gameState.currentRound + " 🕹️", false);
         return;
       }
+      if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        if (typeof stopDroparooLoop === "function") stopDroparooLoop();
+        autoCelebrateRoundWinnerByPoints("Droparoo! Round " + gameState.currentRound + " 🏃", false);
+        return;
+      }
 
       if (isBaskarooActive()) {
         if (typeof stopBaskarooLoop === "function") stopBaskarooLoop();
@@ -43474,6 +46055,11 @@
           renderTopicCards();
           openUniversalPassPlayModal("ballaroo");
         }
+        else if (typeof isDroparooActive === "function" && isDroparooActive()) {
+          if (typeof initDroparooRound === "function") initDroparooRound(true);
+          renderTopicCards();
+          openUniversalPassPlayModal("droparoo");
+        }
         else if (isBaskarooActive()) openUniversalPassPlayModal("baskaroo");
         else if (typeof isSpinarooActive === "function" && isSpinarooActive()) { initSpinarooRound(true); renderTopicCards(); openUniversalPassPlayModal("spinaroo"); }
         else if (isPuzzlarooActive()) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("puzzlaroo"); }
@@ -43484,6 +46070,12 @@
         renderTopicCards();
       } else if (!skipKnockarooPrompt && wasFinal && typeof isBallarooActive === "function" && isBallarooActive()) {
         if (typeof initBallarooRound === "function") initBallarooRound(true);
+        renderTopicCards();
+      } else if (!skipKnockarooPrompt && !wasFinal && typeof isDroparooActive === "function" && isDroparooActive()) {
+        if (typeof initDroparooRound === "function") initDroparooRound(true);
+        renderTopicCards();
+      } else if (!skipKnockarooPrompt && wasFinal && typeof isDroparooActive === "function" && isDroparooActive()) {
+        if (typeof initDroparooRound === "function") initDroparooRound(true);
         renderTopicCards();
       } else if (!skipKnockarooPrompt && !wasFinal && isBaskarooActive()) {
         if (typeof initBaskarooRound === "function") initBaskarooRound(true);
@@ -43726,6 +46318,24 @@
         }
         return;
       }
+      if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        cardCountView = 1;
+        updateGameModeUI();
+        closeWinnerCelebrationModal(true);
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        if (typeof initDroparooRound === "function") initDroparooRound(true);
+        renderTopicCards();
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("droparoo");
+        } else {
+          showToast("🏃 Droparoo! Round 1 started!", "success");
+        }
+        if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("finalNewRound");
+        return;
+      }
+
       if (typeof isBallarooActive === "function" && isBallarooActive()) {
         cardCountView = 1;
         updateGameModeUI();
@@ -44526,12 +47136,12 @@
       if (!stage || typeof HUB_CAROUSEL_KEYS === "undefined") return;
       var activeKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
       var gameNames = {
-        ballaroo: "Ballaroo!", baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", knockaroo: "Knockaboom!",
+        ballaroo: "Ballaroo!", baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", droparoo: "Droparoo!", knockaroo: "Knockaboom!",
         lingo: "Langafun", mazaroo: "Mazaroo!", puzzlaroo: "Puzzlaroo!",
         rickaroo: "Rickaroo", spinaroo: "Spinaroo!", topicaroo: "Topicaroo", truearoo: "Truearoo!"
       };
       var summaryKeys = {
-        ballaroo: "cardSummaryBallaroo", baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", knockaroo: "cardSummaryKnockaroo",
+        ballaroo: "cardSummaryBallaroo", baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", droparoo: "cardSummaryDroparoo", knockaroo: "cardSummaryKnockaroo",
         lingo: "cardSummaryLingo", mazaroo: "cardSummaryMazaroo", puzzlaroo: "cardSummaryPuzzlaroo",
         rickaroo: "cardSummaryRickaroo", spinaroo: "cardSummarySpinaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
       };
@@ -47676,6 +50286,7 @@
 
     function getCurrentActiveTutorialMode() {
       if (typeof isBallarooActive === "function" && isBallarooActive()) return "ballaroo";
+      if (typeof isDroparooActive === "function" && isDroparooActive()) return "droparoo";
       if (typeof isBaskarooActive === "function" && isBaskarooActive()) return "baskaroo";
       if (typeof isSpinarooActive === "function" && isSpinarooActive()) return "spinaroo";
       if (typeof isKnockarooActive === "function" && isKnockarooActive()) return "knock";
@@ -51132,6 +53743,7 @@
       var tActive = isTruearooActive();
       var bkActive = isBaskarooActive();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
+      var drActive = typeof isDroparooActive === "function" && isDroparooActive();
 
       if (rActive) {
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-4 flex-grow w-full flex flex-col justify-center";
@@ -51139,13 +53751,13 @@
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
-      } else if (bkActive || blActive) {
+      } else if (bkActive || blActive || drActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) globalTicker.classList.add("hidden");
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
-        if (floatingTicker) floatingTicker.classList.toggle("hidden", blActive);
+        if (floatingTicker) floatingTicker.classList.toggle("hidden", blActive || drActive);
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-1 mx-auto flex-grow flex items-center justify-center";
       } else if (kActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
@@ -52469,6 +55081,19 @@
         return;
       }
 
+      if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        grid.className = "w-full max-w-md py-1 flex-grow flex items-center justify-center mx-auto";
+        if (!droparooState.players || droparooState.players.length === 0) {
+          initDroparooRound(false);
+        }
+        grid.innerHTML = renderDroparooCardSurface();
+        bindDroparooInput();
+        updateDroparooHudUI();
+        drawDroparooCanvas();
+        startDroparooLoop();
+        return;
+      }
+
       if (typeof isBallarooActive === "function" && isBallarooActive()) {
         grid.className = "w-full max-w-md py-1 flex-grow flex items-center justify-center mx-auto";
         if (!ballarooState.players || ballarooState.players.length === 0) {
@@ -53190,6 +55815,18 @@
         initMazarooMazeDeal(false);
         cardRevealedStates[0] = true;
         resetBombTimer(false);
+      } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        cardCountView = 1;
+        pauseBombTimerSilently();
+        if (startingGame) {
+          gameState.roundStarted = false;
+          gameState.roundFlipCount = 0;
+          gameState.currentQuestionInRound = 1;
+        }
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        cardRevealedStates[0] = true;
+        if (typeof initDroparooRound === "function") initDroparooRound(startingGame);
       } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
         cardCountView = 1;
         pauseBombTimerSilently();
@@ -53291,6 +55928,10 @@
           openUniversalPassPlayModal("truearoo");
         } else {
           showToast("🎪 Truearoo! High-Wire Arena Ready! Step onto TRUE or FALSE!", "success", 3200);
+        }
+      } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("droparoo");
         }
       } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -53936,6 +56577,7 @@
         spinaroo: { label: "🪩 Spinaroo!", title: "Spinaroo! on FlipChatPlay", msg: "🪩 Spinning trivia tiles for 4-in-a-row in Spinaroo! on FlipChatPlay! Come play free!" },
         baskaroo: { label: "🏀 Baskaroo!", title: "Baskaroo! on FlipChatPlay", msg: "🏀 Shooting hoops off bouncy trampolines in Baskaroo! on FlipChatPlay! Come play free!" },
         ballaroo: { label: "🕹️ Ballaroo!", title: "Ballaroo! on FlipChatPlay", msg: "🕹️ Flipping flaming flippers in 3D neon space pinball Ballaroo! on FlipChatPlay! Come play free!" },
+        droparoo: { label: "🏃 Droparoo!", title: "Droparoo! on FlipChatPlay", msg: "🏃 Sprint across falling 3D cards, stomp Stacy & rescue your crew in Droparoo! on FlipChatPlay! Come play free!" },
         lingo: { label: "🗣️ Langafun", title: "Langafun on FlipChatPlay", msg: "🗣️ I'm learning new languages with interactive flashcards in Langafun on FlipChatPlay! Try it free!" },
         rickaroo: { label: "🕺 Rickaroo", title: "FlipChatPlay VIP Stage", msg: "🕺 Come check out the games and VIP surprises on FlipChatPlay!" },
         topicaroo: { label: "💬 Topicaroo", title: "Topicaroo on FlipChatPlay", msg: "💬 Playing Topicaroo on FlipChatPlay for fun conversations, laughs & party rounds! Come play free!" },
@@ -54618,6 +57260,7 @@
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
         "ballaroo-portrait-modal",
+        "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
         "puzzlaroo-landscape-modal"
       ];
@@ -55107,6 +57750,9 @@
       if (typeof isBallarooActive === "function" && isBallarooActive() && typeof ballarooState === "object" && Array.isArray(ballarooState.players) && ballarooState.players.length > 0) {
         return ballarooState.players[(ballarooState.currentTurnIdx || 0) % ballarooState.players.length] || null;
       }
+      if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object" && Array.isArray(droparooState.players) && droparooState.players.length > 0) {
+        return droparooState.players[(droparooState.currentTurnIdx || 0) % droparooState.players.length] || null;
+      }
       if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && Array.isArray(baskarooState.players) && baskarooState.players.length > 0) {
         return baskarooState.players[(baskarooState.currentTurnIdx || 0) % baskarooState.players.length] || null;
       }
@@ -55132,6 +57778,9 @@
         return Boolean(st.isHost);
       }
       if (typeof isBallarooActive === "function" && isBallarooActive() && typeof ballarooState === "object" && ballarooState.phase === "round_done") {
+        return Boolean(st.isHost);
+      }
+      if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object" && droparooState.phase === "round_done") {
         return Boolean(st.isHost);
       }
       var turnP = getActiveTurnPlayerInfo();
@@ -55863,6 +58512,9 @@
         ballarooPhase: (typeof ballarooState === "object" && ballarooState.phase) ? String(ballarooState.phase) : "plunger",
         ballarooBallSkin: (typeof ballarooState === "object" && ballarooState.ballSkin) ? String(ballarooState.ballSkin) : "chrome",
         ballarooScore: (typeof ballarooState === "object") ? (Number(ballarooState.turnScore) || 0) : 0,
+        droparooTurnIdx: (typeof droparooState === "object") ? (Number(droparooState.currentTurnIdx) || 0) : 0,
+        droparooPhase: (typeof droparooState === "object" && droparooState.phase) ? String(droparooState.phase) : "ready",
+        droparooScore: (typeof droparooState === "object") ? (Number(droparooState.turnScore) || 0) : 0,
         baskarooTurnIdx: (typeof baskarooState === "object") ? (Number(baskarooState.currentTurnIdx) || 0) : 0,
         baskarooPhase: (typeof baskarooState === "object" && baskarooState.phase) ? String(baskarooState.phase) : "ready",
         baskarooCourseIdx: (typeof baskarooState === "object") ? (Number(baskarooState.courseIdx) || 0) : 0,
@@ -56102,6 +58754,10 @@
               ballarooState.players = buildBallarooPlayersRoster();
               if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
             }
+            if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object" && typeof buildDroparooPlayersRoster === "function") {
+              droparooState.players = buildDroparooPlayersRoster();
+              if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
+            }
             if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && typeof buildBaskarooPlayersRoster === "function") {
               baskarooState.players = buildBaskarooPlayersRoster();
               if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
@@ -56237,6 +58893,28 @@
             if (typeof drawBallarooCanvas === "function") drawBallarooCanvas();
             if (prevBallTurn !== ballarooState.currentTurnIdx && ballarooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
               openUniversalPassPlayModal("ballaroo");
+            }
+            if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          }
+          if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object") {
+            if (typeof buildDroparooPlayersRoster === "function") {
+              droparooState.players = buildDroparooPlayersRoster();
+            }
+            var prevDropTurn = Number(droparooState.currentTurnIdx) || 0;
+            if (typeof ts.droparooTurnIdx === "number") {
+              droparooState.currentTurnIdx = Math.max(0, Math.min(Math.max(0, droparooState.players.length - 1), ts.droparooTurnIdx));
+            }
+            if (prevDropTurn !== droparooState.currentTurnIdx && typeof buildDroparooRound === "function") {
+              droparooState.turnScore = 0;
+              buildDroparooRound(gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1));
+            }
+            if (ts.droparooPhase) droparooState.phase = String(ts.droparooPhase);
+            if (typeof ts.droparooScore === "number") droparooState.turnScore = ts.droparooScore;
+            if (typeof bindDroparooInput === "function") bindDroparooInput();
+            if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
+            if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+            if (prevDropTurn !== droparooState.currentTurnIdx && droparooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
+              openUniversalPassPlayModal("droparoo");
             }
             if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           }
