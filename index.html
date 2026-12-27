@@ -34564,12 +34564,19 @@
       p.onIce = false;
       p.standingCard = null;
       var activeCards = droparooState.cards.filter(function(c) { return !c.fallen; });
+      // Joystick Up = Look Up (no jump on mobile joystick!); Joystick Down / ArrowDown = Duck/Squat!
+      p.lookingUp = (pw.shield <= 0 && (droparooState.joystickY || 0) < -0.35);
+      p.ducking = (pw.shield <= 0 && (Boolean(droparooState.keys.down) || (droparooState.joystickY || 0) > 0.35));
+      var duckOff = p.ducking ? 14 : 0;
+      var pTop = p.y + duckOff;
+      var pEffH = p.h - duckOff;
+
       // Solid horizontal side walls + downward-moving block crush/spike push so player cannot pass through moving blocks!
       for (var sci = 0; sci < activeCards.length; sci++) {
         var sc = activeCards[sci];
         if (sc.bobAmp > 0 && sc.y > sc.prevY && p.x + p.w - 4 > sc.x && p.x + 4 < sc.x + sc.w) {
-          if (p.y < sc.y + sc.h && p.y + p.h > sc.y + sc.h - 12 && prevY >= sc.prevY + sc.h - 12) {
-            p.y = sc.y + sc.h;
+          if (pTop < sc.y + sc.h && p.y + p.h > sc.y + sc.h - 12 && prevY >= sc.prevY + sc.h - 12) {
+            p.y = sc.y + sc.h - duckOff;
             p.vy = Math.max(p.vy, 180);
             if (sc.dangerBottom && pw.shield <= 0) {
               droparooState.turnScore = Math.max(0, droparooState.turnScore - 500);
@@ -34578,7 +34585,7 @@
             }
           }
         }
-        if (p.y + p.h > sc.y + 7 && p.y < sc.y + sc.h - 7) {
+        if (p.y + p.h > sc.y + 7 && pTop < sc.y + sc.h - 7) {
           if (prevX + p.w <= sc.x + 5 && p.x + p.w > sc.x) {
             p.x = sc.x - p.w;
             p.vx = 0;
@@ -34798,7 +34805,7 @@
           // Despawn Stacy if she falls into fire pit
           if (st.y + droparooState.scrollY > DROPAROO_FIRE_Y + 24) {
             droparooState.stacy = null;
-          } else if (Math.abs((p.x + p.w / 2) - (st.x + st.w / 2)) < 24 && Math.abs((p.y + p.h / 2) - (st.y + st.h / 2)) < 26) {
+          } else if (Math.abs((p.x + p.w / 2) - (st.x + st.w / 2)) < 24 && Math.abs((pTop + pEffH / 2) - (st.y + st.h / 2)) < (p.ducking ? 18 : 26)) {
             // Check head stomp!
             if (p.vy > 0 && (prevY + p.h) <= st.y + 16) {
               st.flattenedTimer = 3.0;
@@ -34827,7 +34834,7 @@
           if (hz.x > DROPAROO_CW - 28) { hz.x = DROPAROO_CW - 28; hz.vx = -Math.abs(hz.vx); }
           hz.y = hz.baseY + Math.sin(hz.phase) * 24;
           var hScreenY = hz.y + droparooState.scrollY;
-          if (Math.hypot((p.x + p.w * 0.5) - hz.x, (p.y + p.h * 0.5 + droparooState.scrollY) - hScreenY) < 22) {
+          if (Math.hypot((p.x + p.w * 0.5) - hz.x, (pTop + pEffH * 0.5 + droparooState.scrollY) - hScreenY) < (p.ducking ? 16 : 22)) {
             if (pw.shield <= 0) {
               droparooState.turnScore = Math.max(0, droparooState.turnScore - 500);
               p.vy = -260;
@@ -34859,8 +34866,8 @@
             }
           }
           // Screen-space collision with player
-          var pScreenY = p.y + droparooState.scrollY;
-          if (Math.hypot((p.x + p.w * 0.5) - hz.x, (pScreenY + p.h * 0.5) - hz.y) < 24) {
+          var pScreenY = pTop + droparooState.scrollY;
+          if (Math.hypot((p.x + p.w * 0.5) - hz.x, (pScreenY + pEffH * 0.5) - hz.y) < (p.ducking ? 18 : 24)) {
             if (pw.shield > 0) {
               hz.vy = 180;
               droparooState.popups.push({ x: hz.x, y: hz.y - 14, text: "🧊 BLOCKED!", color: "#38bdf8", life: 0.9, vy: -28 });
@@ -35915,8 +35922,12 @@
           ctx.rotate(Math.sin(t * 16) * 0.28);
         } else if (p.onIce) {
           ctx.rotate(Math.sin(t * 22) * 0.22);
+        } else if (p.lookingUp) {
+          ctx.rotate((p.facing >= 0 ? -1 : 1) * 0.18);
         }
-        ctx.scale(p.facing >= 0 ? 1 : -1, 1);
+        var dScaleX = (p.facing >= 0 ? 1 : -1) * (p.ducking ? 1.14 : 1);
+        var dScaleY = p.ducking ? 0.62 : (p.lookingUp ? 1.05 : 1);
+        ctx.scale(dScaleX, dScaleY);
         ctx.drawImage(pSprite.img, -drawW / 2, -drawH + 2, drawW, drawH);
       } else {
         var legOff = p.onGround ? Math.sin(p.runAnim) * 3 : -2;
@@ -36320,14 +36331,8 @@
       var absDx = Math.abs(rawDx);
       droparooState.joystickX = (absDx > 0.08) ? ((rawDx > 0 ? 1 : -1) * Math.min(1, Math.pow(absDx, 0.72) * 1.1)) : 0;
       droparooState.joystickY = rawDy;
-      if (rawDy < -0.45) {
-        if (!droparooState.joystickUpLatched) {
-          droparooState.jumpBuffer = 0.14;
-          droparooState.joystickUpLatched = true;
-        }
-      } else if (rawDy > -0.2) {
-        droparooState.joystickUpLatched = false;
-      }
+      // Joystick up/down looks up or ducks/squats — does NOT trigger jump on mobile!
+      droparooState.joystickUpLatched = false;
       if (knob) {
         var visMaxX = Math.max(32, rect.width * 0.34);
         var visMaxY = 18;
