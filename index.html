@@ -33671,7 +33671,8 @@
 
     function playDroparooSound(kind) {
       try {
-        if (droparooState.muted || (typeof globalMusicMuted !== "undefined" && globalMusicMuted)) return;
+        // Droparoo SFX has its own independent mute toggle (#droparoo-mute-btn), separate from theme song / trailer mute!
+        if (droparooState.muted) return;
         var ctx = ensureAudioContext();
         if (!ctx) return;
         if (ctx.state === "suspended" && typeof ctx.resume === "function") {
