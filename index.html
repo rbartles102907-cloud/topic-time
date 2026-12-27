@@ -8194,26 +8194,33 @@
     }
     .baskaroo-shoot-btn:active { transform: translateY(2px) scale(0.98); }
     .droparoo-ctrl-tall {
-      min-height: 72px;
-      height: 72px;
+      min-height: 88px;
+      height: 88px;
     }
     @media (max-width: 767px) {
       .droparoo-ctrl-tall {
-        min-height: 112px;
-        height: 112px;
+        min-height: 160px;
+        height: 160px;
       }
       #droparoo-joystick-knob {
-        width: 54px !important;
-        height: 54px !important;
+        width: 68px !important;
+        height: 68px !important;
       }
     }
     html.vp-mobile-portrait .droparoo-ctrl-tall {
-      min-height: 112px;
-      height: 112px;
+      min-height: 160px;
+      height: 160px;
     }
     html.vp-mobile-portrait #droparoo-joystick-knob {
-      width: 54px !important;
-      height: 54px !important;
+      width: 68px !important;
+      height: 68px !important;
+    }
+    html.vp-droparoo-active main {
+      padding-bottom: 2px !important;
+    }
+    html.vp-droparoo-active footer {
+      margin-top: 2px !important;
+      padding-top: 4px !important;
     }
     .ballaroo-card-frame {
       max-width: 100%;
@@ -27821,10 +27828,14 @@
         if (typeof droparooState === "object" && droparooState) {
           if (droparooState.phase !== "playing" && droparooState.phase !== "paused_win") {
             droparooState.phase = "ready";
+            droparooState.started = false;
+            droparooState.pitReactTimer = 0;
+            droparooState.jumpBuffer = 0;
           }
           droparooState.keys = { left: false, right: false, jump: false };
           droparooState.joystickActive = false;
           droparooState.joystickX = 0;
+          droparooState.joystickUpLatched = false;
         }
         if (typeof bindDroparooInput === "function") bindDroparooInput();
         if (typeof startDroparooLoop === "function") startDroparooLoop();
@@ -33604,6 +33615,7 @@
       powerups: { speed: 0, shield: 0, rocket: 0, freeze: 0, magnet: 0, freezeGun: 0, freezeGunCooldown: 0 },
       theme: "volcano",
       pitReactTimer: 0,
+      portalAnim: null,
       startJumpHint: null,
       frostBalls: [],
       themeHazards: [],
@@ -33767,7 +33779,8 @@
       droparooState.started = false;
       droparooState.phase = "ready";
       droparooState.pitReactTimer = 0;
-      droparooState.scrollSpeed = 22 + diff * 34; // gradual speed increase across 100 rounds
+      droparooState.portalAnim = null;
+      droparooState.scrollSpeed = (r === 1) ? 14 : (22 + diff * 34); // slower Level 1 scroll to help learn; gradual speed increase across 100 rounds
       droparooState.powerups = { speed: 0, shield: 0, rocket: 0, freeze: 0, magnet: 0, freezeGun: 0, freezeGunCooldown: 0 };
       droparooState.stacy = null;
       droparooState.stacyNextSpawnDist = Math.max(22, 42 - Math.round(diff * 18));
@@ -33793,6 +33806,12 @@
       droparooState.jumpBuffer = 0;
       droparooState.coyoteTimer = 0;
       droparooState.doubleJumpUsed = false;
+      droparooState.keys = { left: false, right: false, jump: false };
+      droparooState.joystickActive = false;
+      droparooState.joystickX = 0;
+      droparooState.joystickUpLatched = false;
+      var _resetKnob = document.getElementById("droparoo-joystick-knob");
+      if (_resetKnob) _resetKnob.style.transform = "translate(0px, 0px)";
 
       // Switchback tiers climbing upward (deterministic pattern per round, single non-overlapping cards per row!)
       var tierCount = 9 + Math.min(8, Math.floor((r - 1) / 12));
@@ -33801,19 +33820,25 @@
       var rowHeadStart = Math.max(2.8, 5.4 - diff * 2.1);
       var breakableTier = 1 + Math.floor(rng() * Math.max(1, tierCount - 2));
       var breakableCol = 1 + Math.floor(rng() * 3);
+      var portalTier = 2 + Math.floor(rng() * Math.max(1, tierCount - 3));
+      var portalCol = 1 + Math.floor(rng() * 3);
+      if (portalTier === breakableTier && portalCol === breakableCol) {
+        portalCol = (portalCol % 3) + 1;
+      }
 
       for (var t = 0; t < tierCount; t++) {
         var dir = (t % 2 === 0) ? ((startPosMode === 2) ? -1 : 1) : ((startPosMode === 2) ? 1 : -1);
         var tierY = 510 - t * tierStepY;
-        var cardCount = (t === 0 && startPosMode !== 1) ? 4 : ((t === 1 && startPosMode !== 1) ? 4 : 5);
+        var cardCount = (t === 0 && startPosMode !== 1) ? 4 : ((t === 1 && r !== 1) ? 4 : 5);
         var slotW = 52;
-        var slotGap = 15;
-        // Tier 0 leaves a full 1-block gap (~54px) from START; Tier 1 stays clear of START's jump arc!
+        var slotGap = (r === 1 && t === 1) ? 18 : ((t === 1 && startPosMode === 0) ? 10 : 15);
+        // Guarantee clear far-left / far-right upward turn-around paths across all 99 levels!
         var rowLeftX = (t === 0)
           ? (startPosMode === 0 ? 156 : (startPosMode === 2 ? 16 : 22))
-          : ((t === 1 && startPosMode === 0) ? 148 : ((t === 1 && startPosMode === 2) ? 22 : (dir === 1 ? 88 : 22)));
+          : ((r === 1 && t === 1) ? 22 : ((t === 1 && startPosMode === 0) ? 118 : ((t === 1 && startPosMode === 2) ? 88 : ((t === 1 && startPosMode === 1) ? 88 : (dir === 1 ? 88 : 22)))));
         var tierProg = t / Math.max(1, tierCount - 1);
-        var tierBaseTimer = 2.6 + t * (rowHeadStart - tierProg * 0.4);
+        var lvl1BonusSec = (r === 1) ? 1.0 : 0;
+        var tierBaseTimer = 2.6 + lvl1BonusSec + t * (rowHeadStart - tierProg * 0.4);
 
         for (var ci = 0; ci < cardCount; ci++) {
           var slotIdx = (dir === 1) ? ci : (cardCount - 1 - ci);
@@ -33824,27 +33849,31 @@
             if (slotIdx === 3) slotX = 312;
             if (slotIdx === 4) slotX = 374;
           }
-          // Half-width cards centered in their slot on select positions for wider, accurate jumps
-          var isHalfWidth = (t > 0 && ci > 0 && ci < cardCount - 1 && rng() < (0.28 + diff * 0.16));
+          // Half-width cards centered in their slot on select positions for wider, accurate jumps (Level 1 rows 1-3 stay full-width!)
+          var halfRoll = rng();
+          var minHalfTier = (r === 1) ? 3 : 1;
+          var isHalfWidth = (t >= minHalfTier && ci > 0 && ci < cardCount - 1 && halfRoll < (0.28 + diff * 0.16));
           var cardW = isHalfWidth ? 28 : slotW;
           var cx = slotX + (slotW - cardW) / 2;
 
           var roll = rng();
           var kind = "normal";
+          var minIceTier = (r === 1) ? 3 : 1;
           if (t >= 1 && ci > 0 && ci < cardCount - 1) {
             if (roll < 0.12 + diff * 0.14) kind = "fire";
-            else if (roll < 0.24 + diff * 0.16) kind = "ice";
+            else if (t >= minIceTier && roll < 0.24 + diff * 0.16) kind = "ice";
           }
           if (ci === cardCount - 1 && (t % 2 === 1)) kind = "wall";
           var isBreakable = (t === breakableTier && ci === breakableCol);
-          if (isBreakable) {
+          var isPortal = (!isBreakable && t === portalTier && ci === portalCol);
+          if (isBreakable || isPortal) {
             kind = "normal";
             cardW = slotW;
             cx = slotX;
           }
 
           // Random vertical moving card (+/- 1 level) with danger spikes on bottom!
-          var isMover = (!isBreakable && t >= 1 && t < tierCount - 1 && ci === 2 && rng() < 0.36);
+          var isMover = (!isBreakable && !isPortal && t >= 1 && t < tierCount - 1 && ci === 2 && rng() < 0.36);
           var baseY = tierY - ci * 2.2;
           var cTimer = tierBaseTimer + ci * cardStepDelay;
           if (kind === "fire") cTimer = Math.max(1.9, cTimer * 0.85);
@@ -33865,6 +33894,8 @@
             kind: kind,
             breakable: isBreakable,
             broken: false,
+            portalBottom: isPortal,
+            portalUsed: false,
             dangerBottom: isMover,
             bobAmp: isMover ? (tierStepY * 0.92) : 0,
             bobSpeed: isMover ? (1.45 + rng() * 0.55) : 0,
@@ -34200,6 +34231,8 @@
         updateDroparooHudUI();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooNextTurn");
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+          stopDroparooLoop();
+          if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
           openUniversalPassPlayModal("droparoo");
         }
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
@@ -34207,6 +34240,8 @@
     }
 
     function stepDroparooPhysics(dt) {
+      var _upp = document.getElementById("universal-pass-play-modal");
+      if (_upp && !_upp.classList.contains("hidden")) return;
       droparooState.animTime += dt;
       if (droparooState.phase === "pit_react") {
         droparooState.pitReactTimer -= dt;
@@ -34223,6 +34258,48 @@
         }
         if (droparooState.pitReactTimer <= 0) {
           finishDroparooAttempt(false);
+        }
+        return;
+      }
+      if (droparooState.phase === "portal_warp" && droparooState.portalAnim) {
+        var pa = droparooState.portalAnim;
+        pa.timer -= dt;
+        var prog = 1 - Math.max(0, pa.timer / Math.max(0.01, pa.maxTimer));
+        var pc = pa.card;
+        var pCur = droparooState.player;
+        if (pc) {
+          pCur.x = pc.x + pc.w * 0.5 - pCur.w * 0.5;
+          pCur.y = (prog < 0.5)
+            ? (pc.y + pc.h - prog * 2 * (pc.h * 0.5))
+            : (pc.y - pCur.h - (prog - 0.5) * 2 * 18);
+          if (Math.random() < 0.65) {
+            droparooState.particles.push({
+              x: pc.x + pc.w * 0.5 + (Math.random() - 0.5) * 20,
+              y: (prog < 0.5 ? (pc.y + pc.h) : pc.y),
+              vx: (Math.random() - 0.5) * 140,
+              vy: (prog < 0.5 ? -40 : -130) - Math.random() * 80,
+              life: 0.45,
+              maxLife: 0.45,
+              r: 3.5,
+              color: (Math.random() < 0.5) ? "#38bdf8" : "#e879f9"
+            });
+          }
+        }
+        for (var ppi = droparooState.particles.length - 1; ppi >= 0; ppi--) {
+          var ppt = droparooState.particles[ppi];
+          ppt.x += ppt.vx * dt; ppt.y += ppt.vy * dt; ppt.life -= dt;
+          if (ppt.life <= 0) droparooState.particles.splice(ppi, 1);
+        }
+        for (var ppui = droparooState.popups.length - 1; ppui >= 0; ppui--) {
+          var ppop = droparooState.popups[ppui];
+          ppop.y += ppop.vy * dt; ppop.life -= dt;
+          if (ppop.life <= 0) droparooState.popups.splice(ppui, 1);
+        }
+        if (pa.timer <= 0) {
+          droparooState.phase = "playing";
+          droparooState.portalAnim = null;
+          pCur.vy = -260;
+          pCur.onGround = false;
         }
         return;
       }
@@ -34392,12 +34469,38 @@
         p.y += (p.standingCard.y - p.standingCard.prevY);
       }
 
-      // Gravity & position update
       var prevX = p.x;
       var prevY = p.y;
-      p.vy += 1260 * dt;
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
+      if (pw.shield > 0) {
+        // Controllable Invincible Bubble: steer freely, float up at most 2 levels from origin!
+        p.onGround = false;
+        p.onIce = false;
+        p.standingCard = null;
+        var wantBubbleUp = Boolean(droparooState.keys.jump || droparooState.jumpBtnHeld || droparooState.jumpBuffer > 0 || (droparooState.joystickY || 0) < -0.35);
+        var wantBubbleDown = Boolean(droparooState.keys.down || (droparooState.joystickY || 0) > 0.35);
+        if (wantBubbleUp) {
+          p.vy = -175;
+          droparooState.jumpBuffer = 0;
+          if (!droparooState.started) {
+            droparooState.started = true;
+            droparooState.phase = "playing";
+          }
+        } else if (wantBubbleDown) {
+          p.vy = 135;
+        } else {
+          p.vy = p.vy * Math.pow(0.04, dt) + Math.sin(droparooState.animTime * 4.2) * 12;
+        }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (typeof pw.bubbleMinY === "number" && p.y < pw.bubbleMinY) {
+          p.y = pw.bubbleMinY;
+          if (p.vy < 0) p.vy = 0;
+        }
+      } else {
+        p.vy += 1260 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+      }
       if (p.x < 8) { p.x = 8; if (p.onIce) p.vx = 0; }
       if (p.x + p.w > DROPAROO_CW - 8) { p.x = DROPAROO_CW - 8 - p.w; if (p.onIce) p.vx = 0; }
 
@@ -34531,7 +34634,15 @@
           var uc = activeCards[uli];
           if (p.x + p.w - 5 > uc.x && p.x + 5 < uc.x + uc.w) {
             if (prevY >= uc.y + uc.h - 10 && p.y <= uc.y + uc.h) {
-              if (uc.breakable && !uc.broken) {
+              if (uc.portalBottom && !uc.portalUsed) {
+                uc.portalUsed = true;
+                uc.timer = Math.max(uc.timer, 2.2);
+                droparooState.phase = "portal_warp";
+                droparooState.portalAnim = { timer: 0.55, maxTimer: 0.55, card: uc };
+                droparooState.turnScore += 1000;
+                playDroparooSound("pickup");
+                droparooState.popups.push({ x: uc.x + uc.w * 0.5, y: uc.y + droparooState.scrollY - 14, text: "🌀 PORTAL WARP! +1,000", color: "#e879f9", life: 1.3, vy: -34 });
+              } else if (uc.breakable && !uc.broken) {
                 uc.broken = true;
                 uc.fallen = true;
                 droparooState.turnScore += 500;
@@ -34587,7 +34698,13 @@
           } else if (col.type.indexOf("drink_") === 0) {
             var dk = col.type.replace("drink_", "");
             pw[dk] = (dk === "freeze") ? 4.5 : 7.0;
-            pLabel = dk === "speed" ? "🥤 TURBO SPEED!" : (dk === "shield" ? "🧊 STACY SHIELD!" : (dk === "rocket" ? "🚀 ROCKET BOOTS!" : (dk === "freeze" ? "⏱️ CARD FREEZE!" : "⭐ 2X POINTS!")));
+            if (dk === "shield") {
+              pw.bubbleOriginY = p.y;
+              pw.bubbleMinY = p.y - 2 * 92; // only float up 2 levels from where it originated!
+              p.vy = -60;
+              p.onGround = false;
+            }
+            pLabel = dk === "speed" ? "🥤 TURBO SPEED!" : (dk === "shield" ? "🫧 INVINCIBLE BUBBLE!" : (dk === "rocket" ? "🚀 ROCKET BOOTS!" : (dk === "freeze" ? "⏱️ CARD FREEZE!" : "⭐ 2X POINTS!")));
             playDroparooSound("drink");
           } else {
             playDroparooSound("pickup");
@@ -35146,11 +35263,18 @@
         ctx.fill();
 
         if (pl.isStart) {
-          // 3D Emerald START block
-          ctx.fillStyle = "#047857";
+          // 3D Emerald START block with thicker reinforced bottom edge
+          ctx.fillStyle = "#064e3b";
           ctx.beginPath();
-          ctx.roundRect(pl.x, py + 6, pl.w, pl.h + extrudeH - 4, 6);
+          ctx.roundRect(pl.x, py + 8, pl.w, pl.h + extrudeH - 1, 6);
           ctx.fill();
+          ctx.fillStyle = "#047857";
+          ctx.strokeStyle = "#6ee7b7";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py + 5, pl.w, pl.h + extrudeH - 4, 6);
+          ctx.fill();
+          ctx.stroke();
           var sg = ctx.createLinearGradient(pl.x, py, pl.x, py + pl.h);
           sg.addColorStop(0, "#6ee7b7");
           sg.addColorStop(1, "#10b981");
@@ -35166,17 +35290,30 @@
           ctx.textAlign = "center";
           ctx.fillText("START", pl.x + pl.w / 2, py + pl.h + 7);
         } else if (pl.isHouseDeck) {
-          ctx.fillStyle = "#92400e";
+          // Solid permanent house/balcony ledge with thicker metallic-gold bottom edge
+          ctx.fillStyle = "#451a03";
           ctx.beginPath();
-          ctx.roundRect(pl.x, py + 5, pl.w, pl.h + 4, 5);
+          ctx.roundRect(pl.x, py + 7, pl.w, pl.h + 8, 6);
           ctx.fill();
-          ctx.fillStyle = "#d97706";
+          ctx.fillStyle = "#b45309";
           ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.roundRect(pl.x, py + 3, pl.w, pl.h + 4, 5);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#d97706";
+          ctx.strokeStyle = "#fef08a";
           ctx.lineWidth = 1.8;
           ctx.beginPath();
           ctx.roundRect(pl.x, py, pl.w, pl.h, 5);
           ctx.fill();
           ctx.stroke();
+          // Subtle solid-anchor rivets on bottom rim
+          ctx.fillStyle = "#fef08a";
+          for (var rvi = pl.x + 10; rvi < pl.x + pl.w - 8; rvi += 22) {
+            ctx.beginPath(); ctx.arc(rvi, py + pl.h + 3.5, 1.5, 0, Math.PI * 2); ctx.fill();
+          }
         } else {
           // 3D SAFE ledge: Orange/terracotta extruded front + Emerald green top
           ctx.fillStyle = "#c2410c";
@@ -35333,12 +35470,35 @@
           ctx.fillText("⬆ SMASH", 0, 3);
         }
 
-        // Moving card up/down indicator + Bottom Razor Spikes (danger!)
+        // Moving card up/down indicator + Bottom Razor Spikes + Portal Vortex
         if (c.bobAmp > 0) {
           ctx.fillStyle = "rgba(224, 242, 254, 0.85)";
           ctx.font = "900 9px system-ui, sans-serif";
           ctx.textAlign = "center";
           ctx.fillText("⇅", 0, 3);
+        }
+        if (c.portalBottom && !c.portalUsed) {
+          ctx.save();
+          ctx.shadowColor = "#e879f9";
+          ctx.shadowBlur = 12;
+          var pPulse = 0.82 + 0.18 * Math.sin(t * 9);
+          ctx.fillStyle = "#312e81";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, hh + depth + 2, 17 * pPulse, 6 * pPulse, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = "#e879f9";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(0, hh + depth + 2, 10 * pPulse, 3.2 * pPulse, t * 4, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = "#f0abfc";
+          ctx.font = "900 8px system-ui, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("🌀 PORTAL", 0, hh + depth + 14);
+          ctx.restore();
         }
         if (c.dangerBottom) {
           ctx.fillStyle = "#f43f5e";
@@ -35680,14 +35840,28 @@
       var py = p.y + sy;
       ctx.save();
       if (droparooState.powerups.shield > 0) {
-        ctx.strokeStyle = "#38bdf8";
-        ctx.lineWidth = 3;
+        var bRad = 25 + Math.sin(t * 7) * 1.2;
+        var bCx = p.x + p.w / 2;
+        var bCy = py + p.h / 2 - 2;
+        var bGrad = ctx.createRadialGradient(bCx - 7, bCy - 8, 3, bCx, bCy, bRad);
+        bGrad.addColorStop(0, "rgba(224, 242, 254, 0.42)");
+        bGrad.addColorStop(0.55, "rgba(56, 189, 248, 0.18)");
+        bGrad.addColorStop(1, "rgba(14, 165, 233, 0.36)");
+        ctx.fillStyle = bGrad;
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 2.5;
         ctx.shadowColor = "#38bdf8";
-        ctx.shadowBlur = 14;
+        ctx.shadowBlur = 16;
         ctx.beginPath();
-        ctx.arc(p.x + p.w / 2, py + p.h / 2, 23, 0, Math.PI * 2);
+        ctx.arc(bCx, bCy, bRad, 0, Math.PI * 2);
+        ctx.fill();
         ctx.stroke();
         ctx.shadowBlur = 0;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(bCx, bCy, bRad - 5, -Math.PI * 0.82, -Math.PI * 0.42);
+        ctx.stroke();
       }
       if (droparooState.powerups.speed > 0) {
         ctx.strokeStyle = "#f59e0b";
@@ -35718,7 +35892,12 @@
         var pitShiver = (droparooState.phase === "pit_react") ? Math.sin(t * 42) * 3 : 0;
         var pitBob = (droparooState.phase === "pit_react") ? Math.sin(t * 14) * 2.5 : 0;
         ctx.translate(footX + pitShiver, footY - stepBob + pitBob);
-        if (droparooState.phase === "pit_react") {
+        if (droparooState.phase === "portal_warp" && droparooState.portalAnim) {
+          var wProg = 1 - Math.max(0, droparooState.portalAnim.timer / Math.max(0.01, droparooState.portalAnim.maxTimer));
+          var wScale = (wProg < 0.5) ? Math.max(0.2, 1 - wProg * 1.6) : Math.min(1.18, 0.25 + (wProg - 0.5) * 1.9);
+          ctx.scale(wScale, wScale);
+          ctx.rotate(wProg * Math.PI * 4);
+        } else if (droparooState.phase === "pit_react") {
           ctx.globalAlpha = Math.max(0.25, Math.min(1, (droparooState.pitReactTimer || 0) * 1.25));
           ctx.rotate(Math.sin(t * 16) * 0.28);
         } else if (p.onIce) {
@@ -36059,6 +36238,8 @@
           if (typeof isDroparooActive !== "function" || !isDroparooActive()) return;
           if (typeof isEditableInputFocused === "function" && isEditableInputFocused()) return;
           if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+          var _upp = document.getElementById("universal-pass-play-modal");
+          if (_upp && !_upp.classList.contains("hidden")) return;
           if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
             if (e.key === "ArrowLeft") e.preventDefault();
             droparooState.keys.left = true;
@@ -36071,12 +36252,18 @@
               var ac = (typeof ensureAudioContext === "function") ? ensureAudioContext() : null;
               if (ac && ac.state === "suspended" && typeof ac.resume === "function") ac.resume().catch(function() {});
             } catch (err) {}
+            droparooState.keys.jump = true;
             droparooState.jumpBuffer = 0.14;
+          } else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") {
+            if (e.key === "ArrowDown") e.preventDefault();
+            droparooState.keys.down = true;
           }
         });
         window.addEventListener("keyup", function(e) {
           if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") droparooState.keys.left = false;
           if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") droparooState.keys.right = false;
+          if (e.key === " " || e.key === "ArrowUp" || e.key === "w" || e.key === "W") droparooState.keys.jump = false;
+          if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") droparooState.keys.down = false;
         });
       }
     }
@@ -36090,6 +36277,7 @@
       if (mode === "end") {
         droparooState.joystickActive = false;
         droparooState.joystickX = 0;
+        droparooState.joystickY = 0;
         droparooState.joystickUpLatched = false;
         if (knob) {
           knob.style.transition = "transform 100ms ease-out";
@@ -36118,6 +36306,7 @@
       var rawDy = Math.max(-1, Math.min(1, (pt.clientY - cy) / steerMaxY));
       var absDx = Math.abs(rawDx);
       droparooState.joystickX = (absDx > 0.08) ? ((rawDx > 0 ? 1 : -1) * Math.min(1, Math.pow(absDx, 0.72) * 1.1)) : 0;
+      droparooState.joystickY = rawDy;
       if (rawDy < -0.45) {
         if (!droparooState.joystickUpLatched) {
           droparooState.jumpBuffer = 0.14;
@@ -36188,7 +36377,7 @@
             '<span class="absolute right-3 text-cyan-300/60 text-xs font-black pointer-events-none">▶</span>' +
             '<div id="droparoo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
           '</div>' +
-          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();droparooState.jumpBuffer=0.14;" onpointerdown="droparooState.jumpBuffer=0.14;" class="droparoo-ctrl-tall btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">⬆️ JUMP</button>' +
+          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();droparooState.jumpBuffer=0.14;droparooState.jumpBtnHeld=true;" ontouchend="droparooState.jumpBtnHeld=false;" ontouchcancel="droparooState.jumpBtnHeld=false;" onpointerdown="droparooState.jumpBuffer=0.14;droparooState.jumpBtnHeld=true;" onpointerup="droparooState.jumpBtnHeld=false;" onpointercancel="droparooState.jumpBtnHeld=false;" class="droparoo-ctrl-tall btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">⬆️ JUMP</button>' +
           '<button type="button" id="droparoo-hand-swap-btn" style="width:40px;flex:0 0 40px;touch-action:manipulation;" onclick="toggleDroparooHandedness();" title="Swap Left/Right Handed Controls" class="droparoo-ctrl-tall rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">⇄</button>' +
         '</div>' +
       '</div>';
@@ -38562,6 +38751,8 @@
             document.activeElement.blur();
           }
           if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+          var _upp = document.getElementById("universal-pass-play-modal");
+          if (_upp && !_upp.classList.contains("hidden")) return;
           var pt = getCanvasCoords(canvas, ev);
           if (Array.isArray(ballarooState.bumpers)) {
             for (var cki = 0; cki < ballarooState.bumpers.length; cki++) {
@@ -38809,6 +39000,8 @@
           if (typeof isBallarooActive !== "function" || !isBallarooActive()) return;
           if (typeof isEditableInputFocused === "function" && isEditableInputFocused()) return;
           if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
+          var _upp = document.getElementById("universal-pass-play-modal");
+          if (_upp && !_upp.classList.contains("hidden")) return;
           if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A" || e.key === "z" || e.key === "Z") {
             if (e.key === "ArrowLeft") e.preventDefault();
             if (!ballarooState.leftFlipHeld) playBallarooSound("flipper");
@@ -58057,6 +58250,7 @@
           root.classList.toggle("vp-truearoo-active", Boolean(tActive));
           root.classList.toggle("vp-baskaroo-active", Boolean(bkActive));
           root.classList.toggle("vp-ballaroo-active", Boolean(blActive));
+          root.classList.toggle("vp-droparoo-active", Boolean(typeof isDroparooActive === "function" && isDroparooActive()));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
           root.classList.toggle("vp-spinaroo-active", Boolean(spActive));
