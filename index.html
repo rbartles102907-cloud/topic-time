@@ -33805,13 +33805,13 @@
       for (var t = 0; t < tierCount; t++) {
         var dir = (t % 2 === 0) ? ((startPosMode === 2) ? -1 : 1) : ((startPosMode === 2) ? 1 : -1);
         var tierY = 510 - t * tierStepY;
-        var cardCount = (t === 0 && startPosMode !== 1) ? 4 : 5;
+        var cardCount = (t === 0 && startPosMode !== 1) ? 4 : ((t === 1 && startPosMode !== 1) ? 4 : 5);
         var slotW = 52;
         var slotGap = 15;
-        // Tier 0 leaves a full 1-block gap (~54px) from START so player must jump to begin!
+        // Tier 0 leaves a full 1-block gap (~54px) from START; Tier 1 stays clear of START's jump arc!
         var rowLeftX = (t === 0)
           ? (startPosMode === 0 ? 156 : (startPosMode === 2 ? 16 : 22))
-          : (dir === 1 ? 88 : 22);
+          : ((t === 1 && startPosMode === 0) ? 148 : ((t === 1 && startPosMode === 2) ? 22 : (dir === 1 ? 88 : 22)));
         var tierProg = t / Math.max(1, tierCount - 1);
         var tierBaseTimer = 2.6 + t * (rowHeadStart - tierProg * 0.4);
 
@@ -36193,6 +36193,179 @@
         '</div>' +
       '</div>';
     }
+
+    (function initDroparooOnScreenBotTest() {
+      if (typeof window === "undefined" || !window.location || String(window.location.search || "").indexOf("droparooTest=") === -1) return;
+      var targetMatch = String(window.location.search).match(/droparooTest=(\d+)/);
+      var targetLevel = targetMatch ? Math.max(1, Math.min(100, parseInt(targetMatch[1], 10) || 30)) : 30;
+      var bot = { active: false, deaths: 0, restarts: 0, maxLevel: 1, highScore: 0, prevLives: 3, prevRound: 1, stuckTimer: 0, lastY: 9999, airTargetX: null };
+
+      function ensureBotHud() {
+        var el = document.getElementById("droparoo-bot-hud");
+        if (!el) {
+          el = document.createElement("div");
+          el.id = "droparoo-bot-hud";
+          el.style.cssText = "position:fixed;top:12px;right:12px;z-index:9999;background:rgba(2,6,23,0.94);border:2px solid #38bdf8;border-radius:16px;padding:10px 14px;color:#f8fafc;font-family:system-ui,sans-serif;font-size:12px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,0.75);min-width:230px;";
+          document.body.appendChild(el);
+        }
+        var curR = droparooState.chillRound || 1;
+        var status = (curR >= targetLevel) ? "✅ REACHED LEVEL " + targetLevel + "!" : "🏃 Climbing R" + curR + " (" + (droparooState.theme || "volcano") + ")";
+        el.innerHTML =
+          '<div style="font-weight:900;color:#38bdf8;margin-bottom:4px;">🤖 LIVE DROPAROO TEST (L1 → L' + targetLevel + ')</div>' +
+          '<div style="font-weight:800;color:#fde047;">' + status + '</div>' +
+          '<div>Deaths: <strong style="color:#fb7185;">' + bot.deaths + '</strong> &bull; Restarts: <strong>' + bot.restarts + '</strong></div>' +
+          '<div>Max Level: <strong>R' + bot.maxLevel + '</strong> &bull; Lives: <strong>' + (droparooState.lives || 0) + '</strong></div>' +
+          '<div>Score: <strong>' + Math.round(droparooState.turnScore || 0).toLocaleString() + '</strong> &bull; High: <strong style="color:#34d399;">' + Math.round(bot.highScore).toLocaleString() + '</strong></div>';
+      }
+
+      function botSteerFrame() {
+        if (!bot.active) return;
+        for (var sub = 0; sub < 8; sub++) {
+          if (droparooState.turnScore > bot.highScore) bot.highScore = droparooState.turnScore;
+          if ((droparooState.chillRound || 1) > bot.maxLevel) bot.maxLevel = droparooState.chillRound || 1;
+          if ((droparooState.chillRound || 1) >= targetLevel) {
+            bot.active = false;
+            droparooState.keys.left = false;
+            droparooState.keys.right = false;
+            ensureBotHud();
+            return;
+          }
+          // Instant retry on death (no wasted time!)
+          if (droparooState.phase === "pit_react") {
+            droparooState.pitReactTimer = 0;
+            stepDroparooPhysics(0.016);
+            bot.deaths += 1;
+            if ((droparooState.chillRound || 1) < bot.prevRound) bot.restarts += 1;
+            bot.prevRound = droparooState.chillRound || 1;
+            continue;
+          }
+          // Auto-continue on round clear
+          if (droparooState.phase === "paused_win") {
+            if (droparooState.turnScore > bot.highScore) bot.highScore = droparooState.turnScore;
+            continueDroparooNextRound();
+            bot.prevRound = droparooState.chillRound || 1;
+            continue;
+          }
+          if (droparooState.house && droparooState.house.rescued) {
+            droparooState.house.celebrateTimer = 0;
+            stepDroparooPhysics(0.016);
+            continue;
+          }
+          var p = droparooState.player;
+          var px = p.x + p.w * 0.5;
+          var py = p.y + p.h;
+          var hs = droparooState.house;
+          var targetX = px;
+          var wantJump = false;
+          var curCard = p.standingCard;
+
+          if (p.onGround) bot.airTargetX = null;
+          if (!p.onGround && bot.airTargetX !== null) {
+            targetX = bot.airTargetX;
+          } else if (!droparooState.started && droparooState.startJumpHint) {
+            targetX = droparooState.startJumpHint.toX;
+            if (p.onGround && Math.abs(px - droparooState.startJumpHint.fromX) < 18) {
+              wantJump = true;
+              bot.airTargetX = targetX;
+            }
+          } else if (hs && py <= hs.roofY + 26) {
+            targetX = hs.weakX + hs.weakW * 0.5;
+            if (Math.abs(px - targetX) > 20 && p.onGround) wantJump = true;
+          } else if (hs && py <= hs.y + 88) {
+            targetX = hs.weakX + hs.weakW * 0.5;
+            if (p.onGround) { wantJump = true; bot.airTargetX = targetX; }
+          } else if (hs && py <= hs.y + 148) {
+            var leftBalX = 80, rightBalX = DROPAROO_CW - 80;
+            targetX = (Math.abs(px - leftBalX) < Math.abs(px - rightBalX)) ? leftBalX : rightBalX;
+            if (p.onGround) { wantJump = true; bot.airTargetX = targetX; }
+          } else {
+            var active = droparooState.cards.filter(function(c) { return !c.fallen && c.timer > 0.18; });
+            var tgt = null;
+            if (curCard) {
+              var sameTierNext = active.filter(function(c) { return c.tier === curCard.tier && c.idxInTier > curCard.idxInTier; });
+              sameTierNext.sort(function(a, b) { return a.idxInTier - b.idxInTier; });
+              if (sameTierNext.length > 0) {
+                tgt = sameTierNext[0];
+              } else {
+                var nextTierCards = active.filter(function(c) { return c.tier === curCard.tier + 1; });
+                nextTierCards.sort(function(a, b) { return Math.abs((a.x + a.w * 0.5) - px) - Math.abs((b.x + b.w * 0.5) - px); });
+                if (nextTierCards.length > 0) tgt = nextTierCards[0];
+              }
+            }
+            if (!tgt) {
+              var above = active.filter(function(c) { return c.y <= py + 12 && c.y >= py - 118; });
+              above.sort(function(a, b) { return Math.abs((a.x + a.w * 0.5) - px) - Math.abs((b.x + b.w * 0.5) - px); });
+              if (above.length > 0) tgt = above[0];
+            }
+            if (tgt) {
+              targetX = tgt.x + tgt.w * 0.5;
+              var overhead = (!tgt.breakable && tgt.y < py - 24 && p.x + p.w > tgt.x + 2 && p.x < tgt.x + tgt.w - 2);
+              if (p.onGround && overhead && curCard) {
+                var openX = (curCard.dir > 0) ? (curCard.x + curCard.w - 2) : (curCard.x + 2);
+                targetX = openX;
+                if (Math.abs(px - openX) < 14) {
+                  wantJump = true;
+                  bot.airTargetX = tgt.x + tgt.w * 0.5;
+                }
+              } else if (p.onGround) {
+                var gapX = Math.abs(targetX - px);
+                var edgeDist = curCard ? ((targetX > px) ? (curCard.x + curCard.w - px) : (px - curCard.x)) : 99;
+                if (tgt.tier === (curCard ? curCard.tier : -1)) {
+                  if (edgeDist < 22) {
+                    wantJump = true;
+                    bot.airTargetX = targetX;
+                  }
+                } else if (tgt.y < py - 24 && (edgeDist < 18 || gapX < 96)) {
+                  if (!tgt.dangerBottom || (tgt.y <= py - 46 && tgt.y >= py - 98)) {
+                    wantJump = true;
+                    bot.airTargetX = targetX;
+                  }
+                }
+              }
+            } else if (p.onGround) {
+              wantJump = true;
+            }
+          }
+
+          if (Math.abs(p.y - bot.lastY) < 2) {
+            bot.stuckTimer += 0.016;
+            if (bot.stuckTimer > 0.55 && p.onGround) {
+              wantJump = true;
+              bot.stuckTimer = 0;
+            }
+          } else {
+            bot.lastY = p.y;
+            bot.stuckTimer = 0;
+          }
+
+          droparooState.keys.left = (targetX < px - 6);
+          droparooState.keys.right = (targetX > px + 6);
+          if (wantJump) droparooState.jumpBuffer = 0.14;
+          stepDroparooPhysics(0.016);
+        }
+        drawDroparooCanvas();
+        ensureBotHud();
+        requestAnimationFrame(botSteerFrame);
+      }
+
+      window.addEventListener("load", function() {
+        setTimeout(function() {
+          if (typeof activateSetupGameCard === "function") activateSetupGameCard("droparoo");
+          if (typeof closeGameDetailModal === "function") closeGameDetailModal(false);
+          ["welcome-tutorial-modal", "scores-modal", "game-detail-modal", "droparoo-portrait-modal"].forEach(function(id) {
+            var m = document.getElementById(id);
+            if (m) m.classList.add("hidden");
+          });
+          setTimeout(function() {
+            stopDroparooLoop();
+            bot.active = true;
+            bot.prevRound = 1;
+            ensureBotHud();
+            requestAnimationFrame(botSteerFrame);
+          }, 250);
+        }, 650);
+      });
+    })();
 
     // ==================== BALLAROO! 3D NEON SPACE ARCADE PINBALL ====================
     var BALLAROO_CW = 460;
