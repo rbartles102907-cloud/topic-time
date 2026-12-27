@@ -11222,6 +11222,34 @@
     </div>
   </div>
 
+  <!-- Droparoo Mobile Landscape Orientation Suggestion Modal (Recommends Portrait Mode) -->
+  <div id="droparoo-portrait-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="dismissDroparooPortraitTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-indigo-950 via-slate-900 to-cyan-950 border-2 border-cyan-400/80 rounded-3xl p-5 shadow-[0_0_45px_rgba(56,189,248,0.45)] z-10 text-center text-white space-y-3.5 max-h-[90dvh] overflow-y-auto custom-scroll">
+      <button type="button" onclick="dismissDroparooPortraitTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-300/40 text-cyan-200 flex items-center justify-center text-sm font-bold cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 via-amber-400 to-emerald-500 text-slate-950 flex items-center justify-center text-3xl shadow-lg border-2 border-white">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+      <div class="space-y-1">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/60 text-cyan-200 text-[10px] font-black uppercase tracking-widest">
+          🏃 Droparoo! Pro Tip
+        </span>
+        <h3 class="text-lg font-black tracking-tight text-white leading-tight">
+          Hold Your Phone Upright!
+        </h3>
+      </div>
+      <p class="text-xs sm:text-sm font-semibold text-cyan-100/95 leading-snug">
+        Droparoo! is a tall vertical arcade climb built for <strong>Portrait Mode</strong> so you get full view of upcoming cards &amp; thumb joystick control!
+      </p>
+      <button type="button" onclick="dismissDroparooPortraitTip()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
+        <i class="fa-solid fa-check"></i>
+        <span>Got It, Play Anyway</span>
+      </button>
+    </div>
+  </div>
+
   <!-- Droparoo! Round Complete Rest / Continue or Leave Game Modal -->
   <div id="droparoo-round-pause-modal" style="z-index: 76;" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
     <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-md"></div>
@@ -21157,6 +21185,7 @@
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
         "ballaroo-portrait-modal",
+        "droparoo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
         "puzzlaroo-landscape-modal"
@@ -21867,6 +21896,7 @@
         if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
         if (typeof updateTruearooPortraitTipUI === "function") updateTruearooPortraitTipUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
+        if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
         if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
       }
     }
@@ -22252,6 +22282,9 @@
       }
       if (typeof updateBallarooPortraitTipUI === "function") {
         updateBallarooPortraitTipUI();
+      }
+      if (typeof updateDroparooPortraitTipUI === "function") {
+        updateDroparooPortraitTipUI();
       }
       if (typeof updateBaskarooPortraitTipUI === "function") {
         updateBaskarooPortraitTipUI();
@@ -27771,6 +27804,7 @@
         if (typeof startBallarooLoop === "function") startBallarooLoop();
         if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
+        if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
         if (typeof triggerBallarooCardFlip === "function") triggerBallarooCardFlip();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooTurnReady");
       } else if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
@@ -27795,6 +27829,7 @@
         if (typeof bindDroparooInput === "function") bindDroparooInput();
         if (typeof startDroparooLoop === "function") startDroparooLoop();
         if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
+        if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
         if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooTurnReady");
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
@@ -36273,6 +36308,23 @@
     function dismissBallarooPortraitTip() {
       ballarooPortraitTipDismissed = true;
       updateBallarooPortraitTipUI();
+    }
+
+    var droparooPortraitTipDismissed = false;
+    function updateDroparooPortraitTipUI() {
+      var modalEl = document.getElementById("droparoo-portrait-modal");
+      if (!modalEl) return;
+      var root = document.documentElement;
+      var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var isLandscapeMobile = Boolean(root && (root.classList.contains("vp-mobile-landscape") || (window.innerWidth > window.innerHeight && window.innerHeight <= 600)));
+      if (!isLandscapeMobile) droparooPortraitTipDismissed = false;
+      var shouldShow = Boolean(drActive && isLandscapeMobile && !droparooPortraitTipDismissed && !isAnyBlockingModalOpenForMazaroo());
+      modalEl.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissDroparooPortraitTip() {
+      droparooPortraitTipDismissed = true;
+      updateDroparooPortraitTipUI();
     }
 
     function setBallarooMode(enable) {
@@ -55644,6 +55696,7 @@
         if (typeof updateMazarooPortraitTipUI === "function") updateMazarooPortraitTipUI();
         if (typeof updateTruearooPortraitTipUI === "function") updateTruearooPortraitTipUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
+        if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
       }
     }
 
@@ -57586,6 +57639,7 @@
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
         "ballaroo-portrait-modal",
+        "droparoo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
         "puzzlaroo-landscape-modal"
@@ -57847,6 +57901,7 @@
       updateTruearooPortraitTipUI();
       updateBaskarooPortraitTipUI();
       if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
+      if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
       updatePuzzlarooLandscapeTipUI();
       if (mActive && typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
