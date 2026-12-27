@@ -8193,6 +8193,28 @@
       transition: transform 0.08s ease, filter 0.12s ease;
     }
     .baskaroo-shoot-btn:active { transform: translateY(2px) scale(0.98); }
+    .droparoo-ctrl-tall {
+      min-height: 72px;
+      height: 72px;
+    }
+    @media (max-width: 767px) {
+      .droparoo-ctrl-tall {
+        min-height: 112px;
+        height: 112px;
+      }
+      #droparoo-joystick-knob {
+        width: 54px !important;
+        height: 54px !important;
+      }
+    }
+    html.vp-mobile-portrait .droparoo-ctrl-tall {
+      min-height: 112px;
+      height: 112px;
+    }
+    html.vp-mobile-portrait #droparoo-joystick-knob {
+      width: 54px !important;
+      height: 54px !important;
+    }
     .ballaroo-card-frame {
       max-width: 100%;
       overflow: hidden;
@@ -27740,15 +27762,41 @@
       if (typeof autoCollapseForMobilePlay === "function") autoCollapseForMobilePlay(false);
       var k = universalPassActiveGame;
       if (k === "ballaroo" && typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof ballarooState === "object" && ballarooState) {
+          if (ballarooState.phase === "drained") ballarooState.phase = "plunger";
+          ballarooState.plungerPull = 0;
+          ballarooState.isPullingPlunger = false;
+        }
+        if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
         if (typeof startBallarooLoop === "function") startBallarooLoop();
         if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
         if (typeof triggerBallarooCardFlip === "function") triggerBallarooCardFlip();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooTurnReady");
       } else if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
+        if (typeof baskarooState === "object" && baskarooState) {
+          if (baskarooState.phase === "scored" || baskarooState.phase === "missed") baskarooState.phase = "ready";
+          baskarooState.isDraggingAim = false;
+          baskarooState.hasDraggedAim = false;
+        }
+        if (typeof bindBaskarooCanvasInput === "function") bindBaskarooCanvasInput();
         if (typeof startBaskarooLoop === "function") startBaskarooLoop();
         if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("baskarooTurnReady");
+      } else if (k === "droparoo" && typeof isDroparooActive === "function" && isDroparooActive()) {
+        if (typeof droparooState === "object" && droparooState) {
+          if (droparooState.phase !== "playing" && droparooState.phase !== "paused_win") {
+            droparooState.phase = "ready";
+          }
+          droparooState.keys = { left: false, right: false, jump: false };
+          droparooState.joystickActive = false;
+          droparooState.joystickX = 0;
+        }
+        if (typeof bindDroparooInput === "function") bindDroparooInput();
+        if (typeof startDroparooLoop === "function") startDroparooLoop();
+        if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
+        if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooTurnReady");
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
         if (typeof resetBombTimer === "function") resetBombTimer(true);
@@ -36099,14 +36147,14 @@
           '<canvas id="droparoo-canvas-0" width="' + DROPAROO_CW + '" height="' + DROPAROO_CH + '" class="ballaroo-canvas-el w-full max-w-[390px] h-auto rounded-2xl border-2 border-indigo-500/50 shadow-inner bg-slate-950 touch-none select-none"></canvas>' +
         '</div>' +
         '<div id="droparoo-controls-row" style="width:100%;max-width:390px;margin:0 auto;display:flex;align-items:stretch;gap:8px;touch-action:none;flex-direction:' + rowFlexDir + ';" class="px-1">' +
-          '<div id="droparoo-joystick-pad" style="flex:2 1 0%;min-height:72px;height:72px;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" ontouchstart="droparooJoystickPointer(event,\'down\');" ontouchmove="droparooJoystickPointer(event,\'move\');" ontouchend="droparooJoystickPointer(event,\'end\');" ontouchcancel="droparooJoystickPointer(event,\'end\');" onpointerdown="droparooJoystickPointer(event,\'down\');" onpointermove="droparooJoystickPointer(event,\'move\');" onpointerup="droparooJoystickPointer(event,\'end\');" onpointercancel="droparooJoystickPointer(event,\'end\');" onlostpointercapture="droparooJoystickPointer(event,\'end\');" class="relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden">' +
+          '<div id="droparoo-joystick-pad" style="flex:2 1 0%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" ontouchstart="droparooJoystickPointer(event,\'down\');" ontouchmove="droparooJoystickPointer(event,\'move\');" ontouchend="droparooJoystickPointer(event,\'end\');" ontouchcancel="droparooJoystickPointer(event,\'end\');" onpointerdown="droparooJoystickPointer(event,\'down\');" onpointermove="droparooJoystickPointer(event,\'move\');" onpointerup="droparooJoystickPointer(event,\'end\');" onpointercancel="droparooJoystickPointer(event,\'end\');" onlostpointercapture="droparooJoystickPointer(event,\'end\');" class="droparoo-ctrl-tall relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden">' +
             '<span class="absolute left-3 text-cyan-300/60 text-xs font-black pointer-events-none">◀</span>' +
-            '<span class="absolute top-1 text-cyan-300/55 text-[10px] font-black pointer-events-none">▲ JUMP</span>' +
+            '<span class="absolute top-1.5 text-cyan-300/55 text-[10px] font-black pointer-events-none">▲ JUMP</span>' +
             '<span class="absolute right-3 text-cyan-300/60 text-xs font-black pointer-events-none">▶</span>' +
             '<div id="droparoo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
           '</div>' +
-          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;min-height:72px;height:72px;touch-action:manipulation;" ontouchstart="event.preventDefault();droparooState.jumpBuffer=0.14;" onpointerdown="droparooState.jumpBuffer=0.14;" class="btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">⬆️ JUMP</button>' +
-          '<button type="button" id="droparoo-hand-swap-btn" style="width:38px;flex:0 0 38px;min-height:72px;height:72px;touch-action:manipulation;" onclick="toggleDroparooHandedness();" title="Swap Left/Right Handed Controls" class="rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">⇄</button>' +
+          '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();droparooState.jumpBuffer=0.14;" onpointerdown="droparooState.jumpBuffer=0.14;" class="droparoo-ctrl-tall btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">⬆️ JUMP</button>' +
+          '<button type="button" id="droparoo-hand-swap-btn" style="width:40px;flex:0 0 40px;touch-action:manipulation;" onclick="toggleDroparooHandedness();" title="Swap Left/Right Handed Controls" class="droparoo-ctrl-tall rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">⇄</button>' +
         '</div>' +
       '</div>';
     }
@@ -58791,8 +58839,14 @@
         ballarooBallSkin: (typeof ballarooState === "object" && ballarooState.ballSkin) ? String(ballarooState.ballSkin) : "chrome",
         ballarooScore: (typeof ballarooState === "object") ? (Number(ballarooState.turnScore) || 0) : 0,
         droparooTurnIdx: (typeof droparooState === "object") ? (Number(droparooState.currentTurnIdx) || 0) : 0,
-        droparooPhase: (typeof droparooState === "object" && droparooState.phase) ? String(droparooState.phase) : "ready",
+        droparooPhase: (typeof droparooState === "object" && droparooState.phase && droparooState.phase !== "pit_react") ? String(droparooState.phase) : "ready",
         droparooScore: (typeof droparooState === "object") ? (Number(droparooState.turnScore) || 0) : 0,
+        droparooLives: (typeof droparooState === "object") ? (Number(droparooState.lives) || 0) : 3,
+        droparooPlayersMeta: (typeof droparooState === "object" && Array.isArray(droparooState.players))
+          ? droparooState.players.map(function(pl) {
+              return { name: String(pl.name || ""), uid: String(pl.uid || ""), lives: Number(pl.lives) || 0, round: Number(pl.round) || 1, done: Boolean(pl.done) };
+            })
+          : null,
         baskarooTurnIdx: (typeof baskarooState === "object") ? (Number(baskarooState.currentTurnIdx) || 0) : 0,
         baskarooPhase: (typeof baskarooState === "object" && baskarooState.phase) ? String(baskarooState.phase) : "ready",
         baskarooCourseIdx: (typeof baskarooState === "object") ? (Number(baskarooState.courseIdx) || 0) : 0,
@@ -59126,7 +59180,9 @@
           if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
           var switchedKey = roomData.activeGameKey;
           if (switchedKey === "ballaroo" && typeof initBallarooRound === "function") {
-            initBallarooRound(false);
+            initBallarooRound(true);
+          } else if (switchedKey === "droparoo" && typeof initDroparooRound === "function") {
+            initDroparooRound(true);
           } else if (switchedKey === "baskaroo" && typeof initBaskarooRound === "function") {
             initBaskarooRound(false);
           } else if (switchedKey === "truearoo" && typeof initTruearooRound === "function") {
@@ -59162,11 +59218,16 @@
             if (prevBallTurn !== ballarooState.currentTurnIdx && typeof resetBallarooBallForTurn === "function") {
               resetBallarooBallForTurn();
             }
-            if (ts.ballarooPhase) ballarooState.phase = String(ts.ballarooPhase);
+            if (ts.ballarooPhase && ts.ballarooPhase !== "drained") {
+              ballarooState.phase = String(ts.ballarooPhase);
+            } else if (ballarooState.phase === "drained") {
+              ballarooState.phase = "plunger";
+            }
             if (typeof ts.ballarooScore === "number") {
               ballarooState.turnScore = ts.ballarooScore;
             }
             if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
+            if (ballarooState.phase !== "round_done" && typeof startBallarooLoop === "function") startBallarooLoop();
             if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
             if (typeof drawBallarooCanvas === "function") drawBallarooCanvas();
             if (prevBallTurn !== ballarooState.currentTurnIdx && ballarooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
@@ -59175,20 +59236,48 @@
             if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           }
           if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object") {
+            var prevMetaList = Array.isArray(droparooState.players) ? droparooState.players.slice() : [];
             if (typeof buildDroparooPlayersRoster === "function") {
               droparooState.players = buildDroparooPlayersRoster();
+            }
+            var metaSource = Array.isArray(ts.droparooPlayersMeta) ? ts.droparooPlayersMeta : prevMetaList;
+            if (Array.isArray(metaSource) && metaSource.length > 0 && Array.isArray(droparooState.players)) {
+              droparooState.players.forEach(function(pl, pidx) {
+                var matched = metaSource.find(function(m) {
+                  return m && ((pl.uid && m.uid && m.uid === pl.uid) || (pl.name && m.name && String(m.name).toLowerCase() === String(pl.name).toLowerCase()));
+                }) || metaSource[pidx];
+                if (matched) {
+                  if (typeof matched.lives === "number") pl.lives = matched.lives;
+                  if (typeof matched.round === "number" && matched.round >= 1) pl.round = matched.round;
+                  if (typeof matched.done === "boolean") pl.done = matched.done;
+                }
+              });
             }
             var prevDropTurn = Number(droparooState.currentTurnIdx) || 0;
             if (typeof ts.droparooTurnIdx === "number") {
               droparooState.currentTurnIdx = Math.max(0, Math.min(Math.max(0, droparooState.players.length - 1), ts.droparooTurnIdx));
             }
+            var activeDropP = droparooState.players[droparooState.currentTurnIdx];
+            if (activeDropP && typeof activeDropP.lives === "number") {
+              droparooState.lives = activeDropP.lives;
+            } else if (typeof ts.droparooLives === "number") {
+              droparooState.lives = ts.droparooLives;
+            }
             if (prevDropTurn !== droparooState.currentTurnIdx && typeof buildDroparooRound === "function") {
               droparooState.turnScore = 0;
-              buildDroparooRound(gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1));
+              var syncDropRound = activeDropP ? (activeDropP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1));
+              buildDroparooRound(syncDropRound);
             }
-            if (ts.droparooPhase) droparooState.phase = String(ts.droparooPhase);
+            if (ts.droparooPhase && ts.droparooPhase !== "pit_react") {
+              droparooState.phase = String(ts.droparooPhase);
+            } else if (droparooState.phase === "pit_react") {
+              droparooState.phase = "ready";
+            }
             if (typeof ts.droparooScore === "number") droparooState.turnScore = ts.droparooScore;
             if (typeof bindDroparooInput === "function") bindDroparooInput();
+            if (droparooState.phase !== "round_done" && droparooState.phase !== "paused_win" && typeof startDroparooLoop === "function") {
+              startDroparooLoop();
+            }
             if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
             if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
             if (prevDropTurn !== droparooState.currentTurnIdx && droparooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
@@ -59217,15 +59306,24 @@
             if (typeof ts.baskarooTurnIdx === "number") {
               baskarooState.currentTurnIdx = Math.max(0, Math.min(Math.max(0, baskarooState.players.length - 1), ts.baskarooTurnIdx));
             }
-            if (ts.baskarooPhase) baskarooState.phase = String(ts.baskarooPhase);
+            if (ts.baskarooPhase && ts.baskarooPhase !== "scored" && ts.baskarooPhase !== "missed") {
+              baskarooState.phase = String(ts.baskarooPhase);
+            } else if (baskarooState.phase === "scored" || baskarooState.phase === "missed") {
+              baskarooState.phase = "ready";
+            }
             if (prevBaskTurn !== baskarooState.currentTurnIdx && typeof resetBaskarooBallForTurn === "function") {
               baskarooState.isDraggingAim = false;
               baskarooState.hasDraggedAim = false;
               resetBaskarooBallForTurn();
             }
             if (typeof bindBaskarooCanvasInput === "function") bindBaskarooCanvasInput();
+            if (baskarooState.phase !== "round_done" && typeof startBaskarooLoop === "function") startBaskarooLoop();
             if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
             if (typeof drawBaskarooCanvas === "function") drawBaskarooCanvas();
+            if (prevBaskTurn !== baskarooState.currentTurnIdx && baskarooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
+              openUniversalPassPlayModal("baskaroo");
+            }
+            if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           }
           if (typeof ts.truearooTurnIdx === "number" && typeof truearooState === "object") truearooState.currentTurnIdx = ts.truearooTurnIdx;
           if (typeof ts.knockarooTurnIdx === "number" && typeof knockarooState === "object") knockarooState.currentTurnIdx = ts.knockarooTurnIdx;
