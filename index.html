@@ -33903,6 +33903,7 @@
             timer: cTimer,
             maxTimer: cTimer,
             fallen: false,
+            noBreak: Boolean(isMover && r <= 3),
             steppedOn: false,
             warning: false
           });
@@ -34523,7 +34524,7 @@
         // Card countdowns & timed falling into fire pit
         for (var ci = 0; ci < droparooState.cards.length; ci++) {
           var card = droparooState.cards[ci];
-          if (card.fallen) continue;
+          if (card.fallen || card.noBreak) continue;
           if (pw.freeze <= 0) {
             var rate = (card.kind === "fire") ? 1.35 : ((card.kind === "ice") ? 0.78 : 1.0);
             card.timer -= dt * rate;
@@ -34542,9 +34543,11 @@
         if (!droparooState.stacy && droparooState.distanceMeters >= droparooState.stacyNextSpawnDist) {
           droparooState.stacyNextSpawnDist += 34;
           var spawnOnHouse = droparooState.house && (p.y < droparooState.house.y + 180);
+          var stSpawnY = spawnOnHouse ? (droparooState.house.y + 92) : (p.y - 75);
           droparooState.stacy = {
             x: spawnOnHouse ? 280 : (p.x < DROPAROO_CW / 2 ? DROPAROO_CW - 44 : 20),
-            y: spawnOnHouse ? (droparooState.house.y + 92) : (p.y - 75),
+            y: stSpawnY,
+            maxY: stSpawnY,
             w: 28, h: 34,
             vx: 0, vy: 0,
             flattenedTimer: 0,
@@ -34674,9 +34677,12 @@
         }
       }
 
-      // Fall directly behind the player when they step off a card!
-      if (prevStandingCard && prevStandingCard !== p.standingCard && !prevStandingCard.fallen) {
-        prevStandingCard.timer = Math.min(prevStandingCard.timer, 0.14);
+      // Fall directly behind the player when they step off a card (0.5s grace on Levels 1-10, 0.14s on 11+; moving platforms on Levels 1-3 never break/fall!)
+      if (prevStandingCard && prevStandingCard !== p.standingCard && !prevStandingCard.fallen && !prevStandingCard.noBreak) {
+        var curDropP = (droparooState.players && droparooState.players[droparooState.currentTurnIdx]) || null;
+        var curDropRound = gameState.enabled ? (curDropP ? (curDropP.round || 1) : (gameState.currentRound || 1)) : (droparooState.chillRound || 1);
+        var stepOffDelay = (curDropRound <= 10) ? 0.5 : 0.14;
+        prevStandingCard.timer = Math.min(prevStandingCard.timer, stepOffDelay);
         prevStandingCard.warning = true;
       }
 
@@ -34765,6 +34771,8 @@
         } else {
           var sSpeed = 105 + Math.min(60, (gameState.enabled ? gameState.currentRound : droparooState.chillRound) * 0.6);
           st.x += (p.x > st.x ? 1 : -1) * sSpeed * dt;
+          if (st.x < 12) st.x = 12;
+          if (st.x + st.w > DROPAROO_CW - 12) st.x = DROPAROO_CW - 12 - st.w;
           st.vy += 980 * dt;
           st.y += st.vy * dt;
           st.hopTimer -= dt;
@@ -34781,6 +34789,11 @@
               st.vy = 0;
               break;
             }
+          }
+          // Keep Stacy at her spawn level or higher (never drop below maxY)
+          if (typeof st.maxY === "number" && st.y > st.maxY) {
+            st.y = st.maxY;
+            if (st.vy > 0) st.vy = 0;
           }
           // Despawn Stacy if she falls into fire pit
           if (st.y + droparooState.scrollY > DROPAROO_FIRE_Y + 24) {
@@ -35288,7 +35301,7 @@
           ctx.fillStyle = "#ffffff";
           ctx.font = "900 10px system-ui, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("START", pl.x + pl.w / 2, py + pl.h + 7);
+          ctx.fillText("START", pl.x + pl.w / 2, py + pl.h + 9);
         } else if (pl.isHouseDeck) {
           // Solid permanent house/balcony ledge with thicker metallic-gold bottom edge
           ctx.fillStyle = "#451a03";
@@ -36372,9 +36385,8 @@
         '</div>' +
         '<div id="droparoo-controls-row" style="width:100%;max-width:390px;margin:0 auto;display:flex;align-items:stretch;gap:8px;touch-action:none;flex-direction:' + rowFlexDir + ';" class="px-1">' +
           '<div id="droparoo-joystick-pad" style="flex:2 1 0%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" ontouchstart="droparooJoystickPointer(event,\'down\');" ontouchmove="droparooJoystickPointer(event,\'move\');" ontouchend="droparooJoystickPointer(event,\'end\');" ontouchcancel="droparooJoystickPointer(event,\'end\');" onpointerdown="droparooJoystickPointer(event,\'down\');" onpointermove="droparooJoystickPointer(event,\'move\');" onpointerup="droparooJoystickPointer(event,\'end\');" onpointercancel="droparooJoystickPointer(event,\'end\');" onlostpointercapture="droparooJoystickPointer(event,\'end\');" class="droparoo-ctrl-tall relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden">' +
-            '<span class="absolute left-3 text-cyan-300/60 text-xs font-black pointer-events-none">◀</span>' +
-            '<span class="absolute top-1.5 text-cyan-300/55 text-[10px] font-black pointer-events-none">▲ JUMP</span>' +
-            '<span class="absolute right-3 text-cyan-300/60 text-xs font-black pointer-events-none">▶</span>' +
+            '<span style="left:12px;top:50%;transform:translateY(-50%);" class="absolute text-cyan-300/65 text-xs font-black pointer-events-none">◀</span>' +
+            '<span style="right:12px;top:50%;transform:translateY(-50%);" class="absolute text-cyan-300/65 text-xs font-black pointer-events-none">▶</span>' +
             '<div id="droparoo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
           '</div>' +
           '<button type="button" id="droparoo-jump-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();droparooState.jumpBuffer=0.14;droparooState.jumpBtnHeld=true;" ontouchend="droparooState.jumpBtnHeld=false;" ontouchcancel="droparooState.jumpBtnHeld=false;" onpointerdown="droparooState.jumpBuffer=0.14;droparooState.jumpBtnHeld=true;" onpointerup="droparooState.jumpBtnHeld=false;" onpointercancel="droparooState.jumpBtnHeld=false;" class="droparoo-ctrl-tall btn-3d-metallic-emerald rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">⬆️ JUMP</button>' +
