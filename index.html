@@ -3823,7 +3823,7 @@
       display: block !important;
       flex: 1 1 auto;
       min-width: 0;
-      height: 304px;
+      height: 330px;
       padding: 12px 0;
       perspective: 1350px;
       -webkit-perspective: 1350px;
@@ -3839,8 +3839,8 @@
       left: 50%;
       top: 50%;
       width: var(--card-w, min(148px, calc(46% - 8px))) !important;
-      height: 238px;
-      min-height: 238px;
+      height: 272px;
+      min-height: 272px;
       padding: 0;
       border: 0;
       background: transparent;
@@ -3856,7 +3856,7 @@
       position: relative;
       width: 100%;
       height: 100%;
-      min-height: 238px;
+      min-height: 272px;
       transform-style: preserve-3d;
       -webkit-transform-style: preserve-3d;
       transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
@@ -3928,7 +3928,7 @@
     .setup-card-parade-window {
       position: relative;
       width: 100%;
-      height: 104px;
+      height: 92px;
       flex-shrink: 0;
       border-radius: 0.75rem;
       background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.56) 76%, rgba(30, 41, 59, 0.88) 76%, rgba(2, 6, 23, 0.92) 100%);
@@ -3964,7 +3964,7 @@
     .setup-card-themed-wordmark {
       flex: 1 1 auto;
       width: 100%;
-      min-height: 44px;
+      min-height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3974,7 +3974,7 @@
     .setup-card-themed-wordmark svg {
       width: 100%;
       height: 100%;
-      max-height: 54px;
+      max-height: 44px;
       display: block;
       filter: drop-shadow(0 3px 6px rgba(2, 6, 23, 0.65));
     }
@@ -11292,6 +11292,39 @@
         <button type="button" id="droparoo-leave-btn" onclick="leaveDroparooChillGame()" class="btn-3d-metallic-red flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
           <i class="fa-solid fa-door-open"></i>
           <span>Leave Game</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ballaroo! 3-Ball Chill Complete Modal -->
+  <div id="ballaroo-chill-over-modal" style="z-index: 76;" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4">
+    <div class="absolute inset-0 bg-slate-950/85 backdrop-blur-md"></div>
+    <div style="max-height: 88dvh;" class="relative w-full max-w-md bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-amber-400/80 rounded-3xl p-5 shadow-[0_0_50px_rgba(251,191,36,0.35)] z-10 text-center text-white space-y-4 overflow-y-auto custom-scroll">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-300/60 text-amber-200 text-[11px] font-black uppercase tracking-widest">
+        <span>🎱 3-Ball Chill Complete!</span>
+      </div>
+      <h3 class="text-xl sm:text-2xl font-black tracking-tight text-amber-300">
+        Great Pinball Run!
+      </h3>
+      <div class="grid grid-cols-2 gap-2 p-3 rounded-2xl bg-slate-950/80 border border-cyan-400/40 text-center">
+        <div>
+          <div class="text-[10px] font-black uppercase text-slate-400">Your Score</div>
+          <div id="ballaroo-chill-over-score" class="text-base sm:text-lg font-black text-cyan-300">0</div>
+        </div>
+        <div>
+          <div class="text-[10px] font-black uppercase text-slate-400">High Score</div>
+          <div id="ballaroo-chill-over-high" class="text-base sm:text-lg font-black text-amber-300">0</div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <button type="button" id="ballaroo-chill-restart-btn" onclick="restartBallarooChillSet()" class="btn-3d-metallic-emerald flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+          <i class="fa-solid fa-rotate-right"></i>
+          <span>Start New 3-Ball Set</span>
+        </button>
+        <button type="button" id="ballaroo-chill-setup-btn" onclick="closeBallarooChillOverModal(); if(typeof openGameDetailModal==='function') openGameDetailModal('ballaroo', false);" class="btn-3d-metallic-blue flex-1 min-h-[48px] px-4 py-2.5 rounded-2xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none">
+          <i class="fa-solid fa-gear"></i>
+          <span>Setup / New Game</span>
         </button>
       </div>
     </div>
@@ -20749,11 +20782,17 @@
       var centerIdx = ((hubCarouselIdx % n) + n) % n;
       var stepDeg = 360 / n;
       var firstCard = document.getElementById(SETUP_GAME_CARD_MAP[HUB_CAROUSEL_KEYS[0]]);
+      var isMobileDrum = stageW < 480;
+      var isWideDesktopDrum = stageW >= 820;
       var targetCardW = (stageW < 420) ? 132 : ((stageW < 640) ? 148 : Math.min(220, Math.max(185, Math.round(stageW * 0.25))));
       stage.style.setProperty("--card-w", targetCardW + "px");
       var cardW = targetCardW;
       var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
-      var radius = Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf)));
+      var radius = isMobileDrum
+        ? Math.max(152, Math.round((stageW - 14) * 0.48))
+        : (isWideDesktopDrum
+            ? Math.max(460, Math.round((stageW - 16) * 0.56))
+            : Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf))));
       stage.style.setProperty("--drum-radius", radius + "px");
       stage.style.setProperty("--fliposel-ring-w", Math.min(stageW - 6, Math.round(radius * 2)) + "px");
       for (var i = 0; i < n; i++) {
@@ -20764,16 +20803,18 @@
         var diff = i - centerIdx;
         if (diff > n / 2) diff -= n;
         if (diff < -n / 2) diff += n;
-        var angleDeg = diff * stepDeg;
+        var angleDeg = isMobileDrum
+          ? (diff === 0 ? 0 : (diff * Math.min(54, stepDeg * 1.52)))
+          : (isWideDesktopDrum ? (diff * stepDeg * 0.58) : (diff * stepDeg));
         var rad = (angleDeg * Math.PI) / 180;
         var cosRad = Math.cos(rad);
         var sinRad = Math.sin(rad);
         var cosFactor = (cosRad + 1) * 0.5;
-        var tx = sinRad * radius;
-        var tz = (cosRad - 1) * radius;
+        var tx = sinRad * radius * (isWideDesktopDrum ? 1.12 : 1);
+        var tz = (cosRad - 1) * radius * (isWideDesktopDrum ? 0.65 : 1);
         var tyOff = (cosRad - 1) * 2;
         var isCenter = (i === centerIdx);
-        var isFrontVisible = cosRad > 0.12;
+        var isFrontVisible = isMobileDrum ? (Math.abs(diff) <= 1) : (isWideDesktopDrum ? (Math.abs(diff) <= 3) : (cosRad > 0.12));
         if (!isCenter && card.classList.contains("is-flipped")) {
           card.classList.remove("is-flipped");
         }
@@ -21192,6 +21233,7 @@
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
         "ballaroo-portrait-modal",
+        "ballaroo-chill-over-modal",
         "droparoo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
@@ -22329,10 +22371,13 @@
           openUniversalPassPlayModal("truearoo");
         }
       } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof closeBallarooChillOverModal === "function") closeBallarooChillOverModal();
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("ballaroo");
-        } else if (gameState.enabled && typeof triggerBallarooCardFlip === "function") {
-          triggerBallarooCardFlip();
+        } else {
+          if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
+          if (typeof startBallarooLoop === "function") startBallarooLoop();
+          if (typeof triggerBallarooCardFlip === "function") triggerBallarooCardFlip();
         }
       } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -33784,12 +33829,12 @@
       droparooState.scrollSpeed = (r === 1) ? 14 : (22 + diff * 34); // slower Level 1 scroll to help learn; gradual speed increase across 100 rounds
       droparooState.powerups = { speed: 0, shield: 0, rocket: 0, freeze: 0, magnet: 0, freezeGun: 0, freezeGunCooldown: 0 };
       droparooState.stacy = null;
-      droparooState.stacyNextSpawnDist = Math.max(22, 42 - Math.round(diff * 18));
+      droparooState.stacyNextSpawnDist = (r === 1) ? 999999 : Math.max(22, 42 - Math.round(diff * 18));
 
       // Vary START platform across levels (Left, Middle, Right) with a clear 1-block jump gap!
       var startPosMode = (r - 1) % 3; // 0: Left, 1: Middle, 2: Right
       var startX = (startPosMode === 0) ? 16 : (startPosMode === 1 ? 172 : (DROPAROO_CW - 102));
-      var startW = 86;
+      var startW = (r === 1) ? 92 : 86;
       droparooState.solidLedges.push({
         x: startX, y: 528, w: startW, h: 18, isStart: true, label: "START"
       });
@@ -33873,8 +33918,10 @@
             cx = slotX;
           }
 
-          // Random vertical moving card (+/- 1 level) with danger spikes on bottom!
-          var isMover = (!isBreakable && !isPortal && t >= 1 && t < tierCount - 1 && ci === 2 && rng() < 0.36);
+          // Random vertical moving card (+/- 1 level) with danger spikes on bottom (disabled on Level 1 rows 1-5)!
+          var moverRoll = rng();
+          var minMoverTier = (r === 1) ? 5 : 1;
+          var isMover = (!isBreakable && !isPortal && t >= minMoverTier && t < tierCount - 1 && ci === 2 && moverRoll < 0.36);
           var baseY = tierY - ci * 2.2;
           var cTimer = tierBaseTimer + ci * cardStepDelay;
           if (kind === "fire") cTimer = Math.max(1.9, cTimer * 0.85);
@@ -34540,8 +34587,10 @@
           }
         }
 
-        // Spawn Stacy occasionally during climb
-        if (!droparooState.stacy && droparooState.distanceMeters >= droparooState.stacyNextSpawnDist) {
+        // Spawn Stacy occasionally during climb (never on Round 1!)
+        var stCurP = (droparooState.players && droparooState.players[droparooState.currentTurnIdx]) || null;
+        var stRound = gameState.enabled ? (stCurP ? (stCurP.round || 1) : (gameState.currentRound || 1)) : (droparooState.chillRound || 1);
+        if (stRound > 1 && !droparooState.stacy && droparooState.distanceMeters >= droparooState.stacyNextSpawnDist) {
           droparooState.stacyNextSpawnDist += 34;
           var spawnOnHouse = droparooState.house && (p.y < droparooState.house.y + 180);
           var stSpawnY = spawnOnHouse ? (droparooState.house.y + 92) : (p.y - 75);
@@ -36297,10 +36346,17 @@
       if (evt && evt.preventDefault) {
         try { evt.preventDefault(); } catch (e) {}
       }
+      // Prevent double-firing on iPad/Android when PointerEvent + TouchEvent both fire
+      if (typeof window !== "undefined" && window.PointerEvent && evt && evt.type && evt.type.indexOf("touch") === 0) return;
       var pad = document.getElementById("droparoo-joystick-pad");
       var knob = document.getElementById("droparoo-joystick-knob");
+      var pid = (evt && evt.pointerId !== undefined) ? evt.pointerId : null;
       if (mode === "end") {
+        if (pid !== null && droparooState.joystickPointerId !== undefined && droparooState.joystickPointerId !== null && pid !== droparooState.joystickPointerId) return;
         droparooState.joystickActive = false;
+        droparooState.joystickPointerId = null;
+        droparooState.joystickOriginX = null;
+        droparooState.joystickOriginY = null;
         droparooState.joystickX = 0;
         droparooState.joystickY = 0;
         droparooState.joystickUpLatched = false;
@@ -36310,27 +36366,35 @@
         }
         return;
       }
-      if (mode === "move" && !droparooState.joystickActive) return;
+      if (mode === "move") {
+        if (!droparooState.joystickActive) return;
+        if (pid !== null && droparooState.joystickPointerId !== undefined && droparooState.joystickPointerId !== null && pid !== droparooState.joystickPointerId) return;
+      }
+      var pt = (evt && evt.touches && evt.touches.length > 0) ? evt.touches[0] : ((evt && evt.changedTouches && evt.changedTouches.length > 0) ? evt.changedTouches[0] : evt);
+      if (!pt || typeof pt.clientX !== "number") return;
       if (mode === "down") {
+        if (droparooState.joystickActive && droparooState.joystickPointerId !== null && pid !== null && pid !== droparooState.joystickPointerId) return;
         droparooState.joystickActive = true;
-        if (pad && evt && evt.pointerId !== undefined && pad.setPointerCapture) {
-          try { pad.setPointerCapture(evt.pointerId); } catch (e) {}
+        droparooState.joystickPointerId = pid;
+        // Anchor neutral center at the initial thumb touch point so it never drifts on contact!
+        droparooState.joystickOriginX = pt.clientX;
+        droparooState.joystickOriginY = pt.clientY;
+        if (pad && pid !== null && pad.setPointerCapture) {
+          try { pad.setPointerCapture(pid); } catch (e) {}
         }
         if (knob) knob.style.transition = "none";
       }
       if (!pad) return;
-      var pt = (evt && evt.touches && evt.touches.length > 0) ? evt.touches[0] : ((evt && evt.changedTouches && evt.changedTouches.length > 0) ? evt.changedTouches[0] : evt);
-      if (!pt || typeof pt.clientX !== "number") return;
       var rect = pad.getBoundingClientRect();
-      var cx = rect.left + rect.width * 0.5;
-      var cy = rect.top + rect.height * 0.5;
-      // Snappy 30px thumb throw for 100% speed, while knob visually glides across the pad
-      var steerMaxX = 30;
-      var steerMaxY = 22;
+      var cx = (typeof droparooState.joystickOriginX === "number") ? droparooState.joystickOriginX : (rect.left + rect.width * 0.5);
+      var cy = (typeof droparooState.joystickOriginY === "number") ? droparooState.joystickOriginY : (rect.top + rect.height * 0.5);
+      // Smooth 36px thumb throw with 6px deadzone from initial touch point
+      var steerMaxX = 36;
+      var steerMaxY = 26;
       var rawDx = Math.max(-1, Math.min(1, (pt.clientX - cx) / steerMaxX));
       var rawDy = Math.max(-1, Math.min(1, (pt.clientY - cy) / steerMaxY));
       var absDx = Math.abs(rawDx);
-      droparooState.joystickX = (absDx > 0.08) ? ((rawDx > 0 ? 1 : -1) * Math.min(1, Math.pow(absDx, 0.72) * 1.1)) : 0;
+      droparooState.joystickX = (absDx > 0.16) ? ((rawDx > 0 ? 1 : -1) * Math.min(1, Math.pow((absDx - 0.16) / 0.84, 0.85))) : 0;
       droparooState.joystickY = rawDy;
       // Joystick up/down looks up or ducks/squats — does NOT trigger jump on mobile!
       droparooState.joystickUpLatched = false;
@@ -36989,6 +37053,21 @@
       ballarooState.ball = { x: 378, y: 657, vx: 0, vy: 0, rot: 0, inShooterLane: true, spin: 0 };
     }
 
+    function closeBallarooChillOverModal() {
+      var m = document.getElementById("ballaroo-chill-over-modal");
+      if (m) m.classList.add("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function restartBallarooChillSet() {
+      closeBallarooChillOverModal();
+      ballarooState.chillBallsLeft = ballarooState.chillBallsTotal || 3;
+      initBallarooRound(true);
+      if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
+      if (typeof startBallarooLoop === "function") startBallarooLoop();
+      if (typeof triggerBallarooCardFlip === "function") triggerBallarooCardFlip();
+    }
+
     function initBallarooRound(fromNewGame) {
       ballarooState.players = buildBallarooPlayersRoster();
       if (fromNewGame) {
@@ -37228,10 +37307,17 @@
           ballarooState.fanfareBanner = { text: msg, sub: "Score: " + sessionPts.toLocaleString() + " • Best: " + (Number(ballarooState.highScore) || 0).toLocaleString(), color: "#38bdf8", timer: 2.3 };
           ballarooState.popups.push({ x: BALLAROO_CW / 2, y: 420, text: msg, color: "#7dd3fc", life: 1.6, vy: -34 });
         } else {
-          ballarooState.chillBallsLeft = ballarooState.chillBallsTotal || 3;
-          resetBallarooBallForTurn(false);
-          ballarooState.fanfareBanner = { text: "🏆 3-BALL CHILL OVER!", sub: "Score: " + sessionPts.toLocaleString() + " • High: " + (Number(ballarooState.highScore) || 0).toLocaleString(), color: "#fde047", timer: 3.2 };
-          ballarooState.popups.push({ x: BALLAROO_CW / 2, y: 410, text: "🎱 NEW 3-BALL SET READY!", color: "#fde047", life: 1.8, vy: -32 });
+          ballarooState.phase = "chill_over";
+          stopBallarooLoop();
+          updateBallarooHudUI();
+          var bScoreEl = document.getElementById("ballaroo-chill-over-score");
+          var bHighEl = document.getElementById("ballaroo-chill-over-high");
+          var bModal = document.getElementById("ballaroo-chill-over-modal");
+          if (bScoreEl) bScoreEl.textContent = sessionPts.toLocaleString();
+          if (bHighEl) bHighEl.textContent = (Number(ballarooState.highScore) || 0).toLocaleString();
+          if (bModal) bModal.classList.remove("hidden");
+          if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+          return;
         }
         updateBallarooHudUI();
         return;
@@ -48046,27 +48132,35 @@
       var stageW = stage.clientWidth || 520;
       var centerIdx = ((welcomeGameCarouselIdx % n) + n) % n;
       var stepDeg = 360 / n;
+      var isMobileDrum = stageW < 480;
+      var isWideDesktopDrum = stageW >= 820;
       var targetCardW = (stageW < 420) ? 132 : ((stageW < 640) ? 148 : Math.min(220, Math.max(185, Math.round(stageW * 0.25))));
       stage.style.setProperty("--card-w", targetCardW + "px");
       var cardW = targetCardW;
       var tanHalf = Math.tan(Math.PI / Math.max(n, 6)) || 0.29;
-      var radius = Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf)));
+      var radius = isMobileDrum
+        ? Math.max(152, Math.round((stageW - 14) * 0.48))
+        : (isWideDesktopDrum
+            ? Math.max(460, Math.round((stageW - 16) * 0.56))
+            : Math.max(220, Math.round((cardW * 1.06) / (2 * tanHalf))));
       stage.style.setProperty("--drum-radius", radius + "px");
       stage.style.setProperty("--fliposel-ring-w", Math.min(stageW - 6, Math.round(radius * 2)) + "px");
       for (var i = 0; i < n; i++) {
         var diff = i - centerIdx;
         if (diff > n / 2) diff -= n;
         if (diff < -n / 2) diff += n;
-        var angleDeg = diff * stepDeg;
+        var angleDeg = isMobileDrum
+          ? (diff === 0 ? 0 : (diff * Math.min(54, stepDeg * 1.52)))
+          : (isWideDesktopDrum ? (diff * stepDeg * 0.58) : (diff * stepDeg));
         var rad = (angleDeg * Math.PI) / 180;
         var cosRad = Math.cos(rad);
         var sinRad = Math.sin(rad);
         var cosFactor = (cosRad + 1) * 0.5;
-        var tx = sinRad * radius;
-        var tz = (cosRad - 1) * radius;
+        var tx = sinRad * radius * (isWideDesktopDrum ? 1.12 : 1);
+        var tz = (cosRad - 1) * radius * (isWideDesktopDrum ? 0.65 : 1);
         var tyOff = (cosRad - 1) * 2;
         var isCenter = (i === centerIdx);
-        var isFrontVisible = cosRad > 0.12;
+        var isFrontVisible = isMobileDrum ? (Math.abs(diff) <= 1) : (isWideDesktopDrum ? (Math.abs(diff) <= 3) : (cosRad > 0.12));
         if (!isCenter && cards[i].classList.contains("is-flipped")) {
           cards[i].classList.remove("is-flipped");
         }
@@ -56697,10 +56791,13 @@
           openUniversalPassPlayModal("droparoo");
         }
       } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
+        if (typeof closeBallarooChillOverModal === "function") closeBallarooChillOverModal();
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("ballaroo");
-        } else if (gameState.enabled && typeof triggerBallarooCardFlip === "function") {
-          triggerBallarooCardFlip();
+        } else {
+          if (typeof bindBallarooCanvasInput === "function") bindBallarooCanvasInput();
+          if (typeof startBallarooLoop === "function") startBallarooLoop();
+          if (typeof triggerBallarooCardFlip === "function") triggerBallarooCardFlip();
         }
       } else if (bkActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
@@ -58023,6 +58120,7 @@
         "truearoo-portrait-modal",
         "baskaroo-portrait-modal",
         "ballaroo-portrait-modal",
+        "ballaroo-chill-over-modal",
         "droparoo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
