@@ -33843,10 +33843,30 @@
       droparooState.phase = "ready";
       droparooState.pitReactTimer = 0;
       droparooState.portalAnim = null;
-      droparooState.scrollSpeed = (r === 1) ? 14 : (22 + diff * 34); // slower Level 1 scroll to help learn; gradual speed increase across 100 rounds
+      droparooState.scrollSpeed = (r === 1) ? 10 : (17 + diff * 30); // slowed scroll pace (~1s+ extra climb room); gradual increase across 100 rounds
       droparooState.powerups = { speed: 0, shield: 0, rocket: 0, freeze: 0, magnet: 0, freezeGun: 0, freezeGunCooldown: 0 };
       droparooState.stacy = null;
       droparooState.stacyNextSpawnDist = (r === 1) ? 999999 : Math.max(22, 42 - Math.round(diff * 18));
+      var zippySeenBefore = false;
+      try { zippySeenBefore = (localStorage.getItem("nellieb_droparoo_zippy_seen") === "1"); } catch (e) {}
+      if (r === 1 && (!zippySeenBefore || droparooState.zippyForceShow)) {
+        droparooState.zippy = {
+          active: true,
+          stage: "start",
+          x: 152,
+          y: 486,
+          targetX: 152,
+          targetY: 486,
+          text: "Hey! I'm Zippy! Jump to that platform & follow me!",
+          seenTips: {}
+        };
+      } else {
+        droparooState.zippy = null;
+      }
+      var _zBtn = document.getElementById("droparoo-zippy-btn");
+      if (_zBtn) {
+        _zBtn.textContent = (droparooState.zippy && droparooState.zippy.active) ? "⚡ Hide Zippy" : "⚡ Zippy";
+      }
 
       // Vary START platform across levels (Left, Middle, Right) with a clear 1-block jump gap!
       var startPosMode = (r - 1) % 3; // 0: Left, 1: Middle, 2: Right
@@ -33901,7 +33921,7 @@
           : ((r === 1 && t === 1) ? 22 : ((t === 1 && startPosMode === 0) ? 118 : ((t === 1 && startPosMode === 2) ? 88 : ((t === 1 && startPosMode === 1) ? 88 : (dir === 1 ? 88 : 22)))));
         var tierProg = t / Math.max(1, tierCount - 1);
         var lvl1BonusSec = (r === 1) ? 1.0 : 0;
-        var tierBaseTimer = 2.6 + lvl1BonusSec + t * (rowHeadStart - tierProg * 0.4);
+        var tierBaseTimer = 3.35 + lvl1BonusSec + t * (rowHeadStart - tierProg * 0.4);
 
         for (var ci = 0; ci < cardCount; ci++) {
           var slotIdx = (dir === 1) ? ci : (cardCount - 1 - ci);
@@ -34182,6 +34202,11 @@
         droparooState.turnScore += rescueBonus;
         droparooState.lives = (Number(droparooState.lives) || 0) + 1;
         if (curP) curP.lives = droparooState.lives;
+        if (rNum === 1) {
+          try { localStorage.setItem("nellieb_droparoo_zippy_seen", "1"); } catch (e) {}
+          droparooState.zippyForceShow = false;
+          droparooState.zippy = null;
+        }
       } else {
         droparooState.lives = Math.max(0, (Number(droparooState.lives) || 0) - 1);
         if (curP) curP.lives = droparooState.lives;
@@ -34308,6 +34333,32 @@
     function stepDroparooPhysics(dt) {
       var _upp = document.getElementById("universal-pass-play-modal");
       if (_upp && !_upp.classList.contains("hidden")) return;
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        // Online Spectator Mode: smoothly watch the active player's live climb, scroll & Stacy chase!
+        droparooState.animTime += dt;
+        if (droparooState.remoteTarget) {
+          var rt = droparooState.remoteTarget;
+          var rp = droparooState.player;
+          rp.x += (rt.x - rp.x) * Math.min(1, dt * 14);
+          rp.y += (rt.y - rp.y) * Math.min(1, dt * 14);
+          rp.facing = rt.facing || rp.facing;
+          droparooState.scrollY += (rt.scrollY - droparooState.scrollY) * Math.min(1, dt * 12);
+          droparooState.distanceMeters = Number(rt.dist) || 0;
+          droparooState.turnScore = Number(rt.score) || 0;
+          if (typeof rt.stacyX === "number" && rt.stacyX >= 0) {
+            if (!droparooState.stacy) {
+              droparooState.stacy = { x: rt.stacyX, y: rt.stacyY, maxY: rt.stacyY, w: 28, h: 34, vx: 0, vy: 0, flattenedTimer: 0, frozenTimer: 0, hopTimer: 0.6 };
+            } else {
+              droparooState.stacy.x += (rt.stacyX - droparooState.stacy.x) * Math.min(1, dt * 12);
+              droparooState.stacy.y += (rt.stacyY - droparooState.stacy.y) * Math.min(1, dt * 12);
+            }
+          } else {
+            droparooState.stacy = null;
+          }
+          if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
+        }
+        return;
+      }
       droparooState.animTime += dt;
       if (droparooState.phase === "pit_react") {
         droparooState.pitReactTimer -= dt;
@@ -34755,7 +34806,7 @@
       if (prevStandingCard && prevStandingCard !== p.standingCard && !prevStandingCard.fallen && !prevStandingCard.noBreak) {
         var curDropP = (droparooState.players && droparooState.players[droparooState.currentTurnIdx]) || null;
         var curDropRound = gameState.enabled ? (curDropP ? (curDropP.round || 1) : (gameState.currentRound || 1)) : (droparooState.chillRound || 1);
-        var stepOffDelay = (curDropRound <= 10) ? 0.5 : 0.14;
+        var stepOffDelay = (curDropRound <= 10) ? 1.25 : 0.89;
         prevStandingCard.timer = Math.min(prevStandingCard.timer, stepOffDelay);
         prevStandingCard.warning = true;
       }
@@ -34975,6 +35026,56 @@
         }
       }
 
+      // Zippy (Ziparoo) Round 1 Live Helper Choreography
+      if (droparooState.zippy && droparooState.zippy.active) {
+        var zp = droparooState.zippy;
+        if (pw.shield > 0 && !zp.seenTips.bubble) {
+          zp.seenTips.bubble = true;
+          zp.stage = "bubble";
+          zp.targetX = Math.max(70, Math.min(DROPAROO_CW - 70, p.x + 65));
+          zp.targetY = p.y - 38;
+          zp.text = "Bubble perk! Steer & float up 2 levels, but hurry: bubbles have a timer too!";
+        } else if (pw.freezeGun > 0 && !zp.seenTips.gun) {
+          zp.seenTips.gun = true;
+          zp.stage = "freeze_gun";
+          zp.targetX = Math.max(70, Math.min(DROPAROO_CW - 70, p.x + 60));
+          zp.targetY = p.y - 38;
+          zp.text = "Freeze Gun! In Round 2+, it shoots frost balls to freeze Stacy for 3s!";
+        } else if (droparooState.house && p.y <= droparooState.house.y + 185 && !zp.seenTips.house) {
+          zp.seenTips.house = true;
+          zp.stage = "house";
+          zp.targetX = DROPAROO_CW * 0.5;
+          zp.targetY = droparooState.house.roofY - 34;
+          zp.text = "Almost there! Jump on the weak roof spot to break in & save the crew!";
+        } else if (!zp.seenTips.hazards && p.y <= 220) {
+          zp.seenTips.hazards = true;
+          zp.stage = "hazards";
+          zp.targetX = (p.x < DROPAROO_CW * 0.5) ? (p.x + 85) : (p.x - 85);
+          zp.targetY = p.y - 36;
+          zp.text = "Fire scorches & drops fast, Ice is slippery, and moving blocks have bottom spikes!";
+        } else if (!zp.seenTips.bubble && p.y <= 320) {
+          zp.seenTips.bubble = true;
+          zp.stage = "bubble";
+          zp.targetX = (p.x < DROPAROO_CW * 0.5) ? (p.x + 80) : (p.x - 80);
+          zp.targetY = p.y - 36;
+          zp.text = "Grab Bubble perks to float & steer up 2 levels. Hurry: bubbles have a timer too!";
+        } else if (!zp.seenTips.gun && p.y <= 410) {
+          zp.seenTips.gun = true;
+          zp.stage = "freeze_gun";
+          zp.targetX = 215;
+          zp.targetY = p.y - 36;
+          zp.text = "Grab the Freeze Gun! In Round 2+, it fires frost balls to freeze Stacy!";
+        } else if (!zp.seenTips.first_block && droparooState.started && p.standingCard) {
+          zp.seenTips.first_block = true;
+          zp.stage = "first_block";
+          zp.targetX = 388;
+          zp.targetY = 464;
+          zp.text = "Safe while standing! Jump or leave a block & a timer starts so it drops behind you!";
+        }
+        zp.x += (zp.targetX - zp.x) * Math.min(1, dt * 4.5);
+        zp.y += (zp.targetY - zp.y) * Math.min(1, dt * 4.5);
+      }
+
       // Elemental Pit Reaction Check (Lava Ouch, Ocean Splash, Arctic Freeze, Jungle Slime, Cyber Zap, Candy Sploosh!)
       if (p.y + p.h + droparooState.scrollY >= DROPAROO_FIRE_Y + 6) {
         var elTheme = droparooState.theme || "volcano";
@@ -35010,7 +35111,19 @@
           });
         }
         droparooState.popups.push({ x: p.x + p.w * 0.5, y: Math.min(DROPAROO_FIRE_Y - 22, p.y + droparooState.scrollY - 14), text: elMsg, color: elCol, life: 0.92, vy: -24 });
+        if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof scheduleOnlineRoomSync === "function") {
+          scheduleOnlineRoomSync("droparooPitReact");
+        }
         return;
+      }
+
+      // Live online spectator stream (~160ms throttle while active player climbs)
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+        var nowLiveMs = Date.now();
+        if (!droparooState._lastLiveSyncTs || (nowLiveMs - droparooState._lastLiveSyncTs) >= 160) {
+          droparooState._lastLiveSyncTs = nowLiveMs;
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooLive");
+        }
       }
 
       updateDroparooHudUI();
@@ -36044,6 +36157,126 @@
         ctx.restore();
       }
 
+      // 9b. Zippy (Ziparoo) Round 1 Live Helper Character & Speech Bubble
+      if (droparooState.zippy && droparooState.zippy.active) {
+        var zp = droparooState.zippy;
+        var zx = zp.x;
+        var zy = Math.max(46, Math.min(DROPAROO_FIRE_Y - 26, zp.y + sy + Math.sin(t * 4.2) * 4));
+        ctx.save();
+        // Hover thruster glow
+        var zGlow = ctx.createRadialGradient(zx, zy + 18, 2, zx, zy + 18, 16);
+        zGlow.addColorStop(0, "rgba(56, 189, 248, 0.7)");
+        zGlow.addColorStop(1, "rgba(56, 189, 248, 0)");
+        ctx.fillStyle = zGlow;
+        ctx.beginPath();
+        ctx.arc(zx, zy + 18, 16, 0, Math.PI * 2);
+        ctx.fill();
+        // Waving right arm
+        var waveAng = -0.7 + Math.sin(t * 10) * 0.45;
+        ctx.save();
+        ctx.translate(zx + 11, zy + 2);
+        ctx.rotate(waveAng);
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(10, -8);
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(11, -9, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        // Left arm
+        ctx.strokeStyle = "#7dd3fc";
+        ctx.lineWidth = 4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(zx - 11, zy + 2);
+        ctx.lineTo(zx - 17, zy + 8);
+        ctx.stroke();
+        // Body
+        ctx.fillStyle = "#0284c7";
+        ctx.strokeStyle = "#bae6fd";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.roundRect(zx - 10, zy - 2, 20, 17, 6);
+        ctx.fill();
+        ctx.stroke();
+        // Head + visor
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.roundRect(zx - 12, zy - 19, 24, 17, 7);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(zx - 4.5, zy - 11, 2.3, 0, Math.PI * 2);
+        ctx.arc(zx + 4.5, zy - 11, 2.3, 0, Math.PI * 2);
+        ctx.fill();
+        // Antenna bolt
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(zx, zy - 19);
+        ctx.lineTo(zx, zy - 25);
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.arc(zx, zy - 26, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Wrapped Speech Bubble (clamped inside canvas!)
+        var msgText = String(zp.text || "");
+        ctx.font = "800 10.5px system-ui, sans-serif";
+        var maxBubbleW = 194;
+        var words = msgText.split(" ");
+        var lines = [];
+        var curLine = "";
+        for (var wi = 0; wi < words.length; wi++) {
+          var testLine = curLine ? (curLine + " " + words[wi]) : words[wi];
+          if (ctx.measureText(testLine).width > maxBubbleW - 16 && curLine) {
+            lines.push(curLine);
+            curLine = words[wi];
+          } else {
+            curLine = testLine;
+          }
+        }
+        if (curLine) lines.push(curLine);
+        var bW = 0;
+        for (var li = 0; li < lines.length; li++) {
+          bW = Math.max(bW, ctx.measureText(lines[li]).width + 18);
+        }
+        bW = Math.max(110, Math.min(maxBubbleW, bW));
+        var bH = lines.length * 13 + 12;
+        var bX = Math.max(8, Math.min(DROPAROO_CW - bW - 8, zx - bW * 0.5));
+        var bY = Math.max(26, zy - 34 - bH);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(bX, bY, bW, bH, 10);
+        ctx.fill();
+        ctx.stroke();
+        // Bubble tail pointing to Zippy
+        var tailX = Math.max(bX + 14, Math.min(bX + bW - 14, zx));
+        ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
+        ctx.beginPath();
+        ctx.moveTo(tailX - 5, bY + bH - 1);
+        ctx.lineTo(tailX, bY + bH + 7);
+        ctx.lineTo(tailX + 5, bY + bH - 1);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#f8fafc";
+        ctx.textAlign = "left";
+        for (var lri = 0; lri < lines.length; lri++) {
+          ctx.fillText(lines[lri], bX + 9, bY + 15 + lri * 13);
+        }
+        ctx.restore();
+      }
+
       // 10. Frost Balls (fired by Freeze Gun!)
       droparooState.frostBalls.forEach(function(fb) {
         var fby = fb.y + sy;
@@ -36433,6 +36666,25 @@
       }
     }
 
+    function toggleDroparooZippy() {
+      if (droparooState.zippy && droparooState.zippy.active) {
+        droparooState.zippy = null;
+        droparooState.zippyForceShow = false;
+        try { localStorage.setItem("nellieb_droparoo_zippy_seen", "1"); } catch (e) {}
+      } else {
+        droparooState.zippyForceShow = true;
+        if (!gameState.enabled) {
+          droparooState.chillRound = 1;
+        }
+        buildDroparooRound(1);
+      }
+      var btn = document.getElementById("droparoo-zippy-btn");
+      if (btn) {
+        btn.textContent = (droparooState.zippy && droparooState.zippy.active) ? "⚡ Hide Zippy" : "⚡ Zippy";
+      }
+      if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+    }
+
     function toggleDroparooMute() {
       droparooState.muted = !droparooState.muted;
       try { localStorage.setItem("nellieb_droparoo_muted", droparooState.muted ? "1" : "0"); } catch (e) {}
@@ -36450,6 +36702,7 @@
       var rowFlexDir = droparooState.joystickRightHanded ? "row-reverse" : "row";
       var muteIcon = droparooState.muted ? "🔇" : "🔊";
       var muteTitle = droparooState.muted ? "Unmute Droparoo! Sounds" : "Mute Droparoo! Sounds";
+      var zippyLabel = (droparooState.zippy && droparooState.zippy.active) ? "⚡ Hide Zippy" : "⚡ Zippy";
       return '<div class="ballaroo-card-frame w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 border-2 border-cyan-400/50 shadow-[0_18px_48px_rgba(2,6,23,0.85)] p-2 sm:p-3 flex flex-col gap-2 text-white">' +
         '<div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 px-1">' +
           '<div class="flex items-center gap-1.5 flex-wrap">' +
@@ -36462,6 +36715,7 @@
           '<div class="flex items-center gap-1.5 flex-wrap">' +
             '<span id="droparoo-power-badge" class="px-2 py-1 rounded-xl bg-slate-900/85 border border-cyan-400/40 text-[10px] font-black text-cyan-200">Jump off START!</span>' +
             '<button type="button" id="droparoo-mute-btn" onclick="toggleDroparooMute();" title="' + muteTitle + '" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer select-none">' + muteIcon + '</button>' +
+            '<button type="button" id="droparoo-zippy-btn" onclick="toggleDroparooZippy();" title="Show or Hide Zippy Round 1 Helper" class="px-2.5 py-1.5 rounded-xl bg-cyan-900/80 hover:bg-cyan-800 border border-cyan-400/60 text-cyan-100 text-xs font-black shadow-md active:scale-95 cursor-pointer select-none">' + zippyLabel + '</button>' +
             '<button type="button" id="droparoo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'droparoo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer">⚙️ Setup</button>' +
             '<div id="droparoo-header-wordmark" style="width:126px;height:30px;" class="flex items-center justify-center shrink-0 pointer-events-none select-none overflow-hidden">' + droparooWordmark + '</div>' +
           '</div>' +
@@ -59413,6 +59667,18 @@
         droparooPhase: (typeof droparooState === "object" && droparooState.phase && droparooState.phase !== "pit_react") ? String(droparooState.phase) : "ready",
         droparooScore: (typeof droparooState === "object") ? (Number(droparooState.turnScore) || 0) : 0,
         droparooLives: (typeof droparooState === "object") ? (Number(droparooState.lives) || 0) : 3,
+        droparooLive: (activeKey === "droparoo" && typeof droparooState === "object" && droparooState.player)
+          ? {
+              x: Math.round(droparooState.player.x || 0),
+              y: Math.round(droparooState.player.y || 0),
+              facing: droparooState.player.facing || 1,
+              scrollY: Math.round(droparooState.scrollY || 0),
+              dist: Math.round(droparooState.distanceMeters || 0),
+              score: Math.round(droparooState.turnScore || 0),
+              stacyX: droparooState.stacy ? Math.round(droparooState.stacy.x || 0) : -1,
+              stacyY: droparooState.stacy ? Math.round(droparooState.stacy.y || 0) : -1
+            }
+          : null,
         droparooPlayersMeta: (typeof droparooState === "object" && Array.isArray(droparooState.players))
           ? droparooState.players.map(function(pl) {
               return { name: String(pl.name || ""), uid: String(pl.uid || ""), lives: Number(pl.lives) || 0, round: Number(pl.round) || 1, done: Boolean(pl.done) };
@@ -59737,6 +60003,7 @@
           gameState.truearooMode = (rk === "truearoo");
           gameState.baskarooMode = (rk === "baskaroo");
           gameState.ballarooMode = (rk === "ballaroo");
+          gameState.droparooMode = (rk === "droparoo");
           gameState.rickarooMode = (rk === "rickaroo");
           if (typeof lingoState === "object" && lingoState) {
             lingoState.enabled = (rk === "langafun");
@@ -59850,8 +60117,14 @@
             }
             if (prevDropTurn !== droparooState.currentTurnIdx && typeof buildDroparooRound === "function") {
               droparooState.turnScore = 0;
+              droparooState.remoteTarget = null;
               var syncDropRound = activeDropP ? (activeDropP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1));
               buildDroparooRound(syncDropRound);
+            }
+            if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn() && ts.droparooLive) {
+              droparooState.remoteTarget = ts.droparooLive;
+            } else if (typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+              droparooState.remoteTarget = null;
             }
             if (ts.droparooPhase && ts.droparooPhase !== "pit_react") {
               droparooState.phase = String(ts.droparooPhase);
