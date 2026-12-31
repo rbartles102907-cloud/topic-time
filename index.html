@@ -11853,12 +11853,27 @@
             <span id="online-role-badge" class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-[10px] font-black uppercase tracking-wider">Host</span>
             <span class="text-[11px] font-bold text-slate-300">Share this 4-letter code:</span>
           </div>
-          <div class="flex items-center justify-center gap-2.5">
+          <div class="flex items-center justify-center gap-2 flex-wrap">
             <span id="online-room-code-display" class="text-3xl font-black tracking-[0.25em] text-cyan-300 select-all">----</span>
             <button type="button" onclick="copyOnlineRoomCode()" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">
-              <i class="fa-solid fa-copy mr-1"></i>Copy
+              <i class="fa-solid fa-copy mr-1"></i>Copy Code
+            </button>
+            <button type="button" onclick="copyOnlineInviteLink()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer">
+              <i class="fa-solid fa-link mr-1"></i>Copy Link
             </button>
           </div>
+        </div>
+
+        <!-- Host-only Lobby Actions: Pick Game & Share Invite -->
+        <div id="online-host-lobby-actions" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="online-host-pick-game-btn" type="button" onclick="closeOnlineRoomModal(); if(typeof openScoresModal==='function') openScoresModal(false);" class="btn-3d-metallic-emerald min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-gamepad"></i>
+            <span>Pick Game &amp; Start</span>
+          </button>
+          <button id="online-host-share-link-btn" type="button" onclick="if(typeof openShareAppModal==='function') openShareAppModal();" class="btn-3d-metallic-amber min-h-[44px] px-3.5 py-2 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer select-none">
+            <i class="fa-solid fa-share-nodes"></i>
+            <span>Share Invite Link</span>
+          </button>
         </div>
 
         <div>
@@ -21926,6 +21941,7 @@
         if (scrollBox) scrollBox.scrollTop = 0;
         if (typeof maybeAutoStartZiparoo === "function") maybeAutoStartZiparoo("detail");
       });
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("hostLobbyDetail");
     }
 
     function closeGameDetailModal(returnToHub) {
@@ -23326,6 +23342,7 @@
         if (scrollBox) scrollBox.scrollTop = 0;
         if (typeof maybeAutoStartZiparoo === "function") maybeAutoStartZiparoo("hub");
       });
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("hostLobbyHub");
     }
 
     function onGameModeToggleCheckbox(checked) {
@@ -57458,7 +57475,8 @@
 
       var onlineStShare = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
       if (onlineStShare && onlineStShare.active && onlineStShare.roomCode) {
-        msg += " 🌐 We're playing together online right now! Tap Play Together and join with Room Code: " + onlineStShare.roomCode + "!";
+        shareUrl = "https://flipchatplay.com/?room=" + encodeURIComponent(onlineStShare.roomCode);
+        msg += " 🌐 Join my FlipChatPlay room (" + onlineStShare.roomCode + ") directly here!";
       }
 
       return {
@@ -57956,7 +57974,9 @@
         syncTimerDefaultForActiveMode();
         updateBombUI();
 
-        if (!localStorage.getItem("nellieb_tutorial_seen")) {
+        if (typeof applyInviteRoomFromUrl === "function" && applyInviteRoomFromUrl()) {
+          // Opened direct-join modal from ?room=CODE invite link
+        } else if (!localStorage.getItem("nellieb_tutorial_seen")) {
           toggleWelcomeTutorialModal(true);
         } else if (typeof isMazarooMultiPlayer === "function" && isMazarooMultiPlayer() && typeof openMazarooPassPlayModal === "function") {
           openMazarooPassPlayModal();
@@ -58825,6 +58845,10 @@
         btn.classList.toggle("play-together-wave", !Boolean(state.active));
       });
       if (typeof syncHostShareFlashUI === "function") syncHostShareFlashUI();
+      var hostActionsEl = document.getElementById("online-host-lobby-actions");
+      var backBtnEl = document.getElementById("online-room-back-btn");
+      if (hostActionsEl) hostActionsEl.classList.toggle("hidden", !(state.active && state.isHost));
+      if (backBtnEl) backBtnEl.classList.toggle("hidden", Boolean(state.active && !state.isHost));
       if (state.active) {
         if (setupView) setupView.classList.add("hidden");
         if (activeView) activeView.classList.remove("hidden");
@@ -58869,8 +58893,8 @@
         var lobbySubNote = document.getElementById("online-lobby-sub-note");
         if (lobbySubNote) {
           lobbySubNote.textContent = (state.active && !state.isHost)
-            ? "Active Lobby: Waiting for the Host to pick & start the game."
-            : "Any joined player can flip cards, start/reset the timer, and advance rounds.";
+            ? "Waiting in the room lobby with the Host — you'll automatically jump into whatever game the Host starts!"
+            : "Watch players join live below! When everyone is ready, tap Pick Game & Start.";
         }
         var lobbyStage = document.getElementById("online-nonhost-lobby-stage");
         var lobbyHostStatus = document.getElementById("online-lobby-host-status");
@@ -58885,9 +58909,17 @@
             }) || list[0] || { name: "Host", characterIdx: 0, outfitId: "casual" };
             var lobbySubEl = document.getElementById("online-lobby-parade-sub");
             if (lobbyHostStatus) {
-              lobbyHostStatus.textContent = state.isHost
-                ? ("Room Lobby (" + list.length + " / " + maxP + " Players Ready)")
-                : (String(hostRec.name || "Host") + " (Host) is choosing the game!");
+              var remoteHostLobby = (roomData && roomData.hostLobbyState) ? String(roomData.hostLobbyState) : "";
+              if (state.isHost) {
+                lobbyHostStatus.textContent = "Room Lobby (" + list.length + " / " + maxP + " Players Ready)";
+              } else if (remoteHostLobby === "picking") {
+                lobbyHostStatus.textContent = String(hostRec.name || "Host") + " (Host) is picking a game...";
+              } else if (remoteHostLobby.indexOf("setup:") === 0) {
+                var setupG = remoteHostLobby.slice(6).toUpperCase();
+                lobbyHostStatus.textContent = String(hostRec.name || "Host") + " (Host) is setting up " + setupG + "!";
+              } else {
+                lobbyHostStatus.textContent = String(hostRec.name || "Host") + " (Host) is in the lobby with you!";
+              }
             }
             if (lobbySubEl) {
               lobbySubEl.textContent = state.isHost
@@ -59290,6 +59322,7 @@
       } else if (typeof syncModalBodyScrollLock === "function") {
         syncModalBodyScrollLock();
       }
+      if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("hostLobbyClose");
     }
 
     function buildOnlineSyncPayload() {
@@ -59437,8 +59470,19 @@
         };
       }
 
+      var _orm = document.getElementById("online-room-modal");
+      var _sm = document.getElementById("scores-modal");
+      var _gdm = document.getElementById("game-detail-modal");
+      var hostLobbyState = "";
+      if (st.isHost) {
+        if (_orm && !_orm.classList.contains("hidden")) hostLobbyState = "lobby";
+        else if (_gdm && !_gdm.classList.contains("hidden")) hostLobbyState = "setup:" + ((typeof detailDraft === "object" && detailDraft && detailDraft.gameKey) ? detailDraft.gameKey : activeKey);
+        else if (_sm && !_sm.classList.contains("hidden")) hostLobbyState = "picking";
+      }
+
       return {
         activeGameKey: activeKey,
+        hostLobbyState: hostLobbyState,
         gameModeEnabled: Boolean(gameState && gameState.enabled),
         gameStartedAt: Number(st.lastGameLaunchAt) || 0,
         cardCountView: (typeof cardCountView === "number") ? cardCountView : 1,
@@ -59648,14 +59692,17 @@
         // 2. Sync active game mode & round number
         var roundChanged = false;
         var boardNeedsFullRerender = false;
+        var hostInLobbyNow = Boolean(roomData.hostLobbyState);
         var hasActivePlaySignal = Boolean(
-          (typeof roomData.gameStartedAt === "number" && roomData.gameStartedAt > (state.lastSeenGameStartedAt || 0)) ||
-          roomData.flipped === true ||
-          roomData.timerRunning === true ||
-          (roomData.spinaroo && (
-            (typeof roomData.spinaroo.activeCellIdx === "number" && roomData.spinaroo.activeCellIdx >= 0) ||
-            (Array.isArray(roomData.spinaroo.cells) && roomData.spinaroo.cells.some(function(c) { return c && c.ownerIdx >= 0; }))
-          ))
+          !hostInLobbyNow && (
+            (typeof roomData.gameStartedAt === "number" && roomData.gameStartedAt > (state.lastSeenGameStartedAt || 0)) ||
+            roomData.flipped === true ||
+            roomData.timerRunning === true ||
+            (roomData.spinaroo && (
+              (typeof roomData.spinaroo.activeCellIdx === "number" && roomData.spinaroo.activeCellIdx >= 0) ||
+              (Array.isArray(roomData.spinaroo.cells) && roomData.spinaroo.cells.some(function(c) { return c && c.ownerIdx >= 0; }))
+            ))
+          )
         );
         if (typeof roomData.gameStartedAt === "number" && roomData.gameStartedAt > (state.lastSeenGameStartedAt || 0)) {
           state.lastSeenGameStartedAt = roomData.gameStartedAt;
@@ -60197,6 +60244,8 @@
         preState.playersMap = {};
         preState.lastSyncedHash = "";
         preState.lastOnlineTurnPromptKey = "";
+        preState.lastGameLaunchAt = 0;
+        if (Array.isArray(cardRevealedStates)) cardRevealedStates[0] = false;
         if (typeof spinarooState === "object") {
           spinarooState.cells = [];
           spinarooState.players = [];
@@ -60242,9 +60291,8 @@
         state.needsInitialShareFlash = true;
         if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
         updateOnlineRoomUI({ players: state.playersMap, hostUid: res.uid });
-        if (typeof closeOnlineRoomModal === "function") closeOnlineRoomModal();
         if (typeof syncHostShareFlashUI === "function") syncHostShareFlashUI();
-        if (typeof showToast === "function") showToast("🌐 Hosted Online Room " + res.code + "! Tap Share to invite friends!", "success");
+        if (typeof showToast === "function") showToast("🌐 Room " + res.code + " open! Share the invite link & watch friends join!", "success");
       } catch (err) {
         setOnlineRoomError((err && err.message) ? err.message : "Could not host online room.");
       } finally {
@@ -60264,7 +60312,13 @@
       if (typedJoinNick) {
         try { localStorage.setItem("nellieb_online_self_name", typedJoinNick.slice(0, 24)); } catch (e) {}
       }
-      var selfIdentity = getLocalOnlineSelfIdentity(typedJoinNick || "Guest");
+      var welcomeNickEl = document.getElementById("welcome-player-name-input");
+      var welcomeTyped = welcomeNickEl ? welcomeNickEl.value.trim() : "";
+      var fallbackNick = typedJoinNick || welcomeTyped;
+      var selfIdentity = getLocalOnlineSelfIdentity(fallbackNick || "");
+      if (!fallbackNick && (!selfIdentity.name || selfIdentity.name === "Player 1")) {
+        selfIdentity.name = "Guest 1";
+      }
       var nickname = selfIdentity.name;
       var code = (codeInput && codeInput.value.trim().toUpperCase()) || "";
       var joinBtn = document.getElementById("online-join-btn");
@@ -60337,6 +60391,49 @@
           if (typeof showToast === "function") showToast("Copied room code: " + code, "success");
         }).catch(function() {});
       }
+    }
+
+    function copyOnlineInviteLink() {
+      var code = getOnlineRoomState().roomCode;
+      if (!code) return;
+      var link = "https://flipchatplay.com/?room=" + encodeURIComponent(code);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function() {
+          if (typeof showToast === "function") showToast("Copied invite link: " + link, "success");
+        }).catch(function() {});
+      }
+    }
+
+    function applyInviteRoomFromUrl() {
+      var urlRoomCode = "";
+      try {
+        var usp = new URLSearchParams(window.location.search || "");
+        urlRoomCode = String(usp.get("room") || usp.get("join") || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4);
+      } catch (e) {}
+      if (!urlRoomCode) return false;
+      if (window.__fcpInviteUrlApplied === urlRoomCode) return true;
+      window.__fcpInviteUrlApplied = urlRoomCode;
+      if (typeof openOnlineRoomModal === "function") {
+        openOnlineRoomModal();
+        if (typeof setOnlineRoomModeTab === "function") setOnlineRoomModeTab("join");
+        var joinCodeEl = document.getElementById("online-join-code-input");
+        if (joinCodeEl) joinCodeEl.value = urlRoomCode;
+        var joinNickEl = document.getElementById("online-nickname-input");
+        if (joinNickEl && !joinNickEl.value.trim()) {
+          var wNick = document.getElementById("welcome-player-name-input");
+          var wVal = wNick ? wNick.value.trim() : "";
+          var savedN = "";
+          try { savedN = String(localStorage.getItem("nellieb_online_self_name") || "").trim(); } catch (e) {}
+          joinNickEl.value = wVal || savedN || "Guest 1";
+        }
+      }
+      return true;
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", function() { applyInviteRoomFromUrl(); });
+    } else {
+      applyInviteRoomFromUrl();
     }
   </script>
   <script type="module" src="./firebase.js"></script>
