@@ -8257,6 +8257,72 @@
       object-fit: contain !important;
       margin: 0 auto !important;
     }
+    html.vp-game-fullscreen #app-top-header,
+    html.vp-game-fullscreen #collapsed-menu-restore-bar,
+    html.vp-game-fullscreen #global-ticker-container,
+    html.vp-game-fullscreen #top-controls-wrapper,
+    html.vp-game-fullscreen footer,
+    html.vp-game-fullscreen #bottom-ad-slot {
+      display: none !important;
+    }
+    html.vp-game-fullscreen main {
+      max-width: 100% !important;
+      padding: 4px 8px !important;
+      justify-content: center !important;
+    }
+    html.vp-game-fullscreen #topics-grid {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0 !important;
+    }
+    html.vp-spinaroo-fullscreen #spinaroo-top-meta-bar {
+      display: none !important;
+    }
+    html.vp-spinaroo-fullscreen #spinaroo-turn-banner {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      text-align: left !important;
+    }
+    html.vp-baskaroo-fullscreen .baskaroo-canvas-el {
+      max-height: calc(100dvh - 205px) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
+    html.vp-bouncaroo-fullscreen .bouncaroo-canvas-el {
+      max-height: calc(100dvh - 165px) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
+    html.vp-droparoo-fullscreen #droparoo-canvas-0 {
+      max-height: calc(100dvh - 175px) !important;
+      width: auto !important;
+      max-width: 100% !important;
+      margin: 0 auto !important;
+    }
+    @keyframes fullscreenHintPulse {
+      0%, 68%, 100% {
+        box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+        border-color: rgba(56, 189, 248, 0.5);
+        transform: scale(1);
+      }
+      80% {
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.85), 0 0 4px rgba(253, 224, 71, 0.65);
+        border-color: rgba(253, 224, 71, 0.95);
+        transform: scale(1.06);
+      }
+      90% {
+        box-shadow: 0 0 6px rgba(56, 189, 248, 0.45);
+        border-color: rgba(56, 189, 248, 0.75);
+        transform: scale(1.02);
+      }
+    }
+    [id$="-fullscreen-btn"][aria-pressed="false"] {
+      animation: fullscreenHintPulse 5.5s ease-in-out infinite;
+    }
     .rocketaroo-ctrl-tall {
       min-height: 82px;
       height: 82px;
@@ -23279,6 +23345,7 @@
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
+      if (typeof clearInactiveGameFullscreen === "function") clearInactiveGameFullscreen();
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
 
       if (rickActive) {
@@ -23769,6 +23836,7 @@
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
+      if (typeof clearInactiveGameFullscreen === "function") clearInactiveGameFullscreen();
       var lingoOn = isLingoModeActive();
       var activeRangeStr = lingoOn ? "10 - 100" : formatPointsRangeText();
       var gmRangeText = document.getElementById("gm-points-range-text");
@@ -30800,6 +30868,7 @@
             '<div class="flex items-center gap-1.5 shrink-0 ml-auto">' +
               (multiOn ? '<span class="bouncaroo-player-pill px-2 py-0.5 rounded-full bg-pink-500/25 border border-pink-300/65 text-pink-200 font-black text-[10px] uppercase tracking-wider whitespace-nowrap">👉 ' + escapeHtml(curP.name) + '</span>' : '') +
               '<span id="bouncaroo-status-pill" class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-300/60 text-cyan-200 text-[9.5px] font-black uppercase tracking-wider truncate max-w-[180px] sm:max-w-none">' + escapeHtml(statusText) + '</span>' +
+              '<button type="button" id="bouncaroo-fullscreen-btn" onclick="event.stopPropagation(); toggleGameFullscreen(\'bouncaroo\');" title="Full Screen Mode" aria-pressed="' + (isGameFullscreenActive('bouncaroo') ? 'true' : 'false') + '" class="px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/50 text-cyan-200 font-black text-xs cursor-pointer select-none">' + (isGameFullscreenActive('bouncaroo') ? '🗗' : '⛶') + '</button>' +
             '</div>' +
           '</div>' +
 
@@ -37251,6 +37320,7 @@
             '<button type="button" id="droparoo-mute-btn" onclick="toggleDroparooMute();" title="' + muteTitle + '" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer select-none">' + muteIcon + '</button>' +
             '<button type="button" id="droparoo-zippy-btn" onclick="toggleDroparooZippy();" title="Show or Hide Zippy Round 1 Helper" class="px-2.5 py-1.5 rounded-xl bg-cyan-900/80 hover:bg-cyan-800 border border-cyan-400/60 text-cyan-100 text-xs font-black shadow-md active:scale-95 cursor-pointer select-none">' + zippyLabel + '</button>' +
             '<button type="button" id="droparoo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'droparoo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 cursor-pointer">⚙️ Setup</button>' +
+            '<button type="button" id="droparoo-fullscreen-btn" onclick="toggleGameFullscreen(\'droparoo\');" title="Full Screen Mode" aria-pressed="' + (isGameFullscreenActive('droparoo') ? 'true' : 'false') + '" class="px-2.5 py-1.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/50 text-cyan-200 text-xs font-black shadow-md active:scale-95 cursor-pointer select-none">' + (isGameFullscreenActive('droparoo') ? '🗗' : '⛶') + '</button>' +
             '<div id="droparoo-header-wordmark" style="width:126px;height:30px;" class="flex items-center justify-center shrink-0 pointer-events-none select-none overflow-hidden">' + droparooWordmark + '</div>' +
           '</div>' +
         '</div>' +
@@ -38566,13 +38636,13 @@
           if (swSprite && swSprite.loaded) {
             ctx.save();
             ctx.scale(dir, 1);
-            ctx.drawImage(swSprite.img, -15, -34, 30, 34);
+            ctx.drawImage(swSprite.img, -22.5, -51, 45, 51);
             ctx.restore();
             // Clear astronaut bubble helmet over character head
-            ctx.fillStyle = sw.isStacy ? "rgba(244, 114, 182, 0.18)" : "rgba(186, 230, 253, 0.22)";
+            ctx.fillStyle = sw.isStacy ? "rgba(244, 114, 182, 0.08)" : "rgba(186, 230, 253, 0.08)";
             ctx.strokeStyle = sw.isStacy ? "#f472b6" : "#e0f2fe";
-            ctx.lineWidth = 1.5;
-            ctx.beginPath(); ctx.arc(0, -24, 10.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.arc(0, -36, 15.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           } else {
             ctx.strokeStyle = "#e2e8f0";
             ctx.lineWidth = 3;
@@ -38589,14 +38659,14 @@
           }
           if (sw.isStacy) {
             ctx.fillStyle = "#f43f5e";
-            ctx.font = "900 8.5px system-ui,sans-serif";
+            ctx.font = "900 10px system-ui,sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText("STACY!", 0, -37);
+            ctx.fillText("STACY!", 0, -56);
           } else if (sw.running) {
             ctx.fillStyle = "#fde047";
-            ctx.font = "900 9px system-ui,sans-serif";
+            ctx.font = "900 10px system-ui,sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText("!", 0, -37);
+            ctx.fillText("!", 0, -56);
           }
           ctx.restore();
         }
@@ -38617,25 +38687,25 @@
         // Energy wand held up from character to tw.y (when standing)
         if (!tw.fallen) {
           ctx.strokeStyle = tw.charged ? "#64748b" : "#38bdf8";
-          ctx.lineWidth = 3;
+          ctx.lineWidth = 3.5;
           ctx.beginPath();
-          ctx.moveTo(0, -28);
+          ctx.moveTo(0, -44);
           ctx.lineTo(0, tw.y - baseY + 14);
           ctx.stroke();
         }
 
         if (twSprite && twSprite.loaded) {
-          ctx.drawImage(twSprite.img, -16, -38, 32, 38);
-          ctx.fillStyle = "rgba(186, 230, 253, 0.24)";
+          ctx.drawImage(twSprite.img, -24, -57, 48, 57);
+          ctx.fillStyle = "rgba(186, 230, 253, 0.08)";
           ctx.strokeStyle = "#e0f2fe";
           ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(0, -26, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -40, 16.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           if (tw.fallen) {
             ctx.fillStyle = "#fde047";
-            ctx.font = "900 9px system-ui,sans-serif";
+            ctx.font = "900 11px system-ui,sans-serif";
             ctx.textAlign = "center";
-            ctx.fillText("★", Math.cos(t * 7) * 11, -42);
-            ctx.fillText("★", -Math.cos(t * 7) * 11, -45);
+            ctx.fillText("★", Math.cos(t * 7) * 14, -62);
+            ctx.fillText("★", -Math.cos(t * 7) * 14, -66);
           }
         } else {
           ctx.fillStyle = "#e2e8f0";
@@ -39017,18 +39087,18 @@
         if (pilotSprite && pilotSprite.loaded) {
           ctx.save();
           ctx.beginPath();
-          ctx.arc(3, -8, 15, Math.PI, 0);
-          ctx.lineTo(18, -2);
-          ctx.lineTo(-12, -2);
+          ctx.arc(3, -8, 21, Math.PI, 0);
+          ctx.lineTo(24, -1);
+          ctx.lineTo(-18, -1);
           ctx.closePath();
           ctx.clip();
-          ctx.drawImage(pilotSprite.img, -12, -28, 30, 32);
+          ctx.drawImage(pilotSprite.img, -19.5, -39, 45, 48);
           ctx.restore();
-          ctx.fillStyle = "rgba(186, 230, 253, 0.34)";
+          ctx.fillStyle = "rgba(224, 242, 254, 0.06)";
           ctx.strokeStyle = "#e0f2fe";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.arc(3, -8, 15, Math.PI, 0);
+          ctx.arc(3, -8, 21, Math.PI, 0);
           ctx.fill();
           ctx.stroke();
         } else {
@@ -39341,6 +39411,50 @@
         btn.textContent = rocketarooState.fullscreen ? "🗗" : "⛶";
         btn.setAttribute("aria-pressed", rocketarooState.fullscreen ? "true" : "false");
         btn.title = rocketarooState.fullscreen ? "Exit Full Screen" : "Full Screen Mode";
+      }
+    }
+
+    var gameFullscreenState = { spinaroo: false, baskaroo: false, bouncaroo: false, droparoo: false };
+    function isGameFullscreenActive(gameKey) {
+      return Boolean(gameFullscreenState[String(gameKey || "").toLowerCase()]);
+    }
+    function toggleGameFullscreen(gameKey, forceState) {
+      var k = String(gameKey || "").toLowerCase();
+      if (!Object.prototype.hasOwnProperty.call(gameFullscreenState, k)) return;
+      var next = (typeof forceState === "boolean") ? forceState : !gameFullscreenState[k];
+      Object.keys(gameFullscreenState).forEach(function(other) {
+        if (other !== k) gameFullscreenState[other] = false;
+        if (document.documentElement) document.documentElement.classList.remove("vp-" + other + "-fullscreen");
+      });
+      gameFullscreenState[k] = next;
+      if (document.documentElement) {
+        document.documentElement.classList.toggle("vp-game-fullscreen", next);
+        document.documentElement.classList.toggle("vp-" + k + "-fullscreen", next);
+      }
+      var btn = document.getElementById(k + "-fullscreen-btn");
+      if (btn) {
+        btn.textContent = next ? "🗗" : "⛶";
+        btn.setAttribute("aria-pressed", next ? "true" : "false");
+        btn.title = next ? "Exit Full Screen" : "Full Screen Mode";
+      }
+    }
+    function clearInactiveGameFullscreen() {
+      var activeMap = {
+        spinaroo: typeof isSpinarooActive === "function" && isSpinarooActive(),
+        baskaroo: typeof isBaskarooActive === "function" && isBaskarooActive(),
+        bouncaroo: typeof isBouncarooActive === "function" && isBouncarooActive(),
+        droparoo: typeof isDroparooActive === "function" && isDroparooActive()
+      };
+      var anyActive = false;
+      Object.keys(gameFullscreenState).forEach(function(k) {
+        if (gameFullscreenState[k] && !activeMap[k]) {
+          gameFullscreenState[k] = false;
+          if (document.documentElement) document.documentElement.classList.remove("vp-" + k + "-fullscreen");
+        }
+        if (gameFullscreenState[k]) anyActive = true;
+      });
+      if (!anyActive && document.documentElement) {
+        document.documentElement.classList.remove("vp-game-fullscreen");
       }
     }
 
@@ -44735,6 +44849,7 @@
           '<div class="baskaroo-control-deck rounded-2xl px-2.5 py-2 bg-slate-950/90 border border-orange-400/45 flex flex-wrap items-center justify-between gap-2">' +
             '<div id="baskaroo-prompt-banner" class="text-xs sm:text-sm font-black text-amber-200 truncate flex-1 min-w-[120px] text-left"></div>' +
             '<div class="flex items-center gap-1.5 shrink-0 ml-auto flex-wrap">' +
+              '<button type="button" id="baskaroo-fullscreen-btn" onclick="event.stopPropagation(); toggleGameFullscreen(\'baskaroo\');" title="Full Screen Mode" aria-pressed="' + (isGameFullscreenActive('baskaroo') ? 'true' : 'false') + '" class="min-h-[40px] px-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-orange-400/60 text-amber-200 font-black text-sm cursor-pointer select-none touch-manipulation flex items-center justify-center">' + (isGameFullscreenActive('baskaroo') ? '🗗' : '⛶') + '</button>' +
               '<div class="min-h-[40px] flex items-center gap-1.5 bg-slate-200 dark:bg-slate-800 border border-orange-400/70 rounded-xl px-2.5 py-1 shadow-sm min-w-0">' +
                 '<span class="text-[10px] font-black uppercase tracking-wider text-orange-700 dark:text-amber-300 shrink-0 flex items-center gap-1 whitespace-nowrap">' +
                   '<span>Choose Skin</span>' +
@@ -56097,6 +56212,7 @@
       var rActive = typeof isRickarooActive === "function" && isRickarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
+      if (typeof clearInactiveGameFullscreen === "function") clearInactiveGameFullscreen();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var tActive = typeof isTruearooActive === "function" && isTruearooActive();
       var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
@@ -57538,6 +57654,7 @@
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
+      if (typeof clearInactiveGameFullscreen === "function") clearInactiveGameFullscreen();
       var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
       var lActive = typeof isLingoModeActive === "function" && isLingoModeActive();
       var modeLabel = rActive
@@ -57690,6 +57807,7 @@
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
+      if (typeof clearInactiveGameFullscreen === "function") clearInactiveGameFullscreen();
 
       if (rActive) {
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-4 flex-grow w-full flex flex-col justify-center";
@@ -58648,7 +58766,7 @@
 
       return (
         '<div class="w-full space-y-2.5">' +
-          '<div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-900/90 border border-cyan-400/45 text-white shadow-lg">' +
+          '<div id="spinaroo-top-meta-bar" class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-2xl bg-slate-900/90 border border-cyan-400/45 text-white shadow-lg">' +
             '<div class="flex items-center gap-2 flex-wrap">' +
               '<span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-black text-[11px] uppercase tracking-wider">🪩 Spinaroo!<sup class="fcp-c-mark">&copy;</sup></span>' +
               '<span class="px-2 py-0.5 rounded-full bg-slate-800 border border-slate-600 text-[10px] font-black text-cyan-200 uppercase">Round ' + (gameState.currentRound || 1) + ' of ' + (gameState.totalRounds || 5) + '</span>' +
@@ -58660,8 +58778,9 @@
               '<button type="button" onclick="shareFlipChatPlay(\'spinaroo\')" class="btn-3d-metallic-purple px-2.5 py-1 rounded-xl text-[10.5px] font-black uppercase tracking-wider cursor-pointer"><i class="fa-solid fa-share-nodes mr-1"></i>Share</button>' +
             '</div>' +
           '</div>' +
-          '<div id="spinaroo-turn-banner" class="px-3 py-1.5 rounded-xl bg-slate-950/85 border border-cyan-400/40 text-center text-xs sm:text-sm font-black text-cyan-100">' +
-            '👉 <span style="color:#fde047;">' + escapeHtml(curP.name) + '</span>&#39;s Turn! Pick a category card to spin &amp; answer!' +
+          '<div id="spinaroo-turn-banner" class="px-3 py-1.5 rounded-xl bg-slate-950/85 border border-cyan-400/40 text-center text-xs sm:text-sm font-black text-cyan-100 flex items-center justify-center gap-2">' +
+            '<span class="flex-1 min-w-0">👉 <span style="color:#fde047;">' + escapeHtml(curP.name) + '</span>&#39;s Turn! Pick a category card to spin &amp; answer!</span>' +
+            '<button type="button" id="spinaroo-fullscreen-btn" onclick="toggleGameFullscreen(\'spinaroo\');" title="Full Screen Mode" aria-pressed="' + (isGameFullscreenActive('spinaroo') ? 'true' : 'false') + '" class="md:hidden shrink-0 px-2 py-0.5 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/50 text-cyan-200 font-black text-xs cursor-pointer select-none">' + (isGameFullscreenActive('spinaroo') ? '🗗' : '⛶') + '</button>' +
           '</div>' +
           '<div class="spinaroo-silver-frame">' +
             '<div class="spinaroo-inner-stage">' +
