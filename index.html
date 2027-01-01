@@ -8610,6 +8610,14 @@
     <button id="collapsed-info-btn" onclick="toggleInfoHelpModal(true)" type="button" title="About, Tutorial, Privacy &amp; Cache Help" aria-label="About, Tutorial, Privacy and Help" class="btn-3d-metallic-slate install-tab-attention min-h-[34px] sm:min-h-[42px] w-[34px] sm:w-[42px] rounded-full inline-flex items-center justify-center cursor-pointer select-none shrink-0 ring-1 ring-cyan-300/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
       <i class="fa-solid fa-circle-info text-cyan-200 text-xs sm:text-sm"></i>
     </button>
+    <button id="collapsed-music-toggle-btn" onclick="toggleGlobalMusicMute()" type="button" title="Mute / Unmute Theme Song Music" aria-label="Mute or Unmute Theme Song Music" aria-pressed="false" class="btn-3d-metallic-amber min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10.5px] sm:text-xs font-black tracking-wide inline-flex items-center justify-center gap-1 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-amber-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+      <i class="global-music-icon fa-solid fa-music text-[10px] sm:text-xs"></i>
+      <span class="global-music-label">Theme: On</span>
+    </button>
+    <button id="collapsed-sfx-toggle-btn" onclick="toggleGameSfxMute()" type="button" title="Mute / Unmute Current Game Sound Effects" aria-label="Mute or Unmute Game Sounds" aria-pressed="false" class="btn-3d-metallic-slate min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[10.5px] sm:text-xs font-black tracking-wide inline-flex items-center justify-center gap-1 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+      <i class="game-sfx-icon fa-solid fa-volume-high text-cyan-200 text-[10px] sm:text-xs"></i>
+      <span class="game-sfx-label">Sounds: On</span>
+    </button>
   </div>
 
   <!-- Global Scrolling Leaderboard Ticker (All Players Up to 10) -->
@@ -10121,9 +10129,14 @@
           <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0" style="flex:1 1 auto;">
             <i class="fa-solid fa-trophy text-amber-500"></i> Choose Your Game
           </h3>
-          <button type="button" id="scores-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false">
-            <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
-          </button>
+          <div class="flex items-center justify-end gap-1.5 flex-wrap shrink-0">
+            <button type="button" id="scores-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute Theme Song Music">
+              <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Theme: On</span>
+            </button>
+            <button type="button" id="scores-sfx-toggle-btn" onclick="toggleGameSfxMute()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-800 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute Current Game Sound Effects">
+              <i class="game-sfx-icon fa-solid fa-volume-high"></i><span class="game-sfx-label">Sounds: On</span>
+            </button>
+          </div>
         </div>
         <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
           <button type="button" id="setup-open-welcome-btn" onclick="toggleScoresModal(false); toggleWelcomeTutorialModal(true);" title="Open the Welcome Screen &amp; Character Selector" class="btn-3d-metallic-purple w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
@@ -10172,9 +10185,13 @@
               <i class="fa-brands fa-tiktok text-xs text-pink-300"></i>
               <span id="header-tiktok-desktop">TikTok</span>
             </a>
-            <button id="global-music-toggle-btn" onclick="toggleGlobalMusicMute()" title="Mute / Unmute Music" aria-label="Mute or Unmute Music" aria-pressed="false" class="btn-3d-metallic-amber h-8 px-2.5 box-border inline-flex items-center justify-center gap-1 rounded-xl cursor-pointer shrink-0 select-none text-[11px] font-black">
+            <button id="global-music-toggle-btn" onclick="toggleGlobalMusicMute()" title="Mute / Unmute Theme Song Music" aria-label="Mute or Unmute Theme Song Music" aria-pressed="false" class="btn-3d-metallic-amber h-8 px-2.5 box-border inline-flex items-center justify-center gap-1 rounded-xl cursor-pointer shrink-0 select-none text-[11px] font-black whitespace-nowrap">
               <i class="global-music-icon fa-solid fa-music text-xs"></i>
-              <span class="global-music-label hidden sm:inline">Music</span>
+              <span class="global-music-label">Theme: On</span>
+            </button>
+            <button id="hub-sfx-toggle-btn" onclick="toggleGameSfxMute()" title="Mute / Unmute Current Game Sound Effects" aria-label="Mute or Unmute Game Sounds" aria-pressed="false" class="btn-3d-metallic-slate h-8 px-2.5 box-border inline-flex items-center justify-center gap-1 rounded-xl cursor-pointer shrink-0 select-none text-[11px] font-black whitespace-nowrap">
+              <i class="game-sfx-icon fa-solid fa-volume-high text-xs text-cyan-200"></i>
+              <span class="game-sfx-label">Sounds: On</span>
             </button>
             <button onclick="toggleDarkMode()" title="Toggle Theme" aria-label="Toggle Theme" class="btn-3d-metallic-slate h-8 w-8 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
               <i class="fa-solid fa-sun text-amber-300 dark:hidden text-xs"></i>
@@ -10693,8 +10710,11 @@
           <span id="detail-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-black uppercase tracking-wider">
             Active Now
           </span>
-          <button type="button" id="detail-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none" aria-pressed="false">
-            <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
+          <button type="button" id="detail-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute Theme Song Music">
+            <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Theme: On</span>
+          </button>
+          <button type="button" id="detail-sfx-toggle-btn" onclick="toggleGameSfxMute(typeof detailDraft === 'object' && detailDraft ? detailDraft.gameKey : null)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/60 text-cyan-800 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false" title="Mute / Unmute This Game's Sound Effects">
+            <i class="game-sfx-icon fa-solid fa-volume-high"></i><span class="game-sfx-label">Sounds: On</span>
           </button>
         </div>
         <div class="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
@@ -20206,6 +20226,7 @@
 
       if (cardEl && cardEl.dataset.carouselCenter === "0") {
         centerHubCarouselOnKey(key);
+        playFliposelSwooshSound();
         return;
       }
       if (cardEl) {
@@ -20761,11 +20782,64 @@
       centerHubCarouselOnKey(activeKey);
     }
 
+    function playFliposelSwooshSound() {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted()) return;
+      try {
+        unlockAudioOnGesture();
+        var ctx = ensureAudioContext();
+        if (!ctx) return;
+        if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+          ctx.resume().catch(function() {});
+        }
+        var now = ctx.currentTime;
+        // Soft mechanical click-tick at drum rotation start
+        var clickOsc = ctx.createOscillator();
+        var clickGain = ctx.createGain();
+        clickOsc.type = "triangle";
+        clickOsc.frequency.setValueAtTime(240, now);
+        clickOsc.frequency.exponentialRampToValueAtTime(115, now + 0.028);
+        clickGain.gain.setValueAtTime(0.001, now);
+        clickGain.gain.linearRampToValueAtTime(0.038, now + 0.004);
+        clickGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.032);
+        clickOsc.connect(clickGain);
+        clickGain.connect(ctx.destination);
+        clickOsc.start(now);
+        clickOsc.stop(now + 0.036);
+
+        // Gentle filtered air/mechanical swoosh across 115ms
+        var sr = ctx.sampleRate || 44100;
+        var len = Math.max(1, Math.floor(sr * 0.12));
+        var buf = ctx.createBuffer(1, len, sr);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) {
+          data[i] = (Math.random() * 2 - 1);
+        }
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        var bp = ctx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.Q.setValueAtTime(1.6, now);
+        bp.frequency.setValueAtTime(380, now);
+        bp.frequency.exponentialRampToValueAtTime(1320, now + 0.055);
+        bp.frequency.exponentialRampToValueAtTime(460, now + 0.115);
+        var swooGain = ctx.createGain();
+        swooGain.gain.setValueAtTime(0.001, now);
+        swooGain.gain.linearRampToValueAtTime(0.052, now + 0.025);
+        swooGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.118);
+        src.connect(bp);
+        bp.connect(swooGain);
+        swooGain.connect(ctx.destination);
+        src.start(now);
+        src.stop(now + 0.122);
+      } catch (e) {}
+    }
+
     function stepHubCarousel(delta) {
       var n = HUB_CAROUSEL_KEYS.length;
       hubCarouselIdx = ((hubCarouselIdx + delta) % n + n) % n;
       clearActiveSetupCardSpinVisuals();
       layoutHubGameCarousel();
+      playFliposelSwooshSound();
       if (setupCardSpinState.active) scheduleNextSetupCardSpin(false);
     }
 
@@ -20971,6 +21045,7 @@
       var cardEl = document.getElementById(elId);
       if (cardEl && cardEl.dataset.carouselCenter === "0") {
         centerHubCarouselOnKey(key);
+        playFliposelSwooshSound();
         return;
       }
       if (cardEl) {
@@ -20990,6 +21065,7 @@
         playRickarooTeaseBounceSound();
         if (cardEl && cardEl.dataset.carouselCenter === "0") {
         centerHubCarouselOnKey(key);
+        playFliposelSwooshSound();
         return;
       }
       if (cardEl) {
@@ -21014,6 +21090,7 @@
       }
       if (cardEl && cardEl.dataset.carouselCenter === "0") {
         centerHubCarouselOnKey(key);
+        playFliposelSwooshSound();
         return;
       }
       if (cardEl) {
@@ -21916,6 +21993,7 @@
       updateFilterButtonsUI();
       updatePlayerCountBadge();
       updateScoresSaveButtonLabel();
+      if (typeof updateGameSfxButtonsUI === "function") updateGameSfxButtonsUI();
     }
 
     var preserveGameModeForNextGame = false;
@@ -22993,6 +23071,7 @@
       setLayoutView(1);
       updateSetupModeAndViewButtons();
       updateScoresSaveButtonLabel();
+      if (typeof updateGameSfxButtonsUI === "function") updateGameSfxButtonsUI();
     }
 
     function updateMainFlashyDisplay() {
@@ -23622,6 +23701,7 @@
         if (typeof drawTruearooCanvas === "function") drawTruearooCanvas();
       }
       applyTopMenuCollapsedUI();
+      if (typeof updateGameSfxButtonsUI === "function") updateGameSfxButtonsUI();
     }
 
     var puzzlarooState = {
@@ -25874,6 +25954,7 @@
     }
 
     function playMazarooGateOpenSound() {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("mazaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -25895,6 +25976,7 @@
     }
 
     function playMazarooAnkhSound() {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("mazaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -25915,6 +25997,7 @@
     }
 
     function playMazarooFuseTickSound() {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("mazaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -25935,6 +26018,7 @@
     }
 
     function playMazarooExplodeSound() {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("mazaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -28054,6 +28138,7 @@
     }
 
     function playBouncarooSound(kind, comboLvl) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("bouncaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -31524,6 +31609,7 @@
     }
 
     function playTruearooSound(kind) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("truearoo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -31911,13 +31997,77 @@
         if (labels[j].id === "welcome-theme-song-label") {
           labels[j].innerText = globalMusicMuted ? "Theme Song Muted" : "Mute Theme Song";
         } else {
-          labels[j].innerText = globalMusicMuted ? "Muted" : "Music On";
+          labels[j].innerText = globalMusicMuted ? "Theme: Off" : "Theme: On";
         }
       }
-      var btnIds = ["global-music-toggle-btn", "welcome-music-toggle-btn", "scores-music-toggle-btn", "detail-music-toggle-btn"];
+      var btnIds = ["global-music-toggle-btn", "welcome-music-toggle-btn", "scores-music-toggle-btn", "detail-music-toggle-btn", "collapsed-music-toggle-btn"];
       for (var k = 0; k < btnIds.length; k++) {
         var b = document.getElementById(btnIds[k]);
         if (b) b.setAttribute("aria-pressed", globalMusicMuted ? "true" : "false");
+      }
+    }
+
+    var gameSfxMutedMap = (function() {
+      try {
+        var raw = localStorage.getItem("nellieb_sfx_muted_map");
+        var parsed = raw ? JSON.parse(raw) : {};
+        return (parsed && typeof parsed === "object") ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    })();
+
+    function resolveSfxGameKey(gameKey) {
+      if (typeof gameKey === "string" && gameKey) return gameKey.toLowerCase();
+      if (typeof getActiveSetupGameKey === "function") return String(getActiveSetupGameKey() || "topicaroo").toLowerCase();
+      return "topicaroo";
+    }
+
+    function isGameSfxMuted(gameKey) {
+      var k = resolveSfxGameKey(gameKey);
+      if (k === "droparoo" && typeof droparooState === "object" && droparooState) {
+        return Boolean(droparooState.muted || gameSfxMutedMap.droparoo);
+      }
+      return Boolean(gameSfxMutedMap[k]);
+    }
+
+    function updateGameSfxButtonsUI(gameKeyOverride) {
+      var detailOpen = (typeof isGameDetailModalOpen === "function" && isGameDetailModalOpen() && typeof detailDraft === "object" && detailDraft && detailDraft.gameKey);
+      var k = gameKeyOverride || (detailOpen ? detailDraft.gameKey : resolveSfxGameKey());
+      var muted = isGameSfxMuted(k);
+      var icons = document.querySelectorAll(".game-sfx-icon");
+      var labels = document.querySelectorAll(".game-sfx-label");
+      for (var i = 0; i < icons.length; i++) {
+        icons[i].className = "game-sfx-icon fa-solid " + (muted ? "fa-volume-xmark text-rose-400" : "fa-volume-high text-cyan-200");
+      }
+      for (var j = 0; j < labels.length; j++) {
+        labels[j].innerText = muted ? "Sounds: Off" : "Sounds: On";
+      }
+      var btnIds = ["collapsed-sfx-toggle-btn", "scores-sfx-toggle-btn", "hub-sfx-toggle-btn", "detail-sfx-toggle-btn"];
+      for (var b = 0; b < btnIds.length; b++) {
+        var el = document.getElementById(btnIds[b]);
+        if (el) el.setAttribute("aria-pressed", muted ? "true" : "false");
+      }
+    }
+
+    function toggleGameSfxMute(gameKeyOverride) {
+      var detailOpen = (typeof isGameDetailModalOpen === "function" && isGameDetailModalOpen() && typeof detailDraft === "object" && detailDraft && detailDraft.gameKey);
+      var k = resolveSfxGameKey(gameKeyOverride || (detailOpen ? detailDraft.gameKey : null));
+      var next = !isGameSfxMuted(k);
+      gameSfxMutedMap[k] = next;
+      try { localStorage.setItem("nellieb_sfx_muted_map", JSON.stringify(gameSfxMutedMap)); } catch (e) {}
+      if (k === "droparoo" && typeof droparooState === "object" && droparooState) {
+        droparooState.muted = next;
+        try { localStorage.setItem("nellieb_droparoo_muted", next ? "1" : "0"); } catch (e) {}
+        var dBtn = document.getElementById("droparoo-mute-btn");
+        if (dBtn) {
+          dBtn.textContent = next ? "🔇" : "🔊";
+          dBtn.title = next ? "Unmute Droparoo! Sounds" : "Mute Droparoo! Sounds";
+        }
+      }
+      updateGameSfxButtonsUI(k);
+      if (typeof showToast === "function") {
+        showToast((next ? "🔇 " : "🔊 ") + k.toUpperCase() + (next ? " sounds muted." : " sounds unmuted."), "info");
       }
     }
 
@@ -32052,10 +32202,12 @@
       document.addEventListener("DOMContentLoaded", function() {
         ensureIntroMusicElement();
         updateGlobalMusicButtonsUI();
+        updateGameSfxButtonsUI();
       });
     } else {
       ensureIntroMusicElement();
       updateGlobalMusicButtonsUI();
+      updateGameSfxButtonsUI();
     }
 
     function toggleTruearooMusicMute() {
@@ -36828,12 +36980,17 @@
 
     function toggleDroparooMute() {
       droparooState.muted = !droparooState.muted;
+      if (typeof gameSfxMutedMap === "object" && gameSfxMutedMap) {
+        gameSfxMutedMap.droparoo = Boolean(droparooState.muted);
+        try { localStorage.setItem("nellieb_sfx_muted_map", JSON.stringify(gameSfxMutedMap)); } catch (e) {}
+      }
       try { localStorage.setItem("nellieb_droparoo_muted", droparooState.muted ? "1" : "0"); } catch (e) {}
       var btn = document.getElementById("droparoo-mute-btn");
       if (btn) {
         btn.textContent = droparooState.muted ? "🔇" : "🔊";
         btn.title = droparooState.muted ? "Unmute Droparoo! Sounds" : "Mute Droparoo! Sounds";
       }
+      if (typeof updateGameSfxButtonsUI === "function") updateGameSfxButtonsUI();
     }
 
     function renderDroparooCardSurface() {
@@ -37235,6 +37392,7 @@
     }
 
     function playBallarooSound(kind, param) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("ballaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -40300,6 +40458,7 @@
     }
 
     function playBaskarooSound(kind) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("baskaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
@@ -44541,6 +44700,7 @@
       var isCompactSingle = cardCountView === 1;
       if (cardEl && cardEl.dataset.carouselCenter === "0") {
         centerHubCarouselOnKey(key);
+        playFliposelSwooshSound();
         return;
       }
       if (cardEl) {
@@ -48641,6 +48801,7 @@
         if (idx >= 0) {
           welcomeGameCarouselIdx = idx;
           layoutWelcomeGameCarousel();
+          if (typeof playFliposelSwooshSound === "function") playFliposelSwooshSound();
         }
         return;
       }
@@ -48772,7 +48933,7 @@
         var modal = document.getElementById("welcome-tutorial-modal");
         var stage = document.getElementById("welcome-game-carousel-stage");
         if (!modal || modal.classList.contains("hidden") || !stage) return;
-        stepWelcomeGameCarousel(1);
+        stepWelcomeGameCarousel(1, { auto: true });
         var activeCard = stage.querySelector('.welcome-game-flip-card[data-game-key="' + HUB_CAROUSEL_KEYS[welcomeGameCarouselIdx] + '"]');
         if (activeCard && !activeCard.classList.contains("is-flipped")) {
           activeCard.classList.add("is-flipped");
@@ -48784,10 +48945,13 @@
       }, 3400);
     }
 
-    function stepWelcomeGameCarousel(delta) {
+    function stepWelcomeGameCarousel(delta, opts) {
       var n = HUB_CAROUSEL_KEYS.length;
       welcomeGameCarouselIdx = ((welcomeGameCarouselIdx + delta) % n + n) % n;
       layoutWelcomeGameCarousel();
+      if (!(opts && opts.auto) && typeof playFliposelSwooshSound === "function") {
+        playFliposelSwooshSound();
+      }
     }
 
     function layoutWelcomeGameCarousel() {
@@ -49838,6 +50002,7 @@
       if (typeof updateSetupGameCardsUI === "function") updateSetupGameCardsUI();
       syncGameQprInputState(false);
       updateScoresSaveButtonLabel();
+      if (typeof updateGameSfxButtonsUI === "function") updateGameSfxButtonsUI();
     }
 
     function startLingoFromModal() {
@@ -52626,6 +52791,7 @@
     }
 
     function runWithAudioReady(fn) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted()) return false;
       try {
         var ctx = ensureAudioContext();
         if (!ctx) return false;
@@ -52839,6 +53005,7 @@
     }
 
     function playWavMelodyFallback(cacheKey, totalSec, notesSpec, includePop, volume) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted()) return;
       try {
         if (typeof Audio === "undefined") return;
         var uri = buildMelodyWavUri(cacheKey, totalSec, notesSpec, includePop);
@@ -52851,6 +53018,7 @@
     }
 
     function triggerSynthNote(ctx, freq, startOffset, duration, type, peakGain, slideToFreq) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted()) return;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       var start = ctx.currentTime + startOffset;
@@ -56220,6 +56388,7 @@
     }
 
     function playSpinarooSound(kind) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("spinaroo")) return;
       try {
         var ctx = ensureAudioContext();
         if (!ctx || ctx.state === "suspended") return;
