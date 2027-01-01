@@ -8706,7 +8706,7 @@
           </button>
         </div>
 
-        <button id="main-flashy-round-display" type="button" onclick="openScoresModal(true)" title="Current Game Type, Round &amp; Card Count (Click to configure)" class="flashy-3d-plaque lg:col-span-5 w-full min-h-[60px] px-4 py-2 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer transition-transform hover:scale-[1.01] active:translate-y-[2px] touch-manipulation">
+        <button id="main-flashy-round-display" type="button" onclick="openScoresModal(true)" class="flashy-3d-plaque lg:col-span-5 w-full min-h-[60px] px-4 py-2 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer transition-transform hover:scale-[1.01] active:translate-y-[2px] touch-manipulation">
           <div class="min-w-0 flex flex-col justify-center">
             <div class="flex items-center gap-1.5 flex-wrap mb-1">
               <span id="main-display-mode-tag" class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap">
@@ -10000,31 +10000,55 @@
         </button>
       </div>
 
-      <!-- Mode Track Selector (Game Mode vs Chill Mode vs Langafun vs Knockaboom vs Puzzlaroo vs Mazaroo) -->
-      <div id="tutorial-track-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 bg-slate-100 dark:bg-slate-950/90 p-2 pb-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
-        <button id="tut-track-game" onclick="setTutorialStep(0)" class="btn-3d-metallic-emerald py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none">
+      <!-- Mode Track Selector (All 11 Games + Chill Mode in a sleek scrollable pill bar) -->
+      <div id="tutorial-track-grid" class="flex items-center gap-1.5 overflow-x-auto custom-scroll bg-slate-100 dark:bg-slate-950/90 p-2 pb-2.5 border-b border-slate-200 dark:border-slate-800 shrink-0">
+        <button id="tut-track-game" onclick="setTutorialStep(0)" class="btn-3d-metallic-emerald py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0">
           <i class="fa-solid fa-gamepad"></i>
-          <span id="tut-track-game-label" class="truncate">Game Mode</span>
+          <span id="tut-track-game-label">Game Mode</span>
         </button>
-        <button id="tut-track-party" onclick="setTutorialStep(4)" class="btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
+        <button id="tut-track-party" onclick="setTutorialStep(4)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
           <i class="fa-solid fa-champagne-glasses"></i>
-          <span id="tut-track-party-label" class="truncate">Chill Mode</span>
+          <span id="tut-track-party-label">Chill Mode</span>
         </button>
-        <button id="tut-track-lingo" onclick="setTutorialStep(7)" class="btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
+        <button id="tut-track-lingo" onclick="setTutorialStep(7)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
           <span>🗣️</span>
-          <span id="tut-track-lingo-label" class="truncate">Langafun</span>
+          <span id="tut-track-lingo-label">Langafun</span>
         </button>
-        <button id="tut-track-knock" onclick="setTutorialStep(10)" class="btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
+        <button id="tut-track-knock" onclick="setTutorialStep(10)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
           <span>🚪</span>
-          <span id="tut-track-knock-label" class="truncate">Knockaboom</span>
+          <span id="tut-track-knock-label">Knockaboom</span>
         </button>
-        <button id="tut-track-puzzle" onclick="setTutorialStep(12)" class="btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
+        <button id="tut-track-puzzle" onclick="setTutorialStep(12)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
           <span>🧩</span>
-          <span id="tut-track-puzzle-label" class="truncate">Puzzlaroo</span>
+          <span id="tut-track-puzzle-label">Puzzlaroo</span>
         </button>
-        <button id="tut-track-mazaroo" onclick="setTutorialStep(14)" class="btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-85">
+        <button id="tut-track-mazaroo" onclick="setTutorialStep(14)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
           <span>🏺</span>
-          <span id="tut-track-mazaroo-label" class="truncate">Mazaroo</span>
+          <span id="tut-track-mazaroo-label">Mazaroo</span>
+        </button>
+        <button id="tut-track-bouncaroo" onclick="setTutorialStep(16)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>🕹️</span>
+          <span>Bouncaroo!</span>
+        </button>
+        <button id="tut-track-truearoo" onclick="setTutorialStep(18)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>🎪</span>
+          <span>Truearoo!</span>
+        </button>
+        <button id="tut-track-baskaroo" onclick="setTutorialStep(20)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>🏀</span>
+          <span>Baskaroo!</span>
+        </button>
+        <button id="tut-track-ballaroo" onclick="setTutorialStep(22)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>⚡</span>
+          <span>Ballaroo!</span>
+        </button>
+        <button id="tut-track-spinaroo" onclick="setTutorialStep(24)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>🪩</span>
+          <span>Spinaroo!</span>
+        </button>
+        <button id="tut-track-droparoo" onclick="setTutorialStep(26)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>🏃</span>
+          <span>Droparoo!</span>
         </button>
       </div>
 
@@ -10032,22 +10056,32 @@
       <div id="tutorial-step-body" class="p-4 overflow-y-auto custom-scroll space-y-3"></div>
 
       <!-- Footer Navigation -->
-      <div id="tutorial-footer-nav" class="px-4 py-3 pb-3.5 bg-slate-50 dark:bg-slate-950/90 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
-        <div id="tutorial-dots-skip-wrap" class="flex items-center gap-2.5">
-          <div id="tutorial-dots" class="flex items-center gap-1.5"></div>
-          <button id="tut-skip-btn" onclick="toggleTutorialModal(false)" class="btn-3d-metallic-slate px-2.5 py-1 rounded-xl text-[11px] font-black cursor-pointer select-none">Skip</button>
-        </div>
-        <div id="tutorial-nav-btns-wrap" class="flex items-center gap-2">
-          <button id="tut-prev-btn" onclick="stepTutorial(-1)" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer select-none">
-            <i class="fa-solid fa-arrow-left mr-1"></i> <span id="tut-prev-label">Back</span>
+      <div id="tutorial-footer-nav" class="px-3.5 py-2.5 bg-slate-50 dark:bg-slate-950/90 border-t border-slate-200 dark:border-slate-800 space-y-2 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div id="tutorial-dots-skip-wrap" class="flex items-center gap-2">
+            <div id="tutorial-dots" class="flex items-center gap-1"></div>
+            <button id="tut-skip-btn" onclick="toggleTutorialModal(false)" class="btn-3d-metallic-slate px-2.5 py-1 rounded-xl text-[11px] font-black cursor-pointer select-none">Skip</button>
+          </div>
+          <div id="tutorial-nav-btns-wrap" class="flex items-center gap-1.5">
+            <button id="tut-prev-btn" onclick="stepTutorial(-1)" class="btn-3d-metallic-slate px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer select-none">
+              <i class="fa-solid fa-arrow-left mr-1"></i> <span id="tut-prev-label">Back</span>
+            </button>
+            <button id="tut-next-btn" onclick="stepTutorial(1)" class="btn-3d-metallic-purple px-3.5 py-1.5 rounded-xl text-xs font-black cursor-pointer select-none">
+              <span id="tut-next-label">Next</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+            </button>
+          </div>
+          <button type="button" id="tut-single-close-btn" onclick="toggleTutorialModal(false)" class="hidden btn-3d-metallic-blue w-full py-2 rounded-xl text-xs font-black tracking-wide cursor-pointer select-none">
+            Close Window
           </button>
-          <button id="tut-next-btn" onclick="stepTutorial(1)" class="btn-3d-metallic-purple px-3.5 py-1.5 rounded-xl text-xs font-black cursor-pointer select-none">
-            <span id="tut-next-label">Next</span> <i class="fa-solid fa-arrow-right ml-1"></i>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-200/70 dark:border-slate-800/80">
+          <button type="button" id="tut-welcome-jump-btn" onclick="toggleTutorialModal(false); if(typeof toggleWelcomeTutorialModal==='function') toggleWelcomeTutorialModal(true);" class="btn-3d-metallic-slate flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 cursor-pointer select-none">
+            <span>🏠</span><span>Welcome</span>
+          </button>
+          <button type="button" id="tut-more-games-jump-btn" onclick="toggleTutorialModal(false); if(typeof openScoresModal==='function') openScoresModal(false);" class="btn-3d-metallic-blue flex-1 py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center justify-center gap-1 cursor-pointer select-none">
+            <span>🎮</span><span>More Games</span>
           </button>
         </div>
-        <button type="button" id="tut-single-close-btn" onclick="toggleTutorialModal(false)" class="hidden btn-3d-metallic-blue w-full py-2 rounded-xl text-xs font-black tracking-wide cursor-pointer select-none">
-          Close Window
-        </button>
       </div>
     </div>
   </div>
@@ -10632,7 +10666,7 @@
                 </div>
                 <div class="setup-card-summary-box">
                   <p id="setup-card-summary-topicaroo" class="text-[10.5px] font-bold text-white leading-tight">
-                    Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!
+                    Flip Cards for Fun Conversations and Laughs! Beat Clockomizer in Game Mode or relax in Chill Mode!
                   </p>
                 </div>
                 <button type="button" id="setup-card-activate-back-topicaroo" onclick="event.stopPropagation(); activateSetupGameCard('topicaroo');" class="setup-card-activate-btn is-active">
@@ -11084,7 +11118,7 @@
       </div>
 
       <p id="detail-game-overview" class="text-xs sm:text-[13px] font-semibold text-slate-600 dark:text-slate-300 text-center leading-snug px-1">
-        Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories.
+        Flip Cards for Fun Conversations and Laughs! Beat Clockomizer in Game Mode or relax in Chill Mode.
       </p>
     </div>
   </div>
@@ -11344,6 +11378,23 @@
         </button>
       </div>
       <div id="ballaroo-skin-grid" style="min-height: 0; overflow-y: auto;" class="grid grid-cols-2 gap-2.5 overflow-y-auto custom-scroll flex-1 min-h-0 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- Ballaroo Gameboard Background Theme Modal -->
+  <div id="ballaroo-board-modal" class="hidden fixed inset-0 z-[72] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="closeBallarooBoardModal()" class="absolute inset-0 bg-slate-950/85 backdrop-blur-md cursor-pointer"></div>
+    <div style="max-height: 86vh;" class="relative w-full max-w-md bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-950 border-2 border-cyan-400/80 rounded-3xl p-4 sm:p-5 shadow-2xl z-10 text-white flex flex-col gap-3.5 overflow-hidden">
+      <div class="flex items-center justify-between gap-2 border-b border-cyan-400/30 pb-2.5 shrink-0">
+        <h3 class="font-black text-base sm:text-lg text-white flex items-center gap-2">
+          <span>🖼️</span>
+          <span>Choose Gameboard Theme</span>
+        </h3>
+        <button type="button" onclick="closeBallarooBoardModal()" class="btn-3d-metallic-blue px-3 py-1.5 rounded-xl font-black text-xs cursor-pointer">
+          <span class="i18n-close-window-label">Close Window</span>
+        </button>
+      </div>
+      <div id="ballaroo-board-grid" style="min-height: 0; overflow-y: auto;" class="grid grid-cols-2 gap-2.5 overflow-y-auto custom-scroll flex-1 min-h-0 pr-1"></div>
     </div>
   </div>
 
@@ -14010,7 +14061,7 @@
         welcomeLingoTitle: "Play on Words with Langafun",
         welcomeLingoDesc: "1,000 words in 8 languages! Hear it, guess it, flip to check, or flip back to study again!",
         welcomePuzzleTitle: "Puzzlaroo! 3D Jigsaw Boom",
-        welcomePuzzleDesc: "Flip all 4 cards (or 1), drag & tap-rotate 6 raised 3D pieces per card, and BOOM!",
+        welcomePuzzleDesc: "Flip a photo card, drag & tap-rotate 6 raised 3D pieces, and beat Clockomizer!",
         welcomeMazeTitle: "Mazaroo! 3D Egyptian Maze",
         welcomeMazeDesc: "1,000 Egyptian steel-ball mazes! Hit Start to drop the gate & tilt the 3D card to escape!",
         presetsTitle: "Choose a Preset Mix",
@@ -14128,7 +14179,7 @@
         cardSummarySpinaroo: "4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
         cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
-        cardSummaryTopicaroo: "Flip Cards for Fun Conversations and Laughs! Beat the timer or deal four cards to spark great stories!",
+        cardSummaryTopicaroo: "Flip Cards for Fun Conversations and Laughs! Beat Clockomizer in Game Mode or relax in Chill Mode!",
         pickLangsSetup: "Pick Languages & Setup",
         dismissWord: "Dismiss",
         detailSetupTitleFmt: "{game} Setup",
@@ -14137,7 +14188,7 @@
         detailStartGameFmt: "Start {game}!",
         detailOverviewTopicaroo: "Flip Cards for Fun Conversations and Laughs! Play Chill Mode free-play or Game Mode with Rounds, Custom Points & Players.",
         detailOverviewKnockaroo: "Pick a Mystery Door for Big Points! Dodge Clockomizer hiding behind one door or lose your round loot.",
-        detailOverviewLingo: "1,000 words across 8 languages! Pick your primary language, the language to learn, 1 or 4 cards & vocabulary presets.",
+        detailOverviewLingo: "1,000 words across 8 languages! Pick your primary language, the language to learn & vocabulary presets.",
         detailOverviewPuzzlaroo: "Flip cards to shatter photos into 6 raised 3D pieces! Drag & spin pieces into place before time runs out.",
         detailOverviewMazaroo: "Roll the steel ball through 1,000 Egyptian 3D mazes! Dodge quicksand, trigger bomb blocks & grab the Golden Ankh bonus.",
         detailOverviewBouncaroo: "Drag your character left & right along the top rail, stop over an opening & hit DROP! Bounce off anime bomb bumpers, steer with the joystick & press Space or tap SHAKE Left/Right to rack up points before Clockomizer blows!",
@@ -19155,6 +19206,20 @@
       var seq = ++languageSwitchSeq;
       var targetLang = normalizeLangCode(currentLanguage || "en");
 
+      // Never wipe/re-render live arcade, puzzle, trivia, or mystery-door canvases on language change
+      if ((typeof isBallarooActive === "function" && isBallarooActive()) ||
+          (typeof isDroparooActive === "function" && isDroparooActive()) ||
+          (typeof isBaskarooActive === "function" && isBaskarooActive()) ||
+          (typeof isTruearooActive === "function" && isTruearooActive()) ||
+          (typeof isSpinarooActive === "function" && isSpinarooActive()) ||
+          (typeof isKnockarooActive === "function" && isKnockarooActive()) ||
+          (typeof isMazarooActive === "function" && isMazarooActive()) ||
+          (typeof isBouncarooActive === "function" && isBouncarooActive()) ||
+          (typeof isPuzzlarooActive === "function" && isPuzzlarooActive()) ||
+          (typeof isRickarooActive === "function" && isRickarooActive())) {
+        return runImmediateThenable();
+      }
+
       if (isLingoModeActive()) {
         for (var li = 0; li < currentTopics.length; li++) {
           if (currentTopics[li] && currentTopics[li].isLingo && currentTopics[li].words) {
@@ -19748,6 +19813,7 @@
       if (typeof stopMazarooLoop === "function") stopMazarooLoop(true);
       if (typeof stopBouncarooLoop === "function") stopBouncarooLoop();
       syncTimerDefaultForActiveMode();
+      if (typeof resetBombTimer === "function") resetBombTimer(false);
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateMazarooModeCheckboxUI();
@@ -20722,17 +20788,7 @@
     }
 
     function centerHubCarouselOnActiveGame() {
-      var activeKey = "topicaroo";
-      if (typeof gameState === "object" && gameState) {
-        if (gameState.baskarooMode) activeKey = "baskaroo";
-        else if (gameState.spinarooMode) activeKey = "spinaroo";
-        else if (gameState.bouncarooMode) activeKey = "bouncaroo";
-        else if (gameState.knockarooMode) activeKey = "knockaroo";
-        else if (gameState.mazarooMode) activeKey = "mazaroo";
-        else if (gameState.puzzlarooMode) activeKey = "puzzlaroo";
-        else if (gameState.truearooMode) activeKey = "truearoo";
-      }
-      if (typeof lingoState === "object" && lingoState && lingoState.enabled) activeKey = "lingo";
+      var activeKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
       centerHubCarouselOnKey(activeKey);
     }
 
@@ -21252,6 +21308,7 @@
         "droparoo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
+        "ballaroo-board-modal",
         "puzzlaroo-landscape-modal"
       ];
       for (var i = 0; i < modalIdsToHide.length; i++) {
@@ -21890,6 +21947,8 @@
       updateScoresSaveButtonLabel();
     }
 
+    var preserveGameModeForNextGame = false;
+
     function openGameDetailModal(gameType, preserveDraft) {
       if (typeof isOnlineRoomNonHostLocked === "function" && isOnlineRoomNonHostLocked()) {
         if (typeof showToast === "function") showToast("Only the room host can change the game or setup.", "warning");
@@ -21901,9 +21960,10 @@
 
       if (!preserveDraft || !detailDraft || detailDraft.gameKey !== target) {
         var normPts = normalizePointsRange(gameState.pointsMin, gameState.pointsMax);
+        var keepGameMode = Boolean((gameState && gameState.enabled) || preserveGameModeForNextGame);
         detailDraft = {
           gameKey: target,
-          enabled: (typeof getOnlineRoomState === "function" && getOnlineRoomState().active) ? true : (cfg.hasChillMode ? Boolean(gameState.enabled) : true),
+          enabled: (typeof getOnlineRoomState === "function" && getOnlineRoomState().active) ? true : (cfg.hasChillMode ? keepGameMode : true),
           rounds: Math.max(1, Math.min(99, parseInt(gameState.totalRounds, 10) || 5)),
           qpr: Math.max(1, Math.min(25, parseInt(gameState.questionsPerRound, 10) || 1)),
           pointsMin: normPts.min,
@@ -21929,12 +21989,11 @@
       var ptsEditor = document.getElementById("gm-points-range-editor");
       if (ptsEditor) ptsEditor.classList.add("hidden");
 
+      var detailModal = document.getElementById("game-detail-modal");
+      if (detailModal) detailModal.classList.remove("hidden");
       populateScoresTable();
       renderDetailParadeStage(target);
       renderDetailModalUI();
-
-      var detailModal = document.getElementById("game-detail-modal");
-      if (detailModal) detailModal.classList.remove("hidden");
       var scrollBox = document.getElementById("game-detail-modal-scroll");
       if (scrollBox) scrollBox.scrollTop = 0;
       requestAnimationFrame(function() {
@@ -22073,6 +22132,7 @@
       var prevActiveKey = getActiveSetupGameKey();
 
       gameState.enabled = targetEnabled;
+      preserveGameModeForNextGame = false;
       gameState.rickarooMode = false;
       if (typeof stopRickarooAudioAndCleanup === "function") stopRickarooAudioAndCleanup();
       gameState.knockarooMode = (key === "knockaroo");
@@ -22976,6 +23036,9 @@
       var bActive = isBouncarooActive();
       var tActive = isTruearooActive();
       var bkActive = isBaskarooActive();
+      var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
+      var blActive = typeof isBallarooActive === "function" && isBallarooActive();
+      var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
 
       if (rickActive) {
@@ -23016,34 +23079,46 @@
           countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
         }
       } else if (gameState.enabled) {
-        var deckPrefix = bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO")))));
+        var deckPrefix = drActive ? "🏃 DROPAROO!" : (blActive ? "🕹️ BALLAROO!" : (spActive ? "🪩 SPINAROO!" : (bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"))))))));
         modeTagEl.innerText = deckPrefix + " • " + t("plaqueGameModeUpper");
-        modeTagEl.className = (pActive || mActive || bActive || tActive || bkActive)
+        modeTagEl.className = (pActive || mActive || bActive || tActive || bkActive || spActive || blActive || drActive)
           ? "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap"
           : "px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = bkActive
-            ? ("+" + Number(gameState.pointsPerRound || 5000).toLocaleString() + " " + t("ptsSuffix"))
-            : (tActive
-                ? ((Number(gameState.truearooRoundPot) || 20000).toLocaleString() + " " + t("ptsSuffix") + " POT")
-                : (bActive
-                    ? "BOMB PINBALL"
-                    : (gameState.roundStarted
-                        ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
-                        : (rangeLabel + " " + t("ptsSuffix")))));
+          ptsTagEl.innerText = drActive
+            ? "RESCUE DASH"
+            : (blActive
+                ? "NEON PINBALL"
+                : (spActive
+                    ? "4-IN-A-ROW TRIVIA"
+                    : (bkActive
+                        ? ("+" + Number(gameState.pointsPerRound || 5000).toLocaleString() + " " + t("ptsSuffix"))
+                        : (tActive
+                            ? ((Number(gameState.truearooRoundPot) || 20000).toLocaleString() + " " + t("ptsSuffix") + " POT")
+                            : (bActive
+                                ? "BOMB PINBALL"
+                                : (gameState.roundStarted
+                                    ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
+                                    : (rangeLabel + " " + t("ptsSuffix"))))))));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/50 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = bkActive
-          ? "STADIUM BANK-SHOT"
-          : (tActive
-              ? "TRAPEZE ARENA"
-              : (bActive
-                  ? "ANIME ARCADE DROP"
-                  : (mActive
-                      ? t("plaqueMazes")
-                      : (pActive
-                          ? t("plaqueSixPieces")
-                          : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay"))))));
+        roundTextEl.innerText = drActive
+          ? "DROPAROO! RESCUE"
+          : (blActive
+              ? "NEON ARCADE PINBALL"
+              : (spActive
+                  ? "4x4 SPIN GRID"
+                  : (bkActive
+                      ? "STADIUM BANK-SHOT"
+                      : (tActive
+                          ? "TRAPEZE ARENA"
+                          : (bActive
+                              ? "ANIME ARCADE DROP"
+                              : (mActive
+                                  ? t("plaqueMazes")
+                                  : (pActive
+                                      ? t("plaqueSixPieces")
+                                      : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay")))))))));
         roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
         if (countKickerEl) {
           countKickerEl.innerText = (gameState.currentRound >= gameState.totalRounds) ? t("plaqueFinalRoundUpper") : t("plaqueGameRoundUpper");
@@ -23053,18 +23128,18 @@
           countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
         }
       } else {
-        var partyDeckPrefix = bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO")))));
+        var partyDeckPrefix = drActive ? "🏃 DROPAROO!" : (blActive ? "🕹️ BALLAROO!" : (spActive ? "🪩 SPINAROO!" : (bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"))))))));
         modeTagEl.innerText = partyDeckPrefix + " • " + t("plaqueChillModeUpper");
         modeTagEl.className = "px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = bkActive ? "MINI-GOLF HOOPS" : (tActive ? "TRUE OR FALSE" : (bActive ? "BOMB PINBALL" : (mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay")))));
+          ptsTagEl.innerText = drActive ? "100 ROUNDS" : (blActive ? "NEON PINBALL" : (spActive ? "4-IN-A-ROW TRIVIA" : (bkActive ? "MINI-GOLF HOOPS" : (tActive ? "TRUE OR FALSE" : (bActive ? "BOMB PINBALL" : (mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay"))))))));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/40 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = bkActive ? ("BASKAROO " + t("partyMode").toUpperCase()) : (tActive ? ("TRUEAROO " + t("partyMode").toUpperCase()) : (bActive ? ("BOUNCAROO " + t("partyMode").toUpperCase()) : (mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper")))));
+        roundTextEl.innerText = drActive ? ("DROPAROO! " + t("partyMode").toUpperCase()) : (blActive ? ("BALLAROO! " + t("partyMode").toUpperCase()) : (spActive ? ("SPINAROO! " + t("partyMode").toUpperCase()) : (bkActive ? ("BASKAROO " + t("partyMode").toUpperCase()) : (tActive ? ("TRUEAROO " + t("partyMode").toUpperCase()) : (bActive ? ("BOUNCAROO " + t("partyMode").toUpperCase()) : (mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper"))))))));
         roundTextEl.className = "flashy-3d-gold-title text-2xl sm:text-[26px] leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = bkActive ? "STADIUM COURT" : (tActive ? "TRAPEZE ARENA" : (bActive ? "ANIME ARCADE" : (mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay")))));
+        if (countKickerEl) countKickerEl.innerText = drActive ? "RESCUE DASH" : (blActive ? "ARCADE TABLE" : (spActive ? "4x4 SILVER GRID" : (bkActive ? "STADIUM COURT" : (tActive ? "TRAPEZE ARENA" : (bActive ? "ANIME ARCADE" : (mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"))))))));
         if (countTextEl) {
-          countTextEl.innerText = bActive ? "JOYSTICK + SHAKE" : (mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards")));
+          countTextEl.innerText = drActive ? "JUMP & RESCUE" : (blActive ? "3 BALLS" : (spActive ? "SPIN & CLAIM" : (bActive ? "JOYSTICK + SHAKE" : (mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"))))));
           countTextEl.className = "flashy-3d-cyan-count text-xl sm:text-2xl leading-none whitespace-nowrap";
         }
       }
@@ -23122,6 +23197,7 @@
       }
       saveGameState();
       syncTimerDefaultForActiveMode();
+      if (typeof resetBombTimer === "function") resetBombTimer(false);
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateMazarooModeCheckboxUI();
@@ -23184,6 +23260,7 @@
       }
       saveGameState();
       syncTimerDefaultForActiveMode();
+      if (typeof resetBombTimer === "function") resetBombTimer(false);
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateMazarooModeCheckboxUI();
@@ -23260,6 +23337,7 @@
       }
       saveGameState();
       syncTimerDefaultForActiveMode();
+      if (typeof resetBombTimer === "function") resetBombTimer(false);
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateMazarooModeCheckboxUI();
@@ -23353,6 +23431,7 @@
         restorePartyModeCategories(true);
       }
       syncTimerDefaultForActiveMode();
+      if (!gameState.enabled && typeof resetBombTimer === "function") resetBombTimer(false);
       if (gameState.enabled && (!gameState.currentRound || gameState.currentRound < 1)) {
         gameState.currentRound = 1;
         gameState.currentQuestionInRound = 1;
@@ -23442,6 +23521,9 @@
       var kActive = isKnockarooActive();
       var mActive = isMazarooActive();
       var bActive = isBouncarooActive();
+      var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
+      var blActive = typeof isBallarooActive === "function" && isBallarooActive();
+      var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var lingoOn = isLingoModeActive();
       var activeRangeStr = lingoOn ? "10 - 100" : formatPointsRangeText();
       var gmRangeText = document.getElementById("gm-points-range-text");
@@ -23490,11 +23572,17 @@
             : "";
           statusPill.innerText = kActive
             ? ("🚪 R" + gameState.currentRound + "/" + gameState.totalRounds)
-            : (bActive
-                ? ("🕹️ R" + gameState.currentRound + "/" + gameState.totalRounds)
-                : (mActive
-                    ? ("🏺 R" + gameState.currentRound + "/" + gameState.totalRounds)
-                    : (tFmt("roundOfFmt", { cur: gameState.currentRound, tot: gameState.totalRounds }) + qTag)));
+            : (drActive
+                ? ("🏃 R" + gameState.currentRound + "/" + gameState.totalRounds)
+                : (blActive
+                    ? ("🕹️ R" + gameState.currentRound + "/" + gameState.totalRounds)
+                    : (spActive
+                        ? ("🪩 R" + gameState.currentRound + "/" + gameState.totalRounds)
+                        : (bActive
+                            ? ("🕹️ R" + gameState.currentRound + "/" + gameState.totalRounds)
+                            : (mActive
+                                ? ("🏺 R" + gameState.currentRound + "/" + gameState.totalRounds)
+                                : (tFmt("roundOfFmt", { cur: gameState.currentRound, tot: gameState.totalRounds }) + qTag))))));
         }
         if (roundBadge) {
           roundBadge.classList.remove("hidden");
@@ -23502,7 +23590,7 @@
         }
         if (endRoundBtn) endRoundBtn.classList.remove("hidden");
         if (fourCardBar) {
-          if (!kActive && !mActive && !bActive && cardCountView === 4) fourCardBar.classList.remove("hidden");
+          if (!kActive && !mActive && !bActive && !spActive && !blActive && !drActive && cardCountView === 4) fourCardBar.classList.remove("hidden");
           else fourCardBar.classList.add("hidden");
         }
         if (knockarooBanner) {
@@ -24160,6 +24248,78 @@
       explodePuzzlarooCards("manual");
     }
 
+    function advancePuzzlarooTurnOrFinishRound(solved, summaryLabel) {
+      if (!gameState.enabled) {
+        generateTopics();
+        return;
+      }
+      if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+        var roster = (typeof getOrderedTurnRoster === "function") ? getOrderedTurnRoster() : sessionScores;
+        if (!Array.isArray(roster) || roster.length === 0) roster = [{ name: "Player 1", points: 0 }];
+        var turnIdx = (typeof cardGamePassState === "object" && cardGamePassState) ? (cardGamePassState.turnIdx || 0) : 0;
+        var curPlayer = roster[turnIdx % roster.length] || roster[0];
+        var curName = (curPlayer && curPlayer.name) ? String(curPlayer.name) : "Player 1";
+        var ptsAward = solved ? (Number(cardPointValues[0] || gameState.pointsPerRound || 1000) || 1000) : 0;
+
+        if (ptsAward > 0 && Array.isArray(sessionScores)) {
+          var targetRow = sessionScores.find(function(s) {
+            if (!s) return false;
+            if (curPlayer.uid && s.uid) return String(s.uid) === String(curPlayer.uid);
+            return String(s.name || "").trim().toLowerCase() === curName.trim().toLowerCase();
+          });
+          if (targetRow) {
+            targetRow.points = (parseInt(targetRow.points, 10) || 0) + ptsAward;
+            var onlinePz = (typeof getOnlineRoomState === "function") ? getOnlineRoomState() : null;
+            if (onlinePz && onlinePz.active && targetRow.uid && onlinePz.playersMap && onlinePz.playersMap[targetRow.uid]) {
+              onlinePz.playersMap[targetRow.uid].points = targetRow.points;
+            }
+            try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+            if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+          }
+        }
+        var turnMsg = solved
+          ? ("🧩 " + curName + " solved it! +" + ptsAward.toLocaleString() + " PTS!")
+          : ("⏰ Time's up for " + curName + "! +0 PTS");
+        if (typeof showToast === "function") showToast(turnMsg, solved ? "success" : "warning");
+
+        if ((turnIdx + 1) < roster.length) {
+          cardGamePassState.turnIdx = turnIdx + 1;
+          if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+          if (typeof assignPuzzlarooItemsForDeal === "function") assignPuzzlarooItemsForDeal(true);
+          clearAllCardFlipTimers();
+          clearCardTypingTimer(0);
+          clearCardCameo(0);
+          currentTopics = [generateSequentialTopic()];
+          trimCardStateArrays(1);
+          cardPointValues[0] = pickRandomCardPoints();
+          gameState.pointsPerRound = cardPointValues[0];
+          cardResolvedTexts[0] = getCardInitialDisplayText(currentTopics[0]);
+          cardRevealedStates[0] = false;
+          cardFlipScoredThisDeal[0] = false;
+          cardTypingProgress[0] = 0;
+          resetBombTimer(false);
+          saveGameState();
+          updateGameModeUI();
+          renderTopicCards();
+          if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("puzzlarooTurn");
+          if (typeof openUniversalPassPlayModal === "function") {
+            openUniversalPassPlayModal("puzzlaroo", { prevMsg: turnMsg });
+          }
+          return;
+        }
+        cardGamePassState.turnIdx = 0;
+        autoCelebrateRoundWinnerByPoints("Puzzlaroo! Round " + gameState.currentRound + " 🧩", false);
+        return;
+      }
+
+      if (solved) {
+        openRoundWinnerModal(summaryLabel || "Puzzle Complete! 💥");
+      } else {
+        advanceQuestionOrTriggerRoundEnd(summaryLabel || "Timer Expired");
+      }
+    }
+
     function explodePuzzlarooCards(reason, onDone) {
       if (puzzlarooState.celebrateTimer) {
         clearTimeout(puzzlarooState.celebrateTimer);
@@ -24245,7 +24405,7 @@
         } else if (reason === "complete") {
           if (gameState.enabled) {
             pauseBombTimerSilently();
-            openRoundWinnerModal("Puzzle Complete! 💥");
+            advancePuzzlarooTurnOrFinishRound(true, "Puzzle Complete! 💥");
           } else {
             generateTopics();
           }
@@ -33853,10 +34013,10 @@
         droparooState.zippy = {
           active: true,
           stage: "start",
-          x: 152,
-          y: 486,
-          targetX: 152,
-          targetY: 486,
+          x: DROPAROO_CW - 28,
+          y: 472,
+          targetX: DROPAROO_CW - 28,
+          targetY: 472,
           text: "Hey! I'm Zippy! Jump to that platform & follow me!",
           seenTips: {}
         };
@@ -35029,48 +35189,53 @@
       // Zippy (Ziparoo) Round 1 Live Helper Choreography
       if (droparooState.zippy && droparooState.zippy.active) {
         var zp = droparooState.zippy;
+        var zippySideX = (p.x < DROPAROO_CW * 0.5) ? (DROPAROO_CW - 28) : 28;
         if (pw.shield > 0 && !zp.seenTips.bubble) {
           zp.seenTips.bubble = true;
           zp.stage = "bubble";
-          zp.targetX = Math.max(70, Math.min(DROPAROO_CW - 70, p.x + 65));
+          zp.targetX = zippySideX;
           zp.targetY = p.y - 38;
           zp.text = "Bubble perk! Steer & float up 2 levels, but hurry: bubbles have a timer too!";
         } else if (pw.freezeGun > 0 && !zp.seenTips.gun) {
           zp.seenTips.gun = true;
           zp.stage = "freeze_gun";
-          zp.targetX = Math.max(70, Math.min(DROPAROO_CW - 70, p.x + 60));
+          zp.targetX = zippySideX;
           zp.targetY = p.y - 38;
           zp.text = "Freeze Gun! In Round 2+, it shoots frost balls to freeze Stacy for 3s!";
         } else if (droparooState.house && p.y <= droparooState.house.y + 185 && !zp.seenTips.house) {
           zp.seenTips.house = true;
           zp.stage = "house";
-          zp.targetX = DROPAROO_CW * 0.5;
+          zp.targetX = zippySideX;
           zp.targetY = droparooState.house.roofY - 34;
           zp.text = "Almost there! Jump on the weak roof spot to break in & save the crew!";
         } else if (!zp.seenTips.hazards && p.y <= 220) {
           zp.seenTips.hazards = true;
           zp.stage = "hazards";
-          zp.targetX = (p.x < DROPAROO_CW * 0.5) ? (p.x + 85) : (p.x - 85);
+          zp.targetX = zippySideX;
           zp.targetY = p.y - 36;
           zp.text = "Fire scorches & drops fast, Ice is slippery, and moving blocks have bottom spikes!";
         } else if (!zp.seenTips.bubble && p.y <= 320) {
           zp.seenTips.bubble = true;
           zp.stage = "bubble";
-          zp.targetX = (p.x < DROPAROO_CW * 0.5) ? (p.x + 80) : (p.x - 80);
+          zp.targetX = zippySideX;
           zp.targetY = p.y - 36;
           zp.text = "Grab Bubble perks to float & steer up 2 levels. Hurry: bubbles have a timer too!";
         } else if (!zp.seenTips.gun && p.y <= 410) {
           zp.seenTips.gun = true;
           zp.stage = "freeze_gun";
-          zp.targetX = 215;
+          zp.targetX = zippySideX;
           zp.targetY = p.y - 36;
           zp.text = "Grab the Freeze Gun! In Round 2+, it fires frost balls to freeze Stacy!";
         } else if (!zp.seenTips.first_block && droparooState.started && p.standingCard) {
           zp.seenTips.first_block = true;
           zp.stage = "first_block";
-          zp.targetX = 388;
+          zp.targetX = zippySideX;
           zp.targetY = 464;
           zp.text = "Safe while standing! Jump or leave a block & a timer starts so it drops behind you!";
+        } else if (zp.stage === "start") {
+          zp.targetX = DROPAROO_CW - 28;
+        } else {
+          zp.targetX = zippySideX;
         }
         zp.x += (zp.targetX - zp.x) * Math.min(1, dt * 4.5);
         zp.y += (zp.targetY - zp.y) * Math.min(1, dt * 4.5);
@@ -36228,16 +36393,16 @@
         ctx.arc(zx, zy - 26, 2.8, 0, Math.PI * 2);
         ctx.fill();
 
-        // Wrapped Speech Bubble (clamped inside canvas!)
+        // Wrapped Speech Bubble (far-left or far-right edge, larger readable text!)
         var msgText = String(zp.text || "");
-        ctx.font = "800 10.5px system-ui, sans-serif";
-        var maxBubbleW = 194;
+        ctx.font = "800 13px system-ui, sans-serif";
+        var maxBubbleW = 228;
         var words = msgText.split(" ");
         var lines = [];
         var curLine = "";
         for (var wi = 0; wi < words.length; wi++) {
           var testLine = curLine ? (curLine + " " + words[wi]) : words[wi];
-          if (ctx.measureText(testLine).width > maxBubbleW - 16 && curLine) {
+          if (ctx.measureText(testLine).width > maxBubbleW - 20 && curLine) {
             lines.push(curLine);
             curLine = words[wi];
           } else {
@@ -36247,12 +36412,13 @@
         if (curLine) lines.push(curLine);
         var bW = 0;
         for (var li = 0; li < lines.length; li++) {
-          bW = Math.max(bW, ctx.measureText(lines[li]).width + 18);
+          bW = Math.max(bW, ctx.measureText(lines[li]).width + 20);
         }
-        bW = Math.max(110, Math.min(maxBubbleW, bW));
-        var bH = lines.length * 13 + 12;
-        var bX = Math.max(8, Math.min(DROPAROO_CW - bW - 8, zx - bW * 0.5));
-        var bY = Math.max(26, zy - 34 - bH);
+        bW = Math.max(130, Math.min(maxBubbleW, bW));
+        var lineH = 16;
+        var bH = lines.length * lineH + 14;
+        var bX = (zx >= DROPAROO_CW * 0.5) ? Math.max(8, DROPAROO_CW - bW - 8) : 8;
+        var bY = Math.max(26, zy - 36 - bH);
         ctx.fillStyle = "rgba(15, 23, 42, 0.94)";
         ctx.strokeStyle = "#38bdf8";
         ctx.lineWidth = 2;
@@ -36272,7 +36438,7 @@
         ctx.fillStyle = "#f8fafc";
         ctx.textAlign = "left";
         for (var lri = 0; lri < lines.length; lri++) {
-          ctx.fillText(lines[lri], bX + 9, bY + 15 + lri * 13);
+          ctx.fillText(lines[lri], bX + 10, bY + 18 + lri * lineH);
         }
         ctx.restore();
       }
@@ -36646,7 +36812,7 @@
       var absDx = Math.abs(rawDx);
       droparooState.joystickX = (absDx > 0.16) ? ((rawDx > 0 ? 1 : -1) * Math.min(1, Math.pow((absDx - 0.16) / 0.84, 0.85))) : 0;
       droparooState.joystickY = rawDy;
-      // Joystick up/down looks up or ducks/squats — does NOT trigger jump on mobile!
+      // Joystick up/down looks up or ducks/squats, does NOT trigger jump on mobile!
       droparooState.joystickUpLatched = false;
       if (knob) {
         var visMaxX = Math.max(32, rect.width * 0.34);
@@ -36940,8 +37106,22 @@
       { id: "ghost", label: "👻 Phantom", desc: "Spectral Ball", primary: "#f8fafc", mid: "#a5b4fc", dark: "#1e1b4b", glow: "#c4b5fd", icon: "👻" }
     ];
 
+    var BALLAROO_BOARD_THEMES = [
+      { id: "space", label: "🌌 Neon Space", desc: "Deep Cosmos", top: "#030712", mid: "#0f172a", bot: "#1e1b4b", glow: "rgba(139, 92, 246, 0.24)", accent: "#38bdf8", motif: "stars" },
+      { id: "volcano", label: "🌋 Volcano Lava", desc: "Molten Core", top: "#1a0505", mid: "#450a0a", bot: "#7c2d12", glow: "rgba(249, 115, 22, 0.28)", accent: "#fb923c", motif: "embers" },
+      { id: "beach", label: "🏖️ Ocean Beach", desc: "Tidal Wave", top: "#082f49", mid: "#0369a1", bot: "#0e7490", glow: "rgba(56, 189, 248, 0.25)", accent: "#7dd3fc", motif: "waves" },
+      { id: "arctic", label: "❄️ Arctic Frost", desc: "Glacier Ice", top: "#082f49", mid: "#0c4a6e", bot: "#1e3a8a", glow: "rgba(186, 230, 253, 0.26)", accent: "#bae6fd", motif: "snow" },
+      { id: "jungle", label: "🌴 Jungle Canopy", desc: "Emerald Wild", top: "#052e16", mid: "#14532d", bot: "#064e3b", glow: "rgba(74, 222, 128, 0.24)", accent: "#4ade80", motif: "leaves" },
+      { id: "cyber", label: "⚡ Cyber Grid", desc: "Synth Matrix", top: "#09090b", mid: "#1e1b4b", bot: "#3b0764", glow: "rgba(232, 121, 249, 0.26)", accent: "#e879f9", motif: "grid" },
+      { id: "candy", label: "🍭 Candy Pop", desc: "Sugar Rush", top: "#500724", mid: "#831843", bot: "#701a75", glow: "rgba(244, 114, 182, 0.28)", accent: "#f472b6", motif: "sparkles" },
+      { id: "egypt", label: "🏜️ Pyramid Gold", desc: "Sandstone Temple", top: "#1c1917", mid: "#451a03", bot: "#78350f", glow: "rgba(251, 191, 36, 0.24)", accent: "#fbbf24", motif: "dunes" },
+      { id: "aurora", label: "🌠 Aurora Sky", desc: "Northern Lights", top: "#020617", mid: "#064e3b", bot: "#312e81", glow: "rgba(45, 212, 191, 0.26)", accent: "#2dd4bf", motif: "aurora" },
+      { id: "sunset", label: "🌅 Neon Sunset", desc: "Retro Horizon", top: "#1e1b4b", mid: "#7c2d12", bot: "#9d174d", glow: "rgba(251, 113, 133, 0.28)", accent: "#fb7185", motif: "horizon" }
+    ];
+
     var ballarooState = {
       phase: "plunger", // "plunger" | "playing" | "drained" | "round_done"
+      boardTheme: (function() { try { return localStorage.getItem("nellieb_ballaroo_board_theme") || "beach"; } catch (e) { return "beach"; } })(),
       players: [],
       currentTurnIdx: 0,
       roundPoints: 5000,
@@ -37353,6 +37533,67 @@
       resetBallarooBallForTurn(false);
       updateBallarooHudUI();
       drawBallarooCanvas();
+    }
+
+    function buildBallarooBoardMiniSvg(th) {
+      var motifSvg = "";
+      if (th.motif === "waves") {
+        motifSvg = '<path d="M0 44 Q12 39 24 44 T48 44 L48 64 L0 64 Z" fill="' + th.accent + '" opacity="0.28"/><path d="M0 52 Q12 47 24 52 T48 52 L48 64 L0 64 Z" fill="' + th.accent + '" opacity="0.38"/>';
+      } else if (th.motif === "grid") {
+        motifSvg = '<path d="M0 36 H48 M0 46 H48 M0 56 H48 M12 32 V64 M24 32 V64 M36 32 V64" stroke="' + th.accent + '" stroke-width="0.9" opacity="0.45"/>';
+      } else if (th.motif === "dunes") {
+        motifSvg = '<polygon points="24,22 6,54 42,54" fill="' + th.accent + '" opacity="0.32"/><path d="M0 52 Q24 44 48 52 L48 64 L0 64 Z" fill="' + th.accent + '" opacity="0.26"/>';
+      } else if (th.motif === "aurora") {
+        motifSvg = '<path d="M0 24 Q16 14 32 22 T48 18 L48 34 Q32 38 16 30 T0 36 Z" fill="' + th.accent + '" opacity="0.38"/>';
+      } else if (th.motif === "horizon") {
+        motifSvg = '<circle cx="24" cy="34" r="10" fill="' + th.accent + '" opacity="0.55"/><line x1="8" y1="36" x2="40" y2="36" stroke="' + th.top + '" stroke-width="1.5"/><line x1="10" y1="40" x2="38" y2="40" stroke="' + th.top + '" stroke-width="1.5"/>';
+      } else {
+        motifSvg = '<circle cx="12" cy="18" r="1.8" fill="' + th.accent + '" opacity="0.85"/><circle cx="36" cy="24" r="2.2" fill="#ffffff" opacity="0.7"/><circle cx="18" cy="40" r="1.5" fill="' + th.accent + '" opacity="0.75"/><circle cx="34" cy="48" r="2" fill="' + th.accent + '" opacity="0.8"/>';
+      }
+      return '<svg viewBox="0 0 48 64" class="w-11 h-14 rounded-xl border border-white/25 shadow-inner shrink-0">' +
+        '<defs><linearGradient id="bgMini_' + th.id + '" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + th.top + '"/><stop offset="55%" stop-color="' + th.mid + '"/><stop offset="100%" stop-color="' + th.bot + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="48" height="64" rx="8" fill="url(#bgMini_' + th.id + ')"/>' +
+        '<circle cx="24" cy="26" r="14" fill="' + th.accent + '" opacity="0.18"/>' +
+        motifSvg +
+        '<path d="M12 54 L20 57 M36 54 L28 57" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>' +
+      '</svg>';
+    }
+
+    function openBallarooBoardModal() {
+      var modal = document.getElementById("ballaroo-board-modal");
+      var grid = document.getElementById("ballaroo-board-grid");
+      if (!modal || !grid) return;
+      grid.innerHTML = BALLAROO_BOARD_THEMES.map(function(th) {
+        var isSel = (ballarooState.boardTheme === th.id);
+        return '<button type="button" onclick="selectBallarooBoardTheme(\'' + th.id + '\')" class="' +
+          (isSel ? 'bg-cyan-500/25 border-2 border-cyan-300 ring-2 ring-cyan-300/60' : 'bg-slate-900/85 border border-white/15 hover:border-cyan-400/60') +
+          ' rounded-2xl p-2.5 flex items-center gap-2.5 text-left cursor-pointer transition-all active:scale-95">' +
+          buildBallarooBoardMiniSvg(th) +
+          '<div class="min-w-0">' +
+            '<div class="text-xs font-black text-white truncate">' + escapeHtml(th.label) + '</div>' +
+            '<div class="text-[10px] font-bold text-cyan-200/80 truncate">' + escapeHtml(th.desc) + '</div>' +
+          '</div>' +
+        '</button>';
+      }).join("");
+      modal.classList.remove("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function closeBallarooBoardModal() {
+      var modal = document.getElementById("ballaroo-board-modal");
+      if (modal) modal.classList.add("hidden");
+      if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
+    }
+
+    function selectBallarooBoardTheme(themeId) {
+      ballarooState.boardTheme = themeId || "beach";
+      try { localStorage.setItem("nellieb_ballaroo_board_theme", ballarooState.boardTheme); } catch (e) {}
+      if (typeof drawBallarooCanvas === "function") drawBallarooCanvas();
+      closeBallarooBoardModal();
+      var found = BALLAROO_BOARD_THEMES.find(function(t) { return t.id === ballarooState.boardTheme; });
+      if (typeof showToast === "function" && found) showToast("🖼️ Board Theme: " + found.label, "success");
     }
 
     function openBallarooSkinModal() {
@@ -38113,31 +38354,206 @@
         ctx.translate((Math.random() - 0.5) * ballarooState.shakeAmt, (Math.random() - 0.5) * ballarooState.shakeAmt);
       }
 
-      // 1. Deep 3D Neon Space Cabinet Background
+      // 1. Dynamic 3D Neon Cabinet Background (10 selectable themes)
+      var bTheme = (typeof BALLAROO_BOARD_THEMES !== "undefined" && BALLAROO_BOARD_THEMES.find(function(th) { return th.id === ballarooState.boardTheme; })) || { top: "#030712", mid: "#0f172a", bot: "#1e1b4b", glow: "rgba(139, 92, 246, 0.22)", accent: "#38bdf8", motif: "stars" };
       var bgGrad = ctx.createLinearGradient(0, 0, 0, BALLAROO_CH);
-      bgGrad.addColorStop(0, "#030712");
-      bgGrad.addColorStop(0.5, "#0f172a");
-      bgGrad.addColorStop(1, "#1e1b4b");
+      bgGrad.addColorStop(0, bTheme.top);
+      bgGrad.addColorStop(0.5, bTheme.mid);
+      bgGrad.addColorStop(1, bTheme.bot);
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, BALLAROO_CW, BALLAROO_CH);
 
-      // Nebula glow & stars
-      var neb = ctx.createRadialGradient(213, 240, 20, 213, 240, 230);
-      neb.addColorStop(0, "rgba(139, 92, 246, 0.22)");
-      neb.addColorStop(0.6, "rgba(56, 189, 248, 0.10)");
+      // Theme ambient glow & motif
+      var neb = ctx.createRadialGradient(213, 240, 20, 213, 240, 235);
+      neb.addColorStop(0, bTheme.glow);
+      neb.addColorStop(0.6, "rgba(56, 189, 248, 0.08)");
       neb.addColorStop(1, "rgba(2, 6, 23, 0)");
       ctx.fillStyle = neb;
       ctx.fillRect(0, 0, BALLAROO_CW, BALLAROO_CH);
 
+      if (bTheme.motif === "grid") {
+        ctx.save();
+        ctx.strokeStyle = bTheme.accent;
+        ctx.globalAlpha = 0.14;
+        ctx.lineWidth = 1;
+        for (var gx = 30; gx < BALLAROO_CW; gx += 36) {
+          ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, BALLAROO_CH); ctx.stroke();
+        }
+        for (var gy = 40; gy < BALLAROO_CH; gy += 36) {
+          ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(BALLAROO_CW, gy); ctx.stroke();
+        }
+        ctx.restore();
+      } else if (bTheme.motif === "waves") {
+        ctx.save();
+        ctx.fillStyle = bTheme.accent;
+        ctx.globalAlpha = 0.1;
+        for (var wv = 0; wv < 3; wv++) {
+          var wy = 460 + wv * 68;
+          ctx.beginPath();
+          ctx.moveTo(0, wy);
+          for (var wx = 0; wx <= BALLAROO_CW; wx += 24) {
+            ctx.lineTo(wx, wy + Math.sin(wx * 0.04 + ballarooState.animTime * 2 + wv) * 8);
+          }
+          ctx.lineTo(BALLAROO_CW, BALLAROO_CH);
+          ctx.lineTo(0, BALLAROO_CH);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      } else if (bTheme.motif === "dunes") {
+        ctx.save();
+        ctx.fillStyle = bTheme.accent;
+        ctx.globalAlpha = 0.12;
+        ctx.beginPath();
+        ctx.moveTo(120, 420); ctx.lineTo(220, 250); ctx.lineTo(320, 420);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (bTheme.motif === "aurora") {
+        ctx.save();
+        ctx.fillStyle = bTheme.accent;
+        ctx.globalAlpha = 0.14;
+        ctx.beginPath();
+        ctx.moveTo(0, 180);
+        ctx.quadraticCurveTo(160, 110 + Math.sin(ballarooState.animTime * 1.4) * 20, 460, 160);
+        ctx.lineTo(460, 240);
+        ctx.quadraticCurveTo(180, 190, 0, 250);
+        ctx.closePath(); ctx.fill();
+        ctx.restore();
+      } else if (bTheme.motif === "horizon") {
+        ctx.save();
+        ctx.fillStyle = bTheme.accent;
+        ctx.globalAlpha = 0.18;
+        ctx.beginPath(); ctx.arc(216, 260, 74, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+
       ballarooState.stars.forEach(function(st) {
-        var al = 0.4 + 0.5 * Math.sin(ballarooState.animTime * 2.4 + st.tw);
-        ctx.fillStyle = st.c;
+        var al = 0.38 + 0.48 * Math.sin(ballarooState.animTime * 2.4 + st.tw);
+        ctx.fillStyle = (bTheme.motif === "stars") ? st.c : bTheme.accent;
         ctx.globalAlpha = al;
         ctx.beginPath();
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.globalAlpha = 1;
+
+      // 30-second periodic background cameo unique to each of the 10 Ballaroo themes!
+      (function drawBallarooThemeCameo() {
+        var cyc = ballarooState.animTime % 30;
+        if (cyc > 5.8) return;
+        var prog = cyc / 5.8; // 0 -> 1 across 5.8s
+        var cx = -60 + prog * (BALLAROO_CW + 120);
+        var fade = Math.min(1, Math.min(cyc * 1.4, (5.8 - cyc) * 1.4));
+        ctx.save();
+        ctx.globalAlpha = 0.48 * fade;
+        if (bTheme.id === "beach") {
+          // Shark swimming across with wagging tail & dorsal fin
+          var sy = 465 + Math.sin(ballarooState.animTime * 3.5) * 8;
+          var tailWag = Math.sin(ballarooState.animTime * 11) * 5;
+          ctx.translate(cx, sy);
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.moveTo(-26, 0);
+          ctx.quadraticCurveTo(0, -13, 28, 0);
+          ctx.quadraticCurveTo(0, 12, -26, 0);
+          ctx.fill();
+          // Dorsal fin + tail fin
+          ctx.beginPath();
+          ctx.moveTo(-4, -9); ctx.lineTo(-10, -24); ctx.lineTo(6, -8); ctx.closePath(); ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-24, 0); ctx.lineTo(-38, -11 + tailWag); ctx.lineTo(-35, 11 + tailWag); ctx.closePath(); ctx.fill();
+          ctx.fillStyle = "#082f49";
+          ctx.beginPath(); ctx.arc(15, -2, 2.2, 0, Math.PI * 2); ctx.fill();
+        } else if (bTheme.id === "volcano") {
+          // Rising lava flames & glowing embers
+          for (var lf = 0; lf < 5; lf++) {
+            var fx = 64 + lf * 82 + Math.sin(ballarooState.animTime * 4 + lf) * 8;
+            var fy = 560 - prog * 170 - (lf % 2) * 28;
+            var fh = 22 + Math.sin(ballarooState.animTime * 12 + lf) * 7;
+            ctx.fillStyle = (lf % 2 === 0) ? "#f97316" : "#fde047";
+            ctx.beginPath();
+            ctx.moveTo(fx - 10, fy);
+            ctx.quadraticCurveTo(fx, fy - fh, fx + 10, fy);
+            ctx.closePath();
+            ctx.fill();
+          }
+        } else if (bTheme.id === "arctic") {
+          // Drifting translucent ice cubes
+          for (var ic = 0; ic < 3; ic++) {
+            var ix = cx - ic * 74;
+            var iy = 250 + ic * 85 + Math.sin(ballarooState.animTime * 2 + ic) * 10;
+            ctx.save();
+            ctx.translate(ix, iy);
+            ctx.rotate(ballarooState.animTime * 0.7 + ic);
+            ctx.fillStyle = "rgba(186, 230, 253, 0.55)";
+            ctx.strokeStyle = "#e0f2fe";
+            ctx.lineWidth = 1.6;
+            ctx.beginPath(); ctx.roundRect(-12, -12, 24, 24, 5); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
+        } else if (bTheme.id === "space") {
+          // Shooting comet streaking diagonally
+          var sx = cx;
+          var sy2 = 120 + prog * 210;
+          ctx.strokeStyle = "#a855f7";
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(sx - 44, sy2 - 22); ctx.lineTo(sx, sy2); ctx.stroke();
+          ctx.fillStyle = "#e0f2fe";
+          ctx.beginPath(); ctx.arc(sx, sy2, 5.5, 0, Math.PI * 2); ctx.fill();
+        } else if (bTheme.id === "jungle") {
+          // Glowing tropical butterflies / fireflies
+          for (var jb = 0; jb < 4; jb++) {
+            var bx = cx - jb * 55;
+            var by = 220 + jb * 62 + Math.sin(ballarooState.animTime * 6 + jb) * 16;
+            ctx.fillStyle = (jb % 2 === 0) ? "#4ade80" : "#fde047";
+            ctx.beginPath(); ctx.arc(bx, by, 5, 0, Math.PI * 2); ctx.fill();
+          }
+        } else if (bTheme.id === "cyber") {
+          // Neon light-cycle pulse zipping across grid
+          ctx.strokeStyle = "#e879f9";
+          ctx.lineWidth = 4;
+          ctx.beginPath(); ctx.moveTo(cx - 56, 360); ctx.lineTo(cx, 360); ctx.stroke();
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath(); ctx.arc(cx, 360, 6, 0, Math.PI * 2); ctx.fill();
+        } else if (bTheme.id === "candy") {
+          // Swirling candy gumdrops drifting across
+          for (var cd = 0; cd < 3; cd++) {
+            var dx = cx - cd * 70;
+            var dy = 240 + cd * 80 + Math.sin(ballarooState.animTime * 3 + cd) * 12;
+            ctx.fillStyle = (cd % 2 === 0) ? "#f472b6" : "#fde047";
+            ctx.beginPath(); ctx.arc(dx, dy, 11, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+          }
+        } else if (bTheme.id === "egypt") {
+          // Golden winged scarab gliding past the pyramid
+          var ey = 285 + Math.sin(ballarooState.animTime * 5) * 10;
+          ctx.fillStyle = "#fbbf24";
+          ctx.beginPath(); ctx.ellipse(cx, ey, 14, 8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.moveTo(cx, ey); ctx.lineTo(cx - 24, ey - 12); ctx.lineTo(cx - 10, ey - 2); ctx.closePath(); ctx.fill();
+        } else if (bTheme.id === "aurora") {
+          // Sweeping aurora starlight orb
+          var ay = 185 + Math.sin(ballarooState.animTime * 2.5) * 18;
+          ctx.strokeStyle = "#2dd4bf";
+          ctx.lineWidth = 5;
+          ctx.beginPath(); ctx.moveTo(cx - 60, ay); ctx.lineTo(cx, ay); ctx.stroke();
+          ctx.fillStyle = "#ccfbf1";
+          ctx.beginPath(); ctx.arc(cx, ay, 6, 0, Math.PI * 2); ctx.fill();
+        } else if (bTheme.id === "sunset") {
+          // Retro flock of seagulls gliding across the sunset
+          for (var sg = 0; sg < 3; sg++) {
+            var gx2 = cx - sg * 32;
+            var gy2 = 225 + sg * 16 + Math.sin(ballarooState.animTime * 7 + sg) * 4;
+            ctx.strokeStyle = "#fda4af";
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.moveTo(gx2 - 10, gy2);
+            ctx.quadraticCurveTo(gx2 - 5, gy2 - 6, gx2, gy2);
+            ctx.quadraticCurveTo(gx2 + 5, gy2 - 6, gx2 + 10, gy2);
+            ctx.stroke();
+          }
+        }
+        ctx.restore();
+      })();
 
       // Raised 3D Cabinet Walls & Curved Top Arch (layered vertical bevels + inner playfield reflections)
       ctx.save();
@@ -39424,6 +39840,7 @@
           '</div>' +
           '<div class="flex items-center gap-1.5 flex-wrap">' +
             '<button type="button" onclick="openBallarooSkinModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-fuchsia-500 to-fuchsia-700 hover:from-fuchsia-400 hover:to-fuchsia-600 border border-fuchsia-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer">🎨 Skin</button>' +
+            '<button type="button" id="ballaroo-board-btn" onclick="openBallarooBoardModal()" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-indigo-500 to-indigo-700 hover:from-indigo-400 hover:to-indigo-600 border border-indigo-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer" title="Choose Gameboard Theme">🖼️ Board</button>' +
             '<button type="button" id="ballaroo-nudge-btn" onclick="ballarooTriggerNudge()" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-amber-500 to-amber-700 hover:from-amber-400 hover:to-amber-600 border border-amber-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer">📳 Nudge</button>' +
             '<button type="button" id="ballaroo-guide-btn" onclick="startZiparooTour(\'game\', true)" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-cyan-500 to-cyan-700 hover:from-cyan-400 hover:to-cyan-600 border border-cyan-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer" title="Controls Guide">⚡ Guide</button>' +
             '<button type="button" id="ballaroo-setup-btn" onclick="if(typeof openGameDetailModal===\'function\')openGameDetailModal(\'ballaroo\',false);" class="px-3 py-1.5 rounded-xl bg-gradient-to-b from-blue-500 to-blue-700 hover:from-blue-400 hover:to-blue-600 border border-blue-300/60 text-white text-xs font-black shadow-md active:scale-95 transition-all cursor-pointer" title="Ballaroo! Setup">⚙️ Setup</button>' +
@@ -44046,11 +44463,13 @@
         var pStats = (typeof getPuzzlarooProgressStats === "function") ? getPuzzlarooProgressStats() : null;
         if (pStats && pStats.anyRevealed && !puzzlarooState.exploding) {
           explodePuzzlarooCards("roundEnd", function() {
-            openRoundWinnerModal(summaryLabel);
+            advancePuzzlarooTurnOrFinishRound(false, summaryLabel);
           });
           return;
         }
         if (typeof resetPuzzlarooBoards === "function") resetPuzzlarooBoards();
+        advancePuzzlarooTurnOrFinishRound(false, summaryLabel);
+        return;
       }
       openRoundWinnerModal(summaryLabel);
     }
@@ -47339,14 +47758,10 @@
         return;
       }
       closeWinnerCelebrationModal(true);
-      if (isKnockarooActive() && knockarooReturnGameKey) {
-        var backKey = knockarooReturnGameKey;
-        knockarooReturnGameKey = "";
-        returnFromKnockarooToOriginGame(backKey);
-        return;
-      }
       knockarooReturnGameKey = "";
+      preserveGameModeForNextGame = Boolean(gameState && gameState.enabled);
       switchToPartyMode();
+      if (typeof openScoresModal === "function") openScoresModal(false);
       if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("finalEndGame");
     }
 
@@ -47501,6 +47916,12 @@
       if (typeof isLingoModeActive === "function" && isLingoModeActive() && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
         cardGamePassState.turnIdx = 0;
         openUniversalPassPlayModal("lingo");
+      } else if (typeof isPuzzlarooActive === "function" && isPuzzlarooActive() && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+        cardGamePassState.turnIdx = 0;
+        openUniversalPassPlayModal("puzzlaroo");
+      } else if (cardCountView === 1 && typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+        cardGamePassState.turnIdx = 0;
+        openUniversalPassPlayModal("topicaroo");
       } else {
         showToast(cardCountView === 1 ? "Flip the card to start Round 1!" : "New Round 1 started!", "success");
       }
@@ -49271,6 +49692,7 @@
       initKnockarooRound(true);
       saveGameState();
       syncTimerDefaultForActiveMode();
+      if (typeof resetBombTimer === "function") resetBombTimer(false);
       updateKnockarooModeCheckboxUI();
       updatePuzzlarooModeCheckboxUI();
       updateMazarooModeCheckboxUI();
@@ -49578,119 +50000,120 @@
       { mode: "ballaroo", trackStep: 1, trackTotal: 2, targets: ["#ballaroo-canvas-0", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "ballaroo", trackStep: 2, trackTotal: 2, requireMode: "ballaroo", targets: ["#topics-grid", "#ballaroo-turn-badge"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "spinaroo", trackStep: 1, trackTotal: 2, targets: ["#topics-grid", "#main-setup-cta-btn"], fallbackTargets: ["#main-setup-cta-btn"] },
-      { mode: "spinaroo", trackStep: 2, trackTotal: 2, requireMode: "spinaroo", targets: ["#topics-grid", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] }
+      { mode: "spinaroo", trackStep: 2, trackTotal: 2, requireMode: "spinaroo", targets: ["#topics-grid", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "droparoo", trackStep: 1, trackTotal: 2, targets: ["#droparoo-canvas-0", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "droparoo", trackStep: 2, trackTotal: 2, requireMode: "droparoo", targets: ["#droparoo-controls-row", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] }
     ];
 
     var TUTORIAL_SPOTLIGHT_DATA = {
       en: [
         {
           modeLabel: "Game Mode",
-          pointerLabel: "Open Games & Options Here",
-          title: "1 - Games, Options & 1-Card Default",
+          pointerLabel: "Pick Any Game & Setup",
+          title: "1 - 11 Games, One Party Stage",
           steps: [
-            "<strong>Game Mode (1 Card)</strong> is ready to play! Set <strong>Rounds</strong>, <strong>Points (100 - 10,000)</strong>, <strong>1 or 4 Cards</strong>, and <strong>Player Setup</strong> right in the Topicaroo Setup screen.",
-            "Want to switch games anytime? Tap <strong>Click Here for More Games</strong> and hit <strong>Play Game</strong> on <strong>Topicaroo</strong>, <strong>Knockaboom!</strong>, <strong>Langafun</strong>, <strong>Puzzlaroo!</strong>, or <strong>Mazaroo!</strong>.",
-            "Want chaos? Flip <strong>💼 Activate Stacy Mode</strong> so Stacy swipes last place's cash on the Final Round!"
+            "Play solo in <strong>Chill Mode</strong>, pass-and-play in <strong>Game Mode</strong>, or invite friends with a <strong>🌐 Play Together</strong> link!",
+            "Tap <strong>More Games</strong> to spin the <strong>Fliposel</strong> across <strong>Topicaroo</strong>, <strong>Langafun</strong>, <strong>Knockaboom!</strong>, <strong>Puzzlaroo!</strong>, <strong>Mazaroo!</strong>, <strong>Bouncaroo!</strong>, <strong>Truearoo!</strong>, <strong>Baskaroo!</strong>, <strong>Ballaroo!</strong>, <strong>Spinaroo!</strong> &amp; <strong>Droparoo!</strong>.",
+            "Want chaos? Flip <strong>💼 Stacy Mode</strong> in Setup so Stacy swipes last place's points on the Final Round!"
           ]
         },
         {
           modeLabel: "Game Mode",
           pointerLabel: "Timer & Round Controls",
-          title: "2 - Beat the Clock or Play 4 Cards",
+          title: "2 - Beat Clockomizer & Score Big",
           steps: [
-            "In <strong>1-Card Mode</strong>, pick <strong>15s / 30s / 60s</strong> or <strong>Reset</strong> stacked beside the <strong>Clockomizer</strong>, and hit <strong>Start</strong> or <strong>End Round</strong> right below!",
-            "In <strong>4-Card Mode</strong> (selectable in Options), flip cards one by one and hit <strong>End Round</strong> after the 4th card.",
-            "Or let the round finish automatically when Clockomizer hits zero!"
+            "Pick <strong>15s / 30s / 60s</strong> beside <strong>Clockomizer</strong> and hit <strong>Start</strong> to race the clock!",
+            "Tap the face-down card to reveal your prompt, puzzle, or challenge and rack up points.",
+            "Tap <strong>End Round</strong> early or let Clockomizer hit zero to award the round!"
           ]
         },
         {
           modeLabel: "Game Mode",
-          pointerLabel: "Flip Cards & Award Points",
-          title: "3 - Flip, Score & Crown a Winner",
+          pointerLabel: "Flip, Score & Celebrate",
+          title: "3 - Crown the Round & Final Winner",
           steps: [
-            "<strong>Tap any face-down card</strong> to reveal your question and start scoring.",
-            "Pick the <strong>Round Winner</strong> from the popup to award that round's points.",
-            "Complete the Final Round for the <strong>Grand Champion</strong> parade, animated stunts, and a <strong>🚪 Play Knockaboom!</strong> level-up!"
+            "Pick the <strong>Round Winner</strong> (or let arcade/trivia scores crown the winner automatically).",
+            "After the Final Round, watch your <strong>Grand Champion</strong> parade &amp; celebrate!",
+            "Tap any game pill above or hit <strong>Try This Game!</strong> below to jump right in!"
           ]
         },
         {
           modeLabel: "Game Mode",
-          pointerLabel: "Live Round & Score Ticker",
-          title: "4 - Live Plaque & Parade Stage",
+          pointerLabel: "Live Ticker & Setup",
+          title: "4 - Live Standings & Mid-Game Setup",
           steps: [
-            "Watch the <strong>Live Plaque</strong> for your active Game Type, Points Range, and current Round counter.",
-            "Track live standings anytime across the scrolling <strong>Leaderboard Ticker</strong>.",
-            "Open <strong>Setup</strong> anytime to adjust rounds, Stacy Mode, or roster mid-party."
+            "Watch live standings scroll across the <strong>Leaderboard Ticker</strong>.",
+            "Tap <strong>⚙️ Setup</strong> anytime to adjust rounds, points, characters, or players.",
+            "Playing online? Share your <strong>?room=CODE</strong> link so friends join your lobby directly!"
           ]
         },
         {
           modeLabel: "Chill Mode",
-          pointerLabel: "Switch Decks & Mixes Here",
+          pointerLabel: "Zero-Pressure Play",
           title: "1 - Instant Chill Mode",
           steps: [
-            "<strong>Chill Mode</strong> gives you zero-pressure conversation and laughs with <strong>Topicaroo</strong>.",
-            "Filter the vibe using <strong>Presets</strong>, <strong>Categories</strong>, or <strong>1 Card / 4 Cards</strong> right inside Setup.",
-            "Need another game? Tap <strong>More Games</strong> and choose <strong>Play Game</strong> on any deck!"
+            "<strong>Chill Mode</strong> lets you play at your own pace with zero timer pressure.",
+            "Filter <strong>Topicaroo</strong> by <strong>Presets &amp; Categories</strong> inside Setup, or jump into Chill Mode on <strong>Ballaroo!</strong>, <strong>Droparoo!</strong>, <strong>Baskaroo!</strong> &amp; more!",
+            "Tap <strong>More Games</strong> anytime to spin the Fliposel and switch games."
           ]
         },
         {
           modeLabel: "Chill Mode",
-          pointerLabel: "Tap Cards, Heart & Copy",
-          title: "2 - Deal, Save & Share",
+          pointerLabel: "Tap, Save & Share",
+          title: "2 - Deal, Heart & Share",
           steps: [
-            "<strong>Tap any card</strong> or press <strong>Spacebar</strong> to deal endless fresh prompts.",
-            "Tap the <strong>Heart</strong> icon to bookmark favorites or <strong>Copy</strong> to paste and share anywhere.",
-            "In <strong>4-Card Mode</strong>, tap a revealed card again to flip back or deal a fresh set!"
+            "<strong>Tap the card</strong> or press <strong>Spacebar</strong> to deal endless fresh prompts.",
+            "Tap <strong>❤️ Heart</strong> to save favorites or <strong>Copy</strong> to share anywhere.",
+            "Ready for competition? Switch to <strong>Game Mode</strong> in Setup!"
           ]
         },
         {
           modeLabel: "Chill Mode",
-          pointerLabel: "Language, Saved & Collapse Bar",
-          title: "3 - Languages & Clean Screen",
+          pointerLabel: "Languages & Clean Screen",
+          title: "3 - 8 Languages & Mobile Focus",
           steps: [
-            "Switch UI and topics across <strong>8 languages</strong> in the top bar.",
-            "Open your <strong>Saved Hearts</strong> anytime, toggle <strong>Light/Dark</strong>, or tap <strong>Info / Tutorial</strong> in the footer.",
-            "Click <strong>Collapse</strong> to tuck away the top bar for maximum card space on phones or tablets!"
+            "Switch UI and prompts across <strong>8 languages</strong> from the top bar anytime.",
+            "Toggle <strong>Light/Dark</strong> mode, open <strong>Saved Hearts</strong>, or mute music/SFX independently.",
+            "Tap <strong>Collapse</strong> to hide the top bar for maximum play space on phones!"
           ]
         },
         {
           modeLabel: "Langafun",
-          pointerLabel: "Language Bar & Deck Settings",
+          pointerLabel: "Pick Languages & Study",
           title: "1 - Pick Your Languages",
           steps: [
-            "You're in <strong>🗣️ Langafun</strong> with <strong>1,000-word</strong> interactive flashcards across <strong>8 languages</strong>, ready for Chill study or Game Mode!",
-            "Pick <strong>I Know</strong> (your language) and <strong>Learn</strong> (target language), or tap <strong>⇄ Swap</strong> to reverse direction anytime.",
-            "Choose <strong>1 or 4 Cards</strong> and filter by <strong>Presets &amp; Categories</strong> right in Setup before hitting <strong>Save &amp; Apply</strong>!"
+            "<strong>🗣️ Langafun</strong> packs <strong>1,000 interactive flashcards</strong> across <strong>8 languages</strong>!",
+            "Pick <strong>I Know</strong> and <strong>Learn</strong>, or tap <strong>⇄ Swap</strong> anytime.",
+            "Filter by <strong>Presets &amp; Categories</strong> (Food, Travel, Verbs &amp; more) in Setup!"
           ]
         },
         {
           modeLabel: "Langafun",
-          pointerLabel: "Tap, Listen & Go Back to Study!",
-          title: "2 - Flip, Listen & Go Back",
+          pointerLabel: "Tap, Listen & Flip Back",
+          title: "2 - Flip, Listen & Practice",
           steps: [
-            "Cards deal on the <strong>Coqui side</strong> showing your <strong>Learning Word</strong> plus a <strong>🔊 Listen</strong> button.",
-            "<strong>Tap the card to flip</strong> and reveal the meaning in your primary language.",
-            "Tap the <strong>Go Back</strong> button on the revealed side to flip it back over so you can practice reading the target word again!"
+            "Cards deal on the <strong>Coqui side</strong> with your target word and a <strong>🔊 Listen</strong> button.",
+            "<strong>Tap the card</strong> to flip and reveal the translation.",
+            "Tap <strong>Go Back</strong> to flip it over and test yourself again!"
           ]
         },
         {
           modeLabel: "Langafun",
-          pointerLabel: "Score 10-100 PTS Per Word",
-          title: "3 - Practice or Play for Points",
+          pointerLabel: "Chill Study or 10-100 PTS",
+          title: "3 - Study or Score Points",
           steps: [
-            "Filter vocabulary by <strong>Presets &amp; Word Categories</strong> (Nouns, Verbs, Food, Travel, and more).",
-            "Play <strong>Game Mode</strong> for fast <strong>10 - 100 PTS</strong> flashcard rounds, or stay in <strong>Chill Mode</strong> for relaxed practice.",
-            "Use the <strong>Flip Counter</strong> in Single Card Game Mode to pace rapid-fire rounds."
+            "Practice relaxed in <strong>Chill Mode</strong> or race the clock in <strong>Game Mode</strong> (<strong>10 - 100 PTS</strong> per word).",
+            "Watch your <strong>Flip Counter</strong> climb as your crew masters new phrases!"
           ]
         },
         {
           modeLabel: "Knockaboom",
-          pointerLabel: "Turn Order Banner & Controls",
+          pointerLabel: "Turn Banner & Mystery Doors",
           title: "1 - Knockaboom! Mystery Doors",
           steps: [
-            "You're in <strong>🚪 Knockaboom! Mystery Doors</strong>: doors automatically scale to your player count so everyone picks each round.",
-            "Follow the <strong>Turn Order Banner</strong> to see whose turn is next and how many doors remain.",
-            "Customize players, rounds, Stacy Mode, or the <strong>100 - 10,000 PTS</strong> range in Setup anytime!"
+            "<strong>🚪 Knockaboom!</strong> scales doors automatically to your player count so everyone gets a pick!",
+            "Follow the <strong>Turn Order Banner</strong> to see who's up next.",
+            "Customize rounds, players, and <strong>100 - 10,000 PTS</strong> in Setup!"
           ]
         },
         {
@@ -49698,29 +50121,28 @@
           pointerLabel: "Tap Doors & Dodge Clockomizer!",
           title: "2 - Open Doors & Dodge Clockomizer",
           steps: [
-            "On your turn, tap <strong>Tap to Open</strong> on your <strong>Door #</strong> to reveal random cash points (<strong>100 - 10,000 PTS</strong>).",
-            "Watch out for <strong>⏰ Clockomizer</strong>, hiding behind <strong>1 random door</strong> each round. Opening it triggers a dramatic explosion for <strong>+0 PTS</strong>!",
-            "Once everyone opens a door, tap <strong>End Round</strong> (or finish the round) to reveal fresh shuffled doors!"
+            "Tap <strong>Tap to Open</strong> on your door to reveal cash points!",
+            "Dodge <strong>⏰ Clockomizer</strong> hiding behind <strong>1 random door</strong> each round (boom = <strong>+0 PTS</strong>!).",
+            "Finish all picks to reveal fresh shuffled doors!"
           ]
         },
         {
           modeLabel: "Puzzlaroo",
-          pointerLabel: "Read the Hint & Flip Into 3D Photo Pieces",
-          title: "1 - Puzzlaroo! 6-Piece 3D Photo Puzzles",
+          pointerLabel: "Flip Into 3D Photo Pieces",
+          title: "1 - Puzzlaroo! 6-Piece 3D Puzzles",
           steps: [
-            "Read the <strong>Puzzle Hint</strong> and puzzle counter on the back of any Puzzlaroo card to guess the photo waiting underneath!",
-            "<strong>Tap any face-down card</strong> (or press <strong>Flip All Cards</strong>) to flip the whole board and shatter each image into <strong>6 raised 3D puzzle pieces</strong>!",
-            "Configure <strong>1 or 4 Cards</strong>, Rounds, Points, Players, or <strong>💼 Stacy Mode</strong> right in Setup."
+            "Read the <strong>Puzzle Hint</strong> on the card back to guess the photo underneath!",
+            "<strong>Tap the card</strong> to shatter the photo into <strong>6 raised 3D puzzle pieces</strong>.",
+            "Configure Rounds, Points, Players &amp; <strong>💼 Stacy Mode</strong> in Setup!"
           ]
         },
         {
           modeLabel: "Puzzlaroo",
-          pointerLabel: "Drag Pieces, Tap ↻ Handle & Explode!",
-          title: "2 - Solve Puzzles, Race Clockomizer Before Time Runs Out!",
+          pointerLabel: "Drag Pieces & Tap ↻ Rotate!",
+          title: "2 - Snap Pieces Before Time Runs Out!",
           steps: [
-            "<strong>Drag any piece</strong> freely without accidentally rotating it, and tap the <strong>round ↻ button inside each piece</strong> to rotate it 90° until it snaps!",
-            "Play in <strong>1-Card</strong> or <strong>4-Card Puzzle</strong> mode with famous places, adorable animals, fruits, and household items, and watch your finished counter climb!",
-            "Solve the board, tap <strong>End Round</strong>, or let <strong>Clockomizer</strong> hit zero to make the puzzles <strong>explode into pieces</strong>!"
+            "<strong>Drag pieces</strong> into place and tap the <strong>↻ button</strong> inside any piece to rotate 90° until it snaps!",
+            "Solve the puzzle before <strong>Clockomizer</strong> hits zero, or watch it <strong>explode into pieces</strong>!"
           ]
         },
         {
@@ -49841,6 +50263,25 @@
             "Each turn passes cleanly to the next player until someone completes the winning line!",
             "Track everyone's claimed tiles and scores right on the live board and ticker.",
             "After the Final Round, watch the <strong>Grand Champion</strong> parade!"
+          ]
+        },
+        {
+          modeLabel: "Droparoo!",
+          pointerLabel: "Jump Off START & Race Upward!",
+          title: "1 - Droparoo! Falling-Card Climber",
+          steps: [
+            "Jump off <strong>START</strong> to begin climbing! You're safe while standing on a block, but once you jump or leave, a timer starts and it drops behind you!",
+            "Steer with the <strong>Joystick</strong> (pull down to <strong>Duck</strong> under spikes!) and tap <strong>⬆️ JUMP</strong> (or <strong>Arrow Keys / Spacebar</strong>) to climb across <strong>100 themed levels</strong>.",
+            "Grab <strong>❄️🔫 Freeze Guns</strong> to freeze Stacy on Round 2+ and <strong>🫧 Bubbles</strong> to float &amp; steer up 2 levels!"
+          ]
+        },
+        {
+          modeLabel: "Droparoo!",
+          pointerLabel: "Rescue the Crew & Save Your Lives!",
+          title: "2 - Dodge Hazards & Smash the Roof!",
+          steps: [
+            "Watch out for <strong>🔥 Fire</strong>, slippery <strong>🧊 Ice</strong>, <strong>💥 Bombs</strong>, leaping sharks/creatures, and <strong>👠 Stacy</strong> (stomp her head to flatten her for 3s!).",
+            "Reach the <strong>California House</strong> at the top and land on the <strong>weak roof spot</strong> to free your crew, earn bonus points, and gain <strong>+1 ❤️ Life</strong>!"
           ]
         }
       ],
@@ -51600,25 +52041,72 @@
       if (key === "baskaroo") return "baskaroo";
       if (key === "ballaroo") return "ballaroo";
       if (key === "spinaroo") return "spinaroo";
+      if (key === "droparoo") return "droparoo";
       return enabled ? "game" : "party";
+    }
+
+    function getSetupGameKeyFromTutorialTrack(trackMode) {
+      if (trackMode === "knock") return "knockaroo";
+      if (trackMode === "lingo") return "lingo";
+      if (trackMode === "puzzle") return "puzzlaroo";
+      if (trackMode === "maze") return "mazaroo";
+      if (trackMode === "bouncaroo") return "bouncaroo";
+      if (trackMode === "truearoo") return "truearoo";
+      if (trackMode === "baskaroo") return "baskaroo";
+      if (trackMode === "ballaroo") return "ballaroo";
+      if (trackMode === "spinaroo") return "spinaroo";
+      if (trackMode === "droparoo") return "droparoo";
+      return "topicaroo";
+    }
+
+    function launchTutorialGameHome(trackMode) {
+      var gameKey = getSetupGameKeyFromTutorialTrack(trackMode);
+      var wantGameMode = (trackMode !== "party");
+      tutorialSavedBackgroundState = null;
+      tutorialReturnToDetailKey = null;
+      tutorialSingleGameKey = null;
+      applyTutorialBackgroundPreview(gameKey, wantGameMode);
+      tutorialSavedBackgroundState = null;
+      var modal = document.getElementById("tutorial-modal");
+      if (modal) modal.classList.add("hidden");
+      try { localStorage.setItem("nellieb_tutorial_seen", "1"); } catch (e) {}
+      if (typeof dismissZiparooTour === "function") dismissZiparooTour(true);
+      if (typeof openGameDetailModal === "function") openGameDetailModal(gameKey, false);
+    }
+
+    function openTutorialGameSetup(trackMode) {
+      var gameKey = getSetupGameKeyFromTutorialTrack(trackMode);
+      tutorialSavedBackgroundState = null;
+      tutorialReturnToDetailKey = null;
+      tutorialSingleGameKey = null;
+      var modal = document.getElementById("tutorial-modal");
+      if (modal) modal.classList.add("hidden");
+      try { localStorage.setItem("nellieb_tutorial_seen", "1"); } catch (e) {}
+      if (typeof openGameDetailModal === "function") {
+        openGameDetailModal(gameKey, false);
+      }
     }
 
     function applyTutorialBackgroundPreview(key, enabledFlag) {
       var k = String(key || "topicaroo").toLowerCase();
-      tutorialSavedBackgroundState = {
-        enabled: Boolean(gameState.enabled),
-        knockarooMode: Boolean(gameState.knockarooMode),
-        spinarooMode: Boolean(gameState.spinarooMode),
-        puzzlarooMode: Boolean(gameState.puzzlarooMode),
-        mazarooMode: Boolean(gameState.mazarooMode),
-        bouncarooMode: Boolean(gameState.bouncarooMode),
-        truearooMode: Boolean(gameState.truearooMode),
-        baskarooMode: Boolean(gameState.baskarooMode),
-        ballarooMode: Boolean(gameState.ballarooMode),
-        rickarooMode: Boolean(gameState.rickarooMode),
-        lingoEnabled: Boolean(typeof lingoState === "object" && lingoState && lingoState.enabled),
-        cardCountView: cardCountView
-      };
+      if (typeof dismissZiparooTour === "function") dismissZiparooTour(true);
+      if (!tutorialSavedBackgroundState) {
+        tutorialSavedBackgroundState = {
+          enabled: Boolean(gameState.enabled),
+          knockarooMode: Boolean(gameState.knockarooMode),
+          spinarooMode: Boolean(gameState.spinarooMode),
+          puzzlarooMode: Boolean(gameState.puzzlarooMode),
+          mazarooMode: Boolean(gameState.mazarooMode),
+          bouncarooMode: Boolean(gameState.bouncarooMode),
+          truearooMode: Boolean(gameState.truearooMode),
+          baskarooMode: Boolean(gameState.baskarooMode),
+          ballarooMode: Boolean(gameState.ballarooMode),
+          droparooMode: Boolean(gameState.droparooMode),
+          rickarooMode: Boolean(gameState.rickarooMode),
+          lingoEnabled: Boolean(typeof lingoState === "object" && lingoState && lingoState.enabled),
+          cardCountView: cardCountView
+        };
+      }
       gameState.knockarooMode = (k === "knockaroo");
       gameState.spinarooMode = (k === "spinaroo");
       gameState.puzzlarooMode = (k === "puzzlaroo");
@@ -51627,6 +52115,7 @@
       gameState.truearooMode = (k === "truearoo");
       gameState.baskarooMode = (k === "baskaroo");
       gameState.ballarooMode = (k === "ballaroo");
+      gameState.droparooMode = (k === "droparoo");
       gameState.rickarooMode = false;
       if (typeof lingoState === "object" && lingoState) {
         lingoState.enabled = (k === "lingo");
@@ -51639,6 +52128,20 @@
         initSpinarooRound(true);
       } else if (k === "knockaroo" && typeof initKnockarooRound === "function" && (!knockarooState.doors || knockarooState.doors.length === 0)) {
         initKnockarooRound(true);
+      } else if (k === "mazaroo" && typeof initMazarooMazeDeal === "function" && (!mazarooState || !mazarooState.grid)) {
+        initMazarooMazeDeal(false);
+      } else if (k === "bouncaroo" && typeof resetBouncarooArena === "function" && (!bouncarooState.bombs || bouncarooState.bombs.length === 0)) {
+        resetBouncarooArena(false);
+      } else if (k === "truearoo" && typeof initTruearooRound === "function" && !truearooState.questionObj) {
+        initTruearooRound(true, false);
+      } else if (k === "baskaroo" && typeof initBaskarooRound === "function" && (!baskarooState.players || baskarooState.players.length === 0)) {
+        initBaskarooRound(false);
+      } else if (k === "ballaroo" && typeof initBallarooRound === "function" && (!ballarooState.players || ballarooState.players.length === 0)) {
+        initBallarooRound(true);
+      } else if (k === "droparoo" && typeof initDroparooRound === "function" && (!droparooState.cards || droparooState.cards.length === 0)) {
+        initDroparooRound(true);
+      } else if (k === "puzzlaroo" && typeof assignPuzzlarooItemsForDeal === "function") {
+        assignPuzzlarooItemsForDeal(false);
       }
       if (typeof updateToggleUI === "function") updateToggleUI();
       if (typeof updateGameModeUI === "function") updateGameModeUI();
@@ -51647,6 +52150,7 @@
       if (typeof updateMazarooControlsUI === "function") updateMazarooControlsUI();
       if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateBallarooControlsUI === "function") updateBallarooControlsUI();
+      if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
       if (typeof updateLingoControlsUI === "function") updateLingoControlsUI();
       if (typeof renderTopicCards === "function") renderTopicCards();
       if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
@@ -51660,6 +52164,7 @@
       if (typeof stopBaskarooLoop === "function" && !s.baskarooMode) stopBaskarooLoop();
       if (typeof stopTruearooLoop === "function" && !s.truearooMode) stopTruearooLoop();
       if (typeof stopBouncarooLoop === "function" && !s.bouncarooMode) stopBouncarooLoop();
+      if (typeof stopDroparooLoop === "function" && !s.droparooMode) stopDroparooLoop();
       gameState.enabled = s.enabled;
       gameState.knockarooMode = s.knockarooMode;
       gameState.spinarooMode = s.spinarooMode;
@@ -51669,6 +52174,7 @@
       gameState.truearooMode = s.truearooMode;
       gameState.baskarooMode = s.baskarooMode;
       gameState.ballarooMode = s.ballarooMode;
+      gameState.droparooMode = s.droparooMode;
       gameState.rickarooMode = s.rickarooMode;
       if (typeof lingoState === "object" && lingoState) {
         lingoState.enabled = s.lingoEnabled;
@@ -51681,6 +52187,7 @@
       if (typeof updateMazarooControlsUI === "function") updateMazarooControlsUI();
       if (typeof updateBouncarooControlsUI === "function") updateBouncarooControlsUI();
       if (typeof updateBallarooControlsUI === "function") updateBallarooControlsUI();
+      if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
       if (typeof updateLingoControlsUI === "function") updateLingoControlsUI();
       if (typeof renderTopicCards === "function") renderTopicCards();
       if (typeof syncViewportOrientationUI === "function") syncViewportOrientationUI();
@@ -51735,6 +52242,11 @@
         else if (activeMode === "puzzle") currentTutorialStep = 12;
         else if (activeMode === "maze") currentTutorialStep = 14;
         else if (activeMode === "bouncaroo") currentTutorialStep = 16;
+        else if (activeMode === "truearoo") currentTutorialStep = 18;
+        else if (activeMode === "baskaroo") currentTutorialStep = 20;
+        else if (activeMode === "ballaroo") currentTutorialStep = 22;
+        else if (activeMode === "spinaroo") currentTutorialStep = 24;
+        else if (activeMode === "droparoo") currentTutorialStep = 26;
         else if (activeMode === "lingo") currentTutorialStep = 7;
         else if (activeMode === "game") currentTutorialStep = 0;
         else currentTutorialStep = 4;
@@ -51783,7 +52295,11 @@
       triggerZipperAction("flip");
       var steps = getActiveTutorialSteps();
       if (currentTutorialStep + delta >= steps.length) {
+        var shouldOpenGameSelect = (!tutorialSingleGameKey && !tutorialReturnToDetailKey);
         toggleTutorialModal(false);
+        if (shouldOpenGameSelect && typeof openScoresModal === "function") {
+          openScoresModal(false);
+        }
         return;
       }
       setTutorialStep(currentTutorialStep + delta);
@@ -51818,6 +52334,9 @@
       var targetTrackMode = isSingleGame
         ? getDetailTutorialTrackMode(tutorialSingleGameKey, tutorialSingleGameEnabled)
         : meta.mode;
+      if (!isSingleGame && typeof getCurrentActiveTutorialMode === "function" && getCurrentActiveTutorialMode() !== targetTrackMode) {
+        applyTutorialBackgroundPreview(getSetupGameKeyFromTutorialTrack(targetTrackMode), targetTrackMode !== "party");
+      }
 
       if (trackGridEl) trackGridEl.classList.toggle("hidden", isSingleGame);
       if (dotsSkipWrap) dotsSkipWrap.classList.toggle("hidden", isSingleGame);
@@ -51846,36 +52365,46 @@
       var isPartyTrack = targetTrackMode === "party";
       var isGameTrack = !isKnockTrack && !isLingoTrack && !isPartyTrack && !isPuzzleTrack && !isMazeTrack;
 
-      if (gameTrackBtn) {
-        gameTrackBtn.className = isGameTrack
-          ? "btn-3d-metallic-emerald py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
-          : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
-      }
-      if (partyTrackBtn) {
-        partyTrackBtn.className = isPartyTrack
-          ? "btn-3d-metallic-purple py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
-          : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
-      }
-      if (lingoTrackBtn) {
-        lingoTrackBtn.className = isLingoTrack
-          ? "btn-3d-metallic-blue py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
-          : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
-      }
-      if (knockTrackBtn) {
-        knockTrackBtn.className = isKnockTrack
-          ? "btn-3d-metallic-amber py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
-          : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
-      }
-      if (puzzleTrackBtn) {
-        puzzleTrackBtn.className = isPuzzleTrack
-          ? "btn-3d-metallic-pink py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-white/75"
-          : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
-      }
-      if (mazarooTrackBtn) {
-        mazarooTrackBtn.className = isMazeTrack
-          ? "btn-3d-metallic-amber py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none ring-2 ring-amber-200/90"
-          : "btn-3d-metallic-slate py-2 px-2 rounded-xl text-[11px] sm:text-xs font-black flex items-center justify-center gap-1 cursor-pointer select-none opacity-80";
-      }
+      var trackBtnMap = {
+        game: "tut-track-game",
+        party: "tut-track-party",
+        lingo: "tut-track-lingo",
+        knock: "tut-track-knock",
+        puzzle: "tut-track-puzzle",
+        maze: "tut-track-maze",
+        bouncaroo: "tut-track-bouncaroo",
+        truearoo: "tut-track-truearoo",
+        baskaroo: "tut-track-baskaroo",
+        ballaroo: "tut-track-ballaroo",
+        spinaroo: "tut-track-spinaroo",
+        droparoo: "tut-track-droparoo"
+      };
+      var trackColorMap = {
+        game: "btn-3d-metallic-emerald ring-2 ring-white/75",
+        party: "btn-3d-metallic-purple ring-2 ring-white/75",
+        lingo: "btn-3d-metallic-blue ring-2 ring-white/75",
+        knock: "btn-3d-metallic-amber ring-2 ring-white/75",
+        puzzle: "btn-3d-metallic-pink ring-2 ring-white/75",
+        maze: "btn-3d-metallic-amber ring-2 ring-amber-200/90",
+        bouncaroo: "btn-3d-metallic-pink ring-2 ring-white/75",
+        truearoo: "btn-3d-metallic-emerald ring-2 ring-white/75",
+        baskaroo: "btn-3d-metallic-amber ring-2 ring-white/75",
+        ballaroo: "btn-3d-metallic-blue ring-2 ring-white/75",
+        spinaroo: "btn-3d-metallic-purple ring-2 ring-white/75",
+        droparoo: "btn-3d-metallic-emerald ring-2 ring-cyan-200/90"
+      };
+      Object.keys(trackBtnMap).forEach(function(tk) {
+        var btnId = trackBtnMap[tk];
+        if (tk === "maze") btnId = "tut-track-mazaroo";
+        var bEl = document.getElementById(btnId);
+        if (!bEl) return;
+        var isActiveTk = (targetTrackMode === tk);
+        bEl.className = (isActiveTk ? trackColorMap[tk] : "btn-3d-metallic-slate opacity-80") +
+          " py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0";
+        if (isActiveTk && typeof bEl.scrollIntoView === "function") {
+          try { bEl.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); } catch (e) {}
+        }
+      });
 
       if (pointerTextEl && step) {
         pointerTextEl.innerText = step.pointerLabel || t("tutLookHere");
@@ -51940,6 +52469,13 @@
             '</div>';
           }).join("");
 
+          var actionBarHtml =
+            '<div class="pt-1.5">' +
+              '<button type="button" id="tut-try-game-btn" onclick="launchTutorialGameHome(\'' + escapeHtml(targetTrackMode) + '\')" class="btn-3d-metallic-emerald w-full py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 cursor-pointer select-none">' +
+                '<i class="fa-solid fa-play"></i><span>Try This Game!</span>' +
+              '</button>' +
+            '</div>';
+
           bodyEl.innerHTML =
             '<div class="flex items-center justify-between gap-2">' +
               '<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wider ' + badgeColor + '">' +
@@ -51947,12 +52483,14 @@
               '</span>' +
             '</div>' +
             '<h3 class="text-base sm:text-lg font-black text-slate-900 dark:text-white tracking-tight leading-snug">' + escapeHtml(step.title) + '</h3>' +
-            '<div class="space-y-2">' + listHtml + '</div>';
+            '<div class="space-y-2">' + listHtml + '</div>' +
+            actionBarHtml;
         }
       }
 
       if (dotsEl && !isSingleGame) {
-        var trackStart = isMazeTrack ? 14 : (isPuzzleTrack ? 12 : (isKnockTrack ? 10 : (isLingoTrack ? 7 : (isPartyTrack ? 4 : 0))));
+        var trackStartMap = { game: 0, party: 4, lingo: 7, knock: 10, puzzle: 12, maze: 14, bouncaroo: 16, truearoo: 18, baskaroo: 20, ballaroo: 22, spinaroo: 24, droparoo: 26 };
+        var trackStart = (typeof trackStartMap[targetTrackMode] === "number") ? trackStartMap[targetTrackMode] : 0;
         var trackLen = meta.trackTotal || (isMazeTrack ? 2 : (isPuzzleTrack ? 2 : (isKnockTrack ? 2 : (isLingoTrack ? 3 : (isPartyTrack ? 3 : 4)))));
         var dotsHtml = "";
         for (var d = 0; d < trackLen; d++) {
@@ -53569,7 +54107,7 @@
         }
         explodePuzzlarooCards("timer", function() {
           if (gameState.enabled && cardCountView === 1 && !isRoundOrWinnerModalOpen()) {
-            advanceQuestionOrTriggerRoundEnd("Timer Expired");
+            advancePuzzlarooTurnOrFinishRound(false, "Timer Expired");
           } else {
             generateTopics();
           }
@@ -54715,25 +55253,34 @@
       var bActive = typeof isBouncarooActive === "function" && isBouncarooActive();
       var tActive = typeof isTruearooActive === "function" && isTruearooActive();
       var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
+      var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
+      var blActive = typeof isBallarooActive === "function" && isBallarooActive();
+      var drActive = typeof isDroparooActive === "function" && isDroparooActive();
       var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
       var lActive = typeof isLingoModeActive === "function" && isLingoModeActive();
       var modeLabel = rActive
         ? "Rickaroo"
-        : kActive
-          ? "Knockaboom"
-          : bkActive
-            ? "Baskaroo"
-            : tActive
-              ? "Truearoo"
-              : bActive
-                ? "Bouncaroo"
-                : mActive
-                  ? "Mazaroo"
-                  : pActive
-                    ? "Puzzlaroo"
-                    : lActive
-                      ? "Langafun"
-                      : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
+        : drActive
+          ? "Droparoo"
+          : blActive
+            ? "Ballaroo"
+            : spActive
+              ? "Spinaroo"
+              : kActive
+                ? "Knockaboom"
+                : bkActive
+                  ? "Baskaroo"
+                  : tActive
+                    ? "Truearoo"
+                    : bActive
+                      ? "Bouncaroo"
+                      : mActive
+                        ? "Mazaroo"
+                        : pActive
+                          ? "Puzzlaroo"
+                          : lActive
+                            ? "Langafun"
+                            : (cardCountView === 4 ? t("fourCards") : t("oneCard"));
       if (gameState && gameState.enabled && !rActive) {
         pill.innerText = modeLabel + " • R" + gameState.currentRound + "/" + gameState.totalRounds;
       } else {
@@ -56436,6 +56983,7 @@
         });
       } else {
         if (typeof dismissZiparooTour === "function") dismissZiparooTour(true);
+        preserveGameModeForNextGame = false;
         stopSetupEasterEggLoop();
         stopSetupCardSpinLoop();
         togglePlayerSetupModal(false);
@@ -58398,6 +58946,7 @@
         "droparoo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
+        "ballaroo-board-modal",
         "puzzlaroo-landscape-modal"
       ];
     }
@@ -59147,7 +59696,7 @@
         var lobbySubNote = document.getElementById("online-lobby-sub-note");
         if (lobbySubNote) {
           lobbySubNote.textContent = (state.active && !state.isHost)
-            ? "Waiting in the room lobby with the Host — you'll automatically jump into whatever game the Host starts!"
+            ? "Waiting in the room lobby with the Host - you'll automatically jump into whatever game the Host starts!"
             : "Watch players join live below! When everyone is ready, tap Pick Game & Start.";
         }
         var lobbyStage = document.getElementById("online-nonhost-lobby-stage");
