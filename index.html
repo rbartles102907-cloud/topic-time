@@ -8227,6 +8227,36 @@
     html.vp-rocketaroo-active #single-card-bomb-timer {
       display: none !important;
     }
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #app-top-header,
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #collapsed-menu-restore-bar,
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #global-ticker-container,
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #top-controls-wrapper,
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen footer,
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #bottom-ad-slot {
+      display: none !important;
+    }
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen main {
+      max-width: 100% !important;
+      padding: 4px 8px !important;
+      justify-content: center !important;
+    }
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #topics-grid {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding: 0 !important;
+    }
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen .rocketaroo-card-frame {
+      padding: 6px 8px !important;
+      border-radius: 14px !important;
+    }
+    html.vp-rocketaroo-active.vp-rocketaroo-fullscreen #rocketaroo-canvas {
+      height: calc(100dvh - 148px) !important;
+      max-height: calc(100dvh - 148px) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      object-fit: contain !important;
+      margin: 0 auto !important;
+    }
     .rocketaroo-ctrl-tall {
       min-height: 82px;
       height: 82px;
@@ -22663,6 +22693,10 @@
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("droparoo");
         }
+      } else if (typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("rocketaroo");
+        }
       } else if (bkActive) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("baskaroo");
@@ -28126,6 +28160,12 @@
         playerObj = droparooState.players[turnIdx] || roster[turnIdx];
         potPts = 10000 + ((gameState.currentRound || 1) - 1) * 5000;
         timerSec = 0;
+      } else if (k === "rocketaroo" && typeof rocketarooState === "object" && rocketarooState) {
+        totalTurns = Math.max(1, rocketarooState.players.length || roster.length);
+        turnIdx = Math.max(0, Math.min(totalTurns - 1, rocketarooState.currentTurnIdx || 0));
+        playerObj = rocketarooState.players[turnIdx] || roster[turnIdx];
+        potPts = 5000 * ((playerObj && playerObj.round) || gameState.currentRound || 1);
+        timerSec = 0;
       } else if (k === "baskaroo" && typeof baskarooState === "object" && baskarooState) {
         totalTurns = Math.max(1, baskarooState.players.length || roster.length);
         turnIdx = Math.max(0, Math.min(totalTurns - 1, baskarooState.currentTurnIdx || 0));
@@ -28283,6 +28323,24 @@
         if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
       if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
         if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+      } else if (k === "rocketaroo" && typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        if (typeof rocketarooState === "object" && rocketarooState) {
+          rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
+          rocketarooState.joystickActive = false;
+          rocketarooState.joystickX = 0;
+          rocketarooState.joystickY = 0;
+          var rktP = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
+          var rktLv = (rktP && rktP.round) ? rktP.round : (gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1));
+          if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") {
+            initRocketarooLevelData(rktLv);
+          }
+        }
+        if (typeof bindRocketarooInput === "function") bindRocketarooInput();
+        if (typeof startRocketarooLoop === "function") startRocketarooLoop();
+        if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
+        if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
+        if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooTurnReady");
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooTurnReady");
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
@@ -34771,6 +34829,24 @@
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
           stopDroparooLoop();
           if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+      } else if (k === "rocketaroo" && typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        if (typeof rocketarooState === "object" && rocketarooState) {
+          rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
+          rocketarooState.joystickActive = false;
+          rocketarooState.joystickX = 0;
+          rocketarooState.joystickY = 0;
+          var rktP = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
+          var rktLv = (rktP && rktP.round) ? rktP.round : (gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1));
+          if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") {
+            initRocketarooLevelData(rktLv);
+          }
+        }
+        if (typeof bindRocketarooInput === "function") bindRocketarooInput();
+        if (typeof startRocketarooLoop === "function") startRocketarooLoop();
+        if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
+        if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
+        if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooTurnReady");
           openUniversalPassPlayModal("droparoo");
         }
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
@@ -37520,12 +37596,13 @@
     var ROCKETAROO_CW = 760;
     var ROCKETAROO_CH = 360;
     var ROCKETAROO_GALAXIES = [
-      { id: "orion", name: "Orion Nebula", bgTop: "#06081a", bgBot: "#1e1040", nebA: "rgba(139,92,246,0.28)", nebB: "rgba(56,189,248,0.22)", planetCol: "#7c3aed", ringCol: "#38bdf8", groundCol: "#1e1b4b", ridgeCol: "#6366f1" },
-      { id: "supernova", name: "Supernova Rift", bgTop: "#140610", bgBot: "#3b0a1e", nebA: "rgba(244,63,94,0.28)", nebB: "rgba(251,146,60,0.22)", planetCol: "#e11d48", ringCol: "#fbbf24", groundCol: "#3b0712", ridgeCol: "#f43f5e" },
-      { id: "wormhole", name: "Emerald Wormhole", bgTop: "#041214", bgBot: "#08332c", nebA: "rgba(16,185,129,0.28)", nebB: "rgba(34,211,238,0.22)", planetCol: "#059669", ringCol: "#a7f3d0", groundCol: "#052e2b", ridgeCol: "#10b981" },
-      { id: "solar", name: "Solar Flare", bgTop: "#180d03", bgBot: "#451a03", nebA: "rgba(245,158,11,0.30)", nebB: "rgba(239,68,68,0.22)", planetCol: "#d97706", ringCol: "#fde047", groundCol: "#451a03", ridgeCol: "#f59e0b" },
-      { id: "quasar", name: "Deep Quasar", bgTop: "#040814", bgBot: "#0f2042", nebA: "rgba(59,130,246,0.28)", nebB: "rgba(168,85,247,0.22)", planetCol: "#2563eb", ringCol: "#7dd3fc", groundCol: "#0f172a", ridgeCol: "#38bdf8" },
-      { id: "aurora", name: "Cosmic Aurora", bgTop: "#08121c", bgBot: "#1f1238", nebA: "rgba(45,212,191,0.26)", nebB: "rgba(236,72,153,0.24)", planetCol: "#0d9488", ringCol: "#f472b6", groundCol: "#131c31", ridgeCol: "#2dd4bf" }
+      { id: "orion", name: "Orion Saturn", planetType: "saturn", bgTop: "#06081a", bgBot: "#1e1040", nebA: "rgba(139,92,246,0.28)", nebB: "rgba(56,189,248,0.22)", planetCol: "#7c3aed", ringCol: "#38bdf8", groundCol: "#1e1b4b", ridgeCol: "#6366f1" },
+      { id: "earth", name: "Terran Earth", planetType: "earth", bgTop: "#030b1a", bgBot: "#0c2240", nebA: "rgba(56,189,248,0.26)", nebB: "rgba(34,197,94,0.18)", planetCol: "#0284c7", ringCol: "#7dd3fc", groundCol: "#0f2942", ridgeCol: "#38bdf8" },
+      { id: "mars", name: "Red Mars Rift", planetType: "mars", bgTop: "#140608", bgBot: "#3b0d0c", nebA: "rgba(244,63,94,0.26)", nebB: "rgba(251,146,60,0.22)", planetCol: "#dc2626", ringCol: "#fb923c", groundCol: "#3b0a0a", ridgeCol: "#f97316" },
+      { id: "jupiter", name: "Jovian Storm", planetType: "jupiter", bgTop: "#160c04", bgBot: "#3d1e07", nebA: "rgba(245,158,11,0.28)", nebB: "rgba(239,68,68,0.20)", planetCol: "#d97706", ringCol: "#fde047", groundCol: "#361805", ridgeCol: "#f59e0b" },
+      { id: "uranus", name: "Uranus Ice Ring", planetType: "uranus", bgTop: "#04131a", bgBot: "#08303d", nebA: "rgba(34,211,238,0.28)", nebB: "rgba(167,243,208,0.20)", planetCol: "#06b6d4", ringCol: "#a5f3fc", groundCol: "#052a33", ridgeCol: "#22d3ee" },
+      { id: "neptune", name: "Deep Neptune", planetType: "neptune", bgTop: "#030718", bgBot: "#0f1e4a", nebA: "rgba(59,130,246,0.30)", nebB: "rgba(129,140,248,0.22)", planetCol: "#2563eb", ringCol: "#93c5fd", groundCol: "#0c193d", ridgeCol: "#60a5fa" },
+      { id: "pluto", name: "Pluto Kuiper", planetType: "pluto", bgTop: "#0a0d16", bgBot: "#1f2438", nebA: "rgba(148,163,184,0.24)", nebB: "rgba(244,114,182,0.18)", planetCol: "#94a3b8", ringCol: "#cbd5e1", groundCol: "#1e293b", ridgeCol: "#94a3b8" }
     ];
 
     var rocketarooState = {
@@ -37555,10 +37632,14 @@
       comets: [],
       bgShips: [],
       moonRocks: [],
+      surfaceWalkers: [],
       floatingMsgs: [],
       finishGate: null,
       boss: null,
+      crashingBoss: null,
       bossKills: 0,
+      needsStartReset: false,
+      fullscreen: false,
       spawnCursor: 260,
       keys: { up: false, down: false, left: false, right: false, fire: false },
       joystickActive: false,
@@ -37656,6 +37737,7 @@
             characterIdx: Number((s && s.characterIdx) || 0),
             outfitId: (s && s.outfitId) || "casual",
             lives: 3,
+            round: 1,
             score: Number((s && s.points) || 0),
             eliminated: false
           };
@@ -37691,7 +37773,9 @@
       rocketarooState.floatingMsgs = [];
       rocketarooState.finishGate = null;
       rocketarooState.boss = null;
+      rocketarooState.crashingBoss = null;
       rocketarooState.bossKills = 0;
+      rocketarooState.needsStartReset = false;
       rocketarooState.celebrateTimer = 0;
       rocketarooState.phase = "playing";
       rocketarooState.spawnCursor = 340;
@@ -37706,6 +37790,16 @@
           crater: Math.random() < 0.55
         });
       }
+
+      // Seed surface walkers & Stacy in her space suit chasing characters!
+      var suitPalette = ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb7185"];
+      rocketarooState.surfaceWalkers = [
+        { x: 180, vx: 58, charIdx: 1, suitCol: suitPalette[0], isStacy: false, running: true, bob: 0 },
+        { x: 245, vx: 64, charIdx: 3, suitCol: suitPalette[1], isStacy: false, running: true, bob: 1.4 },
+        { x: 95, vx: 62, charIdx: 6, suitCol: "#ec4899", isStacy: true, running: true, bob: 0.7 },
+        { x: 460, vx: -34, charIdx: 7, suitCol: suitPalette[2], isStacy: false, running: false, bob: 2.1 },
+        { x: 630, vx: 28, charIdx: 9, suitCol: suitPalette[3], isStacy: false, running: false, bob: 3.3 }
+      ];
 
       // Seed parallax starfield, comets & distant alien ships
       rocketarooState.stars = [];
@@ -37733,8 +37827,8 @@
         rocketarooState.players = buildRocketarooPlayersRoster();
         rocketarooState.currentTurnIdx = 0;
       }
-      var curLv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
       var pObj = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
+      var curLv = gameState.enabled ? Math.max(1, (pObj && pObj.round) || gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
       rocketarooState.lives = (pObj && typeof pObj.lives === "number") ? pObj.lives : 3;
       rocketarooState.turnScore = 0;
       initRocketarooLevelData(curLv);
@@ -37791,8 +37885,19 @@
         return weaponPool[Math.floor(Math.random() * weaponPool.length)];
       };
       if (r < 0.22) {
-        var towerH = 95 + Math.random() * 105;
-        rocketarooState.towers.push({ x: x, y: ROCKETAROO_CH - 28 - towerH, h: towerH, charged: false, pulse: 0 });
+        var towerH = 68 + Math.random() * 64;
+        var suitCols = ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#fb7185"];
+        rocketarooState.towers.push({
+          x: x,
+          y: ROCKETAROO_CH - 28 - towerH,
+          h: towerH,
+          charged: false,
+          pulse: 0,
+          fallen: false,
+          fallAngle: 0,
+          charIdx: Math.floor(Math.random() * 14),
+          suitCol: suitCols[Math.floor(Math.random() * suitCols.length)]
+        });
       } else if (r < 0.50) {
         var by = 52 + Math.random() * (ROCKETAROO_CH - 150);
         rocketarooState.obstacles.push({ kind: "block", x: x, y: by, w: 40, h: 40, hp: 1 + Math.floor(lv / 15), maxHp: 1 + Math.floor(lv / 15) });
@@ -37837,7 +37942,7 @@
       if (pObj) pObj.lives = rocketarooState.lives;
       var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
 
-      if (gameState.enabled && rocketarooState.players.length > 1) {
+      if (gameState.enabled && rocketarooState.players.length >= 1) {
         if (rocketarooState.lives <= 0 && pObj) pObj.eliminated = true;
         var nextIdx = -1;
         for (var off = 1; off <= rocketarooState.players.length; off++) {
@@ -37847,17 +37952,33 @@
             break;
           }
         }
-        if (nextIdx >= 0 && nextIdx !== rocketarooState.currentTurnIdx) {
-          rocketarooState.currentTurnIdx = nextIdx;
-          initRocketarooRound(false);
-          if (typeof openUniversalPassPlayModal === "function") openUniversalPassPlayModal("rocketaroo");
-          return;
-        }
-        if (rocketarooState.lives <= 0) {
+        if (nextIdx < 0) {
           if (typeof awardRoundWinnerAndContinue === "function") {
             awardRoundWinnerAndContinue(pObj || { name: "Player 1" }, rocketarooState.turnScore);
             return;
           }
+        } else if (nextIdx === rocketarooState.currentTurnIdx) {
+          var stayLv = (pObj && pObj.round) ? pObj.round : lv;
+          initRocketarooLevelData(stayLv);
+          addRocketarooFloatingMsg("💥 HIT! BACK TO START (" + rocketarooState.lives + " ❤️ LEFT)", ROCKETAROO_CW * 0.5, 130, "#fde047");
+          updateRocketarooHudUI();
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooContinueSolo");
+          return;
+        } else {
+          rocketarooState.currentTurnIdx = nextIdx;
+          var nextP = rocketarooState.players[nextIdx];
+          rocketarooState.lives = (nextP && typeof nextP.lives === "number") ? nextP.lives : 3;
+          rocketarooState.turnScore = 0;
+          initRocketarooLevelData((nextP && nextP.round) ? nextP.round : 1);
+          updateRocketarooHudUI();
+          if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
+          if (typeof stopRocketarooLoop === "function") stopRocketarooLoop(false);
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooNextTurn");
+          if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+            openUniversalPassPlayModal("rocketaroo");
+          }
+          if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          return;
         }
       }
 
@@ -37875,7 +37996,7 @@
 
     function stepRocketarooFrame(dt) {
       if (typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo()) return;
-      if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss" && rocketarooState.phase !== "finish" && rocketarooState.phase !== "portal_zoom" && rocketarooState.phase !== "celebrate") return;
+      if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss" && rocketarooState.phase !== "boss_crash" && rocketarooState.phase !== "finish" && rocketarooState.phase !== "portal_zoom" && rocketarooState.phase !== "celebrate") return;
       var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
       var scrollSpd = 125 + Math.min(115, lv * 2.2);
       var s = rocketarooState.ship;
@@ -37883,6 +38004,15 @@
       for (var mri = 0; mri < rocketarooState.moonRocks.length; mri++) {
         rocketarooState.moonRocks[mri].x -= scrollSpd * dt;
         if (rocketarooState.moonRocks[mri].x < -30) rocketarooState.moonRocks[mri].x = ROCKETAROO_CW + 30;
+      }
+      if (Array.isArray(rocketarooState.surfaceWalkers)) {
+        for (var swi = 0; swi < rocketarooState.surfaceWalkers.length; swi++) {
+          var sw = rocketarooState.surfaceWalkers[swi];
+          sw.x += (sw.vx - scrollSpd * 0.35) * dt;
+          sw.bob += dt * (sw.running || sw.isStacy ? 14 : 7);
+          if (sw.x < -50) sw.x = ROCKETAROO_CW + 40;
+          if (sw.x > ROCKETAROO_CW + 50) sw.x = -40;
+        }
       }
       for (var fmi = rocketarooState.floatingMsgs.length - 1; fmi >= 0; fmi--) {
         var fm = rocketarooState.floatingMsgs[fmi];
@@ -37967,7 +38097,7 @@
           rocketarooState.turnScore += bonusPts;
           if (rocketarooState.lives < 3) rocketarooState.lives += 1;
           var curP = rocketarooState.players[rocketarooState.currentTurnIdx];
-          if (curP) { curP.lives = rocketarooState.lives; curP.score = (curP.score || 0) + rocketarooState.turnScore; }
+          if (curP) { curP.lives = rocketarooState.lives; curP.round = Math.min(99, (curP.round || lv) + 1); curP.score = (curP.score || 0) + rocketarooState.turnScore; }
           if (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores[rocketarooState.currentTurnIdx]) {
             sessionScores[rocketarooState.currentTurnIdx].points = (sessionScores[rocketarooState.currentTurnIdx].points || 0) + rocketarooState.turnScore;
           }
@@ -38014,6 +38144,48 @@
             hitFlash: 0
           };
           addRocketarooFloatingMsg("⚠️ ALIENAROO INCOMING! (3 ALIEN LIVES)", ROCKETAROO_CW * 0.5, 95, "#f43f5e");
+        }
+      }
+
+      // Boss Crash Animation (Alienaroo sputters down to the planet floor & next one arrives!)
+      if (rocketarooState.phase === "boss_crash" && rocketarooState.crashingBoss) {
+        var cb = rocketarooState.crashingBoss;
+        cb.vy += 265 * dt;
+        cb.x += cb.vx * dt;
+        cb.y += cb.vy * dt;
+        cb.rot += cb.vrot * dt;
+        cb.smokeTimer -= dt;
+        if (cb.smokeTimer <= 0) {
+          cb.smokeTimer = 0.04;
+          rocketarooState.particles.push({
+            x: cb.x + (Math.random() - 0.5) * 20,
+            y: cb.y - 6,
+            vx: (Math.random() - 0.5) * 45,
+            vy: -45 - Math.random() * 55,
+            r: 4 + Math.random() * 5,
+            col: Math.random() < 0.45 ? "#f97316" : "#64748b",
+            life: 0.45,
+            maxLife: 0.45
+          });
+        }
+        if (cb.y >= ROCKETAROO_CH - 42) {
+          playRocketarooSound("boom");
+          spawnRocketarooExplosion(cb.x, ROCKETAROO_CH - 40, "#f97316", "#fde047", 40);
+          var nw = cb.nextWave || 2;
+          var nHp = (5 + lv * 2) + (nw - 1) * 2;
+          rocketarooState.crashingBoss = null;
+          rocketarooState.phase = "boss";
+          rocketarooState.boss = {
+            x: ROCKETAROO_CW - 95,
+            y: nw === 2 ? 105 : 210,
+            vy: (75 + Math.min(90, lv * 1.5)) * (1 + (nw - 1) * 0.16),
+            hp: nHp,
+            maxHp: nHp,
+            wave: nw,
+            fireTimer: Math.max(0.55, 1.1 - (nw - 1) * 0.18),
+            hitFlash: 0
+          };
+          addRocketarooFloatingMsg("👽 YOU DIDN'T GET US ALL YET! (" + (4 - nw) + " LIVES LEFT)", ROCKETAROO_CW * 0.5, 95, "#f43f5e");
         }
       }
 
@@ -38092,31 +38264,29 @@
             spawnRocketarooExplosion(lz.x, lz.y, "#a855f7", "#38bdf8", 8);
             if (boss.hp <= 0) {
               rocketarooState.bossKills = (rocketarooState.bossKills || 0) + 1;
-              spawnRocketarooExplosion(boss.x, boss.y, "#fde047", "#ec4899", 42);
-              spawnRocketarooExplosion(boss.x, boss.y, "#38bdf8", "#f97316", 24);
+              spawnRocketarooExplosion(boss.x, boss.y, "#fde047", "#ec4899", 36);
               if (rocketarooState.bossKills < 3) {
                 var nextWave = rocketarooState.bossKills + 1;
-                var alienLivesLeft = 3 - rocketarooState.bossKills;
-                var nextHp = (5 + lv * 2) + (nextWave - 1) * 2;
                 playRocketarooSound("boom");
                 rocketarooState.turnScore += 500;
                 rocketarooState.enemyShots = [];
-                rocketarooState.boss = {
-                  x: ROCKETAROO_CW - 95,
-                  y: nextWave === 2 ? 105 : 210,
-                  vy: (75 + Math.min(90, lv * 1.5)) * (1 + (nextWave - 1) * 0.16),
-                  hp: nextHp,
-                  maxHp: nextHp,
-                  wave: nextWave,
-                  fireTimer: Math.max(0.55, 1.1 - (nextWave - 1) * 0.18),
-                  hitFlash: 0
+                rocketarooState.crashingBoss = {
+                  x: boss.x,
+                  y: boss.y,
+                  vx: -55,
+                  vy: 30,
+                  rot: 0,
+                  vrot: 4.8,
+                  wave: boss.wave || rocketarooState.bossKills,
+                  nextWave: nextWave,
+                  smokeTimer: 0
                 };
-                var waveMsg = alienLivesLeft === 2
-                  ? "💥 ALIENAROO DOWN! 2 ALIEN LIVES LEFT!!"
-                  : "💥 ALIENAROO BLASTED! 1 FINAL ALIEN LIFE LEFT!!";
-                addRocketarooFloatingMsg(waveMsg, ROCKETAROO_CW * 0.5, 95, "#f43f5e");
+                rocketarooState.boss = null;
+                rocketarooState.phase = "boss_crash";
+                addRocketarooFloatingMsg("💥 ALIENAROO DOWN! SPUTTERING...", ROCKETAROO_CW * 0.5, 95, "#fb923c");
               } else {
                 playRocketarooSound("win");
+                spawnRocketarooExplosion(boss.x, boss.y, "#38bdf8", "#f97316", 44);
                 rocketarooState.boss = null;
                 rocketarooState.enemyShots = [];
                 rocketarooState.phase = "portal_zoom";
@@ -38129,19 +38299,30 @@
         if (hit || lz.x > ROCKETAROO_CW + 30) rocketarooState.lasers.splice(li, 1);
       }
 
-      // Move Recharge Towers & Ship touch recharge
+      // Move Space-Suited Recharge Helpers & Ship grab / funny bonk
       for (var twi = rocketarooState.towers.length - 1; twi >= 0; twi--) {
         var twr = rocketarooState.towers[twi];
         twr.x -= scrollSpd * dt;
         twr.pulse += dt * 5;
-        if (!twr.charged && Math.hypot(s.x - (twr.x + 16), s.y - twr.y) < 32) {
-          twr.charged = true;
-          rocketarooState.laserCharge = 100;
-          rocketarooState.turnScore += 250;
-          playRocketarooSound("recharge");
-          spawnRocketarooExplosion(twr.x + 16, twr.y, "#38bdf8", "#fde047", 12);
+        if (twr.fallen && twr.fallAngle > -Math.PI * 0.5) {
+          twr.fallAngle = Math.max(-Math.PI * 0.5, twr.fallAngle - dt * 6.5);
         }
-        if (twr.x < -50) rocketarooState.towers.splice(twi, 1);
+        var hitOrb = Math.hypot(s.x - (twr.x + 16), s.y - twr.y) < 32;
+        var hitHelper = Math.abs(s.x - (twr.x + 16)) < 28 && s.y > ROCKETAROO_CH - 78;
+        if ((!twr.charged && (hitOrb || hitHelper)) || (!twr.fallen && hitHelper)) {
+          if (!twr.charged) {
+            twr.charged = true;
+            rocketarooState.laserCharge = 100;
+            rocketarooState.turnScore += 250;
+            playRocketarooSound("recharge");
+            spawnRocketarooExplosion(twr.x + 16, twr.y, "#38bdf8", "#fde047", 12);
+          }
+          if (hitHelper && !twr.fallen) {
+            twr.fallen = true;
+            addRocketarooFloatingMsg("😵 OOF! GOT RECHARGE!", twr.x + 16, ROCKETAROO_CH - 72, "#fde047");
+          }
+        }
+        if (twr.x < -60) rocketarooState.towers.splice(twi, 1);
       }
 
       // Move Pickups
@@ -38179,15 +38360,16 @@
       // Move Obstacles & Ship collision
       for (var obi = rocketarooState.obstacles.length - 1; obi >= 0; obi--) {
         var obs = rocketarooState.obstacles[obi];
+        if (!obs) continue;
         obs.x -= scrollSpd * dt;
         if (obs.kind === "bomb") obs.phase += dt * 5;
         var shipCrash = (obs.kind === "bomb")
           ? (Math.hypot(s.x - obs.x, s.y - obs.y) < obs.r + 18)
           : (s.x + 20 > obs.x && s.x - 20 < obs.x + obs.w && s.y + 12 > obs.y && s.y - 12 < obs.y + obs.h);
         if (shipCrash) {
-          damageRocketarooShip();
           if (obs.kind !== "fire") rocketarooState.obstacles.splice(obi, 1);
-          continue;
+          damageRocketarooShip();
+          return;
         }
         if (obs.x < -70) rocketarooState.obstacles.splice(obi, 1);
       }
@@ -38195,12 +38377,16 @@
       // Move Alienaroo Boss Shots
       for (var esi = rocketarooState.enemyShots.length - 1; esi >= 0; esi--) {
         var es = rocketarooState.enemyShots[esi];
+        if (!es) continue;
+        if (!Array.isArray(es.trail)) es.trail = [];
+        es.trail.push({ x: es.x, y: es.y });
+        if (es.trail.length > 30) es.trail.shift();
         es.x += es.vx * dt;
         es.y += es.vy * dt;
         if (Math.hypot(s.x - es.x, s.y - es.y) < 22) {
           rocketarooState.enemyShots.splice(esi, 1);
           damageRocketarooShip();
-          continue;
+          return;
         }
         if (es.x < -30 || es.y < -30 || es.y > ROCKETAROO_CH + 30) rocketarooState.enemyShots.splice(esi, 1);
       }
@@ -38253,36 +38439,8 @@
         ctx.fill();
       }
 
-      // 3. Larger Saturn-Style 3D Planet with Centered Colorful Multi-Band Rings
-      ctx.save();
-      var px = ROCKETAROO_CW - 140, py = 86;
-      var ringColors = ["#fde047", "#38bdf8", "#f472b6", "#e0f2fe"];
-      for (var rbi = 0; rbi < ringColors.length; rbi++) {
-        ctx.strokeStyle = ringColors[rbi];
-        ctx.lineWidth = 4 - rbi * 0.5;
-        ctx.globalAlpha = 0.72;
-        ctx.beginPath();
-        ctx.ellipse(px, py, 94 - rbi * 7, 20 - rbi * 1.5, -0.22, Math.PI, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.globalAlpha = 1;
-      var pGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, 58);
-      pGrad.addColorStop(0, "#ffffff");
-      pGrad.addColorStop(0.28, g.planetCol);
-      pGrad.addColorStop(1, "#020617");
-      ctx.fillStyle = pGrad;
-      ctx.beginPath();
-      ctx.arc(px, py, 56, 0, Math.PI * 2);
-      ctx.fill();
-      for (var rfi = 0; rfi < ringColors.length; rfi++) {
-        ctx.strokeStyle = ringColors[rfi];
-        ctx.lineWidth = 4.5 - rfi * 0.5;
-        ctx.globalAlpha = 0.85;
-        ctx.beginPath();
-        ctx.ellipse(px, py, 94 - rfi * 7, 20 - rfi * 1.5, -0.22, 0, Math.PI);
-        ctx.stroke();
-      }
-      ctx.restore();
+      // 3. Detailed High-Definition Galaxy Planet (Saturn, Earth, Mars, Jupiter, Uranus, Neptune, Pluto)
+      drawRocketarooPlanet(ctx, ROCKETAROO_CW - 140, 86, g, t);
 
       // 4. Shooting Comets & Distant Alien Saucers
       for (var ci = 0; ci < rocketarooState.comets.length; ci++) {
@@ -38394,29 +38552,122 @@
         ctx.restore();
       }
 
-      // 6. Recharge Towers (Target Ring + Pylon!)
+      // 5d. Surface Walkers & Stacy in Space Suit chasing characters (SVG Sprites!)
+      if (Array.isArray(rocketarooState.surfaceWalkers)) {
+        for (var swi = 0; swi < rocketarooState.surfaceWalkers.length; swi++) {
+          var sw = rocketarooState.surfaceWalkers[swi];
+          var swY = ROCKETAROO_CH - 26 - Math.abs(Math.sin(sw.bob)) * (sw.running || sw.isStacy ? 5 : 2);
+          var dir = sw.vx >= 0 ? 1 : -1;
+          var swSprite = (typeof getTruearooCharacterSprite === "function")
+            ? getTruearooCharacterSprite(sw.charIdx || 0, sw.isStacy ? "glam" : "casual", "")
+            : null;
+          ctx.save();
+          ctx.translate(sw.x, swY);
+          if (swSprite && swSprite.loaded) {
+            ctx.save();
+            ctx.scale(dir, 1);
+            ctx.drawImage(swSprite.img, -15, -34, 30, 34);
+            ctx.restore();
+            // Clear astronaut bubble helmet over character head
+            ctx.fillStyle = sw.isStacy ? "rgba(244, 114, 182, 0.18)" : "rgba(186, 230, 253, 0.22)";
+            ctx.strokeStyle = sw.isStacy ? "#f472b6" : "#e0f2fe";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(0, -24, 10.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          } else {
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(-4, -2); ctx.lineTo(-4 + Math.sin(sw.bob) * 5, 6);
+            ctx.moveTo(4, -2); ctx.lineTo(4 - Math.sin(sw.bob) * 5, 6);
+            ctx.stroke();
+            ctx.fillStyle = sw.suitCol || "#38bdf8";
+            ctx.strokeStyle = "#f8fafc";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(-7, -15, 14, 14, 4); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = "rgba(224,242,254,0.88)";
+            ctx.beginPath(); ctx.arc(0, -21, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          if (sw.isStacy) {
+            ctx.fillStyle = "#f43f5e";
+            ctx.font = "900 8.5px system-ui,sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("STACY!", 0, -37);
+          } else if (sw.running) {
+            ctx.fillStyle = "#fde047";
+            ctx.font = "900 9px system-ui,sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("!", 0, -37);
+          }
+          ctx.restore();
+        }
+      }
+
+      // 6. Space-Suited Recharge Helpers (SVG Sprites holding glowing orb; fall funny if hit!)
       for (var ti = 0; ti < rocketarooState.towers.length; ti++) {
         var tw = rocketarooState.towers[ti];
-        ctx.fillStyle = "#334155";
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2;
-        ctx.fillRect(tw.x + 11, tw.y + 14, 10, tw.h);
-        ctx.strokeRect(tw.x + 11, tw.y + 14, 10, tw.h);
-        var ringCol = tw.charged ? "#475569" : "#38bdf8";
-        ctx.strokeStyle = ringCol;
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.arc(tw.x + 16, tw.y, 18, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = tw.charged ? "#64748b" : "#fde047";
-        ctx.beginPath();
-        ctx.arc(tw.x + 16, tw.y, 7 + (tw.charged ? 0 : Math.sin(tw.pulse) * 2), 0, Math.PI * 2);
-        ctx.fill();
-        if (!tw.charged) {
-          ctx.fillStyle = "#bae6fd";
-          ctx.font = "900 9px system-ui,sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("⚡RECHARGE", tw.x + 16, tw.y - 22);
+        var baseX = tw.x + 16;
+        var baseY = ROCKETAROO_CH - 26;
+        var twSprite = (typeof getTruearooCharacterSprite === "function")
+          ? getTruearooCharacterSprite(tw.charIdx || 0, "casual", "")
+          : null;
+        ctx.save();
+        ctx.translate(baseX, baseY);
+        if (tw.fallen) ctx.rotate(tw.fallAngle || -Math.PI * 0.5);
+
+        // Energy wand held up from character to tw.y (when standing)
+        if (!tw.fallen) {
+          ctx.strokeStyle = tw.charged ? "#64748b" : "#38bdf8";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(0, -28);
+          ctx.lineTo(0, tw.y - baseY + 14);
+          ctx.stroke();
+        }
+
+        if (twSprite && twSprite.loaded) {
+          ctx.drawImage(twSprite.img, -16, -38, 32, 38);
+          ctx.fillStyle = "rgba(186, 230, 253, 0.24)";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, -26, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (tw.fallen) {
+            ctx.fillStyle = "#fde047";
+            ctx.font = "900 9px system-ui,sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("★", Math.cos(t * 7) * 11, -42);
+            ctx.fillText("★", -Math.cos(t * 7) * 11, -45);
+          }
+        } else {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.fillRect(-7, -6, 5, 8);
+          ctx.fillRect(2, -6, 5, 8);
+          ctx.fillStyle = tw.suitCol || "#38bdf8";
+          ctx.strokeStyle = "#f8fafc";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-8, -25, 16, 19, 5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = "rgba(224,242,254,0.92)";
+          ctx.beginPath(); ctx.arc(0, -33, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+
+        // Glowing Recharge Orb (drawn at tw.y when not yet fallen)
+        if (!tw.fallen) {
+          var ringCol = tw.charged ? "#475569" : "#38bdf8";
+          ctx.strokeStyle = ringCol;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(baseX, tw.y, 17, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.fillStyle = tw.charged ? "#64748b" : "#fde047";
+          ctx.beginPath();
+          ctx.arc(baseX, tw.y, 7 + (tw.charged ? 0 : Math.sin(tw.pulse) * 2), 0, Math.PI * 2);
+          ctx.fill();
+          if (!tw.charged) {
+            ctx.fillStyle = "#bae6fd";
+            ctx.font = "900 9px system-ui,sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("⚡RECHARGE", baseX, tw.y - 21);
+          }
         }
       }
 
@@ -38601,6 +38852,34 @@
       }
       for (var esi = 0; esi < rocketarooState.enemyShots.length; esi++) {
         var es = rocketarooState.enemyShots[esi];
+        // Directional fiery/plasma trail showing travel vector (Baskaroo-style)
+        if (Array.isArray(es.trail) && es.trail.length > 1) {
+          for (var ti = 0; ti < es.trail.length; ti++) {
+            var tp = es.trail[ti];
+            var frac = (ti + 1) / es.trail.length;
+            ctx.save();
+            ctx.globalAlpha = frac * 0.55;
+            ctx.fillStyle = frac < 0.45 ? "#f97316" : (frac < 0.8 ? "#f43f5e" : "#fde047");
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, Math.max(1.8, 6.5 * frac), 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        } else {
+          var spdMag = Math.max(1, Math.hypot(es.vx || -1, es.vy || 0));
+          var tx = es.x - ((es.vx || -1) / spdMag) * 78;
+          var ty = es.y - ((es.vy || 0) / spdMag) * 78;
+          var tGrad = ctx.createLinearGradient(tx, ty, es.x, es.y);
+          tGrad.addColorStop(0, "rgba(249,115,22,0)");
+          tGrad.addColorStop(1, "rgba(253,224,71,0.75)");
+          ctx.strokeStyle = tGrad;
+          ctx.lineWidth = 6;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(es.x, es.y);
+          ctx.stroke();
+        }
         ctx.fillStyle = "#f43f5e";
         ctx.strokeStyle = "#fde047";
         ctx.lineWidth = 2;
@@ -38610,12 +38889,15 @@
         ctx.stroke();
       }
 
-      // 10. Caricature Fun-Scary Alienaroo Boss!
-      if (rocketarooState.boss) {
-        var b = rocketarooState.boss;
-        var wob = Math.sin(t * 7) * 3;
+      // 10. Caricature Fun-Scary Alienaroo Boss (and Sputtering Crashing Boss!)
+      var activeBossDraw = rocketarooState.boss || rocketarooState.crashingBoss;
+      if (activeBossDraw) {
+        var b = activeBossDraw;
+        var isCrashing = Boolean(rocketarooState.crashingBoss && !rocketarooState.boss);
+        var wob = isCrashing ? 0 : Math.sin(t * 7) * 3;
         ctx.save();
         ctx.translate(b.x, b.y + wob);
+        if (isCrashing) ctx.rotate(b.rot || 0);
         // Wiggling tentacles underneath saucer
         for (var tni = -2; tni <= 2; tni++) {
           ctx.strokeStyle = "#a855f7";
@@ -38670,14 +38952,16 @@
           ctx.closePath(); ctx.fill();
         }
         // Boss HP bar
-        ctx.fillStyle = "rgba(15,23,42,0.88)";
-        ctx.fillRect(-38, -56, 76, 9);
-        ctx.fillStyle = "#f43f5e";
-        ctx.fillRect(-37, -55, Math.max(0, 74 * (b.hp / b.maxHp)), 7);
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "900 9px system-ui,sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("ALIENAROO • " + Math.max(1, 4 - (b.wave || 1)) + " LIVES", 0, -61);
+        if (!isCrashing) {
+          ctx.fillStyle = "rgba(15,23,42,0.88)";
+          ctx.fillRect(-38, -56, 76, 9);
+          ctx.fillStyle = "#f43f5e";
+          ctx.fillRect(-37, -55, Math.max(0, 74 * (b.hp / b.maxHp)), 7);
+          ctx.fillStyle = "#f8fafc";
+          ctx.font = "900 9px system-ui,sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("ALIENAROO • " + Math.max(1, 4 - (b.wave || 1)) + " LIVES", 0, -61);
+        }
         ctx.restore();
       }
 
@@ -38725,40 +39009,62 @@
         ctx.fillStyle = "#ef4444";
         ctx.beginPath();
         ctx.moveTo(22, -8); ctx.quadraticCurveTo(36, 0, 22, 8); ctx.closePath(); ctx.fill();
-        // Enlarged Glass Bubble Canopy + Noticeable Pilot Character
-        var pObj = rocketarooState.players[rocketarooState.currentTurnIdx] || { characterIdx: 0 };
-        var pStyle = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES[pObj.characterIdx % PARADE_PLAYER_STYLES.length])
-          ? PARADE_PLAYER_STYLES[pObj.characterIdx % PARADE_PLAYER_STYLES.length]
-          : { skin: "#fcd34d", hair: "#38bdf8", shirt: "#6366f1" };
-        ctx.fillStyle = "rgba(186, 230, 253, 0.48)";
-        ctx.strokeStyle = "#e0f2fe";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(3, -8, 14, Math.PI, 0);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = pStyle.shirt || "#6366f1";
-        ctx.beginPath();
-        ctx.roundRect(-4, -9, 14, 6, 3);
-        ctx.fill();
-        ctx.fillStyle = pStyle.skin || "#fde68a";
-        ctx.beginPath();
-        ctx.arc(3, -13, 7.6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = pStyle.hair || "#38bdf8";
-        ctx.beginPath();
-        ctx.arc(3, -16.5, 6.8, Math.PI, 0);
-        ctx.fill();
-        ctx.fillStyle = "#0f172a";
-        ctx.beginPath();
-        ctx.arc(0.8, -13.2, 1.3, 0, Math.PI * 2);
-        ctx.arc(5.4, -13.2, 1.3, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "#0f172a";
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.arc(3.1, -11.5, 2.5, 0.15 * Math.PI, 0.85 * Math.PI);
-        ctx.stroke();
+        // Enlarged Glass Bubble Canopy + Real FlipChatPlay SVG Pilot Character
+        var pObj = rocketarooState.players[rocketarooState.currentTurnIdx] || { characterIdx: 0, outfitId: "casual", name: "Player 1" };
+        var pilotSprite = (typeof getTruearooCharacterSprite === "function")
+          ? getTruearooCharacterSprite(pObj.characterIdx || 0, pObj.outfitId || "casual", pObj.name || "")
+          : null;
+        if (pilotSprite && pilotSprite.loaded) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(3, -8, 15, Math.PI, 0);
+          ctx.lineTo(18, -2);
+          ctx.lineTo(-12, -2);
+          ctx.closePath();
+          ctx.clip();
+          ctx.drawImage(pilotSprite.img, -12, -28, 30, 32);
+          ctx.restore();
+          ctx.fillStyle = "rgba(186, 230, 253, 0.34)";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(3, -8, 15, Math.PI, 0);
+          ctx.fill();
+          ctx.stroke();
+        } else {
+          var pStyle = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES[pObj.characterIdx % PARADE_PLAYER_STYLES.length])
+            ? PARADE_PLAYER_STYLES[pObj.characterIdx % PARADE_PLAYER_STYLES.length]
+            : { skin: "#fcd34d", hair: "#38bdf8", shirt: "#6366f1" };
+          ctx.fillStyle = "rgba(186, 230, 253, 0.48)";
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(3, -8, 14, Math.PI, 0);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = pStyle.shirt || "#6366f1";
+          ctx.beginPath();
+          ctx.roundRect(-4, -9, 14, 6, 3);
+          ctx.fill();
+          ctx.fillStyle = pStyle.skin || "#fde68a";
+          ctx.beginPath();
+          ctx.arc(3, -13, 7.6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = pStyle.hair || "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(3, -16.5, 6.8, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath();
+          ctx.arc(0.8, -13.2, 1.3, 0, Math.PI * 2);
+          ctx.arc(5.4, -13.2, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#0f172a";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(3.1, -11.5, 2.5, 0.15 * Math.PI, 0.85 * Math.PI);
+          ctx.stroke();
+        }
         // Shield bubble if active
         if (rocketarooState.shieldTimer > 0) {
           ctx.strokeStyle = "rgba(56,189,248,0.85)";
@@ -38825,16 +39131,182 @@
         lBadge.textContent = (hearts || "💔") + " " + (rocketarooState.lives || 0);
       }
       if (cBadge) {
+        var pctCharge = Math.max(0, Math.min(100, Math.round(rocketarooState.laserCharge || 0)));
         var modeSuffix = (rocketarooState.laserModeTimer > 0 && rocketarooState.laserMode !== "normal")
           ? (" • " + rocketarooState.laserMode.toUpperCase())
           : "";
-        cBadge.textContent = "⚡ " + Math.round(rocketarooState.laserCharge || 0) + "%" + modeSuffix;
+        var segsEl = document.getElementById("rocketaroo-charge-meter");
+        var txtEl = document.getElementById("rocketaroo-charge-text");
+        if (segsEl && txtEl) {
+          var lit = Math.round((pctCharge / 100) * 10);
+          var segNodes = segsEl.children;
+          for (var si = 0; si < segNodes.length; si++) {
+            var isLit = si < lit;
+            var segCol = (si < 3) ? "#f97316" : ((si < 6) ? "#fbbf24" : ((si < 8) ? "#10b981" : "#22d3ee"));
+            segNodes[si].style.background = isLit ? segCol : "rgba(51,65,85,0.55)";
+            segNodes[si].style.boxShadow = isLit ? ("0 0 6px " + segCol) : "none";
+          }
+          txtEl.textContent = "⚡ " + pctCharge + "%" + modeSuffix;
+        } else {
+          cBadge.textContent = "⚡ " + pctCharge + "%" + modeSuffix;
+        }
       }
       if (sBadge) sBadge.textContent = Math.round(rocketarooState.turnScore || 0).toLocaleString() + " PTS";
     }
 
+    function drawRocketarooPlanet(ctx, px, py, g, t) {
+      var pType = (g && g.planetType) || "saturn";
+      var rad = 56;
+      ctx.save();
+
+      // Atmospheric outer glow
+      var halo = ctx.createRadialGradient(px, py, rad * 0.85, px, py, rad * 1.45);
+      halo.addColorStop(0, pType === "earth" ? "rgba(56,189,248,0.34)" : (pType === "mars" ? "rgba(251,146,60,0.28)" : "rgba(167,139,250,0.24)"));
+      halo.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(px, py, rad * 1.45, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Back rings for Saturn or Uranus
+      if (pType === "saturn" || pType === "uranus") {
+        var tilt = pType === "uranus" ? 1.32 : -0.22;
+        var rCols = pType === "uranus" ? ["#a5f3fc", "#67e8f9", "#22d3ee"] : ["#fde047", "#38bdf8", "#f472b6", "#e0f2fe"];
+        for (var rbi = 0; rbi < rCols.length; rbi++) {
+          ctx.strokeStyle = rCols[rbi];
+          ctx.lineWidth = (pType === "uranus" ? 2.5 : 4) - rbi * 0.45;
+          ctx.globalAlpha = pType === "uranus" ? 0.52 : 0.72;
+          ctx.beginPath();
+          ctx.ellipse(px, py, (pType === "uranus" ? 84 : 96) - rbi * 7, (pType === "uranus" ? 18 : 21) - rbi * 1.5, tilt, Math.PI, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      // Clip to planet sphere for crisp surface textures
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, Math.PI * 2);
+      ctx.clip();
+
+      if (pType === "earth") {
+        var eOcean = ctx.createRadialGradient(px - 18, py - 18, 6, px, py, rad * 1.1);
+        eOcean.addColorStop(0, "#38bdf8");
+        eOcean.addColorStop(0.5, "#0284c7");
+        eOcean.addColorStop(1, "#082f49");
+        ctx.fillStyle = eOcean;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+        // Continents
+        ctx.fillStyle = "#22c55e";
+        ctx.beginPath(); ctx.ellipse(px - 16, py - 8, 17, 12, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px + 18, py + 6, 15, 19, -0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#15803d";
+        ctx.beginPath(); ctx.ellipse(px - 6, py + 22, 12, 8, 0.2, 0, Math.PI * 2); ctx.fill();
+        // Polar ice cap & clouds
+        ctx.fillStyle = "rgba(248,250,252,0.88)";
+        ctx.beginPath(); ctx.ellipse(px, py - rad + 7, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.45)";
+        ctx.beginPath(); ctx.ellipse(px - 10 + Math.sin(t * 0.4) * 4, py - 18, 22, 5, -0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px + 12 - Math.sin(t * 0.3) * 4, py + 14, 24, 4.5, 0.1, 0, Math.PI * 2); ctx.fill();
+      } else if (pType === "mars") {
+        var mGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, rad * 1.1);
+        mGrad.addColorStop(0, "#fb923c");
+        mGrad.addColorStop(0.45, "#dc2626");
+        mGrad.addColorStop(1, "#450a0a");
+        ctx.fillStyle = mGrad;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+        ctx.fillStyle = "rgba(69,10,10,0.45)";
+        ctx.beginPath(); ctx.ellipse(px - 14, py + 8, 18, 10, 0.4, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(px + 16, py - 10, 14, 9, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "rgba(255,255,255,0.82)";
+        ctx.beginPath(); ctx.ellipse(px, py - rad + 6, 18, 6, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (pType === "jupiter") {
+        var jGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, rad * 1.1);
+        jGrad.addColorStop(0, "#fef3c7");
+        jGrad.addColorStop(0.5, "#d97706");
+        jGrad.addColorStop(1, "#451a03");
+        ctx.fillStyle = jGrad;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+        var jBands = [[-30, 8, "#fef3c7"], [-14, 9, "#b45309"], [2, 10, "#fde68a"], [18, 8, "#9a3412"], [32, 7, "#fbbf24"]];
+        for (var jbi = 0; jbi < jBands.length; jbi++) {
+          ctx.fillStyle = jBands[jbi][2];
+          ctx.globalAlpha = 0.55;
+          ctx.fillRect(px - rad, py + jBands[jbi][0], rad * 2, jBands[jbi][1]);
+        }
+        ctx.globalAlpha = 1;
+        // Great Red Spot
+        ctx.fillStyle = "#dc2626";
+        ctx.strokeStyle = "#fde68a";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.ellipse(px + 14, py + 15, 11, 6.5, -0.1, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (pType === "uranus") {
+        var uGrad = ctx.createRadialGradient(px - 16, py - 16, 8, px, py, rad * 1.1);
+        uGrad.addColorStop(0, "#ecfeff");
+        uGrad.addColorStop(0.45, "#22d3ee");
+        uGrad.addColorStop(1, "#083344");
+        ctx.fillStyle = uGrad;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+      } else if (pType === "neptune") {
+        var nGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, rad * 1.1);
+        nGrad.addColorStop(0, "#93c5fd");
+        nGrad.addColorStop(0.45, "#2563eb");
+        nGrad.addColorStop(1, "#090d24");
+        ctx.fillStyle = nGrad;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+        ctx.fillStyle = "rgba(224,242,254,0.45)";
+        ctx.fillRect(px - rad, py - 14, rad * 2, 4);
+        ctx.fillRect(px - rad, py + 10, rad * 2, 3);
+        ctx.fillStyle = "#172554";
+        ctx.beginPath(); ctx.ellipse(px - 12, py + 2, 10, 6, 0, 0, Math.PI * 2); ctx.fill();
+      } else if (pType === "pluto") {
+        var plGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, rad * 1.1);
+        plGrad.addColorStop(0, "#f1f5f9");
+        plGrad.addColorStop(0.5, "#94a3b8");
+        plGrad.addColorStop(1, "#1e293b");
+        ctx.fillStyle = plGrad;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+        // Tombaugh Regio heart-shaped ice plain
+        ctx.fillStyle = "rgba(248,250,252,0.78)";
+        ctx.beginPath(); ctx.arc(px + 6, py - 2, 11, 0, Math.PI * 2); ctx.arc(px + 18, py - 2, 11, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(px - 4, py + 2); ctx.lineTo(px + 12, py + 22); ctx.lineTo(px + 28, py + 2); ctx.closePath(); ctx.fill();
+      } else {
+        // Saturn
+        var sGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, rad);
+        sGrad.addColorStop(0, "#ffffff");
+        sGrad.addColorStop(0.28, g.planetCol);
+        sGrad.addColorStop(1, "#020617");
+        ctx.fillStyle = sGrad;
+        ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+      }
+
+      // 3D Spherical Terminator Shadow
+      var term = ctx.createRadialGradient(px - 20, py - 20, rad * 0.45, px + 14, py + 14, rad * 1.25);
+      term.addColorStop(0, "rgba(0,0,0,0)");
+      term.addColorStop(0.68, "rgba(2,6,23,0.18)");
+      term.addColorStop(1, "rgba(2,6,23,0.78)");
+      ctx.fillStyle = term;
+      ctx.fillRect(px - rad, py - rad, rad * 2, rad * 2);
+      ctx.restore();
+
+      // Front rings for Saturn or Uranus
+      if (pType === "saturn" || pType === "uranus") {
+        var tiltF = pType === "uranus" ? 1.32 : -0.22;
+        var rColsF = pType === "uranus" ? ["#a5f3fc", "#67e8f9", "#22d3ee"] : ["#fde047", "#38bdf8", "#f472b6", "#e0f2fe"];
+        for (var rfi = 0; rfi < rColsF.length; rfi++) {
+          ctx.strokeStyle = rColsF[rfi];
+          ctx.lineWidth = (pType === "uranus" ? 2.8 : 4.5) - rfi * 0.45;
+          ctx.globalAlpha = pType === "uranus" ? 0.72 : 0.88;
+          ctx.beginPath();
+          ctx.ellipse(px, py, (pType === "uranus" ? 84 : 96) - rfi * 7, (pType === "uranus" ? 18 : 21) - rfi * 1.5, tiltF, 0, Math.PI);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+    }
+
     function startRocketarooLoop() {
-      stopRocketarooLoop();
+      stopRocketarooLoop(false);
       rocketarooState.lastTs = performance.now();
       function tick(ts) {
         if (!isRocketarooActive()) { rocketarooState.rafId = null; return; }
@@ -38847,10 +39319,28 @@
       rocketarooState.rafId = requestAnimationFrame(tick);
     }
 
-    function stopRocketarooLoop() {
+    function stopRocketarooLoop(markReset) {
       if (rocketarooState.rafId) {
         cancelAnimationFrame(rocketarooState.rafId);
         rocketarooState.rafId = null;
+      }
+      if (markReset !== false) {
+        rocketarooState.needsStartReset = true;
+        rocketarooState.fullscreen = false;
+        if (document.documentElement) document.documentElement.classList.remove("vp-rocketaroo-fullscreen");
+      }
+    }
+
+    function toggleRocketarooFullscreen(forceState) {
+      rocketarooState.fullscreen = (typeof forceState === "boolean") ? forceState : !rocketarooState.fullscreen;
+      if (document.documentElement) {
+        document.documentElement.classList.toggle("vp-rocketaroo-fullscreen", Boolean(rocketarooState.fullscreen));
+      }
+      var btn = document.getElementById("rocketaroo-fullscreen-btn");
+      if (btn) {
+        btn.textContent = rocketarooState.fullscreen ? "🗗" : "⛶";
+        btn.setAttribute("aria-pressed", rocketarooState.fullscreen ? "true" : "false");
+        btn.title = rocketarooState.fullscreen ? "Exit Full Screen" : "Full Screen Mode";
       }
     }
 
@@ -38921,7 +39411,21 @@
             '<span id="rocketaroo-turn-badge" class="px-2.5 py-1 rounded-full bg-indigo-900/90 border border-cyan-400/50 text-[11px] font-black text-cyan-200">🚀 Player 1</span>' +
             '<span id="rocketaroo-round-badge" class="px-2 py-1 rounded-full bg-purple-900/80 border border-purple-300/50 text-[11px] font-black text-purple-200">L1/99</span>' +
             '<span id="rocketaroo-lives-badge" class="px-2 py-1 rounded-full bg-rose-500/20 border border-rose-400/60 text-[11px] font-black text-rose-200">❤️❤️❤️ 3</span>' +
-            '<span id="rocketaroo-charge-badge" class="px-2 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/60 text-[11px] font-black text-cyan-200">⚡ 100%</span>' +
+            '<span id="rocketaroo-charge-badge" class="px-2 py-1 rounded-full bg-slate-950/90 border border-cyan-400/60 text-[11px] font-black text-cyan-200 inline-flex items-center gap-1.5">' +
+              '<span id="rocketaroo-charge-meter" style="display:inline-flex;align-items:center;gap:2px;padding:2px 4px;border-radius:5px;background:rgba(2,6,23,0.95);border:1px solid rgba(56,189,248,0.45);" aria-hidden="true">' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#f97316;box-shadow:0 0 6px #f97316;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#f97316;box-shadow:0 0 6px #f97316;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#f97316;box-shadow:0 0 6px #f97316;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#fbbf24;box-shadow:0 0 6px #fbbf24;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#10b981;box-shadow:0 0 6px #10b981;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#10b981;box-shadow:0 0 6px #10b981;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>' +
+                '<span style="width:4px;height:10px;border-radius:1.5px;background:#22d3ee;box-shadow:0 0 6px #22d3ee;"></span>' +
+              '</span>' +
+              '<span id="rocketaroo-charge-text">⚡ 100%</span>' +
+            '</span>' +
             '<span id="rocketaroo-score-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-[11px] font-black text-amber-300">0 PTS</span>' +
           '</div>' +
           '<button type="button" onclick="openGameDetailModal(\'rocketaroo\', false)" class="px-2.5 py-1 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/40 text-[11px] font-black text-cyan-200 cursor-pointer">⚙️ Setup</button>' +
@@ -38929,12 +39433,13 @@
         '<div class="relative w-full overflow-hidden rounded-2xl border border-cyan-400/35 bg-slate-950">' +
           '<canvas id="rocketaroo-canvas" width="' + ROCKETAROO_CW + '" height="' + ROCKETAROO_CH + '" class="w-full h-auto block" style="aspect-ratio:' + ROCKETAROO_CW + '/' + ROCKETAROO_CH + ';touch-action:none;"></canvas>' +
         '</div>' +
-        '<div id="rocketaroo-controls-row" style="width:100%;max-width:520px;margin:0 auto;display:flex;align-items:stretch;gap:8px;touch-action:none;flex-direction:' + rowFlexDir + ';" class="px-1">' +
+        '<div id="rocketaroo-controls-row" style="width:100%;max-width:580px;margin:0 auto;display:flex;align-items:stretch;gap:8px;touch-action:none;flex-direction:' + rowFlexDir + ';" class="px-1">' +
           '<div id="rocketaroo-joystick-pad" style="flex:2 1 0%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" ontouchstart="rocketarooJoystickPointer(event,\'down\');" ontouchmove="rocketarooJoystickPointer(event,\'move\');" ontouchend="rocketarooJoystickPointer(event,\'end\');" ontouchcancel="rocketarooJoystickPointer(event,\'end\');" onpointerdown="rocketarooJoystickPointer(event,\'down\');" onpointermove="rocketarooJoystickPointer(event,\'move\');" onpointerup="rocketarooJoystickPointer(event,\'end\');" onpointercancel="rocketarooJoystickPointer(event,\'end\');" onlostpointercapture="rocketarooJoystickPointer(event,\'end\');" class="rocketaroo-ctrl-tall relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden">' +
             '<div id="rocketaroo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
           '</div>' +
-          '<button type="button" id="rocketaroo-fire-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();rocketarooState.keys.fire=true;fireRocketarooLaser();" ontouchend="rocketarooState.keys.fire=false;" ontouchcancel="rocketarooState.keys.fire=false;" onpointerdown="rocketarooState.keys.fire=true;fireRocketarooLaser();" onpointerup="rocketarooState.keys.fire=false;" onpointercancel="rocketarooState.keys.fire=false;" class="rocketaroo-ctrl-tall btn-3d-metallic-red rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">🔫 BLAST!</button>' +
+          '<button type="button" id="rocketaroo-fire-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();rocketarooState.keys.fire=true;fireRocketarooLaser();" ontouchend="rocketarooState.keys.fire=false;" ontouchcancel="rocketarooState.keys.fire=false;" onpointerdown="event.preventDefault();rocketarooState.keys.fire=true;fireRocketarooLaser();" onpointerup="rocketarooState.keys.fire=false;" onpointercancel="rocketarooState.keys.fire=false;" class="rocketaroo-ctrl-tall btn-3d-metallic-red rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">🔫 BLAST!</button>' +
           '<button type="button" id="rocketaroo-hand-swap-btn" style="width:40px;flex:0 0 40px;touch-action:manipulation;" onclick="toggleRocketarooHandedness();" title="Swap Left/Right Handed Controls" class="rocketaroo-ctrl-tall rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">⇄</button>' +
+          '<button type="button" id="rocketaroo-fullscreen-btn" style="width:44px;flex:0 0 44px;touch-action:manipulation;" onclick="toggleRocketarooFullscreen();" title="Full Screen Mode" aria-pressed="' + (rocketarooState.fullscreen ? 'true' : 'false') + '" class="rocketaroo-ctrl-tall rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">' + (rocketarooState.fullscreen ? '🗗' : '⛶') + '</button>' +
         '</div>' +
       '</div>';
     }
@@ -49302,6 +49807,11 @@
           renderTopicCards();
           openUniversalPassPlayModal("droparoo");
         }
+        else if (typeof isRocketarooActive === "function" && isRocketarooActive()) {
+          if (typeof initRocketarooRound === "function") initRocketarooRound(true);
+          renderTopicCards();
+          openUniversalPassPlayModal("rocketaroo");
+        }
         else if (isBaskarooActive()) openUniversalPassPlayModal("baskaroo");
         else if (typeof isSpinarooActive === "function" && isSpinarooActive()) { initSpinarooRound(true); renderTopicCards(); openUniversalPassPlayModal("spinaroo"); }
         else if (isPuzzlarooActive()) { cardGamePassState.turnIdx = 0; openUniversalPassPlayModal("puzzlaroo"); }
@@ -58534,7 +59044,7 @@
 
       if (typeof isRocketarooActive === "function" && isRocketarooActive()) {
         grid.className = "w-full max-w-4xl py-1 flex-grow flex items-center justify-center mx-auto";
-        if (!rocketarooState.players || rocketarooState.players.length === 0) {
+        if (!rocketarooState.players || rocketarooState.players.length === 0 || rocketarooState.needsStartReset) {
           initRocketarooRound(false);
         }
         grid.innerHTML = renderRocketarooCardSurface();
@@ -59394,6 +59904,10 @@
       } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
           openUniversalPassPlayModal("droparoo");
+        }
+      } else if (typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode()) {
+          openUniversalPassPlayModal("rocketaroo");
         }
       } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
         if (typeof closeBallarooChillOverModal === "function") closeBallarooChillOverModal();
@@ -60461,7 +60975,7 @@
       }
       var isSpace = (e.code === "Space" || e.key === " " || e.keyCode === 32);
       if (isSpace && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
-        if (isRoundOrWinnerModalOpen() || isKnockarooActive() || (typeof isRickarooActive === "function" && isRickarooActive())) {
+        if (isRoundOrWinnerModalOpen() || isKnockarooActive() || (typeof isRickarooActive === "function" && isRickarooActive()) || (typeof isRocketarooActive === "function" && isRocketarooActive()) || (typeof isDroparooActive === "function" && isDroparooActive()) || (typeof isBallarooActive === "function" && isBallarooActive()) || (typeof isBaskarooActive === "function" && isBaskarooActive()) || (typeof isSpinarooActive === "function" && isSpinarooActive()) || (typeof isTruearooActive === "function" && isTruearooActive()) || (typeof isPuzzlarooActive === "function" && isPuzzlarooActive())) {
           if (e.preventDefault) e.preventDefault();
           return;
         }
@@ -62052,6 +62566,14 @@
         ballarooBallSkin: (typeof ballarooState === "object" && ballarooState.ballSkin) ? String(ballarooState.ballSkin) : "chrome",
         ballarooScore: (typeof ballarooState === "object") ? (Number(ballarooState.turnScore) || 0) : 0,
         droparooTurnIdx: (typeof droparooState === "object") ? (Number(droparooState.currentTurnIdx) || 0) : 0,
+        rocketarooTurnIdx: (typeof rocketarooState === "object") ? (Number(rocketarooState.currentTurnIdx) || 0) : 0,
+        rocketarooScore: (typeof rocketarooState === "object") ? (Number(rocketarooState.turnScore) || 0) : 0,
+        rocketarooLives: (typeof rocketarooState === "object") ? (Number(rocketarooState.lives) || 0) : 3,
+        rocketarooPlayersMeta: (typeof rocketarooState === "object" && Array.isArray(rocketarooState.players))
+          ? rocketarooState.players.map(function(pl) {
+              return { name: pl.name, lives: pl.lives, eliminated: Boolean(pl.eliminated), round: pl.round || 1, score: pl.score || 0 };
+            })
+          : [],
         droparooPhase: (typeof droparooState === "object" && droparooState.phase && droparooState.phase !== "pit_react") ? String(droparooState.phase) : "ready",
         droparooScore: (typeof droparooState === "object") ? (Number(droparooState.turnScore) || 0) : 0,
         droparooLives: (typeof droparooState === "object") ? (Number(droparooState.lives) || 0) : 3,
@@ -62526,8 +63048,65 @@
             }
             if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
             if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+      } else if (k === "rocketaroo" && typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        if (typeof rocketarooState === "object" && rocketarooState) {
+          rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
+          rocketarooState.joystickActive = false;
+          rocketarooState.joystickX = 0;
+          rocketarooState.joystickY = 0;
+          var rktP = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
+          var rktLv = (rktP && rktP.round) ? rktP.round : (gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1));
+          if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") {
+            initRocketarooLevelData(rktLv);
+          }
+        }
+        if (typeof bindRocketarooInput === "function") bindRocketarooInput();
+        if (typeof startRocketarooLoop === "function") startRocketarooLoop();
+        if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
+        if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
+        if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooTurnReady");
             if (prevDropTurn !== droparooState.currentTurnIdx && droparooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
               openUniversalPassPlayModal("droparoo");
+            }
+            if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+          }
+          if (typeof isRocketarooActive === "function" && isRocketarooActive() && typeof rocketarooState === "object") {
+            if ((!Array.isArray(rocketarooState.players) || rocketarooState.players.length === 0) && typeof buildRocketarooPlayersRoster === "function") {
+              rocketarooState.players = buildRocketarooPlayersRoster();
+            }
+            if (Array.isArray(ts.rocketarooPlayersMeta) && Array.isArray(rocketarooState.players)) {
+              rocketarooState.players.forEach(function(pl, idx) {
+                var matched = ts.rocketarooPlayersMeta[idx];
+                if (matched) {
+                  if (typeof matched.lives === "number") pl.lives = matched.lives;
+                  if (typeof matched.eliminated === "boolean") pl.eliminated = matched.eliminated;
+                  if (typeof matched.round === "number" && matched.round >= 1) pl.round = matched.round;
+                  if (typeof matched.score === "number") pl.score = matched.score;
+                }
+              });
+            }
+            var prevRktTurn = Number(rocketarooState.currentTurnIdx) || 0;
+            if (typeof ts.rocketarooTurnIdx === "number") {
+              rocketarooState.currentTurnIdx = Math.max(0, Math.min(Math.max(0, rocketarooState.players.length - 1), ts.rocketarooTurnIdx));
+            }
+            var activeRktP = rocketarooState.players[rocketarooState.currentTurnIdx];
+            if (activeRktP && typeof activeRktP.lives === "number") {
+              rocketarooState.lives = activeRktP.lives;
+            } else if (typeof ts.rocketarooLives === "number") {
+              rocketarooState.lives = ts.rocketarooLives;
+            }
+            if (prevRktTurn !== rocketarooState.currentTurnIdx && typeof initRocketarooLevelData === "function") {
+              rocketarooState.turnScore = 0;
+              initRocketarooLevelData(activeRktP ? (activeRktP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : 1));
+            }
+            if (typeof ts.rocketarooScore === "number") rocketarooState.turnScore = ts.rocketarooScore;
+            if (typeof bindRocketarooInput === "function") bindRocketarooInput();
+            if (typeof startRocketarooLoop === "function") startRocketarooLoop();
+            if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
+            if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
+            if (prevRktTurn !== rocketarooState.currentTurnIdx && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
+              openUniversalPassPlayModal("rocketaroo");
             }
             if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           }
