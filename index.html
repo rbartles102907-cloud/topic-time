@@ -8215,12 +8215,41 @@
       width: 68px !important;
       height: 68px !important;
     }
-    html.vp-droparoo-active main {
+    html.vp-droparoo-active main,
+    html.vp-rocketaroo-active main {
       padding-bottom: 2px !important;
     }
-    html.vp-droparoo-active footer {
+    html.vp-droparoo-active footer,
+    html.vp-rocketaroo-active footer {
       margin-top: 2px !important;
       padding-top: 4px !important;
+    }
+    html.vp-rocketaroo-active #single-card-bomb-timer {
+      display: none !important;
+    }
+    .rocketaroo-ctrl-tall {
+      min-height: 82px;
+      height: 82px;
+    }
+    @media (max-width: 767px) {
+      .rocketaroo-ctrl-tall {
+        min-height: 96px;
+        height: 96px;
+      }
+      #rocketaroo-joystick-knob {
+        width: 52px !important;
+        height: 52px !important;
+      }
+    }
+    html.vp-mobile-landscape .rocketaroo-ctrl-tall {
+      min-height: 54px;
+      height: 54px;
+    }
+    html.vp-mobile-landscape #rocketaroo-canvas {
+      max-height: 180px;
+      width: auto;
+      max-width: 100%;
+      margin: 0 auto;
     }
     .ballaroo-card-frame {
       max-width: 100%;
@@ -9949,6 +9978,10 @@
           <span>🏃</span>
           <span>Droparoo!</span>
         </button>
+        <button id="tut-track-rocketaroo" onclick="setTutorialStep(28)" class="btn-3d-metallic-slate py-1.5 px-2.5 rounded-xl text-[11px] font-black flex items-center gap-1 cursor-pointer select-none shrink-0 opacity-85">
+          <span>🚀</span>
+          <span>Rocketaroo!</span>
+        </button>
       </div>
 
       <!-- 1, 2, 3 Step Content -->
@@ -10567,6 +10600,41 @@
             </div>
           </div>
 
+          <!-- Card: Rocketaroo! (Alphabetical between Rickaroo & Spinaroo!) -->
+          <div id="game-mode-rocketaroo-toggle" role="switch" aria-checked="false" aria-label="Rocketaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('rocketaroo')" onkeydown="handleSetupCardKeydown(event, 'rocketaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
+            <div class="setup-game-card-inner">
+              <div class="setup-game-card-face setup-game-card-front setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-lg">
+                <div class="w-full flex items-center justify-center shrink-0 pt-0.5">
+                  <span class="setup-card-3d-title">Rocketaroo!</span>
+                </div>
+                <div id="setup-card-parade-rocketaroo" class="setup-card-parade-window w-full" aria-hidden="true"></div>
+                <div class="setup-card-flip-cta">
+                  <span class="setup-card-flip-cta-label"><i class="fa-solid fa-repeat"></i> Flip for Details</span>
+                </div>
+                <button type="button" id="setup-card-activate-front-rocketaroo" onclick="event.stopPropagation(); activateSetupGameCard('rocketaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+              <div class="setup-game-card-face setup-game-card-back setup-game-card-surface p-2.5 flex flex-col justify-between gap-1.5 text-white shadow-xl">
+                <div class="w-full flex items-center justify-between gap-1 shrink-0">
+                  <span class="setup-card-back-flip-label text-[8.5px] font-extrabold uppercase tracking-wider text-cyan-200/80"><i class="fa-solid fa-repeat mr-0.5"></i> Flip</span>
+                  <span id="rocketaroo-mode-status-badge" class="text-[9px] font-black px-1.5 py-0.5 rounded-full bg-slate-950/55 border border-white/25 text-slate-200 uppercase tracking-wider">Off</span>
+                </div>
+                <div class="w-full flex items-center justify-center shrink-0">
+                  <span class="setup-card-3d-title">Rocketaroo!</span>
+                </div>
+                <div class="setup-card-summary-box">
+                  <p id="setup-card-summary-rocketaroo" class="text-[10.5px] font-bold text-white leading-tight">
+                    3D/4D Galaxy Space Blaster! Pilot your character in a rounded rocketship, blast walls &amp; bombs, recharge at towers, and defeat Alienaroo across 99 levels!
+                  </p>
+                </div>
+                <button type="button" id="setup-card-activate-back-rocketaroo" onclick="event.stopPropagation(); activateSetupGameCard('rocketaroo');" class="setup-card-activate-btn">
+                  <i class="fa-solid fa-play"></i> Play Game
+                </button>
+              </div>
+            </div>
+          </div>
+
           <!-- Card: Spinaroo! (Alphabetical between Rickaroo & Topicaroo) -->
           <div id="game-mode-spinaroo-toggle" role="switch" aria-checked="false" aria-label="Spinaroo! game card: Flip for Details" tabindex="0" onclick="toggleSetupGameCardFlip('spinaroo')" onkeydown="handleSetupCardKeydown(event, 'spinaroo')" class="setup-game-card-perspective w-full text-left cursor-pointer select-none focus:outline-none">
             <div class="setup-game-card-inner">
@@ -11136,6 +11204,34 @@
       <button type="button" onclick="dismissPuzzlarooLandscapeTip()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
         <i class="fa-solid fa-check"></i>
         <span id="puzzlaroo-landscape-dismiss-label">Got It, Play Anyway</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Rocketaroo Mobile Portrait Orientation Suggestion Modal (Recommends Landscape Mode) -->
+  <div id="rocketaroo-portrait-modal" class="hidden fixed inset-0 z-[58] flex items-center justify-center p-3 sm:p-4">
+    <div onclick="dismissRocketarooPortraitTip()" class="absolute inset-0 bg-slate-950/80 backdrop-blur-md cursor-pointer"></div>
+    <div class="relative w-full max-w-sm bg-gradient-to-b from-indigo-950 via-slate-900 to-purple-950 border-2 border-cyan-400/85 rounded-3xl p-5 shadow-[0_0_45px_rgba(56,189,248,0.45)] z-10 text-center text-white space-y-3.5 max-h-[90dvh] overflow-y-auto custom-scroll">
+      <button type="button" onclick="dismissRocketarooPortraitTip()" aria-label="Dismiss rotate suggestion" class="absolute top-3 right-3 w-8 h-8 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-cyan-300/40 text-cyan-200 flex items-center justify-center text-sm font-bold cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 text-white flex items-center justify-center text-3xl shadow-lg border-2 border-white">
+        <i class="fa-solid fa-mobile-screen-button mazaroo-rotate-phone-icon"></i>
+      </div>
+      <div class="space-y-1">
+        <span id="rocketaroo-portrait-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-400/20 border border-cyan-300/60 text-cyan-200 text-[10px] font-black uppercase tracking-widest">
+          🚀 Rocketaroo! Pro Tip
+        </span>
+        <h3 id="rocketaroo-portrait-heading" class="text-lg font-black tracking-tight text-white leading-tight">
+          Turn Your Phone Sideways!
+        </h3>
+      </div>
+      <p id="rocketaroo-portrait-body" class="text-xs sm:text-sm font-semibold text-cyan-100/95 leading-snug">
+        Rocketaroo! gives you the full wide galaxy flight deck, joystick + blaster controls, and Alienaroo boss arena in <strong>Landscape Mode</strong>!
+      </p>
+      <button type="button" onclick="dismissRocketarooPortraitTip()" class="btn-3d-metallic-emerald w-full min-h-[46px] px-4 py-2.5 rounded-xl font-black text-sm flex items-center justify-center gap-2 cursor-pointer select-none touch-manipulation">
+        <i class="fa-solid fa-check"></i>
+        <span id="rocketaroo-portrait-dismiss-label">Got It, Play Anyway</span>
       </button>
     </div>
   </div>
@@ -13333,11 +13429,15 @@
     }
 
     function isBallarooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.ballarooMode && !gameState.droparooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.ballarooMode && !gameState.droparooMode && !gameState.rocketarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function isDroparooActive() {
-      return Boolean(!gameState.rickarooMode && gameState.droparooMode && !gameState.ballarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+      return Boolean(!gameState.rickarooMode && gameState.droparooMode && !gameState.rocketarooMode && !gameState.ballarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
+    }
+
+    function isRocketarooActive() {
+      return Boolean(!gameState.rickarooMode && gameState.rocketarooMode && !gameState.droparooMode && !gameState.ballarooMode && !gameState.spinarooMode && !gameState.baskarooMode && !gameState.knockarooMode && !gameState.puzzlarooMode && !gameState.mazarooMode && !gameState.bouncarooMode && !gameState.truearooMode && !isLingoModeActive());
     }
 
     function saveGameState() {
@@ -14137,6 +14237,7 @@
         cardSummaryBaskaroo: "3D Stadium Mini-Golf Basketball! Suit up in your team jersey, beat the shot clock & bank shots off wild obstacles to sink the 3D backboard points!",
         cardSummaryBallaroo: "3D Neon Arcade Pinball! Pull the bottom plunger LEFT to launch through the curved loop, fire Flaming Flippers, nudge carefully without TILT & rack up combos!",
         cardSummaryDroparoo: "3D/4D Card-Drop Dash! Run across timed falling cards, dodge fire & bombs, stomp Stacy, grab boost drinks & break the California house bars to rescue your crew across 100 rounds!",
+        cardSummaryRocketaroo: "3D/4D Galaxy Space Blaster! Pilot your character in a rounded rocketship, blast walls & bombs, recharge at towers, and defeat Alienaroo across 99 levels!",
         cardSummarySpinaroo: "4x4 Spinning Silver Frame! Pick a category card on metal pins, answer Yes/No, True/False, or Multiple Choice, and claim 4 in a row (or Zigzag Grand Champion)!",
         cardSummaryBouncaroo: "Slide across the top rail, line up an opening, hit DROP and bounce off anime bombs! Steer with the joystick & press Space to SHAKE!",
         cardSummaryPuzzlaroo: "Shatter Cards into Six 3D Photo Pieces! Drag and spin every piece into place before time runs out!",
@@ -14286,6 +14387,7 @@
         univPassPrevKnockTrapFmt: "💣 {name} hit Clockomizer! (0 {unit})",
         univPassInstrBallaroo: "Pull the bottom spring left & release to launch, then use the flaming flippers to rack up combos before the timer ends!",
         univPassInstrDroparoo: "Jump off the Start platform to race across falling 3D cards, stomp Stacy, grab boost drinks & break the house bars to save your crew!",
+        univPassInstrRocketaroo: "Steer your 3D rocketship with the joystick, blast blocks & bombs, recharge lasers at towers, and defeat Alienaroo for an Extra Player Bonus!",
         univPassInstrBaskaroo: "Pull back on the ball, aim for the 3D backboard & release before the Shot Clock expires!",
         univPassInstrSpinaroo: "Pick a category card on the 4x4 silver frame, spin it open & answer to claim 4 in a row!",
         univPassInstrTruearoo: "Read the arena question and step onto the green TRUE or red FALSE trapeze!",
@@ -19925,6 +20027,7 @@
       if (isBaskarooActive()) return "baskaroo";
       if (typeof isBallarooActive === "function" && isBallarooActive()) return "ballaroo";
       if (typeof isDroparooActive === "function" && isDroparooActive()) return "droparoo";
+      if (typeof isRocketarooActive === "function" && isRocketarooActive()) return "rocketaroo";
       if (typeof isSpinarooActive === "function" && isSpinarooActive()) return "spinaroo";
       if (isPuzzlarooActive()) return "puzzlaroo";
       if (isLingoModeActive()) return "lingo";
@@ -20325,6 +20428,7 @@
       mazaroo: "game-mode-mazaroo-toggle",
       puzzlaroo: "game-mode-puzzlaroo-toggle",
       rickaroo: "game-mode-rickaroo-toggle",
+      rocketaroo: "game-mode-rocketaroo-toggle",
       spinaroo: "game-mode-spinaroo-toggle",
       topicaroo: "game-mode-topicaroo-toggle",
       truearoo: "game-mode-truearoo-toggle"
@@ -20360,6 +20464,7 @@
       mazaroo: "assets/mazaroo-preview.png",
       puzzlaroo: "assets/puzzlaroo-preview.jpg",
       rickaroo: "assets/rickaroo-preview.jpg",
+      rocketaroo: "assets/rocketaroo-preview.jpg",
       spinaroo: "assets/spinaroo-preview.jpg",
       topicaroo: "assets/topicaroo-preview.jpg",
       truearoo: "assets/truearoo-preview.jpg"
@@ -20369,7 +20474,7 @@
       var kLower = String(key || "").toLowerCase();
       var previewImg = SETUP_CARD_PREVIEW_IMAGES[kLower];
       if (previewImg) {
-        var fitMode = (kLower === "truearoo" || kLower === "baskaroo" || kLower === "mazaroo") ? "contain" : "cover";
+        var fitMode = (kLower === "truearoo" || kLower === "baskaroo" || kLower === "mazaroo" || kLower === "rocketaroo") ? "contain" : "cover";
         return (
           '<div class="mini-prev-stage" style="padding:0;overflow:hidden;background:#090d1a;border:1.5px solid #38bdf8;display:flex;align-items:center;justify-content:center;">' +
             '<img src="' + escapeHtml(previewImg) + '" alt="' + escapeHtml(kLower) + ' preview" style="width:100%;height:100%;object-fit:' + fitMode + ';object-position:center;display:block;border-radius:6px;" />' +
@@ -20449,6 +20554,17 @@
           '</g>';
         }
         return pHtml + '</svg>';
+      }
+      if (k === "rocketaroo") {
+        return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+          '<defs><linearGradient id="wmRocketaroo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#c084fc"/><stop offset="100%" stop-color="#fde047"/></linearGradient></defs>' +
+          '<rect x="6" y="7" width="228" height="40" rx="11" fill="#090d22" stroke="#38bdf8" stroke-width="2.2"/>' +
+          '<ellipse cx="32" cy="27" rx="15" ry="7.5" fill="#e2e8f0" stroke="#38bdf8" stroke-width="1.5"/>' +
+          '<path d="M12 24 L20 27 L12 30 Z" fill="#f97316"/>' +
+          '<circle cx="33" cy="26" r="4" fill="#38bdf8" stroke="#ffffff" stroke-width="1.1"/>' +
+          '<line x1="49" y1="27" x2="62" y2="27" stroke="#f43f5e" stroke-width="3" stroke-linecap="round"/>' +
+          '<text x="148" y="34" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="18.5" letter-spacing="0.8" fill="url(#wmRocketaroo)" stroke="#020617" stroke-width="1.3" paint-order="stroke">ROCKETAROO!</text>' +
+        '</svg>';
       }
       if (k === "ballaroo") {
         return '<svg viewBox="0 0 240 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -20766,7 +20882,7 @@
       }, 7100);
     }
 
-    var HUB_CAROUSEL_KEYS = ["ballaroo", "baskaroo", "bouncaroo", "droparoo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "spinaroo", "topicaroo", "truearoo"];
+    var HUB_CAROUSEL_KEYS = ["ballaroo", "baskaroo", "bouncaroo", "droparoo", "knockaroo", "lingo", "mazaroo", "puzzlaroo", "rickaroo", "rocketaroo", "spinaroo", "topicaroo", "truearoo"];
     var hubCarouselIdx = 7;
 
     function centerHubCarouselOnKey(key) {
@@ -21127,6 +21243,7 @@
         { key: "mazaroo", id: "game-mode-mazaroo-toggle", badgeId: "mazaroo-mode-status-badge", name: "Mazaroo!", summaryKey: "cardSummaryMazaroo" },
         { key: "puzzlaroo", id: "game-mode-puzzlaroo-toggle", badgeId: "puzzlaroo-mode-status-badge", name: "Puzzlaroo!", summaryKey: "cardSummaryPuzzlaroo" },
         { key: "rickaroo", id: "game-mode-rickaroo-toggle", badgeId: "rickaroo-mode-status-badge", name: "Rickaroo", summaryKey: "cardSummaryRickaroo" },
+        { key: "rocketaroo", id: "game-mode-rocketaroo-toggle", badgeId: "rocketaroo-mode-status-badge", name: "Rocketaroo!", summaryKey: "cardSummaryRocketaroo" },
         { key: "spinaroo", id: "game-mode-spinaroo-toggle", badgeId: "spinaroo-mode-status-badge", name: "Spinaroo!", summaryKey: "cardSummarySpinaroo" },
         { key: "topicaroo", id: "game-mode-topicaroo-toggle", badgeId: "topicaroo-mode-status-badge", name: "Topicaroo", summaryKey: "cardSummaryTopicaroo" },
         { key: "truearoo", id: "game-mode-truearoo-toggle", badgeId: "truearoo-mode-status-badge", name: "Truearoo!", summaryKey: "cardSummaryTruearoo" }
@@ -21354,6 +21471,7 @@
         "ballaroo-portrait-modal",
         "ballaroo-chill-over-modal",
         "droparoo-portrait-modal",
+        "rocketaroo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
         "ballaroo-board-modal",
@@ -21436,6 +21554,25 @@
         fixedLingoPts: false,
         tutorialStepGame: 22,
         tutorialStepChill: 22
+      },
+      rocketaroo: {
+        key: "rocketaroo",
+        name: "Rocketaroo!",
+        icon: "🚀",
+        themeClass: "detail-theme-baskaroo",
+        badgeGrad: "linear-gradient(135deg, #06b6d4 0%, #6366f1 55%, #ec4899 100%)",
+        bannerSpeech: "🚀 Rocketaroo! \u2022 Blast Alienaroo!",
+        overviewKey: "detailOverviewRocketaroo",
+        overview: "3D/4D Galaxy Space Blaster! Pilot your character in a rounded rocketship, blast walls & bombs, recharge lasers at towers, and defeat Alienaroo across 99 levels!",
+        hasChillMode: true,
+        hasQpr: false,
+        hasCardCount: false,
+        hasPresetsCats: false,
+        hasLingoLangs: false,
+        hasMazarooTilt: false,
+        fixedLingoPts: false,
+        tutorialStepGame: 28,
+        tutorialStepChill: 28
       },
       topicaroo: {
         key: "topicaroo",
@@ -22070,6 +22207,7 @@
         if (typeof updateTruearooPortraitTipUI === "function") updateTruearooPortraitTipUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
         if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
+      if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
         if (typeof updatePuzzlarooLandscapeTipUI === "function") updatePuzzlarooLandscapeTipUI();
       }
     }
@@ -22192,6 +22330,7 @@
       gameState.baskarooMode = (key === "baskaroo");
       gameState.ballarooMode = (key === "ballaroo");
       gameState.droparooMode = (key === "droparoo");
+      gameState.rocketarooMode = (key === "rocketaroo");
       gameState.spinarooMode = (key === "spinaroo");
       gameState.spinarooPattern = (detailDraft.spinarooPattern === "zigzag") ? "zigzag" : "row4";
       lingoState.enabled = (key === "lingo");
@@ -22287,6 +22426,11 @@
       } else {
         if (typeof baskarooPortraitTipDismissed !== "undefined") baskarooPortraitTipDismissed = false;
       }
+      if (key !== "rocketaroo") {
+        if (typeof stopRocketarooLoop === "function") stopRocketarooLoop();
+      } else {
+        if (typeof rocketarooPortraitTipDismissed !== "undefined") rocketarooPortraitTipDismissed = false;
+      }
 
       if (gameState.enabled && sessionScores.length === 0) {
         sessionScores.push({ name: "Player 1", points: 0, characterIdx: 0 });
@@ -22372,6 +22516,13 @@
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
         if (typeof initDroparooRound === "function") initDroparooRound(true);
+      } else if (typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        cardCountView = 1;
+        resetBombTimer(false);
+        cardPointValues[0] = pickRandomCardPoints();
+        gameState.pointsPerRound = cardPointValues[0];
+        cardRevealedStates[0] = true;
+        if (typeof initRocketarooRound === "function") initRocketarooRound(true);
       } else if (bkActive) {
         cardCountView = 1;
         resetBombTimer(false);
@@ -23093,6 +23244,7 @@
       var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
       var rangeLabel = lingoOn ? "10 - 100" : formatPointsRangeText();
 
       if (rickActive) {
@@ -23133,46 +23285,50 @@
           countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
         }
       } else if (gameState.enabled) {
-        var deckPrefix = drActive ? "🏃 DROPAROO!" : (blActive ? "🕹️ BALLAROO!" : (spActive ? "🪩 SPINAROO!" : (bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"))))))));
+        var deckPrefix = rktActive ? "🚀 ROCKETAROO!" : (drActive ? "🏃 DROPAROO!" : (blActive ? "🕹️ BALLAROO!" : (spActive ? "🪩 SPINAROO!" : (bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO")))))))));
         modeTagEl.innerText = deckPrefix + " • " + t("plaqueGameModeUpper");
-        modeTagEl.className = (pActive || mActive || bActive || tActive || bkActive || spActive || blActive || drActive)
+        modeTagEl.className = (pActive || mActive || bActive || tActive || bkActive || spActive || blActive || drActive || rktActive)
           ? "px-2 py-0.5 rounded-md bg-amber-400/20 border border-amber-300/60 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap"
           : "px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = drActive
-            ? "RESCUE DASH"
-            : (blActive
-                ? "NEON PINBALL"
-                : (spActive
-                    ? "4-IN-A-ROW TRIVIA"
-                    : (bkActive
-                        ? ("+" + Number(gameState.pointsPerRound || 5000).toLocaleString() + " " + t("ptsSuffix"))
-                        : (tActive
-                            ? ((Number(gameState.truearooRoundPot) || 20000).toLocaleString() + " " + t("ptsSuffix") + " POT")
-                            : (bActive
-                                ? "BOMB PINBALL"
-                                : (gameState.roundStarted
-                                    ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
-                                    : (rangeLabel + " " + t("ptsSuffix"))))))));
+          ptsTagEl.innerText = rktActive
+            ? "GALAXY BLASTER"
+            : (drActive
+                ? "RESCUE DASH"
+                : (blActive
+                    ? "NEON PINBALL"
+                    : (spActive
+                        ? "4-IN-A-ROW TRIVIA"
+                        : (bkActive
+                            ? ("+" + Number(gameState.pointsPerRound || 5000).toLocaleString() + " " + t("ptsSuffix"))
+                            : (tActive
+                                ? ((Number(gameState.truearooRoundPot) || 20000).toLocaleString() + " " + t("ptsSuffix") + " POT")
+                                : (bActive
+                                    ? "BOMB PINBALL"
+                                    : (gameState.roundStarted
+                                        ? ("+" + Number(gameState.pointsPerRound).toLocaleString() + " " + t("ptsSuffix"))
+                                        : (rangeLabel + " " + t("ptsSuffix")))))))));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/50 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = drActive
-          ? "DROPAROO! RESCUE"
-          : (blActive
-              ? "NEON ARCADE PINBALL"
-              : (spActive
-                  ? "4x4 SPIN GRID"
-                  : (bkActive
-                      ? "STADIUM BANK-SHOT"
-                      : (tActive
-                          ? "TRAPEZE ARENA"
-                          : (bActive
-                              ? "ANIME ARCADE DROP"
-                              : (mActive
-                                  ? t("plaqueMazes")
-                                  : (pActive
-                                      ? t("plaqueSixPieces")
-                                      : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay")))))))));
+        roundTextEl.innerText = rktActive
+          ? "ROCKETAROO! SPACE"
+          : (drActive
+              ? "DROPAROO! RESCUE"
+              : (blActive
+                  ? "NEON ARCADE PINBALL"
+                  : (spActive
+                      ? "4x4 SPIN GRID"
+                      : (bkActive
+                          ? "STADIUM BANK-SHOT"
+                          : (tActive
+                              ? "TRAPEZE ARENA"
+                              : (bActive
+                                  ? "ANIME ARCADE DROP"
+                                  : (mActive
+                                      ? t("plaqueMazes")
+                                      : (pActive
+                                          ? t("plaqueSixPieces")
+                                          : (cardCountView === 1 ? t("plaqueOneCardInPlay") : t("plaqueFourCardsInPlay"))))))))));
         roundTextEl.className = "flashy-3d-gold-title text-lg sm:text-xl leading-none truncate";
         if (countKickerEl) {
           countKickerEl.innerText = (gameState.currentRound >= gameState.totalRounds) ? t("plaqueFinalRoundUpper") : t("plaqueGameRoundUpper");
@@ -23182,18 +23338,18 @@
           countTextEl.className = "flashy-3d-cyan-count text-lg sm:text-xl md:text-2xl leading-none whitespace-nowrap";
         }
       } else {
-        var partyDeckPrefix = drActive ? "🏃 DROPAROO!" : (blActive ? "🕹️ BALLAROO!" : (spActive ? "🪩 SPINAROO!" : (bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO"))))))));
+        var partyDeckPrefix = rktActive ? "🚀 ROCKETAROO!" : (drActive ? "🏃 DROPAROO!" : (blActive ? "🕹️ BALLAROO!" : (spActive ? "🪩 SPINAROO!" : (bkActive ? "🏀 BASKAROO" : (tActive ? "🎪 TRUEAROO" : (bActive ? "🕹️ BOUNCAROO" : (mActive ? "🏺 MAZAROO" : (pActive ? "🧩 PUZZLAROO" : (lingoOn ? "🗣️ LANGAFUN" : "💬 TOPICAROO")))))))));
         modeTagEl.innerText = partyDeckPrefix + " • " + t("plaqueChillModeUpper");
         modeTagEl.className = "px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-amber-200 whitespace-nowrap";
         if (ptsTagEl) {
-          ptsTagEl.innerText = drActive ? "100 ROUNDS" : (blActive ? "NEON PINBALL" : (spActive ? "4-IN-A-ROW TRIVIA" : (bkActive ? "MINI-GOLF HOOPS" : (tActive ? "TRUE OR FALSE" : (bActive ? "BOMB PINBALL" : (mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay"))))))));
+          ptsTagEl.innerText = rktActive ? "99 GALAXIES" : (drActive ? "100 ROUNDS" : (blActive ? "NEON PINBALL" : (spActive ? "4-IN-A-ROW TRIVIA" : (bkActive ? "MINI-GOLF HOOPS" : (tActive ? "TRUE OR FALSE" : (bActive ? "BOMB PINBALL" : (mActive ? t("plaqueSteelBall") : (pActive ? t("plaqueSixBoom") : t("plaqueFreePlay")))))))));
           ptsTagEl.className = "px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/40 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap";
         }
-        roundTextEl.innerText = drActive ? ("DROPAROO! " + t("partyMode").toUpperCase()) : (blActive ? ("BALLAROO! " + t("partyMode").toUpperCase()) : (spActive ? ("SPINAROO! " + t("partyMode").toUpperCase()) : (bkActive ? ("BASKAROO " + t("partyMode").toUpperCase()) : (tActive ? ("TRUEAROO " + t("partyMode").toUpperCase()) : (bActive ? ("BOUNCAROO " + t("partyMode").toUpperCase()) : (mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper"))))))));
+        roundTextEl.innerText = rktActive ? ("ROCKETAROO! " + t("partyMode").toUpperCase()) : (drActive ? ("DROPAROO! " + t("partyMode").toUpperCase()) : (blActive ? ("BALLAROO! " + t("partyMode").toUpperCase()) : (spActive ? ("SPINAROO! " + t("partyMode").toUpperCase()) : (bkActive ? ("BASKAROO " + t("partyMode").toUpperCase()) : (tActive ? ("TRUEAROO " + t("partyMode").toUpperCase()) : (bActive ? ("BOUNCAROO " + t("partyMode").toUpperCase()) : (mActive ? ("MAZAROO " + t("partyMode").toUpperCase()) : (pActive ? ("PUZZLAROO " + t("partyMode").toUpperCase()) : t("plaqueChillModeUpper")))))))));
         roundTextEl.className = "flashy-3d-gold-title text-2xl sm:text-[26px] leading-none truncate";
-        if (countKickerEl) countKickerEl.innerText = drActive ? "RESCUE DASH" : (blActive ? "ARCADE TABLE" : (spActive ? "4x4 SILVER GRID" : (bkActive ? "STADIUM COURT" : (tActive ? "TRAPEZE ARENA" : (bActive ? "ANIME ARCADE" : (mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay"))))))));
+        if (countKickerEl) countKickerEl.innerText = rktActive ? "GALAXY BLASTER" : (drActive ? "RESCUE DASH" : (blActive ? "ARCADE TABLE" : (spActive ? "4x4 SILVER GRID" : (bkActive ? "STADIUM COURT" : (tActive ? "TRAPEZE ARENA" : (bActive ? "ANIME ARCADE" : (mActive ? t("plaqueMazes") : (pActive ? t("plaqueSixPieces") : t("plaqueCardsInPlay")))))))));
         if (countTextEl) {
-          countTextEl.innerText = drActive ? "JUMP & RESCUE" : (blActive ? "3 BALLS" : (spActive ? "SPIN & CLAIM" : (bActive ? "JOYSTICK + SHAKE" : (mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards"))))));
+          countTextEl.innerText = rktActive ? "BLAST ALIENAROO" : (drActive ? "JUMP & RESCUE" : (blActive ? "3 BALLS" : (spActive ? "SPIN & CLAIM" : (bActive ? "JOYSTICK + SHAKE" : (mActive ? t("plaqueTiltCard") : (cardCountView === 1 ? t("plaqueOneCard") : t("plaqueFourCards")))))));
           countTextEl.className = "flashy-3d-cyan-count text-xl sm:text-2xl leading-none whitespace-nowrap";
         }
       }
@@ -23578,6 +23734,7 @@
       var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
       var lingoOn = isLingoModeActive();
       var activeRangeStr = lingoOn ? "10 - 100" : formatPointsRangeText();
       var gmRangeText = document.getElementById("gm-points-range-text");
@@ -23644,7 +23801,7 @@
         }
         if (endRoundBtn) endRoundBtn.classList.remove("hidden");
         if (fourCardBar) {
-          if (!kActive && !mActive && !bActive && !spActive && !blActive && !drActive && cardCountView === 4) fourCardBar.classList.remove("hidden");
+          if (!kActive && !mActive && !bActive && !spActive && !blActive && !drActive && !rktActive && cardCountView === 4) fourCardBar.classList.remove("hidden");
           else fourCardBar.classList.add("hidden");
         }
         if (knockarooBanner) {
@@ -27920,6 +28077,7 @@
       var map = {
         ballaroo: { emoji: "🕹️", name: "Ballaroo!", instrKey: "univPassInstrBallaroo" },
         droparoo: { emoji: "🏃", name: "Droparoo!", instrKey: "univPassInstrDroparoo" },
+        rocketaroo: { emoji: "🚀", name: "Rocketaroo!", instrKey: "univPassInstrRocketaroo" },
         baskaroo: { emoji: "🏀", name: "Baskaroo!", instrKey: "univPassInstrBaskaroo" },
         spinaroo: { emoji: "🪩", name: "Spinaroo!", instrKey: "univPassInstrSpinaroo" },
         truearoo: { emoji: "🎪", name: "Truearoo!", instrKey: "univPassInstrTruearoo" },
@@ -28093,6 +28251,7 @@
         if (typeof updateBallarooHudUI === "function") updateBallarooHudUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
         if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
+      if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
         if (typeof triggerBallarooCardFlip === "function") triggerBallarooCardFlip();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("ballarooTurnReady");
       } else if (k === "baskaroo" && typeof isBaskarooActive === "function" && isBaskarooActive()) {
@@ -28122,6 +28281,7 @@
         if (typeof startDroparooLoop === "function") startDroparooLoop();
         if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
         if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
+      if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
         if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooTurnReady");
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
@@ -37352,6 +37512,1421 @@
     function dismissDroparooPortraitTip() {
       droparooPortraitTipDismissed = true;
       updateDroparooPortraitTipUI();
+    }
+
+    // =========================================================================
+    // ROCKETAROO! (3D/4D Galaxy Space Blaster • 99 Levels • Alienaroo Boss)
+    // =========================================================================
+    var ROCKETAROO_CW = 760;
+    var ROCKETAROO_CH = 360;
+    var ROCKETAROO_GALAXIES = [
+      { id: "orion", name: "Orion Nebula", bgTop: "#06081a", bgBot: "#1e1040", nebA: "rgba(139,92,246,0.28)", nebB: "rgba(56,189,248,0.22)", planetCol: "#7c3aed", ringCol: "#38bdf8", groundCol: "#1e1b4b", ridgeCol: "#6366f1" },
+      { id: "supernova", name: "Supernova Rift", bgTop: "#140610", bgBot: "#3b0a1e", nebA: "rgba(244,63,94,0.28)", nebB: "rgba(251,146,60,0.22)", planetCol: "#e11d48", ringCol: "#fbbf24", groundCol: "#3b0712", ridgeCol: "#f43f5e" },
+      { id: "wormhole", name: "Emerald Wormhole", bgTop: "#041214", bgBot: "#08332c", nebA: "rgba(16,185,129,0.28)", nebB: "rgba(34,211,238,0.22)", planetCol: "#059669", ringCol: "#a7f3d0", groundCol: "#052e2b", ridgeCol: "#10b981" },
+      { id: "solar", name: "Solar Flare", bgTop: "#180d03", bgBot: "#451a03", nebA: "rgba(245,158,11,0.30)", nebB: "rgba(239,68,68,0.22)", planetCol: "#d97706", ringCol: "#fde047", groundCol: "#451a03", ridgeCol: "#f59e0b" },
+      { id: "quasar", name: "Deep Quasar", bgTop: "#040814", bgBot: "#0f2042", nebA: "rgba(59,130,246,0.28)", nebB: "rgba(168,85,247,0.22)", planetCol: "#2563eb", ringCol: "#7dd3fc", groundCol: "#0f172a", ridgeCol: "#38bdf8" },
+      { id: "aurora", name: "Cosmic Aurora", bgTop: "#08121c", bgBot: "#1f1238", nebA: "rgba(45,212,191,0.26)", nebB: "rgba(236,72,153,0.24)", planetCol: "#0d9488", ringCol: "#f472b6", groundCol: "#131c31", ridgeCol: "#2dd4bf" }
+    ];
+
+    var rocketarooState = {
+      players: [],
+      currentTurnIdx: 0,
+      chillRound: 1,
+      lives: 3,
+      phase: "ready",
+      score: 0,
+      turnScore: 0,
+      distance: 0,
+      levelDist: 1600,
+      laserCharge: 100,
+      fireCooldown: 0,
+      invulnTimer: 0,
+      laserMode: "normal",
+      laserModeTimer: 0,
+      shieldTimer: 0,
+      ship: { x: 96, y: 175, vx: 0, vy: 0, tilt: 0 },
+      lasers: [],
+      enemyShots: [],
+      obstacles: [],
+      towers: [],
+      pickups: [],
+      particles: [],
+      stars: [],
+      comets: [],
+      bgShips: [],
+      moonRocks: [],
+      floatingMsgs: [],
+      finishGate: null,
+      boss: null,
+      bossKills: 0,
+      spawnCursor: 260,
+      keys: { up: false, down: false, left: false, right: false, fire: false },
+      joystickActive: false,
+      joystickX: 0,
+      joystickY: 0,
+      joystickRightHanded: (function() { try { return localStorage.getItem("nellieb_rocketaroo_right") === "1"; } catch (e) { return false; } })(),
+      inputBound: false,
+      rafId: null,
+      lastTs: 0,
+      galaxy: ROCKETAROO_GALAXIES[0],
+      celebrateTimer: 0
+    };
+
+    var rocketarooPortraitTipDismissed = false;
+    function updateRocketarooPortraitTipUI() {
+      var modalEl = document.getElementById("rocketaroo-portrait-modal");
+      if (!modalEl) return;
+      var root = document.documentElement;
+      var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
+      var isPortraitMobile = Boolean(root && (root.classList.contains("vp-mobile-portrait") || (window.innerHeight > window.innerWidth && window.innerWidth <= 600)));
+      if (!isPortraitMobile) rocketarooPortraitTipDismissed = false;
+      var shouldShow = Boolean(rktActive && isPortraitMobile && !rocketarooPortraitTipDismissed && !isAnyBlockingModalOpenForMazaroo());
+      modalEl.classList.toggle("hidden", !shouldShow);
+    }
+
+    function dismissRocketarooPortraitTip() {
+      rocketarooPortraitTipDismissed = true;
+      updateRocketarooPortraitTipUI();
+    }
+
+    function playRocketarooSound(kind) {
+      if (typeof isGameSfxMuted === "function" && isGameSfxMuted("rocketaroo")) return;
+      try {
+        var ctx = ensureAudioContext();
+        if (!ctx) return;
+        if (ctx.state === "suspended" && typeof ctx.resume === "function") ctx.resume().catch(function() {});
+        var now = ctx.currentTime;
+        var o = ctx.createOscillator();
+        var g = ctx.createGain();
+        if (kind === "laser") {
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(920, now);
+          o.frequency.exponentialRampToValueAtTime(220, now + 0.11);
+          g.gain.setValueAtTime(0.06, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.13);
+        } else if (kind === "boom") {
+          o.type = "triangle";
+          o.frequency.setValueAtTime(160, now);
+          o.frequency.exponentialRampToValueAtTime(38, now + 0.24);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.26);
+        } else if (kind === "recharge") {
+          o.type = "sine";
+          o.frequency.setValueAtTime(420, now);
+          o.frequency.exponentialRampToValueAtTime(1260, now + 0.22);
+          g.gain.setValueAtTime(0.09, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.25);
+        } else if (kind === "pickup") {
+          o.type = "triangle";
+          o.frequency.setValueAtTime(660, now);
+          o.frequency.exponentialRampToValueAtTime(1320, now + 0.14);
+          g.gain.setValueAtTime(0.08, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.16);
+        } else if (kind === "hit") {
+          o.type = "sawtooth";
+          o.frequency.setValueAtTime(180, now);
+          o.frequency.linearRampToValueAtTime(70, now + 0.26);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          o.connect(g); g.connect(ctx.destination); o.start(now); o.stop(now + 0.29);
+        } else if (kind === "win") {
+          [523.25, 659.25, 783.99, 1046.5].forEach(function(freq, idx) {
+            var ow = ctx.createOscillator();
+            var gw = ctx.createGain();
+            ow.type = "triangle";
+            ow.frequency.setValueAtTime(freq, now + idx * 0.08);
+            gw.gain.setValueAtTime(0.10, now + idx * 0.08);
+            gw.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+            ow.connect(gw); gw.connect(ctx.destination);
+            ow.start(now + idx * 0.08); ow.stop(now + idx * 0.08 + 0.26);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function buildRocketarooPlayersRoster() {
+      if (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores.length > 0 && gameState.enabled) {
+        return sessionScores.map(function(s, idx) {
+          return {
+            name: String((s && s.name) || ("Player " + (idx + 1))),
+            characterIdx: Number((s && s.characterIdx) || 0),
+            outfitId: (s && s.outfitId) || "casual",
+            lives: 3,
+            score: Number((s && s.points) || 0),
+            eliminated: false
+          };
+        });
+      }
+      var p1Name = (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
+      var p1Char = (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores[0]) ? Number(sessionScores[0].characterIdx || 0) : 0;
+      return [{ name: p1Name, characterIdx: p1Char, outfitId: "casual", lives: 3, score: 0, eliminated: false }];
+    }
+
+    function initRocketarooLevelData(levelNum) {
+      var lv = Math.max(1, Math.min(99, parseInt(levelNum, 10) || 1));
+      rocketarooState.galaxy = ROCKETAROO_GALAXIES[(lv - 1) % ROCKETAROO_GALAXIES.length];
+      rocketarooState.levelDist = 1450 + Math.min(1150, lv * 28);
+      rocketarooState.distance = 0;
+      rocketarooState.laserCharge = 100;
+      rocketarooState.fireCooldown = 0;
+      rocketarooState.invulnTimer = 0.8;
+      rocketarooState.laserMode = "normal";
+      rocketarooState.laserModeTimer = 0;
+      rocketarooState.shieldTimer = 0;
+      rocketarooState.ship = { x: 96, y: 175, vx: 0, vy: 0, tilt: 0 };
+      rocketarooState.lasers = [];
+      rocketarooState.enemyShots = [];
+      rocketarooState.obstacles = [];
+      rocketarooState.towers = [];
+      rocketarooState.pickups = [];
+      rocketarooState.particles = [];
+      rocketarooState.floatingMsgs = [];
+      rocketarooState.finishGate = null;
+      rocketarooState.boss = null;
+      rocketarooState.bossKills = 0;
+      rocketarooState.celebrateTimer = 0;
+      rocketarooState.phase = "playing";
+      rocketarooState.spawnCursor = 340;
+      addRocketarooFloatingMsg("🚀 START! LEVEL " + lv, ROCKETAROO_CW * 0.42, 110, "#38bdf8");
+
+      // Seed moon rocks along the planet floor
+      rocketarooState.moonRocks = [];
+      for (var mr = 0; mr < 18; mr++) {
+        rocketarooState.moonRocks.push({
+          x: mr * 48 + Math.random() * 24,
+          r: 6 + Math.random() * 10,
+          crater: Math.random() < 0.55
+        });
+      }
+
+      // Seed parallax starfield, comets & distant alien ships
+      rocketarooState.stars = [];
+      for (var si = 0; si < 72; si++) {
+        rocketarooState.stars.push({
+          x: Math.random() * ROCKETAROO_CW,
+          y: Math.random() * (ROCKETAROO_CH - 40),
+          r: 0.7 + Math.random() * 1.9,
+          spd: 22 + Math.random() * 95,
+          tw: Math.random() * Math.PI * 2
+        });
+      }
+      rocketarooState.comets = [
+        { x: ROCKETAROO_CW * 0.75, y: 46, vx: -140, vy: 36, len: 46 },
+        { x: ROCKETAROO_CW * 1.3, y: 92, vx: -185, vy: 28, len: 58 }
+      ];
+      rocketarooState.bgShips = [
+        { x: ROCKETAROO_CW * 0.6, y: 68, spd: 32, scale: 0.75 },
+        { x: ROCKETAROO_CW * 1.15, y: 122, spd: 44, scale: 0.6 }
+      ];
+    }
+
+    function initRocketarooRound(resetAllPlayers) {
+      if (resetAllPlayers || !rocketarooState.players || rocketarooState.players.length === 0) {
+        rocketarooState.players = buildRocketarooPlayersRoster();
+        rocketarooState.currentTurnIdx = 0;
+      }
+      var curLv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
+      var pObj = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
+      rocketarooState.lives = (pObj && typeof pObj.lives === "number") ? pObj.lives : 3;
+      rocketarooState.turnScore = 0;
+      initRocketarooLevelData(curLv);
+      updateRocketarooHudUI();
+    }
+
+    function spawnRocketarooExplosion(x, y, colA, colB, count) {
+      var n = count || 14;
+      for (var i = 0; i < n; i++) {
+        var ang = Math.random() * Math.PI * 2;
+        var spd = 45 + Math.random() * 170;
+        rocketarooState.particles.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0.35 + Math.random() * 0.35,
+          maxLife: 0.7,
+          r: 2 + Math.random() * 4,
+          col: (i % 2 === 0) ? colA : colB
+        });
+      }
+    }
+
+    function fireRocketarooLaser() {
+      if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") return;
+      if (rocketarooState.fireCooldown > 0) return;
+      if (rocketarooState.laserCharge < 4) return;
+      var s = rocketarooState.ship;
+      var mode = (rocketarooState.laserModeTimer > 0) ? (rocketarooState.laserMode || "normal") : "normal";
+      rocketarooState.laserCharge = Math.max(0, rocketarooState.laserCharge - 4);
+      rocketarooState.fireCooldown = (mode === "triple") ? 0.14 : (mode === "ring" ? 0.22 : (mode === "head" ? 0.18 : 0.17));
+      if (mode === "triple") {
+        rocketarooState.lasers.push({ kind: "bolt", x: s.x + 28, y: s.y - 6, vx: 560, vy: -78, col: "#38bdf8", dmg: 1, r: 6 });
+        rocketarooState.lasers.push({ kind: "bolt", x: s.x + 32, y: s.y, vx: 580, vy: 0, col: "#fde047", dmg: 1, r: 6 });
+        rocketarooState.lasers.push({ kind: "bolt", x: s.x + 28, y: s.y + 6, vx: 560, vy: 78, col: "#f472b6", dmg: 1, r: 6 });
+      } else if (mode === "ring") {
+        rocketarooState.lasers.push({ kind: "ring", x: s.x + 30, y: s.y, vx: 470, vy: 0, col: "#22d3ee", dmg: 2, r: 16, pulse: 0 });
+      } else if (mode === "head") {
+        rocketarooState.lasers.push({ kind: "head", x: s.x + 30, y: s.y, vx: 490, vy: 0, col: "#fde047", dmg: 2, r: 13, spin: 0 });
+      } else {
+        rocketarooState.lasers.push({ kind: "bolt", x: s.x + 30, y: s.y, vx: 540, vy: 0, col: "#22d3ee", dmg: 1, r: 6 });
+      }
+      playRocketarooSound("laser");
+    }
+
+    function spawnRocketarooChunk(lv) {
+      var x = ROCKETAROO_CW + 50;
+      var r = Math.random();
+      var weaponPool = ["triple", "ring", "head"];
+      var pickKind = function() {
+        var pr = Math.random();
+        if (pr < 0.45) return "star";
+        if (pr < 0.62) return "shield";
+        return weaponPool[Math.floor(Math.random() * weaponPool.length)];
+      };
+      if (r < 0.22) {
+        var towerH = 95 + Math.random() * 105;
+        rocketarooState.towers.push({ x: x, y: ROCKETAROO_CH - 28 - towerH, h: towerH, charged: false, pulse: 0 });
+      } else if (r < 0.50) {
+        var by = 52 + Math.random() * (ROCKETAROO_CH - 150);
+        rocketarooState.obstacles.push({ kind: "block", x: x, y: by, w: 40, h: 40, hp: 1 + Math.floor(lv / 15), maxHp: 1 + Math.floor(lv / 15) });
+        if (Math.random() < 0.55) {
+          rocketarooState.pickups.push({ kind: pickKind(), x: x + 55, y: Math.max(46, Math.min(ROCKETAROO_CH - 75, by + (Math.random() < 0.5 ? -44 : 48))), r: 14 });
+        }
+      } else if (r < 0.72) {
+        var fromTop = Math.random() < 0.5;
+        var wallH = 90 + Math.random() * 70;
+        var wy = fromTop ? 26 : (ROCKETAROO_CH - 28 - wallH);
+        rocketarooState.obstacles.push({ kind: "wall", x: x, y: wy, w: 36, h: wallH, hp: 3 + Math.floor(lv / 10), maxHp: 3 + Math.floor(lv / 10) });
+      } else if (r < 0.88) {
+        var my = 56 + Math.random() * (ROCKETAROO_CH - 140);
+        rocketarooState.obstacles.push({ kind: "bomb", x: x, y: my, r: 19, hp: 1, maxHp: 1, phase: Math.random() * 6 });
+        if (Math.random() < 0.4) {
+          rocketarooState.pickups.push({ kind: pickKind(), x: x + 48, y: Math.max(46, my - 46), r: 14 });
+        }
+      } else {
+        rocketarooState.obstacles.push({ kind: "fire", x: x, y: ROCKETAROO_CH - 76, w: 48, h: 52, hp: 999, maxHp: 999 });
+        rocketarooState.pickups.push({ kind: pickKind(), x: x + 16, y: ROCKETAROO_CH - 125, r: 14 });
+      }
+    }
+
+    function addRocketarooFloatingMsg(text, x, y, col) {
+      if (!Array.isArray(rocketarooState.floatingMsgs)) rocketarooState.floatingMsgs = [];
+      rocketarooState.floatingMsgs.push({
+        text: String(text || ""),
+        x: (typeof x === "number") ? x : (ROCKETAROO_CW * 0.5),
+        y: (typeof y === "number") ? y : 120,
+        col: col || "#fde047",
+        life: 1.9,
+        maxLife: 1.9
+      });
+    }
+
+    function damageRocketarooShip() {
+      if (rocketarooState.invulnTimer > 0 || rocketarooState.shieldTimer > 0) return;
+      playRocketarooSound("hit");
+      spawnRocketarooExplosion(rocketarooState.ship.x, rocketarooState.ship.y, "#f43f5e", "#fde047", 18);
+      rocketarooState.lives = Math.max(0, (rocketarooState.lives || 1) - 1);
+      var pObj = rocketarooState.players[rocketarooState.currentTurnIdx];
+      if (pObj) pObj.lives = rocketarooState.lives;
+      var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
+
+      if (gameState.enabled && rocketarooState.players.length > 1) {
+        if (rocketarooState.lives <= 0 && pObj) pObj.eliminated = true;
+        var nextIdx = -1;
+        for (var off = 1; off <= rocketarooState.players.length; off++) {
+          var cand = (rocketarooState.currentTurnIdx + off) % rocketarooState.players.length;
+          if (!rocketarooState.players[cand].eliminated && rocketarooState.players[cand].lives > 0) {
+            nextIdx = cand;
+            break;
+          }
+        }
+        if (nextIdx >= 0 && nextIdx !== rocketarooState.currentTurnIdx) {
+          rocketarooState.currentTurnIdx = nextIdx;
+          initRocketarooRound(false);
+          if (typeof openUniversalPassPlayModal === "function") openUniversalPassPlayModal("rocketaroo");
+          return;
+        }
+        if (rocketarooState.lives <= 0) {
+          if (typeof awardRoundWinnerAndContinue === "function") {
+            awardRoundWinnerAndContinue(pObj || { name: "Player 1" }, rocketarooState.turnScore);
+            return;
+          }
+        }
+      }
+
+      if (rocketarooState.lives <= 0) {
+        rocketarooState.lives = 3;
+        if (pObj) { pObj.lives = 3; pObj.eliminated = false; }
+        initRocketarooLevelData(lv);
+        addRocketarooFloatingMsg("💥 OUT OF LIVES! BACK TO START!", ROCKETAROO_CW * 0.5, 130, "#fb7185");
+      } else {
+        initRocketarooLevelData(lv);
+        addRocketarooFloatingMsg("💥 HIT! BACK TO START (" + rocketarooState.lives + " ❤️ LEFT)", ROCKETAROO_CW * 0.5, 130, "#fde047");
+      }
+      updateRocketarooHudUI();
+    }
+
+    function stepRocketarooFrame(dt) {
+      if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss" && rocketarooState.phase !== "finish" && rocketarooState.phase !== "celebrate") return;
+      var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
+      var scrollSpd = 125 + Math.min(115, lv * 2.2);
+      var s = rocketarooState.ship;
+
+      for (var mri = 0; mri < rocketarooState.moonRocks.length; mri++) {
+        rocketarooState.moonRocks[mri].x -= scrollSpd * dt;
+        if (rocketarooState.moonRocks[mri].x < -30) rocketarooState.moonRocks[mri].x = ROCKETAROO_CW + 30;
+      }
+      for (var fmi = rocketarooState.floatingMsgs.length - 1; fmi >= 0; fmi--) {
+        var fm = rocketarooState.floatingMsgs[fmi];
+        fm.y -= 18 * dt;
+        fm.life -= dt;
+        if (fm.life <= 0) rocketarooState.floatingMsgs.splice(fmi, 1);
+      }
+
+      // Background parallax stars, comets, saucers
+      for (var si = 0; si < rocketarooState.stars.length; si++) {
+        var st = rocketarooState.stars[si];
+        st.x -= st.spd * dt;
+        st.tw += dt * 3;
+        if (st.x < -4) { st.x = ROCKETAROO_CW + 4; st.y = Math.random() * (ROCKETAROO_CH - 40); }
+      }
+      for (var ci = 0; ci < rocketarooState.comets.length; ci++) {
+        var cm = rocketarooState.comets[ci];
+        cm.x += cm.vx * dt;
+        cm.y += cm.vy * dt;
+        if (cm.x < -90 || cm.y > ROCKETAROO_CH) { cm.x = ROCKETAROO_CW + 60 + Math.random() * 240; cm.y = 18 + Math.random() * 80; }
+      }
+      for (var bi = 0; bi < rocketarooState.bgShips.length; bi++) {
+        var bs = rocketarooState.bgShips[bi];
+        bs.x -= bs.spd * dt;
+        if (bs.x < -60) { bs.x = ROCKETAROO_CW + 90; bs.y = 40 + Math.random() * 140; }
+      }
+
+      if (rocketarooState.phase === "celebrate") {
+        rocketarooState.celebrateTimer -= dt;
+        for (var pi = rocketarooState.particles.length - 1; pi >= 0; pi--) {
+          var pt = rocketarooState.particles[pi];
+          pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
+          if (pt.life <= 0) rocketarooState.particles.splice(pi, 1);
+        }
+        if (rocketarooState.celebrateTimer <= 0) {
+          if (gameState.enabled) {
+            if (typeof awardRoundWinnerAndContinue === "function") {
+              awardRoundWinnerAndContinue(rocketarooState.players[rocketarooState.currentTurnIdx] || { name: "Player 1" }, rocketarooState.turnScore);
+            } else {
+              gameState.currentRound = Math.min(99, (gameState.currentRound || 1) + 1);
+              initRocketarooRound(false);
+            }
+          } else {
+            rocketarooState.chillRound = Math.min(99, (rocketarooState.chillRound || 1) + 1);
+            initRocketarooRound(false);
+          }
+        }
+        return;
+      }
+
+      // Cooldowns & passive laser trickle
+      if (rocketarooState.fireCooldown > 0) rocketarooState.fireCooldown -= dt;
+      if (rocketarooState.invulnTimer > 0) rocketarooState.invulnTimer -= dt;
+      if (rocketarooState.laserModeTimer > 0) {
+        rocketarooState.laserModeTimer -= dt;
+        if (rocketarooState.laserModeTimer <= 0) rocketarooState.laserMode = "normal";
+      }
+      if (rocketarooState.shieldTimer > 0) rocketarooState.shieldTimer -= dt;
+      rocketarooState.laserCharge = Math.min(100, rocketarooState.laserCharge + dt * 2.2);
+
+      // Steering input (Joystick + Keyboard)
+      if (rocketarooState.phase === "portal_zoom" && rocketarooState.finishGate) {
+        var zfg = rocketarooState.finishGate;
+        zfg.pulse += dt * 8;
+        s.x += Math.max(300, (zfg.x + 14 - s.x) * 4.5) * dt;
+        s.y += (zfg.y - s.y) * Math.min(1, dt * 6);
+        s.tilt += (0 - s.tilt) * Math.min(1, dt * 10);
+        if (Math.random() < 0.75) {
+          rocketarooState.particles.push({
+            x: s.x - 24,
+            y: s.y + (Math.random() - 0.5) * 10,
+            vx: -140 - Math.random() * 80,
+            vy: (Math.random() - 0.5) * 30,
+            r: 3 + Math.random() * 3,
+            color: Math.random() < 0.5 ? "#38bdf8" : "#fde047",
+            life: 0.35
+          });
+        }
+        if (s.x >= zfg.x - 10) {
+          var bonusPts = 5000 * lv;
+          rocketarooState.turnScore += bonusPts;
+          if (rocketarooState.lives < 3) rocketarooState.lives += 1;
+          var curP = rocketarooState.players[rocketarooState.currentTurnIdx];
+          if (curP) { curP.lives = rocketarooState.lives; curP.score = (curP.score || 0) + rocketarooState.turnScore; }
+          if (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores[rocketarooState.currentTurnIdx]) {
+            sessionScores[rocketarooState.currentTurnIdx].points = (sessionScores[rocketarooState.currentTurnIdx].points || 0) + rocketarooState.turnScore;
+          }
+          playRocketarooSound("win");
+          spawnRocketarooExplosion(zfg.x, zfg.y, "#fde047", "#38bdf8", 38);
+          rocketarooState.finishGate = null;
+          rocketarooState.phase = "celebrate";
+          rocketarooState.celebrateTimer = 1.2;
+          addRocketarooFloatingMsg("🎉 LEVEL " + lv + " COMPLETE! +" + bonusPts.toLocaleString() + "!", ROCKETAROO_CW * 0.5, 115, "#34d399");
+        }
+      } else {
+        var dx = rocketarooState.joystickActive ? rocketarooState.joystickX : ((rocketarooState.keys.right ? 1 : 0) - (rocketarooState.keys.left ? 1 : 0));
+        var dy = rocketarooState.joystickActive ? rocketarooState.joystickY : ((rocketarooState.keys.down ? 1 : 0) - (rocketarooState.keys.up ? 1 : 0));
+        var shipSpd = 245;
+        s.vx = dx * shipSpd;
+        s.vy = dy * shipSpd;
+        s.x = Math.max(38, Math.min(ROCKETAROO_CW * 0.62, s.x + s.vx * dt));
+        s.y = Math.max(34, Math.min(ROCKETAROO_CH - 44, s.y + s.vy * dt));
+        s.tilt += ((dy * 0.28) - s.tilt) * Math.min(1, dt * 10);
+
+        if (rocketarooState.keys.fire) fireRocketarooLaser();
+      }
+
+      // Advance level distance & spawn Alienaroo boss at 100%
+      if (rocketarooState.phase === "playing") {
+        rocketarooState.distance += scrollSpd * dt;
+        rocketarooState.spawnCursor -= scrollSpd * dt;
+        if (rocketarooState.spawnCursor <= 0 && rocketarooState.distance < rocketarooState.levelDist - 180) {
+          spawnRocketarooChunk(lv);
+          rocketarooState.spawnCursor = Math.max(130, 240 - lv * 1.1);
+        }
+        if (rocketarooState.distance >= rocketarooState.levelDist) {
+          rocketarooState.phase = "boss";
+          rocketarooState.bossKills = 0;
+          var bossHp = 5 + lv * 2;
+          rocketarooState.boss = {
+            x: ROCKETAROO_CW - 95,
+            y: 165,
+            vy: 75 + Math.min(90, lv * 1.5),
+            hp: bossHp,
+            maxHp: bossHp,
+            wave: 1,
+            fireTimer: 1.1,
+            hitFlash: 0
+          };
+          addRocketarooFloatingMsg("⚠️ ALIENAROO INCOMING! (1/3)", ROCKETAROO_CW * 0.5, 95, "#f43f5e");
+        }
+      }
+
+      // Boss AI
+      if (rocketarooState.phase === "boss" && rocketarooState.boss) {
+        var b = rocketarooState.boss;
+        b.y += b.vy * dt;
+        if (b.y < 64) { b.y = 64; b.vy = Math.abs(b.vy); }
+        if (b.y > ROCKETAROO_CH - 80) { b.y = ROCKETAROO_CH - 80; b.vy = -Math.abs(b.vy); }
+        if (b.hitFlash > 0) b.hitFlash -= dt;
+        b.fireTimer -= dt;
+        if (b.fireTimer <= 0) {
+          b.fireTimer = Math.max(0.55, 1.55 - lv * 0.015);
+          rocketarooState.enemyShots.push({ x: b.x - 32, y: b.y, vx: -(210 + Math.min(140, lv * 2)), vy: (s.y - b.y) * 0.35 });
+          if (lv >= 5) {
+            rocketarooState.enemyShots.push({ x: b.x - 28, y: b.y - 16, vx: -(200 + Math.min(130, lv * 1.8)), vy: -48 });
+          }
+        }
+      }
+
+      // Move lasers & collisions
+      for (var li = rocketarooState.lasers.length - 1; li >= 0; li--) {
+        var lz = rocketarooState.lasers[li];
+        lz.x += lz.vx * dt;
+        lz.y += lz.vy * dt;
+        if (lz.kind === "ring") lz.pulse = (lz.pulse || 0) + dt * 10;
+        if (lz.kind === "head") lz.spin = (lz.spin || 0) + dt * 11;
+        var hit = false;
+        var lzRad = lz.r || 6;
+        var lzDmg = lz.dmg || 1;
+        // Hit Recharge Tower core -> 100% recharge!
+        for (var ti = 0; ti < rocketarooState.towers.length; ti++) {
+          var tw = rocketarooState.towers[ti];
+          if (!tw.charged && Math.abs(lz.x - (tw.x + 16)) < 22 + lzRad * 0.5 && Math.abs(lz.y - tw.y) < 22 + lzRad * 0.5) {
+            tw.charged = true;
+            rocketarooState.laserCharge = 100;
+            rocketarooState.turnScore += 250;
+            playRocketarooSound("recharge");
+            spawnRocketarooExplosion(tw.x + 16, tw.y, "#38bdf8", "#fde047", 12);
+            hit = true;
+            break;
+          }
+        }
+        // Hit Obstacles
+        if (!hit) {
+          for (var oi = rocketarooState.obstacles.length - 1; oi >= 0; oi--) {
+            var ob = rocketarooState.obstacles[oi];
+            var oHit = (ob.kind === "bomb")
+              ? (Math.hypot(lz.x - ob.x, lz.y - ob.y) < ob.r + lzRad)
+              : (lz.x + lzRad >= ob.x && lz.x - lzRad <= ob.x + ob.w && lz.y + lzRad >= ob.y && lz.y - lzRad <= ob.y + ob.h);
+            if (oHit) {
+              hit = true;
+              if (ob.kind !== "fire") {
+                ob.hp -= lzDmg;
+                spawnRocketarooExplosion(lz.x, lz.y, "#fde047", "#38bdf8", 6);
+                if (ob.hp <= 0) {
+                  var pts = (ob.kind === "bomb") ? 200 : 150;
+                  rocketarooState.turnScore += pts;
+                  playRocketarooSound("boom");
+                  spawnRocketarooExplosion(ob.x + (ob.w || 0) / 2, ob.y + (ob.h || 0) / 2, "#f97316", "#fde047", 16);
+                  rocketarooState.obstacles.splice(oi, 1);
+                }
+              }
+              break;
+            }
+          }
+        }
+        // Hit Alienaroo Boss
+        if (!hit && rocketarooState.phase === "boss" && rocketarooState.boss) {
+          var boss = rocketarooState.boss;
+          if (Math.hypot(lz.x - boss.x, lz.y - boss.y) < 38 + lzRad) {
+            hit = true;
+            boss.hp -= lzDmg;
+            boss.hitFlash = 0.12;
+            rocketarooState.turnScore += 100;
+            spawnRocketarooExplosion(lz.x, lz.y, "#a855f7", "#38bdf8", 8);
+            if (boss.hp <= 0) {
+              rocketarooState.bossKills = (rocketarooState.bossKills || 0) + 1;
+              spawnRocketarooExplosion(boss.x, boss.y, "#fde047", "#ec4899", 36);
+              if (rocketarooState.bossKills < 3) {
+                var nextWave = rocketarooState.bossKills + 1;
+                var nextHp = (5 + lv * 2) + (nextWave - 1) * 2;
+                playRocketarooSound("boom");
+                rocketarooState.turnScore += 500;
+                rocketarooState.enemyShots = [];
+                rocketarooState.boss = {
+                  x: ROCKETAROO_CW - 95,
+                  y: nextWave === 2 ? 105 : 210,
+                  vy: (75 + Math.min(90, lv * 1.5)) * (1 + (nextWave - 1) * 0.16),
+                  hp: nextHp,
+                  maxHp: nextHp,
+                  wave: nextWave,
+                  fireTimer: Math.max(0.55, 1.1 - (nextWave - 1) * 0.18),
+                  hitFlash: 0
+                };
+                var waveMsg = nextWave === 2 ? "👽 ALIENAROO RETURNS! (2/3)" : "💀 FINAL ALIENAROO! (3/3)";
+                addRocketarooFloatingMsg(waveMsg, ROCKETAROO_CW * 0.5, 95, "#f43f5e");
+              } else {
+                playRocketarooSound("win");
+                rocketarooState.boss = null;
+                rocketarooState.enemyShots = [];
+                rocketarooState.phase = "portal_zoom";
+                rocketarooState.finishGate = { x: ROCKETAROO_CW - 95, y: 170, pulse: 0 };
+                addRocketarooFloatingMsg("🌀 PORTAL OPEN! ZOOMING TO LEVEL " + Math.min(99, lv + 1) + "!", ROCKETAROO_CW * 0.5, 105, "#38bdf8");
+              }
+            }
+          }
+        }
+        if (hit || lz.x > ROCKETAROO_CW + 30) rocketarooState.lasers.splice(li, 1);
+      }
+
+      // Move Recharge Towers & Ship touch recharge
+      for (var twi = rocketarooState.towers.length - 1; twi >= 0; twi--) {
+        var twr = rocketarooState.towers[twi];
+        twr.x -= scrollSpd * dt;
+        twr.pulse += dt * 5;
+        if (!twr.charged && Math.hypot(s.x - (twr.x + 16), s.y - twr.y) < 32) {
+          twr.charged = true;
+          rocketarooState.laserCharge = 100;
+          rocketarooState.turnScore += 250;
+          playRocketarooSound("recharge");
+          spawnRocketarooExplosion(twr.x + 16, twr.y, "#38bdf8", "#fde047", 12);
+        }
+        if (twr.x < -50) rocketarooState.towers.splice(twi, 1);
+      }
+
+      // Move Pickups
+      for (var pki = rocketarooState.pickups.length - 1; pki >= 0; pki--) {
+        var pk = rocketarooState.pickups[pki];
+        pk.x -= scrollSpd * dt;
+        if (Math.hypot(s.x - pk.x, s.y - pk.y) < 30) {
+          playRocketarooSound("pickup");
+          if (pk.kind === "star") {
+            rocketarooState.turnScore += 300;
+            addRocketarooFloatingMsg("+300 ★", pk.x, pk.y - 12, "#fde047");
+          } else if (pk.kind === "triple") {
+            rocketarooState.laserMode = "triple";
+            rocketarooState.laserModeTimer = 8.0;
+            addRocketarooFloatingMsg("⚡ TRIPLE LASER!", pk.x, pk.y - 12, "#38bdf8");
+          } else if (pk.kind === "ring") {
+            rocketarooState.laserMode = "ring";
+            rocketarooState.laserModeTimer = 8.0;
+            addRocketarooFloatingMsg("⭕ RING LASER!", pk.x, pk.y - 12, "#22d3ee");
+          } else if (pk.kind === "head") {
+            rocketarooState.laserMode = "head";
+            rocketarooState.laserModeTimer = 9.0;
+            addRocketarooFloatingMsg("😜 HEAD BLASTER!", pk.x, pk.y - 12, "#f472b6");
+          } else if (pk.kind === "shield") {
+            rocketarooState.shieldTimer = 6.5;
+            addRocketarooFloatingMsg("🛡️ ENERGY SHIELD!", pk.x, pk.y - 12, "#34d399");
+          }
+          spawnRocketarooExplosion(pk.x, pk.y, "#fde047", "#38bdf8", 10);
+          rocketarooState.pickups.splice(pki, 1);
+          continue;
+        }
+        if (pk.x < -40) rocketarooState.pickups.splice(pki, 1);
+      }
+
+      // Move Obstacles & Ship collision
+      for (var obi = rocketarooState.obstacles.length - 1; obi >= 0; obi--) {
+        var obs = rocketarooState.obstacles[obi];
+        obs.x -= scrollSpd * dt;
+        if (obs.kind === "bomb") obs.phase += dt * 5;
+        var shipCrash = (obs.kind === "bomb")
+          ? (Math.hypot(s.x - obs.x, s.y - obs.y) < obs.r + 18)
+          : (s.x + 20 > obs.x && s.x - 20 < obs.x + obs.w && s.y + 12 > obs.y && s.y - 12 < obs.y + obs.h);
+        if (shipCrash) {
+          damageRocketarooShip();
+          if (obs.kind !== "fire") rocketarooState.obstacles.splice(obi, 1);
+          continue;
+        }
+        if (obs.x < -70) rocketarooState.obstacles.splice(obi, 1);
+      }
+
+      // Move Alienaroo Boss Shots
+      for (var esi = rocketarooState.enemyShots.length - 1; esi >= 0; esi--) {
+        var es = rocketarooState.enemyShots[esi];
+        es.x += es.vx * dt;
+        es.y += es.vy * dt;
+        if (Math.hypot(s.x - es.x, s.y - es.y) < 22) {
+          rocketarooState.enemyShots.splice(esi, 1);
+          damageRocketarooShip();
+          continue;
+        }
+        if (es.x < -30 || es.y < -30 || es.y > ROCKETAROO_CH + 30) rocketarooState.enemyShots.splice(esi, 1);
+      }
+
+      // Update Particles
+      for (var pti = rocketarooState.particles.length - 1; pti >= 0; pti--) {
+        var pr = rocketarooState.particles[pti];
+        pr.x += pr.vx * dt;
+        pr.y += pr.vy * dt;
+        pr.life -= dt;
+        if (pr.life <= 0) rocketarooState.particles.splice(pti, 1);
+      }
+      updateRocketarooHudUI();
+    }
+
+    function drawRocketarooCanvas() {
+      var canvas = document.getElementById("rocketaroo-canvas");
+      if (!canvas) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      var g = rocketarooState.galaxy || ROCKETAROO_GALAXIES[0];
+      var t = Date.now() / 1000;
+
+      // 1. Deep Space Sky + Nebula Gradients
+      var sky = ctx.createLinearGradient(0, 0, 0, ROCKETAROO_CH);
+      sky.addColorStop(0, g.bgTop);
+      sky.addColorStop(1, g.bgBot);
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, ROCKETAROO_CW, ROCKETAROO_CH);
+
+      var neb1 = ctx.createRadialGradient(ROCKETAROO_CW * 0.25, 90, 12, ROCKETAROO_CW * 0.25, 90, 210);
+      neb1.addColorStop(0, g.nebA);
+      neb1.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = neb1;
+      ctx.fillRect(0, 0, ROCKETAROO_CW, ROCKETAROO_CH);
+
+      var neb2 = ctx.createRadialGradient(ROCKETAROO_CW * 0.78, 130, 10, ROCKETAROO_CW * 0.78, 130, 220);
+      neb2.addColorStop(0, g.nebB);
+      neb2.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = neb2;
+      ctx.fillRect(0, 0, ROCKETAROO_CW, ROCKETAROO_CH);
+
+      // 2. Parallax Stars
+      for (var si = 0; si < rocketarooState.stars.length; si++) {
+        var st = rocketarooState.stars[si];
+        var alpha = 0.45 + 0.55 * Math.abs(Math.sin(st.tw));
+        ctx.fillStyle = "rgba(248, 250, 252, " + alpha.toFixed(2) + ")";
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. Larger Saturn-Style 3D Planet with Centered Colorful Multi-Band Rings
+      ctx.save();
+      var px = ROCKETAROO_CW - 140, py = 86;
+      var ringColors = ["#fde047", "#38bdf8", "#f472b6", "#e0f2fe"];
+      for (var rbi = 0; rbi < ringColors.length; rbi++) {
+        ctx.strokeStyle = ringColors[rbi];
+        ctx.lineWidth = 4 - rbi * 0.5;
+        ctx.globalAlpha = 0.72;
+        ctx.beginPath();
+        ctx.ellipse(px, py, 94 - rbi * 7, 20 - rbi * 1.5, -0.22, Math.PI, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      var pGrad = ctx.createRadialGradient(px - 18, py - 18, 8, px, py, 58);
+      pGrad.addColorStop(0, "#ffffff");
+      pGrad.addColorStop(0.28, g.planetCol);
+      pGrad.addColorStop(1, "#020617");
+      ctx.fillStyle = pGrad;
+      ctx.beginPath();
+      ctx.arc(px, py, 56, 0, Math.PI * 2);
+      ctx.fill();
+      for (var rfi = 0; rfi < ringColors.length; rfi++) {
+        ctx.strokeStyle = ringColors[rfi];
+        ctx.lineWidth = 4.5 - rfi * 0.5;
+        ctx.globalAlpha = 0.85;
+        ctx.beginPath();
+        ctx.ellipse(px, py, 94 - rfi * 7, 20 - rfi * 1.5, -0.22, 0, Math.PI);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 4. Shooting Comets & Distant Alien Saucers
+      for (var ci = 0; ci < rocketarooState.comets.length; ci++) {
+        var cm = rocketarooState.comets[ci];
+        var cg = ctx.createLinearGradient(cm.x, cm.y, cm.x + cm.len, cm.y - cm.len * 0.25);
+        cg.addColorStop(0, "rgba(224,242,254,0.95)");
+        cg.addColorStop(1, "rgba(56,189,248,0)");
+        ctx.strokeStyle = cg;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(cm.x, cm.y);
+        ctx.lineTo(cm.x + cm.len, cm.y - cm.len * 0.25);
+        ctx.stroke();
+      }
+      for (var bi = 0; bi < rocketarooState.bgShips.length; bi++) {
+        var bs = rocketarooState.bgShips[bi];
+        ctx.save();
+        ctx.translate(bs.x, bs.y);
+        ctx.scale(bs.scale, bs.scale);
+        ctx.globalAlpha = 0.45;
+        ctx.fillStyle = "#94a3b8";
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 18, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(0, -4, 7, Math.PI, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 5. Sculpted Planet Surface with Moon Rocks & Craters
+      ctx.save();
+      ctx.fillStyle = g.groundCol;
+      ctx.beginPath();
+      ctx.moveTo(0, ROCKETAROO_CH);
+      for (var gx = 0; gx <= ROCKETAROO_CW; gx += 20) {
+        var gy = ROCKETAROO_CH - 30 + Math.sin(gx * 0.03 + rocketarooState.distance * 0.02) * 5;
+        ctx.lineTo(gx, gy);
+      }
+      ctx.lineTo(ROCKETAROO_CW, ROCKETAROO_CH);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = g.ridgeCol;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      for (var rx = 0; rx <= ROCKETAROO_CW; rx += 20) {
+        var ry = ROCKETAROO_CH - 30 + Math.sin(rx * 0.03 + rocketarooState.distance * 0.02) * 5;
+        if (rx === 0) ctx.moveTo(rx, ry);
+        else ctx.lineTo(rx, ry);
+      }
+      ctx.stroke();
+      for (var mri = 0; mri < rocketarooState.moonRocks.length; mri++) {
+        var mr = rocketarooState.moonRocks[mri];
+        var rockY = ROCKETAROO_CH - 20;
+        ctx.fillStyle = "#475569";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(mr.x, rockY, mr.r, mr.r * 0.55, 0, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+        if (mr.crater) {
+          ctx.fillStyle = "rgba(15,23,42,0.65)";
+          ctx.beginPath();
+          ctx.ellipse(mr.x + 8, rockY + 6, mr.r * 0.65, 3, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.restore();
+
+      // 5b. Clear START Launch Archway near beginning of map
+      if (rocketarooState.distance < 210) {
+        var startGateX = Math.max(-40, 155 - rocketarooState.distance);
+        ctx.save();
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 4;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.moveTo(startGateX, 42);
+        ctx.lineTo(startGateX, ROCKETAROO_CH - 34);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#34d399";
+        ctx.font = "900 12px system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🚀 START", startGateX, 34);
+        ctx.restore();
+      }
+
+      // 5c. Clear FINISH Warp Gate after Alienaroo is defeated 3 times!
+      if ((rocketarooState.phase === "finish" || rocketarooState.phase === "portal_zoom") && rocketarooState.finishGate) {
+        var fg = rocketarooState.finishGate;
+        ctx.save();
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.ellipse(fg.x, fg.y, 26 + Math.sin(fg.pulse) * 3, 62, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(fg.x, fg.y, 17, 46, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.font = "900 12px system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("🌀 PORTAL", fg.x, fg.y - 70);
+        ctx.restore();
+      }
+
+      // 6. Recharge Towers (Target Ring + Pylon!)
+      for (var ti = 0; ti < rocketarooState.towers.length; ti++) {
+        var tw = rocketarooState.towers[ti];
+        ctx.fillStyle = "#334155";
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 2;
+        ctx.fillRect(tw.x + 11, tw.y + 14, 10, tw.h);
+        ctx.strokeRect(tw.x + 11, tw.y + 14, 10, tw.h);
+        var ringCol = tw.charged ? "#475569" : "#38bdf8";
+        ctx.strokeStyle = ringCol;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(tw.x + 16, tw.y, 18, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = tw.charged ? "#64748b" : "#fde047";
+        ctx.beginPath();
+        ctx.arc(tw.x + 16, tw.y, 7 + (tw.charged ? 0 : Math.sin(tw.pulse) * 2), 0, Math.PI * 2);
+        ctx.fill();
+        if (!tw.charged) {
+          ctx.fillStyle = "#bae6fd";
+          ctx.font = "900 9px system-ui,sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("⚡RECHARGE", tw.x + 16, tw.y - 22);
+        }
+      }
+
+      // 7. Pickups (Stars, Triple Laser, Ring Laser, Head Blaster, Shield)
+      for (var pki = rocketarooState.pickups.length - 1; pki >= 0; pki--) {
+        var pk = rocketarooState.pickups[pki];
+        ctx.save();
+        ctx.translate(pk.x, pk.y);
+        var pCol = pk.kind === "star" ? "#fde047" : (pk.kind === "triple" ? "#f472b6" : (pk.kind === "ring" ? "#22d3ee" : (pk.kind === "head" ? "#c084fc" : "#34d399")));
+        ctx.fillStyle = pCol;
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, pk.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "900 12px system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        var pSym = pk.kind === "star" ? "★" : (pk.kind === "triple" ? "⚡" : (pk.kind === "ring" ? "◎" : (pk.kind === "head" ? "😜" : "🛡️")));
+        ctx.fillText(pSym, 0, 1);
+        ctx.restore();
+      }
+
+      // 8. Realistic 3D/4D Space Rocks, Meteor Barriers, Metallic Proximity Mines, Plasma Fire
+      for (var oi = 0; oi < rocketarooState.obstacles.length; oi++) {
+        var ob = rocketarooState.obstacles[oi];
+        if (ob.kind === "block") {
+          var cxR = ob.x + ob.w / 2, cyR = ob.y + ob.h / 2, radR = ob.w * 0.54;
+          var rGrad = ctx.createRadialGradient(cxR - 7, cyR - 7, 2, cxR, cyR, radR);
+          rGrad.addColorStop(0, "#cbd5e1");
+          rGrad.addColorStop(0.38, "#64748b");
+          rGrad.addColorStop(0.78, "#334155");
+          rGrad.addColorStop(1, "#0f172a");
+          ctx.fillStyle = rGrad;
+          ctx.strokeStyle = "#94a3b8";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(cxR - radR * 0.95, cyR - 5);
+          ctx.lineTo(cxR - radR * 0.55, cyR - radR * 0.92);
+          ctx.lineTo(cxR + radR * 0.15, cyR - radR * 0.98);
+          ctx.lineTo(cxR + radR * 0.88, cyR - radR * 0.52);
+          ctx.lineTo(cxR + radR, cyR + 4);
+          ctx.lineTo(cxR + radR * 0.55, cyR + radR * 0.92);
+          ctx.lineTo(cxR - radR * 0.35, cyR + radR * 0.96);
+          ctx.lineTo(cxR - radR * 0.88, cyR + radR * 0.45);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          // Realistic shaded craters with lit rim
+          ctx.fillStyle = "rgba(15, 23, 42, 0.72)";
+          ctx.strokeStyle = "rgba(203, 213, 225, 0.35)";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(cxR - 6, cyR - 4, 5.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(cxR + 7, cyR + 6, 3.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (ob.kind === "wall") {
+          var mGrad = ctx.createLinearGradient(ob.x, ob.y, ob.x + ob.w, ob.y + ob.h);
+          mGrad.addColorStop(0, "#78716c");
+          mGrad.addColorStop(0.5, "#44403c");
+          mGrad.addColorStop(1, "#1c1917");
+          ctx.fillStyle = mGrad;
+          ctx.strokeStyle = "#a8a29e";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(ob.x + 5, ob.y);
+          ctx.lineTo(ob.x + ob.w - 3, ob.y + 8);
+          ctx.lineTo(ob.x + ob.w + 2, ob.y + ob.h * 0.42);
+          ctx.lineTo(ob.x + ob.w - 5, ob.y + ob.h - 4);
+          ctx.lineTo(ob.x + 3, ob.y + ob.h);
+          ctx.lineTo(ob.x - 4, ob.y + ob.h * 0.58);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = "rgba(249, 115, 22, 0.65)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(ob.x + 9, ob.y + 14);
+          ctx.lineTo(ob.x + ob.w - 9, ob.y + ob.h * 0.48);
+          ctx.lineTo(ob.x + 11, ob.y + ob.h - 14);
+          ctx.stroke();
+        } else if (ob.kind === "bomb") {
+          // Realistic 3D Metallic Proximity Space Mine
+          var pulseR = ob.r + Math.sin(ob.phase) * 1.2;
+          ctx.save();
+          ctx.translate(ob.x, ob.y);
+          for (var spk = 0; spk < 8; spk++) {
+            var sa = (spk * Math.PI) / 4 + ob.phase * 0.15;
+            ctx.strokeStyle = "#94a3b8";
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(Math.cos(sa) * (pulseR - 3), Math.sin(sa) * (pulseR - 3));
+            ctx.lineTo(Math.cos(sa) * (pulseR + 6), Math.sin(sa) * (pulseR + 6));
+            ctx.stroke();
+            ctx.fillStyle = "#ef4444";
+            ctx.beginPath();
+            ctx.arc(Math.cos(sa) * (pulseR + 6), Math.sin(sa) * (pulseR + 6), 2.3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          var mineGrad = ctx.createRadialGradient(-5, -5, 2, 0, 0, pulseR);
+          mineGrad.addColorStop(0, "#94a3b8");
+          mineGrad.addColorStop(0.5, "#334155");
+          mineGrad.addColorStop(1, "#020617");
+          ctx.fillStyle = mineGrad;
+          ctx.strokeStyle = "#64748b";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(0, 0, pulseR - 2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = (Math.sin(ob.phase * 2) > 0) ? "#ef4444" : "#f97316";
+          ctx.beginPath();
+          ctx.arc(0, 0, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        } else if (ob.kind === "fire") {
+          var fg = ctx.createLinearGradient(ob.x, ob.y + ob.h, ob.x, ob.y);
+          fg.addColorStop(0, "#991b1b");
+          fg.addColorStop(0.5, "#ea580c");
+          fg.addColorStop(0.85, "#facc15");
+          fg.addColorStop(1, "#fef9c3");
+          ctx.fillStyle = fg;
+          ctx.beginPath();
+          ctx.moveTo(ob.x, ob.y + ob.h);
+          for (var fx = 0; fx <= ob.w; fx += 8) {
+            ctx.lineTo(ob.x + fx, ob.y + Math.sin(t * 16 + fx * 0.4) * 8);
+          }
+          ctx.lineTo(ob.x + ob.w, ob.y + ob.h);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // 9. Lasers (Normal Bolt, Triple Spread, Ring Shockwave, Player Character Heads!)
+      var pObjShot = rocketarooState.players[rocketarooState.currentTurnIdx] || { characterIdx: 0 };
+      var pStyleShot = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES[pObjShot.characterIdx % PARADE_PLAYER_STYLES.length])
+        ? PARADE_PLAYER_STYLES[pObjShot.characterIdx % PARADE_PLAYER_STYLES.length]
+        : { skin: "#fcd34d", hair: "#38bdf8" };
+      for (var li = 0; li < rocketarooState.lasers.length; li++) {
+        var lz = rocketarooState.lasers[li];
+        if (lz.kind === "ring") {
+          ctx.save();
+          ctx.strokeStyle = "#22d3ee";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(lz.x, lz.y, 10, lz.r + Math.sin(lz.pulse || 0) * 2, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = "#fde047";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(lz.x, lz.y, 6, lz.r * 0.65, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        } else if (lz.kind === "head") {
+          ctx.save();
+          ctx.translate(lz.x, lz.y);
+          ctx.rotate(lz.spin || 0);
+          ctx.fillStyle = pStyleShot.skin || "#fde68a";
+          ctx.strokeStyle = "#38bdf8";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(0, 0, 11, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = pStyleShot.hair || "#6366f1";
+          ctx.beginPath();
+          ctx.arc(0, -4, 9.5, Math.PI, 0);
+          ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(-3.5, -1, 1.8, 0, Math.PI * 2); ctx.arc(3.5, -1, 1.8, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(0, 2, 4, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+          ctx.restore();
+        } else {
+          ctx.strokeStyle = lz.col;
+          ctx.lineWidth = 4;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(lz.x - 16, lz.y);
+          ctx.lineTo(lz.x + 6, lz.y);
+          ctx.stroke();
+        }
+      }
+      for (var esi = 0; esi < rocketarooState.enemyShots.length; esi++) {
+        var es = rocketarooState.enemyShots[esi];
+        ctx.fillStyle = "#f43f5e";
+        ctx.strokeStyle = "#fde047";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(es.x, es.y, 7, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // 10. Caricature Fun-Scary Alienaroo Boss!
+      if (rocketarooState.boss) {
+        var b = rocketarooState.boss;
+        var wob = Math.sin(t * 7) * 3;
+        ctx.save();
+        ctx.translate(b.x, b.y + wob);
+        // Wiggling tentacles underneath saucer
+        for (var tni = -2; tni <= 2; tni++) {
+          ctx.strokeStyle = "#a855f7";
+          ctx.lineWidth = 4;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(tni * 12, 16);
+          ctx.quadraticCurveTo(tni * 14 + Math.sin(t * 9 + tni) * 8, 28, tni * 15, 38 + Math.cos(t * 8 + tni) * 5);
+          ctx.stroke();
+        }
+        // Armored saucer hull
+        ctx.fillStyle = b.hitFlash > 0 ? "#ffffff" : "#4c1d95";
+        ctx.strokeStyle = "#e879f9";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.ellipse(0, 8, 48, 17, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Caricature Alienaroo head/cranium inside dome
+        ctx.fillStyle = b.hitFlash > 0 ? "#fde047" : "#4ade80";
+        ctx.strokeStyle = "#14532d";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, -10, 24, Math.PI * 0.9, Math.PI * 2.1);
+        ctx.quadraticCurveTo(22, 8, 0, 10);
+        ctx.quadraticCurveTo(-22, 8, -24, -10);
+        ctx.fill();
+        ctx.stroke();
+        // Antennae
+        ctx.strokeStyle = "#22c55e";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(-12, -30); ctx.lineTo(-20, -44); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(12, -30); ctx.lineTo(20, -44); ctx.stroke();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath(); ctx.arc(-20, -44, 4, 0, Math.PI * 2); ctx.arc(20, -44, 4, 0, Math.PI * 2); ctx.fill();
+        // 3 fun-scary glowing eyes
+        [[-10, -12, 5.5], [0, -21, 4.5], [10, -12, 5.5]].forEach(function(eye) {
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath(); ctx.arc(eye[0], eye[1], eye[2], 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#dc2626";
+          ctx.beginPath(); ctx.ellipse(eye[0] - 1, eye[1], 1.6, eye[2] * 0.65, 0, 0, Math.PI * 2); ctx.fill();
+        });
+        // Jagged toothy grin
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(0, -2, 13, 0.05 * Math.PI, 0.95 * Math.PI);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        for (var th = -10; th <= 10; th += 5) {
+          ctx.beginPath();
+          ctx.moveTo(th - 2, -1); ctx.lineTo(th, 5); ctx.lineTo(th + 2, -1);
+          ctx.closePath(); ctx.fill();
+        }
+        // Boss HP bar
+        ctx.fillStyle = "rgba(15,23,42,0.88)";
+        ctx.fillRect(-38, -56, 76, 9);
+        ctx.fillStyle = "#f43f5e";
+        ctx.fillRect(-37, -55, Math.max(0, 74 * (b.hp / b.maxHp)), 7);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "900 9px system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("ALIENAROO " + (b.wave || 1) + "/3", 0, -61);
+        ctx.restore();
+      }
+
+      // 11. 3D/4D Rounded Rocketship with Player Character Inside!
+      var s = rocketarooState.ship;
+      if (!(rocketarooState.invulnTimer > 0 && Math.floor(t * 16) % 2 === 0)) {
+        ctx.save();
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.tilt);
+        // Thruster exhaust flame
+        var flameLen = 14 + Math.sin(t * 36) * 6;
+        ctx.fillStyle = "#f97316";
+        ctx.beginPath();
+        ctx.moveTo(-24, -6);
+        ctx.lineTo(-24 - flameLen, 0);
+        ctx.lineTo(-24, 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = "#fde047";
+        ctx.beginPath();
+        ctx.moveTo(-24, -3);
+        ctx.lineTo(-24 - flameLen * 0.65, 0);
+        ctx.lineTo(-24, 3);
+        ctx.closePath();
+        ctx.fill();
+        // Swept fins
+        ctx.fillStyle = "#e11d48";
+        ctx.beginPath();
+        ctx.moveTo(-16, -10); ctx.lineTo(-28, -22); ctx.lineTo(-4, -12); ctx.closePath(); ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-16, 10); ctx.lineTo(-28, 22); ctx.lineTo(-4, 12); ctx.closePath(); ctx.fill();
+        // 3D Rounded Hull
+        var hullGrad = ctx.createLinearGradient(0, -15, 0, 15);
+        hullGrad.addColorStop(0, "#ffffff");
+        hullGrad.addColorStop(0.45, "#cbd5e1");
+        hullGrad.addColorStop(1, "#334155");
+        ctx.fillStyle = hullGrad;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(2, 0, 28, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        // Nose cone
+        ctx.fillStyle = "#ef4444";
+        ctx.beginPath();
+        ctx.moveTo(22, -8); ctx.quadraticCurveTo(36, 0, 22, 8); ctx.closePath(); ctx.fill();
+        // Enlarged Glass Bubble Canopy + Noticeable Pilot Character
+        var pObj = rocketarooState.players[rocketarooState.currentTurnIdx] || { characterIdx: 0 };
+        var pStyle = (typeof PARADE_PLAYER_STYLES !== "undefined" && PARADE_PLAYER_STYLES[pObj.characterIdx % PARADE_PLAYER_STYLES.length])
+          ? PARADE_PLAYER_STYLES[pObj.characterIdx % PARADE_PLAYER_STYLES.length]
+          : { skin: "#fcd34d", hair: "#38bdf8", shirt: "#6366f1" };
+        ctx.fillStyle = "rgba(186, 230, 253, 0.48)";
+        ctx.strokeStyle = "#e0f2fe";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(3, -8, 14, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = pStyle.shirt || "#6366f1";
+        ctx.beginPath();
+        ctx.roundRect(-4, -9, 14, 6, 3);
+        ctx.fill();
+        ctx.fillStyle = pStyle.skin || "#fde68a";
+        ctx.beginPath();
+        ctx.arc(3, -13, 7.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = pStyle.hair || "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(3, -16.5, 6.8, Math.PI, 0);
+        ctx.fill();
+        ctx.fillStyle = "#0f172a";
+        ctx.beginPath();
+        ctx.arc(0.8, -13.2, 1.3, 0, Math.PI * 2);
+        ctx.arc(5.4, -13.2, 1.3, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(3.1, -11.5, 2.5, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+        // Shield bubble if active
+        if (rocketarooState.shieldTimer > 0) {
+          ctx.strokeStyle = "rgba(56,189,248,0.85)";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(2, 0, 34, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 12. Particles
+      for (var pti = 0; pti < rocketarooState.particles.length; pti++) {
+        var pt = rocketarooState.particles[pti];
+        ctx.globalAlpha = Math.max(0, pt.life / pt.maxLife);
+        ctx.fillStyle = pt.col;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // 13. On-Canvas Distance Progress Bar & Galaxy Name
+      var pct = Math.min(1, rocketarooState.distance / Math.max(1, rocketarooState.levelDist));
+      ctx.fillStyle = "rgba(15, 23, 42, 0.78)";
+      ctx.fillRect(14, 10, 170, 14);
+      ctx.fillStyle = rocketarooState.phase === "boss" ? "#f43f5e" : "#38bdf8";
+      ctx.fillRect(16, 12, Math.round(166 * pct), 10);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "900 9px system-ui,sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(g.name.toUpperCase() + (rocketarooState.phase === "boss" ? " • ALIENAROO!" : (rocketarooState.phase === "finish" ? " • FINISH GATE!" : (" • " + Math.round(pct * 100) + "%"))), 192, 20);
+
+      // 14. Floating Canvas Messages (Replaces Toasts!)
+      for (var fmi = 0; fmi < rocketarooState.floatingMsgs.length; fmi++) {
+        var fm = rocketarooState.floatingMsgs[fmi];
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, fm.life / 0.5));
+        ctx.font = "900 15px system-ui,sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "#020617";
+        ctx.lineWidth = 4;
+        ctx.strokeText(fm.text, fm.x, fm.y);
+        ctx.fillStyle = fm.col;
+        ctx.fillText(fm.text, fm.x, fm.y);
+        ctx.restore();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function updateRocketarooHudUI() {
+      var curP = rocketarooState.players[rocketarooState.currentTurnIdx] || { name: "Player 1" };
+      var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
+      var tBadge = document.getElementById("rocketaroo-turn-badge");
+      var rBadge = document.getElementById("rocketaroo-round-badge");
+      var lBadge = document.getElementById("rocketaroo-lives-badge");
+      var cBadge = document.getElementById("rocketaroo-charge-badge");
+      var sBadge = document.getElementById("rocketaroo-score-badge");
+      if (tBadge) tBadge.textContent = "🚀 " + curP.name;
+      if (rBadge) rBadge.textContent = "L" + lv + "/" + (gameState.enabled ? (gameState.totalRounds || 99) : 99);
+      if (lBadge) {
+        var hearts = "";
+        for (var i = 0; i < Math.max(0, rocketarooState.lives || 0); i++) hearts += "❤️";
+        lBadge.textContent = (hearts || "💔") + " " + (rocketarooState.lives || 0);
+      }
+      if (cBadge) {
+        var modeSuffix = (rocketarooState.laserModeTimer > 0 && rocketarooState.laserMode !== "normal")
+          ? (" • " + rocketarooState.laserMode.toUpperCase())
+          : "";
+        cBadge.textContent = "⚡ " + Math.round(rocketarooState.laserCharge || 0) + "%" + modeSuffix;
+      }
+      if (sBadge) sBadge.textContent = Math.round(rocketarooState.turnScore || 0).toLocaleString() + " PTS";
+    }
+
+    function startRocketarooLoop() {
+      stopRocketarooLoop();
+      rocketarooState.lastTs = performance.now();
+      function tick(ts) {
+        if (!isRocketarooActive()) { rocketarooState.rafId = null; return; }
+        var dt = Math.min(0.05, Math.max(0.001, (ts - rocketarooState.lastTs) / 1000));
+        rocketarooState.lastTs = ts;
+        stepRocketarooFrame(dt);
+        drawRocketarooCanvas();
+        rocketarooState.rafId = requestAnimationFrame(tick);
+      }
+      rocketarooState.rafId = requestAnimationFrame(tick);
+    }
+
+    function stopRocketarooLoop() {
+      if (rocketarooState.rafId) {
+        cancelAnimationFrame(rocketarooState.rafId);
+        rocketarooState.rafId = null;
+      }
+    }
+
+    function toggleRocketarooHandedness() {
+      rocketarooState.joystickRightHanded = !rocketarooState.joystickRightHanded;
+      try { localStorage.setItem("nellieb_rocketaroo_right", rocketarooState.joystickRightHanded ? "1" : "0"); } catch (e) {}
+      var row = document.getElementById("rocketaroo-controls-row");
+      if (row) row.style.flexDirection = rocketarooState.joystickRightHanded ? "row-reverse" : "row";
+    }
+
+    function rocketarooJoystickPointer(e, phase) {
+      var pad = document.getElementById("rocketaroo-joystick-pad");
+      var knob = document.getElementById("rocketaroo-joystick-knob");
+      if (!pad || !knob) return;
+      if (phase === "end") {
+        rocketarooState.joystickActive = false;
+        rocketarooState.joystickX = 0;
+        rocketarooState.joystickY = 0;
+        knob.style.transform = "translate3d(0px, 0px, 0)";
+        return;
+      }
+      if (e && e.cancelable) e.preventDefault();
+      var pt = (e && e.touches && e.touches[0]) ? e.touches[0] : ((e && e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e);
+      if (!pt) return;
+      if (phase === "down") rocketarooState.joystickActive = true;
+      if (!rocketarooState.joystickActive) return;
+      var rect = pad.getBoundingClientRect();
+      var cx = rect.left + rect.width / 2;
+      var cy = rect.top + rect.height / 2;
+      var maxR = Math.min(rect.width * 0.36, rect.height * 0.36, 42);
+      var dx = pt.clientX - cx;
+      var dy = pt.clientY - cy;
+      var dist = Math.hypot(dx, dy);
+      if (dist > maxR && dist > 0) {
+        dx = (dx / dist) * maxR;
+        dy = (dy / dist) * maxR;
+      }
+      rocketarooState.joystickX = maxR > 0 ? (dx / maxR) : 0;
+      rocketarooState.joystickY = maxR > 0 ? (dy / maxR) : 0;
+      knob.style.transform = "translate3d(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px, 0)";
+    }
+
+    function bindRocketarooInput() {
+      if (rocketarooState.inputBound) return;
+      rocketarooState.inputBound = true;
+      window.addEventListener("keydown", function(e) {
+        if (!isRocketarooActive()) return;
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { rocketarooState.keys.up = true; e.preventDefault(); }
+        else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { rocketarooState.keys.down = true; e.preventDefault(); }
+        else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { rocketarooState.keys.left = true; e.preventDefault(); }
+        else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { rocketarooState.keys.right = true; e.preventDefault(); }
+        else if (e.key === " " || e.key === "Enter" || e.key === "f" || e.key === "F") { rocketarooState.keys.fire = true; fireRocketarooLaser(); e.preventDefault(); }
+      });
+      window.addEventListener("keyup", function(e) {
+        if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") rocketarooState.keys.up = false;
+        else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") rocketarooState.keys.down = false;
+        else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") rocketarooState.keys.left = false;
+        else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") rocketarooState.keys.right = false;
+        else if (e.key === " " || e.key === "Enter" || e.key === "f" || e.key === "F") rocketarooState.keys.fire = false;
+      });
+    }
+
+    function renderRocketarooCardSurface() {
+      var rowFlexDir = rocketarooState.joystickRightHanded ? "row-reverse" : "row";
+      return '<div class="rocketaroo-card-frame w-full rounded-2xl sm:rounded-3xl bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 border-2 border-cyan-400/50 shadow-[0_18px_48px_rgba(2,6,23,0.85)] p-2 sm:p-3 flex flex-col gap-2 text-white">' +
+        '<div class="relative z-20 flex flex-wrap items-center justify-between gap-1.5 px-1">' +
+          '<div class="flex items-center gap-1.5 flex-wrap">' +
+            '<span id="rocketaroo-turn-badge" class="px-2.5 py-1 rounded-full bg-indigo-900/90 border border-cyan-400/50 text-[11px] font-black text-cyan-200">🚀 Player 1</span>' +
+            '<span id="rocketaroo-round-badge" class="px-2 py-1 rounded-full bg-purple-900/80 border border-purple-300/50 text-[11px] font-black text-purple-200">L1/99</span>' +
+            '<span id="rocketaroo-lives-badge" class="px-2 py-1 rounded-full bg-rose-500/20 border border-rose-400/60 text-[11px] font-black text-rose-200">❤️❤️❤️ 3</span>' +
+            '<span id="rocketaroo-charge-badge" class="px-2 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/60 text-[11px] font-black text-cyan-200">⚡ 100%</span>' +
+            '<span id="rocketaroo-score-badge" class="px-2.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-[11px] font-black text-amber-300">0 PTS</span>' +
+          '</div>' +
+          '<button type="button" onclick="openGameDetailModal(\'rocketaroo\', false)" class="px-2.5 py-1 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-cyan-400/40 text-[11px] font-black text-cyan-200 cursor-pointer">⚙️ Setup</button>' +
+        '</div>' +
+        '<div class="relative w-full overflow-hidden rounded-2xl border border-cyan-400/35 bg-slate-950">' +
+          '<canvas id="rocketaroo-canvas" width="' + ROCKETAROO_CW + '" height="' + ROCKETAROO_CH + '" class="w-full h-auto block" style="aspect-ratio:' + ROCKETAROO_CW + '/' + ROCKETAROO_CH + ';touch-action:none;"></canvas>' +
+        '</div>' +
+        '<div id="rocketaroo-controls-row" style="width:100%;max-width:520px;margin:0 auto;display:flex;align-items:stretch;gap:8px;touch-action:none;flex-direction:' + rowFlexDir + ';" class="px-1">' +
+          '<div id="rocketaroo-joystick-pad" style="flex:2 1 0%;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;" ontouchstart="rocketarooJoystickPointer(event,\'down\');" ontouchmove="rocketarooJoystickPointer(event,\'move\');" ontouchend="rocketarooJoystickPointer(event,\'end\');" ontouchcancel="rocketarooJoystickPointer(event,\'end\');" onpointerdown="rocketarooJoystickPointer(event,\'down\');" onpointermove="rocketarooJoystickPointer(event,\'move\');" onpointerup="rocketarooJoystickPointer(event,\'end\');" onpointercancel="rocketarooJoystickPointer(event,\'end\');" onlostpointercapture="rocketarooJoystickPointer(event,\'end\');" class="rocketaroo-ctrl-tall relative rounded-2xl bg-gradient-to-b from-slate-800 via-indigo-950 to-slate-950 border-2 border-cyan-400/70 shadow-[inset_0_4px_14px_rgba(2,6,23,0.9),0_4px_12px_rgba(2,6,23,0.65)] flex items-center justify-center cursor-grab active:cursor-grabbing overflow-hidden">' +
+            '<div id="rocketaroo-joystick-knob" style="width:42px;height:42px;" class="rounded-full bg-gradient-to-b from-cyan-300 via-blue-500 to-indigo-700 border-2 border-white/80 shadow-[0_4px_12px_rgba(56,189,248,0.65),inset_0_2px_4px_rgba(255,255,255,0.75)] flex items-center justify-center pointer-events-none"><span class="w-3.5 h-3.5 rounded-full bg-white/80 shadow-inner"></span></div>' +
+          '</div>' +
+          '<button type="button" id="rocketaroo-fire-btn" style="flex:1 1 0%;touch-action:manipulation;" ontouchstart="event.preventDefault();rocketarooState.keys.fire=true;fireRocketarooLaser();" ontouchend="rocketarooState.keys.fire=false;" ontouchcancel="rocketarooState.keys.fire=false;" onpointerdown="rocketarooState.keys.fire=true;fireRocketarooLaser();" onpointerup="rocketarooState.keys.fire=false;" onpointercancel="rocketarooState.keys.fire=false;" class="rocketaroo-ctrl-tall btn-3d-metallic-red rounded-2xl text-white font-black text-xs sm:text-sm cursor-pointer select-none">🔫 BLAST!</button>' +
+          '<button type="button" id="rocketaroo-hand-swap-btn" style="width:40px;flex:0 0 40px;touch-action:manipulation;" onclick="toggleRocketarooHandedness();" title="Swap Left/Right Handed Controls" class="rocketaroo-ctrl-tall rounded-2xl bg-slate-800/90 hover:bg-slate-700 border border-slate-400/50 text-cyan-200 font-black text-sm cursor-pointer select-none flex items-center justify-center">⇄</button>' +
+        '</div>' +
+      '</div>';
     }
 
     function setBallarooMode(enable) {
@@ -48815,12 +50390,12 @@
       var gameNames = {
         ballaroo: "Ballaroo!", baskaroo: "Baskaroo!", bouncaroo: "Bouncaroo!", droparoo: "Droparoo!", knockaroo: "Knockaboom!",
         lingo: "Langafun", mazaroo: "Mazaroo!", puzzlaroo: "Puzzlaroo!",
-        rickaroo: "Rickaroo", spinaroo: "Spinaroo!", topicaroo: "Topicaroo", truearoo: "Truearoo!"
+        rickaroo: "Rickaroo", rocketaroo: "Rocketaroo!", spinaroo: "Spinaroo!", topicaroo: "Topicaroo", truearoo: "Truearoo!"
       };
       var summaryKeys = {
         ballaroo: "cardSummaryBallaroo", baskaroo: "cardSummaryBaskaroo", bouncaroo: "cardSummaryBouncaroo", droparoo: "cardSummaryDroparoo", knockaroo: "cardSummaryKnockaroo",
         lingo: "cardSummaryLingo", mazaroo: "cardSummaryMazaroo", puzzlaroo: "cardSummaryPuzzlaroo",
-        rickaroo: "cardSummaryRickaroo", spinaroo: "cardSummarySpinaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
+        rickaroo: "cardSummaryRickaroo", rocketaroo: "cardSummaryRocketaroo", spinaroo: "cardSummarySpinaroo", topicaroo: "cardSummaryTopicaroo", truearoo: "cardSummaryTruearoo"
       };
       var playTxt = t("playGame");
       var flipTxt = t("flipForDetails");
@@ -50145,7 +51720,9 @@
       { mode: "spinaroo", trackStep: 1, trackTotal: 2, targets: ["#topics-grid", "#main-setup-cta-btn"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "spinaroo", trackStep: 2, trackTotal: 2, requireMode: "spinaroo", targets: ["#topics-grid", "#main-flashy-round-display"], fallbackTargets: ["#main-setup-cta-btn"] },
       { mode: "droparoo", trackStep: 1, trackTotal: 2, targets: ["#droparoo-canvas-0", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] },
-      { mode: "droparoo", trackStep: 2, trackTotal: 2, requireMode: "droparoo", targets: ["#droparoo-controls-row", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] }
+      { mode: "droparoo", trackStep: 2, trackTotal: 2, requireMode: "droparoo", targets: ["#droparoo-controls-row", "#topics-grid"], fallbackTargets: ["#main-setup-cta-btn"] },
+      { mode: "rocketaroo", trackStep: 1, trackTotal: 2, targets: ["#rocketaroo-canvas", "#topics-grid"], fallbackTargets: ["#collapsed-games-btn"] },
+      { mode: "rocketaroo", trackStep: 2, trackTotal: 2, requireMode: "rocketaroo", targets: ["#rocketaroo-controls-row", "#topics-grid"], fallbackTargets: ["#collapsed-games-btn"] }
     ];
 
     var TUTORIAL_SPOTLIGHT_DATA = {
@@ -50425,6 +52002,24 @@
           steps: [
             "Watch out for <strong>🔥 Fire</strong>, slippery <strong>🧊 Ice</strong>, <strong>💥 Bombs</strong>, leaping sharks/creatures, and <strong>👠 Stacy</strong> (stomp her head to flatten her for 3s!).",
             "Reach the <strong>California House</strong> at the top and land on the <strong>weak roof spot</strong> to free your crew, earn bonus points, and gain <strong>+1 ❤️ Life</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Rocketaroo!",
+          pointerLabel: "Steer & Blast Through 99 Galaxies!",
+          title: "1 - Rocketaroo! 3D/4D Space Blaster",
+          steps: [
+            "Pilot your chosen character inside a 3D rounded rocketship! Use the <strong>Joystick</strong> (or <strong>Arrow Keys / WASD</strong>) to fly up, down, forward &amp; back.",
+            "Tap <strong>🔫 BLAST!</strong> (or <strong>Spacebar</strong>) to shoot plasma lasers through <strong>Space Blocks</strong>, <strong>Walls</strong>, and <strong>💣 Bombs</strong> while dodging <strong>🔥 Fire Vents</strong>!"
+          ]
+        },
+        {
+          modeLabel: "Rocketaroo!",
+          pointerLabel: "Recharge Lasers & Defeat Alienaroo!",
+          title: "2 - Recharge Towers & Alienaroo Boss",
+          steps: [
+            "Watch your <strong>⚡ Laser Charge</strong>! Steer into or shoot <strong>⚡ Recharge Towers</strong> to refill to 100%, and grab Stars, Twin Lasers &amp; Shields.",
+            "At the end of each level, blast <strong>👽 Alienaroo</strong> to earn an <strong>Extra Player Bonus</strong> &amp; advance across <strong>99 galaxy levels</strong>!"
           ]
         }
       ],
@@ -52185,6 +53780,7 @@
       if (key === "ballaroo") return "ballaroo";
       if (key === "spinaroo") return "spinaroo";
       if (key === "droparoo") return "droparoo";
+      if (key === "rocketaroo") return "rocketaroo";
       return enabled ? "game" : "party";
     }
 
@@ -52199,6 +53795,7 @@
       if (trackMode === "ballaroo") return "ballaroo";
       if (trackMode === "spinaroo") return "spinaroo";
       if (trackMode === "droparoo") return "droparoo";
+      if (trackMode === "rocketaroo") return "rocketaroo";
       return "topicaroo";
     }
 
@@ -52245,6 +53842,7 @@
           baskarooMode: Boolean(gameState.baskarooMode),
           ballarooMode: Boolean(gameState.ballarooMode),
           droparooMode: Boolean(gameState.droparooMode),
+          rocketarooMode: Boolean(gameState.rocketarooMode),
           rickarooMode: Boolean(gameState.rickarooMode),
           lingoEnabled: Boolean(typeof lingoState === "object" && lingoState && lingoState.enabled),
           cardCountView: cardCountView
@@ -52259,6 +53857,7 @@
       gameState.baskarooMode = (k === "baskaroo");
       gameState.ballarooMode = (k === "ballaroo");
       gameState.droparooMode = (k === "droparoo");
+      gameState.rocketarooMode = (k === "rocketaroo");
       gameState.rickarooMode = false;
       if (typeof lingoState === "object" && lingoState) {
         lingoState.enabled = (k === "lingo");
@@ -52283,6 +53882,8 @@
         initBallarooRound(true);
       } else if (k === "droparoo" && typeof initDroparooRound === "function" && (!droparooState.cards || droparooState.cards.length === 0)) {
         initDroparooRound(true);
+      } else if (k === "rocketaroo" && typeof initRocketarooRound === "function" && (!rocketarooState.players || rocketarooState.players.length === 0)) {
+        initRocketarooRound(true);
       } else if (k === "puzzlaroo" && typeof assignPuzzlarooItemsForDeal === "function") {
         assignPuzzlarooItemsForDeal(false);
       }
@@ -52308,6 +53909,7 @@
       if (typeof stopTruearooLoop === "function" && !s.truearooMode) stopTruearooLoop();
       if (typeof stopBouncarooLoop === "function" && !s.bouncarooMode) stopBouncarooLoop();
       if (typeof stopDroparooLoop === "function" && !s.droparooMode) stopDroparooLoop();
+      if (typeof stopRocketarooLoop === "function" && !s.rocketarooMode) stopRocketarooLoop();
       gameState.enabled = s.enabled;
       gameState.knockarooMode = s.knockarooMode;
       gameState.spinarooMode = s.spinarooMode;
@@ -52316,6 +53918,9 @@
       gameState.bouncarooMode = s.bouncarooMode;
       gameState.truearooMode = s.truearooMode;
       gameState.baskarooMode = s.baskarooMode;
+      gameState.ballarooMode = s.ballarooMode;
+      gameState.droparooMode = s.droparooMode;
+      gameState.rocketarooMode = Boolean(s.rocketarooMode);
       gameState.ballarooMode = s.ballarooMode;
       gameState.droparooMode = s.droparooMode;
       gameState.rickarooMode = s.rickarooMode;
@@ -52390,6 +53995,7 @@
         else if (activeMode === "ballaroo") currentTutorialStep = 22;
         else if (activeMode === "spinaroo") currentTutorialStep = 24;
         else if (activeMode === "droparoo") currentTutorialStep = 26;
+        else if (activeMode === "rocketaroo") currentTutorialStep = 28;
         else if (activeMode === "lingo") currentTutorialStep = 7;
         else if (activeMode === "game") currentTutorialStep = 0;
         else currentTutorialStep = 4;
@@ -52520,7 +54126,8 @@
         baskaroo: "tut-track-baskaroo",
         ballaroo: "tut-track-ballaroo",
         spinaroo: "tut-track-spinaroo",
-        droparoo: "tut-track-droparoo"
+        droparoo: "tut-track-droparoo",
+        rocketaroo: "tut-track-rocketaroo"
       };
       var trackColorMap = {
         game: "btn-3d-metallic-emerald ring-2 ring-white/75",
@@ -52632,7 +54239,7 @@
       }
 
       if (dotsEl && !isSingleGame) {
-        var trackStartMap = { game: 0, party: 4, lingo: 7, knock: 10, puzzle: 12, maze: 14, bouncaroo: 16, truearoo: 18, baskaroo: 20, ballaroo: 22, spinaroo: 24, droparoo: 26 };
+        var trackStartMap = { game: 0, party: 4, lingo: 7, knock: 10, puzzle: 12, maze: 14, bouncaroo: 16, truearoo: 18, baskaroo: 20, ballaroo: 22, spinaroo: 24, droparoo: 26, rocketaroo: 28 };
         var trackStart = (typeof trackStartMap[targetTrackMode] === "number") ? trackStartMap[targetTrackMode] : 0;
         var trackLen = meta.trackTotal || (isMazeTrack ? 2 : (isPuzzleTrack ? 2 : (isKnockTrack ? 2 : (isLingoTrack ? 3 : (isPartyTrack ? 3 : 4)))));
         var dotsHtml = "";
@@ -53969,6 +55576,7 @@
       var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
       var rActive = typeof isRickarooActive === "function" && isRickarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var tActive = typeof isTruearooActive === "function" && isTruearooActive();
       var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
@@ -53987,7 +55595,7 @@
       // In Langafun / Topicaroo / Puzzlaroo / Bouncaroo (Single Card): step out at <= 10s and patrol top of card!
       var spinarooOverlayEl = document.getElementById("spinaroo-question-overlay");
       var spinarooModalShowing = Boolean(spinarooOverlayEl && !spinarooOverlayEl.classList.contains("hidden"));
-      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && timerPanelVisible && !mActive && !kActive && !rActive && !drActive && !blActive && !tActive && !bkActive && !spActive && !modalBlocked && !spinarooModalShowing);
+      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && timerPanelVisible && !mActive && !kActive && !rActive && !drActive && !rktActive && !blActive && !tActive && !bkActive && !spActive && !modalBlocked && !spinarooModalShowing);
       if (shouldRoam) {
         if (!clockomizerRoam.active) {
           startClockomizerRoam();
@@ -54331,7 +55939,7 @@
 
     function toggleBombTimer() {
       unlockAudioOnGesture();
-      if (isRoundOrWinnerModalOpen()) {
+      if (isRoundOrWinnerModalOpen() || (typeof isRocketarooActive === "function" && isRocketarooActive())) {
         pauseBombTimerSilently();
         return;
       }
@@ -55409,12 +57017,15 @@
       var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
       var pActive = typeof isPuzzlarooActive === "function" && isPuzzlarooActive();
       var lActive = typeof isLingoModeActive === "function" && isLingoModeActive();
       var modeLabel = rActive
         ? "Rickaroo"
-        : drActive
-          ? "Droparoo"
+        : rktActive
+          ? "Rocketaroo"
+          : drActive
+            ? "Droparoo"
           : blActive
             ? "Ballaroo"
             : spActive
@@ -55558,6 +57169,7 @@
       var bkActive = isBaskarooActive();
       var blActive = typeof isBallarooActive === "function" && isBallarooActive();
       var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var rktActive = typeof isRocketarooActive === "function" && isRocketarooActive();
 
       if (rActive) {
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-2 pb-4 flex-grow w-full flex flex-col justify-center";
@@ -55565,13 +57177,14 @@
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
         if (floatingTicker) floatingTicker.classList.add("hidden");
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-2 mx-auto flex-grow flex items-center justify-center";
-      } else if (bkActive || blActive || drActive) {
+      } else if (bkActive || blActive || drActive || rktActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-black transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm cursor-pointer whitespace-nowrap";
         if (btn4) btn4.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
         if (mainArea) mainArea.className = "relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between";
         if (globalTicker) globalTicker.classList.add("hidden");
         if (bombTimerBox) bombTimerBox.classList.add("hidden");
-        if (floatingTicker) floatingTicker.classList.toggle("hidden", blActive || drActive);
+        if (rktActive && typeof pauseBombTimerSilently === "function") pauseBombTimerSilently();
+        if (floatingTicker) floatingTicker.classList.toggle("hidden", blActive || drActive || rktActive);
         if (topicsGrid) topicsGrid.className = "w-full max-w-4xl py-1 mx-auto flex-grow flex items-center justify-center";
       } else if (kActive) {
         if (btn1) btn1.className = "h-full px-2 rounded-lg text-xs font-bold transition-all flex items-center gap-1 cursor-pointer whitespace-nowrap bg-cyan-600/15 dark:bg-cyan-400/15 border border-cyan-500/30 dark:border-cyan-400/25 text-cyan-800 dark:text-cyan-200 hover:bg-cyan-600/25 dark:hover:bg-cyan-400/25";
@@ -56909,6 +58522,19 @@
         return;
       }
 
+      if (typeof isRocketarooActive === "function" && isRocketarooActive()) {
+        grid.className = "w-full max-w-4xl py-1 flex-grow flex items-center justify-center mx-auto";
+        if (!rocketarooState.players || rocketarooState.players.length === 0) {
+          initRocketarooRound(false);
+        }
+        grid.innerHTML = renderRocketarooCardSurface();
+        bindRocketarooInput();
+        updateRocketarooHudUI();
+        drawRocketarooCanvas();
+        startRocketarooLoop();
+        return;
+      }
+
       if (typeof isBallarooActive === "function" && isBallarooActive()) {
         grid.className = "w-full max-w-md py-1 flex-grow flex items-center justify-center mx-auto";
         if (!ballarooState.players || ballarooState.players.length === 0) {
@@ -57143,6 +58769,7 @@
         if (typeof updateTruearooPortraitTipUI === "function") updateTruearooPortraitTipUI();
         if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
         if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
+      if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
       }
     }
 
@@ -58430,6 +60057,7 @@
         baskaroo: { label: "🏀 Baskaroo!", title: "Baskaroo! on FlipChatPlay", msg: "🏀 Shooting hoops off bouncy trampolines in Baskaroo! on FlipChatPlay! Come play free!" },
         ballaroo: { label: "🕹️ Ballaroo!", title: "Ballaroo! on FlipChatPlay", msg: "🕹️ Flipping flaming flippers in 3D neon space pinball Ballaroo! on FlipChatPlay! Come play free!" },
         droparoo: { label: "🏃 Droparoo!", title: "Droparoo! on FlipChatPlay", msg: "🏃 Sprint across falling 3D cards, stomp Stacy & rescue your crew in Droparoo! on FlipChatPlay! Come play free!" },
+        rocketaroo: { label: "🚀 Rocketaroo!", title: "Rocketaroo! on FlipChatPlay", msg: "🚀 Blast through 99 galaxies in a 3D rocketship, recharge lasers at towers & defeat Alienaroo in Rocketaroo! on FlipChatPlay! Come play free!" },
         lingo: { label: "🗣️ Langafun", title: "Langafun on FlipChatPlay", msg: "🗣️ I'm learning new languages with interactive flashcards in Langafun on FlipChatPlay! Try it free!" },
         rickaroo: { label: "🕺 Rickaroo", title: "FlipChatPlay VIP Stage", msg: "🕺 Come check out the games and VIP surprises on FlipChatPlay!" },
         topicaroo: { label: "💬 Topicaroo", title: "Topicaroo on FlipChatPlay", msg: "💬 Playing Topicaroo on FlipChatPlay for fun conversations, laughs & party rounds! Come play free!" },
@@ -59142,6 +60770,7 @@
         "ballaroo-portrait-modal",
         "ballaroo-chill-over-modal",
         "droparoo-portrait-modal",
+        "rocketaroo-portrait-modal",
         "droparoo-round-pause-modal",
         "ballaroo-skin-modal",
         "ballaroo-board-modal",
@@ -59388,6 +61017,7 @@
           root.classList.toggle("vp-baskaroo-active", Boolean(bkActive));
           root.classList.toggle("vp-ballaroo-active", Boolean(blActive));
           root.classList.toggle("vp-droparoo-active", Boolean(typeof isDroparooActive === "function" && isDroparooActive()));
+          root.classList.toggle("vp-rocketaroo-active", Boolean(typeof isRocketarooActive === "function" && isRocketarooActive()));
           root.classList.toggle("vp-puzzlaroo-active", Boolean(pActive));
           root.classList.toggle("vp-rickaroo-active", Boolean(rActive));
           root.classList.toggle("vp-spinaroo-active", Boolean(spActive));
@@ -59406,6 +61036,7 @@
       updateBaskarooPortraitTipUI();
       if (typeof updateBallarooPortraitTipUI === "function") updateBallarooPortraitTipUI();
       if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
+      if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
       updatePuzzlarooLandscapeTipUI();
       if (mActive && typeof updateMazarooMotionButtonUI === "function") {
         updateMazarooMotionButtonUI();
