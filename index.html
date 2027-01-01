@@ -37677,7 +37677,11 @@
       rocketarooState.laserMode = "normal";
       rocketarooState.laserModeTimer = 0;
       rocketarooState.shieldTimer = 0;
-      rocketarooState.ship = { x: 96, y: 175, vx: 0, vy: 0, tilt: 0 };
+      rocketarooState.ship = { x: 92, y: 175, vx: 0, vy: 0, tilt: 0 };
+      rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
+      rocketarooState.joystickActive = false;
+      rocketarooState.joystickX = 0;
+      rocketarooState.joystickY = 0;
       rocketarooState.lasers = [];
       rocketarooState.enemyShots = [];
       rocketarooState.obstacles = [];
@@ -37870,7 +37874,8 @@
     }
 
     function stepRocketarooFrame(dt) {
-      if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss" && rocketarooState.phase !== "finish" && rocketarooState.phase !== "celebrate") return;
+      if (typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo()) return;
+      if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss" && rocketarooState.phase !== "finish" && rocketarooState.phase !== "portal_zoom" && rocketarooState.phase !== "celebrate") return;
       var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
       var scrollSpd = 125 + Math.min(115, lv * 2.2);
       var s = rocketarooState.ship;
@@ -37945,15 +37950,16 @@
         s.x += Math.max(300, (zfg.x + 14 - s.x) * 4.5) * dt;
         s.y += (zfg.y - s.y) * Math.min(1, dt * 6);
         s.tilt += (0 - s.tilt) * Math.min(1, dt * 10);
-        if (Math.random() < 0.75) {
+        if (Math.random() < 0.8) {
           rocketarooState.particles.push({
             x: s.x - 24,
             y: s.y + (Math.random() - 0.5) * 10,
-            vx: -140 - Math.random() * 80,
+            vx: -150 - Math.random() * 90,
             vy: (Math.random() - 0.5) * 30,
             r: 3 + Math.random() * 3,
-            color: Math.random() < 0.5 ? "#38bdf8" : "#fde047",
-            life: 0.35
+            col: Math.random() < 0.5 ? "#38bdf8" : "#fde047",
+            life: 0.35,
+            maxLife: 0.35
           });
         }
         if (s.x >= zfg.x - 10) {
@@ -38007,7 +38013,7 @@
             fireTimer: 1.1,
             hitFlash: 0
           };
-          addRocketarooFloatingMsg("⚠️ ALIENAROO INCOMING! (1/3)", ROCKETAROO_CW * 0.5, 95, "#f43f5e");
+          addRocketarooFloatingMsg("⚠️ ALIENAROO INCOMING! (3 ALIEN LIVES)", ROCKETAROO_CW * 0.5, 95, "#f43f5e");
         }
       }
 
@@ -38086,9 +38092,11 @@
             spawnRocketarooExplosion(lz.x, lz.y, "#a855f7", "#38bdf8", 8);
             if (boss.hp <= 0) {
               rocketarooState.bossKills = (rocketarooState.bossKills || 0) + 1;
-              spawnRocketarooExplosion(boss.x, boss.y, "#fde047", "#ec4899", 36);
+              spawnRocketarooExplosion(boss.x, boss.y, "#fde047", "#ec4899", 42);
+              spawnRocketarooExplosion(boss.x, boss.y, "#38bdf8", "#f97316", 24);
               if (rocketarooState.bossKills < 3) {
                 var nextWave = rocketarooState.bossKills + 1;
+                var alienLivesLeft = 3 - rocketarooState.bossKills;
                 var nextHp = (5 + lv * 2) + (nextWave - 1) * 2;
                 playRocketarooSound("boom");
                 rocketarooState.turnScore += 500;
@@ -38103,7 +38111,9 @@
                   fireTimer: Math.max(0.55, 1.1 - (nextWave - 1) * 0.18),
                   hitFlash: 0
                 };
-                var waveMsg = nextWave === 2 ? "👽 ALIENAROO RETURNS! (2/3)" : "💀 FINAL ALIENAROO! (3/3)";
+                var waveMsg = alienLivesLeft === 2
+                  ? "💥 ALIENAROO DOWN! 2 ALIEN LIVES LEFT!!"
+                  : "💥 ALIENAROO BLASTED! 1 FINAL ALIEN LIFE LEFT!!";
                 addRocketarooFloatingMsg(waveMsg, ROCKETAROO_CW * 0.5, 95, "#f43f5e");
               } else {
                 playRocketarooSound("win");
@@ -38111,7 +38121,7 @@
                 rocketarooState.enemyShots = [];
                 rocketarooState.phase = "portal_zoom";
                 rocketarooState.finishGate = { x: ROCKETAROO_CW - 95, y: 170, pulse: 0 };
-                addRocketarooFloatingMsg("🌀 PORTAL OPEN! ZOOMING TO LEVEL " + Math.min(99, lv + 1) + "!", ROCKETAROO_CW * 0.5, 105, "#38bdf8");
+                addRocketarooFloatingMsg("💥 0 LIVES LEFT! ZOOMING THROUGH PORTAL TO LEVEL " + Math.min(99, lv + 1) + "!", ROCKETAROO_CW * 0.5, 105, "#38bdf8");
               }
             }
           }
@@ -38346,7 +38356,7 @@
 
       // 5b. Clear START Launch Archway near beginning of map
       if (rocketarooState.distance < 210) {
-        var startGateX = Math.max(-40, 155 - rocketarooState.distance);
+        var startGateX = Math.max(-40, 160 - rocketarooState.distance);
         ctx.save();
         ctx.strokeStyle = "#34d399";
         ctx.lineWidth = 4;
@@ -38667,7 +38677,7 @@
         ctx.fillStyle = "#f8fafc";
         ctx.font = "900 9px system-ui,sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText("ALIENAROO " + (b.wave || 1) + "/3", 0, -61);
+        ctx.fillText("ALIENAROO • " + Math.max(1, 4 - (b.wave || 1)) + " LIVES", 0, -61);
         ctx.restore();
       }
 
@@ -38780,7 +38790,7 @@
       ctx.fillStyle = "#f8fafc";
       ctx.font = "900 9px system-ui,sans-serif";
       ctx.textAlign = "left";
-      ctx.fillText(g.name.toUpperCase() + (rocketarooState.phase === "boss" ? " • ALIENAROO!" : (rocketarooState.phase === "finish" ? " • FINISH GATE!" : (" • " + Math.round(pct * 100) + "%"))), 192, 20);
+      ctx.fillText(g.name.toUpperCase() + (rocketarooState.phase === "boss" ? " • ALIENAROO!" : ((rocketarooState.phase === "finish" || rocketarooState.phase === "portal_zoom") ? " • WARP PORTAL!" : (" • " + Math.round(pct * 100) + "%"))), 192, 20);
 
       // 14. Floating Canvas Messages (Replaces Toasts!)
       for (var fmi = 0; fmi < rocketarooState.floatingMsgs.length; fmi++) {
