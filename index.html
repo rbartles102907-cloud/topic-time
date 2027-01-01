@@ -8463,6 +8463,20 @@
       transform-origin: center bottom;
       filter: drop-shadow(0 10px 18px rgba(2, 6, 23, 0.82));
     }
+    .clockomizer-roamer-actor.hidden {
+      display: none !important;
+    }
+    @keyframes startBtnSoftPulse {
+      0%, 100% {
+        box-shadow: 0 4px 0 #065f46, 0 0 10px rgba(52, 211, 153, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      }
+      50% {
+        box-shadow: 0 4px 0 #065f46, 0 0 22px rgba(52, 211, 153, 0.78), 0 0 34px rgba(34, 211, 238, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      }
+    }
+    .start-btn-soft-pulse {
+      animation: startBtnSoftPulse 2.2s ease-in-out infinite;
+    }
     .clockomizer-roamer-slot {
       position: relative;
       display: flex;
@@ -8574,19 +8588,15 @@
     </div>
   </div>
 
-  <!-- Collapsed Top Menu Restore Bar (Visible Only When Menu Is Collapsed) -->
-  <div id="collapsed-menu-restore-bar" class="hidden relative z-40 w-full flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1.5 pb-1 px-2 sm:px-3 shrink-0">
+  <!-- Compact Top Menu Bar (Always Visible) -->
+  <div id="collapsed-menu-restore-bar" class="relative z-40 w-full flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 pt-1.5 pb-1 px-2 sm:px-3 shrink-0">
     <button id="collapsed-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="hidden btn-3d-metallic-emerald install-tab-attention min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-2 ring-emerald-200/80 shadow-[0_6px_18px_rgba(16,185,129,0.5)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-300">
       <i class="fa-solid fa-download text-white text-[10px] sm:text-xs shrink-0"></i>
       <span id="collapsed-install-label">Install App</span>
     </button>
-    <button id="expand-header-btn" onclick="toggleTopMenuCollapsed(false)" type="button" title="Expand top menu" aria-label="Expand Menu" class="btn-3d-metallic-blue min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-cyan-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400">
-      <i class="fa-solid fa-angles-down text-cyan-200 text-[10px] sm:text-xs shrink-0"></i>
-      <span id="expand-menu-label">Expand Menu</span>
-    </button>
-    <button id="collapsed-games-btn" onclick="toggleScoresModal(true)" type="button" title="Choose a Game" aria-label="Games" class="btn-3d-metallic-blue min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-amber-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
+    <button id="collapsed-games-btn" onclick="toggleScoresModal(true)" type="button" title="Choose a Game" aria-label="Games Menu" class="btn-3d-metallic-blue min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 shadow-[0_6px_18px_rgba(37,99,235,0.45)] ring-1 ring-amber-300/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300">
       <i class="fa-solid fa-gamepad text-amber-200 text-[10px] sm:text-xs shrink-0"></i>
-      <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[10.5px] sm:text-xs leading-none">Games</span>
+      <span id="expand-more-games-label" class="expand-more-games-pulse font-black text-amber-200 uppercase tracking-wider text-[10.5px] sm:text-xs leading-none">Games Menu</span>
     </button>
     <button id="collapsed-online-room-btn" onclick="openOnlineRoomModal()" type="button" title="Play Together Online" aria-label="Play Together Online" class="btn-3d-metallic-emerald play-together-wave min-h-[34px] sm:min-h-[42px] px-2.5 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-sm font-black tracking-wide inline-flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer select-none whitespace-nowrap shrink-0 ring-1 ring-cyan-300/70 shadow-[0_6px_18px_rgba(16,185,129,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
       <span id="collapsed-online-dot" class="w-2 h-2 rounded-full bg-cyan-200 shrink-0"></span>
@@ -8597,92 +8607,13 @@
       <i class="fa-solid fa-share-nodes text-pink-200 text-[10px] sm:text-xs shrink-0"></i>
       <span class="i18n-share-word">Share</span>
     </button>
+    <button id="collapsed-info-btn" onclick="toggleInfoHelpModal(true)" type="button" title="About, Tutorial, Privacy &amp; Cache Help" aria-label="About, Tutorial, Privacy and Help" class="btn-3d-metallic-slate install-tab-attention min-h-[34px] sm:min-h-[42px] w-[34px] sm:w-[42px] rounded-full inline-flex items-center justify-center cursor-pointer select-none shrink-0 ring-1 ring-cyan-300/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">
+      <i class="fa-solid fa-circle-info text-cyan-200 text-xs sm:text-sm"></i>
+    </button>
   </div>
 
-  <!-- Header -->
-  <header id="app-top-header" class="relative z-40 w-full glass-panel border-b border-slate-200/60 dark:border-slate-800/60 shrink-0">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 min-h-[3.5rem] py-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
-      <div class="flex items-center gap-2 cursor-pointer shrink-0 min-w-0" onclick="resetToInitial()">
-        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-indigo-500 shadow-sm shrink-0 bg-slate-900 overflow-hidden flex items-center justify-center">
-          <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-cover">
-        </div>
-        <div class="min-w-0">
-          <h1 class="font-extrabold text-sm sm:text-lg tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent leading-none truncate">
-            Nellie B - FlipChatPlay
-          </h1>
-          <p id="header-tagline" class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-indigo-500 dark:text-indigo-400 mt-0.5 truncate">LET&#39;S CHAT IT UP</p>
-        </div>
-      </div>
-
-      <div class="flex-1 hidden xl:flex items-center justify-center gap-2">
-        <span id="header-follow-text" class="flashing-follow-slow font-black text-xl 2xl:text-2xl tracking-wider uppercase drop-shadow">Follow Me</span>
-        <span class="pointing-arrow-right text-xl 2xl:text-2xl text-red-500 select-none" title="Pointing to TikTok">👉</span>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-end gap-1.5 min-w-0 max-w-full ml-auto pb-1">
-        <div class="h-9 px-1.5 box-border flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm shrink-0" title="Select Language">
-          <i class="fa-solid fa-globe text-xs text-indigo-600 dark:text-cyan-300 pl-1"></i>
-          <select id="language-select" onchange="setLanguage(this.value)" class="h-full bg-transparent text-slate-900 dark:text-white text-[11px] sm:text-xs font-extrabold pr-1 focus:outline-none cursor-pointer">
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="de">Deutsch</option>
-            <option value="pt">Português</option>
-            <option value="it">Italiano</option>
-            <option value="sv">Svenska</option>
-            <option value="nl">Nederlands</option>
-          </select>
-        </div>
-
-        <a href="https://www.tiktok.com/@nellie_b" target="_blank" rel="noopener noreferrer" class="btn-3d-metallic-slate h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black shrink-0 select-none leading-none" title="TikTok">
-          <i class="fa-brands fa-tiktok text-sm text-pink-300"></i>
-          <span id="header-tiktok-desktop">TikTok</span>
-        </a>
-
-        <button id="open-favorites-btn" onclick="toggleFavoritesDrawer(true)" class="btn-3d-metallic-slate relative h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none" title="Saved Topics" aria-label="Saved Topics">
-          <i class="fa-solid fa-heart text-sm text-rose-400"></i>
-          <span id="favorites-badge" class="hidden absolute -top-1.5 -right-1.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow border border-white/60">0</span>
-        </button>
-
-        <button id="global-music-toggle-btn" onclick="toggleGlobalMusicMute()" title="Mute / Unmute Music" aria-label="Mute or Unmute Music" aria-pressed="false" class="btn-3d-metallic-amber h-9 px-2.5 box-border inline-flex items-center justify-center gap-1 rounded-xl cursor-pointer shrink-0 select-none text-xs font-black">
-          <i class="global-music-icon fa-solid fa-music text-sm"></i>
-          <span class="global-music-label hidden sm:inline">Music</span>
-        </button>
-
-        <button onclick="toggleDarkMode()" title="Toggle Theme" aria-label="Toggle Theme" class="btn-3d-metallic-slate h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
-          <i class="fa-solid fa-sun text-amber-300 dark:hidden text-sm"></i>
-          <i class="fa-solid fa-moon hidden dark:block text-cyan-200 text-sm"></i>
-        </button>
-
-        <button id="header-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="btn-3d-metallic-emerald h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
-          <i class="fa-solid fa-mobile-screen-button text-xs text-white shrink-0"></i>
-          <span id="header-install-label">Install App</span>
-        </button>
-
-        <button id="header-leaderboard-btn" onclick="openLeaderboardModal()" type="button" title="Current Game Leaderboard" aria-label="Leaderboard" class="hidden btn-3d-metallic-amber h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
-          <i class="fa-solid fa-trophy text-xs text-amber-200 shrink-0"></i>
-          <span id="header-leaderboard-label">Leaderboard</span>
-        </button>
-
-        <button id="header-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple h-9 box-border inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
-          <i class="fa-solid fa-share-nodes text-xs text-pink-200 shrink-0"></i>
-          <span class="i18n-share-word">Share</span>
-        </button>
-
-        <button id="header-info-btn" onclick="toggleInfoHelpModal(true)" title="About, Tutorial, Privacy & Cache Help" aria-label="About, Tutorial, Privacy and Help" class="btn-3d-metallic-slate h-9 w-9 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
-          <i class="fa-solid fa-circle-info text-sm text-cyan-200"></i>
-        </button>
-
-        <button id="collapse-header-btn" onclick="toggleTopMenuCollapsed(true)" type="button" title="Collapse top menu and controls for more card space" aria-label="Collapse top menu and controls" class="btn-3d-metallic-slate h-9 box-border inline-flex items-center justify-center gap-1 px-2.5 sm:px-3 rounded-xl text-xs font-black cursor-pointer shrink-0 select-none leading-none">
-          <i class="fa-solid fa-angles-up text-xs text-cyan-200"></i>
-          <span id="collapse-menu-label" class="hidden md:inline">Collapse</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
   <!-- Global Scrolling Leaderboard Ticker (All Players Up to 10) -->
-  <div id="global-ticker-container" class="relative z-30 w-full bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-indigo-500/30 overflow-hidden py-1.5 shadow-sm transition-colors pointer-events-none select-none">
+  <div id="global-ticker-container" class="hidden relative z-30 w-full bg-white/95 dark:bg-slate-900/95 border-b border-slate-200 dark:border-indigo-500/30 overflow-hidden py-1.5 shadow-sm transition-colors pointer-events-none select-none">
     <div class="overflow-hidden whitespace-nowrap w-full relative">
       <div id="leaderboard-ticker" class="animate-marquee flex items-center gap-5 text-xs font-bold"></div>
     </div>
@@ -8690,46 +8621,6 @@
 
   <main id="main-content-area" class="relative z-10 max-w-7xl mx-auto px-3 sm:px-5 pt-1 pb-2 flex-grow w-full flex flex-col justify-between">
     <div id="top-controls-wrapper" class="shrink-0 mb-1 space-y-1">
-      <div id="top-controls-row" class="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-2.5 items-stretch py-0.5 text-xs">
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2 items-stretch">
-          <button id="main-setup-cta-btn" type="button" onclick="openScoresModal(false)" title="CLICK HERE FOR MORE GAMES" class="btn-3d-metallic-purple setup-cta-card w-full min-h-[56px] px-3 py-2 rounded-2xl flex items-center justify-center text-center cursor-pointer touch-manipulation select-none">
-            <span id="main-setup-cta-title" class="setup-cta-pulse-text cta-3d-block-title text-xs sm:text-sm leading-tight">
-              CLICK HERE FOR MORE GAMES
-            </span>
-          </button>
-
-          <button id="header-online-room-btn" type="button" onclick="openOnlineRoomModal()" title="Click Here to Play Together Online" aria-label="Click Here to Play Together Online" class="btn-3d-metallic-blue play-together-wave w-full min-h-[56px] px-3 py-2 rounded-2xl flex items-center justify-center gap-2 text-center cursor-pointer touch-manipulation select-none">
-            <span id="header-online-dot" class="w-2.5 h-2.5 rounded-full bg-cyan-300 shrink-0"></span>
-            <span id="header-online-label" class="font-black text-xs sm:text-sm leading-tight uppercase tracking-wide text-white">
-              Click Here to Play Together Online
-            </span>
-          </button>
-        </div>
-
-        <button id="main-flashy-round-display" type="button" onclick="openScoresModal(true)" class="flashy-3d-plaque lg:col-span-5 w-full min-h-[60px] px-4 py-2 rounded-2xl flex items-center justify-between gap-3 text-left cursor-pointer transition-transform hover:scale-[1.01] active:translate-y-[2px] touch-manipulation">
-          <div class="min-w-0 flex flex-col justify-center">
-            <div class="flex items-center gap-1.5 flex-wrap mb-1">
-              <span id="main-display-mode-tag" class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/60 text-[10px] font-black uppercase tracking-wider text-emerald-200 whitespace-nowrap">
-                💬 TOPICAROO &bull; GAME MODE
-              </span>
-              <span id="main-display-pts-tag" class="px-2 py-0.5 rounded-md bg-pink-500/25 border border-pink-400/40 text-[10px] font-black uppercase tracking-wider text-pink-200 whitespace-nowrap">
-                100 - 10,000 PTS
-              </span>
-            </div>
-            <div id="main-display-round-text" class="flashy-3d-gold-title text-lg sm:text-xl leading-none truncate">
-              GAME MODE &bull; R1/5
-            </div>
-          </div>
-          <div class="shrink-0 flex flex-col items-end justify-center text-right border-l border-white/15 pl-3">
-            <span id="main-display-count-kicker" class="text-[9px] font-black uppercase tracking-widest text-cyan-300/90 leading-none mb-1">
-              CARDS IN PLAY
-            </span>
-            <div id="main-display-count-text" class="flashy-3d-cyan-count text-xl sm:text-2xl leading-none whitespace-nowrap">
-              1 CARD
-            </div>
-          </div>
-        </button>
-      </div>
 
       <!-- Mobile Single Card Suggestion Tip (Shown on mobile phones while 4-card layout is active) -->
       <div id="mobile-single-card-tip" class="hidden max-w-5xl mx-auto w-full px-3 py-1.5 rounded-xl bg-indigo-500/15 dark:bg-indigo-950/75 border border-indigo-400/40 dark:border-cyan-400/35 shadow-sm flex items-center justify-between gap-2 text-xs">
@@ -10225,14 +10116,12 @@
     <div onclick="toggleScoresModal(false)" class="absolute inset-0 bg-slate-900/75 backdrop-blur-sm cursor-pointer"></div>
     <div id="scores-modal-scroll" onscroll="hideScoreCharHoverZoom(); handleZiparooModalScroll('hub');" class="relative w-full max-w-6xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-6 shadow-2xl z-10 text-slate-700 dark:text-slate-300 space-y-4 max-h-[90vh] overflow-y-auto custom-scroll">
       <div class="flex flex-col gap-3 border-b border-slate-200 dark:border-slate-800 pb-3.5">
-        <div class="flex items-center justify-center gap-2 flex-wrap">
-          <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:32px;">
+          <div class="hidden sm:block" style="width:96px;flex-shrink:0;" aria-hidden="true"></div>
+          <h3 id="scores-modal-title" class="font-bold text-base sm:text-lg text-slate-900 dark:text-white flex items-center justify-center text-center gap-2 min-w-0" style="flex:1 1 auto;">
             <i class="fa-solid fa-trophy text-amber-500"></i> Choose Your Game
           </h3>
-          <button type="button" id="ziparoo-hub-summon-btn" onclick="startZiparooTour('hub', true)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/60 text-cyan-700 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none">
-            <span>⚡</span><span class="ziparoo-summon-label">Ziparoo Guide</span>
-          </button>
-          <button type="button" id="scores-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none" aria-pressed="false">
+          <button type="button" id="scores-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="shrink-0 px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none whitespace-nowrap" aria-pressed="false">
             <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
           </button>
         </div>
@@ -10252,6 +10141,61 @@
           <button type="button" onclick="toggleScoresModal(false)" class="btn-3d-metallic-blue w-full min-h-[42px] px-2 sm:px-3 py-2 rounded-xl font-black text-[11px] sm:text-xs tracking-wide cursor-pointer flex items-center justify-center gap-1.5 select-none touch-manipulation">
             <span id="setup-close-window-label" class="truncate">Close Window</span>
           </button>
+        </div>
+        <div id="scores-hub-utilities-row" class="w-full flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80">
+          <a href="https://www.tiktok.com/@nellie.b5?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 cursor-pointer shrink-0 min-w-0" title="Nellie B on TikTok">
+            <div class="w-8 h-8 rounded-full border-2 border-indigo-500 shadow-sm shrink-0 bg-slate-900 overflow-hidden flex items-center justify-center">
+              <img src="https://raw.githubusercontent.com/rbartles102907-cloud/topic-time/main/Nellie_head.png" alt="Nellie" class="w-full h-full object-cover">
+            </div>
+            <div class="min-w-0">
+              <div class="font-extrabold text-xs sm:text-sm tracking-tight bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 dark:from-indigo-400 dark:via-purple-300 dark:to-pink-400 bg-clip-text text-transparent leading-none truncate">
+                Nellie B - FlipChatPlay
+              </div>
+              <p id="header-tagline" class="text-[9px] font-bold tracking-widest uppercase text-indigo-500 dark:text-indigo-400 mt-0.5 truncate">LET&#39;S CHAT IT UP</p>
+            </div>
+          </a>
+          <div class="flex flex-wrap items-center justify-center sm:justify-end gap-1.5 flex-1 min-w-0">
+            <div class="h-8 px-1.5 box-border flex items-center gap-1 bg-slate-200 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl shadow-sm shrink-0" title="Select Language">
+              <i class="fa-solid fa-globe text-xs text-indigo-600 dark:text-cyan-300 pl-1"></i>
+              <select id="language-select" onchange="setLanguage(this.value)" class="h-full bg-transparent text-slate-900 dark:text-white text-[11px] font-extrabold pr-1 focus:outline-none cursor-pointer">
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="pt">Português</option>
+                <option value="it">Italiano</option>
+                <option value="sv">Svenska</option>
+                <option value="nl">Nederlands</option>
+              </select>
+            </div>
+            <a href="https://www.tiktok.com/@nellie.b5?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer" class="btn-3d-metallic-slate h-8 box-border inline-flex items-center justify-center gap-1 px-2.5 rounded-xl text-[11px] font-black shrink-0 select-none leading-none" title="TikTok">
+              <i class="fa-brands fa-tiktok text-xs text-pink-300"></i>
+              <span id="header-tiktok-desktop">TikTok</span>
+            </a>
+            <button id="global-music-toggle-btn" onclick="toggleGlobalMusicMute()" title="Mute / Unmute Music" aria-label="Mute or Unmute Music" aria-pressed="false" class="btn-3d-metallic-amber h-8 px-2.5 box-border inline-flex items-center justify-center gap-1 rounded-xl cursor-pointer shrink-0 select-none text-[11px] font-black">
+              <i class="global-music-icon fa-solid fa-music text-xs"></i>
+              <span class="global-music-label hidden sm:inline">Music</span>
+            </button>
+            <button onclick="toggleDarkMode()" title="Toggle Theme" aria-label="Toggle Theme" class="btn-3d-metallic-slate h-8 w-8 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
+              <i class="fa-solid fa-sun text-amber-300 dark:hidden text-xs"></i>
+              <i class="fa-solid fa-moon hidden dark:block text-cyan-200 text-xs"></i>
+            </button>
+            <button id="header-install-app-btn" onclick="handlePwaInstallClick()" type="button" title="Install FlipChatPlay App" aria-label="Install FlipChatPlay App" class="btn-3d-metallic-emerald h-8 box-border inline-flex items-center justify-center gap-1 px-2.5 rounded-xl text-[11px] font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
+              <i class="fa-solid fa-mobile-screen-button text-xs text-white shrink-0"></i>
+              <span id="header-install-label">Install App</span>
+            </button>
+            <button id="header-leaderboard-btn" onclick="openLeaderboardModal('scores'); toggleScoresModal(false);" type="button" title="Current Game Leaderboard" aria-label="Leaderboard" class="btn-3d-metallic-amber h-8 box-border inline-flex items-center justify-center gap-1 px-2.5 rounded-xl text-[11px] font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
+              <i class="fa-solid fa-trophy text-xs text-amber-200 shrink-0"></i>
+              <span id="header-leaderboard-label">Leaderboard</span>
+            </button>
+            <button id="header-share-btn" onclick="shareFlipChatPlay()" type="button" title="Share FlipChatPlay" aria-label="Share FlipChatPlay" class="btn-3d-metallic-purple h-8 box-border inline-flex items-center justify-center gap-1 px-2.5 rounded-xl text-[11px] font-black cursor-pointer shrink-0 select-none whitespace-nowrap leading-none">
+              <i class="fa-solid fa-share-nodes text-xs text-pink-200 shrink-0"></i>
+              <span class="i18n-share-word">Share</span>
+            </button>
+            <button id="header-info-btn" onclick="toggleInfoHelpModal(true, 'scores'); toggleScoresModal(false);" title="About, Tutorial, Privacy &amp; Cache Help" aria-label="About, Tutorial, Privacy and Help" class="btn-3d-metallic-slate install-tab-attention h-8 w-8 box-border inline-flex items-center justify-center rounded-xl cursor-pointer shrink-0 select-none">
+              <i class="fa-solid fa-circle-info text-xs text-cyan-200"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -10749,9 +10693,6 @@
           <span id="detail-status-pill" class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-700 dark:text-emerald-300 text-[10px] font-black uppercase tracking-wider">
             Active Now
           </span>
-          <button type="button" id="ziparoo-detail-summon-btn" onclick="startZiparooTour('detail', true)" class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/60 text-cyan-700 dark:text-cyan-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none">
-            <span>⚡</span><span class="ziparoo-summon-label">Ziparoo Guide</span>
-          </button>
           <button type="button" id="detail-music-toggle-btn" onclick="toggleGlobalMusicMute()" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/60 text-amber-800 dark:text-amber-200 text-[10px] font-black uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer select-none" aria-pressed="false">
             <i class="global-music-icon fa-solid fa-music"></i><span class="global-music-label">Music On</span>
           </button>
@@ -11103,7 +11044,7 @@
           <button type="button" id="detail-secondary-action-btn" onclick="handleDetailSecondaryAction()" class="btn-3d-metallic-slate w-full min-h-[44px] px-3 py-2 rounded-xl text-xs sm:text-sm font-black leading-tight flex items-center justify-center text-center cursor-pointer select-none touch-manipulation">
             Close Window
           </button>
-          <button id="scores-save-btn" onclick="commitGameDetailSetup()" class="btn-3d-metallic-emerald w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm leading-tight flex items-center justify-center gap-1.5 text-center cursor-pointer select-none touch-manipulation">
+          <button id="scores-save-btn" onclick="commitGameDetailSetup()" class="btn-3d-metallic-emerald start-btn-soft-pulse w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm leading-tight flex items-center justify-center gap-1.5 text-center cursor-pointer select-none touch-manipulation">
             <i class="fa-solid fa-play"></i>
             <span>Start Game!</span>
           </button>
@@ -13132,7 +13073,7 @@
     var cardCameoActive = [false, false, false, false];
     var ambientCameoInterval = null;
     var languageSwitchSeq = 0;
-    var isTopMenuCollapsed = localStorage.getItem("nellieb_menu_collapsed") === "1";
+    var isTopMenuCollapsed = true;
     var mobileAutoCollapseSuppressed = false;
     var expandTabPulseTimer = null;
     var topicCache = {};
@@ -19326,7 +19267,7 @@
       setText("header-tiktok-desktop", t("tiktokDesktop"));
       setText("collapse-menu-label", t("collapseMenu"));
       setText("expand-menu-label", t("expandMenu"));
-      setText("expand-more-games-label", t("gamesWord"));
+      setText("expand-more-games-label", "Games Menu");
       setText("hub-scroll-left-label", t("scrollLeftLabel"));
       setText("hub-scroll-right-label", t("scrollRightLabel"));
       var mlb = document.querySelector(".hub-mob-left-lbl");
@@ -19531,7 +19472,7 @@
       setText("rickaroo-rolled-watch-btn", t("rickarooKeepWatching"));
       setText("rickaroo-rolled-back-btn", t("rickarooGoBackBtn"));
 
-      setText("expand-more-games-label", t("moreGamesShort"));
+      setText("expand-more-games-label", "Games Menu");
       setText("bomb-reset-label", t("resetShort"));
       setText("end-round-short-label", t("endShort"));
       setText("mazaroo-end-round-label", t("endRound"));
@@ -19670,7 +19611,7 @@
       var gameLabel = cfg ? cfg.name : "Game";
       if (saveBtn) {
         saveBtn.innerHTML = '<i class="fa-solid fa-play"></i> <span>' + escapeHtml(tFmt("detailStartGameFmt", { game: gameLabel })) + '</span>';
-        saveBtn.className = "btn-3d-metallic-emerald w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm leading-tight flex items-center justify-center gap-1.5 text-center cursor-pointer select-none touch-manipulation";
+        saveBtn.className = "btn-3d-metallic-emerald start-btn-soft-pulse w-full min-h-[44px] px-3 py-2 rounded-xl font-black text-xs sm:text-sm leading-tight flex items-center justify-center gap-1.5 text-center cursor-pointer select-none touch-manipulation";
       }
       if (secBtn) {
         if (gameState && gameState.enabled) {
@@ -20388,7 +20329,32 @@
       setupCardSpinState.seqTimers = [];
     }
 
+    var SETUP_CARD_PREVIEW_IMAGES = {
+      ballaroo: "assets/ballaroo-preview.jpg",
+      baskaroo: "assets/baskaroo-preview.png",
+      bouncaroo: "assets/bouncaroo-preview.jpg",
+      droparoo: "assets/droparoo-preview.jpg",
+      knockaroo: "assets/knockaroo-preview.jpg",
+      lingo: "assets/langafun-preview.jpg",
+      mazaroo: "assets/mazaroo-preview.png",
+      puzzlaroo: "assets/puzzlaroo-preview.jpg",
+      rickaroo: "assets/rickaroo-preview.jpg",
+      spinaroo: "assets/spinaroo-preview.jpg",
+      topicaroo: "assets/topicaroo-preview.jpg",
+      truearoo: "assets/truearoo-preview.jpg"
+    };
+
     function getMiniPreviewStageHtml(key) {
+      var kLower = String(key || "").toLowerCase();
+      var previewImg = SETUP_CARD_PREVIEW_IMAGES[kLower];
+      if (previewImg) {
+        var fitMode = (kLower === "truearoo" || kLower === "baskaroo" || kLower === "mazaroo") ? "contain" : "cover";
+        return (
+          '<div class="mini-prev-stage" style="padding:0;overflow:hidden;background:#090d1a;border:1.5px solid #38bdf8;display:flex;align-items:center;justify-content:center;">' +
+            '<img src="' + escapeHtml(previewImg) + '" alt="' + escapeHtml(kLower) + ' preview" style="width:100%;height:100%;object-fit:' + fitMode + ';object-position:center;display:block;border-radius:6px;" />' +
+          '</div>'
+        );
+      }
       var callouts = {
         baskaroo: "Drain That Bank Shot!",
         bouncaroo: "Bounce, Tilt & Score!",
@@ -20625,10 +20591,13 @@
         var isOn = (k === activeKey);
         var wrap = document.createElement("div");
         wrap.className = "setup-card-mini-preview";
+        var zipBadgeHtml = SETUP_CARD_PREVIEW_IMAGES[k]
+          ? ''
+          : '<span class="text-[7.5px] sm:text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 shrink-0">ZIPAROO!</span>';
         wrap.innerHTML =
           '<div class="flex items-center justify-between w-full gap-1">' +
             '<span class="text-[10px] sm:text-[11px] font-black text-amber-300 truncate">' + escapeHtml(titleTxt) + '</span>' +
-            '<span class="text-[7.5px] sm:text-[8px] font-black uppercase px-1.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 shrink-0">ZIPAROO!</span>' +
+            zipBadgeHtml +
           '</div>' +
           getMiniPreviewStageHtml(k) +
           '<button type="button" id="setup-card-activate-ziparoo-' + escapeHtml(k) + '" data-ziparoo-key="' + escapeHtml(k) + '" onclick="event.stopPropagation(); activateSetupGameCard(\'' + escapeHtml(k) + '\');" class="setup-card-activate-btn setup-card-activate-ziparoo-btn' + (isOn ? ' is-active' : '') + '" aria-pressed="' + (isOn ? 'true' : 'false') + '">' +
@@ -20889,8 +20858,10 @@
         if (!isCenter && card.classList.contains("is-flipped")) {
           card.classList.remove("is-flipped");
         }
+        var centerScale = isCenter ? (isMobileDrum ? 1.09 : 1.12) : 0.94;
+        var centerZPush = isCenter ? 26 : 0;
         card.style.transition = (Math.abs(diff) > n * 0.38) ? "none" : "";
-        card.style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), calc(-50% + " + Math.round(tyOff) + "px), " + Math.round(tz) + "px) rotateY(" + (isCenter ? 0 : angleDeg).toFixed(2) + "deg)";
+        card.style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), calc(-50% + " + Math.round(tyOff) + "px), " + Math.round(tz + centerZPush) + "px) rotateY(" + (isCenter ? 0 : angleDeg).toFixed(2) + "deg) scale(" + centerScale.toFixed(2) + ")";
         card.style.opacity = isCenter ? "1" : Math.max(0.28, 0.26 + 0.68 * Math.pow(cosFactor, 1.1)).toFixed(2);
         card.style.pointerEvents = isFrontVisible ? "auto" : "none";
         card.style.zIndex = String(isCenter ? 30 : Math.round(16 + cosRad * 12));
@@ -22252,6 +22223,10 @@
       gameState.roundFlipCount = 0;
 
       syncTimerDefaultForActiveMode();
+      if (prevActiveKey !== key) {
+        if (typeof dockClockomizerHome === "function") dockClockomizerHome(false);
+        if (typeof resetBombTimer === "function") resetBombTimer(false);
+      }
       clearAllCardTypingTimers();
       clearAllCardFlipTimers();
       clearAllCardCameos();
@@ -22307,28 +22282,28 @@
         if (typeof initTruearooRound === "function") initTruearooRound(true, false);
       } else if (typeof isBallarooActive === "function" && isBallarooActive()) {
         cardCountView = 1;
-        pauseBombTimerSilently();
+        resetBombTimer(false);
         cardPointValues[0] = pickRandomCardPoints();
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
         if (typeof initBallarooRound === "function") initBallarooRound(true);
       } else if (typeof isDroparooActive === "function" && isDroparooActive()) {
         cardCountView = 1;
-        pauseBombTimerSilently();
+        resetBombTimer(false);
         cardPointValues[0] = pickRandomCardPoints();
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
         if (typeof initDroparooRound === "function") initDroparooRound(true);
       } else if (bkActive) {
         cardCountView = 1;
-        pauseBombTimerSilently();
+        resetBombTimer(false);
         cardPointValues[0] = pickRandomCardPoints();
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
         if (typeof initBaskarooRound === "function") initBaskarooRound(false);
       } else if (spActive) {
         cardCountView = 1;
-        pauseBombTimerSilently();
+        resetBombTimer(false);
         cardPointValues[0] = pickRandomCardPoints();
         gameState.pointsPerRound = cardPointValues[0];
         cardRevealedStates[0] = true;
@@ -44316,6 +44291,7 @@
         clearInterval(bombInterval);
         bombInterval = null;
       }
+      if (typeof dockClockomizerHome === "function") dockClockomizerHome(false);
       updateBombUI();
     }
 
@@ -48856,8 +48832,10 @@
         if (!isCenter && cards[i].classList.contains("is-flipped")) {
           cards[i].classList.remove("is-flipped");
         }
+        var centerScaleW = isCenter ? (isMobileDrum ? 1.09 : 1.12) : 0.94;
+        var centerZPushW = isCenter ? 26 : 0;
         cards[i].style.transition = (Math.abs(diff) > n * 0.38) ? "none" : "";
-        cards[i].style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), calc(-50% + " + Math.round(tyOff) + "px), " + Math.round(tz) + "px) rotateY(" + (isCenter ? 0 : angleDeg).toFixed(2) + "deg)";
+        cards[i].style.transform = "translate3d(calc(-50% + " + Math.round(tx) + "px), calc(-50% + " + Math.round(tyOff) + "px), " + Math.round(tz + centerZPushW) + "px) rotateY(" + (isCenter ? 0 : angleDeg).toFixed(2) + "deg) scale(" + centerScaleW.toFixed(2) + ")";
         cards[i].style.opacity = isCenter ? "1" : Math.max(0.28, 0.26 + 0.68 * Math.pow(cosFactor, 1.1)).toFixed(2);
         cards[i].style.pointerEvents = isFrontVisible ? "auto" : "none";
         cards[i].style.zIndex = String(isCenter ? 30 : Math.round(16 + cosRad * 12));
@@ -53822,8 +53800,15 @@
       var bActive = typeof isBouncarooActive === "function" && isBouncarooActive();
       var kActive = typeof isKnockarooActive === "function" && isKnockarooActive();
       var rActive = typeof isRickarooActive === "function" && isRickarooActive();
+      var drActive = typeof isDroparooActive === "function" && isDroparooActive();
+      var blActive = typeof isBallarooActive === "function" && isBallarooActive();
+      var tActive = typeof isTruearooActive === "function" && isTruearooActive();
+      var bkActive = typeof isBaskarooActive === "function" && isBaskarooActive();
+      var spActive = typeof isSpinarooActive === "function" && isSpinarooActive();
       var modalBlocked = typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo();
       var isSingleBoard = (typeof cardCountView === "number" && cardCountView === 1);
+      var timerPanel = document.getElementById("single-card-bomb-timer");
+      var timerPanelVisible = Boolean(timerPanel && !timerPanel.classList.contains("hidden") && timerPanel.offsetParent !== null);
 
       // In Mazaroo: stay inside his own block and pace frantically back & forth at <= 10s!
       var shouldPaceInBlock = Boolean(mActive && isRunning && isCritical && !isExploded && !modalBlocked);
@@ -53834,7 +53819,7 @@
       // In Langafun / Topicaroo / Puzzlaroo / Bouncaroo (Single Card): step out at <= 10s and patrol top of card!
       var spinarooOverlayEl = document.getElementById("spinaroo-question-overlay");
       var spinarooModalShowing = Boolean(spinarooOverlayEl && !spinarooOverlayEl.classList.contains("hidden"));
-      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && !mActive && !kActive && !rActive && !modalBlocked && !spinarooModalShowing);
+      var shouldRoam = Boolean(isRunning && isCritical && !isExploded && isSingleBoard && timerPanelVisible && !mActive && !kActive && !rActive && !drActive && !blActive && !tActive && !bkActive && !spActive && !modalBlocked && !spinarooModalShowing);
       if (shouldRoam) {
         if (!clockomizerRoam.active) {
           startClockomizerRoam();
@@ -55385,21 +55370,8 @@
     }
 
     function toggleTopMenuCollapsed(collapsed, opts) {
-      var nextCollapsed = Boolean(collapsed);
-      var isAuto = Boolean(opts && opts.auto);
-      isTopMenuCollapsed = nextCollapsed;
-      if (isAuto) {
-        if (nextCollapsed) pulseExpandMenuTab();
-      } else {
-        mobileAutoCollapseSuppressed = !nextCollapsed;
-        try {
-          localStorage.setItem("nellieb_menu_collapsed", isTopMenuCollapsed ? "1" : "0");
-        } catch (e) {}
-      }
+      isTopMenuCollapsed = true;
       applyTopMenuCollapsedUI();
-      if (nextCollapsed && typeof scheduleMazarooBottomScroll === "function") {
-        scheduleMazarooBottomScroll();
-      }
     }
 
     function updateToggleUI() {
@@ -56922,7 +56894,14 @@
             '</button>'
           : '';
 
-        return '<div class="card-container h-full w-full min-h-[185px]">' +
+              var savedFavCount = (!topic.isLingo && index === 0 && typeof getValidSavedTopics === "function") ? getValidSavedTopics().length : 0;
+              var savedTopicsCardBtnHtml = (!topic.isLingo && index === 0)
+                ? '<button type="button" id="open-favorites-btn" onclick="event.stopPropagation(); toggleFavoritesDrawer(true);" title="Saved Topics" aria-label="Saved Topics" class="card-action-btn relative">' +
+                    '<i class="fa-solid fa-heart-circle-check text-sm text-rose-300"></i>' +
+                    '<span id="favorites-badge" class="' + (savedFavCount > 0 ? '' : 'hidden ') + 'absolute -top-1.5 -right-1.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow border border-white/60">' + savedFavCount + '</span>' +
+                  '</button>'
+                : '';
+              return '<div class="card-container h-full w-full min-h-[185px]">' +
           '<div id="card-inner-' + index + '" onclick="handleCardTap(event, ' + index + ')" class="glass-card topic-card-front rounded-2xl p-5 sm:p-6 flex flex-col justify-between relative group h-full w-full cursor-pointer select-none">' +
             lingoFrontOverlays +
             '<div class="flex items-center justify-between gap-2 mb-1 relative">' +
@@ -56932,6 +56911,7 @@
               '</div>' +
               middleBountySlot +
               '<div class="flex items-center gap-1.5 relative z-20 shrink-0 ml-auto">' +
+                savedTopicsCardBtnHtml +
                 '<button type="button" id="heart-btn-' + index + '" onclick="event.stopPropagation(); toggleFavorite(\'' + escapeQuotes(topic.id) + '\', ' + index + ')" title="' + escapeQuotes(t("bookmarkTitle")) + '" aria-label="' + escapeQuotes(t("bookmarkTitle")) + '" aria-pressed="' + (isFav ? "true" : "false") + '" class="card-action-btn' + (isFav ? " card-action-heart-active" : "") + '">' +
                   '<i id="heart-icon-' + index + '" class="' + (isFav ? "fa-solid" : "fa-regular") + ' fa-heart text-sm"></i>' +
                 '</button>' +
@@ -57819,18 +57799,42 @@
       }).join("");
     }
 
-    function openLeaderboardModal() {
+    var leaderboardReturnTarget = "";
+
+    function openLeaderboardModal(returnToTarget) {
       var modal = document.getElementById("leaderboard-modal");
       if (!modal) return;
+      if (typeof returnToTarget === "string" && returnToTarget) {
+        leaderboardReturnTarget = returnToTarget;
+      } else {
+        var scoresEl = document.getElementById("scores-modal");
+        var detailEl = document.getElementById("game-detail-modal");
+        var welcomeEl = document.getElementById("welcome-tutorial-modal");
+        if (detailEl && !detailEl.classList.contains("hidden")) leaderboardReturnTarget = "detail";
+        else if (scoresEl && !scoresEl.classList.contains("hidden")) leaderboardReturnTarget = "scores";
+        else if (welcomeEl && !welcomeEl.classList.contains("hidden")) leaderboardReturnTarget = "welcome";
+        else leaderboardReturnTarget = "";
+      }
       renderLeaderboardModalContent();
       modal.classList.remove("hidden");
       if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
     }
 
-    function closeLeaderboardModal() {
+    function closeLeaderboardModal(skipReturn) {
       var modal = document.getElementById("leaderboard-modal");
       if (!modal) return;
       modal.classList.add("hidden");
+      var ret = leaderboardReturnTarget;
+      leaderboardReturnTarget = "";
+      if (!skipReturn && ret) {
+        if (ret === "scores" && typeof openScoresModal === "function") {
+          openScoresModal(false);
+        } else if (ret === "detail" && typeof openGameDetailModal === "function") {
+          openGameDetailModal(null, true);
+        } else if (ret === "welcome" && typeof toggleWelcomeTutorialModal === "function") {
+          toggleWelcomeTutorialModal(true);
+        }
+      }
       if (typeof syncModalBodyScrollLock === "function") syncModalBodyScrollLock();
     }
 
@@ -58419,11 +58423,36 @@
       else modal.classList.add("hidden");
     }
 
-    function toggleInfoHelpModal(open) {
+    var infoHelpReturnTarget = "";
+
+    function toggleInfoHelpModal(open, returnToTarget) {
       var modal = document.getElementById("info-help-modal");
       if (!modal) return;
-      if (open) modal.classList.remove("hidden");
-      else modal.classList.add("hidden");
+      if (open) {
+        if (typeof returnToTarget === "string" && returnToTarget) {
+          infoHelpReturnTarget = returnToTarget;
+        } else {
+          var scoresEl = document.getElementById("scores-modal");
+          var detailEl = document.getElementById("game-detail-modal");
+          var welcomeEl = document.getElementById("welcome-tutorial-modal");
+          if (detailEl && !detailEl.classList.contains("hidden")) infoHelpReturnTarget = "detail";
+          else if (scoresEl && !scoresEl.classList.contains("hidden")) infoHelpReturnTarget = "scores";
+          else if (welcomeEl && !welcomeEl.classList.contains("hidden")) infoHelpReturnTarget = "welcome";
+          else infoHelpReturnTarget = "";
+        }
+        modal.classList.remove("hidden");
+      } else {
+        modal.classList.add("hidden");
+        var ret = infoHelpReturnTarget;
+        infoHelpReturnTarget = "";
+        if (ret === "scores" && typeof openScoresModal === "function") {
+          openScoresModal(false);
+        } else if (ret === "detail" && typeof openGameDetailModal === "function") {
+          openGameDetailModal(null, true);
+        } else if (ret === "welcome" && typeof toggleWelcomeTutorialModal === "function") {
+          toggleWelcomeTutorialModal(true);
+        }
+      }
     }
 
     function clearAppCacheAndReload() {
