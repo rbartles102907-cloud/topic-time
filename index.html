@@ -22711,6 +22711,9 @@
       if (typeof updateDroparooPortraitTipUI === "function") {
         updateDroparooPortraitTipUI();
       }
+      if (typeof updateRocketarooPortraitTipUI === "function") {
+        updateRocketarooPortraitTipUI();
+      }
       if (typeof updateBaskarooPortraitTipUI === "function") {
         updateBaskarooPortraitTipUI();
       }
@@ -28391,12 +28394,14 @@
         if (typeof updateDroparooPortraitTipUI === "function") updateDroparooPortraitTipUI();
       if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
         if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
+        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooTurnReady");
       } else if (k === "rocketaroo" && typeof isRocketarooActive === "function" && isRocketarooActive()) {
         if (typeof rocketarooState === "object" && rocketarooState) {
           rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
           rocketarooState.joystickActive = false;
           rocketarooState.joystickX = 0;
           rocketarooState.joystickY = 0;
+          rocketarooState.remoteTarget = null;
           var rktP = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
           var rktLv = (rktP && rktP.round) ? rktP.round : (gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1));
           if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") {
@@ -28409,7 +28414,6 @@
         if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
         if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
         if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooTurnReady");
-        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("droparooTurnReady");
       } else if (k === "truearoo" && typeof isTruearooActive === "function" && isTruearooActive()) {
         if (typeof updateTruearooHudUI === "function") updateTruearooHudUI();
         if (typeof resetBombTimer === "function") resetBombTimer(true);
@@ -34898,24 +34902,6 @@
         if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
           stopDroparooLoop();
           if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
-      } else if (k === "rocketaroo" && typeof isRocketarooActive === "function" && isRocketarooActive()) {
-        if (typeof rocketarooState === "object" && rocketarooState) {
-          rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
-          rocketarooState.joystickActive = false;
-          rocketarooState.joystickX = 0;
-          rocketarooState.joystickY = 0;
-          var rktP = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
-          var rktLv = (rktP && rktP.round) ? rktP.round : (gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1));
-          if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") {
-            initRocketarooLevelData(rktLv);
-          }
-        }
-        if (typeof bindRocketarooInput === "function") bindRocketarooInput();
-        if (typeof startRocketarooLoop === "function") startRocketarooLoop();
-        if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
-        if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
-        if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
-        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooTurnReady");
           openUniversalPassPlayModal("droparoo");
         }
         if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
@@ -37710,6 +37696,8 @@
       bossKills: 0,
       needsStartReset: false,
       fullscreen: false,
+      remoteTarget: null,
+      _lastLiveSyncTs: 0,
       spawnCursor: 260,
       keys: { up: false, down: false, left: false, right: false, fire: false },
       joystickActive: false,
@@ -37804,18 +37792,20 @@
         return sessionScores.map(function(s, idx) {
           return {
             name: String((s && s.name) || ("Player " + (idx + 1))),
+            uid: String((s && s.uid) || ""),
             characterIdx: Number((s && s.characterIdx) || 0),
             outfitId: (s && s.outfitId) || "casual",
             lives: 3,
             round: 1,
             score: Number((s && s.points) || 0),
-            eliminated: false
+            eliminated: false,
+            done: false
           };
         });
       }
       var p1Name = (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores[0] && sessionScores[0].name) ? sessionScores[0].name : "Player 1";
       var p1Char = (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores[0]) ? Number(sessionScores[0].characterIdx || 0) : 0;
-      return [{ name: p1Name, characterIdx: p1Char, outfitId: "casual", lives: 3, score: 0, eliminated: false }];
+      return [{ name: p1Name, uid: "", characterIdx: p1Char, outfitId: "casual", lives: 3, round: 1, score: 0, eliminated: false, done: false }];
     }
 
     function initRocketarooLevelData(levelNum) {
@@ -37903,6 +37893,15 @@
       rocketarooState.turnScore = 0;
       initRocketarooLevelData(curLv);
       updateRocketarooHudUI();
+
+      // Live online spectator telemetry stream (~160ms throttle)
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+        var nowRktLiveMs = Date.now();
+        if (!rocketarooState._lastLiveSyncTs || (nowRktLiveMs - rocketarooState._lastLiveSyncTs) >= 160) {
+          rocketarooState._lastLiveSyncTs = nowRktLiveMs;
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooLive");
+        }
+      }
     }
 
     function spawnRocketarooExplosion(x, y, colA, colB, count) {
@@ -37923,6 +37922,7 @@
     }
 
     function fireRocketarooLaser() {
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
       if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") return;
       if (rocketarooState.fireCooldown > 0) return;
       if (rocketarooState.laserCharge < 4) return;
@@ -38013,20 +38013,41 @@
       var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
 
       if (gameState.enabled && rocketarooState.players.length >= 1) {
-        if (rocketarooState.lives <= 0 && pObj) pObj.eliminated = true;
+        var rMax = gameState.totalRounds || 1;
+        var earned = Math.round(Number(rocketarooState.turnScore) || 0);
+        rocketarooState.turnScore = 0;
+        if (pObj && earned > 0 && Array.isArray(sessionScores)) {
+          var sMatch = sessionScores.find(function(sp) {
+            return sp && ((pObj.uid && sp.uid === pObj.uid) || String(sp.name || "").trim().toLowerCase() === String(pObj.name || "").trim().toLowerCase());
+          });
+          if (sMatch) sMatch.points = (parseInt(sMatch.points, 10) || 0) + earned;
+          try { localStorage.setItem("nellieb_scores", JSON.stringify(sessionScores)); } catch (e) {}
+          if (typeof renderLeaderboardTicker === "function") renderLeaderboardTicker();
+        }
+        if (rocketarooState.lives <= 0 && pObj) {
+          pObj.eliminated = true;
+          pObj.done = true;
+        }
         var nextIdx = -1;
         for (var off = 1; off <= rocketarooState.players.length; off++) {
           var cand = (rocketarooState.currentTurnIdx + off) % rocketarooState.players.length;
-          if (!rocketarooState.players[cand].eliminated && rocketarooState.players[cand].lives > 0) {
+          var candP = rocketarooState.players[cand];
+          if (candP && !candP.done && !candP.eliminated && candP.lives > 0 && (candP.round || 1) <= rMax) {
             nextIdx = cand;
             break;
           }
         }
         if (nextIdx < 0) {
-          if (typeof awardRoundWinnerAndContinue === "function") {
-            awardRoundWinnerAndContinue(pObj || { name: "Player 1" }, rocketarooState.turnScore);
-            return;
+          rocketarooState.phase = "round_done";
+          stopRocketarooLoop(false);
+          if (gameState.enabled) gameState.currentRound = gameState.totalRounds || 1;
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooRoundDone");
+          if (typeof completeCurrentRound === "function") {
+            completeCurrentRound();
+          } else if (typeof awardRoundWinnerAndContinue === "function") {
+            awardRoundWinnerAndContinue(pObj || { name: "Player 1" }, earned);
           }
+          return;
         } else if (nextIdx === rocketarooState.currentTurnIdx) {
           var stayLv = (pObj && pObj.round) ? pObj.round : lv;
           initRocketarooLevelData(stayLv);
@@ -38042,9 +38063,9 @@
           initRocketarooLevelData((nextP && nextP.round) ? nextP.round : 1);
           updateRocketarooHudUI();
           if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
-          if (typeof stopRocketarooLoop === "function") stopRocketarooLoop(false);
           if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooNextTurn");
           if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+            stopRocketarooLoop(false);
             openUniversalPassPlayModal("rocketaroo");
           }
           if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
@@ -38062,12 +38083,22 @@
         addRocketarooFloatingMsg("💥 HIT! BACK TO START (" + rocketarooState.lives + " ❤️ LEFT)", ROCKETAROO_CW * 0.5, 130, "#fde047");
       }
       updateRocketarooHudUI();
+
+      // Live online spectator telemetry stream (~160ms throttle)
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+        var nowRktLiveMs = Date.now();
+        if (!rocketarooState._lastLiveSyncTs || (nowRktLiveMs - rocketarooState._lastLiveSyncTs) >= 160) {
+          rocketarooState._lastLiveSyncTs = nowRktLiveMs;
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooLive");
+        }
+      }
     }
 
     function stepRocketarooFrame(dt) {
       if (typeof isAnyBlockingModalOpenForMazaroo === "function" && isAnyBlockingModalOpenForMazaroo()) return;
       if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss" && rocketarooState.phase !== "boss_crash" && rocketarooState.phase !== "finish" && rocketarooState.phase !== "portal_zoom" && rocketarooState.phase !== "celebrate") return;
-      var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
+      var curStepP = rocketarooState.players[rocketarooState.currentTurnIdx];
+      var lv = gameState.enabled ? Math.max(1, (curStepP && curStepP.round) || gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
       var scrollSpd = 125 + Math.min(115, lv * 2.2);
       var s = rocketarooState.ship;
 
@@ -38110,6 +38141,44 @@
         if (bs.x < -60) { bs.x = ROCKETAROO_CW + 90; bs.y = 40 + Math.random() * 140; }
       }
 
+      // Online Spectator Mode: watch active player fly, shoot & battle Alienaroo live!
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
+        if (rocketarooState.remoteTarget) {
+          var rt = rocketarooState.remoteTarget;
+          s.x += ((Number(rt.x) || 92) - s.x) * Math.min(1, dt * 14);
+          s.y += ((Number(rt.y) || 175) - s.y) * Math.min(1, dt * 14);
+          s.tilt += ((Number(rt.tilt) || 0) - s.tilt) * Math.min(1, dt * 12);
+          rocketarooState.distance = Number(rt.dist) || rocketarooState.distance || 0;
+          rocketarooState.turnScore = Number(rt.score) || 0;
+          rocketarooState.laserCharge = typeof rt.charge === "number" ? rt.charge : rocketarooState.laserCharge;
+          if (rt.phase) rocketarooState.phase = String(rt.phase);
+          if (typeof rt.bossHp === "number" && rt.bossMaxHp > 0) {
+            if (!rocketarooState.boss) {
+              rocketarooState.boss = {
+                x: Number(rt.bossX) || (ROCKETAROO_CW - 95),
+                y: Number(rt.bossY) || 165,
+                vy: 0,
+                hp: rt.bossHp,
+                maxHp: rt.bossMaxHp,
+                wave: Number(rt.bossWave) || 1,
+                fireTimer: 1,
+                hitFlash: 0
+              };
+            } else {
+              rocketarooState.boss.x += ((Number(rt.bossX) || (ROCKETAROO_CW - 95)) - rocketarooState.boss.x) * Math.min(1, dt * 14);
+              rocketarooState.boss.y += ((Number(rt.bossY) || 165) - rocketarooState.boss.y) * Math.min(1, dt * 14);
+              rocketarooState.boss.hp = rt.bossHp;
+              rocketarooState.boss.maxHp = rt.bossMaxHp;
+              rocketarooState.boss.wave = Number(rt.bossWave) || rocketarooState.boss.wave || 1;
+            }
+          } else {
+            rocketarooState.boss = null;
+          }
+          updateRocketarooHudUI();
+        }
+        return;
+      }
+
       if (rocketarooState.phase === "celebrate") {
         rocketarooState.celebrateTimer -= dt;
         for (var pi = rocketarooState.particles.length - 1; pi >= 0; pi--) {
@@ -38119,11 +38188,44 @@
         }
         if (rocketarooState.celebrateTimer <= 0) {
           if (gameState.enabled) {
-            if (typeof awardRoundWinnerAndContinue === "function") {
-              awardRoundWinnerAndContinue(rocketarooState.players[rocketarooState.currentTurnIdx] || { name: "Player 1" }, rocketarooState.turnScore);
+            var cP = rocketarooState.players[rocketarooState.currentTurnIdx];
+            var rMaxC = gameState.totalRounds || 1;
+            if (cP && cP.round <= rMaxC) {
+              initRocketarooLevelData(cP.round);
+              updateRocketarooHudUI();
+              if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooNextLevel");
             } else {
-              gameState.currentRound = Math.min(99, (gameState.currentRound || 1) + 1);
-              initRocketarooRound(false);
+              if (cP) cP.done = true;
+              var nextLive = -1;
+              for (var nOff = 1; nOff <= rocketarooState.players.length; nOff++) {
+                var nCand = (rocketarooState.currentTurnIdx + nOff) % rocketarooState.players.length;
+                var nP = rocketarooState.players[nCand];
+                if (nP && !nP.done && !nP.eliminated && nP.lives > 0 && (nP.round || 1) <= rMaxC) {
+                  nextLive = nCand;
+                  break;
+                }
+              }
+              if (nextLive >= 0) {
+                rocketarooState.currentTurnIdx = nextLive;
+                var npObj = rocketarooState.players[nextLive];
+                rocketarooState.lives = (npObj && typeof npObj.lives === "number") ? npObj.lives : 3;
+                rocketarooState.turnScore = 0;
+                initRocketarooLevelData((npObj && npObj.round) ? npObj.round : 1);
+                updateRocketarooHudUI();
+                if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
+                if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooNextTurn");
+                if (typeof isPassPlayGameMode === "function" && isPassPlayGameMode() && typeof openUniversalPassPlayModal === "function") {
+                  stopRocketarooLoop(false);
+                  openUniversalPassPlayModal("rocketaroo");
+                }
+                if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
+              } else {
+                rocketarooState.phase = "round_done";
+                stopRocketarooLoop(false);
+                if (gameState.enabled) gameState.currentRound = gameState.totalRounds || 1;
+                if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooRoundDone");
+                if (typeof completeCurrentRound === "function") completeCurrentRound();
+              }
             }
           } else {
             rocketarooState.chillRound = Math.min(99, (rocketarooState.chillRound || 1) + 1);
@@ -38470,6 +38572,15 @@
         if (pr.life <= 0) rocketarooState.particles.splice(pti, 1);
       }
       updateRocketarooHudUI();
+
+      // Live online spectator telemetry stream (~160ms throttle)
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+        var nowRktLiveMs = Date.now();
+        if (!rocketarooState._lastLiveSyncTs || (nowRktLiveMs - rocketarooState._lastLiveSyncTs) >= 160) {
+          rocketarooState._lastLiveSyncTs = nowRktLiveMs;
+          if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooLive");
+        }
+      }
     }
 
     function drawRocketarooCanvas() {
@@ -39187,7 +39298,7 @@
 
     function updateRocketarooHudUI() {
       var curP = rocketarooState.players[rocketarooState.currentTurnIdx] || { name: "Player 1" };
-      var lv = gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
+      var lv = gameState.enabled ? Math.max(1, (curP && curP.round) || gameState.currentRound || 1) : (rocketarooState.chillRound || 1);
       var tBadge = document.getElementById("rocketaroo-turn-badge");
       var rBadge = document.getElementById("rocketaroo-round-badge");
       var lBadge = document.getElementById("rocketaroo-lives-badge");
@@ -39476,6 +39587,7 @@
         knob.style.transform = "translate3d(0px, 0px, 0)";
         return;
       }
+      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
       if (e && e.cancelable) e.preventDefault();
       var pt = (e && e.touches && e.touches[0]) ? e.touches[0] : ((e && e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : e);
       if (!pt) return;
@@ -39502,6 +39614,7 @@
       rocketarooState.inputBound = true;
       window.addEventListener("keydown", function(e) {
         if (!isRocketarooActive()) return;
+        if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) return;
         if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { rocketarooState.keys.up = true; e.preventDefault(); }
         else if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { rocketarooState.keys.down = true; e.preventDefault(); }
         else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { rocketarooState.keys.left = true; e.preventDefault(); }
@@ -61912,6 +62025,9 @@
       if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object" && Array.isArray(droparooState.players) && droparooState.players.length > 0) {
         return droparooState.players[(droparooState.currentTurnIdx || 0) % droparooState.players.length] || null;
       }
+      if (typeof isRocketarooActive === "function" && isRocketarooActive() && typeof rocketarooState === "object" && Array.isArray(rocketarooState.players) && rocketarooState.players.length > 0) {
+        return rocketarooState.players[(rocketarooState.currentTurnIdx || 0) % rocketarooState.players.length] || null;
+      }
       if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && Array.isArray(baskarooState.players) && baskarooState.players.length > 0) {
         return baskarooState.players[(baskarooState.currentTurnIdx || 0) % baskarooState.players.length] || null;
       }
@@ -61942,6 +62058,9 @@
       if (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object" && droparooState.phase === "round_done") {
         return Boolean(st.isHost);
       }
+      if (typeof isRocketarooActive === "function" && isRocketarooActive() && typeof rocketarooState === "object" && rocketarooState.phase === "round_done") {
+        return Boolean(st.isHost);
+      }
       var turnP = getActiveTurnPlayerInfo();
       if (!turnP) return true;
       if (turnP.uid && st.uid) {
@@ -61960,7 +62079,12 @@
       var st = getOnlineRoomState();
       if (!banner) return;
 
-      if (!st || !st.active || !gameState || !gameState.enabled) {
+      var _ormEl = document.getElementById("online-room-modal");
+      var _gsmEl = document.getElementById("game-selector-modal");
+      var _gdmEl = document.getElementById("game-detail-modal");
+      var hostPickingGame = Boolean(st && st.isHost && ((_ormEl && !_ormEl.classList.contains("hidden")) || (_gsmEl && !_gsmEl.classList.contains("hidden")) || (_gdmEl && !_gdmEl.classList.contains("hidden"))));
+
+      if (!st || !st.active || !gameState || !gameState.enabled || hostPickingGame) {
         if (document.documentElement) document.documentElement.classList.remove("online-turn-locked");
         banner.classList.add("hidden");
         var idleSlot = document.getElementById("truearoo-waiting-slot");
@@ -62009,19 +62133,25 @@
 
       var turnP = getActiveTurnPlayerInfo();
       var pName = (turnP && turnP.name) ? turnP.name : "Next Player";
+      var isRktSpectate = typeof isRocketarooActive === "function" && isRocketarooActive();
+      var isDropSpectate = typeof isDroparooActive === "function" && isDroparooActive();
       var hasActiveQ = Boolean(
         (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && spinarooState.activeCellIdx >= 0) ||
         bombRunning
       );
       if (titleEl) {
-        titleEl.textContent = hasActiveQ
-          ? ("⏱️ " + pName + "'s Turn: Question Active!")
-          : ("⏳ Waiting on " + pName + "'s Turn...");
+        titleEl.textContent = isRktSpectate
+          ? ("🚀 " + pName + "'s Turn: Live Flight!")
+          : (isDropSpectate
+            ? ("🏃 " + pName + "'s Turn: Live Climb!")
+            : (hasActiveQ ? ("⏱️ " + pName + "'s Turn: Question Active!") : ("⏳ Waiting on " + pName + "'s Turn...")));
       }
       if (subEl) {
-        subEl.textContent = hasActiveQ
-          ? "Watch the board and listen for the timer!"
-          : "Waiting until " + pName + " chooses a question & starts the timer.";
+        subEl.textContent = isRktSpectate
+          ? ("Watch " + pName + " battle through space — you're up next!")
+          : (isDropSpectate
+            ? ("Watch " + pName + " climb — you're up next!")
+            : (hasActiveQ ? "Watch the board and listen for the timer!" : ("Waiting until " + pName + " chooses a question & starts the timer.")));
       }
       banner.classList.remove("hidden");
     }
@@ -62686,11 +62816,28 @@
         ballarooScore: (typeof ballarooState === "object") ? (Number(ballarooState.turnScore) || 0) : 0,
         droparooTurnIdx: (typeof droparooState === "object") ? (Number(droparooState.currentTurnIdx) || 0) : 0,
         rocketarooTurnIdx: (typeof rocketarooState === "object") ? (Number(rocketarooState.currentTurnIdx) || 0) : 0,
+        rocketarooPhase: (typeof rocketarooState === "object" && rocketarooState.phase) ? String(rocketarooState.phase) : "playing",
         rocketarooScore: (typeof rocketarooState === "object") ? (Number(rocketarooState.turnScore) || 0) : 0,
         rocketarooLives: (typeof rocketarooState === "object") ? (Number(rocketarooState.lives) || 0) : 3,
+        rocketarooLive: (activeKey === "rocketaroo" && typeof rocketarooState === "object" && rocketarooState.ship)
+          ? {
+              x: Math.round(rocketarooState.ship.x || 92),
+              y: Math.round(rocketarooState.ship.y || 175),
+              tilt: Number((rocketarooState.ship.tilt || 0).toFixed(2)),
+              dist: Math.round(rocketarooState.distance || 0),
+              charge: Math.round(rocketarooState.laserCharge || 100),
+              score: Math.round(rocketarooState.turnScore || 0),
+              phase: String(rocketarooState.phase || "playing"),
+              bossX: rocketarooState.boss ? Math.round(rocketarooState.boss.x || 0) : -1,
+              bossY: rocketarooState.boss ? Math.round(rocketarooState.boss.y || 0) : -1,
+              bossHp: rocketarooState.boss ? Number(rocketarooState.boss.hp || 0) : -1,
+              bossMaxHp: rocketarooState.boss ? Number(rocketarooState.boss.maxHp || 1) : 1,
+              bossWave: rocketarooState.boss ? Number(rocketarooState.boss.wave || 1) : 1
+            }
+          : null,
         rocketarooPlayersMeta: (typeof rocketarooState === "object" && Array.isArray(rocketarooState.players))
           ? rocketarooState.players.map(function(pl) {
-              return { name: pl.name, lives: pl.lives, eliminated: Boolean(pl.eliminated), round: pl.round || 1, score: pl.score || 0 };
+              return { name: String(pl.name || ""), uid: String(pl.uid || ""), lives: Number(pl.lives) || 0, eliminated: Boolean(pl.eliminated), done: Boolean(pl.done), round: Number(pl.round) || 1, score: Number(pl.score) || 0 };
             })
           : [],
         droparooPhase: (typeof droparooState === "object" && droparooState.phase && droparooState.phase !== "pit_react") ? String(droparooState.phase) : "ready",
@@ -63167,39 +63314,26 @@
             }
             if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
             if (typeof drawDroparooCanvas === "function") drawDroparooCanvas();
-      } else if (k === "rocketaroo" && typeof isRocketarooActive === "function" && isRocketarooActive()) {
-        if (typeof rocketarooState === "object" && rocketarooState) {
-          rocketarooState.keys = { up: false, down: false, left: false, right: false, fire: false };
-          rocketarooState.joystickActive = false;
-          rocketarooState.joystickX = 0;
-          rocketarooState.joystickY = 0;
-          var rktP = rocketarooState.players[rocketarooState.currentTurnIdx] || rocketarooState.players[0];
-          var rktLv = (rktP && rktP.round) ? rktP.round : (gameState.enabled ? Math.max(1, gameState.currentRound || 1) : (rocketarooState.chillRound || 1));
-          if (rocketarooState.phase !== "playing" && rocketarooState.phase !== "boss") {
-            initRocketarooLevelData(rktLv);
-          }
-        }
-        if (typeof bindRocketarooInput === "function") bindRocketarooInput();
-        if (typeof startRocketarooLoop === "function") startRocketarooLoop();
-        if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
-        if (typeof updateRocketarooPortraitTipUI === "function") updateRocketarooPortraitTipUI();
-        if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
-        if (typeof scheduleOnlineRoomSync === "function") scheduleOnlineRoomSync("rocketarooTurnReady");
             if (prevDropTurn !== droparooState.currentTurnIdx && droparooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
               openUniversalPassPlayModal("droparoo");
             }
             if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
           }
           if (typeof isRocketarooActive === "function" && isRocketarooActive() && typeof rocketarooState === "object") {
-            if ((!Array.isArray(rocketarooState.players) || rocketarooState.players.length === 0) && typeof buildRocketarooPlayersRoster === "function") {
+            var prevRktMetaList = Array.isArray(rocketarooState.players) ? rocketarooState.players.slice() : [];
+            if (typeof buildRocketarooPlayersRoster === "function") {
               rocketarooState.players = buildRocketarooPlayersRoster();
             }
-            if (Array.isArray(ts.rocketarooPlayersMeta) && Array.isArray(rocketarooState.players)) {
+            var rktMetaSrc = Array.isArray(ts.rocketarooPlayersMeta) ? ts.rocketarooPlayersMeta : prevRktMetaList;
+            if (Array.isArray(rktMetaSrc) && rktMetaSrc.length > 0 && Array.isArray(rocketarooState.players)) {
               rocketarooState.players.forEach(function(pl, idx) {
-                var matched = ts.rocketarooPlayersMeta[idx];
+                var matched = rktMetaSrc.find(function(m) {
+                  return m && ((pl.uid && m.uid && m.uid === pl.uid) || (pl.name && m.name && String(m.name).toLowerCase() === String(pl.name).toLowerCase()));
+                }) || rktMetaSrc[idx];
                 if (matched) {
                   if (typeof matched.lives === "number") pl.lives = matched.lives;
                   if (typeof matched.eliminated === "boolean") pl.eliminated = matched.eliminated;
+                  if (typeof matched.done === "boolean") pl.done = matched.done;
                   if (typeof matched.round === "number" && matched.round >= 1) pl.round = matched.round;
                   if (typeof matched.score === "number") pl.score = matched.score;
                 }
@@ -63217,14 +63351,21 @@
             }
             if (prevRktTurn !== rocketarooState.currentTurnIdx && typeof initRocketarooLevelData === "function") {
               rocketarooState.turnScore = 0;
+              rocketarooState.remoteTarget = null;
               initRocketarooLevelData(activeRktP ? (activeRktP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : 1));
             }
+            if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn() && ts.rocketarooLive) {
+              rocketarooState.remoteTarget = ts.rocketarooLive;
+            } else if (typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+              rocketarooState.remoteTarget = null;
+            }
+            if (ts.rocketarooPhase) rocketarooState.phase = String(ts.rocketarooPhase);
             if (typeof ts.rocketarooScore === "number") rocketarooState.turnScore = ts.rocketarooScore;
             if (typeof bindRocketarooInput === "function") bindRocketarooInput();
-            if (typeof startRocketarooLoop === "function") startRocketarooLoop();
+            if (rocketarooState.phase !== "round_done" && typeof startRocketarooLoop === "function") startRocketarooLoop();
             if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
             if (typeof drawRocketarooCanvas === "function") drawRocketarooCanvas();
-            if (prevRktTurn !== rocketarooState.currentTurnIdx && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
+            if (prevRktTurn !== rocketarooState.currentTurnIdx && rocketarooState.phase !== "round_done" && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn() && typeof openUniversalPassPlayModal === "function") {
               openUniversalPassPlayModal("rocketaroo");
             }
             if (typeof updateOnlineWaitingTurnUI === "function") updateOnlineWaitingTurnUI();
