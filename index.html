@@ -28269,6 +28269,13 @@
       var playerName = (options.playerName) ? options.playerName : ((playerObj && playerObj.name) ? playerObj.name : "Player 1");
       var turnNum = turnIdx + 1;
       var meta = getUniversalPassGameMeta(k);
+      if (typeof getOnlineRoomState === "function") {
+        var _orStOpen = getOnlineRoomState();
+        if (_orStOpen && _orStOpen.active) {
+          _orStOpen.lastOnlineTurnPromptKey = k + ":" + (gameState.currentRound || 1) + ":" + turnIdx + ":" + (playerObj ? (playerObj.uid || playerObj.name) : "");
+          _orStOpen.lastNotifiedTurnToken = k + ":" + (gameState.currentRound || 1) + ":" + turnIdx;
+        }
+      }
 
       var roundTagEl = document.getElementById("universal-pass-round-tag");
       var headingEl = document.getElementById("universal-pass-heading-label");
@@ -34401,6 +34408,7 @@
 
     function buildDroparooRound(roundNum) {
       var r = Math.max(1, Math.min(100, Number(roundNum) || 1));
+      droparooState.builtRound = r;
       var rng = droparooSeededRng(r * 9973 + 1337);
       var diff = (r - 1) / 99; // 0.0 at R1 -> 1.0 at R100
       var DROPAROO_THEMES = ["volcano", "beach", "arctic", "jungle", "cyber", "candy"];
@@ -34916,6 +34924,11 @@
         droparooState.animTime += dt;
         if (droparooState.remoteTarget) {
           var rt = droparooState.remoteTarget;
+          if (typeof rt.round === "number" && rt.round >= 1 && (Number(droparooState.builtRound) || 1) !== rt.round) {
+            var curDropSpP = (droparooState.players && droparooState.players[droparooState.currentTurnIdx]) || null;
+            if (curDropSpP) curDropSpP.round = rt.round;
+            buildDroparooRound(rt.round);
+          }
           var rp = droparooState.player;
           rp.x += (rt.x - rp.x) * Math.min(1, dt * 14);
           rp.y += (rt.y - rp.y) * Math.min(1, dt * 14);
@@ -35694,14 +35707,11 @@
           });
         }
         droparooState.popups.push({ x: p.x + p.w * 0.5, y: Math.min(DROPAROO_FIRE_Y - 22, p.y + droparooState.scrollY - 14), text: elMsg, color: elCol, life: 0.92, vy: -24 });
-        if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof scheduleOnlineRoomSync === "function") {
-          scheduleOnlineRoomSync("droparooPitReact");
-        }
         return;
       }
 
       // Live online spectator stream (~160ms throttle while active player climbs)
-      if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
+      if (droparooState.phase === "playing" && typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
         var nowLiveMs = Date.now();
         if (!droparooState._lastLiveSyncTs || (nowLiveMs - droparooState._lastLiveSyncTs) >= 160) {
           droparooState._lastLiveSyncTs = nowLiveMs;
@@ -37810,6 +37820,7 @@
 
     function initRocketarooLevelData(levelNum) {
       var lv = Math.max(1, Math.min(99, parseInt(levelNum, 10) || 1));
+      rocketarooState.builtLevel = lv;
       rocketarooState.galaxy = ROCKETAROO_GALAXIES[(lv - 1) % ROCKETAROO_GALAXIES.length];
       rocketarooState.levelDist = 1450 + Math.min(1150, lv * 28);
       rocketarooState.distance = 0;
@@ -38145,6 +38156,12 @@
       if (typeof getOnlineRoomState === "function" && getOnlineRoomState().active && typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn()) {
         if (rocketarooState.remoteTarget) {
           var rt = rocketarooState.remoteTarget;
+          if (typeof rt.round === "number" && rt.round >= 1 && (Number(rocketarooState.builtLevel) || 1) !== rt.round) {
+            var curRktSpP = (rocketarooState.players && rocketarooState.players[rocketarooState.currentTurnIdx]) || null;
+            if (curRktSpP) curRktSpP.round = rt.round;
+            initRocketarooLevelData(rt.round);
+            s = rocketarooState.ship;
+          }
           s.x += ((Number(rt.x) || 92) - s.x) * Math.min(1, dt * 14);
           s.y += ((Number(rt.y) || 175) - s.y) * Math.min(1, dt * 14);
           s.tilt += ((Number(rt.tilt) || 0) - s.tilt) * Math.min(1, dt * 12);
@@ -62821,6 +62838,7 @@
         rocketarooLives: (typeof rocketarooState === "object") ? (Number(rocketarooState.lives) || 0) : 3,
         rocketarooLive: (activeKey === "rocketaroo" && typeof rocketarooState === "object" && rocketarooState.ship)
           ? {
+              round: Number(rocketarooState.builtLevel) || 1,
               x: Math.round(rocketarooState.ship.x || 92),
               y: Math.round(rocketarooState.ship.y || 175),
               tilt: Number((rocketarooState.ship.tilt || 0).toFixed(2)),
@@ -62840,11 +62858,12 @@
               return { name: String(pl.name || ""), uid: String(pl.uid || ""), lives: Number(pl.lives) || 0, eliminated: Boolean(pl.eliminated), done: Boolean(pl.done), round: Number(pl.round) || 1, score: Number(pl.score) || 0 };
             })
           : [],
-        droparooPhase: (typeof droparooState === "object" && droparooState.phase && droparooState.phase !== "pit_react") ? String(droparooState.phase) : "ready",
+        droparooPhase: (typeof droparooState === "object" && droparooState.phase) ? String(droparooState.phase) : "ready",
         droparooScore: (typeof droparooState === "object") ? (Number(droparooState.turnScore) || 0) : 0,
         droparooLives: (typeof droparooState === "object") ? (Number(droparooState.lives) || 0) : 3,
         droparooLive: (activeKey === "droparoo" && typeof droparooState === "object" && droparooState.player)
           ? {
+              round: Number(droparooState.builtRound) || 1,
               x: Math.round(droparooState.player.x || 0),
               y: Math.round(droparooState.player.y || 0),
               facing: droparooState.player.facing || 1,
@@ -63114,6 +63133,10 @@
               droparooState.players = buildDroparooPlayersRoster();
               if (typeof updateDroparooHudUI === "function") updateDroparooHudUI();
             }
+            if (typeof isRocketarooActive === "function" && isRocketarooActive() && typeof rocketarooState === "object" && typeof buildRocketarooPlayersRoster === "function") {
+              rocketarooState.players = buildRocketarooPlayersRoster();
+              if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
+            }
             if (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && typeof buildBaskarooPlayersRoster === "function") {
               baskarooState.players = buildBaskarooPlayersRoster();
               if (typeof updateBaskarooHudUI === "function") updateBaskarooHudUI();
@@ -63180,6 +63203,7 @@
           gameState.baskarooMode = (rk === "baskaroo");
           gameState.ballarooMode = (rk === "ballaroo");
           gameState.droparooMode = (rk === "droparoo");
+          gameState.rocketarooMode = (rk === "rocketaroo");
           gameState.rickarooMode = (rk === "rickaroo");
           if (typeof lingoState === "object" && lingoState) {
             lingoState.enabled = (rk === "langafun");
@@ -63211,6 +63235,8 @@
             initBallarooRound(true);
           } else if (switchedKey === "droparoo" && typeof initDroparooRound === "function") {
             initDroparooRound(true);
+          } else if (switchedKey === "rocketaroo" && typeof initRocketarooRound === "function") {
+            initRocketarooRound(true);
           } else if (switchedKey === "baskaroo" && typeof initBaskarooRound === "function") {
             initBaskarooRound(false);
           } else if (switchedKey === "truearoo" && typeof initTruearooRound === "function") {
@@ -63291,10 +63317,12 @@
             } else if (typeof ts.droparooLives === "number") {
               droparooState.lives = ts.droparooLives;
             }
-            if (prevDropTurn !== droparooState.currentTurnIdx && typeof buildDroparooRound === "function") {
+            var syncDropRound = activeDropP ? (activeDropP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1));
+            var needsDropRoundRebuild = (prevDropTurn !== droparooState.currentTurnIdx) ||
+              (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn() && (Number(droparooState.builtRound) || 1) !== syncDropRound);
+            if (needsDropRoundRebuild && typeof buildDroparooRound === "function") {
               droparooState.turnScore = 0;
               droparooState.remoteTarget = null;
-              var syncDropRound = activeDropP ? (activeDropP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : (droparooState.chillRound || 1));
               buildDroparooRound(syncDropRound);
             }
             if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn() && ts.droparooLive) {
@@ -63302,12 +63330,18 @@
             } else if (typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
               droparooState.remoteTarget = null;
             }
-            if (ts.droparooPhase && ts.droparooPhase !== "pit_react") {
-              droparooState.phase = String(ts.droparooPhase);
-            } else if (droparooState.phase === "pit_react") {
-              droparooState.phase = "ready";
+            var isLocalDropActivelyPlaying = Boolean(
+              typeof isLocalOnlinePlayersTurn === "function" &&
+              isLocalOnlinePlayersTurn() &&
+              prevDropTurn === droparooState.currentTurnIdx &&
+              (droparooState.phase === "pit_react" || droparooState.phase === "portal_warp" || droparooState.started || droparooState.phase === "playing")
+            );
+            if (!isLocalDropActivelyPlaying) {
+              if (ts.droparooPhase && ts.droparooPhase !== "pit_react") {
+                droparooState.phase = String(ts.droparooPhase);
+              }
+              if (typeof ts.droparooScore === "number") droparooState.turnScore = ts.droparooScore;
             }
-            if (typeof ts.droparooScore === "number") droparooState.turnScore = ts.droparooScore;
             if (typeof bindDroparooInput === "function") bindDroparooInput();
             if (droparooState.phase !== "round_done" && droparooState.phase !== "paused_win" && typeof startDroparooLoop === "function") {
               startDroparooLoop();
@@ -63349,18 +63383,29 @@
             } else if (typeof ts.rocketarooLives === "number") {
               rocketarooState.lives = ts.rocketarooLives;
             }
-            if (prevRktTurn !== rocketarooState.currentTurnIdx && typeof initRocketarooLevelData === "function") {
+            var syncRktRound = activeRktP ? (activeRktP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : 1);
+            var needsRktRoundRebuild = (prevRktTurn !== rocketarooState.currentTurnIdx) ||
+              (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn() && (Number(rocketarooState.builtLevel) || 1) !== syncRktRound);
+            if (needsRktRoundRebuild && typeof initRocketarooLevelData === "function") {
               rocketarooState.turnScore = 0;
               rocketarooState.remoteTarget = null;
-              initRocketarooLevelData(activeRktP ? (activeRktP.round || 1) : (gameState.enabled ? (gameState.currentRound || 1) : 1));
+              initRocketarooLevelData(syncRktRound);
             }
             if (typeof isLocalOnlinePlayersTurn === "function" && !isLocalOnlinePlayersTurn() && ts.rocketarooLive) {
               rocketarooState.remoteTarget = ts.rocketarooLive;
             } else if (typeof isLocalOnlinePlayersTurn === "function" && isLocalOnlinePlayersTurn()) {
               rocketarooState.remoteTarget = null;
             }
-            if (ts.rocketarooPhase) rocketarooState.phase = String(ts.rocketarooPhase);
-            if (typeof ts.rocketarooScore === "number") rocketarooState.turnScore = ts.rocketarooScore;
+            var isLocalRktActivelyPlaying = Boolean(
+              typeof isLocalOnlinePlayersTurn === "function" &&
+              isLocalOnlinePlayersTurn() &&
+              prevRktTurn === rocketarooState.currentTurnIdx &&
+              (rocketarooState.phase === "playing" || rocketarooState.phase === "boss" || rocketarooState.phase === "boss_crash" || rocketarooState.phase === "portal_zoom" || rocketarooState.phase === "celebrate")
+            );
+            if (!isLocalRktActivelyPlaying) {
+              if (ts.rocketarooPhase) rocketarooState.phase = String(ts.rocketarooPhase);
+              if (typeof ts.rocketarooScore === "number") rocketarooState.turnScore = ts.rocketarooScore;
+            }
             if (typeof bindRocketarooInput === "function") bindRocketarooInput();
             if (rocketarooState.phase !== "round_done" && typeof startRocketarooLoop === "function") startRocketarooLoop();
             if (typeof updateRocketarooHudUI === "function") updateRocketarooHudUI();
@@ -63665,6 +63710,9 @@
           (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && spinarooState.roundComplete) ||
           (typeof isKnockarooActive === "function" && isKnockarooActive() && typeof knockarooState === "object" && knockarooState.roundComplete) ||
           (typeof isBaskarooActive === "function" && isBaskarooActive() && typeof baskarooState === "object" && (baskarooState.phase === "round_done" || baskarooState.phase === "roundEnd")) ||
+          (typeof isBallarooActive === "function" && isBallarooActive() && typeof ballarooState === "object" && ballarooState.phase === "round_done") ||
+          (typeof isDroparooActive === "function" && isDroparooActive() && typeof droparooState === "object" && droparooState.phase === "round_done") ||
+          (typeof isRocketarooActive === "function" && isRocketarooActive() && typeof rocketarooState === "object" && rocketarooState.phase === "round_done") ||
           (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object" && mazarooTurnState.roundComplete) ||
           (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object" && bouncarooTurnState.roundComplete)
         );
@@ -63675,18 +63723,25 @@
           if (activeKeyNow === "spinaroo" && typeof spinarooState === "object") activeTurnIdxNow = spinarooState.currentTurnIdx || 0;
           else if (activeKeyNow === "knockaroo" && typeof knockarooState === "object") activeTurnIdxNow = knockarooState.currentTurnIdx || 0;
           else if (activeKeyNow === "baskaroo" && typeof baskarooState === "object") activeTurnIdxNow = baskarooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "ballaroo" && typeof ballarooState === "object") activeTurnIdxNow = ballarooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "droparoo" && typeof droparooState === "object") activeTurnIdxNow = droparooState.currentTurnIdx || 0;
+          else if (activeKeyNow === "rocketaroo" && typeof rocketarooState === "object") activeTurnIdxNow = rocketarooState.currentTurnIdx || 0;
           else if (activeKeyNow === "truearoo" && typeof truearooState === "object") activeTurnIdxNow = truearooState.currentTurnIdx || 0;
           else if (activeKeyNow === "mazaroo" && typeof mazarooTurnState === "object") activeTurnIdxNow = mazarooTurnState.currentTurnIdx || 0;
           else if (activeKeyNow === "bouncaroo" && typeof bouncarooTurnState === "object") activeTurnIdxNow = bouncarooTurnState.currentTurnIdx || 0;
           else if (typeof cardGamePassState === "object") activeTurnIdxNow = cardGamePassState.turnIdx || 0;
+          var activelyPlayingArcade = Boolean(
+            (activeKeyNow === "droparoo" && typeof droparooState === "object" && (droparooState.started || droparooState.phase === "playing" || droparooState.phase === "pit_react" || droparooState.phase === "portal_warp")) ||
+            (activeKeyNow === "rocketaroo" && typeof rocketarooState === "object" && (rocketarooState.distance > 0 || rocketarooState.phase === "boss" || rocketarooState.phase === "boss_crash" || rocketarooState.phase === "portal_zoom"))
+          );
           var turnPromptKey = activeKeyNow + ":" + (gameState.currentRound || 1) + ":" + activeTurnIdxNow + ":" + (turnNowP ? (turnNowP.uid || turnNowP.name) : "");
           if (turnPromptKey !== state.lastOnlineTurnPromptKey) {
             var anyPassOpen = ["universal-pass-play-modal", "mazaroo-pass-play-modal", "bouncaroo-pass-play-modal"].some(function(pid) {
               var pel = document.getElementById(pid);
               return Boolean(pel && !pel.classList.contains("hidden"));
             });
-            if (!anyPassOpen) {
-              state.lastOnlineTurnPromptKey = turnPromptKey;
+            state.lastOnlineTurnPromptKey = turnPromptKey;
+            if (!anyPassOpen && !activelyPlayingArcade) {
               if (activeKeyNow === "mazaroo" && typeof openMazarooPassPlayModal === "function") {
                 openMazarooPassPlayModal();
               } else if (activeKeyNow === "bouncaroo" && typeof openBouncarooPassPlayModal === "function") {
@@ -63704,7 +63759,8 @@
           var activeGKey = (typeof isSpinarooActive === "function" && isSpinarooActive()) ? "spinaroo" : (roomData.activeGameKey || "topicaroo");
           var curTurnToken = activeGKey + ":" + (roomData.round || 1) + ":" + ((roomData.spinaroo && typeof roomData.spinaroo.currentTurnIdx === "number") ? roomData.spinaroo.currentTurnIdx : 0);
           var hasNoActiveCardOpen = Boolean(!roomData.spinaroo || (typeof roomData.spinaroo.activeCellIdx !== "number" || roomData.spinaroo.activeCellIdx < 0));
-          if (activeGKey !== "mazaroo" && activeGKey !== "bouncaroo" && state.lastNotifiedTurnToken && state.lastNotifiedTurnToken !== curTurnToken && hasNoActiveCardOpen && !(roomData.spinaroo && roomData.spinaroo.roundComplete)) {
+          var isHandledByTurnSync = (activeGKey === "droparoo" || activeGKey === "rocketaroo" || activeGKey === "ballaroo" || activeGKey === "baskaroo" || activeGKey === "mazaroo" || activeGKey === "bouncaroo");
+          if (!isHandledByTurnSync && state.lastNotifiedTurnToken && state.lastNotifiedTurnToken !== curTurnToken && hasNoActiveCardOpen && !(roomData.spinaroo && roomData.spinaroo.roundComplete)) {
             if (typeof openUniversalPassPlayModal === "function") {
               openUniversalPassPlayModal(activeGKey);
             }
