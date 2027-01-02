@@ -20181,9 +20181,17 @@
     };
 
     function renderSetupCardParades(forceRebuild) {
+      var wins = document.querySelectorAll("#setup-carousel-stage .setup-card-parade-window");
+      if (!wins || wins.length === 0) return;
       if (setupCardParadesRendered && !forceRebuild) {
-        var existingCheck = document.getElementById("setup-card-parade-0");
-        if (existingCheck && existingCheck.childElementCount > 0) return;
+        var allPopulated = true;
+        for (var chk = 0; chk < wins.length; chk++) {
+          if (wins[chk].childElementCount === 0) {
+            allPopulated = false;
+            break;
+          }
+        }
+        if (allPopulated) return;
       }
       if (typeof buildParadePlayerCharacterMarkup !== "function" || typeof buildHostNellieSvg !== "function") return;
       var quipPool = SETUP_STACY_QUIPS_I18N[normalizeLangCode(currentLanguage)] || SETUP_STACY_QUIPS_I18N.en;
@@ -20197,8 +20205,8 @@
         { type: "player", name: "Comet", slot: 11 }
       ];
       var loopSec = 16;
-      for (var c = 0; c < 12; c++) {
-        var win = document.getElementById("setup-card-parade-" + c);
+      for (var c = 0; c < wins.length; c++) {
+        var win = wins[c];
         if (!win) continue;
         var html = "";
         for (var k = 0; k < cast.length; k++) {
@@ -25498,6 +25506,13 @@
       var prevEl = document.getElementById("mazaroo-pass-prev-banner");
       var avatarEl = document.getElementById("mazaroo-pass-avatar-inner");
       var nameEl = document.getElementById("mazaroo-pass-player-name");
+      if (typeof getOnlineRoomState === "function") {
+        var _orMz = getOnlineRoomState();
+        if (_orMz && _orMz.active) {
+          _orMz.lastOnlineTurnPromptKey = "mazaroo:" + (gameState.currentRound || 1) + ":" + mazarooTurnState.currentTurnIdx + ":" + ((playerObj && playerObj.uid) ? playerObj.uid : playerName);
+          _orMz.lastNotifiedTurnToken = "mazaroo:" + (gameState.currentRound || 1) + ":" + mazarooTurnState.currentTurnIdx;
+        }
+      }
       var basePtsEl = document.getElementById("mazaroo-pass-base-pts");
       var ankhPtsEl = document.getElementById("mazaroo-pass-ankh-pts");
       var timerSecEl = document.getElementById("mazaroo-pass-timer-sec");
@@ -28098,6 +28113,13 @@
       var prevEl = document.getElementById("bouncaroo-pass-prev-banner");
       var avatarEl = document.getElementById("bouncaroo-pass-avatar-inner");
       var nameEl = document.getElementById("bouncaroo-pass-player-name");
+      if (typeof getOnlineRoomState === "function") {
+        var _orBc = getOnlineRoomState();
+        if (_orBc && _orBc.active) {
+          _orBc.lastOnlineTurnPromptKey = "bouncaroo:" + (gameState.currentRound || 1) + ":" + bouncarooTurnState.currentTurnIdx + ":" + ((curPlayer && curPlayer.uid) ? curPlayer.uid : playerName);
+          _orBc.lastNotifiedTurnToken = "bouncaroo:" + (gameState.currentRound || 1) + ":" + bouncarooTurnState.currentTurnIdx;
+        }
+      }
       var bestLblEl = document.getElementById("bouncaroo-pass-best-label");
       var bestPtsEl = document.getElementById("bouncaroo-pass-best-pts");
       var turnLblEl = document.getElementById("bouncaroo-pass-turn-label");
@@ -34936,6 +34958,53 @@
           droparooState.scrollY += (rt.scrollY - droparooState.scrollY) * Math.min(1, dt * 12);
           droparooState.distanceMeters = Number(rt.dist) || 0;
           droparooState.turnScore = Number(rt.score) || 0;
+          if (typeof rt.started === "boolean") droparooState.started = rt.started;
+          if (rt.phase && droparooState.phase !== "round_done") droparooState.phase = String(rt.phase);
+          if (rt.pw && droparooState.powerups) {
+            droparooState.powerups.speed = Number(rt.pw.sp) || 0;
+            droparooState.powerups.shield = Number(rt.pw.sh) || 0;
+            droparooState.powerups.rocket = Number(rt.pw.rk) || 0;
+            droparooState.powerups.freeze = Number(rt.pw.fr) || 0;
+            droparooState.powerups.magnet = Number(rt.pw.mg) || 0;
+            droparooState.powerups.freezeGun = Number(rt.pw.fg) || 0;
+          }
+          if (droparooState.house) {
+            if (typeof rt.roofBroken === "boolean") droparooState.house.roofBroken = rt.roofBroken;
+            if (typeof rt.rescued === "boolean") droparooState.house.rescued = rt.rescued;
+          }
+          if (Array.isArray(rt.broken) && Array.isArray(droparooState.cards)) {
+            rt.broken.forEach(function(bi) { if (droparooState.cards[bi]) droparooState.cards[bi].broken = true; });
+          }
+          if (Array.isArray(rt.fallen) && Array.isArray(droparooState.cards)) {
+            rt.fallen.forEach(function(fi) { if (droparooState.cards[fi]) droparooState.cards[fi].fallen = true; });
+          }
+          if (Array.isArray(rt.colMask) && Array.isArray(droparooState.collectibles)) {
+            rt.colMask.forEach(function(ci) { if (droparooState.collectibles[ci]) droparooState.collectibles[ci].collected = true; });
+          }
+          if (Array.isArray(rt.bombsOff) && Array.isArray(droparooState.bombs)) {
+            rt.bombsOff.forEach(function(bmi) { if (droparooState.bombs[bmi]) droparooState.bombs[bmi].detonated = true; });
+          }
+          if (!rt._appliedSpec) {
+            rt._appliedSpec = true;
+            if (Array.isArray(rt.frost)) {
+              droparooState.frostBalls = rt.frost.map(function(f) { return { x: f[0], y: f[1], vx: f[2], life: 0.6 }; });
+            }
+            if (rt.pop && rt.pop.text && rt.pop.text !== droparooState._lastSpecPop) {
+              droparooState._lastSpecPop = rt.pop.text;
+              droparooState.popups.push({ x: rt.pop.x || DROPAROO_CW * 0.5, y: rt.pop.y || 260, text: rt.pop.text, color: rt.pop.col || "#fde047", life: 1.4, vy: -28 });
+            }
+          } else if (Array.isArray(droparooState.frostBalls)) {
+            for (var sfbi = droparooState.frostBalls.length - 1; sfbi >= 0; sfbi--) {
+              droparooState.frostBalls[sfbi].x += droparooState.frostBalls[sfbi].vx * dt;
+              droparooState.frostBalls[sfbi].life -= dt;
+              if (droparooState.frostBalls[sfbi].life <= 0) droparooState.frostBalls.splice(sfbi, 1);
+            }
+          }
+          for (var spui = droparooState.popups.length - 1; spui >= 0; spui--) {
+            droparooState.popups[spui].y += droparooState.popups[spui].vy * dt;
+            droparooState.popups[spui].life -= dt;
+            if (droparooState.popups[spui].life <= 0) droparooState.popups.splice(spui, 1);
+          }
           if (typeof rt.stacyX === "number" && rt.stacyX >= 0) {
             if (!droparooState.stacy) {
               droparooState.stacy = { x: rt.stacyX, y: rt.stacyY, maxY: rt.stacyY, w: 28, h: 34, vx: 0, vy: 0, flattenedTimer: 0, frozenTimer: 0, hopTimer: 0.6 };
@@ -34943,6 +35012,9 @@
               droparooState.stacy.x += (rt.stacyX - droparooState.stacy.x) * Math.min(1, dt * 12);
               droparooState.stacy.y += (rt.stacyY - droparooState.stacy.y) * Math.min(1, dt * 12);
             }
+            if (rt.stacyFr === 1) droparooState.stacy.frozenTimer = Math.max(0.2, droparooState.stacy.frozenTimer || 0.2);
+            else if (rt.stacyFr === 2) droparooState.stacy.flattenedTimer = Math.max(0.2, droparooState.stacy.flattenedTimer || 0.2);
+            else { droparooState.stacy.frozenTimer = 0; droparooState.stacy.flattenedTimer = 0; }
           } else {
             droparooState.stacy = null;
           }
@@ -37798,8 +37870,11 @@
     }
 
     function buildRocketarooPlayersRoster() {
-      if (typeof sessionScores !== "undefined" && Array.isArray(sessionScores) && sessionScores.length > 0 && gameState.enabled) {
-        return sessionScores.map(function(s, idx) {
+      var roster = (typeof getOrderedTurnRoster === "function")
+        ? getOrderedTurnRoster()
+        : (typeof sessionScores !== "undefined" ? sessionScores : []);
+      if (Array.isArray(roster) && roster.length > 0 && gameState.enabled) {
+        return roster.slice(0, MAX_GAME_PLAYERS).map(function(s, idx) {
           return {
             name: String((s && s.name) || ("Player " + (idx + 1))),
             uid: String((s && s.uid) || ""),
@@ -38168,7 +38243,71 @@
           rocketarooState.distance = Number(rt.dist) || rocketarooState.distance || 0;
           rocketarooState.turnScore = Number(rt.score) || 0;
           rocketarooState.laserCharge = typeof rt.charge === "number" ? rt.charge : rocketarooState.laserCharge;
+          if (rt.laserMode) {
+            rocketarooState.laserMode = String(rt.laserMode);
+            rocketarooState.laserModeTimer = rt.laserMode !== "normal" ? 1.0 : 0;
+          }
+          rocketarooState.shieldTimer = rt.shield ? 1.0 : 0;
           if (rt.phase) rocketarooState.phase = String(rt.phase);
+          if (!rt._appliedSpec) {
+            rt._appliedSpec = true;
+            if (Array.isArray(rt.lasers)) {
+              rocketarooState.lasers = rt.lasers.map(function(l) {
+                var kd = l[4] === 1 ? "ring" : (l[4] === 2 ? "head" : "bolt");
+                return { kind: kd, x: l[0], y: l[1], vx: l[2], vy: l[3], col: l[5] || "#22d3ee", r: kd === "ring" ? 16 : (kd === "head" ? 13 : 6), pulse: 0, spin: 0 };
+              });
+            }
+            if (Array.isArray(rt.shots)) {
+              var prevShots = Array.isArray(rocketarooState.enemyShots) ? rocketarooState.enemyShots : [];
+              rocketarooState.enemyShots = rt.shots.map(function(esArr, idx) {
+                var oldS = prevShots[idx];
+                var tr = (oldS && Math.hypot((oldS.x || 0) - esArr[0], (oldS.y || 0) - esArr[1]) < 90 && Array.isArray(oldS.trail)) ? oldS.trail.slice(-29) : [];
+                return { x: esArr[0], y: esArr[1], vx: esArr[2], vy: esArr[3], trail: tr };
+              });
+            }
+            if (Array.isArray(rt.obs)) {
+              rocketarooState.obstacles = rt.obs.map(function(o) {
+                var kd = o[0] === "w" ? "wall" : (o[0] === "m" ? "bomb" : (o[0] === "f" ? "fire" : "block"));
+                return { kind: kd, x: o[1], y: o[2], w: o[3], h: o[4], r: o[3], hp: 1, maxHp: 1, phase: 0 };
+              });
+            }
+            if (Array.isArray(rt.tw)) {
+              rocketarooState.towers = rt.tw.map(function(tw) {
+                return { x: tw[0], y: tw[1], h: Math.max(40, ROCKETAROO_CH - 28 - tw[1]), charged: Boolean(tw[2]), fallen: Boolean(tw[3]), fallAngle: tw[3] ? -Math.PI * 0.5 : 0, charIdx: tw[4] || 0, pulse: 0 };
+              });
+            }
+            if (Array.isArray(rt.pk)) {
+              rocketarooState.pickups = rt.pk.map(function(p) { return { kind: p[0], x: p[1], y: p[2], r: 14 }; });
+            }
+            rocketarooState.finishGate = Array.isArray(rt.fg) ? { x: rt.fg[0], y: rt.fg[1], pulse: 0 } : null;
+          } else {
+            // Smoothly advance bullets & hazards between 160ms snapshots
+            for (var sl = rocketarooState.lasers.length - 1; sl >= 0; sl--) {
+              var lObj = rocketarooState.lasers[sl];
+              lObj.x += lObj.vx * dt; lObj.y += lObj.vy * dt;
+              if (lObj.kind === "ring") lObj.pulse += dt * 10;
+              if (lObj.kind === "head") lObj.spin += dt * 11;
+              if (lObj.x > ROCKETAROO_CW + 30) rocketarooState.lasers.splice(sl, 1);
+            }
+            for (var ses = rocketarooState.enemyShots.length - 1; ses >= 0; ses--) {
+              var esObj = rocketarooState.enemyShots[ses];
+              if (!Array.isArray(esObj.trail)) esObj.trail = [];
+              esObj.trail.push({ x: esObj.x, y: esObj.y });
+              if (esObj.trail.length > 30) esObj.trail.shift();
+              esObj.x += esObj.vx * dt; esObj.y += esObj.vy * dt;
+              if (esObj.x < -30) rocketarooState.enemyShots.splice(ses, 1);
+            }
+            for (var sob = rocketarooState.obstacles.length - 1; sob >= 0; sob--) {
+              rocketarooState.obstacles[sob].x -= scrollSpd * dt;
+            }
+            for (var stw = rocketarooState.towers.length - 1; stw >= 0; stw--) {
+              rocketarooState.towers[stw].x -= scrollSpd * dt;
+              rocketarooState.towers[stw].pulse += dt * 5;
+            }
+            for (var spk = rocketarooState.pickups.length - 1; spk >= 0; spk--) {
+              rocketarooState.pickups[spk].x -= scrollSpd * dt;
+            }
+          }
           if (typeof rt.bossHp === "number" && rt.bossMaxHp > 0) {
             if (!rocketarooState.boss) {
               rocketarooState.boss = {
@@ -42781,6 +42920,7 @@
         return {
           idx: idx,
           name: p.name,
+          uid: p.uid ? String(p.uid) : "",
           characterIdx: p.characterIdx,
           outfitId: p.outfitId,
           jersey: BASKAROO_JERSEY_COLORS[idx % BASKAROO_JERSEY_COLORS.length],
@@ -62027,11 +62167,19 @@
       if (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && Array.isArray(spinarooState.players) && spinarooState.players.length > 0) {
         return spinarooState.players[spinarooState.currentTurnIdx % spinarooState.players.length] || null;
       }
-      if (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object" && Array.isArray(mazarooTurnState.players) && mazarooTurnState.players.length > 0) {
-        return mazarooTurnState.players[mazarooTurnState.currentTurnIdx % mazarooTurnState.players.length] || null;
+      if (typeof isMazarooActive === "function" && isMazarooActive() && typeof mazarooTurnState === "object" && Array.isArray(mazarooTurnState.turnOrder) && mazarooTurnState.turnOrder.length > 0) {
+        var mName = mazarooTurnState.turnOrder[(mazarooTurnState.currentTurnIdx || 0) % mazarooTurnState.turnOrder.length];
+        var mMatch = Array.isArray(sessionScores) ? sessionScores.find(function(sp) {
+          return sp && String(sp.name || "").trim().toLowerCase() === String(mName || "").trim().toLowerCase();
+        }) : null;
+        return mMatch ? mMatch : { name: mName };
       }
-      if (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object" && Array.isArray(bouncarooTurnState.players) && bouncarooTurnState.players.length > 0) {
-        return bouncarooTurnState.players[bouncarooTurnState.currentTurnIdx % bouncarooTurnState.players.length] || null;
+      if (typeof isBouncarooActive === "function" && isBouncarooActive() && typeof bouncarooTurnState === "object" && Array.isArray(bouncarooTurnState.turnOrder) && bouncarooTurnState.turnOrder.length > 0) {
+        var bName = bouncarooTurnState.turnOrder[(bouncarooTurnState.currentTurnIdx || 0) % bouncarooTurnState.turnOrder.length];
+        var bMatch = Array.isArray(sessionScores) ? sessionScores.find(function(sp) {
+          return sp && String(sp.name || "").trim().toLowerCase() === String(bName || "").trim().toLowerCase();
+        }) : null;
+        return bMatch ? bMatch : { name: bName };
       }
       if (typeof isTruearooActive === "function" && isTruearooActive() && typeof truearooState === "object" && Array.isArray(truearooState.players) && truearooState.players.length > 0) {
         return truearooState.players[(truearooState.currentTurnIdx || 0) % truearooState.players.length] || null;
@@ -62150,26 +62298,25 @@
 
       var turnP = getActiveTurnPlayerInfo();
       var pName = (turnP && turnP.name) ? turnP.name : "Next Player";
-      var isRktSpectate = typeof isRocketarooActive === "function" && isRocketarooActive();
-      var isDropSpectate = typeof isDroparooActive === "function" && isDroparooActive();
-      var hasActiveQ = Boolean(
-        (typeof isSpinarooActive === "function" && isSpinarooActive() && typeof spinarooState === "object" && spinarooState.activeCellIdx >= 0) ||
-        bombRunning
-      );
-      if (titleEl) {
-        titleEl.textContent = isRktSpectate
-          ? ("🚀 " + pName + "'s Turn: Live Flight!")
-          : (isDropSpectate
-            ? ("🏃 " + pName + "'s Turn: Live Climb!")
-            : (hasActiveQ ? ("⏱️ " + pName + "'s Turn: Question Active!") : ("⏳ Waiting on " + pName + "'s Turn...")));
-      }
-      if (subEl) {
-        subEl.textContent = isRktSpectate
-          ? ("Watch " + pName + " battle through space — you're up next!")
-          : (isDropSpectate
-            ? ("Watch " + pName + " climb — you're up next!")
-            : (hasActiveQ ? "Watch the board and listen for the timer!" : ("Waiting until " + pName + " chooses a question & starts the timer.")));
-      }
+      var activeGKey = (typeof getActiveSetupGameKey === "function") ? getActiveSetupGameKey() : "topicaroo";
+      var spActiveQ = Boolean(activeGKey === "spinaroo" && typeof spinarooState === "object" && spinarooState.activeCellIdx >= 0);
+      var msgMap = {
+        rocketaroo: { t: "🚀 " + pName + "'s Turn: Live Flight!", s: "Watch " + pName + " battle through space — you're up next!" },
+        droparoo:   { t: "🏃 " + pName + "'s Turn: Live Climb!", s: "Watch " + pName + " climb & dodge — you're up next!" },
+        ballaroo:   { t: "🕹️ " + pName + "'s Turn: Pinball Live!", s: "Watch " + pName + " rack up bumpers & combos — you're up next!" },
+        baskaroo:   { t: "🏀 " + pName + "'s Turn: Bank Shot!", s: "Watch " + pName + " aim for the hoop — you're up next!" },
+        bouncaroo:  { t: "💥 " + pName + "'s Turn: Plinko Drop!", s: "Watch " + pName + " bounce & shake — you're up next!" },
+        mazaroo:    { t: "🏺 " + pName + "'s Turn: Maze Escape!", s: "Watch " + pName + " race through the pyramid — you're up next!" },
+        truearoo:   { t: "🎪 " + pName + "'s Turn: True or False!", s: "Watch " + pName + " pick TRUE or FALSE — you're up next!" },
+        knockaroo:  { t: "🚪 " + pName + "'s Turn: Pick a Door!", s: "Watch which mystery door " + pName + " opens — you're up next!" },
+        spinaroo:   { t: spActiveQ ? ("⏱️ " + pName + "'s Turn: Question Active!") : ("🪩 " + pName + "'s Turn: Pick a Tile!"), s: spActiveQ ? "Watch the board and listen for the timer!" : ("Waiting for " + pName + " to spin a category card.") },
+        puzzlaroo:  { t: "🧩 " + pName + "'s Turn: Puzzle Challenge!", s: "Watch " + pName + " assemble the puzzle — you're up next!" },
+        langafun:   { t: bombRunning ? ("⏱️ " + pName + "'s Turn: Answer Active!") : ("🗣️ " + pName + "'s Turn: Language Flip!"), s: bombRunning ? "Watch the prompt and listen for the timer!" : ("Waiting for " + pName + " to reveal a word & start the timer.") },
+        topicaroo:  { t: bombRunning ? ("⏱️ " + pName + "'s Turn: Question Active!") : ("💬 " + pName + "'s Turn: Topicaroo!"), s: bombRunning ? "Watch the board and listen for the timer!" : ("Waiting for " + pName + " to pick a topic & start the timer.") }
+      };
+      var msgEntry = msgMap[activeGKey] || msgMap.topicaroo;
+      if (titleEl) titleEl.textContent = msgEntry.t;
+      if (subEl) subEl.textContent = msgEntry.s;
       banner.classList.remove("hidden");
     }
 
@@ -62850,7 +62997,26 @@
               bossY: rocketarooState.boss ? Math.round(rocketarooState.boss.y || 0) : -1,
               bossHp: rocketarooState.boss ? Number(rocketarooState.boss.hp || 0) : -1,
               bossMaxHp: rocketarooState.boss ? Number(rocketarooState.boss.maxHp || 1) : 1,
-              bossWave: rocketarooState.boss ? Number(rocketarooState.boss.wave || 1) : 1
+              bossWave: rocketarooState.boss ? Number(rocketarooState.boss.wave || 1) : 1,
+              laserMode: (rocketarooState.laserModeTimer > 0) ? (rocketarooState.laserMode || "normal") : "normal",
+              shield: rocketarooState.shieldTimer > 0 ? 1 : 0,
+              lasers: Array.isArray(rocketarooState.lasers) ? rocketarooState.lasers.slice(0, 12).map(function(l) {
+                return [Math.round(l.x), Math.round(l.y), Math.round(l.vx), Math.round(l.vy), l.kind === "ring" ? 1 : (l.kind === "head" ? 2 : 0), String(l.col || "#22d3ee")];
+              }) : [],
+              shots: Array.isArray(rocketarooState.enemyShots) ? rocketarooState.enemyShots.slice(0, 12).map(function(es) {
+                return [Math.round(es.x), Math.round(es.y), Math.round(es.vx), Math.round(es.vy)];
+              }) : [],
+              obs: Array.isArray(rocketarooState.obstacles) ? rocketarooState.obstacles.slice(0, 12).map(function(o) {
+                var kc = o.kind === "wall" ? "w" : (o.kind === "bomb" ? "m" : (o.kind === "fire" ? "f" : "b"));
+                return [kc, Math.round(o.x), Math.round(o.y), Math.round(o.w || o.r || 20), Math.round(o.h || 20)];
+              }) : [],
+              tw: Array.isArray(rocketarooState.towers) ? rocketarooState.towers.slice(0, 4).map(function(tw) {
+                return [Math.round(tw.x), Math.round(tw.y), tw.charged ? 1 : 0, tw.fallen ? 1 : 0, Number(tw.charIdx || 0)];
+              }) : [],
+              pk: Array.isArray(rocketarooState.pickups) ? rocketarooState.pickups.slice(0, 8).map(function(p) {
+                return [String(p.kind || "star"), Math.round(p.x), Math.round(p.y)];
+              }) : [],
+              fg: rocketarooState.finishGate ? [Math.round(rocketarooState.finishGate.x), Math.round(rocketarooState.finishGate.y)] : null
             }
           : null,
         rocketarooPlayersMeta: (typeof rocketarooState === "object" && Array.isArray(rocketarooState.players))
@@ -62871,7 +63037,28 @@
               dist: Math.round(droparooState.distanceMeters || 0),
               score: Math.round(droparooState.turnScore || 0),
               stacyX: droparooState.stacy ? Math.round(droparooState.stacy.x || 0) : -1,
-              stacyY: droparooState.stacy ? Math.round(droparooState.stacy.y || 0) : -1
+              stacyY: droparooState.stacy ? Math.round(droparooState.stacy.y || 0) : -1,
+              stacyFr: droparooState.stacy ? (droparooState.stacy.frozenTimer > 0 ? 1 : (droparooState.stacy.flattenedTimer > 0 ? 2 : 0)) : 0,
+              started: Boolean(droparooState.started),
+              phase: String(droparooState.phase || "ready"),
+              roofBroken: Boolean(droparooState.house && droparooState.house.roofBroken),
+              rescued: Boolean(droparooState.house && droparooState.house.rescued),
+              pw: droparooState.powerups ? {
+                sp: Number((droparooState.powerups.speed || 0).toFixed(1)),
+                sh: Number((droparooState.powerups.shield || 0).toFixed(1)),
+                rk: Number((droparooState.powerups.rocket || 0).toFixed(1)),
+                fr: Number((droparooState.powerups.freeze || 0).toFixed(1)),
+                mg: Number((droparooState.powerups.magnet || 0).toFixed(1)),
+                fg: Number((droparooState.powerups.freezeGun || 0).toFixed(1))
+              } : null,
+              broken: Array.isArray(droparooState.cards) ? droparooState.cards.reduce(function(acc, c, idx) { if (c && c.broken) acc.push(idx); return acc; }, []) : [],
+              fallen: Array.isArray(droparooState.cards) ? droparooState.cards.reduce(function(acc, c, idx) { if (c && c.fallen) acc.push(idx); return acc; }, []) : [],
+              colMask: Array.isArray(droparooState.collectibles) ? droparooState.collectibles.reduce(function(acc, c, idx) { if (c && c.collected) acc.push(idx); return acc; }, []) : [],
+              bombsOff: Array.isArray(droparooState.bombs) ? droparooState.bombs.reduce(function(acc, b, idx) { if (b && b.detonated) acc.push(idx); return acc; }, []) : [],
+              frost: Array.isArray(droparooState.frostBalls) ? droparooState.frostBalls.slice(0, 4).map(function(fb) { return [Math.round(fb.x), Math.round(fb.y), Math.round(fb.vx)]; }) : [],
+              pop: (Array.isArray(droparooState.popups) && droparooState.popups.length > 0)
+                ? { text: String(droparooState.popups[droparooState.popups.length - 1].text || ""), col: String(droparooState.popups[droparooState.popups.length - 1].color || "#fde047"), x: Math.round(droparooState.popups[droparooState.popups.length - 1].x || 200), y: Math.round(droparooState.popups[droparooState.popups.length - 1].y || 260) }
+                : null
             }
           : null,
         droparooPlayersMeta: (typeof droparooState === "object" && Array.isArray(droparooState.players))
